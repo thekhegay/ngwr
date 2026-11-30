@@ -86,6 +86,8 @@
   // no 20.
   --wr-dialog-padding-x: var(--wr-space-lg);
   --wr-dialog-border: var(--wr-border-base);
+  // The panel's own edge, which the shadow alone does not hold on a dark page.
+  --wr-dialog-panel-border: var(--wr-border-subtle);
   --wr-dialog-font-family: var(--wr-font-family-base);
   --wr-dialog-title-font-size: var(--wr-text-lg);
   --wr-dialog-title-font-weight: var(--wr-font-weight-semibold);
@@ -121,6 +123,7 @@
   min-width: var(--wr-dialog-min-width);
 
   background: var(--wr-dialog-bg);
+  border: 1px solid var(--wr-dialog-panel-border);
   @include theme.smooth-br(var(--wr-dialog-radius));
   box-shadow: var(--wr-dialog-shadow);
   overflow: hidden;

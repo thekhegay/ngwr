@@ -72,6 +72,8 @@ export default class TokensColorsPage {
     { name: '--wr-focus-ring-width', value: '2px' },
     { name: '--wr-focus-ring-offset', value: '2px' },
     { name: '--wr-focus-ring-halo', value: 'color-mix(in srgb, var(--wr-color-primary) 25%, transparent)' },
+    { name: '--wr-focus-field-halo', value: 'color-mix(in srgb, var(--wr-focus-ring-color) 15%, transparent)' },
+    { name: '--wr-focus-field-halo-width', value: '3px' },
   ];
 
   protected readonly snippets = {

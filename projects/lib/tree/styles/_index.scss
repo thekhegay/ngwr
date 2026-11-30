@@ -495,7 +495,7 @@
 
   &--open &__trigger {
     border-color: var(--wr-color-primary);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--wr-color-primary) 15%, transparent);
+    box-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-focus-field-halo);
   }
 
   &__value,
@@ -623,12 +623,13 @@
 .wr-tree-panel {
   --wr-tree-panel-border: var(--wr-border-base);
   --wr-tree-panel-radius: var(--wr-border-radius-base);
+  --wr-tree-panel-shadow: var(--wr-shadow-overlay);
   --wr-tree-panel-padding: var(--wr-space-sm);
 
   background: var(--wr-color-surface);
   border: 1px solid var(--wr-tree-panel-border);
   border-radius: var(--wr-tree-panel-radius);
-  box-shadow: var(--wr-shadow-overlay);
+  box-shadow: var(--wr-tree-panel-shadow);
   padding: var(--wr-tree-panel-padding);
   max-height: var(--wr-tree-panel-max-height, 18rem);
   overflow-y: auto;

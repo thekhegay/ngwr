@@ -300,3 +300,25 @@
 .wr-graph__control:focus-visible {
   @include focus-ring;
 }
+
+// Fields mark focus with their border colour and `--wr-focus-field-halo`, not
+// with the ring. `forced-colors` repaints the border and drops the shadow, so
+// there a field takes an outline in the system's own focus colour. A field
+// inside a group or a composer leaves it to the frame that carries the state.
+@media (forced-colors: active) {
+  .wr-input:focus:not(.wr-input-group .wr-input),
+  .wr-input-group:focus-within,
+  .wr-textarea--focused:not(.wr-comment-composer__field),
+  .wr-comment-composer:focus-within,
+  .wr-editor--focused,
+  .wr-select--open .wr-select__trigger,
+  .wr-select__trigger--search:focus-within,
+  .wr-select__trigger--tag:focus-within,
+  .wr-cascader--open .wr-cascader__trigger,
+  .wr-tree--open .wr-tree__trigger,
+  .wr-input-otp__cell:focus,
+  .wr-time-picker__input:focus,
+  .wr-color-picker__field input:focus {
+    outline: var(--wr-focus-ring-width) solid Highlight;
+  }
+}

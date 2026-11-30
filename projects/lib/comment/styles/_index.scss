@@ -212,7 +212,7 @@
   background: var(--wr-comment-composer-bg);
   border: 1px solid var(--wr-comment-composer-border);
   @include theme.smooth-br(var(--wr-comment-composer-radius));
-  box-shadow: 0 0 0 3px var(--wr-comment-composer-ring);
+  box-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-comment-composer-ring);
   transition:
     border-color var(--wr-transition-base),
     box-shadow var(--wr-transition-base);
@@ -221,7 +221,7 @@
   // own: no border, no ring, no fill, in every state.
   &:focus-within {
     --wr-comment-composer-border: var(--wr-color-primary);
-    --wr-comment-composer-ring: color-mix(in srgb, var(--wr-color-primary) 15%, transparent);
+    --wr-comment-composer-ring: var(--wr-focus-field-halo);
   }
 
   &--disabled {

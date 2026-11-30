@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 1979 hook(s) across 116 page(s). A property is here only when the
+ * 1989 hook(s) across 116 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 75 declaration(s) are one component setting
@@ -918,8 +918,9 @@ export const CSS_VARS = {
   "reference/components/cascader": {
     subpath: "ngwr/cascader",
     vars: [
-      { name: "--wr-cascader-bg", default: "var(--wr-color-surface)", scope: ".wr-cascader", overrides: 1 },
+      { name: "--wr-cascader-bg", default: "var(--wr-color-surface)", scope: ".wr-cascader", overrides: 2 },
       { name: "--wr-cascader-border", default: "var(--wr-border-base)", scope: ".wr-cascader" },
+      { name: "--wr-cascader-border-hover", default: "var(--wr-border-strong)", scope: ".wr-cascader" },
       { name: "--wr-cascader-clear-radius", default: "var(--wr-border-radius-pill)", scope: ".wr-cascader" },
       { name: "--wr-cascader-col-border", default: "var(--wr-border-base)", scope: ".wr-cascader-panel" },
       { name: "--wr-cascader-col-gap", default: "var(--wr-space-xs)", scope: ".wr-cascader-panel" },
@@ -1248,6 +1249,7 @@ export const CSS_VARS = {
       { name: "--wr-dialog-min-width", default: "18rem", scope: ".wr-dialog-panel" },
       { name: "--wr-dialog-padding-x", default: "var(--wr-space-lg)", scope: ".wr-dialog-panel", overrides: 2 },
       { name: "--wr-dialog-padding-y", default: "var(--wr-space-lg)", scope: ".wr-dialog-panel", overrides: 2 },
+      { name: "--wr-dialog-panel-border", default: "var(--wr-border-subtle)", scope: ".wr-dialog-panel" },
       { name: "--wr-dialog-radius", default: "var(--wr-border-radius-lg)", scope: ".wr-dialog-panel" },
       { name: "--wr-dialog-shadow", default: "var(--wr-shadow-modal)", scope: ".wr-dialog-panel" },
       { name: "--wr-dialog-title-font-size", default: "var(--wr-text-lg)", scope: ".wr-dialog-panel", overrides: 2 },
@@ -1287,6 +1289,7 @@ export const CSS_VARS = {
       { name: "--wr-drawer-footer-gap", default: "var(--wr-space-sm)", scope: ".wr-drawer__footer" },
       { name: "--wr-drawer-footer-padding-x", default: "var(--wr-space-xl)", scope: ".wr-drawer__footer" },
       { name: "--wr-drawer-footer-padding-y", default: "var(--wr-space-md)", scope: ".wr-drawer__footer" },
+      { name: "--wr-drawer-panel-border", default: "var(--wr-border-subtle)", scope: ".wr-drawer__panel" },
       { name: "--wr-drawer-radius", default: "var(--wr-border-radius-lg)", scope: ".wr-drawer__panel" },
       { name: "--wr-drawer-shadow", default: "var(--wr-shadow-modal)", scope: ".wr-drawer__panel" },
       { name: "--wr-drawer-title-border", default: "var(--wr-border-base)", scope: ".wr-drawer__title" },
@@ -1539,16 +1542,18 @@ export const CSS_VARS = {
   "reference/components/input": {
     subpath: "ngwr/input",
     vars: [
-      { name: "--wr-input-bg", default: "var(--wr-color-surface)", scope: ".wr-input", overrides: 1 },
-      { name: "--wr-input-border", default: "var(--wr-border-base)", scope: ".wr-input", overrides: 2 },
+      { name: "--wr-input-bg", default: "var(--wr-color-surface)", scope: ".wr-input", overrides: 2 },
+      { name: "--wr-input-border", default: "var(--wr-border-base)", scope: ".wr-input", overrides: 3 },
+      { name: "--wr-input-border-hover", default: "var(--wr-border-strong)", scope: ".wr-input" },
       { name: "--wr-input-border-width", default: "1px", scope: ".wr-input" },
       { name: "--wr-input-color", default: "var(--wr-color-on-surface)", scope: ".wr-input", overrides: 1 },
       { name: "--wr-input-font-family", default: "var(--wr-font-family-base)", scope: ".wr-input" },
       { name: "--wr-input-font-size", default: "var(--wr-control-font-size-md)", scope: ".wr-input", overrides: 2 },
       { name: "--wr-input-group-affix", default: "var(--wr-color-on-surface-muted)", scope: ".wr-input-group" },
       { name: "--wr-input-group-affix-gap", default: "var(--wr-space-xs)", scope: ".wr-input-group" },
-      { name: "--wr-input-group-bg", default: "var(--wr-color-surface)", scope: ".wr-input-group", overrides: 1 },
-      { name: "--wr-input-group-border", default: "var(--wr-border-base)", scope: ".wr-input-group", overrides: 1 },
+      { name: "--wr-input-group-bg", default: "var(--wr-color-surface)", scope: ".wr-input-group", overrides: 2 },
+      { name: "--wr-input-group-border", default: "var(--wr-border-base)", scope: ".wr-input-group", overrides: 2 },
+      { name: "--wr-input-group-border-hover", default: "var(--wr-border-strong)", scope: ".wr-input-group" },
       { name: "--wr-input-group-clear-icon-size", default: "var(--wr-control-font-size-md)", scope: ".wr-input-group", overrides: 2 },
       { name: "--wr-input-group-clear-radius", default: "var(--wr-border-radius-pill)", scope: ".wr-input-group" },
       { name: "--wr-input-group-font-family", default: "var(--wr-font-family-base)", scope: ".wr-input-group" },
@@ -1763,6 +1768,7 @@ export const CSS_VARS = {
       { name: "--wr-tooltip-padding-x", default: "var(--wr-space-sm)", scope: ".wr-tooltip" },
       { name: "--wr-tooltip-padding-y", default: "var(--wr-space-xs)", scope: ".wr-tooltip" },
       { name: "--wr-tooltip-radius", default: "var(--wr-border-radius-sm)", scope: ".wr-tooltip" },
+      { name: "--wr-tooltip-shadow", default: "var(--wr-shadow-overlay)", scope: ".wr-tooltip" },
     ],
   },
   "reference/components/progress": {
@@ -1906,8 +1912,9 @@ export const CSS_VARS = {
       { name: "--wr-option-padding-x", default: "var(--wr-space-md)", scope: ".wr-select-panel", overrides: 2 },
       { name: "--wr-option-padding-y", default: "var(--wr-space-sm)", scope: ".wr-select-panel", overrides: 2 },
       { name: "--wr-option-radius", default: "var(--wr-border-radius-sm)", scope: ".wr-select-panel" },
-      { name: "--wr-select-bg", default: "var(--wr-color-surface)", scope: ".wr-select", overrides: 1 },
+      { name: "--wr-select-bg", default: "var(--wr-color-surface)", scope: ".wr-select", overrides: 2 },
       { name: "--wr-select-border", default: "var(--wr-border-base)", scope: ".wr-select" },
+      { name: "--wr-select-border-hover", default: "var(--wr-border-strong)", scope: ".wr-select" },
       { name: "--wr-select-chip-font-size", default: "var(--wr-text-sm)", scope: ".wr-select", overrides: 1 },
       { name: "--wr-select-chip-gap", default: "var(--wr-space-xs)", scope: ".wr-select", overrides: 1 },
       { name: "--wr-select-chip-line-height", default: "var(--wr-select-line-height)", scope: ".wr-select" },
@@ -2257,7 +2264,8 @@ export const CSS_VARS = {
     subpath: "ngwr/textarea",
     vars: [
       { name: "--wr-textarea-bg", default: "var(--wr-color-surface)", scope: ".wr-textarea", overrides: 2 },
-      { name: "--wr-textarea-border", default: "var(--wr-border-base)", scope: ".wr-textarea", overrides: 1 },
+      { name: "--wr-textarea-border", default: "var(--wr-border-base)", scope: ".wr-textarea", overrides: 2 },
+      { name: "--wr-textarea-border-hover", default: "var(--wr-border-strong)", scope: ".wr-textarea" },
       { name: "--wr-textarea-clear-radius", default: "var(--wr-border-radius-pill)", scope: ".wr-textarea" },
       { name: "--wr-textarea-color", default: "var(--wr-color-on-surface)", scope: ".wr-textarea", overrides: 1 },
       { name: "--wr-textarea-font-family", default: "var(--wr-font-family-base)", scope: ".wr-textarea" },
@@ -2392,6 +2400,7 @@ export const CSS_VARS = {
       { name: "--wr-tree-panel-max-height", default: "18rem", scope: ".wr-tree--combobox", base: false },
       { name: "--wr-tree-panel-padding", default: "var(--wr-space-sm)", scope: ".wr-tree-panel" },
       { name: "--wr-tree-panel-radius", default: "var(--wr-border-radius-base)", scope: ".wr-tree-panel" },
+      { name: "--wr-tree-panel-shadow", default: "var(--wr-shadow-overlay)", scope: ".wr-tree-panel" },
       { name: "--wr-tree-retry-color", default: "var(--wr-color-primary-ink)", scope: ".wr-tree" },
       { name: "--wr-tree-row-gap", default: "var(--wr-space-sm)", scope: ".wr-tree" },
       { name: "--wr-tree-row-hover-bg", default: "var(--wr-color-hover)", scope: ".wr-tree" },
@@ -2473,6 +2482,7 @@ export const CSS_VARS = {
       { name: "--wr-window-taskbar-rail-gap", default: "var(--wr-space-xs)", scope: ".wr-window-taskbar__rail" },
       { name: "--wr-window-taskbar-rail-padding", default: "var(--wr-space-xs)", scope: ".wr-window-taskbar__rail" },
       { name: "--wr-window-taskbar-rail-radius", default: "var(--wr-border-radius-base)", scope: ".wr-window-taskbar__rail" },
+      { name: "--wr-window-taskbar-rail-shadow", default: "var(--wr-shadow-overlay)", scope: ".wr-window-taskbar__rail" },
       { name: "--wr-window-taskbar-tab-active-bg", default: "var(--wr-color-fill)", scope: ".wr-window-taskbar__tab" },
       { name: "--wr-window-taskbar-tab-active-indicator", default: "var(--wr-color-primary)", scope: ".wr-window-taskbar__tab" },
       { name: "--wr-window-taskbar-tab-close-radius", default: "var(--wr-border-radius-sm)", scope: ".wr-window-taskbar__tab-close" },

@@ -391,7 +391,7 @@
 
     &:focus {
       border-color: var(--wr-color-primary);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--wr-color-primary) 15%, transparent);
+      box-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-focus-field-halo);
     }
 
     &:disabled {
@@ -465,6 +465,13 @@
     border: 1px solid var(--wr-date-time-panel-time-border);
     border-top: 0;
     border-radius: 0 0 var(--wr-date-time-panel-time-radius) var(--wr-date-time-panel-time-radius);
+
+    // The squircle of `theme.smooth-br`, on the two corners the row closes.
+    @supports (corner-shape: squircle) {
+      corner-shape: squircle;
+      border-radius: 0 0 calc(var(--wr-date-time-panel-time-radius) * 1.85)
+        calc(var(--wr-date-time-panel-time-radius) * 1.85);
+    }
   }
 }
 

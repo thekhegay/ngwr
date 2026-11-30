@@ -18,6 +18,7 @@
   --wr-input-placeholder: var(--wr-color-placeholder);
   --wr-input-bg: var(--wr-color-surface);
   --wr-input-border: var(--wr-border-base);
+  --wr-input-border-hover: var(--wr-border-strong);
   // The theme has no border-width token.
   --wr-input-border-width: 1px;
   --wr-input-radius: var(--wr-control-radius-md);
@@ -40,7 +41,7 @@
   color: var(--wr-input-color);
   border: var(--wr-input-border-width) solid var(--wr-input-border);
   @include theme.smooth-br(var(--wr-input-radius));
-  box-shadow: 0 0 0 3px var(--wr-input-ring);
+  box-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-input-ring);
   outline: 0;
   margin: 0;
   padding: max(0px, calc(var(--wr-input-padding-y) * var(--wr-density-y, 1) - var(--_border-extra)))
@@ -76,18 +77,24 @@
     color: var(--wr-input-placeholder);
   }
 
-  &:focus {
-    --wr-input-border: var(--wr-color-primary);
-    --wr-input-ring: color-mix(in srgb, var(--wr-color-primary) 15%, transparent);
+  // Zero specificity past the class: an error state set through the hook wins.
+  &:where(:hover:not(:focus, :disabled, [readonly])) {
+    --wr-input-border: var(--wr-input-border-hover);
   }
 
-  &:disabled,
+  &:focus {
+    --wr-input-border: var(--wr-color-primary);
+    --wr-input-ring: var(--wr-focus-field-halo);
+  }
+
+  // Read-only keeps the full text colour: the value is still read and submitted.
   &[readonly] {
-    --wr-input-color: var(--wr-color-on-surface-muted);
-    --wr-input-bg: var(--wr-color-fill);
+    --wr-input-bg: var(--wr-color-fill-subtle);
   }
 
   &:disabled {
+    --wr-input-color: var(--wr-color-on-surface-muted);
+    --wr-input-bg: var(--wr-color-fill);
     cursor: not-allowed;
   }
 
@@ -129,6 +136,7 @@
   --wr-input-group-radius: var(--wr-control-radius-md);
   --wr-input-group-bg: var(--wr-color-surface);
   --wr-input-group-border: var(--wr-border-base);
+  --wr-input-group-border-hover: var(--wr-border-strong);
   --wr-input-group-ring: transparent;
   --wr-input-group-affix: var(--wr-color-on-surface-muted);
   --wr-input-group-padding-x: var(--wr-control-padding-x-md);
@@ -148,14 +156,18 @@
   background: var(--wr-input-group-bg);
   border: 1px solid var(--wr-input-group-border);
   @include theme.smooth-br(var(--wr-input-group-radius));
-  box-shadow: 0 0 0 3px var(--wr-input-group-ring);
+  box-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-input-group-ring);
   transition:
     border-color var(--wr-transition-base),
     background var(--wr-transition-base);
 
+  &:where(:hover:not(:focus-within, :has(> .wr-input:disabled), :has(> .wr-input[readonly]))) {
+    --wr-input-group-border: var(--wr-input-group-border-hover);
+  }
+
   &:focus-within {
     --wr-input-group-border: var(--wr-color-primary);
-    --wr-input-group-ring: color-mix(in srgb, var(--wr-color-primary) 15%, transparent);
+    --wr-input-group-ring: var(--wr-focus-field-halo);
   }
 
   &--rounded,
@@ -183,15 +195,17 @@
     }
   }
 
-  // ...which is why the group has to carry the disabled fill on the input's
+  // ...which is why the group has to carry the state fills on the input's
   // behalf. `.wr-input:disabled` sets `--wr-input-bg: var(--wr-color-fill)`,
   // but the `background: transparent` above outranks it and the group keeps
-  // painting `--wr-color-surface` — so in a disabled form `<wr-date-picker>`
-  // and `<wr-input-number>` were the only fields still reading as editable
-  // beside a greyed `[wrInput]`, `<wr-textarea>` and `<wr-select>`.
-  // Readonly is deliberately NOT matched: `--disabled` is the only state
-  // `wr-textarea` / `wr-select` / `wr-cascader` fill for, and the bare
-  // `.wr-input[readonly]` fill is the outlier, not the contract.
+  // painting `--wr-color-surface`: in a disabled form `<wr-date-picker>` and
+  // `<wr-input-number>` would be the only fields still reading as editable
+  // beside a greyed `[wrInput]`, `<wr-textarea>` and `<wr-select>`. Read-only
+  // comes first, so a field that is both takes the disabled fill.
+  &:has(> .wr-input[readonly]) {
+    --wr-input-group-bg: var(--wr-color-fill-subtle);
+  }
+
   &:has(> .wr-input:disabled) {
     --wr-input-group-bg: var(--wr-color-fill);
   }

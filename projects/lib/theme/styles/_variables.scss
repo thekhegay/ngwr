@@ -143,6 +143,11 @@
   --wr-focus-ring-color: var(--wr-color-primary);
   --wr-focus-ring-halo: color-mix(in srgb, var(--wr-color-primary) 25%, transparent);
 
+  // A text field marks focus with its border colour and this halo, not with the
+  // outline. `forced-colors` drops the halo, and `_focus.scss` answers it there.
+  --wr-focus-field-halo: color-mix(in srgb, var(--wr-focus-ring-color) 15%, transparent);
+  --wr-focus-field-halo-width: 3px;
+
   // Scrollbar: the thumb alone, no track. `-size` is the box the browser
   // reserves (thumb plus its 2px inset each side). The colours are a mix of the
   // text role, so both schemes work with one declaration; a consumer retunes

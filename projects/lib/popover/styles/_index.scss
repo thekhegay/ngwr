@@ -64,6 +64,7 @@
   --wr-tooltip-color: var(--wr-color-on-surface);
   --wr-tooltip-border: var(--wr-border-base);
   --wr-tooltip-radius: var(--wr-border-radius-sm);
+  --wr-tooltip-shadow: var(--wr-shadow-overlay);
   --wr-tooltip-padding-y: var(--wr-space-xs);
   --wr-tooltip-padding-x: var(--wr-space-sm);
   --wr-tooltip-font-family: var(--wr-font-family-base);
@@ -81,7 +82,7 @@
   font-family: var(--wr-tooltip-font-family);
   font-size: var(--wr-tooltip-font-size);
   line-height: var(--wr-tooltip-line-height);
-  box-shadow: var(--wr-shadow-overlay);
+  box-shadow: var(--wr-tooltip-shadow);
   animation: wr-overlay-in var(--wr-overlay-duration) var(--wr-overlay-ease);
   // rtl-ok: scale-in growth corner — `transform-origin` takes no logical keywords
   transform-origin: top left;

@@ -276,7 +276,7 @@
 
       &:focus {
         border-color: var(--wr-color-primary);
-        box-shadow: 0 0 0 2px color-mix(in srgb, var(--wr-color-primary) 15%, transparent);
+        box-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-focus-field-halo);
       }
 
       &:disabled {
