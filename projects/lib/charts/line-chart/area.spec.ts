@@ -326,7 +326,9 @@ describe('wr-line-chart area stylesheet', { timeout: COMPILE_TIMEOUT }, () => {
     expect(rule(source, '.wr-line-chart__grid-line')).toMatch(/stroke:\s*var\(--wr-line-chart-grid-color\)/);
     expect(rule(source, '.wr-line-chart__crosshair')).toMatch(/stroke:\s*var\(--wr-line-chart-crosshair-color\)/);
     expect(rule(source, '.wr-line-chart__hover-dot-ring')).toMatch(/stroke:\s*var\(--wr-line-chart-hover-center\)/);
-    const forced = [...source.matchAll(/@media \(forced-colors: active\)\s*\{([\s\S]*?)\n\}/g)].map(m => m[1]).join('\n');
+    const forced = [...source.matchAll(/@media \(forced-colors: active\)\s*\{([\s\S]*?)\n\}/g)]
+      .map(m => m[1])
+      .join('\n');
     expect(rule(forced.replace(/^ {2}/gm, ''), '.wr-line-chart__grid-line')).toMatch(/stroke:\s*GrayText/);
     expect(forced).toMatch(
       /\.wr-line-chart__grid-line--zero,\s*\.wr-line-chart__crosshair\s*\{\s*stroke:\s*CanvasText/
