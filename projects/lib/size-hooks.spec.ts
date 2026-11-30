@@ -54,7 +54,6 @@ const HOOKS: [entry: string, block: string, element: string, hook: string, md: s
   ['badge', 'wr-tag', '', '--wr-tag-min-height', '1.375rem'],
   ['badge', 'wr-tag', '', '--wr-tag-padding-y', '0.125rem'],
   ['badge', 'wr-tag', '', '--wr-tag-padding-x', 'var(--wr-space-sm)'],
-  ['badge', 'wr-tag', '', '--wr-tag-font-size', 'var(--wr-text-xs)'],
   ['badge', 'wr-tag', '', '--wr-tag-icon-size', '0.875rem'],
   ['badge', 'wr-tag', '', '--wr-tag-remove-size', '1rem'],
   ['badge', 'wr-tag', '', '--wr-tag-remove-icon-size', '0.75rem'],
@@ -91,6 +90,8 @@ const HOOKS: [entry: string, block: string, element: string, hook: string, md: s
 
 /** Hooks only `lg` moves: at `sm` the part is already at the smallest target it may be. */
 const LG_ONLY: [entry: string, block: string, element: string, hook: string, md: string][] = [
+  // The type scale has no step under `xs`.
+  ['badge', 'wr-tag', '', '--wr-tag-font-size', 'var(--wr-text-xs)'],
   ['color-picker', 'wr-color-picker', '', '--wr-color-picker-slider-height', '0.75rem'],
   // A smaller thumb at `sm` brings the hue and alpha targets under 2.5.8's spacing.
   ['color-picker', 'wr-color-picker', '', '--wr-color-picker-thumb-size', '0.875rem'],

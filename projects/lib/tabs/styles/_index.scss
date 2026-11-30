@@ -103,7 +103,7 @@
     background: transparent;
     border: 0;
     text-decoration: none;
-    padding: var(--wr-tabs-padding-y) var(--wr-tabs-padding-x);
+    padding: calc(var(--wr-tabs-padding-y) * var(--wr-density-y, 1)) var(--wr-tabs-padding-x);
     color: var(--wr-tabs-color);
     font: inherit;
     font-size: var(--wr-tabs-font-size);

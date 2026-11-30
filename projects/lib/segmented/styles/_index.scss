@@ -20,13 +20,21 @@
   --wr-segmented-color: var(--wr-color-on-surface);
   --wr-segmented-selected-bg: var(--wr-color-surface);
   --wr-segmented-selected-color: var(--wr-color-on-surface);
-  --wr-segmented-radius: 0.5rem; // 8px track
-  // Concentric thumb: outer − inset, so track and thumb corners nest naturally.
+  // The thumb takes the radius a control has inside its 1px border, and the
+  // track adds its own thickness to it, so the two corners stay concentric.
+  --wr-segmented-radius: calc(var(--wr-control-radius-md) + var(--wr-segmented-padding) - 1px);
   --wr-segmented-thumb-radius: calc(var(--wr-segmented-radius) - var(--wr-segmented-padding));
+  // The thickness of the track around the thumb, a line weight rather than a
+  // space: it stays off the spacing scale and out of the density.
   --wr-segmented-padding: 0.1875rem;
   --wr-segmented-font-size: var(--wr-text-sm);
   --wr-segmented-line-height: var(--wr-control-line-height-md);
-  --wr-segmented-option-py: 0.125rem;
+  // What a field's block padding and 1px border leave once the track is taken
+  // out, so a strip is as tall as a field of its size at every density.
+  --wr-segmented-option-py: max(
+    0px,
+    calc(var(--wr-control-padding-y-md) * var(--wr-density-y, 1) + 1px - var(--wr-segmented-padding))
+  );
   --wr-segmented-option-px: var(--wr-control-padding-x-md);
   --wr-segmented-option-gap: var(--wr-space-sm);
   --wr-segmented-font-family: var(--wr-font-family-base);
@@ -48,19 +56,25 @@
 
   // Sizes — track 22 / 30 / 36 px (line-height + 2×option-py + 2×track-padding).
   &--sm {
-    --wr-segmented-radius: 0.4375rem; // 7px → concentric 5px thumb
+    --wr-segmented-radius: calc(var(--wr-control-radius-sm) + var(--wr-segmented-padding) - 1px);
     --wr-segmented-padding: 0.125rem; // 2px
     --wr-segmented-font-size: var(--wr-text-xs);
     --wr-segmented-line-height: var(--wr-control-line-height-sm);
-    --wr-segmented-option-py: 0.0625rem; // 1px
+    --wr-segmented-option-py: max(
+      0px,
+      calc(var(--wr-control-padding-y-sm) * var(--wr-density-y, 1) + 1px - var(--wr-segmented-padding))
+    );
   }
 
   &--lg {
-    --wr-segmented-radius: 0.5625rem; // 9px → concentric 6px thumb
+    --wr-segmented-radius: calc(var(--wr-control-radius-lg) + var(--wr-segmented-padding) - 1px);
     --wr-segmented-padding: 0.1875rem; // 3px
     --wr-segmented-font-size: var(--wr-text-base);
     --wr-segmented-line-height: var(--wr-control-line-height-lg);
-    --wr-segmented-option-py: 0.1875rem; // 3px
+    --wr-segmented-option-py: max(
+      0px,
+      calc(var(--wr-control-padding-y-lg) * var(--wr-density-y, 1) + 1px - var(--wr-segmented-padding))
+    );
   }
 
   // Layout

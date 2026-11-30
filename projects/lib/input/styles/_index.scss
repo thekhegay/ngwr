@@ -52,6 +52,26 @@
     border-color var(--wr-transition-base),
     background var(--wr-transition-base);
 
+  // A native type sizes itself from its inner parts (`date` came out 2px taller
+  // than `text`, `search` 2px shorter), so the field states its own height.
+  &:where(:not(textarea)) {
+    box-sizing: border-box;
+    block-size: calc(
+      var(--wr-input-line-height) + 2 *
+        max(0px, calc(var(--wr-input-padding-y) * var(--wr-density-y, 1) - var(--_border-extra))) +
+        2 * var(--wr-input-border-width)
+    );
+  }
+
+  &::-webkit-datetime-edit,
+  &::-webkit-datetime-edit-fields-wrapper {
+    padding-block: 0;
+  }
+
+  &::-webkit-search-decoration {
+    display: none;
+  }
+
   &::placeholder {
     color: var(--wr-input-placeholder);
   }
@@ -150,6 +170,9 @@
     // The group draws the border, so the padding gives nothing back.
     --_border-extra: 0px;
 
+    // The group's `align-items: stretch` sets the height, so a taller affix
+    // still centres the text.
+    block-size: auto;
     border: 0;
     background: transparent;
     box-shadow: none;

@@ -491,10 +491,10 @@ one component folder. Reach for them instead of hand-rolling:
 **Responsive / touch.** Adaptive components take a `responsive` opt-in modifier
 (container-query reflow). Touch ergonomics use the `touch-target` SCSS mixin
 (≥44px hit area gated `@media (pointer: coarse)`); the `touch` density preset
-enlarges the controls that read the multipliers — **ten stylesheets**, not every
+enlarges the controls that read the multipliers — **thirteen stylesheets**, not every
 control: `button`, `input`, `textarea`, `select`, `list`, `table`, `badge/_tag`,
 `editor` (its text padding and its tools), plus `cascader` and `tree`, which only joined when a sweep found their triggers
-frozen at the `md` height in every tier. A component with fixed geometry does not
+frozen at the `md` height in every tier, and `segmented`, `tabs` and `pagination`, which stood taller than the fields beside them. A component with fixed geometry does not
 move. `--wr-density-text` is published for consumers with **no `var()` reader
 anywhere in the library**; `--wr-density-gap` is published for them too, and its
 only readers inside the library are the gaps a layout component puts between the

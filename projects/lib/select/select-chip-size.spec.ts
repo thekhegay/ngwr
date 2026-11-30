@@ -10,16 +10,19 @@ describe('the select chip sizes', () => {
       .map(([, , decls]) => decls)
       .join('\n');
 
-  it('shrinks the chips in a small select', () => {
-    const sm = body('.wr-select--sm');
-    expect(sm).toMatch(/--wr-select-chip-padding-block: 0;/);
-    expect(sm).toMatch(/--wr-select-chip-font-size: var\(--wr-text-xs\)/);
+  it('shrinks the chip text in a small select', () => {
+    expect(body('.wr-select--sm')).toMatch(/--wr-select-chip-font-size: var\(--wr-text-xs\)/);
   });
 
-  it('leaves the medium chips alone', () => {
+  it('keeps a chip one trigger line tall at every size', () => {
     const base = body('.wr-select');
-    expect(base).toMatch(/--wr-select-chip-padding-block: var\(--wr-space-xs\)/);
+    expect(base).toMatch(/--wr-select-chip-padding-block: 0;/);
+    expect(base).toMatch(/--wr-select-chip-line-height: var\(--wr-select-line-height\)/);
     expect(base).toMatch(/--wr-select-chip-font-size: var\(--wr-text-sm\)/);
+    for (const size of ['.wr-select--sm', '.wr-select--lg']) {
+      expect(body(size)).not.toMatch(/--wr-select-chip-(?:padding-block|line-height)/);
+    }
+    expect(body('.wr-select__tag-input')).toMatch(/padding: 0 var\(--wr-select-tag-input-padding\)/);
   });
 
   it('lets the touch chip hooks win over the size', () => {
