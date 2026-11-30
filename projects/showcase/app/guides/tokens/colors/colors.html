@@ -50,10 +50,11 @@
     <div style="display: flex; flex-direction: column; gap: 0.5rem">
       @for (intent of intents; track intent) {
         <div
+          class="ngwr-demo-frame"
           [style.background]="`var(--wr-color-${intent}-soft)`"
           [style.border]="`1px solid var(--wr-color-${intent}-soft-border)`"
           [style.color]="`var(--wr-color-${intent}-ink)`"
-          style="padding: 0.625rem 0.875rem; border-radius: 0.5rem; font-size: 0.875rem"
+          style="padding: 0.625rem 0.875rem; font-size: 0.875rem"
         >
           <strong style="color: inherit">{{ intent }}</strong> · -soft fill, -soft-border, -ink text
         </div>

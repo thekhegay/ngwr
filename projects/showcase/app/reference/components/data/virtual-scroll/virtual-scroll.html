@@ -11,7 +11,8 @@
         [items]="rows()"
         [itemSize]="itemSize()"
         [height]="height()"
-        style="width: 100%; border: 1px solid var(--wr-border-base); border-radius: 0.5rem"
+        class="ngwr-demo-frame ngwr-demo-frame--outlined"
+        style="width: 100%"
       >
         <ng-template let-row let-i="index">
           <div
@@ -36,7 +37,7 @@
         [items]="rows()"
         [itemSize]="96"
         [height]="96"
-        style="border: 1px solid var(--wr-border-base); border-radius: 0.5rem"
+        class="ngwr-demo-frame ngwr-demo-frame--outlined"
       >
         <ng-template let-row let-i="index">
           <div
