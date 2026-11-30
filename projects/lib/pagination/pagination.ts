@@ -74,8 +74,8 @@ export class WrPagination {
   /** Horizontal alignment. @default 'start' */
   readonly align = input<WrPaginationAlign>('start');
 
-  /** Size variant — cascades to every internal button. @default 'sm' */
-  readonly size = input<WrPaginationSize>('sm');
+  /** Size variant — cascades to every internal button. @default 'md' */
+  readonly size = input<WrPaginationSize>('md');
 
   /** Cell corner treatment. @default 'rounded' */
   readonly shape = input<WrPaginationShape>('rounded');

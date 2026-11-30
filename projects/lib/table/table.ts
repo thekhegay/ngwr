@@ -1092,8 +1092,8 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
    */
   readonly pageSizeOptions = input<readonly number[]>([]);
 
-  /** Size of the pager under the table: its cells and its size menu. @default 'sm' */
-  readonly paginationSize = input<WrPaginationSize>('sm');
+  /** Size of the pager under the table: its cells and its size menu. @default 'md' */
+  readonly paginationSize = input<WrPaginationSize>('md');
 
   /** Fires with the size the reader picks in the pager's size menu. */
   readonly pageSizeChange = output<number>();

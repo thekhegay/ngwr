@@ -20,11 +20,13 @@
   --wr-select-tag-input-padding: var(--wr-space-xs);
   --wr-select-chips-gap: var(--wr-space-xs);
   --wr-select-chip-gap: var(--wr-space-xs);
-  --wr-select-chip-padding-block: var(--wr-space-xs);
+  // A chip is as tall as the trigger's line, so one row of chips is the field's
+  // height at every size and density. The trigger grows only when they wrap.
+  --wr-select-chip-padding-block: 0;
   --wr-select-chip-padding-inline-start: var(--wr-space-sm);
   --wr-select-chip-padding-inline-end: var(--wr-space-xs);
   --wr-select-chip-font-size: var(--wr-text-sm);
-  --wr-select-chip-line-height: var(--wr-leading-snug);
+  --wr-select-chip-line-height: var(--wr-select-line-height);
   --wr-select-clear-radius: var(--wr-border-radius-pill);
   // The floor that keeps a bare `<wr-select>` from collapsing to its
   // placeholder. Despite the name it is a DEFAULT width rather than a minimum:
@@ -87,9 +89,7 @@
     --wr-select-padding-x: var(--wr-control-padding-x-sm);
     --wr-select-font-size: var(--wr-control-font-size-sm);
     --wr-select-line-height: var(--wr-control-line-height-sm);
-    // Chips nest inside the 22px control, so they drop to the sm text step and
-    // lose their block padding or the trigger grows past its neighbours.
-    --wr-select-chip-padding-block: 0;
+    // Chips nest inside the 22px control, so they drop to the sm text step.
     --wr-select-chip-font-size: var(--wr-text-xs);
   }
 
@@ -331,7 +331,8 @@
     max-width: 100%;
     border: 0;
     outline: 0;
-    padding: var(--wr-select-tag-input-padding);
+    // Inline only: the field is one trigger line tall, as a chip is.
+    padding: 0 var(--wr-select-tag-input-padding);
     background: transparent;
     color: inherit;
     font: inherit;
@@ -414,11 +415,11 @@
     justify-content: center;
     width: 1rem;
     height: 1rem;
-    // Concentric with the chip: the remove is inset from the chip's edge by the
-    // chip's 2px block padding, and an inner corner only nests cleanly when it
-    // is the outer corner minus that inset. `max()` keeps the value legal for a
-    // consumer who sets `--wr-select-radius: 0` — a negative radius would
-    // invalidate the declaration outright.
+    // Concentric with the chip: the 1rem remove sits 2px inside the edge of an
+    // `md` chip, and an inner corner only nests cleanly when it is the outer
+    // corner minus that inset. `max()` keeps the value legal for a consumer who
+    // sets `--wr-select-radius: 0` — a negative radius would invalidate the
+    // declaration outright.
     border-radius: max(0px, calc(var(--wr-select-radius) - 2px));
     cursor: pointer;
     transition: background 0.12s ease;
