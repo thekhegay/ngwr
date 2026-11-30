@@ -204,7 +204,7 @@
   // invalid checkbox turned it back to primary. Naming the inner element takes
   // the selector to (0,4,0), which outranks the component's (0,3,0) hover.
   &--invalid &__control .wr-input-group {
-    --wr-input-group-border: var(--wr-color-danger);
+    --wr-input-group-border: var(--wr-form-field-invalid-border);
   }
 
   // This DOES reach every box of a `<wr-checkbox-group>`, while `checkbox.ts`
@@ -215,11 +215,11 @@
   // does not transfer to the visual channel.
   &--invalid &__control .wr-checkbox,
   &--invalid &__control .wr-checkbox .wr-checkbox__box {
-    --wr-checkbox-border: var(--wr-color-danger);
+    --wr-checkbox-border: var(--wr-form-field-invalid-border);
   }
 
   &--invalid &__control .wr-radio,
   &--invalid &__control .wr-radio .wr-radio__dot {
-    --wr-radio-border: var(--wr-color-danger);
+    --wr-radio-border: var(--wr-form-field-invalid-border);
   }
 }
