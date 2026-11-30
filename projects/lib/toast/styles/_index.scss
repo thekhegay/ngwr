@@ -297,7 +297,7 @@ $toast-colors: (
   // A toast with no title opens on its message, so that is the line the glyph
   // and the buttons centre on.
   &--untitled &__icon {
-    margin-block-start: calc((var(--wr-toast-message-line-height) - 1.125rem) / 2);
+    margin-block-start: calc((var(--wr-toast-message-line-height) - var(--wr-icon-size-lg)) / 2);
   }
 
   &--untitled &__actions {
