@@ -222,7 +222,7 @@
       transform var(--wr-transition-base),
       background var(--wr-transition-base);
 
-    --wr-icon-size: 1rem;
+    --wr-icon-size: var(--wr-icon-size-md);
 
     &:hover {
       transform: scale(1.06);

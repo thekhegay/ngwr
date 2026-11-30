@@ -34,7 +34,7 @@
   --wr-sidebar-row-radius: var(--wr-border-radius-sm);
   --wr-sidebar-row-font-size: var(--wr-text-sm);
   --wr-sidebar-row-line-height: var(--wr-text-sm-leading);
-  --wr-sidebar-icon-size: 1rem;
+  --wr-sidebar-icon-size: var(--wr-icon-size-md);
   --wr-sidebar-icon-gap: var(--wr-space-sm);
   // Between the badge and the subtitle, and between the count, dot and arrow:
   // 6px, between xs and sm, from the design.

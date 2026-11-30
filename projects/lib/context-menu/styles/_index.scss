@@ -136,7 +136,7 @@
     flex: 0 0 auto;
     // Menu rows are compact (small font-size + tight padding) — drop
     // the icon below the default 1.5rem so it doesn't dominate.
-    --wr-icon-size: 1rem;
+    --wr-icon-size: var(--wr-icon-size-md);
     color: currentColor;
   }
 

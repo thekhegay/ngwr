@@ -177,7 +177,7 @@
   }
 
   &__icon {
-    --wr-icon-size: 0.875rem;
+    --wr-icon-size: var(--wr-icon-size-sm);
   }
 
   &__label {

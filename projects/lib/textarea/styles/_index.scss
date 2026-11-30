@@ -248,8 +248,8 @@
     }
 
     .wr-icon__svg {
-      width: 0.875rem;
-      height: 0.875rem;
+      width: var(--wr-icon-size-sm);
+      height: var(--wr-icon-size-sm);
     }
 
     // One step up from rest. This repeated the rest colour from the day the rest

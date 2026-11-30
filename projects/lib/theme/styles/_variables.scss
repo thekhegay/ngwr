@@ -53,6 +53,12 @@
   --wr-control-radius-md: 6px;
   --wr-control-radius-lg: 7px;
 
+  // Icon size, one step per control size: a chevron or a glyph beside small
+  // text takes `sm`.
+  --wr-icon-size-sm: 0.875rem; // 14px, in a sm control
+  --wr-icon-size-md: 1rem; // 16px, in a md control
+  --wr-icon-size-lg: 1.125rem; // 18px, in a lg control
+
   // Easing curves
   --wr-ease-linear: linear;
   --wr-ease-out: cubic-bezier(0.16, 1, 0.3, 1);

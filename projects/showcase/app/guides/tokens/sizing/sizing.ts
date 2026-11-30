@@ -32,6 +32,7 @@ export default class TokensSizingPage {
     { name: '--wr-control-line-height-{size}', value: '16px / 20px / 24px' },
     { name: '--wr-control-font-size-{size}', value: '12px / 14px / 16px' },
     { name: '--wr-control-radius-{size}', value: '5px / 6px / 7px' },
+    { name: '--wr-icon-size-{size}', value: '14px / 16px / 18px' },
   ];
 
   protected readonly spaceTokens: readonly Token[] = [

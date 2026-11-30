@@ -57,7 +57,7 @@ $alert-colors: (
   --wr-alert-padding-y: var(--wr-space-md);
   --wr-alert-padding-x: var(--wr-space-lg);
   --wr-alert-body-gap: var(--wr-space-xs);
-  --wr-alert-icon-size: 1.125rem;
+  --wr-alert-icon-size: var(--wr-icon-size-lg);
   // Centres the icon on the title's first line.
   --wr-alert-icon-margin-top: calc((var(--wr-alert-title-line-height) - var(--wr-alert-icon-size)) / 2);
   --wr-alert-font-family: var(--wr-font-family-base);

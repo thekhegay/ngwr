@@ -13,10 +13,10 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2001 hook(s) across 118 page(s). A property is here only when the
+ * 2002 hook(s) across 118 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
- * declares it also owns it: 75 declaration(s) are one component setting
+ * declares it also owns it: 76 declaration(s) are one component setting
  * another's hook (`--wr-icon-size` inside its own `<wr-icon>`) and belong on
  * the owner's page, not on the setter's. A row marked `host` is one the
  * component writes on its own host, from an input or from its state, and never
@@ -713,7 +713,7 @@ export const CSS_VARS = {
       { name: "--wr-alert-font-family", default: "var(--wr-font-family-base)", scope: ".wr-alert" },
       { name: "--wr-alert-gap", default: "var(--wr-space-md)", scope: ".wr-alert" },
       { name: "--wr-alert-icon-margin-top", default: "calc((var(--wr-alert-title-line-height) - var(--wr-alert-icon-size)) / 2)", scope: ".wr-alert" },
-      { name: "--wr-alert-icon-size", default: "1.125rem", scope: ".wr-alert" },
+      { name: "--wr-alert-icon-size", default: "var(--wr-icon-size-lg)", scope: ".wr-alert" },
       { name: "--wr-alert-message", default: "var(--wr-color-on-surface)", scope: ".wr-alert", overrides: 2 },
       { name: "--wr-alert-message-font-size", default: "var(--wr-text-sm)", scope: ".wr-alert" },
       { name: "--wr-alert-message-line-height", default: "var(--wr-text-sm-leading)", scope: ".wr-alert" },
@@ -786,7 +786,7 @@ export const CSS_VARS = {
       { name: "--wr-tag-font-size", default: "var(--wr-text-xs)", scope: ".wr-tag", overrides: 1 },
       { name: "--wr-tag-font-weight", default: "var(--wr-font-weight-medium)", scope: ".wr-tag" },
       { name: "--wr-tag-gap", default: "var(--wr-space-xs)", scope: ".wr-tag" },
-      { name: "--wr-tag-icon-size", default: "0.875rem", scope: ".wr-tag", overrides: 2 },
+      { name: "--wr-tag-icon-size", default: "var(--wr-icon-size-sm)", scope: ".wr-tag", overrides: 2 },
       { name: "--wr-tag-line-height", default: "normal", scope: ".wr-tag", overrides: 1 },
       { name: "--wr-tag-min-height", default: "1.375rem", scope: ".wr-tag", overrides: 2 },
       { name: "--wr-tag-padding-x", default: "var(--wr-space-sm)", scope: ".wr-tag", overrides: 5 },
@@ -851,7 +851,7 @@ export const CSS_VARS = {
       { name: "--wr-btn-ghost-bg-active", default: "var(--wr-color-fill-strong)", scope: ".wr-btn--ghost", base: false, overrides: 1 },
       { name: "--wr-btn-ghost-bg-hover", default: "var(--wr-color-hover)", scope: ".wr-btn--ghost", base: false, overrides: 1 },
       { name: "--wr-btn-group-divider", default: "color-mix(in srgb, var(--wr-color-backdrop) 20%, transparent)", scope: ".wr-btn-group" },
-      { name: "--wr-btn-icon-size", default: "1rem", scope: ".wr-btn", overrides: 2 },
+      { name: "--wr-btn-icon-size", default: "var(--wr-icon-size-md)", scope: ".wr-btn", overrides: 2 },
       { name: "--wr-btn-line-height", default: "var(--wr-control-line-height-md)", scope: ".wr-btn", overrides: 2 },
       { name: "--wr-btn-padding-x", default: "var(--wr-space-lg)", scope: ".wr-btn", overrides: 2 },
       { name: "--wr-btn-padding-y", default: "var(--wr-control-padding-y-md)", scope: ".wr-btn", overrides: 2 },
@@ -1998,7 +1998,7 @@ export const CSS_VARS = {
       { name: "--wr-sidebar-guide-gap", default: "var(--wr-space-sm)", scope: ".wr-sidebar" },
       { name: "--wr-sidebar-guide-width", default: "1px", scope: ".wr-sidebar" },
       { name: "--wr-sidebar-icon-gap", default: "var(--wr-space-sm)", scope: ".wr-sidebar" },
-      { name: "--wr-sidebar-icon-size", default: "1rem", scope: ".wr-sidebar" },
+      { name: "--wr-sidebar-icon-size", default: "var(--wr-icon-size-md)", scope: ".wr-sidebar" },
       { name: "--wr-sidebar-meta-gap", default: "0.375rem", scope: ".wr-sidebar" },
       { name: "--wr-sidebar-padding", default: "var(--wr-space-sm)", scope: ".wr-sidebar" },
       { name: "--wr-sidebar-row-active-bg", default: "var(--wr-color-primary-soft)", scope: ".wr-sidebar", overrides: 1 },
@@ -2271,6 +2271,7 @@ export const CSS_VARS = {
       { name: "--wr-tabs-font-size", default: "var(--wr-control-font-size-md)", scope: ".wr-tabs", overrides: 2 },
       { name: "--wr-tabs-font-weight", default: "var(--wr-font-weight-medium)", scope: ".wr-tabs" },
       { name: "--wr-tabs-icon-gap", default: "var(--wr-space-sm)", scope: ".wr-tabs" },
+      { name: "--wr-tabs-icon-size", default: "var(--wr-icon-size-md)", scope: ".wr-tabs", overrides: 2 },
       { name: "--wr-tabs-indicator", default: "var(--wr-color-primary)", scope: ".wr-tabs" },
       { name: "--wr-tabs-line-height", default: "var(--wr-control-line-height-md)", scope: ".wr-tabs", overrides: 2 },
       { name: "--wr-tabs-padding-x", default: "var(--wr-space-lg)", scope: ".wr-tabs", overrides: 2 },
@@ -2532,21 +2533,21 @@ export const CSS_VARS = {
   "reference/directives/typography": {
     subpath: "ngwr/typography",
     vars: [
-      { name: "--wr-typeset-body", default: "light-dark(var(--wr-color-gray-700), var(--wr-color-gray-300))", scope: ".wr-typeset" },
+      { name: "--wr-typeset-body", default: "var(--wr-color-on-surface-soft)", scope: ".wr-typeset" },
       { name: "--wr-typeset-bold", default: "var(--wr-color-primary-ink)", scope: ".wr-typeset" },
       { name: "--wr-typeset-bullets", default: "var(--wr-color-primary)", scope: ".wr-typeset" },
-      { name: "--wr-typeset-captions", default: "light-dark(var(--wr-color-gray-500), var(--wr-color-gray-400))", scope: ".wr-typeset" },
+      { name: "--wr-typeset-captions", default: "var(--wr-color-on-surface-muted)", scope: ".wr-typeset" },
       { name: "--wr-typeset-code", default: "var(--wr-color-on-surface)", scope: ".wr-typeset" },
-      { name: "--wr-typeset-counters", default: "light-dark(var(--wr-color-gray-500), var(--wr-color-gray-400))", scope: ".wr-typeset" },
+      { name: "--wr-typeset-counters", default: "var(--wr-color-on-surface-muted)", scope: ".wr-typeset" },
       { name: "--wr-typeset-headings", default: "var(--wr-color-on-surface)", scope: ".wr-typeset" },
-      { name: "--wr-typeset-hr", default: "light-dark(var(--wr-color-gray-200), var(--wr-color-gray-700))", scope: ".wr-typeset" },
-      { name: "--wr-typeset-lead", default: "light-dark(var(--wr-color-gray-600), var(--wr-color-gray-400))", scope: ".wr-typeset" },
+      { name: "--wr-typeset-hr", default: "var(--wr-border-subtle)", scope: ".wr-typeset" },
+      { name: "--wr-typeset-lead", default: "var(--wr-color-on-surface-muted)", scope: ".wr-typeset" },
       { name: "--wr-typeset-links", default: "var(--wr-color-on-surface)", scope: ".wr-typeset" },
       { name: "--wr-typeset-pre-bg", default: "var(--wr-color-fill)", scope: ".wr-typeset" },
-      { name: "--wr-typeset-quote-borders", default: "light-dark(var(--wr-color-gray-200), var(--wr-color-gray-700))", scope: ".wr-typeset" },
+      { name: "--wr-typeset-quote-borders", default: "var(--wr-border-subtle)", scope: ".wr-typeset" },
       { name: "--wr-typeset-quotes", default: "var(--wr-color-on-surface)", scope: ".wr-typeset" },
-      { name: "--wr-typeset-td-borders", default: "light-dark(var(--wr-color-gray-200), var(--wr-color-gray-700))", scope: ".wr-typeset" },
-      { name: "--wr-typeset-th-borders", default: "light-dark(var(--wr-color-gray-300), var(--wr-color-gray-600))", scope: ".wr-typeset" },
+      { name: "--wr-typeset-td-borders", default: "var(--wr-border-subtle)", scope: ".wr-typeset" },
+      { name: "--wr-typeset-th-borders", default: "var(--wr-border-base)", scope: ".wr-typeset" },
       { name: "--wr-typography-font-family", default: "var(--wr-font-family-base)", scope: ".wr-typography", overrides: 2 },
       { name: "--wr-typography-font-size", default: "var(--wr-text-base)", scope: ".wr-typography", overrides: 13 },
       { name: "--wr-typography-font-weight", default: "var(--wr-font-weight-regular)", scope: ".wr-typography", overrides: 11 },

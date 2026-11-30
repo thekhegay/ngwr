@@ -237,8 +237,8 @@
     }
 
     .wr-icon__svg {
-      width: 1rem;
-      height: 1rem;
+      width: var(--wr-icon-size-md);
+      height: var(--wr-icon-size-md);
     }
   }
 }
