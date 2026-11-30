@@ -311,8 +311,8 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
   }
 
   &__tree-icon {
-    width: 0.875rem;
-    height: 0.875rem;
+    width: var(--wr-icon-size-sm);
+    height: var(--wr-icon-size-sm);
     transition: transform var(--wr-transition-base);
   }
 
@@ -430,8 +430,8 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
   }
 
   &__expand-icon {
-    width: 1rem;
-    height: 1rem;
+    width: var(--wr-icon-size-md);
+    height: var(--wr-icon-size-md);
     transition: transform var(--wr-transition-base);
   }
 
@@ -1040,8 +1040,8 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
 
   &__group-icon {
     flex: 0 0 auto;
-    width: 1rem;
-    height: 1rem;
+    width: var(--wr-icon-size-md);
+    height: var(--wr-icon-size-md);
     transition: transform var(--wr-transition-base);
     transform: rotate(90deg); // expanded — chevron points down
   }

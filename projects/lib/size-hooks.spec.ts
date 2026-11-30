@@ -54,7 +54,7 @@ const HOOKS: [entry: string, block: string, element: string, hook: string, md: s
   ['badge', 'wr-tag', '', '--wr-tag-min-height', '1.375rem'],
   ['badge', 'wr-tag', '', '--wr-tag-padding-y', '0.125rem'],
   ['badge', 'wr-tag', '', '--wr-tag-padding-x', 'var(--wr-space-sm)'],
-  ['badge', 'wr-tag', '', '--wr-tag-icon-size', '0.875rem'],
+  ['badge', 'wr-tag', '', '--wr-tag-icon-size', 'var(--wr-icon-size-sm)'],
   ['badge', 'wr-tag', '', '--wr-tag-remove-size', '1rem'],
   ['badge', 'wr-tag', '', '--wr-tag-remove-icon-size', '0.75rem'],
   ['progress', 'wr-progress', '', '--wr-progress-height', '0.5rem'],

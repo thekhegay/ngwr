@@ -20,6 +20,7 @@
   --wr-tabs-strip-gap: var(--wr-space-xs);
   --wr-tabs-count-gap: var(--wr-space-sm);
   --wr-tabs-icon-gap: var(--wr-space-sm);
+  --wr-tabs-icon-size: var(--wr-icon-size-md);
   --wr-tabs-panel-padding-top: var(--wr-space-lg);
   // Vertical orientation only.
   --wr-tabs-strip-width: auto;
@@ -38,6 +39,7 @@
     --wr-tabs-line-height: var(--wr-control-line-height-sm);
     --wr-tabs-padding-y: var(--wr-space-sm);
     --wr-tabs-padding-x: var(--wr-space-md);
+    --wr-tabs-icon-size: var(--wr-icon-size-sm);
   }
 
   &--lg {
@@ -45,6 +47,7 @@
     --wr-tabs-line-height: var(--wr-control-line-height-lg);
     --wr-tabs-padding-y: var(--wr-space-lg);
     --wr-tabs-padding-x: var(--wr-space-xl);
+    --wr-tabs-icon-size: var(--wr-icon-size-lg);
   }
 
   &__strip {
@@ -133,6 +136,8 @@
   }
 
   &__icon {
+    --wr-icon-size: var(--wr-tabs-icon-size);
+
     margin-inline-end: var(--wr-tabs-icon-gap);
   }
 

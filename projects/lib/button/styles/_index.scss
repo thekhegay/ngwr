@@ -55,7 +55,7 @@
   --wr-btn-line-height: var(--wr-control-line-height-md);
   // Literal: no global scale sizes an icon box — the 14 / 16 / 18 ramp is the
   // glyph's own geometry, so the hook is the only override point there is.
-  --wr-btn-icon-size: 1rem;
+  --wr-btn-icon-size: var(--wr-icon-size-md);
 
   color: var(--wr-btn-color);
   background: var(--wr-btn-bg);
@@ -180,7 +180,7 @@
     --wr-btn-padding-x: var(--wr-space-md);
     --wr-btn-font-size: var(--wr-control-font-size-sm);
     --wr-btn-line-height: var(--wr-control-line-height-sm);
-    --wr-btn-icon-size: 0.875rem; // 14px
+    --wr-btn-icon-size: var(--wr-icon-size-sm);
   }
 
   &--lg,
@@ -191,7 +191,7 @@
     --wr-btn-padding-x: var(--wr-space-xl);
     --wr-btn-font-size: var(--wr-control-font-size-lg);
     --wr-btn-line-height: var(--wr-control-line-height-lg);
-    --wr-btn-icon-size: 1.125rem; // 18px
+    --wr-btn-icon-size: var(--wr-icon-size-lg);
   }
 
   // Shape — `rounded` (default) inherits --wr-btn-radius from the base

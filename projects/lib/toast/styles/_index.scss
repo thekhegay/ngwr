@@ -237,9 +237,9 @@ $toast-colors: (
   // still lines up. A unitless one does not; see the hooks above.
   &__icon {
     flex: 0 0 auto;
-    width: 1.125rem;
-    height: 1.125rem;
-    margin-block-start: calc((var(--wr-toast-title-line-height) - 1.125rem) / 2);
+    width: var(--wr-icon-size-lg);
+    height: var(--wr-icon-size-lg);
+    margin-block-start: calc((var(--wr-toast-title-line-height) - var(--wr-icon-size-lg)) / 2);
     color: var(--wr-toast-accent);
 
     .wr-spinner {

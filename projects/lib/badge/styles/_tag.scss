@@ -39,7 +39,7 @@
   // The remove button reads the tag's own colour and radius, so it follows
   // every variant: contrast on a fill, ink on a tint, round in a pill. Its box
   // is the tag's content height, 22px less the border and the block padding.
-  --wr-tag-icon-size: 0.875rem;
+  --wr-tag-icon-size: var(--wr-icon-size-sm);
   --wr-tag-remove-size: 1rem;
   --wr-tag-remove-icon-size: 0.75rem;
   --wr-tag-remove-color: var(--wr-tag-color);
@@ -100,9 +100,9 @@
     // A floor only: the line and the density-scaled padding make the 30px, so
     // it stays under the 26.4px a compact density leaves.
     --wr-tag-min-height: 1.5rem;
-    --wr-tag-icon-size: 1.125rem;
+    --wr-tag-icon-size: var(--wr-icon-size-lg);
     --wr-tag-remove-size: 1.25rem;
-    --wr-tag-remove-icon-size: 1rem;
+    --wr-tag-remove-icon-size: var(--wr-icon-size-md);
 
     &.wr-tag--rounded,
     &:where([rounded]:not([rounded='false'])) {

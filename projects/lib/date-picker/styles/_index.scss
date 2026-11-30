@@ -336,8 +336,8 @@
     line-height: var(--wr-time-picker-step-line-height);
 
     svg {
-      width: 0.875rem;
-      height: 0.875rem;
+      width: var(--wr-icon-size-sm);
+      height: var(--wr-icon-size-sm);
     }
     border-radius: var(--wr-time-picker-step-radius);
     cursor: pointer;

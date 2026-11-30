@@ -162,8 +162,8 @@
   }
 
   &__icon {
-    inline-size: 1rem;
-    block-size: 1rem;
+    inline-size: var(--wr-icon-size-md);
+    block-size: var(--wr-icon-size-md);
     flex: 0 0 auto;
   }
 

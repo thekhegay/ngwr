@@ -215,8 +215,8 @@
 
   &__option-icon {
     flex: 0 0 auto;
-    width: 1rem;
-    height: 1rem;
+    width: var(--wr-icon-size-md);
+    height: var(--wr-icon-size-md);
     color: var(--wr-color-on-surface-muted);
     display: inline-flex;
     align-items: center;

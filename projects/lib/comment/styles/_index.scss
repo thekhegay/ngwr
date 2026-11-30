@@ -269,8 +269,8 @@
 
     .wr-icon__svg {
       display: block;
-      width: 1.125rem;
-      height: 1.125rem;
+      width: var(--wr-icon-size-lg);
+      height: var(--wr-icon-size-lg);
     }
 
     // The glyph points toward the inline end, so it turns with the direction.
