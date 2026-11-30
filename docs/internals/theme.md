@@ -141,7 +141,7 @@ because the first was a second brand colour nobody had and the other three were
 fills wearing the names of surfaces. What replaced them is a six-step gray ramp
 (`--wr-color-gray-1` … `-6`, faintest wash to body text) that each theme SETS
 rather than mirrors, plus the semantic role aliases that resolve through it
-(`--wr-color-{surface,on-surface,on-surface-muted,placeholder,hover,fill,fill-subtle,fill-strong}`
+(`--wr-color-{surface,on-surface,on-surface-soft,on-surface-muted,placeholder,hover,fill,fill-subtle,fill-strong}`
 and the border family `--wr-border-{subtle,base,strong}`).
 **Scrollbars are a bare thumb, opt-in, a mixin in `theme/styles/_scrollbar.scss`.**
 Loading the theme emits no scrollbar rule, only the tokens

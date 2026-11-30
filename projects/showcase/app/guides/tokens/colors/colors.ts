@@ -54,6 +54,7 @@ export default class TokensColorsPage {
     { name: '--wr-color-surface', use: 'Card, table and panel background, and the page by default' },
     { name: '--wr-color-canvas', use: 'Page background one step behind the surface, opt-in' },
     { name: '--wr-color-on-surface', use: 'Body text' },
+    { name: '--wr-color-on-surface-soft', use: 'Long-form prose, a step softer' },
     { name: '--wr-color-on-surface-muted', use: 'Secondary text' },
     { name: '--wr-color-placeholder', use: 'Placeholder text' },
     { name: '--wr-color-hover', use: 'Hover tint on rows and icon buttons' },

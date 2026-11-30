@@ -398,6 +398,9 @@ $ink-mix-more: (
   --wr-color-surface: var(--wr-color-white);
   --wr-color-on-surface: var(--wr-color-gray-6);
   --wr-color-on-surface-muted: var(--wr-color-gray-5);
+  // Running prose, a step softer than `on-surface`. The positional ramp has no
+  // step between its ink and its muted text, so this reads the fixed scale.
+  --wr-color-on-surface-soft: light-dark(var(--wr-color-gray-700), var(--wr-color-gray-300));
 
   // Placeholder text — its own role because placeholders are where the catalog
   // kept inventing strengths: four of them, down to `rgba(…, 0.7)` on
