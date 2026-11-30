@@ -226,7 +226,7 @@
       auto,
       8px 8px;
     box-shadow: inset 0 0 0 1px var(--wr-color-picker-inset-edge);
-    color: transparent; // background-image already set inline via [style.background]
+    // The template binds the picked colour as `color`, the top layer's `currentColor`.
   }
 
   // Chrome: preview tile + format tabs
