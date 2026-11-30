@@ -2,6 +2,8 @@
 @include theme.loaded('compare');
 
 .wr-compare {
+  --wr-compare-handle-shadow: var(--wr-shadow-sm);
+
   display: block;
   position: relative;
   user-select: none;
@@ -87,7 +89,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--wr-color-black) 20%, transparent);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--wr-color-backdrop) 20%, transparent);
   }
 
   &--horizontal &__divider {
@@ -117,7 +119,7 @@
     background: var(--wr-color-surface);
     color: var(--wr-color-on-surface);
     border-radius: 50%;
-    box-shadow: 0 2px 6px color-mix(in srgb, var(--wr-color-black) 25%, transparent);
+    box-shadow: var(--wr-compare-handle-shadow);
     pointer-events: none;
   }
 }

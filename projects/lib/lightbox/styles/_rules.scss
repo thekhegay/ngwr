@@ -128,7 +128,7 @@
   max-width: 95vw;
   max-height: 95dvh;
   padding: var(--wr-lightbox-viewer-padding);
-  animation: wr-lightbox-viewer-in 0.18s ease;
+  animation: wr-lightbox-viewer-in var(--wr-overlay-duration) var(--wr-overlay-ease);
   outline: none;
   // Own the swipe-down-to-dismiss gesture; no scroll/zoom to defer to.
   touch-action: none;
@@ -163,8 +163,8 @@
     color: rgb(255 255 255 / 90%);
     cursor: pointer;
     transition:
-      background 0.15s ease,
-      transform 0.15s ease;
+      background var(--wr-transition-base),
+      transform var(--wr-transition-base);
 
     @include theme.touch-target($positioned: true); // 36px -> 44px tap area on touch
 
@@ -204,8 +204,8 @@
     color: rgb(255 255 255 / 90%);
     cursor: pointer;
     transition:
-      background 0.15s ease,
-      transform 0.15s ease;
+      background var(--wr-transition-base),
+      transform var(--wr-transition-base);
 
     @include theme.touch-target($positioned: true);
 

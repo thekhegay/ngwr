@@ -25,8 +25,8 @@
   // The service puts it in the top layer (`popover="manual"`) ahead of the card's
   // overlay, which joins it later and so paints over it, and over a dialog that
   // holds the target. No z-index reaches the top layer; this one is for a browser
-  // without it, where it sits below CDK's `.cdk-overlay-container` (1000).
-  z-index: 999;
+  // without it, where it sits one below CDK's `.cdk-overlay-container`.
+  z-index: calc(var(--wr-z-overlay) - 1);
   // A popover host comes from the UA sheet centred, bordered, padded and filled.
   inset: auto;
   margin: 0;
@@ -64,6 +64,7 @@
   --wr-tour-popup-content-font-size: var(--wr-text-sm);
   --wr-tour-popup-content-line-height: var(--wr-leading-normal);
   --wr-tour-popup-actions-gap: var(--wr-space-sm);
+  --wr-tour-popup-shadow: var(--wr-shadow-overlay);
 
   display: block;
   max-width: 20rem;
@@ -72,7 +73,7 @@
   color: var(--wr-color-on-surface);
   border: 1px solid var(--wr-tour-popup-border);
   @include theme.smooth-br(var(--wr-tour-popup-radius));
-  box-shadow: 0 12px 24px color-mix(in srgb, var(--wr-color-backdrop) 24%, transparent);
+  box-shadow: var(--wr-tour-popup-shadow);
   font-family: var(--wr-tour-popup-font-family);
 
   &__progress {

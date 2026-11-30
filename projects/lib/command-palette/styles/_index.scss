@@ -28,7 +28,7 @@
   // it and paints a border, a background and a `Canvas` colour.
   position: fixed;
   inset: 0;
-  z-index: 1000;
+  z-index: var(--wr-z-overlay);
   box-sizing: border-box;
   width: 100%;
   height: 100%;

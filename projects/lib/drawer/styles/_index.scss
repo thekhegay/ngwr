@@ -105,21 +105,21 @@
   overflow: hidden;
 
   &--left {
-    animation: wr-drawer-slide-left 0.22s ease-out;
+    animation: wr-drawer-slide-left var(--wr-duration-slow) var(--wr-overlay-ease);
     // rtl-ok: physical `position`, the inner edge of a physically left-anchored panel
     border-right: 1px solid var(--wr-drawer-panel-border);
   }
   &--right {
-    animation: wr-drawer-slide-right 0.22s ease-out;
+    animation: wr-drawer-slide-right var(--wr-duration-slow) var(--wr-overlay-ease);
     // rtl-ok: physical `position`, the inner edge of a physically right-anchored panel
     border-left: 1px solid var(--wr-drawer-panel-border);
   }
   &--top {
-    animation: wr-drawer-slide-top 0.22s ease-out;
+    animation: wr-drawer-slide-top var(--wr-duration-slow) var(--wr-overlay-ease);
     border-bottom: 1px solid var(--wr-drawer-panel-border);
   }
   &--bottom {
-    animation: wr-drawer-slide-bottom 0.22s ease-out;
+    animation: wr-drawer-slide-bottom var(--wr-duration-slow) var(--wr-overlay-ease);
     border-top: 1px solid var(--wr-drawer-panel-border);
   }
 

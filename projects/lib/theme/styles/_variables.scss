@@ -159,7 +159,9 @@
   // Z-index scale
   //
   // Overlay panels inside the CDK container inherit its stacking; these
-  // are for the lib's own fixed-position chrome.
+  // are for the lib's own fixed-position chrome. `-float` is a floating page
+  // control: over sticky content, under every overlay.
+  --wr-z-float: 50;
   --wr-z-overlay: 1000;
   --wr-z-window: 1100;
   --wr-z-top: 9999;
@@ -182,7 +184,9 @@
   --wr-font-family-mono:
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
 
-  // Font size scale (1rem = 16px)
+  // Font size scale (1rem = 16px). `2xs` is for a count or a mark beside text,
+  // never for running text.
+  --wr-text-2xs: 0.625rem;
   --wr-text-xs: 0.75rem;
   --wr-text-sm: 0.875rem;
   --wr-text-base: 1rem;
@@ -205,6 +209,7 @@
   // Rem rather than unitless on purpose: at these sizes the leading is a
   // vertical-rhythm decision, not a ratio, and the ratio a unitless value would
   // need differs per step (1.33 at `xs`, 1.11 at `4xl`).
+  --wr-text-2xs-leading: 0.75rem;
   --wr-text-xs-leading: 1rem;
   --wr-text-sm-leading: 1.25rem;
   --wr-text-base-leading: 1.5rem;

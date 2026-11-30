@@ -41,12 +41,12 @@
   --wr-sidebar-meta-gap: 0.375rem;
   --wr-sidebar-subtitle-font-size: var(--wr-text-xs);
   --wr-sidebar-subtitle-line-height: var(--wr-text-xs-leading);
-  // 9px on a 12px line with 4px corners: a mark on the line under the title,
+  // 10px on a 12px line with 4px corners: a mark on the line under the title,
   // smaller than any text it sits beside. The count wears the same chip.
   --wr-sidebar-badge-padding-x: var(--wr-space-xs);
   --wr-sidebar-badge-radius: 0.25rem;
-  --wr-sidebar-badge-font-size: 0.5625rem;
-  --wr-sidebar-badge-line-height: 0.75rem;
+  --wr-sidebar-badge-font-size: var(--wr-text-2xs);
+  --wr-sidebar-badge-line-height: var(--wr-text-2xs-leading);
   --wr-sidebar-badge-font-weight: var(--wr-font-weight-semibold);
   // The current page: the tint under a level-1 row, its text and icon, and the
   // mark that points at it, which is the bar on the guide below level 1 and the

@@ -12,7 +12,7 @@
   // longer sits in (a landscape-only 0-vs-inset difference; the 1.5rem base
   // still holds it off the edge).
   inset-inline-end: calc(1.5rem + env(safe-area-inset-right));
-  z-index: 50;
+  z-index: var(--wr-z-float);
   opacity: 0;
   pointer-events: none;
   transform: translateY(0.5rem);
