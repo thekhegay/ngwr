@@ -777,7 +777,7 @@ describe('rebrand()', () => {
 
   it('re-includes the composed tokens on the element it lands on', () => {
     // The half a hand-written subtree override cannot do at all. `-ink`, `-soft`,
-    // `-soft-border`, `-soft-contrast` and `-active` are written in terms of
+    // `-soft-border` and `-active` are written in terms of
     // `var()`, and a custom property's references are substituted ON THE ELEMENT
     // THAT DECLARES IT — so declared at `:root` they inherit into a recoloured
     // subtree as the page's own literal, and an outlined button drew a pink

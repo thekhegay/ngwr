@@ -47,7 +47,6 @@ export default class TokensColorsPage {
     { name: '--wr-color-{intent}-soft-border', use: 'Border on a tinted fill' },
     { name: '--wr-color-{intent}-active', use: 'Pressed tinted fill' },
     { name: '--wr-color-{intent}-ink', use: 'The intent as text, on a surface or a tinted fill' },
-    { name: '--wr-color-{intent}-soft-contrast', use: 'Older text-on-tint token. Use -ink instead' },
   ];
 
   protected readonly neutralTokens: readonly Token[] = [

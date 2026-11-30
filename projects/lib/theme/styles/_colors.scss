@@ -281,12 +281,12 @@ $ink-mix-more: (
 /// They live in a mixin rather than straight in `:root` because a custom
 /// property's `var()` references are substituted at computed-value time ON THE
 /// ELEMENT THAT DECLARES IT, and what inherits down the tree is the substituted
-/// value. Declared once at `:root`, `--wr-color-surface: var(--wr-color-white)`
-/// computes to whatever `--wr-color-white` holds THERE, and re-declaring
-/// `--wr-color-white` further down the tree does nothing to it afterwards.
+/// value. Declared once at `:root`, `--wr-color-on-surface: var(--wr-color-gray-6)`
+/// computes to whatever `--wr-color-gray-6` holds THERE, and re-declaring
+/// `--wr-color-gray-6` further down the tree does nothing to it afterwards.
 ///
 /// The colour SCHEME is not what this is for, and it no longer needs it. What
-/// `:root` substitutes is the `light-dark(#ffffff, #0b1120)` itself — an
+/// `:root` substitutes is the `light-dark()` of the ramp step itself — an
 /// unregistered custom property carries the function unresolved — so the choice
 /// between its two arguments is made on the element that finally PAINTS with the
 /// token, against that element's own `color-scheme`. A `color-scheme: dark`
@@ -356,23 +356,6 @@ $ink-mix-more: (
   --wr-color-fill: var(--wr-color-gray-2);
   --wr-color-fill-strong: var(--wr-color-gray-3);
 
-  // De-emphasized text. Two NAMES and one value, which is the state v15 left
-  // them in and is recorded here rather than tidied away.
-  //
-  // They were a two-strength ramp over the muted ink — `-text-muted` an 0.95
-  // alpha measuring 4.81:1, `-text-faint` a weaker tier at 2.43:1 — and both
-  // now resolve to `--wr-color-gray-5`, the ramp step the neutral roles resolve
-  // to as well. The collapse is not a slip in either direction. The muted tier
-  // was already barely distinguishable from the flat role it wrapped, and the
-  // faint one had exactly three consumers, all of them FAILING: the OTP
-  // placeholder, the textarea resize grip and the avatar spinner, against
-  // 4.5:1 for placeholder text and 3:1 for an affordance and a status
-  // indicator. "Decorative by design" was true of the token and of none of the
-  // three, so the grip and the spinner moved to `-on-surface-muted` and the
-  // placeholder to `--wr-color-placeholder`.
-  --wr-color-text-muted: var(--wr-color-gray-5);
-  --wr-color-text-faint: var(--wr-color-gray-5);
-
   // Semantic role aliases over the gray ramp — the only names a component
   // should paint an intent-free surface, text or outline job with. They resolve
   // through `--wr-color-gray-*`, each of which is a `light-dark()`, so one
@@ -380,8 +363,8 @@ $ink-mix-more: (
   //
   // Why roles at all: the neutrals used to do double duty. `--wr-color-dark`
   // was both the `color="dark"` INTENT — a button variant, public API — and the
-  // default text colour, and `--wr-color-white` was both the surface and the
-  // page background. Reading `dark` in a component told you nothing about which
+  // default text colour, and a token named `white` was both the surface and
+  // the page background. Reading `dark` in a component told you nothing about which
   // job it was doing. v15 finished the split: the four neutral intents
   // (`secondary`, `light`, `medium`, `dark`) are gone, because the first was a
   // second brand colour nobody had and the other three were fills wearing the
@@ -395,7 +378,8 @@ $ink-mix-more: (
   // the old `rgba(…, 0.8)` — and v15 removed every `-rgb` channel list for it:
   // `light-dark()` takes colours, three bare numbers are not one, so a channel
   // list cannot follow the scheme.
-  --wr-color-surface: var(--wr-color-white);
+  //
+  // `--wr-color-surface` is not in this list: it is a base, declared on `:root`.
   --wr-color-on-surface: var(--wr-color-gray-6);
   --wr-color-on-surface-muted: var(--wr-color-gray-5);
   // Running prose, a step softer than `on-surface`. The positional ramp has no
@@ -412,7 +396,7 @@ $ink-mix-more: (
   // 8.30 under `prefers-contrast: more`, where the muted base is what deepens).
   // No softer tier fits under it: 4.5:1 needs 0.93 alpha on white and 0.98 on
   // the readonly fill. The price is that an empty READONLY `[wrInput]` paints its
-  // placeholder in the colour a readonly value takes; `-text-muted` would keep
+  // placeholder in the colour a readonly value takes; a softer tier would keep
   // them apart and fails there at 4.29. Written as the role rather than a
   // literal, so both schemes and high contrast follow it on their own, and never
   // mixed toward `transparent` — an alpha over the muted role is the defect this
@@ -435,14 +419,12 @@ $ink-mix-more: (
   // Soft trio per intent — tokenizes the ad-hoc translucent fills components
   // hand-rolled at ~8 different alphas, so each alpha lives in ONE place.
   // `-soft` is the canonical low-alpha fill, `-soft-border` the matching
-  // hairline, and `-soft-contrast` the readable same-hue text on it (deep in
-  // light, light in dark — follows `--wr-color-gray-6`). Each is a mix toward
+  // hairline and `-active` the pressed fill. Each is a mix toward
   // `transparent`, so it lands correctly over any background and carries the
-  // intent's `light-dark()` with it.
+  // intent's `light-dark()` with it. Text on the tint reads `-ink`, below.
   @each $name in (primary, success, warning, danger, info) {
     --wr-color-#{$name}-soft: color-mix(in srgb, var(--wr-color-#{$name}) 12%, transparent);
     --wr-color-#{$name}-soft-border: color-mix(in srgb, var(--wr-color-#{$name}) 30%, transparent);
-    --wr-color-#{$name}-soft-contrast: color-mix(in srgb, var(--wr-color-#{$name}) 62%, var(--wr-color-gray-6));
     --wr-color-#{$name}-active: color-mix(in srgb, var(--wr-color-#{$name}) 20%, transparent);
   }
 
@@ -459,9 +441,8 @@ $ink-mix-more: (
   // its bases are lighter for a dark canvas and that happens to be the
   // accessible direction.
   //
-  // Same recipe as `-soft-contrast`: mixing toward `--wr-color-gray-6` darkens in
-  // light and lightens in dark from ONE declaration, because that token itself
-  // flips. The share is per intent rather than uniform — warning has to travel
+  // Mixing toward `--wr-color-gray-6` darkens in light and lightens in dark
+  // from ONE declaration, because that token itself flips. The share is per intent rather than uniform — warning has to travel
   // furthest (a yellow readable on white is not yellow), and forcing every
   // intent to warning's share would drag primary to near-navy for no reason.
   // Each is the measured minimum that clears 4.5:1 in BOTH themes on the surface
@@ -528,7 +509,7 @@ $ink-mix-more: (
 /// - `-dark`, `-darker`, `-light` and `-lighter` are `color.adjust()` — Sass
 ///   arithmetic, resolved when the stylesheet is COMPILED. No runtime value can
 ///   feed them, so a pink subtree kept a blue `:hover`, which is `-dark`.
-/// - `-soft`, `-soft-border`, `-soft-contrast`, `-active` and `-ink` are written
+/// - `-soft`, `-soft-border`, `-active` and `-ink` are written
 ///   in terms of `var()`, which is the mechanism that lets them re-derive — but
 ///   a custom property's references are substituted ON THE ELEMENT THAT DECLARES
 ///   IT, and these are declared at `:root`. What inherits into the subtree is
@@ -615,12 +596,12 @@ $ink-mix-more: (
   // nothing else.
   color-scheme: light dark;
 
-  // The canvas. Named for its LIGHT value, which is history rather than a
-  // description: in dark it is the deep canvas, deeper than slate-900 so an
-  // elevated surface in slate-800 reads as a real layer rather than vanishing
-  // into the background. Paint with `--wr-color-surface`, the role over it; a
-  // colour that has to stay white in both schemes is a literal, never this.
-  --wr-color-white: light-dark(#ffffff, #0b1120);
+  // What a card, a table and a panel paint, and the page by default. In dark it
+  // is deeper than slate-900, so an elevated surface in slate-800 reads as a
+  // real layer rather than vanishing into the background. A colour that has to
+  // stay white in both schemes is a literal, never this. A base, so it sits here
+  // and not in `derived()`: a subtree rebrand leaves an app's own surface alone.
+  --wr-color-surface: light-dark(#ffffff, #0b1120);
 
   // The page background, one step behind `--wr-color-surface`, so a card or a
   // table on it reads as raised. Nothing paints with it until an app opts in
