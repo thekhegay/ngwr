@@ -65,13 +65,30 @@
   --wr-sidebar-guide: var(--wr-border-base);
   --wr-sidebar-guide-width: 1px;
   --wr-sidebar-guide-gap: var(--wr-space-sm);
+  --wr-sidebar-color: var(--wr-color-on-surface);
+  --wr-sidebar-row-color: var(--wr-color-on-surface);
+  --wr-sidebar-row-hover-bg: var(--wr-color-hover);
+  --wr-sidebar-badge-hover-bg: var(--wr-color-fill-strong);
+  --wr-sidebar-row-active-badge-bg: var(--wr-color-surface);
+  --wr-sidebar-row-ancestor-icon: var(--wr-color-on-surface);
+  --wr-sidebar-row-disabled-color: var(--wr-color-on-surface-muted);
+  --wr-sidebar-icon-color: var(--wr-color-on-surface-muted);
+  --wr-sidebar-subtitle-color: var(--wr-color-on-surface-muted);
+  --wr-sidebar-badge-bg: var(--wr-color-fill);
+  --wr-sidebar-badge-color: var(--wr-color-on-surface-muted);
+  --wr-sidebar-badge-primary-bg: var(--wr-color-primary-soft);
+  --wr-sidebar-badge-primary-color: var(--wr-color-primary-ink);
+  --wr-sidebar-badge-danger-bg: var(--wr-color-danger-soft);
+  --wr-sidebar-badge-danger-color: var(--wr-color-danger-ink);
+  --wr-sidebar-toggle-hover-bg: var(--wr-color-fill-strong);
+  --wr-sidebar-toggle-hover-color: var(--wr-color-on-surface);
 
   // A column, so the footer slot can sit at the end of a host taller than its rows.
   display: flex;
   flex-direction: column;
   padding: var(--wr-sidebar-padding);
   font-family: var(--wr-sidebar-font-family);
-  color: var(--wr-color-on-surface);
+  color: var(--wr-sidebar-color);
 
   // A grey current row, for a shell that keeps its primary for the page's own
   // actions. One step above the hover fill, so the current row and a hovered
@@ -176,7 +193,7 @@
     border: 0;
     border-radius: var(--wr-sidebar-row-radius);
     background: transparent;
-    color: var(--wr-color-on-surface);
+    color: var(--wr-sidebar-row-color);
     // A `<button>` inherits no type: the UA's 13.33px and `line-height: normal`
     // made a group row shorter than the link beside it.
     font: inherit;
@@ -192,11 +209,11 @@
 
     // Links and buttons only: a disabled row is a span and does nothing.
     &:where(a, button):hover {
-      background: var(--wr-color-hover);
+      background: var(--wr-sidebar-row-hover-bg);
 
       .wr-sidebar__badge--neutral,
       .wr-sidebar__count {
-        background: var(--wr-color-fill-strong);
+        background: var(--wr-sidebar-badge-hover-bg);
       }
     }
 
@@ -227,7 +244,7 @@
 
       .wr-sidebar__badge,
       .wr-sidebar__count {
-        background: var(--wr-color-surface);
+        background: var(--wr-sidebar-row-active-badge-bg);
       }
     }
 
@@ -235,16 +252,16 @@
     &--holds-active {
       .wr-sidebar__icon,
       .wr-sidebar__chevron {
-        color: var(--wr-color-on-surface);
+        color: var(--wr-sidebar-row-ancestor-icon);
       }
 
       & + .wr-sidebar__toggle {
-        color: var(--wr-color-on-surface);
+        color: var(--wr-sidebar-row-ancestor-icon);
       }
     }
 
     &--disabled {
-      color: var(--wr-color-on-surface-muted);
+      color: var(--wr-sidebar-row-disabled-color);
       cursor: default;
     }
   }
@@ -271,7 +288,7 @@
     grid-area: 1 / 1;
     align-self: center;
     margin-inline-end: var(--wr-sidebar-icon-gap);
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-sidebar-icon-color);
     transition: color var(--wr-transition-base);
   }
 
@@ -300,7 +317,7 @@
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-sidebar-subtitle-color);
     font-size: var(--wr-sidebar-subtitle-font-size);
     font-weight: var(--wr-font-weight-regular);
     line-height: var(--wr-sidebar-subtitle-line-height);
@@ -320,8 +337,8 @@
     flex: none;
     padding: 0 var(--wr-sidebar-badge-padding-x);
     border-radius: var(--wr-sidebar-badge-radius);
-    background: var(--wr-color-fill);
-    color: var(--wr-color-on-surface-muted);
+    background: var(--wr-sidebar-badge-bg);
+    color: var(--wr-sidebar-badge-color);
     font-size: var(--wr-sidebar-badge-font-size);
     font-weight: var(--wr-sidebar-badge-font-weight);
     line-height: var(--wr-sidebar-badge-line-height);
@@ -339,13 +356,13 @@
   // repeats it, the same decision `wr-tag` and `wr-badge` make.
   &__badge {
     &--primary {
-      background: var(--wr-color-primary-soft);
-      color: var(--wr-color-primary-ink);
+      background: var(--wr-sidebar-badge-primary-bg);
+      color: var(--wr-sidebar-badge-primary-color);
     }
 
     &--danger {
-      background: var(--wr-color-danger-soft);
-      color: var(--wr-color-danger-ink);
+      background: var(--wr-sidebar-badge-danger-bg);
+      color: var(--wr-sidebar-badge-danger-color);
     }
   }
 
@@ -413,8 +430,8 @@
       color var(--wr-transition-base);
 
     &:hover {
-      background: var(--wr-color-fill-strong);
-      color: var(--wr-color-on-surface);
+      background: var(--wr-sidebar-toggle-hover-bg);
+      color: var(--wr-sidebar-toggle-hover-color);
     }
 
     .wr-sidebar__chevron {

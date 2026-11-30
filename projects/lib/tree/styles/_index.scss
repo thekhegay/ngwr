@@ -28,6 +28,10 @@
   --wr-tree-drop-color: var(--wr-color-primary);
   --wr-tree-sticky-bg: var(--wr-color-surface);
   --wr-tree-sticky-border: var(--wr-border-base);
+  --wr-tree-row-selected-bg: var(--wr-color-primary-soft);
+  --wr-tree-row-selected-color: var(--wr-color-primary-ink);
+  --wr-tree-toggle-color: var(--wr-color-on-surface-muted);
+  --wr-tree-toggle-hover-color: var(--wr-color-primary);
 }
 
 .wr-tree {
@@ -63,11 +67,23 @@
   --wr-tree-chip-font-size: var(--wr-text-sm);
   --wr-tree-chip-line-height: var(--wr-leading-snug);
   --wr-tree-clear-radius: var(--wr-border-radius-pill);
+  --wr-tree-color: var(--wr-color-on-surface);
+  --wr-tree-trigger-border-focus: var(--wr-color-primary);
+  --wr-tree-placeholder: var(--wr-color-placeholder);
+  --wr-tree-chevron-color: var(--wr-color-on-surface-muted);
+  --wr-tree-clear-color: var(--wr-color-on-surface-muted);
+  --wr-tree-clear-hover-bg: color-mix(in srgb, var(--wr-color-on-surface) 6%, transparent);
+  --wr-tree-clear-hover-color: var(--wr-color-on-surface);
+  --wr-tree-chip-bg: var(--wr-color-primary-soft);
+  --wr-tree-chip-color: var(--wr-color-primary-ink);
+  --wr-tree-chip-remove-hover-bg: var(--wr-color-primary-active);
+  --wr-tree-chip-more-bg: color-mix(in srgb, var(--wr-color-on-surface) 8%, transparent);
+  --wr-tree-chip-more-color: color-mix(in srgb, var(--wr-color-on-surface) 70%, transparent);
 
   display: block;
   font-family: var(--wr-tree-font-family);
   font-size: var(--wr-tree-font-size);
-  color: var(--wr-color-on-surface);
+  color: var(--wr-tree-color);
 
   &__list {
     list-style: none;
@@ -101,10 +117,10 @@
     // `selectionMode="multiple"` any number of rows were marked by a 1.17:1
     // wash and nothing else. The weight is what a reader without hue has.
     &--selected {
-      background: var(--wr-color-primary-soft);
+      background: var(--wr-tree-row-selected-bg);
       font-weight: var(--wr-tree-row-selected-font-weight);
       // Text on the `-soft` tint: `-ink`. Bare measured 4.19:1 light / 3.63:1 dark.
-      color: var(--wr-color-primary-ink);
+      color: var(--wr-tree-row-selected-color);
     }
 
     // Cascade: the box says it, so a checked row keeps its plain face. `:where`
@@ -165,7 +181,7 @@
     // another row. The bar is what separates them, and it is a shape rather
     // than a colour so a selected row (also a tint) stays distinct too.
     &--active {
-      background: var(--wr-color-hover);
+      background: var(--wr-tree-row-hover-bg);
 
       @include theme.cursor-bar;
     }
@@ -195,7 +211,7 @@
     }
 
     &--active {
-      background: var(--wr-color-hover);
+      background: var(--wr-tree-row-hover-bg);
     }
   }
 
@@ -291,9 +307,9 @@
     user-select: none;
 
     &--selected {
-      background-image: linear-gradient(var(--wr-color-primary-soft), var(--wr-color-primary-soft));
+      background-image: linear-gradient(var(--wr-tree-row-selected-bg), var(--wr-tree-row-selected-bg));
       font-weight: var(--wr-tree-row-selected-font-weight);
-      color: var(--wr-color-primary-ink);
+      color: var(--wr-tree-row-selected-color);
     }
 
     &:hover {
@@ -327,13 +343,13 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-tree-toggle-color);
     cursor: pointer;
     border-radius: var(--wr-tree-toggle-radius);
     transition: transform var(--wr-transition-base);
 
     &:hover:not(:disabled) {
-      color: var(--wr-color-primary);
+      color: var(--wr-tree-toggle-hover-color);
     }
 
     &--leaf {
@@ -484,7 +500,7 @@
     transition: border-color var(--wr-transition-base);
 
     &:focus-visible {
-      border-color: var(--wr-color-primary);
+      border-color: var(--wr-tree-trigger-border-focus);
       @include theme.focus-ring;
     }
 
@@ -494,7 +510,7 @@
   }
 
   &--open &__trigger {
-    border-color: var(--wr-color-primary);
+    border-color: var(--wr-tree-trigger-border-focus);
     box-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-focus-field-halo);
   }
 
@@ -507,12 +523,12 @@
   }
 
   &__placeholder {
-    color: var(--wr-color-placeholder);
+    color: var(--wr-tree-placeholder);
   }
 
   &__chevron {
     flex: 0 0 auto;
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-tree-chevron-color);
     transition: transform var(--wr-transition-base);
   }
 
@@ -527,15 +543,15 @@
     width: 1.125rem;
     height: 1.125rem;
     border-radius: var(--wr-tree-clear-radius);
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-tree-clear-color);
     cursor: pointer;
     transition:
       background var(--wr-transition-short),
       color var(--wr-transition-short);
 
     &:hover {
-      background: color-mix(in srgb, var(--wr-color-on-surface) 6%, transparent);
-      color: var(--wr-color-on-surface);
+      background: var(--wr-tree-clear-hover-bg);
+      color: var(--wr-tree-clear-hover-color);
     }
   }
 
@@ -574,9 +590,9 @@
     // trigger's own corner instead of deciding one for itself — and an override
     // of `--wr-tree-trigger-radius` carries the chips with it.
     border-radius: var(--wr-tree-trigger-radius);
-    background: var(--wr-color-primary-soft);
+    background: var(--wr-tree-chip-bg);
     // The chip wraps a label, so this paints text on the chip's own tint.
-    color: var(--wr-color-primary-ink);
+    color: var(--wr-tree-chip-color);
     font-size: var(--wr-tree-chip-font-size);
     line-height: var(--wr-tree-chip-line-height);
     user-select: none;
@@ -604,13 +620,13 @@
     transition: background var(--wr-transition-short);
 
     &:hover {
-      background: var(--wr-color-primary-active);
+      background: var(--wr-tree-chip-remove-hover-bg);
     }
   }
 
   &__chip--more {
-    background: color-mix(in srgb, var(--wr-color-on-surface) 8%, transparent);
-    color: color-mix(in srgb, var(--wr-color-on-surface) 70%, transparent);
+    background: var(--wr-tree-chip-more-bg);
+    color: var(--wr-tree-chip-more-color);
   }
 }
 
@@ -625,8 +641,9 @@
   --wr-tree-panel-radius: var(--wr-border-radius-base);
   --wr-tree-panel-shadow: var(--wr-shadow-overlay);
   --wr-tree-panel-padding: var(--wr-space-sm);
+  --wr-tree-panel-bg: var(--wr-color-surface);
 
-  background: var(--wr-color-surface);
+  background: var(--wr-tree-panel-bg);
   border: 1px solid var(--wr-tree-panel-border);
   border-radius: var(--wr-tree-panel-radius);
   box-shadow: var(--wr-tree-panel-shadow);

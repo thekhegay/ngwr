@@ -60,11 +60,12 @@
   // inline sides, and below a timed chip so back-to-back events do not merge.
   --wr-event-calendar-chip-inset: 0.125rem;
   --wr-event-calendar-gap: var(--wr-space-md);
+  --wr-event-calendar-color: var(--wr-color-on-surface);
 
   display: flex;
   flex-direction: column;
   gap: var(--wr-event-calendar-gap);
-  color: var(--wr-color-on-surface);
+  color: var(--wr-event-calendar-color);
 
   &__header {
     --wr-event-calendar-header-row-gap: var(--wr-space-sm);
@@ -155,47 +156,51 @@
     --wr-event-calendar-colhead-padding: var(--wr-space-sm);
     --wr-event-calendar-colhead-font-size: var(--wr-text-xs);
     --wr-event-calendar-colhead-font-weight: var(--wr-font-weight-medium);
+    --wr-event-calendar-colhead-color: var(--wr-color-on-surface-muted);
 
     position: relative;
     padding: var(--wr-event-calendar-colhead-padding);
     font-size: var(--wr-event-calendar-colhead-font-size);
     font-weight: var(--wr-event-calendar-colhead-font-weight);
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-event-calendar-colhead-color);
     text-align: center;
     background: var(--wr-event-calendar-fill);
   }
 
   &__colhead {
     --wr-event-calendar-colhead-gap: var(--wr-space-xs);
+    --wr-event-calendar-colhead-today-color: var(--wr-color-primary-ink);
 
     display: flex;
     flex-direction: column;
     gap: var(--wr-event-calendar-colhead-gap);
 
     &--today {
-      color: var(--wr-color-primary-ink);
+      color: var(--wr-event-calendar-colhead-today-color);
     }
 
     &-day {
       --wr-event-calendar-colhead-day-font-size: var(--wr-text-base);
       --wr-event-calendar-colhead-day-font-weight: var(--wr-font-weight-semibold);
+      --wr-event-calendar-colhead-day-color: var(--wr-color-on-surface);
 
       font-size: var(--wr-event-calendar-colhead-day-font-size);
       font-weight: var(--wr-event-calendar-colhead-day-font-weight);
-      color: var(--wr-color-on-surface);
+      color: var(--wr-event-calendar-colhead-day-color);
     }
   }
 
   &__gutter {
     --wr-event-calendar-gutter-padding-x: var(--wr-space-sm);
     --wr-event-calendar-gutter-font-size: var(--wr-text-xs);
+    --wr-event-calendar-gutter-color: var(--wr-color-on-surface-muted);
 
     padding: 0 var(--wr-event-calendar-gutter-padding-x);
     font-size: var(--wr-event-calendar-gutter-font-size);
     // One line box exactly one em tall, so the nudge below centres the label on
     // its line and the label can never make a slot row taller than the slot.
     line-height: 1;
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-event-calendar-gutter-color);
     text-align: end;
     white-space: nowrap;
     // Nudged up so the label reads as the line it labels, not the band below it.
@@ -261,13 +266,13 @@
       background: var(--wr-event-calendar-fill);
 
       .wr-event-calendar__daynum {
-        color: var(--wr-color-on-surface-muted);
+        color: var(--wr-event-calendar-daynum-muted-color);
       }
     }
 
     &--today .wr-event-calendar__daynum {
-      color: var(--wr-color-primary-contrast);
-      background: var(--wr-color-primary);
+      color: var(--wr-event-calendar-daynum-today-color);
+      background: var(--wr-event-calendar-daynum-today-bg);
     }
 
     &--allday {
@@ -370,6 +375,9 @@
   &__daynum {
     --wr-event-calendar-daynum-font-size: var(--wr-text-sm);
     --wr-event-calendar-daynum-radius: var(--wr-border-radius-pill);
+    --wr-event-calendar-daynum-muted-color: var(--wr-color-on-surface-muted);
+    --wr-event-calendar-daynum-today-color: var(--wr-color-primary-contrast);
+    --wr-event-calendar-daynum-today-bg: var(--wr-color-primary);
 
     display: inline-flex;
     align-items: center;
@@ -388,6 +396,7 @@
     // The `--band` padding; `--time` re-declares both below.
     --wr-event-calendar-chip-padding-y: 0;
     --wr-event-calendar-chip-padding-x: var(--wr-space-sm);
+    --wr-event-calendar-chip-color: var(--wr-color-on-surface);
 
     position: absolute;
     z-index: 1;
@@ -398,7 +407,7 @@
     font: inherit;
     font-size: var(--wr-event-calendar-chip-font-size);
     line-height: 1.2;
-    color: var(--wr-color-on-surface);
+    color: var(--wr-event-calendar-chip-color);
     text-align: start;
     white-space: nowrap;
     cursor: inherit;
@@ -491,6 +500,11 @@
 
     &-time {
       --wr-event-calendar-chip-time-font-weight: var(--wr-font-weight-medium);
+      --wr-event-calendar-chip-time-color: color-mix(
+        in srgb,
+        var(--wr-color-on-surface-muted) 85%,
+        var(--wr-color-on-surface)
+      );
 
       font-weight: var(--wr-event-calendar-chip-time-font-weight);
       // `--time` turns wrapping back on for the sake of the title; the clock
@@ -506,7 +520,7 @@
       // declaration darkens on a light tint and lightens on a dark one. 85% is
       // the most muted share that still reaches 5.0:1 on the deepest tint the
       // demos paint (5.08 on #d1ead1); dark was already clear and only gains.
-      color: color-mix(in srgb, var(--wr-color-on-surface-muted) 85%, var(--wr-color-on-surface));
+      color: var(--wr-event-calendar-chip-time-color);
     }
 
     &-title {
@@ -543,6 +557,8 @@
     --wr-event-calendar-more-padding-x: var(--wr-space-sm);
     --wr-event-calendar-more-font-size: var(--wr-text-xs);
     --wr-event-calendar-more-radius: var(--wr-border-radius-sm);
+    --wr-event-calendar-more-color: var(--wr-color-on-surface-muted);
+    --wr-event-calendar-more-hover-color: var(--wr-color-on-surface);
 
     display: block;
     width: fit-content;
@@ -555,14 +571,14 @@
     padding: 0 var(--wr-event-calendar-more-padding-x);
     font: inherit;
     font-size: var(--wr-event-calendar-more-font-size);
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-event-calendar-more-color);
     cursor: pointer;
     background: none;
     border: 0;
     border-radius: var(--wr-event-calendar-more-radius);
 
     &:hover {
-      color: var(--wr-color-on-surface);
+      color: var(--wr-event-calendar-more-hover-color);
       text-decoration: underline;
     }
   }
