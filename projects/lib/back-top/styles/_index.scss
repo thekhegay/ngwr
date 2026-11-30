@@ -2,6 +2,8 @@
 @include theme.loaded('back-top');
 
 .wr-back-top {
+  --wr-back-top-z-index: var(--wr-z-float);
+
   position: fixed;
   // Safe-area: lift the floating button clear of the home indicator / rounded
   // corner on mobile. env() is 0 without insets, so desktop stays 1.5rem.
@@ -12,7 +14,7 @@
   // longer sits in (a landscape-only 0-vs-inset difference; the 1.5rem base
   // still holds it off the edge).
   inset-inline-end: calc(1.5rem + env(safe-area-inset-right));
-  z-index: var(--wr-z-float);
+  z-index: var(--wr-back-top-z-index);
   opacity: 0;
   pointer-events: none;
   transform: translateY(0.5rem);

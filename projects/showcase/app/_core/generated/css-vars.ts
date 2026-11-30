@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 1995 hook(s) across 117 page(s). A property is here only when the
+ * 2001 hook(s) across 118 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 75 declaration(s) are one component setting
@@ -758,6 +758,12 @@ export const CSS_VARS = {
       { name: "--wr-avatar-ring", default: "var(--wr-border-strong)", scope: ".wr-avatar", overrides: 1 },
     ],
   },
+  "reference/components/back-top": {
+    subpath: "ngwr/back-top",
+    vars: [
+      { name: "--wr-back-top-z-index", default: "var(--wr-z-float)", scope: ".wr-back-top" },
+    ],
+  },
   "reference/components/badge": {
     subpath: "ngwr/badge",
     vars: [
@@ -844,6 +850,7 @@ export const CSS_VARS = {
       { name: "--wr-btn-gap", default: "var(--wr-space-sm)", scope: ".wr-btn", overrides: 2 },
       { name: "--wr-btn-ghost-bg-active", default: "var(--wr-color-fill-strong)", scope: ".wr-btn--ghost", base: false, overrides: 1 },
       { name: "--wr-btn-ghost-bg-hover", default: "var(--wr-color-hover)", scope: ".wr-btn--ghost", base: false, overrides: 1 },
+      { name: "--wr-btn-group-divider", default: "color-mix(in srgb, var(--wr-color-backdrop) 20%, transparent)", scope: ".wr-btn-group" },
       { name: "--wr-btn-icon-size", default: "1rem", scope: ".wr-btn", overrides: 2 },
       { name: "--wr-btn-line-height", default: "var(--wr-control-line-height-md)", scope: ".wr-btn", overrides: 2 },
       { name: "--wr-btn-padding-x", default: "var(--wr-space-lg)", scope: ".wr-btn", overrides: 2 },
@@ -1006,6 +1013,7 @@ export const CSS_VARS = {
       { name: "--wr-color-picker-gap", default: "var(--wr-space-sm)", scope: ".wr-color-picker", overrides: 1 },
       { name: "--wr-color-picker-hue", default: "hsl(0, 100%, 50%)", scope: ".wr-color-picker", host: true },
       { name: "--wr-color-picker-inputs-gap", default: "var(--wr-space-xs)", scope: ".wr-color-picker__inputs" },
+      { name: "--wr-color-picker-inset-edge", default: "color-mix(in srgb, var(--wr-color-backdrop) 6%, transparent)", scope: ".wr-color-picker" },
       { name: "--wr-color-picker-padding", default: "var(--wr-space-md)", scope: ".wr-color-picker", overrides: 2 },
       { name: "--wr-color-picker-radius", default: "var(--wr-border-radius-base)", scope: ".wr-color-picker" },
       { name: "--wr-color-picker-shadow", default: "var(--wr-shadow-overlay)", scope: ".wr-color-picker" },
@@ -1014,6 +1022,7 @@ export const CSS_VARS = {
       { name: "--wr-color-picker-swatch-radius", default: "var(--wr-border-radius-sm)", scope: ".wr-color-picker__swatch" },
       { name: "--wr-color-picker-swatches-gap", default: "var(--wr-space-xs)", scope: ".wr-color-picker__swatches" },
       { name: "--wr-color-picker-tabs-font-size", default: "var(--wr-text-xs)", scope: ".wr-color-picker__tabs" },
+      { name: "--wr-color-picker-thumb-shadow", default: "0 0 0 1px color-mix(in srgb, var(--wr-color-backdrop) 30%, transparent), 0 1px 2px color-mix(in srgb, var(--wr-color-backdrop) 25%, transparent)", scope: ".wr-color-picker" },
       { name: "--wr-color-picker-thumb-size", default: "0.875rem", scope: ".wr-color-picker", overrides: 1 },
       { name: "--wr-color-picker-width", default: "17rem", scope: ".wr-color-picker", overrides: 2 },
       { name: "--wr-preview-size", default: "1.75rem", scope: ".wr-color-picker__preview" },
@@ -1105,6 +1114,7 @@ export const CSS_VARS = {
   "reference/components/compare": {
     subpath: "ngwr/compare",
     vars: [
+      { name: "--wr-compare-divider-edge", default: "color-mix(in srgb, var(--wr-color-backdrop) 20%, transparent)", scope: ".wr-compare" },
       { name: "--wr-compare-handle-shadow", default: "var(--wr-shadow-sm)", scope: ".wr-compare" },
     ],
   },
@@ -1545,6 +1555,7 @@ export const CSS_VARS = {
       { name: "--wr-image-cropper-empty-padding", default: "var(--wr-space-xl)", scope: ".wr-image-cropper__empty" },
       { name: "--wr-image-cropper-empty-radius", default: "var(--wr-border-radius-base)", scope: ".wr-image-cropper__empty" },
       { name: "--wr-image-cropper-font-family", default: "var(--wr-font-family-base)", scope: ".wr-image-cropper" },
+      { name: "--wr-image-cropper-handle-edge", default: "color-mix(in srgb, var(--wr-color-backdrop) 15%, transparent)", scope: ".wr-image-cropper" },
     ],
   },
   "reference/components/input": {
