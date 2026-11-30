@@ -377,6 +377,8 @@
 }
 
 .wr-btn-group {
+  --wr-btn-group-divider: color-mix(in srgb, var(--wr-color-backdrop) 20%, transparent);
+
   display: inline-flex;
   vertical-align: middle;
 
@@ -414,10 +416,10 @@
       // rtl-ok: `box-shadow` offsets are physical by spec, with no logical form,
       // so the inline-end edge is spelled once per direction. `:dir()` reads the
       // element's own direction, so no ancestor selector is involved.
-      box-shadow: inset -1px 0 0 color-mix(in srgb, var(--wr-color-backdrop) 20%, transparent);
+      box-shadow: inset -1px 0 0 var(--wr-btn-group-divider);
 
       &:dir(rtl) {
-        box-shadow: inset 1px 0 0 color-mix(in srgb, var(--wr-color-backdrop) 20%, transparent);
+        box-shadow: inset 1px 0 0 var(--wr-btn-group-divider);
       }
 
       // After the `:dir(rtl)` rule, which it ties on specificity.

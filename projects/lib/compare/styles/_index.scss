@@ -3,6 +3,7 @@
 
 .wr-compare {
   --wr-compare-handle-shadow: var(--wr-shadow-sm);
+  --wr-compare-divider-edge: color-mix(in srgb, var(--wr-color-backdrop) 20%, transparent);
 
   display: block;
   position: relative;
@@ -89,7 +90,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--wr-color-backdrop) 20%, transparent);
+    box-shadow: 0 0 0 1px var(--wr-compare-divider-edge);
   }
 
   &--horizontal &__divider {
