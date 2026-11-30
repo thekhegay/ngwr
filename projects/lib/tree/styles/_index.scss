@@ -530,8 +530,8 @@
     color: var(--wr-color-on-surface-muted);
     cursor: pointer;
     transition:
-      background 0.12s ease,
-      color 0.12s ease;
+      background var(--wr-transition-short),
+      color var(--wr-transition-short);
 
     &:hover {
       background: color-mix(in srgb, var(--wr-color-on-surface) 6%, transparent);
@@ -601,7 +601,7 @@
     // whole declaration.
     border-radius: max(0px, calc(var(--wr-tree-trigger-radius) - 2px));
     cursor: pointer;
-    transition: background 0.12s ease;
+    transition: background var(--wr-transition-short);
 
     &:hover {
       background: var(--wr-color-primary-active);

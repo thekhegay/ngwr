@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 1989 hook(s) across 116 page(s). A property is here only when the
+ * 1995 hook(s) across 117 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 75 declaration(s) are one component setting
@@ -996,6 +996,7 @@ export const CSS_VARS = {
       { name: "--wr-color-picker-field-font-family", default: "var(--wr-font-family-mono, monospace)", scope: ".wr-color-picker__field" },
       { name: "--wr-color-picker-field-font-size", default: "var(--wr-text-xs)", scope: ".wr-color-picker__field", overrides: 1 },
       { name: "--wr-color-picker-field-gap", default: "var(--wr-space-xs)", scope: ".wr-color-picker__field" },
+      { name: "--wr-color-picker-field-label-font-size", default: "var(--wr-text-2xs)", scope: ".wr-color-picker__field-label" },
       { name: "--wr-color-picker-field-label-font-weight", default: "var(--wr-font-weight-semibold)", scope: ".wr-color-picker__field-label" },
       { name: "--wr-color-picker-field-line-height", default: "var(--wr-text-xs-leading)", scope: ".wr-color-picker__field" },
       { name: "--wr-color-picker-field-padding-x", default: "var(--wr-space-sm)", scope: ".wr-color-picker__field" },
@@ -1099,6 +1100,12 @@ export const CSS_VARS = {
       { name: "--wr-comment-replies-margin-top", default: "var(--wr-space-lg)", scope: ".wr-comment" },
       { name: "--wr-comment-time-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-comment" },
       { name: "--wr-comment-time-font-size", default: "var(--wr-text-xs)", scope: ".wr-comment" },
+    ],
+  },
+  "reference/components/compare": {
+    subpath: "ngwr/compare",
+    vars: [
+      { name: "--wr-compare-handle-shadow", default: "var(--wr-shadow-sm)", scope: ".wr-compare" },
     ],
   },
   "reference/components/context-menu": {
@@ -1380,6 +1387,7 @@ export const CSS_VARS = {
       { name: "--wr-empty-description-font-size", default: "var(--wr-text-sm)", scope: ".wr-empty" },
       { name: "--wr-empty-gap", default: "var(--wr-space-sm)", scope: ".wr-empty" },
       { name: "--wr-empty-icon-margin-bottom", default: "var(--wr-space-xs)", scope: ".wr-empty" },
+      { name: "--wr-empty-icon-size", default: "2.5rem", scope: ".wr-empty" },
       { name: "--wr-empty-padding-x", default: "var(--wr-space-lg)", scope: ".wr-empty" },
       { name: "--wr-empty-padding-y", default: "var(--wr-space-xl)", scope: ".wr-empty" },
       { name: "--wr-empty-title-font-size", default: "var(--wr-text-base)", scope: ".wr-empty" },
@@ -1965,9 +1973,9 @@ export const CSS_VARS = {
   "reference/components/sidebar": {
     subpath: "ngwr/sidebar",
     vars: [
-      { name: "--wr-sidebar-badge-font-size", default: "0.5625rem", scope: ".wr-sidebar" },
+      { name: "--wr-sidebar-badge-font-size", default: "var(--wr-text-2xs)", scope: ".wr-sidebar" },
       { name: "--wr-sidebar-badge-font-weight", default: "var(--wr-font-weight-semibold)", scope: ".wr-sidebar" },
-      { name: "--wr-sidebar-badge-line-height", default: "0.75rem", scope: ".wr-sidebar" },
+      { name: "--wr-sidebar-badge-line-height", default: "var(--wr-text-2xs-leading)", scope: ".wr-sidebar" },
       { name: "--wr-sidebar-badge-padding-x", default: "var(--wr-space-xs)", scope: ".wr-sidebar" },
       { name: "--wr-sidebar-badge-radius", default: "0.25rem", scope: ".wr-sidebar" },
       { name: "--wr-sidebar-chevron", default: "color-mix(in srgb, var(--wr-color-on-surface-muted) 70%, transparent)", scope: ".wr-sidebar" },
@@ -2161,12 +2169,14 @@ export const CSS_VARS = {
       { name: "--wr-table-columns-max-height", default: "20rem", scope: ".wr-table__columns" },
       { name: "--wr-table-columns-padding", default: "var(--wr-space-md)", scope: ".wr-table__columns" },
       { name: "--wr-table-detail-padding", default: "var(--wr-space-lg)", scope: ".wr-table" },
+      { name: "--wr-table-drag-preview-shadow", default: "var(--wr-shadow-float)", scope: ".cdk-drag-preview.wr-table__th" },
       { name: "--wr-table-edit-padding", default: "var(--wr-space-xs) var(--wr-space-sm)", scope: ".wr-table" },
       { name: "--wr-table-empty-padding", default: "var(--wr-space-xl)", scope: ".wr-table" },
       { name: "--wr-table-expand-btn-padding", default: "var(--wr-space-xs)", scope: ".wr-table" },
       { name: "--wr-table-expand-btn-radius", default: "var(--wr-border-radius-sm)", scope: ".wr-table" },
       { name: "--wr-table-filter-check-border", default: "var(--wr-border-base)", scope: ".wr-table-filter__panel" },
       { name: "--wr-table-filter-check-radius", default: "var(--wr-border-radius-sm)", scope: ".wr-table-filter__panel" },
+      { name: "--wr-table-filter-count-font-size", default: "var(--wr-text-2xs)", scope: ".wr-table-filter" },
       { name: "--wr-table-filter-count-font-weight", default: "var(--wr-font-weight-semibold)", scope: ".wr-table-filter" },
       { name: "--wr-table-filter-count-padding-x", default: "var(--wr-space-xs)", scope: ".wr-table-filter" },
       { name: "--wr-table-filter-count-radius", default: "var(--wr-border-radius-pill)", scope: ".wr-table-filter" },
@@ -2282,7 +2292,7 @@ export const CSS_VARS = {
     subpath: "ngwr/timeline",
     vars: [
       { name: "--wr-timeline-font-family", default: "var(--wr-font-family-base)", scope: ".wr-timeline" },
-      { name: "--wr-timeline-gap", default: "var(--wr-space-xl)", scope: ".wr-timeline", overrides: 1 },
+      { name: "--wr-timeline-gap", default: "var(--wr-space-xl)", scope: ".wr-timeline" },
       { name: "--wr-timeline-item-body-margin-top", default: "var(--wr-space-sm)", scope: ".wr-timeline-item" },
       { name: "--wr-timeline-item-connector", default: "var(--wr-border-base)", scope: ".wr-timeline-item" },
       { name: "--wr-timeline-item-content-font-size", default: "var(--wr-text-sm)", scope: ".wr-timeline-item__content" },
@@ -2565,6 +2575,7 @@ export const CSS_VARS = {
       { name: "--wr-tour-popup-progress-font-size", default: "var(--wr-text-xs)", scope: ".wr-tour-popup" },
       { name: "--wr-tour-popup-progress-margin-bottom", default: "var(--wr-space-sm)", scope: ".wr-tour-popup" },
       { name: "--wr-tour-popup-radius", default: "var(--wr-border-radius-base)", scope: ".wr-tour-popup" },
+      { name: "--wr-tour-popup-shadow", default: "var(--wr-shadow-overlay)", scope: ".wr-tour-popup" },
       { name: "--wr-tour-popup-title-font-size", default: "var(--wr-text-base)", scope: ".wr-tour-popup" },
       { name: "--wr-tour-popup-title-font-weight", default: "var(--wr-font-weight-semibold)", scope: ".wr-tour-popup" },
       { name: "--wr-tour-popup-title-margin-bottom", default: "var(--wr-space-sm)", scope: ".wr-tour-popup" },

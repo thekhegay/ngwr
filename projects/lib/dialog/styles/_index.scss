@@ -13,7 +13,7 @@
 
 .cdk-overlay-container {
   position: fixed;
-  z-index: 1000;
+  z-index: var(--wr-z-overlay);
   pointer-events: none;
   top: 0;
   // Kept verbatim from CDK's prebuilt sheet on purpose. The box is a fixed,
@@ -31,7 +31,7 @@
 .cdk-global-overlay-wrapper {
   display: flex;
   position: absolute;
-  z-index: 1000;
+  z-index: var(--wr-z-overlay);
   overflow: auto;
   pointer-events: auto;
 }
@@ -43,16 +43,16 @@
   display: flex;
   max-width: 100%;
   max-height: 100%;
-  z-index: 1000;
+  z-index: var(--wr-z-overlay);
 }
 
 .cdk-overlay-backdrop {
   position: absolute;
   inset: 0;
-  z-index: 1000;
+  z-index: var(--wr-z-overlay);
   pointer-events: auto;
   opacity: 0;
-  transition: opacity 200ms var(--wr-ease-out);
+  transition: opacity var(--wr-overlay-duration) var(--wr-overlay-ease);
 }
 
 .cdk-overlay-backdrop.cdk-overlay-backdrop-showing {
@@ -130,7 +130,7 @@
   font-family: var(--wr-dialog-font-family);
   color: var(--wr-color-on-surface);
 
-  animation: wr-dialog-enter 0.2s ease-out;
+  animation: wr-dialog-enter var(--wr-overlay-duration) var(--wr-overlay-ease);
 
   // The 1rem gutter is written against `.cdk-overlay-pane` as well, for the
   // specificity. The CDK's structural sheet declares `max-width: 100%;

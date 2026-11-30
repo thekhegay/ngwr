@@ -94,7 +94,7 @@
     background: var(--wr-color-surface);
     border: 1px solid var(--wr-color-primary);
     border-radius: 50%;
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--wr-color-black) 15%, transparent);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--wr-color-backdrop) 15%, transparent);
     box-sizing: border-box;
 
     // Position each handle by its edge / corner. The whole set stays physical:

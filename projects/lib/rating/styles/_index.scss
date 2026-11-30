@@ -3,6 +3,7 @@
 
 .wr-rating {
   --wr-rating-size: 1.25rem;
+  // 1 / 2 / 3px by size: a ramp under the space scale's first step.
   --wr-rating-gap: 0.125rem;
   --wr-rating-empty: var(--wr-border-base);
   --wr-rating-filled: var(--wr-color-warning, #ffba00);

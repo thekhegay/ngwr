@@ -69,9 +69,9 @@ $toast-colors: (
       width: auto;
       max-width: calc(100% - 2rem);
       transition:
-        transform 240ms var(--wr-ease-out),
-        opacity 240ms ease,
-        box-shadow 240ms ease;
+        transform var(--wr-transition-long),
+        opacity var(--wr-transition-long),
+        box-shadow var(--wr-transition-long);
       transform-origin: center top;
       transform: translateY(calc(var(--wr-toast-i) * 8px)) scale(calc(1 - var(--wr-toast-i) * 0.05));
       opacity: calc(1 - var(--wr-toast-i) * 0.3);
@@ -108,7 +108,7 @@ $toast-colors: (
   }
 
   &--stack .wr-toast > * {
-    transition: opacity 240ms ease;
+    transition: opacity var(--wr-transition-long);
   }
 
   // Bottom-anchored hosts: stack grows UPWARD (newest at the bottom).
@@ -123,8 +123,8 @@ $toast-colors: (
 
   &--stack.wr-toast-host--expanded .wr-toast {
     transition:
-      transform 240ms var(--wr-ease-out),
-      opacity 240ms ease;
+      transform var(--wr-transition-long),
+      opacity var(--wr-transition-long);
   }
 
   &--top {
@@ -225,7 +225,7 @@ $toast-colors: (
   @include theme.smooth-br(var(--wr-toast-radius));
   box-shadow: var(--wr-toast-shadow);
   font-family: var(--wr-toast-font-family);
-  animation: wr-toast-in 0.18s ease-out;
+  animation: wr-toast-in var(--wr-overlay-duration) var(--wr-overlay-ease);
   overflow: hidden;
 
   // The status glyph. Centred on the first line's box so it reads as part of

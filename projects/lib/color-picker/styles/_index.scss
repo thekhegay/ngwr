@@ -76,7 +76,7 @@
     background:
       linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, transparent),
       var(--wr-color-picker-hue);
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--wr-color-black) 6%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--wr-color-backdrop) 6%, transparent);
   }
 
   // Hue + alpha sliders
@@ -87,7 +87,7 @@
     border-radius: var(--wr-color-picker-slider-height);
     cursor: ew-resize;
     touch-action: none;
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--wr-color-black) 6%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--wr-color-backdrop) 6%, transparent);
 
     // Coarse pointers: a taller track is easier to drag than the 0.75rem
     // default. A symmetric 44px hit area would overlap the SV panel above it,
@@ -167,8 +167,8 @@
     border-radius: 50%;
     border: 2px solid #fff;
     box-shadow:
-      0 0 0 1px color-mix(in srgb, var(--wr-color-black) 30%, transparent),
-      0 1px 2px color-mix(in srgb, var(--wr-color-black) 25%, transparent);
+      0 0 0 1px color-mix(in srgb, var(--wr-color-backdrop) 30%, transparent),
+      0 1px 2px color-mix(in srgb, var(--wr-color-backdrop) 25%, transparent);
     pointer-events: none;
     background: transparent;
   }
@@ -203,7 +203,7 @@
     background-size:
       auto,
       8px 8px;
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--wr-color-black) 6%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--wr-color-backdrop) 6%, transparent);
     color: transparent; // background-image already set inline via [style.background]
   }
 
@@ -296,11 +296,12 @@
   }
 
   &__field-label {
+    --wr-color-picker-field-label-font-size: var(--wr-text-2xs);
     --wr-color-picker-field-label-font-weight: var(--wr-font-weight-semibold);
 
     text-align: center;
     color: var(--wr-color-on-surface-muted);
-    font-size: 0.625rem; // 10px — intentional micro R/G/B/A channel label, below --wr-text-xs
+    font-size: var(--wr-color-picker-field-label-font-size);
     font-weight: var(--wr-color-picker-field-label-font-weight);
     text-transform: uppercase;
     letter-spacing: 0.04em;

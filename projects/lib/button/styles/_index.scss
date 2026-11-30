@@ -42,18 +42,12 @@
   --wr-btn-pressed-border: var(--wr-btn-color);
   --wr-btn-pressed-color: var(--wr-btn-color);
   --wr-btn-padding-y: var(--wr-control-padding-y-md);
-  // 16px. Buttons sit a touch WIDER than input and select, which is why this one
-  // reads the spacing scale while every other control dimension here reads the
-  // `--wr-control-*` contract. The conversion to tokens briefly took it onto
-  // `--wr-control-padding-x-*` (8 / 12 / 16), which deleted that offset and
-  // narrowed `sm` from 12px to 8px — straight into the WCAG 2.5.8 finding
-  // recorded at the size block below, where a packed row of `sm` buttons already
-  // fails the spacing exception and a narrower button fails it harder.
-  //
-  // The ramp was 12 / 14 / 18 and is now 12 / 16 / 24. `sm` is exact; the other
-  // two are the only assignment the five-step scale allows that keeps three
-  // distinct tiers, since 14 and 18 both sit nearest to 16 and taking that for
-  // either one collapses it into a neighbour.
+  // A button's horizontal padding is one step of the space scale wider than a
+  // field's `--wr-control-padding-x-*` at the same size: `md` / `lg` / `xl`
+  // (12 / 16 / 24px) against 8 / 12 / 16px. Every other control dimension here
+  // reads the `--wr-control-*` contract. On the contract's own padding `sm`
+  // narrows to 8px, and a packed row of `sm` buttons, which already fails the
+  // WCAG 2.5.8 spacing exception (see the size block below), fails it harder.
   --wr-btn-padding-x: var(--wr-space-lg);
   --wr-btn-font-family: var(--wr-font-family-base);
   --wr-btn-font-size: var(--wr-control-font-size-md);
@@ -420,10 +414,10 @@
       // rtl-ok: `box-shadow` offsets are physical by spec, with no logical form,
       // so the inline-end edge is spelled once per direction. `:dir()` reads the
       // element's own direction, so no ancestor selector is involved.
-      box-shadow: inset -1px 0 0 color-mix(in srgb, var(--wr-color-black) 20%, transparent);
+      box-shadow: inset -1px 0 0 color-mix(in srgb, var(--wr-color-backdrop) 20%, transparent);
 
       &:dir(rtl) {
-        box-shadow: inset 1px 0 0 color-mix(in srgb, var(--wr-color-black) 20%, transparent);
+        box-shadow: inset 1px 0 0 color-mix(in srgb, var(--wr-color-backdrop) 20%, transparent);
       }
 
       // After the `:dir(rtl)` rule, which it ties on specificity.

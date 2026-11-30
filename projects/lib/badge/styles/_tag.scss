@@ -75,6 +75,8 @@
   // per size, so `rounded` keeps its extra step at every size.
   &--sm,
   &:where([size='sm']) {
+    // Off the space scale, as at `md`: 1px keeps the content under the 20px
+    // floor, so `--wr-tag-min-height` sets the box. 6px is one tier under 8px.
     --wr-tag-padding-y: 0.0625rem;
     --wr-tag-padding-x: 0.375rem;
     --wr-tag-min-height: 1.25rem;

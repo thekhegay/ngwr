@@ -19,6 +19,7 @@ interface ScaleStep {
 export default class TokensTypographyPage {
   /** The `--wr-text-*` font-size scale with its `-leading` pair, in source order (1rem = 16px). */
   protected readonly scale: readonly ScaleStep[] = [
+    { token: '--wr-text-2xs', value: '0.625rem', px: '10px', leading: '0.75rem' },
     { token: '--wr-text-xs', value: '0.75rem', px: '12px', leading: '1rem' },
     { token: '--wr-text-sm', value: '0.875rem', px: '14px', leading: '1.25rem' },
     { token: '--wr-text-base', value: '1rem', px: '16px', leading: '1.5rem' },

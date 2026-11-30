@@ -61,10 +61,12 @@
 
   // Sizes
 
+  // Off the space scale: the three sizes step by 2px (see `lg` below), which a
+  // 4px scale cannot hold apart.
   &--sm {
     --wr-badge-padding-y: 0.125rem;
     --wr-badge-padding-x: 0.375rem;
-    --wr-badge-font-size: 0.625rem; // 10px — intentional micro-count, below --wr-text-xs
+    --wr-badge-font-size: var(--wr-text-2xs);
     --wr-badge-min-height: 1.125rem;
   }
 

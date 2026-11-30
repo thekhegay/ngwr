@@ -19,6 +19,7 @@
   --wr-empty-gap: var(--wr-space-sm);
   --wr-empty-padding-y: var(--wr-space-xl);
   --wr-empty-padding-x: var(--wr-space-lg);
+  --wr-empty-icon-size: 2.5rem;
   --wr-empty-icon-margin-bottom: var(--wr-space-xs);
   --wr-empty-title-font-size: var(--wr-text-base);
   --wr-empty-title-font-weight: var(--wr-font-weight-semibold);
@@ -44,10 +45,10 @@
     color: var(--wr-color-on-surface-muted);
     opacity: 0.6;
     margin-bottom: var(--wr-empty-icon-margin-bottom);
-    // The built-in glyph is sized by `.wr-icon__svg` at 1em; a custom
-    // `<wr-icon>` sizes through this var instead, so without it the two
-    // branches of the same slot rendered at different sizes (15px vs 18px).
-    --wr-icon-size: 1em;
+    width: var(--wr-empty-icon-size);
+    height: var(--wr-empty-icon-size);
+    // A custom `<wr-icon>` sizes via this var, not width/height.
+    --wr-icon-size: var(--wr-empty-icon-size);
   }
 
   // `<wr-icon>` sets `color: inherit` on its own host at equal specificity; the

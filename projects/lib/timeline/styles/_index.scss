@@ -19,10 +19,6 @@
   }
 
   &--horizontal {
-    // 2rem rather than a scale step: the connector below spans
-    // `calc(100% + 2rem)`, so the row gap and that width are one solved pair.
-    --wr-timeline-gap: 2rem;
-
     flex-direction: row;
     gap: var(--wr-timeline-gap);
     overflow-x: auto;
@@ -167,7 +163,7 @@
     padding-bottom: 0;
 
     // Connector runs from this dot's centre to the next dot's centre:
-    // half of this item + the 2rem gap + half of the next item. With equal
+    // half of this item + the row gap + half of the next item. With equal
     // widths that is `100% of the item + the gap`, anchored at the centre.
     &::before {
       content: '';
@@ -175,7 +171,7 @@
       // Dot centre: margin-top 0.125rem + half of the 0.75rem dot = 0.5rem.
       top: 0.5rem;
       inset-inline-start: 50%;
-      width: calc(100% + 2rem);
+      width: calc(100% + var(--wr-timeline-gap));
       height: 1.5px;
       background: var(--wr-timeline-item-connector);
       z-index: 0;

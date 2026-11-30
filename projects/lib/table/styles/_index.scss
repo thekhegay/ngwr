@@ -1463,6 +1463,7 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
   --wr-table-filter-trigger-gap: var(--wr-space-xs);
   --wr-table-filter-count-padding-x: var(--wr-space-xs);
   --wr-table-filter-count-radius: var(--wr-border-radius-pill);
+  --wr-table-filter-count-font-size: var(--wr-text-2xs);
   --wr-table-filter-count-font-weight: var(--wr-font-weight-semibold);
 
   display: inline-flex;
@@ -1507,7 +1508,7 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     border-radius: var(--wr-table-filter-count-radius);
     background: var(--wr-color-primary);
     color: var(--wr-color-primary-contrast);
-    font-size: 0.625rem; // 10px — intentional micro-count badge, below --wr-text-xs
+    font-size: var(--wr-table-filter-count-font-size);
     // The pill has no padding on the block axis, so its height IS its line box,
     // and leaving that at `normal` handed the box to whatever the page
     // inherited: 12px in an app with no reset, 20px under `ngwr/reset`, whose
@@ -1659,6 +1660,8 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
 // `wr-sortable-list`'s lift shadow, and scoping them without this would have
 // left the column preview with no chrome at all.
 .cdk-drag-preview.wr-table__th {
+  --wr-table-drag-preview-shadow: var(--wr-shadow-float);
+
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -1677,7 +1680,7 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
   text-transform: var(--wr-table-head-transform, none);
   white-space: nowrap;
   border-radius: var(--wr-border-radius-sm);
-  box-shadow: 0 8px 12px color-mix(in srgb, var(--wr-color-backdrop) 24%, transparent);
+  box-shadow: var(--wr-table-drag-preview-shadow);
   // The preview must track the cursor 1:1 — never animate its transform.
   transition: none;
 }

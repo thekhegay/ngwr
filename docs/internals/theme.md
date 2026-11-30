@@ -215,6 +215,11 @@ A rule that reads `--wr-color-surface` or `--wr-space-lg` directly leaves the
 consumer no hook of the component's own to restyle it with, and the hooks are
 public API (see `gen:css-vars` below).
 
+**A button is one space step wider than a field.** Height, font and radius come
+from the `--wr-control-*` size contract for both, but `--wr-btn-padding-x` reads
+`--wr-space-md` / `-lg` / `-xl` (12 / 16 / 24px) at `sm` / `md` / `lg`, one step
+past the field's `--wr-control-padding-x-*` (8 / 12 / 16px).
+
 **Fields do not dim, buttons do.** A disabled field keeps full opacity and
 paints muted text on `--wr-color-fill`; a disabled button fades to
 `--wr-disabled-opacity`. A read-only field keeps its `on-surface` text on
