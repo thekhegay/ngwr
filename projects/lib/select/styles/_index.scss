@@ -868,4 +868,11 @@
   .wr-select__clear {
     margin-inline-end: 0;
   }
+
+  // The 2rem × is out of the line's cross size, so it would overhang an `sm`
+  // trigger, and a tap just outside the field would clear it. The block axis is
+  // clipped to the trigger, as the cascader's is; `clip` makes no scroll container.
+  .wr-select__trigger {
+    overflow-y: clip;
+  }
 }
