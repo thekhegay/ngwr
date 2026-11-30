@@ -22,12 +22,13 @@
   --wr-transfer-pane-height: 15rem;
   --wr-transfer-gap: var(--wr-space-md);
   --wr-transfer-font-family: var(--wr-font-family-base);
+  --wr-transfer-color: var(--wr-color-on-surface);
 
   display: flex;
   align-items: stretch;
   gap: var(--wr-transfer-gap);
   font-family: var(--wr-transfer-font-family);
-  color: var(--wr-color-on-surface);
+  color: var(--wr-transfer-color);
 
   &--disabled {
     opacity: var(--wr-disabled-opacity);
@@ -35,14 +36,16 @@
 
   &__pane {
     --wr-transfer-pane-radius: var(--wr-border-radius-base);
+    --wr-transfer-pane-border: var(--wr-border-base);
+    --wr-transfer-pane-bg: var(--wr-color-surface);
 
     display: flex;
     flex-direction: column;
     flex: 1 1 var(--wr-transfer-pane-width);
     min-width: 0;
-    border: 1px solid var(--wr-border-base);
+    border: 1px solid var(--wr-transfer-pane-border);
     @include theme.smooth-br(var(--wr-transfer-pane-radius));
-    background: var(--wr-color-surface);
+    background: var(--wr-transfer-pane-bg);
     overflow: hidden;
   }
 
@@ -50,13 +53,15 @@
     --wr-transfer-head-gap: var(--wr-space-sm);
     --wr-transfer-head-padding-y: var(--wr-space-sm);
     --wr-transfer-head-padding-x: var(--wr-space-md);
+    --wr-transfer-head-border: var(--wr-border-base);
+    --wr-transfer-head-bg: var(--wr-color-fill);
 
     display: flex;
     align-items: center;
     gap: var(--wr-transfer-head-gap);
     padding: var(--wr-transfer-head-padding-y) var(--wr-transfer-head-padding-x);
-    border-bottom: 1px solid var(--wr-border-base);
-    background: var(--wr-color-fill);
+    border-bottom: 1px solid var(--wr-transfer-head-border);
+    background: var(--wr-transfer-head-bg);
     // The checkbox and the count are intrinsically sized, so on a narrow pane
     // the title absorbed the entire shortfall: at 375px it was 26px of a 91px
     // track and the headers read "A…" and "S…". Let the count drop to its own
@@ -87,19 +92,21 @@
 
   &__count {
     --wr-transfer-count-font-size: var(--wr-text-xs);
+    --wr-transfer-count-color: var(--wr-color-on-surface-muted);
 
     flex: 0 0 auto;
     font-size: var(--wr-transfer-count-font-size);
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-transfer-count-color);
     font-variant-numeric: tabular-nums;
   }
 
   &__search {
     --wr-transfer-search-padding-y: var(--wr-space-sm);
     --wr-transfer-search-padding-x: var(--wr-space-md);
+    --wr-transfer-search-border: var(--wr-border-base);
 
     padding: var(--wr-transfer-search-padding-y) var(--wr-transfer-search-padding-x);
-    border-bottom: 1px solid var(--wr-border-base);
+    border-bottom: 1px solid var(--wr-transfer-search-border);
   }
 
   &__list {
@@ -117,12 +124,13 @@
     --wr-transfer-item-padding-y: var(--wr-space-xs);
     --wr-transfer-item-padding-x: var(--wr-space-sm);
     --wr-transfer-item-radius: var(--wr-border-radius-sm);
+    --wr-transfer-item-hover-bg: var(--wr-color-hover);
 
     padding: var(--wr-transfer-item-padding-y) var(--wr-transfer-item-padding-x);
     border-radius: var(--wr-transfer-item-radius);
 
     &:hover {
-      background: var(--wr-color-hover);
+      background: var(--wr-transfer-item-hover-bg);
     }
 
     &--disabled:hover {
@@ -134,11 +142,12 @@
     --wr-transfer-empty-padding-y: var(--wr-space-lg);
     --wr-transfer-empty-padding-x: var(--wr-space-sm);
     --wr-transfer-empty-font-size: var(--wr-text-sm);
+    --wr-transfer-empty-color: var(--wr-color-on-surface-muted);
 
     padding: var(--wr-transfer-empty-padding-y) var(--wr-transfer-empty-padding-x);
     text-align: center;
     font-size: var(--wr-transfer-empty-font-size);
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-transfer-empty-color);
   }
 
   &__actions {

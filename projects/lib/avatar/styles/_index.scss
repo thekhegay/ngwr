@@ -34,6 +34,7 @@
   --wr-avatar-bg: transparent;
   --wr-avatar-initials-color: var(--wr-color-on-surface);
   --wr-avatar-initials-weight: var(--wr-font-weight-semibold);
+  --wr-avatar-spinner-color: var(--wr-color-on-surface-muted);
 
   display: inline-flex;
   align-items: center;
@@ -207,7 +208,7 @@
     // A loading indicator is a status GRAPHIC, which 1.4.11 holds to 3:1: the
     // muted role is 5.35:1 light and 7.64:1 dark on the surface it sits over.
     // Not the faint tier, which is 2.43:1 in light.
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-avatar-spinner-color);
     --wr-spinner-size: 40%;
   }
 

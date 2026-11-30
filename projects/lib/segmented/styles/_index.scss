@@ -41,6 +41,8 @@
 
   --wr-segmented-thumb-index: 0;
   --wr-segmented-thumb-count: 1;
+  --wr-segmented-thumb-shadow: var(--wr-shadow-xs);
+  --wr-segmented-hover-color: var(--wr-color-primary-ink);
 
   position: relative;
   display: inline-grid;
@@ -100,7 +102,7 @@
     transform: translateX(calc(100% * var(--wr-segmented-thumb-index)));
     background: var(--wr-segmented-selected-bg);
     @include theme.smooth-br(var(--wr-segmented-thumb-radius));
-    box-shadow: var(--wr-shadow-xs);
+    box-shadow: var(--wr-segmented-thumb-shadow);
     pointer-events: none;
     // Animate slides, but only after first paint — see `&--mounted` below.
   }
@@ -163,7 +165,7 @@
       // on a primary tint — the option itself is transparent. Bare measured
       // 4.19:1 light / 3.63:1 dark, under AA in both, so this was never only a
       // dark-theme bug.
-      color: var(--wr-color-primary-ink);
+      color: var(--wr-segmented-hover-color);
     }
 
     &--selected {

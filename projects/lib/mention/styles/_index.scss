@@ -37,17 +37,22 @@
   --wr-mention-panel-empty-padding-y: var(--wr-space-sm);
   --wr-mention-panel-empty-padding-x: var(--wr-space-md);
   --wr-mention-panel-empty-font-size: var(--wr-text-sm);
+  --wr-mention-panel-bg: var(--wr-color-surface);
+  --wr-mention-panel-color: var(--wr-color-on-surface);
+  --wr-mention-panel-option-hover-bg: color-mix(in srgb, var(--wr-color-primary) 8%, transparent);
+  --wr-mention-panel-option-active-bg: color-mix(in srgb, var(--wr-color-primary) 8%, transparent);
+  --wr-mention-panel-empty-color: var(--wr-color-on-surface-muted);
 
   display: block;
   min-width: 12rem;
   max-width: 20rem;
-  background: var(--wr-color-surface);
+  background: var(--wr-mention-panel-bg);
   border: 1px solid var(--wr-mention-panel-border);
   @include theme.smooth-br(var(--wr-mention-panel-radius));
   box-shadow: var(--wr-mention-panel-shadow);
   font-family: var(--wr-mention-panel-font-family);
   font-size: var(--wr-mention-panel-font-size);
-  color: var(--wr-color-on-surface);
+  color: var(--wr-mention-panel-color);
   overflow: hidden;
 
   &__list {
@@ -69,7 +74,7 @@
     position: relative;
 
     &:hover {
-      background: color-mix(in srgb, var(--wr-color-primary) 8%, transparent);
+      background: var(--wr-mention-panel-option-hover-bg);
     }
 
     // The keyboard cursor is NOT the hover tint — the two were one selector,
@@ -78,7 +83,7 @@
     // surface in light and 1.08:1 in dark, which is the same grey to a reader
     // who cannot separate hue; the bar is what actually says "here".
     &--active {
-      background: color-mix(in srgb, var(--wr-color-primary) 8%, transparent);
+      background: var(--wr-mention-panel-option-active-bg);
 
       @include theme.cursor-bar;
     }
@@ -90,7 +95,7 @@
   // breaking change for no gain; a consumer styling it simply sees no element.
   &__empty {
     padding: var(--wr-mention-panel-empty-padding-y) var(--wr-mention-panel-empty-padding-x);
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-mention-panel-empty-color);
     font-size: var(--wr-mention-panel-empty-font-size);
     user-select: none;
   }

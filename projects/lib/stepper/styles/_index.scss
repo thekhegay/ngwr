@@ -21,6 +21,10 @@ $header-padding-block: 0.25rem;
   --wr-stepper-warning-soft: var(--wr-color-warning-soft);
   --wr-stepper-gap: var(--wr-space-lg);
   --wr-stepper-font-family: var(--wr-font-family-base);
+  --wr-stepper-accent: var(--wr-color-primary);
+  --wr-stepper-accent-ink: var(--wr-color-primary-ink);
+  --wr-stepper-accent-soft: var(--wr-color-primary-soft);
+  --wr-stepper-indicator-completed-color: var(--wr-color-surface);
 
   display: flex;
   flex-direction: column;
@@ -97,6 +101,7 @@ $header-padding-block: 0.25rem;
   // button's own box.
   &__header-button {
     --wr-stepper-header-button-gap: var(--wr-space-md);
+    --wr-stepper-header-button-color: var(--wr-color-on-surface);
 
     appearance: none;
     background: transparent;
@@ -105,7 +110,7 @@ $header-padding-block: 0.25rem;
     display: inline-flex;
     align-items: flex-start;
     gap: var(--wr-stepper-header-button-gap);
-    color: var(--wr-color-on-surface);
+    color: var(--wr-stepper-header-button-color);
     cursor: pointer;
     text-align: start;
     // Shrinkable, with a floor of nothing. `flex: 0 0 auto` froze the button at
@@ -125,8 +130,8 @@ $header-padding-block: 0.25rem;
     }
 
     &:hover:not(:disabled) .wr-stepper__indicator {
-      border-color: var(--wr-color-primary);
-      color: var(--wr-color-primary-ink);
+      border-color: var(--wr-stepper-accent);
+      color: var(--wr-stepper-accent-ink);
     }
   }
 
@@ -134,12 +139,13 @@ $header-padding-block: 0.25rem;
     --wr-stepper-indicator-border: var(--wr-border-base);
     --wr-stepper-indicator-font-size: var(--wr-text-sm);
     --wr-stepper-indicator-font-weight: var(--wr-font-weight-semibold);
+    --wr-stepper-indicator-bg: var(--wr-color-surface);
 
     width: var(--wr-stepper-indicator-size);
     height: var(--wr-stepper-indicator-size);
     border-radius: 50%;
     border: 1.5px solid var(--wr-stepper-indicator-border);
-    background: var(--wr-color-surface);
+    background: var(--wr-stepper-indicator-bg);
     color: var(--wr-stepper-muted);
     font-size: var(--wr-stepper-indicator-font-size);
     font-weight: var(--wr-stepper-indicator-font-weight);
@@ -161,9 +167,9 @@ $header-padding-block: 0.25rem;
   // colour and survives both greyscale and forced-colors.
   &__header--active &__indicator {
     border-width: 3px;
-    border-color: var(--wr-color-primary);
-    color: var(--wr-color-primary-ink);
-    background: var(--wr-color-primary-soft);
+    border-color: var(--wr-stepper-accent);
+    color: var(--wr-stepper-accent-ink);
+    background: var(--wr-stepper-accent-soft);
   }
 
   // A step `linear` has not opened yet renders a DISABLED button that looked
@@ -188,9 +194,9 @@ $header-padding-block: 0.25rem;
   }
 
   &__header--completed &__indicator {
-    background: var(--wr-color-primary);
-    border-color: var(--wr-color-primary);
-    color: var(--wr-color-surface);
+    background: var(--wr-stepper-accent);
+    border-color: var(--wr-stepper-accent);
+    color: var(--wr-stepper-indicator-completed-color);
   }
 
   // A `status` repaints whatever the step otherwise is: after the active and
@@ -246,7 +252,7 @@ $header-padding-block: 0.25rem;
   }
 
   &__header--active &__label {
-    color: var(--wr-color-primary-ink);
+    color: var(--wr-stepper-accent-ink);
   }
 
   &__header--error &__label {
@@ -329,7 +335,7 @@ $header-padding-block: 0.25rem;
 
   &__header--completed + &__header &__connector,
   &__header--completed &__connector {
-    background: var(--wr-color-primary);
+    background: var(--wr-stepper-accent);
   }
 
   &__body {

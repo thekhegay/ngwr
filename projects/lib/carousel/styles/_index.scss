@@ -10,6 +10,17 @@
   // The pill the active dot stretches into. The resting dot is a circle, which
   // is a percentage and off the radius scale.
   --wr-carousel-dot-active-radius: var(--wr-border-radius-pill);
+  --wr-carousel-nav-bg: color-mix(in srgb, var(--wr-color-surface) 85%, transparent);
+  --wr-carousel-nav-color: var(--wr-color-on-surface);
+  --wr-carousel-nav-shadow: var(--wr-shadow-sm);
+  --wr-carousel-nav-hover-bg: var(--wr-color-surface);
+  --wr-carousel-toggle-bg: color-mix(in srgb, var(--wr-color-surface) 85%, transparent);
+  --wr-carousel-toggle-color: var(--wr-color-on-surface);
+  --wr-carousel-toggle-shadow: var(--wr-shadow-sm);
+  --wr-carousel-toggle-hover-bg: var(--wr-color-surface);
+  --wr-carousel-dot-bg: color-mix(in srgb, var(--wr-color-surface) 55%, transparent);
+  --wr-carousel-dot-edge: color-mix(in srgb, var(--wr-color-on-surface) 55%, transparent);
+  --wr-carousel-dot-active-bg: var(--wr-color-surface);
 
   position: relative;
   display: block;
@@ -82,17 +93,17 @@
     justify-content: center;
     border: 0;
     border-radius: 50%;
-    background: color-mix(in srgb, var(--wr-color-surface) 85%, transparent);
-    color: var(--wr-color-on-surface);
+    background: var(--wr-carousel-nav-bg);
+    color: var(--wr-carousel-nav-color);
     cursor: pointer;
-    box-shadow: var(--wr-shadow-sm);
+    box-shadow: var(--wr-carousel-nav-shadow);
     backdrop-filter: blur(4px);
     transition:
       background var(--wr-transition-base),
       transform var(--wr-transition-base);
 
     &:hover:not(:disabled) {
-      background: var(--wr-color-surface);
+      background: var(--wr-carousel-nav-hover-bg);
       transform: translateY(-50%) scale(1.05);
     }
 
@@ -136,15 +147,15 @@
     padding: 0;
     border: 0;
     border-radius: 50%;
-    background: color-mix(in srgb, var(--wr-color-surface) 85%, transparent);
-    color: var(--wr-color-on-surface);
+    background: var(--wr-carousel-toggle-bg);
+    color: var(--wr-carousel-toggle-color);
     cursor: pointer;
-    box-shadow: var(--wr-shadow-sm);
+    box-shadow: var(--wr-carousel-toggle-shadow);
     backdrop-filter: blur(4px);
     transition: background var(--wr-transition-base);
 
     &:hover {
-      background: var(--wr-color-surface);
+      background: var(--wr-carousel-toggle-hover-bg);
     }
   }
 
@@ -177,7 +188,7 @@
     height: 0.5rem;
     border: 0;
     border-radius: 50%;
-    background: color-mix(in srgb, var(--wr-color-surface) 55%, transparent);
+    background: var(--wr-carousel-dot-bg);
     // The dot's fill IS the surface, so this ring is the whole of its visible
     // boundary — and WCAG 1.4.11 asks 3:1 of the thing that identifies a
     // control and its state. Fixed black could never carry that in both
@@ -186,7 +197,7 @@
     // `--wr-shadow-*` family does, and 0.55 is the alpha that clears the bar on
     // the bare canvas in both — measured 4.00:1 light, 5.35:1 dark. Same shape
     // as `.wr-color-picker__swatch`'s ring, which learned this first.
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--wr-color-on-surface) 55%, transparent);
+    box-shadow: 0 0 0 1px var(--wr-carousel-dot-edge);
     cursor: pointer;
     transition:
       width var(--wr-transition-base),
@@ -204,7 +215,7 @@
     &--active {
       width: 1.25rem;
       border-radius: var(--wr-carousel-dot-active-radius);
-      background: var(--wr-color-surface);
+      background: var(--wr-carousel-dot-active-bg);
     }
   }
 }

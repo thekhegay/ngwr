@@ -20,6 +20,7 @@
 
 .wr-pull-to-refresh {
   --wr-pull-to-refresh-font-family: var(--wr-font-family-base);
+  --wr-pull-to-refresh-indicator-color: var(--wr-color-on-surface-muted);
 
   display: block;
   position: relative;
@@ -39,7 +40,7 @@
     justify-content: center;
     overflow: hidden;
     pointer-events: none;
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-pull-to-refresh-indicator-color);
   }
 
   &__content {

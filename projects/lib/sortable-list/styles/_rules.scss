@@ -24,6 +24,8 @@
   --wr-sortable-list-placeholder-radius: var(--wr-border-radius-base);
   --wr-sortable-list-empty-min-height: calc(var(--wr-space-xl) * 2);
   --wr-sortable-list-empty-color: var(--wr-color-placeholder);
+  --wr-sortable-list-placeholder-bg: var(--wr-color-fill-strong);
+  --wr-sortable-list-placeholder-outline: color-mix(in srgb, var(--wr-color-on-surface) 25%, transparent);
 
   display: block;
 
@@ -38,6 +40,7 @@
 
   &__item {
     --wr-sortable-list-item-font-family: var(--wr-font-family-base);
+    --wr-sortable-list-item-grabbed-outline: var(--wr-color-primary);
 
     cursor: grab;
     user-select: none;
@@ -83,7 +86,7 @@
     // row, which the docs tell them to do. Written against `:focus-visible` for
     // the same specificity reason that killed the shadow.
     &--grabbed:focus-visible {
-      outline-color: var(--wr-color-primary);
+      outline-color: var(--wr-sortable-list-item-grabbed-outline);
     }
   }
 
@@ -152,8 +155,10 @@
 // class, which can. Verified on a real drag: the preview lands in `<body>`
 // carrying `cdk-drag wr-sortable-list__item cdk-drag-preview`.
 .cdk-drag-preview.wr-sortable-list__item {
+  --wr-sortable-list-preview-color: var(--wr-color-on-surface);
+
   box-sizing: border-box;
-  color: var(--wr-color-on-surface);
+  color: var(--wr-sortable-list-preview-color);
   // The clone is reparented to `<body>`, so it carries the row's own class but
   // no ancestor of this component. The hook therefore resolves on the clone
   // ITSELF, from the `.wr-sortable-list__item` declaration it brought with it,
@@ -177,9 +182,9 @@
 .wr-sortable-list .cdk-drag-placeholder {
   opacity: 0.35;
   // Subtle dashed outline so users see where the item came from.
-  background: var(--wr-color-fill-strong);
+  background: var(--wr-sortable-list-placeholder-bg);
   border-radius: var(--wr-sortable-list-placeholder-radius);
-  outline: 1px dashed color-mix(in srgb, var(--wr-color-on-surface) 25%, transparent);
+  outline: 1px dashed var(--wr-sortable-list-placeholder-outline);
   outline-offset: -1px;
 }
 

@@ -12,6 +12,9 @@
   --wr-card-header-font-weight: var(--wr-font-weight-medium);
   --wr-card-shadow: var(--wr-shadow-xs);
   --wr-card-shadow-hover: var(--wr-shadow-overlay);
+  --wr-card-loading-bg: color-mix(in srgb, var(--wr-color-surface) 50%, transparent);
+  --wr-card-spinner-track: color-mix(in srgb, var(--wr-color-on-surface-muted) 30%, transparent);
+  --wr-card-spinner-color: var(--wr-color-primary);
 
   position: relative;
   display: flex;
@@ -78,15 +81,15 @@
     align-items: center;
     justify-content: center;
     @include theme.smooth-br(var(--wr-card-radius));
-    background: color-mix(in srgb, var(--wr-color-surface) 50%, transparent);
+    background: var(--wr-card-loading-bg);
     pointer-events: none;
   }
 
   &__spinner {
     width: 1.5rem;
     height: 1.5rem;
-    border: 2px solid color-mix(in srgb, var(--wr-color-on-surface-muted) 30%, transparent);
-    border-top-color: var(--wr-color-primary);
+    border: 2px solid var(--wr-card-spinner-track);
+    border-top-color: var(--wr-card-spinner-color);
     border-radius: 50%;
     animation: wr-card-spin 0.7s linear infinite;
   }

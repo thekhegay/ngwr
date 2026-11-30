@@ -159,6 +159,8 @@ $arrow-gap: 0.5rem;
   --wr-dropdown-item-chevron-color: var(--wr-color-on-surface-muted);
   --wr-dropdown-item-check-size: 1rem;
   --wr-dropdown-item-check-color: var(--wr-dropdown-item-color);
+  --wr-dropdown-item-icon-color: var(--wr-color-on-surface-muted);
+  --wr-dropdown-item-disabled-color: var(--wr-color-on-surface-muted);
 
   display: flex;
   align-items: center;
@@ -187,7 +189,7 @@ $arrow-gap: 0.5rem;
   &__icon {
     --wr-icon-size: var(--wr-icon-size-md);
     flex: 0 0 auto;
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-dropdown-item-icon-color);
   }
 
   // The check column of a `checked` item. Reserved while `checked` is `false`
@@ -212,7 +214,7 @@ $arrow-gap: 0.5rem;
   }
 
   &--disabled {
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-dropdown-item-disabled-color);
     cursor: not-allowed;
     opacity: var(--wr-disabled-opacity);
     // The item's own `disabled` guards only the KEYBOARD path; the host element is

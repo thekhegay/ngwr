@@ -25,6 +25,7 @@
   --wr-radio-border: var(--wr-border-base);
   --wr-radio-dot: transparent;
   --wr-radio-color: var(--wr-color-on-surface);
+  --wr-radio-icon-color: var(--wr-color-primary-contrast);
 
   // The containing block of the visually hidden input: without it the input is
   // placed against a positioned ancestor outside any scroller between them, and
@@ -92,7 +93,7 @@
 
   &__icon {
     --wr-icon-size: calc(var(--wr-radio-size) - 0.375rem);
-    color: var(--wr-color-primary-contrast);
+    color: var(--wr-radio-icon-color);
     opacity: 0;
     transform: scale(0.7);
     transition:

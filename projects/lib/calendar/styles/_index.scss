@@ -39,6 +39,7 @@
   --wr-calendar-quarters-gap: var(--wr-space-xs);
   --wr-calendar-chip-font-size: var(--wr-text-sm);
   --wr-calendar-chip-font-weight: var(--wr-font-weight-semibold);
+  --wr-calendar-hover-bg: var(--wr-color-hover);
 
   display: inline-flex;
   flex-direction: column;
@@ -79,7 +80,7 @@
       color var(--wr-transition-base);
 
     &:hover:not(:disabled) {
-      background: var(--wr-color-hover);
+      background: var(--wr-calendar-hover-bg);
     }
 
     &:focus-visible {
@@ -110,7 +111,7 @@
       color var(--wr-transition-base);
 
     &:hover:not(:disabled) {
-      background: var(--wr-color-hover);
+      background: var(--wr-calendar-hover-bg);
     }
 
     &:focus-visible {
@@ -143,7 +144,7 @@
 
     &:hover:not(:disabled) {
       color: var(--wr-calendar-color);
-      background: var(--wr-color-hover);
+      background: var(--wr-calendar-hover-bg);
     }
 
     &:focus-visible {
@@ -224,7 +225,7 @@
       color var(--wr-transition-base);
 
     &:hover:not(:disabled):not(.wr-calendar__day--selected) {
-      background: var(--wr-color-hover);
+      background: var(--wr-calendar-hover-bg);
     }
 
     &:focus-visible {
@@ -321,7 +322,7 @@
       color var(--wr-transition-base);
 
     &:hover:not(:disabled):not(.wr-calendar__chip--selected) {
-      background: var(--wr-color-hover);
+      background: var(--wr-calendar-hover-bg);
     }
 
     &:focus-visible {

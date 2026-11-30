@@ -32,16 +32,22 @@
   --wr-statistic-delta-gap: var(--wr-space-xs);
   --wr-statistic-delta-font-size: var(--wr-text-xs);
   --wr-statistic-delta-font-weight: var(--wr-font-weight-semibold);
+  --wr-statistic-color: var(--wr-color-on-surface);
+  --wr-statistic-label-color: var(--wr-color-on-surface-muted);
+  --wr-statistic-affix-color: var(--wr-color-on-surface-muted);
+  --wr-statistic-delta-up-color: var(--wr-color-success-ink);
+  --wr-statistic-delta-down-color: var(--wr-color-danger-ink);
+  --wr-statistic-delta-flat-color: var(--wr-color-on-surface-muted);
 
   display: inline-flex;
   flex-direction: column;
   gap: var(--wr-statistic-gap);
   font-family: var(--wr-statistic-font-family);
-  color: var(--wr-color-on-surface);
+  color: var(--wr-statistic-color);
 
   &__label {
     font-size: var(--wr-statistic-label-font-size);
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-statistic-label-color);
     line-height: var(--wr-statistic-label-line-height);
   }
 
@@ -60,7 +66,7 @@
   &__suffix {
     font-size: var(--wr-statistic-affix-font-size);
     font-weight: var(--wr-statistic-affix-font-weight);
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-statistic-affix-color);
   }
 
   &__delta {
@@ -72,15 +78,15 @@
     font-variant-numeric: tabular-nums;
 
     &--up {
-      color: var(--wr-color-success-ink);
+      color: var(--wr-statistic-delta-up-color);
     }
 
     &--down {
-      color: var(--wr-color-danger-ink);
+      color: var(--wr-statistic-delta-down-color);
     }
 
     &--flat {
-      color: var(--wr-color-on-surface-muted);
+      color: var(--wr-statistic-delta-flat-color);
     }
   }
 }

@@ -93,6 +93,12 @@
   --wr-context-menu-item-font-size: var(--wr-text-sm);
   --wr-context-menu-item-line-height: var(--wr-text-sm-leading);
   --wr-context-menu-item-chevron-margin-inline-start: var(--wr-space-xs);
+  --wr-context-menu-item-color: var(--wr-color-on-surface);
+  --wr-context-menu-item-hover-bg: var(--wr-color-primary-soft);
+  --wr-context-menu-item-hover-color: var(--wr-color-primary-ink);
+  --wr-context-menu-item-disabled-color: var(--wr-color-on-surface-muted);
+  --wr-context-menu-item-chevron-color: var(--wr-color-on-surface-muted);
+  --wr-context-menu-item-chevron-hover-color: var(--wr-color-primary);
 
   display: flex;
   align-items: center;
@@ -100,7 +106,7 @@
   width: 100%;
   padding: var(--wr-context-menu-item-padding-y) var(--wr-context-menu-item-padding-x);
   border-radius: var(--wr-context-menu-item-radius);
-  color: var(--wr-color-on-surface);
+  color: var(--wr-context-menu-item-color);
   font-size: var(--wr-context-menu-item-font-size);
   line-height: var(--wr-context-menu-item-line-height);
   cursor: pointer;
@@ -111,9 +117,9 @@
 
   &:hover,
   &:focus-visible {
-    background: var(--wr-color-primary-soft);
+    background: var(--wr-context-menu-item-hover-bg);
     // The item label inherits this, so it is text on the `-soft` tint: `-ink`.
-    color: var(--wr-color-primary-ink);
+    color: var(--wr-context-menu-item-hover-color);
   }
 
   // Hover and focus paint the same tint, so the tint alone cannot say which row
@@ -128,7 +134,7 @@
   }
 
   &--disabled {
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-context-menu-item-disabled-color);
     opacity: var(--wr-disabled-opacity);
     pointer-events: none;
   }
@@ -151,13 +157,13 @@
     flex: 0 0 auto;
     width: 0.8125rem;
     height: 0.8125rem;
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-context-menu-item-chevron-color);
     margin-inline-start: var(--wr-context-menu-item-chevron-margin-inline-start);
   }
 
   &--has-submenu:hover &__chevron,
   &--has-submenu:focus-visible &__chevron {
-    color: var(--wr-color-primary);
+    color: var(--wr-context-menu-item-chevron-hover-color);
   }
 
   // The submenu pane cascades toward the inline end, so under `dir="rtl"` it
