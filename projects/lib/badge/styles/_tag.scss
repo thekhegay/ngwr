@@ -95,7 +95,9 @@
     --wr-tag-padding-x: var(--wr-space-md);
     --wr-tag-font-size: var(--wr-text-base);
     --wr-tag-line-height: var(--wr-control-line-height-md);
-    --wr-tag-min-height: 1.875rem;
+    // A floor only: the line and the density-scaled padding make the 30px, so
+    // it stays under the 26.4px a compact density leaves.
+    --wr-tag-min-height: 1.5rem;
     --wr-tag-icon-size: 1.125rem;
     --wr-tag-remove-size: 1.25rem;
     --wr-tag-remove-icon-size: 1rem;
