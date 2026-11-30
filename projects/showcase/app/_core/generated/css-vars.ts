@@ -1185,7 +1185,7 @@ export const CSS_VARS = {
       { name: "--wr-time-picker-muted", default: "var(--wr-color-on-surface-muted)", scope: ".wr-time-picker" },
       { name: "--wr-time-picker-overlay-padding-x", default: "var(--wr-space-md)", scope: ".wr-date-picker-overlay > .wr-time-picker" },
       { name: "--wr-time-picker-overlay-padding-y", default: "var(--wr-space-sm)", scope: ".wr-date-picker-overlay > .wr-time-picker" },
-      { name: "--wr-time-picker-overlay-radius", default: "var(--wr-border-radius-base)", scope: ".wr-date-picker-overlay > .wr-time-picker" },
+      { name: "--wr-time-picker-overlay-radius", default: "var(--wr-date-picker-panel-radius)", scope: ".wr-date-picker-overlay > .wr-time-picker" },
       { name: "--wr-time-picker-sep-font-size", default: "var(--wr-text-lg)", scope: ".wr-time-picker__sep" },
       { name: "--wr-time-picker-sep-font-weight", default: "var(--wr-font-weight-semibold)", scope: ".wr-time-picker__sep" },
       { name: "--wr-time-picker-sep-line-height", default: "var(--wr-leading-none)", scope: ".wr-time-picker__sep" },
