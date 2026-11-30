@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
@@ -213,5 +216,59 @@ describe('WrComment', () => {
     fixture.detectChanges();
     expect(host().classList.contains('wr-comment--start')).toBe(true);
     expect(host().classList.contains('wr-comment--end')).toBe(false);
+  });
+});
+
+/**
+ * `<div wrCommentActions>` is one child of the actions row, so the row's `gap`
+ * never reaches the buttons inside it. jsdom loads no stylesheet, so the spec
+ * reads the rule out of the sheet and runs its selector against rendered
+ * wrappers, the way `toolbar.spec.ts` does for a zone.
+ */
+describe('which action wrappers the stylesheet spaces', () => {
+  const scss = readFileSync(join(process.cwd(), 'projects/lib/comment/styles/_index.scss'), 'utf8');
+  const rule = /^(:where\(\.wr-comment__actions > div[^{]*\)) \{([^}]*)\}/m.exec(scss);
+
+  @Component({
+    imports: [WrComment],
+    template: `
+      <wr-comment author="Ann">
+        Looks good to me.
+        <div wrCommentActions data-probe="bare">
+          <button type="button">Reply</button>
+          <button type="button">Like</button>
+        </div>
+        <div wrCommentActions data-probe="classed" class="my-actions"><button type="button">Share</button></div>
+        <div wrCommentActions data-probe="hidden" hidden><button type="button">Delete</button></div>
+      </wr-comment>
+    `,
+  })
+  class Wrapped {}
+
+  let fixture: ReturnType<typeof TestBed.createComponent<Wrapped>>;
+  const probe = (name: string): HTMLElement =>
+    (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>(`[data-probe="${name}"]`)!;
+
+  beforeEach(() => {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({});
+    fixture = TestBed.createComponent(Wrapped);
+    fixture.detectChanges();
+  });
+
+  afterEach(() => fixture.destroy());
+
+  it('gives two buttons in one bare wrapper the row gap', () => {
+    expect(rule).not.toBeNull();
+    expect(probe('bare').parentElement!.classList).toContain('wr-comment__actions');
+    expect(probe('bare').querySelectorAll('button').length).toBe(2);
+    expect(probe('bare').matches(rule![1])).toBe(true);
+    expect(rule![2]).toMatch(/display:\s*flex/);
+    expect(rule![2]).toMatch(/gap:\s*inherit/);
+  });
+
+  it('leaves a wrapper with a class or [hidden] to the consumer', () => {
+    expect(probe('classed').matches(rule![1])).toBe(false);
+    expect(probe('hidden').matches(rule![1])).toBe(false);
   });
 });

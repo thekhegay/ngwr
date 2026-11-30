@@ -22,6 +22,7 @@
   --wr-color-picker-slider-height: 0.75rem;
   --wr-color-picker-thumb-size: 0.875rem;
   --wr-color-picker-radius: var(--wr-border-radius-base);
+  --wr-color-picker-shadow: var(--wr-shadow-overlay);
   --wr-color-picker-padding: var(--wr-space-md);
   --wr-color-picker-bg: var(--wr-color-surface);
   --wr-color-picker-border: var(--wr-border-base);
@@ -40,7 +41,7 @@
   background: var(--wr-color-picker-bg);
   border: 1px solid var(--wr-color-picker-border);
   @include theme.smooth-br(var(--wr-color-picker-radius));
-  box-shadow: var(--wr-shadow-overlay);
+  box-shadow: var(--wr-color-picker-shadow);
   font-family: var(--wr-color-picker-font-family);
   user-select: none;
 

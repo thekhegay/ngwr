@@ -105,6 +105,12 @@
     --wr-cascader-padding-x: var(--wr-control-padding-x-lg);
   }
 
+  // `corner-shape` does not inherit: the reset sits on the element `smooth-br` ran on.
+  &--rounded &__trigger,
+  &:where([rounded]:not([rounded='false'])) &__trigger {
+    corner-shape: round;
+  }
+
   &__trigger {
     display: inline-flex;
     align-items: center;
@@ -118,7 +124,7 @@
     background: var(--wr-cascader-bg);
     color: var(--wr-cascader-color);
     border: 1px solid var(--wr-cascader-border);
-    border-radius: var(--wr-cascader-radius);
+    @include theme.smooth-br(var(--wr-cascader-radius));
     // Density-multiplied like select / input / textarea / button: the trigger
     // sources the same `--wr-control-padding-*` contract they do, so without
     // the multiplier it held its md height (30px) while its neighbours grew —
@@ -243,6 +249,7 @@
   // Option sizing — mirrored from the trigger size (panel is portaled, so it
   // can't inherit the host size class). Default md.
   --wr-cascader-opt-font: var(--wr-control-font-size-md);
+  --wr-cascader-opt-line-height: var(--wr-control-line-height-md);
   --wr-cascader-opt-py: var(--wr-space-sm);
   --wr-cascader-opt-px: var(--wr-space-md);
   --wr-cascader-opt-gap: var(--wr-space-sm);
@@ -260,15 +267,17 @@
   --wr-cascader-col-border: var(--wr-border-base);
   --wr-cascader-panel-border: var(--wr-border-base);
   --wr-cascader-panel-radius: var(--wr-border-radius-base);
+  --wr-cascader-panel-shadow: var(--wr-shadow-overlay);
   --wr-cascader-panel-font-family: var(--wr-font-family-base);
 
   display: flex;
   background: var(--wr-color-surface);
   border: 1px solid var(--wr-cascader-panel-border);
-  border-radius: var(--wr-cascader-panel-radius);
-  box-shadow: var(--wr-shadow-overlay);
+  @include theme.smooth-br(var(--wr-cascader-panel-radius));
+  box-shadow: var(--wr-cascader-panel-shadow);
   font-family: var(--wr-cascader-panel-font-family);
   font-size: var(--wr-cascader-opt-font);
+  line-height: var(--wr-cascader-opt-line-height);
   overflow: hidden;
 
   // The option padding's ramp was 6 / 8 / 10px and the nearest step to 6 is 8 —
@@ -277,11 +286,13 @@
   // 4 / 8 / 12, the same tie-break `--wr-input-otp-gap` makes.
   &--sm {
     --wr-cascader-opt-font: var(--wr-control-font-size-sm);
+    --wr-cascader-opt-line-height: var(--wr-control-line-height-sm);
     --wr-cascader-opt-py: var(--wr-space-xs);
   }
 
   &--lg {
     --wr-cascader-opt-font: var(--wr-control-font-size-lg);
+    --wr-cascader-opt-line-height: var(--wr-control-line-height-lg);
     --wr-cascader-opt-py: var(--wr-space-md);
   }
 

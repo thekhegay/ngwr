@@ -123,18 +123,21 @@
 // Drag handle — restricts grab cursor to the handle (the row itself
 // stays interactive for clicks / inputs).
 .wr-drag-handle {
+  --wr-drag-handle-color: var(--wr-color-on-surface-muted);
+  --wr-drag-handle-hover-color: var(--wr-color-on-surface);
+
   cursor: grab;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: color-mix(in srgb, var(--wr-color-on-surface) 45%, transparent);
-  transition: color 0.15s ease;
+  color: var(--wr-drag-handle-color);
+  transition: color var(--wr-transition-base);
 
   // Coarse pointers: a 44px grab area around the grip glyph.
   @include theme.touch-target;
 
   &:hover {
-    color: var(--wr-color-on-surface);
+    color: var(--wr-drag-handle-hover-color);
   }
 
   &:active {

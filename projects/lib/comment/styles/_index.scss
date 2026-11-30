@@ -180,6 +180,16 @@
   }
 }
 
+// `<div wrCommentActions>` is one child of the row, so the row's gap never
+// reaches the buttons inside it. A bare wrapper takes the gap itself, on the
+// terms `.wr-toolbar__zone > div` sets out in `toolbar/styles`.
+:where(.wr-comment__actions > div:not([hidden], [class]:not([class='']), [style]:not([style='']))) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: inherit;
+}
+
 .wr-comment-composer {
   --wr-comment-composer-bg: var(--wr-color-surface);
   --wr-comment-composer-border: var(--wr-border-base);

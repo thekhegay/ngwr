@@ -469,7 +469,7 @@
     background: var(--wr-tree-trigger-bg);
     color: var(--wr-tree-trigger-color);
     border: 1px solid var(--wr-tree-trigger-border);
-    border-radius: var(--wr-tree-trigger-radius);
+    @include theme.smooth-br(var(--wr-tree-trigger-radius));
     // Density-multiplied like select / input / textarea / button. The comment
     // above promises this trigger "lines up with select / input / button", and
     // that only holds at `md` without the multiplier: at `touch` the others

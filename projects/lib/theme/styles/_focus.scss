@@ -70,6 +70,18 @@
   outline: none;
 }
 
+// Virtual scroll — the viewport is the tab stop a keyboard scrolls with, and the
+// ring is moved to the host for the reason the table's is: the viewport fills a
+// host that is `overflow: hidden`, which clips an outset ring, and the rows paint
+// over an inset one.
+.wr-virtual-scroll:has(> .wr-virtual-scroll__viewport:focus-visible) {
+  @include focus-ring;
+}
+
+.wr-virtual-scroll__viewport:focus-visible {
+  outline: none;
+}
+
 // Tabs — `.wr-tabs__strip` is `overflow-y: hidden` (to suppress a stray
 // vertical scrollbar) and its box is exactly the tab's height, so an outset
 // ring loses both horizontal strokes and renders as two disconnected bars.

@@ -75,7 +75,7 @@
     &::before {
       content: '';
       position: absolute;
-      inset-inline-start: -0.5rem;
+      inset-inline-start: calc(var(--wr-toolbar-gap) / -2);
       top: 50%;
       transform: translateY(-50%);
       height: 1.25rem;

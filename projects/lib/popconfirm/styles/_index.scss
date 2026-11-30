@@ -30,8 +30,8 @@
     padding: var(--wr-popconfirm-padding);
     background: var(--wr-color-surface);
     border: 1px solid var(--wr-popconfirm-border);
-    border-radius: var(--wr-popconfirm-radius);
-    box-shadow: var(--wr-shadow-overlay);
+    @include theme.smooth-br(var(--wr-popconfirm-radius));
+    box-shadow: var(--wr-popconfirm-shadow);
     color: var(--wr-color-on-surface);
     font-family: var(--wr-popconfirm-font-family);
     animation: wr-overlay-in var(--wr-overlay-duration) var(--wr-overlay-ease);
@@ -44,6 +44,7 @@
   --wr-popconfirm-padding: var(--wr-space-lg);
   --wr-popconfirm-border: var(--wr-border-base);
   --wr-popconfirm-radius: var(--wr-border-radius-base);
+  --wr-popconfirm-shadow: var(--wr-shadow-overlay);
   --wr-popconfirm-font-family: var(--wr-font-family-base);
   --wr-popconfirm-message-margin-block-end: var(--wr-space-md);
   --wr-popconfirm-message-font-size: var(--wr-text-sm);

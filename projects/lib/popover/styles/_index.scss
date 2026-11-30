@@ -12,6 +12,7 @@
 .wr-popover-overlay > * {
   --wr-popover-border: var(--wr-border-base);
   --wr-popover-radius: var(--wr-border-radius-base);
+  --wr-popover-shadow: var(--wr-shadow-overlay);
   --wr-popover-font-family: var(--wr-font-family-base);
 
   display: block;
@@ -20,7 +21,7 @@
   background: var(--wr-color-surface);
   border: 1px solid var(--wr-popover-border);
   @include theme.smooth-br(var(--wr-popover-radius));
-  box-shadow: var(--wr-shadow-overlay);
+  box-shadow: var(--wr-popover-shadow);
   font-family: var(--wr-popover-font-family);
   color: var(--wr-color-on-surface);
   animation: wr-overlay-in var(--wr-overlay-duration) var(--wr-overlay-ease);

@@ -27,6 +27,7 @@
 .wr-mention-panel {
   --wr-mention-panel-border: var(--wr-border-base);
   --wr-mention-panel-radius: var(--wr-border-radius-base);
+  --wr-mention-panel-shadow: var(--wr-shadow-overlay);
   --wr-mention-panel-font-family: var(--wr-font-family-base);
   --wr-mention-panel-font-size: var(--wr-text-sm);
   --wr-mention-panel-list-padding-y: var(--wr-space-xs);
@@ -43,7 +44,7 @@
   background: var(--wr-color-surface);
   border: 1px solid var(--wr-mention-panel-border);
   @include theme.smooth-br(var(--wr-mention-panel-radius));
-  box-shadow: var(--wr-shadow-overlay);
+  box-shadow: var(--wr-mention-panel-shadow);
   font-family: var(--wr-mention-panel-font-family);
   font-size: var(--wr-mention-panel-font-size);
   color: var(--wr-color-on-surface);
