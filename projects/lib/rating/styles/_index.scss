@@ -6,7 +6,7 @@
   // 1 / 2 / 3px by size: a ramp under the space scale's first step.
   --wr-rating-gap: 0.125rem;
   --wr-rating-empty: var(--wr-border-base);
-  --wr-rating-filled: var(--wr-color-warning, #ffba00);
+  --wr-rating-filled: var(--wr-color-warning);
   --wr-rating-font-family: var(--wr-font-family-base);
 
   display: inline-flex;
