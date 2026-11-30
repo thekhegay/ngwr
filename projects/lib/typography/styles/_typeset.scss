@@ -12,25 +12,23 @@
 $skip: ':not(:where(.wr-not-typeset, .wr-not-typeset *))';
 
 .wr-typeset {
-  // Headings, links, quotes and code take `on-surface`, which each scheme sets.
-  // The fixed gray scale is the same in both, so the rest carries its own dark
-  // step, inverted step for step as the original's `prose-invert`. Not
-  // `--wr-color-white`: in dark that is the canvas.
-  --wr-typeset-body: light-dark(var(--wr-color-gray-700), var(--wr-color-gray-300));
+  // Every colour is a role, so both schemes and `prefers-contrast: more` follow
+  // with nothing declared here.
+  --wr-typeset-body: var(--wr-color-on-surface-soft);
   --wr-typeset-headings: var(--wr-color-on-surface);
-  --wr-typeset-lead: light-dark(var(--wr-color-gray-600), var(--wr-color-gray-400));
+  --wr-typeset-lead: var(--wr-color-on-surface-muted);
   --wr-typeset-links: var(--wr-color-on-surface);
   --wr-typeset-bold: var(--wr-color-primary-ink);
-  --wr-typeset-counters: light-dark(var(--wr-color-gray-500), var(--wr-color-gray-400));
+  --wr-typeset-counters: var(--wr-color-on-surface-muted);
   --wr-typeset-bullets: var(--wr-color-primary);
-  --wr-typeset-hr: light-dark(var(--wr-color-gray-200), var(--wr-color-gray-700));
+  --wr-typeset-hr: var(--wr-border-subtle);
   --wr-typeset-quotes: var(--wr-color-on-surface);
-  --wr-typeset-quote-borders: light-dark(var(--wr-color-gray-200), var(--wr-color-gray-700));
-  --wr-typeset-captions: light-dark(var(--wr-color-gray-500), var(--wr-color-gray-400));
+  --wr-typeset-quote-borders: var(--wr-border-subtle);
+  --wr-typeset-captions: var(--wr-color-on-surface-muted);
   --wr-typeset-code: var(--wr-color-on-surface);
   --wr-typeset-pre-bg: var(--wr-color-fill);
-  --wr-typeset-th-borders: light-dark(var(--wr-color-gray-300), var(--wr-color-gray-600));
-  --wr-typeset-td-borders: light-dark(var(--wr-color-gray-200), var(--wr-color-gray-700));
+  --wr-typeset-th-borders: var(--wr-border-base);
+  --wr-typeset-td-borders: var(--wr-border-subtle);
 
   color: var(--wr-typeset-body);
   max-width: 65ch;
@@ -56,12 +54,12 @@ $skip: ':not(:where(.wr-not-typeset, .wr-not-typeset *))';
   :where(a)#{$skip} {
     color: var(--wr-typeset-links);
     text-decoration: underline;
-    font-weight: 500;
+    font-weight: var(--wr-font-weight-medium);
   }
 
   :where(strong)#{$skip} {
     color: var(--wr-typeset-bold);
-    font-weight: 600;
+    font-weight: var(--wr-font-weight-semibold);
   }
 
   :where(ol, ul)#{$skip} {
@@ -88,7 +86,7 @@ $skip: ':not(:where(.wr-not-typeset, .wr-not-typeset *))';
   }
 
   :where(ol > li)#{$skip}::marker {
-    font-weight: 400;
+    font-weight: var(--wr-font-weight-regular);
     color: var(--wr-typeset-counters);
   }
 
@@ -103,7 +101,7 @@ $skip: ':not(:where(.wr-not-typeset, .wr-not-typeset *))';
 
   :where(dt)#{$skip} {
     color: var(--wr-typeset-headings);
-    font-weight: 600;
+    font-weight: var(--wr-font-weight-semibold);
     margin-top: 1.25em;
   }
 
@@ -123,7 +121,7 @@ $skip: ':not(:where(.wr-not-typeset, .wr-not-typeset *))';
   }
 
   :where(blockquote)#{$skip} {
-    font-weight: 500;
+    font-weight: var(--wr-font-weight-medium);
     font-style: italic;
     color: var(--wr-typeset-quotes);
     border-inline-start: 0.25rem solid var(--wr-typeset-quote-borders);
@@ -143,42 +141,42 @@ $skip: ':not(:where(.wr-not-typeset, .wr-not-typeset *))';
   }
 
   :where(h1)#{$skip} {
-    font-weight: 800;
+    font-weight: var(--wr-font-weight-extrabold);
     font-size: 2.25em;
     margin-top: 0;
     line-height: 1.1111111;
   }
 
   :where(h2)#{$skip} {
-    font-weight: 700;
+    font-weight: var(--wr-font-weight-bold);
     font-size: 1.5em;
     margin-top: 2em;
     line-height: 1.25;
   }
 
   :where(h3)#{$skip} {
-    font-weight: 600;
+    font-weight: var(--wr-font-weight-semibold);
     font-size: 1.25em;
     margin-top: 1.6em;
     line-height: 1.4;
   }
 
   :where(h4)#{$skip} {
-    font-weight: 600;
+    font-weight: var(--wr-font-weight-semibold);
     font-size: 1.125em;
     margin-top: 1.5em;
     line-height: 1.4;
   }
 
   :where(h5)#{$skip} {
-    font-weight: 600;
+    font-weight: var(--wr-font-weight-semibold);
     font-size: 1em;
     margin-top: 1.5em;
     line-height: 1.5;
   }
 
   :where(h6)#{$skip} {
-    font-weight: 600;
+    font-weight: var(--wr-font-weight-semibold);
     font-size: 0.875em;
     margin-top: 1.5em;
     line-height: 1.5;
@@ -234,7 +232,7 @@ $skip: ':not(:where(.wr-not-typeset, .wr-not-typeset *))';
     color: var(--wr-typeset-code);
     font-family: var(--wr-font-family-mono);
     font-size: 0.875em;
-    font-weight: 500;
+    font-weight: var(--wr-font-weight-medium);
   }
 
   :where(h2 code)#{$skip} {
@@ -291,7 +289,7 @@ $skip: ':not(:where(.wr-not-typeset, .wr-not-typeset *))';
 
   :where(thead th)#{$skip} {
     color: var(--wr-typeset-headings);
-    font-weight: 600;
+    font-weight: var(--wr-font-weight-semibold);
     // A browser centres `th`; the cells under it start at the edge.
     text-align: start;
     vertical-align: bottom;
