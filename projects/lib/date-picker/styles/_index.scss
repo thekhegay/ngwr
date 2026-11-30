@@ -260,7 +260,8 @@
 //
 // That `overflow` clips a shadow drawn by anything inside the pane, so the
 // shadow is the pane's own, and the radius is here to give it the panel's
-// corners. Keep the radius equal to the radius of the panel inside.
+// corners. The time-only panel takes this radius; a calendar keeps its own
+// hook, so a calendar radius set apart from this one needs it set too.
 .wr-date-picker-overlay {
   --wr-date-picker-panel-radius: var(--wr-border-radius-base);
   --wr-date-picker-panel-shadow: var(--wr-shadow-overlay);
@@ -275,7 +276,7 @@
 .wr-date-picker-overlay > .wr-time-picker {
   --wr-time-picker-overlay-padding-y: var(--wr-space-sm);
   --wr-time-picker-overlay-padding-x: var(--wr-space-md);
-  --wr-time-picker-overlay-radius: var(--wr-border-radius-base);
+  --wr-time-picker-overlay-radius: var(--wr-date-picker-panel-radius);
 
   padding: var(--wr-time-picker-overlay-padding-y) var(--wr-time-picker-overlay-padding-x);
   background: var(--wr-time-picker-bg);
