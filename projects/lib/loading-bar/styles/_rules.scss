@@ -1,4 +1,7 @@
 .wr-loading-bar {
+  --wr-loading-bar-color: var(--wr-color-primary);
+  --wr-loading-bar-glow: color-mix(in srgb, var(--wr-loading-bar-color) 60%, transparent);
+
   position: fixed;
   top: 0;
   inset-inline: 0;
@@ -27,8 +30,8 @@
   &__fill {
     width: 0;
     height: 2px;
-    background: var(--wr-color-primary);
-    box-shadow: 0 0 8px color-mix(in srgb, var(--wr-color-primary) 60%, transparent);
+    background: var(--wr-loading-bar-color);
+    box-shadow: 0 0 8px var(--wr-loading-bar-glow);
     transition:
       width 0.15s ease-out,
       opacity 0.2s ease;

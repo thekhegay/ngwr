@@ -43,6 +43,8 @@
   --wr-form-item-label-font-size: var(--wr-text-sm);
   --wr-form-item-label-font-weight: var(--wr-font-weight-medium);
   --wr-form-item-label-line-height: var(--wr-text-sm-leading);
+  --wr-form-item-label-color: var(--wr-color-on-surface-muted);
+  --wr-form-item-error-color: var(--wr-color-danger-ink);
 
   display: flex;
   flex-direction: column;
@@ -50,7 +52,7 @@
   width: 100%;
 
   > label {
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-form-item-label-color);
     font-size: var(--wr-form-item-label-font-size);
     font-weight: var(--wr-form-item-label-font-weight);
     line-height: var(--wr-form-item-label-line-height);
@@ -59,7 +61,7 @@
 
   &--error {
     > label {
-      color: var(--wr-color-danger-ink);
+      color: var(--wr-form-item-error-color);
     }
 
     .wr-input,
@@ -73,9 +75,10 @@
 .wr-form-error {
   --wr-form-error-font-size: var(--wr-text-xs);
   --wr-form-error-line-height: var(--wr-text-xs-leading);
+  --wr-form-error-color: var(--wr-color-danger-ink);
 
   display: block;
-  color: var(--wr-color-danger-ink);
+  color: var(--wr-form-error-color);
   font-size: var(--wr-form-error-font-size);
   line-height: var(--wr-form-error-line-height);
 }
@@ -94,6 +97,12 @@
   --wr-form-field-errors-gap: var(--wr-space-xs);
   --wr-form-field-error-font-size: var(--wr-text-sm);
   --wr-form-field-error-line-height: var(--wr-leading-tight);
+  --wr-form-field-label-color: var(--wr-color-on-surface);
+  --wr-form-field-required-color: var(--wr-color-danger-ink);
+  --wr-form-field-optional-color: var(--wr-color-on-surface-muted);
+  --wr-form-field-hint-color: var(--wr-color-on-surface-muted);
+  --wr-form-field-error-color: var(--wr-color-danger-ink);
+  --wr-form-field-invalid-border: var(--wr-color-danger);
 
   display: flex;
   flex-direction: column;
@@ -104,18 +113,18 @@
     display: inline-flex;
     align-items: center;
     gap: var(--wr-form-field-label-gap);
-    color: var(--wr-color-on-surface);
+    color: var(--wr-form-field-label-color);
     font-size: var(--wr-form-field-label-font-size);
     font-weight: var(--wr-form-field-label-font-weight);
     line-height: var(--wr-form-field-label-line-height);
   }
 
   &__required {
-    color: var(--wr-color-danger-ink);
+    color: var(--wr-form-field-required-color);
   }
 
   &__optional {
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-form-field-optional-color);
     font-weight: var(--wr-form-field-optional-font-weight);
     font-size: var(--wr-form-field-optional-font-size);
   }
@@ -126,7 +135,7 @@
   }
 
   &__hint {
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-form-field-hint-color);
     font-size: var(--wr-form-field-hint-font-size);
     line-height: var(--wr-form-field-hint-line-height);
   }
@@ -142,7 +151,7 @@
   }
 
   &__error {
-    color: var(--wr-color-danger-ink);
+    color: var(--wr-form-field-error-color);
     font-size: var(--wr-form-field-error-font-size);
     line-height: var(--wr-form-field-error-line-height);
   }
@@ -164,7 +173,7 @@
   &--invalid &__control .wr-select__trigger,
   &--invalid &__control .wr-cascader__trigger,
   &--invalid &__control .wr-tree__trigger {
-    border-color: var(--wr-color-danger);
+    border-color: var(--wr-form-field-invalid-border);
   }
 
   // The three the rule above cannot reach, each for its own reason, and each

@@ -29,6 +29,7 @@ $skip: ':not(:where(.wr-not-typeset, .wr-not-typeset *))';
   --wr-typeset-pre-bg: var(--wr-color-fill);
   --wr-typeset-th-borders: var(--wr-border-base);
   --wr-typeset-td-borders: var(--wr-border-subtle);
+  --wr-typeset-code-bg: var(--wr-color-fill);
 
   color: var(--wr-typeset-body);
   max-width: 65ch;
@@ -228,7 +229,7 @@ $skip: ':not(:where(.wr-not-typeset, .wr-not-typeset *))';
   :where(code)#{$skip} {
     padding: 0.125rem 0.375rem;
     border-radius: var(--wr-border-radius-sm);
-    background: var(--wr-color-fill);
+    background: var(--wr-typeset-code-bg);
     color: var(--wr-typeset-code);
     font-family: var(--wr-font-family-mono);
     font-size: 0.875em;

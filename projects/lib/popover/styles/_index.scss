@@ -14,16 +14,18 @@
   --wr-popover-radius: var(--wr-border-radius-base);
   --wr-popover-shadow: var(--wr-shadow-overlay);
   --wr-popover-font-family: var(--wr-font-family-base);
+  --wr-popover-bg: var(--wr-color-surface);
+  --wr-popover-color: var(--wr-color-on-surface);
 
   display: block;
   min-width: 8rem;
   max-width: 22rem;
-  background: var(--wr-color-surface);
+  background: var(--wr-popover-bg);
   border: 1px solid var(--wr-popover-border);
   @include theme.smooth-br(var(--wr-popover-radius));
   box-shadow: var(--wr-popover-shadow);
   font-family: var(--wr-popover-font-family);
-  color: var(--wr-color-on-surface);
+  color: var(--wr-popover-color);
   animation: wr-overlay-in var(--wr-overlay-duration) var(--wr-overlay-ease);
   // rtl-ok: scale-in growth corner — `transform-origin` takes no logical keywords
   transform-origin: top left;
@@ -225,7 +227,7 @@
 @include arrow.anchored-arrow(
   $pane: '.wr-popover-overlay',
   $panel: '> *',
-  $background: var(--wr-color-surface),
+  $background: var(--wr-popover-bg),
   $border: var(--wr-popover-border)
 );
 

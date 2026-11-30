@@ -15,12 +15,13 @@
   --wr-divider-aside: 1rem;
   --wr-divider-font-size: var(--wr-text-sm);
   --wr-divider-line-height: var(--wr-text-sm-leading);
+  --wr-divider-label-color: var(--wr-color-on-surface-muted);
 
   display: flex;
   align-items: center;
   width: 100%;
   user-select: none;
-  color: var(--wr-color-on-surface-muted);
+  color: var(--wr-divider-label-color);
   font-size: var(--wr-divider-font-size);
   line-height: var(--wr-divider-line-height);
 

@@ -21,6 +21,15 @@
   --wr-speed-dial-gap: var(--wr-space-md);
   --wr-speed-dial-font-family: var(--wr-font-family-base);
   --wr-speed-dial-action-border: var(--wr-border-base);
+  --wr-speed-dial-bg: var(--wr-color-primary);
+  --wr-speed-dial-color: var(--wr-color-primary-contrast);
+  --wr-speed-dial-shadow: var(--wr-shadow-float);
+  --wr-speed-dial-action-bg: var(--wr-color-surface);
+  --wr-speed-dial-action-color: var(--wr-color-on-surface);
+  --wr-speed-dial-action-shadow: var(--wr-shadow-float);
+  --wr-speed-dial-action-hover-bg: var(--wr-color-primary);
+  --wr-speed-dial-action-hover-border: var(--wr-color-primary);
+  --wr-speed-dial-action-hover-color: var(--wr-color-primary-contrast);
 
   position: relative;
   display: inline-block;
@@ -55,10 +64,10 @@
     justify-content: center;
     border: 0;
     border-radius: 50%;
-    background: var(--wr-color-primary);
-    color: var(--wr-color-primary-contrast, var(--wr-color-surface));
+    background: var(--wr-speed-dial-bg);
+    color: var(--wr-speed-dial-color);
     cursor: pointer;
-    box-shadow: var(--wr-shadow-float);
+    box-shadow: var(--wr-speed-dial-shadow);
     transition: transform var(--wr-transition-base);
 
     --wr-icon-size: 1.25rem;
@@ -206,8 +215,8 @@
     // decided to live with. The shadow is what has to carry it.
     border: 1px solid var(--wr-speed-dial-action-border);
     border-radius: 50%;
-    background: var(--wr-color-surface);
-    color: var(--wr-color-on-surface);
+    background: var(--wr-speed-dial-action-bg);
+    color: var(--wr-speed-dial-action-color);
     cursor: pointer;
     // The token, like the TRIGGER forty lines above — not a hand-rolled alpha.
     // This used to be a hand-rolled 18% backdrop-black shadow, which is the
@@ -217,7 +226,7 @@
     // that matches that canvas exactly (1.00:1) and a 1.41:1 hairline, the
     // action buttons of a dark-mode speed dial had no visible body at all —
     // three icons apparently floating on the page.
-    box-shadow: var(--wr-shadow-float);
+    box-shadow: var(--wr-speed-dial-action-shadow);
     transition:
       transform var(--wr-transition-base),
       background var(--wr-transition-base);
@@ -226,9 +235,9 @@
 
     &:hover {
       transform: scale(1.06);
-      background: var(--wr-color-primary);
-      border-color: var(--wr-color-primary);
-      color: var(--wr-color-primary-contrast, var(--wr-color-surface));
+      background: var(--wr-speed-dial-action-hover-bg);
+      border-color: var(--wr-speed-dial-action-hover-border);
+      color: var(--wr-speed-dial-action-hover-color);
     }
   }
 }

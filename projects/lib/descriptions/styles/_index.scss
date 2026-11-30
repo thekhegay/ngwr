@@ -24,10 +24,14 @@
   // Written by an item with a `span`. Reset here so a list nested in an item's
   // value does not inherit the span of the item around it.
   --wr-descriptions-span: initial;
+  --wr-descriptions-color: var(--wr-color-on-surface);
+  --wr-descriptions-label-color: var(--wr-color-on-surface-muted);
+  --wr-descriptions-value-color: var(--wr-color-on-surface);
+  --wr-descriptions-label-bg: var(--wr-color-fill);
 
   display: block;
   font-family: var(--wr-descriptions-font-family);
-  color: var(--wr-color-on-surface);
+  color: var(--wr-descriptions-color);
 
   // Opt-in (`responsive`): query the box's own width so inline layouts reflow
   // to stacked inside a narrow card / side panel, regardless of the viewport.
@@ -63,7 +67,7 @@
   &__label {
     font-size: var(--wr-descriptions-label-font-size);
     font-weight: var(--wr-descriptions-label-font-weight);
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-descriptions-label-color);
     text-transform: uppercase;
     letter-spacing: var(--wr-descriptions-label-letter-spacing);
   }
@@ -72,7 +76,7 @@
     margin: 0;
     font-size: var(--wr-descriptions-value-font-size);
     line-height: var(--wr-descriptions-value-line-height);
-    color: var(--wr-color-on-surface);
+    color: var(--wr-descriptions-value-color);
   }
 
   // Inline
@@ -142,7 +146,7 @@
   }
 
   &--bordered#{&}--inline &__label {
-    background: var(--wr-color-fill);
+    background: var(--wr-descriptions-label-bg);
     border-inline-end: 1px solid var(--wr-descriptions-border);
   }
 

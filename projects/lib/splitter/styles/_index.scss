@@ -6,6 +6,9 @@
   --wr-splitter-divider-bg: var(--wr-border-base);
   --wr-splitter-handle-border: var(--wr-border-base);
   --wr-splitter-handle-radius: var(--wr-control-radius-sm);
+  --wr-splitter-divider-hover-bg: var(--wr-color-primary);
+  --wr-splitter-handle-bg: var(--wr-color-surface);
+  --wr-splitter-handle-shadow: var(--wr-shadow-sm);
 
   display: flex;
   width: 100%;
@@ -62,7 +65,7 @@
 
     &:hover,
     &:focus-visible {
-      background: var(--wr-color-primary);
+      background: var(--wr-splitter-divider-hover-bg);
     }
 
     &:focus-visible {
@@ -81,9 +84,9 @@
   }
 
   &__handle {
-    background: var(--wr-color-surface);
+    background: var(--wr-splitter-handle-bg);
     border: 1px solid var(--wr-splitter-handle-border);
-    box-shadow: var(--wr-shadow-sm);
+    box-shadow: var(--wr-splitter-handle-shadow);
     display: inline-block;
     flex: 0 0 auto;
   }

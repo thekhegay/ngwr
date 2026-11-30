@@ -14,6 +14,7 @@
   --wr-switch-bg-checked: var(--wr-color-primary);
   --wr-switch-thumb: var(--wr-color-surface);
   --wr-switch-color: var(--wr-color-on-surface);
+  --wr-switch-thumb-shadow: var(--wr-shadow-xs);
 
   // The containing block of the visually hidden input: without it the input is
   // placed against a positioned ancestor outside any scroller between them, and
@@ -69,7 +70,7 @@
     height: var(--wr-switch-thumb-size);
     background: var(--wr-switch-thumb);
     border-radius: 50%;
-    box-shadow: var(--wr-shadow-xs);
+    box-shadow: var(--wr-switch-thumb-shadow);
     // Follows the property above — a `transition: left` would no longer name the
     // property that moves, and the thumb would snap instead of glide.
     transition: inset-inline-start var(--wr-transition-base);

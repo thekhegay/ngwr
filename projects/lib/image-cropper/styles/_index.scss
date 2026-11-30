@@ -4,6 +4,11 @@
 .wr-image-cropper {
   --wr-image-cropper-font-family: var(--wr-font-family-base);
   --wr-image-cropper-handle-edge: color-mix(in srgb, var(--wr-color-backdrop) 15%, transparent);
+  --wr-image-cropper-backdrop-bg: var(--wr-color-overlay);
+  --wr-image-cropper-window-border: var(--wr-color-surface);
+  --wr-image-cropper-window-edge: color-mix(in srgb, var(--wr-color-primary) 60%, transparent);
+  --wr-image-cropper-handle-bg: var(--wr-color-surface);
+  --wr-image-cropper-handle-border: var(--wr-color-primary);
 
   display: block;
   font-family: var(--wr-image-cropper-font-family);
@@ -65,16 +70,16 @@
   &__backdrop {
     position: absolute;
     inset: 0;
-    background: var(--wr-color-overlay);
+    background: var(--wr-image-cropper-backdrop-bg);
     pointer-events: none;
   }
 
   &__window {
     position: absolute;
     box-sizing: border-box;
-    border: 1px solid var(--wr-color-surface);
+    border: 1px solid var(--wr-image-cropper-window-border);
     cursor: move;
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--wr-color-primary) 60%, transparent);
+    box-shadow: 0 0 0 1px var(--wr-image-cropper-window-edge);
 
     &:focus-visible {
       @include theme.focus-ring;
@@ -92,8 +97,8 @@
     position: absolute;
     width: 0.75rem;
     height: 0.75rem;
-    background: var(--wr-color-surface);
-    border: 1px solid var(--wr-color-primary);
+    background: var(--wr-image-cropper-handle-bg);
+    border: 1px solid var(--wr-image-cropper-handle-border);
     border-radius: 50%;
     box-shadow: 0 0 0 1px var(--wr-image-cropper-handle-edge);
     box-sizing: border-box;
@@ -170,11 +175,13 @@
     --wr-image-cropper-empty-padding: var(--wr-space-xl);
     --wr-image-cropper-empty-border: var(--wr-border-base);
     --wr-image-cropper-empty-radius: var(--wr-border-radius-base);
+    --wr-image-cropper-empty-color: var(--wr-color-on-surface-muted);
+    --wr-image-cropper-empty-bg: var(--wr-color-hover);
 
     padding: var(--wr-image-cropper-empty-padding);
     text-align: center;
-    color: var(--wr-color-on-surface-muted);
-    background: var(--wr-color-hover);
+    color: var(--wr-image-cropper-empty-color);
+    background: var(--wr-image-cropper-empty-bg);
     border: 1px dashed var(--wr-image-cropper-empty-border);
     @include theme.smooth-br(var(--wr-image-cropper-empty-radius));
   }

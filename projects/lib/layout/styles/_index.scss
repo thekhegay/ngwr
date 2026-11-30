@@ -2,12 +2,14 @@
 @include theme.loaded('layout');
 
 .wr-layout {
+  --wr-layout-bg: var(--wr-color-surface);
+
   display: flex;
   flex-direction: column;
   flex: 1 1 auto;
   min-height: 0;
   min-width: 0;
-  background: var(--wr-color-surface);
+  background: var(--wr-layout-bg);
 
   // When a sider is among direct children, switch to row.
   &--has-sider {
@@ -16,55 +18,68 @@
 }
 
 .wr-layout-header {
+  --wr-layout-header-bg: var(--wr-color-surface);
+  --wr-layout-header-border: var(--wr-border-base);
+  --wr-layout-header-color: var(--wr-color-on-surface);
+
   display: flex;
   align-items: center;
   flex: 0 0 auto;
   min-height: 3.5rem;
   padding: 0 var(--wr-space-xl);
-  background: var(--wr-color-surface);
-  border-bottom: 1px solid var(--wr-border-base);
+  background: var(--wr-layout-header-bg);
+  border-bottom: 1px solid var(--wr-layout-header-border);
   font-family: var(--wr-font-family-base);
-  color: var(--wr-color-on-surface);
+  color: var(--wr-layout-header-color);
 }
 
 .wr-layout-content {
   // One length: `wr-page-header[bleed]` negates it to reach the edges.
   --wr-layout-content-padding: var(--wr-space-xl);
+  --wr-layout-content-bg: var(--wr-color-surface);
+  --wr-layout-content-color: var(--wr-color-on-surface);
 
   display: block;
   flex: 1 1 auto;
   min-height: 0;
   min-width: 0;
   padding: var(--wr-layout-content-padding);
-  background: var(--wr-color-surface);
+  background: var(--wr-layout-content-bg);
   font-family: var(--wr-font-family-base);
-  color: var(--wr-color-on-surface);
+  color: var(--wr-layout-content-color);
 }
 
 .wr-layout-footer {
+  --wr-layout-footer-bg: var(--wr-color-surface);
+  --wr-layout-footer-border: var(--wr-border-base);
+  --wr-layout-footer-color: var(--wr-color-on-surface-muted);
+
   display: flex;
   align-items: center;
   flex: 0 0 auto;
   min-height: 3rem;
   padding: 0 var(--wr-space-xl);
-  background: var(--wr-color-surface);
-  border-top: 1px solid var(--wr-border-base);
+  background: var(--wr-layout-footer-bg);
+  border-top: 1px solid var(--wr-layout-footer-border);
   font-family: var(--wr-font-family-base);
-  color: var(--wr-color-on-surface-muted);
+  color: var(--wr-layout-footer-color);
 }
 
 .wr-layout-sider {
+  --wr-layout-sider-bg: var(--wr-color-surface);
+  --wr-layout-sider-border: var(--wr-border-base);
+
   flex: 0 0 auto;
   min-height: 0;
-  background: var(--wr-color-surface);
-  border-inline-end: 1px solid var(--wr-border-base);
+  background: var(--wr-layout-sider-bg);
+  border-inline-end: 1px solid var(--wr-layout-sider-border);
   transition: width var(--wr-transition-base);
   overflow: hidden;
 
   &--reverse {
     order: 1;
     border-inline-end: 0;
-    border-inline-start: 1px solid var(--wr-border-base);
+    border-inline-start: 1px solid var(--wr-layout-sider-border);
   }
 }
 

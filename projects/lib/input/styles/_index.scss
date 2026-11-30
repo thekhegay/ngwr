@@ -149,6 +149,10 @@
   --wr-input-group-clear-radius: var(--wr-border-radius-pill);
   // The × is a bare `.wr-icon__svg` and the spinner a `sm` `wr-spinner`: both `1em`.
   --wr-input-group-clear-icon-size: var(--wr-control-font-size-md);
+  --wr-input-group-action-color: var(--wr-color-on-surface-muted);
+  --wr-input-group-clear-hover-bg: color-mix(in srgb, var(--wr-color-on-surface) 6%, transparent);
+  --wr-input-group-clear-hover-color: var(--wr-color-on-surface);
+  --wr-input-group-toggle-hover-color: var(--wr-color-primary);
 
   display: inline-flex;
   align-items: stretch;
@@ -272,7 +276,7 @@
   &__spinner {
     flex: 0 0 auto;
     align-self: center;
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-input-group-action-color);
     font-size: var(--wr-input-group-clear-icon-size);
     margin-inline-end: var(--wr-input-group-affix-gap);
 
@@ -300,8 +304,8 @@
       color 0.12s ease;
 
     &:hover {
-      background: color-mix(in srgb, var(--wr-color-on-surface) 6%, transparent);
-      color: var(--wr-color-on-surface);
+      background: var(--wr-input-group-clear-hover-bg);
+      color: var(--wr-input-group-clear-hover-color);
     }
   }
 
@@ -362,7 +366,7 @@
     font-size: inherit;
 
     &:hover:not(:disabled) {
-      color: var(--wr-color-primary);
+      color: var(--wr-input-group-toggle-hover-color);
     }
 
     &:disabled {

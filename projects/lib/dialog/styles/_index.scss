@@ -61,7 +61,8 @@
 
 .wr-dialog-backdrop {
   --wr-dialog-backdrop-filter: var(--wr-overlay-backdrop-filter);
-  background: var(--wr-color-overlay);
+  --wr-dialog-backdrop-bg: var(--wr-color-overlay);
+  background: var(--wr-dialog-backdrop-bg);
   backdrop-filter: var(--wr-dialog-backdrop-filter);
 }
 
@@ -104,6 +105,12 @@
   --wr-dialog-intent-success: var(--wr-color-success);
   --wr-dialog-intent-warning: var(--wr-color-warning);
   --wr-dialog-intent-danger: var(--wr-color-danger);
+  --wr-dialog-color: var(--wr-color-on-surface);
+  --wr-dialog-title-color: var(--wr-color-on-surface);
+  --wr-dialog-close-color: var(--wr-color-on-surface-muted);
+  --wr-dialog-close-hover-color: var(--wr-color-on-surface);
+  --wr-dialog-close-hover-bg: var(--wr-color-hover);
+  --wr-dialog-content-color: var(--wr-color-on-surface);
 
   display: flex;
   flex-direction: column;
@@ -128,7 +135,7 @@
   box-shadow: var(--wr-dialog-shadow);
   overflow: hidden;
   font-family: var(--wr-dialog-font-family);
-  color: var(--wr-color-on-surface);
+  color: var(--wr-dialog-color);
 
   animation: wr-dialog-enter var(--wr-overlay-duration) var(--wr-overlay-ease);
 
@@ -212,7 +219,7 @@
   &__title {
     margin: 0;
     padding: var(--wr-dialog-padding-y) var(--wr-dialog-padding-x);
-    color: var(--wr-color-on-surface);
+    color: var(--wr-dialog-title-color);
     font-size: var(--wr-dialog-title-font-size);
     font-weight: var(--wr-dialog-title-font-weight);
     line-height: var(--wr-dialog-title-line-height);
@@ -234,7 +241,7 @@
     background: transparent;
     border: 0;
     padding: var(--wr-dialog-close-padding);
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-dialog-close-color);
     cursor: pointer;
     border-radius: var(--wr-dialog-close-radius);
     transition:
@@ -253,8 +260,8 @@
     @include theme.touch-target($positioned: true); // 16px glyph -> 44px tap area
 
     &:hover {
-      color: var(--wr-color-on-surface);
-      background: var(--wr-color-hover);
+      color: var(--wr-dialog-close-hover-color);
+      background: var(--wr-dialog-close-hover-bg);
     }
 
     &:focus-visible {
@@ -276,7 +283,7 @@
     flex: 1 1 auto;
     padding: var(--wr-dialog-padding-y) var(--wr-dialog-padding-x);
     overflow: auto;
-    color: var(--wr-color-on-surface);
+    color: var(--wr-dialog-content-color);
     font-size: var(--wr-dialog-content-font-size);
     line-height: var(--wr-dialog-content-line-height);
   }

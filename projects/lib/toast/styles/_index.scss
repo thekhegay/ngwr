@@ -211,6 +211,8 @@ $toast-colors: (
   --wr-toast-action-padding-x: var(--wr-space-sm);
   --wr-toast-action-font-size: var(--wr-text-sm);
   --wr-toast-action-font-weight: var(--wr-font-weight-medium);
+  --wr-toast-action-icon-color: var(--wr-color-on-surface-muted);
+  --wr-toast-action-icon-hover-color: var(--wr-color-on-surface);
 
   position: relative;
   display: flex;
@@ -321,7 +323,7 @@ $toast-colors: (
     background: transparent;
     border: 0;
     padding: var(--wr-toast-action-padding);
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-toast-action-icon-color);
     cursor: pointer;
     border-radius: var(--wr-toast-action-radius);
     line-height: 0;
@@ -344,8 +346,8 @@ $toast-colors: (
     @include theme.touch-target;
 
     &:hover {
-      color: var(--wr-color-on-surface);
-      background: var(--wr-color-hover);
+      color: var(--wr-toast-action-icon-hover-color);
+      background: var(--wr-toast-action-hover-bg);
     }
 
     // The shared ring, as on the alert's, dialog's and drawer's ×. These two
@@ -461,6 +463,11 @@ $toast-colors: (
   --wr-toast-host-close-all-font-size: var(--wr-text-xs);
   --wr-toast-host-close-all-font-weight: var(--wr-font-weight-medium);
   --wr-toast-host-close-all-line-height: var(--wr-text-xs-leading);
+  --wr-toast-host-close-all-bg: var(--wr-color-surface);
+  --wr-toast-host-close-all-color: var(--wr-color-on-surface-muted);
+  --wr-toast-host-close-all-shadow: var(--wr-shadow-xs);
+  --wr-toast-host-close-all-hover-color: var(--wr-color-on-surface);
+  --wr-toast-host-close-all-hover-border: var(--wr-color-on-surface-muted);
 
   // Full bleed to match toast width so the cursor never leaves a hit
   // region between toasts and button (was a source of expand/collapse
@@ -468,26 +475,26 @@ $toast-colors: (
   align-self: stretch;
   pointer-events: auto;
   appearance: none;
-  background: var(--wr-color-surface);
+  background: var(--wr-toast-host-close-all-bg);
   border: 1px solid var(--wr-toast-host-close-all-border);
   @include theme.smooth-br(var(--wr-toast-host-close-all-radius));
   padding: var(--wr-toast-host-close-all-padding-y) var(--wr-toast-host-close-all-padding-x);
-  color: var(--wr-color-on-surface-muted);
+  color: var(--wr-toast-host-close-all-color);
   font-family: var(--wr-toast-host-close-all-font-family);
   font-size: var(--wr-toast-host-close-all-font-size);
   font-weight: var(--wr-toast-host-close-all-font-weight);
   line-height: var(--wr-toast-host-close-all-line-height);
   text-align: center;
   cursor: pointer;
-  box-shadow: var(--wr-shadow-xs);
+  box-shadow: var(--wr-toast-host-close-all-shadow);
   transition:
     color var(--wr-transition-base),
     background var(--wr-transition-base),
     border-color var(--wr-transition-base);
 
   &:hover {
-    color: var(--wr-color-on-surface);
-    border-color: var(--wr-color-on-surface-muted);
+    color: var(--wr-toast-host-close-all-hover-color);
+    border-color: var(--wr-toast-host-close-all-hover-border);
   }
 }
 

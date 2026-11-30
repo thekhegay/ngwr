@@ -26,11 +26,13 @@
   --wr-list-selected-font-weight: var(--wr-font-weight-medium);
   --wr-list-font-family: var(--wr-font-family-base);
   --wr-list-font-size: var(--wr-text-sm);
+  --wr-list-color: var(--wr-color-on-surface);
+  --wr-list-aside-color: color-mix(in srgb, var(--wr-color-on-surface) 65%, transparent);
 
   display: block;
   font-family: var(--wr-list-font-family);
   font-size: var(--wr-list-font-size);
-  color: var(--wr-color-on-surface);
+  color: var(--wr-list-color);
   background: var(--wr-list-bg);
 
   &__items {
@@ -109,7 +111,7 @@
     display: inline-flex;
     align-items: center;
     flex: 0 0 auto;
-    color: color-mix(in srgb, var(--wr-color-on-surface) 65%, transparent);
+    color: var(--wr-list-aside-color);
 
     &:empty {
       display: none;

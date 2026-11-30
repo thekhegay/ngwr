@@ -35,6 +35,9 @@
   // one grouped control.
   --wr-pagination-jump-width: 3.5rem;
   --wr-pagination-cap-radius: var(--wr-border-radius-sm);
+  --wr-pagination-total-color: var(--wr-color-on-surface-muted);
+  --wr-pagination-ellipsis-color: var(--wr-color-on-surface-muted);
+  --wr-pagination-current-color: var(--wr-color-on-surface);
 
   display: block;
   // Breathing room of its own. A pager almost always sits right under a table or
@@ -80,7 +83,7 @@
   }
 
   &__total {
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-pagination-total-color);
     font-family: var(--wr-pagination-font-family);
     font-size: var(--wr-pagination-total-font-size);
   }
@@ -129,7 +132,7 @@
     display: inline-flex;
     min-width: var(--wr-pagination-cell);
     justify-content: center;
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-pagination-ellipsis-color);
     user-select: none;
   }
 
@@ -139,7 +142,7 @@
     display: none;
     align-items: center;
     padding: 0 var(--wr-pagination-current-padding-x);
-    color: var(--wr-color-on-surface);
+    color: var(--wr-pagination-current-color);
     font-family: var(--wr-pagination-font-family);
     font-size: var(--wr-pagination-current-font-size);
     font-variant-numeric: tabular-nums;

@@ -4,6 +4,7 @@
 .wr-timeline {
   --wr-timeline-font-family: var(--wr-font-family-base);
   --wr-timeline-gap: var(--wr-space-xl);
+  --wr-timeline-color: var(--wr-color-on-surface);
 
   display: flex;
   // Claim the full row even when nested in a flex-row demo wrapper.
@@ -11,7 +12,7 @@
   width: 100%;
   min-width: 0;
   font-family: var(--wr-timeline-font-family);
-  color: var(--wr-color-on-surface);
+  color: var(--wr-timeline-color);
 
   &--vertical {
     flex-direction: column;
@@ -33,6 +34,12 @@
   --wr-timeline-item-connector: var(--wr-border-base);
   // Horizontal only — the vertical layout puts the body beside the dot.
   --wr-timeline-item-body-margin-top: var(--wr-space-sm);
+  --wr-timeline-item-dot-color: var(--wr-color-primary);
+  --wr-timeline-item-dot-halo: var(--wr-color-surface);
+  --wr-timeline-item-dot-success-color: var(--wr-color-success);
+  --wr-timeline-item-dot-warning-color: var(--wr-color-warning);
+  --wr-timeline-item-dot-danger-color: var(--wr-color-danger);
+  --wr-timeline-item-dot-neutral-color: var(--wr-color-on-surface-muted);
 
   position: relative;
   display: flex;
@@ -47,8 +54,8 @@
     // Centers the 12px dot on the 16px first text line (time or title).
     margin-top: 0.125rem;
     border-radius: 50%;
-    background: var(--wr-color-primary);
-    box-shadow: 0 0 0 2px var(--wr-color-surface);
+    background: var(--wr-timeline-item-dot-color);
+    box-shadow: 0 0 0 2px var(--wr-timeline-item-dot-halo);
     z-index: 1;
   }
 
@@ -66,13 +73,13 @@
   &--success &__dot {
     // A filled block: finished.
     border-radius: 2px;
-    background: var(--wr-color-success);
+    background: var(--wr-timeline-item-dot-success-color);
   }
 
   &--warning &__dot {
     clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
     border-radius: 0;
-    background: var(--wr-color-warning);
+    background: var(--wr-timeline-item-dot-warning-color);
   }
 
   &--danger &__dot {
@@ -80,7 +87,7 @@
     // against the square and the triangle above it.
     rotate: 45deg;
     border-radius: 2px;
-    background: var(--wr-color-danger);
+    background: var(--wr-timeline-item-dot-danger-color);
   }
 
   &--neutral &__dot {
@@ -91,8 +98,8 @@
     // holds as a GRAPHIC, which WCAG asks 3:1 of rather than 4.5:1.
     background: transparent;
     box-shadow:
-      inset 0 0 0 2px var(--wr-color-on-surface-muted),
-      0 0 0 2px var(--wr-color-surface);
+      inset 0 0 0 2px var(--wr-timeline-item-dot-neutral-color),
+      0 0 0 2px var(--wr-timeline-item-dot-halo);
   }
 
   &__body {
@@ -105,10 +112,11 @@
     --wr-timeline-item-time-line-height: var(--wr-text-xs-leading);
     --wr-timeline-item-time-font-weight: var(--wr-font-weight-medium);
     --wr-timeline-item-time-margin-bottom: var(--wr-space-xs);
+    --wr-timeline-item-time-color: var(--wr-color-on-surface-muted);
 
     font-size: var(--wr-timeline-item-time-font-size);
     line-height: var(--wr-timeline-item-time-line-height);
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-timeline-item-time-color);
     font-weight: var(--wr-timeline-item-time-font-weight);
     margin-bottom: var(--wr-timeline-item-time-margin-bottom);
   }
@@ -127,11 +135,12 @@
     --wr-timeline-item-content-margin-top: var(--wr-space-xs);
     --wr-timeline-item-content-font-size: var(--wr-text-sm);
     --wr-timeline-item-content-line-height: var(--wr-leading-relaxed);
+    --wr-timeline-item-content-color: var(--wr-color-on-surface);
 
     margin-top: var(--wr-timeline-item-content-margin-top);
     font-size: var(--wr-timeline-item-content-font-size);
     line-height: var(--wr-timeline-item-content-line-height);
-    color: var(--wr-color-on-surface);
+    color: var(--wr-timeline-item-content-color);
   }
 
   // Vertical: connector line between dots.

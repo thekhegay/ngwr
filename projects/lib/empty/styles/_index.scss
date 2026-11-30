@@ -26,6 +26,10 @@
   --wr-empty-description-font-size: var(--wr-text-sm);
   --wr-empty-actions-gap: var(--wr-space-sm);
   --wr-empty-actions-margin-top: var(--wr-space-sm);
+  --wr-empty-color: var(--wr-color-on-surface-muted);
+  --wr-empty-icon-color: var(--wr-color-on-surface-muted);
+  --wr-empty-title-color: var(--wr-color-on-surface);
+  --wr-empty-description-color: var(--wr-color-on-surface-muted);
 
   display: flex;
   flex-direction: column;
@@ -38,11 +42,11 @@
   // that want a compact inline empty can override `width`/`min-height`.
   width: 100%;
   min-height: 100%;
-  color: var(--wr-color-on-surface-muted);
+  color: var(--wr-empty-color);
   text-align: center;
 
   &__icon {
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-empty-icon-color);
     opacity: 0.6;
     margin-bottom: var(--wr-empty-icon-margin-bottom);
     width: var(--wr-empty-icon-size);
@@ -54,18 +58,18 @@
   // `<wr-icon>` sets `color: inherit` on its own host at equal specificity; the
   // type selector wins it back so a custom icon stays as muted as the default.
   wr-icon.wr-empty__icon {
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-empty-icon-color);
   }
 
   &__title {
-    color: var(--wr-color-on-surface);
+    color: var(--wr-empty-title-color);
     font-size: var(--wr-empty-title-font-size);
     font-weight: var(--wr-empty-title-font-weight);
   }
 
   &__description {
     font-size: var(--wr-empty-description-font-size);
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-empty-description-color);
     max-width: 32rem;
 
     &:empty {

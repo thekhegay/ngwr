@@ -29,6 +29,9 @@
   --wr-page-header-sticky-bg: var(--wr-color-surface);
   // Read only under `bleed`. Inherited from `wr-layout-content`, zero outside one.
   --wr-page-header-bleed: var(--wr-layout-content-padding, 0px);
+  --wr-page-header-breadcrumbs-color: var(--wr-color-on-surface-muted);
+  --wr-page-header-title-color: var(--wr-color-on-surface);
+  --wr-page-header-subtitle-color: var(--wr-color-on-surface-muted);
 
   display: flex;
   flex-direction: column;
@@ -109,7 +112,7 @@
 
   &__breadcrumbs {
     font-size: var(--wr-page-header-breadcrumbs-font-size);
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-page-header-breadcrumbs-color);
 
     &:empty {
       display: none;
@@ -137,14 +140,14 @@
     font-weight: var(--wr-page-header-title-font-weight);
     line-height: var(--wr-page-header-title-line-height);
     letter-spacing: -0.015em;
-    color: var(--wr-color-on-surface);
+    color: var(--wr-page-header-title-color);
   }
 
   &__subtitle {
     margin: 0;
     font-size: var(--wr-page-header-subtitle-font-size);
     line-height: var(--wr-page-header-subtitle-line-height);
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-page-header-subtitle-color);
   }
 
   &__actions {

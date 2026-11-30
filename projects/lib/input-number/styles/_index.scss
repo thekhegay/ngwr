@@ -32,6 +32,11 @@
   // larger than the half-button, which is what scales it down to a quarter-disc
   // (see `&--rounded` below); the pill token is the library's own "oversized".
   --wr-input-number-step-cap-radius: var(--wr-border-radius-pill);
+  --wr-input-number-step-color: var(--wr-color-on-surface-muted);
+  --wr-input-number-step-hover-color: var(--wr-color-primary);
+  --wr-input-number-step-hover-bg: color-mix(in srgb, var(--wr-color-primary) 8%, transparent);
+  --wr-input-number-step-active-color: var(--wr-color-primary);
+  --wr-input-number-step-active-bg: color-mix(in srgb, var(--wr-color-primary) 18%, transparent);
 
   display: inline-block;
 
@@ -117,7 +122,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-input-number-step-color);
     cursor: pointer;
     outline: 0;
     transition:
@@ -125,14 +130,14 @@
       background var(--wr-transition-base);
 
     &:hover:not(:disabled) {
-      color: var(--wr-color-primary);
-      background: color-mix(in srgb, var(--wr-color-primary) 8%, transparent);
+      color: var(--wr-input-number-step-hover-color);
+      background: var(--wr-input-number-step-hover-bg);
     }
 
     // Pressed state — clearer feedback on click + held auto-repeat.
     &:active:not(:disabled) {
-      color: var(--wr-color-primary);
-      background: color-mix(in srgb, var(--wr-color-primary) 18%, transparent);
+      color: var(--wr-input-number-step-active-color);
+      background: var(--wr-input-number-step-active-bg);
     }
 
     // Suppress the focus ring from mouse clicks — buttons are tabindex="-1"
