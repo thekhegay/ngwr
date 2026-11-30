@@ -14,7 +14,8 @@
         [(active)]="idx"
         autoplay
         pauseButton
-        style="width: 100%; aspect-ratio: 16 / 9; border-radius: 0.5rem; overflow: hidden"
+        class="ngwr-demo-frame ngwr-demo-frame--clip"
+        style="width: 100%; aspect-ratio: 16 / 9"
       >
         @for (slide of slides; track $index) {
           <wr-carousel-slide>

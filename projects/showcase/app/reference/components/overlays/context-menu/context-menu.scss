@@ -11,7 +11,7 @@
   width: 100%;
   height: 8rem;
   border: 1px dashed var(--wr-border-base);
-  border-radius: 0.5rem;
+  border-radius: var(--wr-border-radius-base);
   color: var(--wr-color-on-surface-muted);
   @include site.transition(border-color);
 

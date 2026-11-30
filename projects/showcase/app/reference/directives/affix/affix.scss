@@ -6,7 +6,7 @@
   height: 18rem;
   overflow: auto;
   border: 1px solid var(--wr-border-base);
-  border-radius: 0.5rem;
+  border-radius: var(--wr-border-radius-base);
   background: var(--wr-color-surface);
 
   &:focus-visible {

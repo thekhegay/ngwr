@@ -47,6 +47,21 @@
   forced-color-adjust: none;
 }
 
+// The corner of a demo's own box: a component host sized on the page, or a
+// sample block. `--outlined` draws the hairline around it and `--clip` cuts its
+// children to the corner; size and anything else stay with the demo.
+.ngwr-demo-frame {
+  border-radius: var(--wr-border-radius-base);
+
+  &--outlined {
+    border: 1px solid var(--wr-border-base);
+  }
+
+  &--clip {
+    overflow: hidden;
+  }
+}
+
 // A box a demo scrolls inside, so a sticky element can be seen pinning on the
 // page. Focusable, since a scrolling region must be reachable by keyboard, so
 // it takes the site's ring. `scroll-padding` keeps a focused row out from under

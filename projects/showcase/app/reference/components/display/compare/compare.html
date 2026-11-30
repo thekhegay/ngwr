@@ -12,14 +12,8 @@
     <ngwr-doc-snippet code="">
       <wr-compare
         [(position)]="imagePos"
-        style="
-          display: block;
-          width: 100%;
-          max-width: 36rem;
-          aspect-ratio: 16 / 10;
-          border-radius: 0.5rem;
-          overflow: hidden;
-        "
+        class="ngwr-demo-frame ngwr-demo-frame--clip"
+        style="display: block; width: 100%; max-width: 36rem; aspect-ratio: 16 / 10"
       >
         <img wrCompareBefore src="/images/image_1.webp" alt="Before" style="filter: grayscale(1)" />
         <img wrCompareAfter src="/images/image_1.webp" alt="After" />
@@ -33,14 +27,8 @@
       <wr-compare
         [(position)]="verticalPos"
         orientation="vertical"
-        style="
-          display: block;
-          width: 100%;
-          max-width: 36rem;
-          aspect-ratio: 16 / 10;
-          border-radius: 0.5rem;
-          overflow: hidden;
-        "
+        class="ngwr-demo-frame ngwr-demo-frame--clip"
+        style="display: block; width: 100%; max-width: 36rem; aspect-ratio: 16 / 10"
       >
         <img wrCompareBefore src="/images/image_1.webp" alt="Before" style="filter: sepia(1)" />
         <img wrCompareAfter src="/images/image_1.webp" alt="After" />
@@ -56,15 +44,8 @@
     <ngwr-doc-snippet code="">
       <wr-compare
         [(position)]="textPos"
-        style="
-          display: block;
-          width: 100%;
-          max-width: 36rem;
-          height: 12rem;
-          border: 1px solid var(--wr-border-base);
-          border-radius: 0.5rem;
-          overflow: hidden;
-        "
+        class="ngwr-demo-frame ngwr-demo-frame--outlined ngwr-demo-frame--clip"
+        style="display: block; width: 100%; max-width: 36rem; height: 12rem"
       >
         <div
           wrCompareBefore
