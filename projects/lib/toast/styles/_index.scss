@@ -189,6 +189,7 @@ $toast-colors: (
   --wr-toast-padding-y: var(--wr-space-md);
   --wr-toast-padding-x: var(--wr-space-lg);
   --wr-toast-radius: var(--wr-border-radius-base);
+  --wr-toast-shadow: var(--wr-shadow-overlay);
   --wr-toast-font-family: var(--wr-font-family-base);
   --wr-toast-title-margin-bottom: var(--wr-space-xs);
   --wr-toast-title-font-size: var(--wr-text-sm);
@@ -222,7 +223,7 @@ $toast-colors: (
   touch-action: pan-y;
   border-inline-start: 3px solid var(--wr-toast-accent);
   @include theme.smooth-br(var(--wr-toast-radius));
-  box-shadow: var(--wr-shadow-overlay);
+  box-shadow: var(--wr-toast-shadow);
   font-family: var(--wr-toast-font-family);
   animation: wr-toast-in 0.18s ease-out;
   overflow: hidden;

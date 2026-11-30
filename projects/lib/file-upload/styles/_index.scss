@@ -261,6 +261,8 @@
   &__remove {
     --wr-file-upload-remove-padding: var(--wr-space-xs);
     --wr-file-upload-remove-radius: var(--wr-border-radius-sm);
+    --wr-file-upload-remove-hover-color: var(--wr-color-danger);
+    --wr-file-upload-remove-hover-bg: var(--wr-color-danger-soft);
 
     appearance: none;
     background: transparent;
@@ -277,8 +279,8 @@
       background var(--wr-transition-base);
 
     &:hover:not(:disabled) {
-      color: var(--wr-color-danger, var(--wr-color-primary));
-      background: color-mix(in srgb, var(--wr-color-primary) 8%, transparent);
+      color: var(--wr-file-upload-remove-hover-color);
+      background: var(--wr-file-upload-remove-hover-bg);
     }
 
     &:disabled {

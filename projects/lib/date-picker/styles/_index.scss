@@ -253,12 +253,21 @@
 // open under a modal dialog: the dialog's backdrop intercepts either way, the
 // calendar is unreachable either way, and nothing on screen moves.
 //
-// <wr-calendar> and the time panel bring their own chrome, so the pane needs
-// no paint rule. It does need to scroll: with room for the panel on neither side
-// of the field, the position strategy shrinks the pane to the larger side
-// instead of pushing it over the field, and what no longer fits scrolls.
+// <wr-calendar> and the time panel bring their own fill and border. The pane
+// has to scroll: with room for the panel on neither side of the field, the
+// position strategy shrinks the pane to the larger side instead of pushing it
+// over the field, and what no longer fits scrolls.
+//
+// That `overflow` clips a shadow drawn by anything inside the pane, so the
+// shadow is the pane's own, and the radius is here to give it the panel's
+// corners. Keep the radius equal to the radius of the panel inside.
 .wr-date-picker-overlay {
+  --wr-date-picker-panel-radius: var(--wr-border-radius-base);
+  --wr-date-picker-panel-shadow: var(--wr-shadow-overlay);
+
   overflow: auto;
+  @include theme.smooth-br(var(--wr-date-picker-panel-radius));
+  box-shadow: var(--wr-date-picker-panel-shadow);
 }
 
 // Time-only mode attaches the bare stepper as the overlay content — it
@@ -271,8 +280,7 @@
   padding: var(--wr-time-picker-overlay-padding-y) var(--wr-time-picker-overlay-padding-x);
   background: var(--wr-time-picker-bg);
   border: 1px solid var(--wr-time-picker-border);
-  border-radius: var(--wr-time-picker-overlay-radius);
-  box-shadow: var(--wr-shadow-overlay);
+  @include theme.smooth-br(var(--wr-time-picker-overlay-radius));
 }
 
 //

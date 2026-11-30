@@ -57,7 +57,9 @@ $alert-colors: (
   --wr-alert-padding-y: var(--wr-space-md);
   --wr-alert-padding-x: var(--wr-space-lg);
   --wr-alert-body-gap: var(--wr-space-xs);
-  --wr-alert-icon-margin-top: var(--wr-space-xs);
+  --wr-alert-icon-size: 1.125rem;
+  // Centres the icon on the title's first line.
+  --wr-alert-icon-margin-top: calc((var(--wr-alert-title-line-height) - var(--wr-alert-icon-size)) / 2);
   --wr-alert-font-family: var(--wr-font-family-base);
   --wr-alert-title-font-size: var(--wr-text-sm);
   --wr-alert-title-font-weight: var(--wr-font-weight-semibold);
@@ -66,6 +68,7 @@ $alert-colors: (
   --wr-alert-message-line-height: var(--wr-text-sm-leading);
   --wr-alert-close-padding: var(--wr-space-xs);
   --wr-alert-close-radius: var(--wr-border-radius-sm);
+  --wr-alert-close-hover-bg: color-mix(in srgb, var(--wr-alert-close) 12%, transparent);
   --wr-alert-actions-gap: var(--wr-space-sm);
   --wr-alert-actions-margin-top: var(--wr-space-xs);
 
@@ -80,12 +83,12 @@ $alert-colors: (
 
   &__icon {
     flex: 0 0 auto;
-    width: 1.125rem;
-    height: 1.125rem;
+    width: var(--wr-alert-icon-size);
+    height: var(--wr-alert-icon-size);
     margin-top: var(--wr-alert-icon-margin-top);
     color: var(--wr-alert-title);
     // A custom `<wr-icon>` sizes via this var, not width/height.
-    --wr-icon-size: 1.125rem;
+    --wr-icon-size: var(--wr-alert-icon-size);
   }
 
   // `<wr-icon>` sets `color: inherit` on its own host at equal specificity;
@@ -163,6 +166,8 @@ $alert-colors: (
     // reads it, and the rule here used to set it for nothing. The SIZE only,
     // never the `font` shorthand, which would bring the line-height with it.
     font-size: inherit;
+    // The box is the glyph plus the padding, not the inherited text line.
+    line-height: 0;
     // Top of the row, by the title, rather than stretched to the alert's height:
     // with projected content under the message, a stretched button put the ✕
     // halfway down the alert and painted its hover tint as a full-height strip.
@@ -172,7 +177,7 @@ $alert-colors: (
 
     &:hover {
       color: var(--wr-alert-title);
-      background: var(--wr-color-hover);
+      background: var(--wr-alert-close-hover-bg);
     }
   }
 

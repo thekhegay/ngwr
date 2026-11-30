@@ -67,6 +67,7 @@
 .wr-context-menu {
   --wr-context-menu-border: var(--wr-border-base);
   --wr-context-menu-radius: var(--wr-border-radius-base);
+  --wr-context-menu-shadow: var(--wr-shadow-overlay);
 
   min-width: 10rem;
   // Solved, not picked: the item's focus ring sits 2px out and is 2px wide, so
@@ -80,7 +81,7 @@
   // squircle` where supported, and falls back to plain
   // border-radius elsewhere.
   @include theme.smooth-br(var(--wr-context-menu-radius));
-  box-shadow: var(--wr-shadow-overlay);
+  box-shadow: var(--wr-context-menu-shadow);
 }
 
 .wr-context-menu-item {
@@ -89,6 +90,7 @@
   --wr-context-menu-item-padding-x: var(--wr-space-md);
   --wr-context-menu-item-radius: var(--wr-border-radius-sm);
   --wr-context-menu-item-font-size: var(--wr-text-sm);
+  --wr-context-menu-item-line-height: var(--wr-text-sm-leading);
   --wr-context-menu-item-chevron-margin-inline-start: var(--wr-space-xs);
 
   display: flex;
@@ -96,9 +98,10 @@
   gap: var(--wr-context-menu-item-gap);
   width: 100%;
   padding: var(--wr-context-menu-item-padding-y) var(--wr-context-menu-item-padding-x);
-  @include theme.smooth-br(var(--wr-context-menu-item-radius));
+  border-radius: var(--wr-context-menu-item-radius);
   color: var(--wr-color-on-surface);
   font-size: var(--wr-context-menu-item-font-size);
+  line-height: var(--wr-context-menu-item-line-height);
   cursor: pointer;
   user-select: none;
   transition:
