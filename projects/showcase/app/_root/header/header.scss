@@ -183,7 +183,7 @@
     &--github {
       // GitHub brand black (#24292e) sits ~on the dark canvas (#0b1120), so
       // the dark side rests the silhouette on plain white and mirrors the
-      // hover pair. Literals, not `--wr-color-white` / `-black`: the brand
+      // hover pair. Literals, not `--wr-color-surface` / `-black`: the brand
       // colour is fixed, so its label is too. 14.67:1 either way round.
       --ngwr-header-action-icon-color: light-dark(#24292e, #fff);
 
