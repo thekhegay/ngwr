@@ -37,6 +37,17 @@
   // way to lower it: a `min-width` on `.wr-select__trigger`, the override that
   // did it before the hook existed, no longer reaches the floor.
   --wr-select-min-width: 10rem;
+  --wr-select-border-focus: var(--wr-color-primary);
+  --wr-select-placeholder: var(--wr-color-placeholder);
+  --wr-select-chevron-color: var(--wr-color-on-surface-muted);
+  --wr-select-chip-bg: var(--wr-color-primary-soft);
+  --wr-select-chip-color: var(--wr-color-primary-ink);
+  --wr-select-chip-remove-hover-bg: var(--wr-color-primary-active);
+  --wr-select-chip-more-bg: color-mix(in srgb, var(--wr-color-on-surface) 8%, transparent);
+  --wr-select-chip-more-color: color-mix(in srgb, var(--wr-color-on-surface) 70%, transparent);
+  --wr-select-clear-color: var(--wr-color-on-surface-muted);
+  --wr-select-clear-hover-bg: color-mix(in srgb, var(--wr-color-on-surface) 6%, transparent);
+  --wr-select-clear-hover-color: var(--wr-color-on-surface);
 
   // One column that shrinks to whatever the layout gives it and, left to size
   // itself, grows to the widest thing in it — the trigger's content or the
@@ -172,7 +183,7 @@
     transition: border-color var(--wr-transition-base);
 
     &:focus-visible {
-      border-color: var(--wr-color-primary);
+      border-color: var(--wr-select-border-focus);
       @include theme.focus-ring;
     }
 
@@ -211,7 +222,7 @@
   }
 
   &--open &__trigger {
-    border-color: var(--wr-color-primary);
+    border-color: var(--wr-select-border-focus);
     box-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-focus-field-halo);
   }
 
@@ -224,7 +235,7 @@
   }
 
   &__placeholder {
-    color: var(--wr-color-placeholder);
+    color: var(--wr-select-placeholder);
   }
 
   // The selected option's leading visual on a single-mode button trigger. Never
@@ -237,7 +248,7 @@
 
   &__chevron {
     flex: 0 0 auto;
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-select-chevron-color);
     transition: transform var(--wr-transition-base);
   }
 
@@ -280,7 +291,7 @@
     padding-inline: 0 calc(var(--wr-select-padding-x) * var(--wr-density-x, 1));
 
     &:focus-within {
-      border-color: var(--wr-color-primary);
+      border-color: var(--wr-select-border-focus);
       box-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-focus-field-halo);
     }
   }
@@ -315,7 +326,7 @@
     line-height: var(--wr-select-line-height);
 
     &::placeholder {
-      color: var(--wr-color-placeholder);
+      color: var(--wr-select-placeholder);
     }
 
     &:disabled {
@@ -328,7 +339,7 @@
     cursor: text;
 
     &:focus-within {
-      border-color: var(--wr-color-primary);
+      border-color: var(--wr-select-border-focus);
       box-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-focus-field-halo);
     }
   }
@@ -351,7 +362,7 @@
     line-height: var(--wr-select-line-height);
 
     &::placeholder {
-      color: var(--wr-color-placeholder);
+      color: var(--wr-select-placeholder);
     }
 
     // At `maxItems` the input goes READONLY rather than disabled — it is the
@@ -394,10 +405,10 @@
     // a pill select still gets pill chips — the shape follows the control rather
     // than being decided twice.
     border-radius: var(--wr-select-radius);
-    background: var(--wr-color-primary-soft);
+    background: var(--wr-select-chip-bg);
     // `-ink`, not the raw intent: the chip paints the hue on its own soft tint,
     // where the base lands at 4.17:1.
-    color: var(--wr-color-primary-ink);
+    color: var(--wr-select-chip-color);
     font-size: var(--wr-select-chip-font-size);
     line-height: var(--wr-select-chip-line-height);
     user-select: none;
@@ -436,13 +447,13 @@
     transition: background var(--wr-transition-short);
 
     &:hover {
-      background: var(--wr-color-primary-active);
+      background: var(--wr-select-chip-remove-hover-bg);
     }
   }
 
   &__chip--more {
-    background: color-mix(in srgb, var(--wr-color-on-surface) 8%, transparent);
-    color: color-mix(in srgb, var(--wr-color-on-surface) 70%, transparent);
+    background: var(--wr-select-chip-more-bg);
+    color: var(--wr-select-chip-more-color);
   }
 
   &__clear {
@@ -459,15 +470,15 @@
     margin-block: -1rem;
     margin-inline-end: -0.25rem;
     border-radius: var(--wr-select-clear-radius);
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-select-clear-color);
     cursor: pointer;
     transition:
       background var(--wr-transition-short),
       color var(--wr-transition-short);
 
     &:hover {
-      background: color-mix(in srgb, var(--wr-color-on-surface) 6%, transparent);
-      color: var(--wr-color-on-surface);
+      background: var(--wr-select-clear-hover-bg);
+      color: var(--wr-select-clear-hover-color);
     }
   }
 }
@@ -519,6 +530,14 @@
   --wr-option-inline-gap: var(--wr-space-sm);
   --wr-option-radius: var(--wr-border-radius-sm);
   --wr-option-font-weight: var(--wr-font-weight-medium);
+  --wr-select-panel-status-color: var(--wr-color-on-surface-muted);
+  --wr-select-panel-select-all-color: var(--wr-color-on-surface);
+  --wr-select-panel-select-all-disabled-color: var(--wr-color-on-surface-muted);
+  --wr-option-color: var(--wr-color-on-surface);
+  --wr-option-hover-bg: var(--wr-color-hover);
+  --wr-option-selected-bg: var(--wr-color-primary-soft);
+  --wr-option-selected-color: var(--wr-color-primary-ink);
+  --wr-option-disabled-color: var(--wr-color-on-surface-muted);
 
   display: flex;
   flex-direction: column;
@@ -557,7 +576,7 @@
   &__empty,
   &__error {
     padding: var(--wr-select-panel-message-padding);
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-select-panel-status-color);
     font-size: var(--wr-option-font-size);
     text-align: center;
   }
@@ -583,7 +602,7 @@
     padding-inline: calc(var(--wr-option-padding-x) + var(--wr-select-panel-padding));
     background-color: var(--wr-select-panel-bg);
     box-shadow: 0 1px 0 var(--wr-select-panel-border);
-    color: var(--wr-color-on-surface);
+    color: var(--wr-select-panel-select-all-color);
     font-size: var(--wr-option-font-size);
     font-weight: var(--wr-option-font-weight);
     line-height: var(--wr-option-line-height);
@@ -605,7 +624,7 @@
     }
 
     &--disabled {
-      color: var(--wr-color-on-surface-muted);
+      color: var(--wr-select-panel-select-all-disabled-color);
       cursor: not-allowed;
       opacity: var(--wr-disabled-opacity);
 
@@ -658,7 +677,7 @@
   gap: var(--wr-option-inline-gap, 0.5rem);
   padding: var(--wr-option-padding-y) var(--wr-option-padding-x);
   border-radius: var(--wr-option-radius);
-  color: var(--wr-color-on-surface);
+  color: var(--wr-option-color);
   font-size: var(--wr-option-font-size);
   line-height: var(--wr-option-line-height);
   cursor: pointer;
@@ -668,7 +687,7 @@
   position: relative;
 
   &:hover {
-    background: var(--wr-color-hover);
+    background: var(--wr-option-hover-bg);
   }
 
   // Keyboard cursor highlight — the list is navigated by
@@ -679,7 +698,7 @@
   // the arrows reached and a row under the mouse were indistinguishable. The
   // bar is the channel; the tint stays as reinforcement.
   &--active {
-    background: var(--wr-color-hover);
+    background: var(--wr-option-hover-bg);
 
     @include theme.cursor-bar;
   }
@@ -687,15 +706,15 @@
   // After the cursor, so a selected row keeps its own tint (the bar still shows
   // the cursor on it, since it is a pseudo-element and not a background).
   &--selected {
-    background: var(--wr-color-primary-soft);
+    background: var(--wr-option-selected-bg);
     // Text on the intent's own `-soft` tint: `-ink`, by calibration.
     // Bare measured 4.17:1 light / 3.65:1 dark.
-    color: var(--wr-color-primary-ink);
+    color: var(--wr-option-selected-color);
     font-weight: var(--wr-option-font-weight);
   }
 
   &--disabled {
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-option-disabled-color);
     cursor: not-allowed;
     opacity: var(--wr-disabled-opacity);
 
@@ -808,6 +827,7 @@
   --wr-option-group-label-padding: var(--wr-space-sm) var(--wr-space-md) var(--wr-space-xs);
   --wr-option-group-label-font-size: var(--wr-text-xs);
   --wr-option-group-label-font-weight: var(--wr-font-weight-semibold);
+  --wr-option-group-label-color: var(--wr-color-on-surface-muted);
 
   display: flex;
   flex-direction: column;
@@ -823,7 +843,7 @@
 
   &__label {
     padding: var(--wr-option-group-label-padding);
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-option-group-label-color);
     font-size: var(--wr-option-group-label-font-size);
     font-weight: var(--wr-option-group-label-font-weight);
     letter-spacing: 0.04em;

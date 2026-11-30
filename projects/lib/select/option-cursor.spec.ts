@@ -19,7 +19,7 @@ describe('select option cursor', () => {
   it(
     'tints the active option in a regular panel',
     () => {
-      expect(body('.wr-option--active')).toContain('background: var(--wr-color-hover)');
+      expect(body('.wr-option--active')).toContain('background: var(--wr-option-hover-bg)');
     },
     COMPILE_TIMEOUT
   );

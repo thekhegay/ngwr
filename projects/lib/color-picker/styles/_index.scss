@@ -32,6 +32,10 @@
   --wr-color-picker-thumb-shadow:
     0 0 0 1px color-mix(in srgb, var(--wr-color-backdrop) 30%, transparent),
     0 1px 2px color-mix(in srgb, var(--wr-color-backdrop) 25%, transparent);
+  --wr-color-picker-thumb-border: #fff;
+  // The alpha checkerboard under a translucent colour.
+  --wr-color-picker-checker-light: #fff;
+  --wr-color-picker-checker-dark: #cdd2dd;
 
   // Driven by host bindings on the component
   --wr-color-picker-hue: hsl(0, 100%, 50%);
@@ -141,7 +145,12 @@
   &__slider--alpha {
     background-image:
       linear-gradient(to right, transparent, var(--wr-color-picker-color)),
-      conic-gradient(#cdd2dd 25%, #fff 0 50%, #cdd2dd 0 75%, #fff 0);
+      conic-gradient(
+        var(--wr-color-picker-checker-dark) 25%,
+        var(--wr-color-picker-checker-light) 0 50%,
+        var(--wr-color-picker-checker-dark) 0 75%,
+        var(--wr-color-picker-checker-light) 0
+      );
     background-size:
       auto,
       8px 8px;
@@ -151,7 +160,12 @@
     [dir='rtl'] & {
       background-image:
         linear-gradient(to left, transparent, var(--wr-color-picker-color)),
-        conic-gradient(#cdd2dd 25%, #fff 0 50%, #cdd2dd 0 75%, #fff 0);
+        conic-gradient(
+          var(--wr-color-picker-checker-dark) 25%,
+          var(--wr-color-picker-checker-light) 0 50%,
+          var(--wr-color-picker-checker-dark) 0 75%,
+          var(--wr-color-picker-checker-light) 0
+        );
     }
   }
 
@@ -169,7 +183,7 @@
     // rtl-ok: canvas geometry in physical pixels, centred by the physical translate
     left: 0;
     border-radius: 50%;
-    border: 2px solid #fff;
+    border: 2px solid var(--wr-color-picker-thumb-border);
     box-shadow: var(--wr-color-picker-thumb-shadow);
     pointer-events: none;
     background: transparent;
@@ -201,7 +215,13 @@
     height: var(--wr-preview-size);
     @include theme.smooth-br(var(--wr-color-picker-radius));
     background-image:
-      linear-gradient(currentColor, currentColor), conic-gradient(#cdd2dd 25%, #fff 0 50%, #cdd2dd 0 75%, #fff 0);
+      linear-gradient(currentColor, currentColor),
+      conic-gradient(
+        var(--wr-color-picker-checker-dark) 25%,
+        var(--wr-color-picker-checker-light) 0 50%,
+        var(--wr-color-picker-checker-dark) 0 75%,
+        var(--wr-color-picker-checker-light) 0
+      );
     background-size:
       auto,
       8px 8px;
@@ -247,6 +267,11 @@
     --wr-color-picker-field-font-family: var(--wr-font-family-mono, monospace);
     --wr-color-picker-field-font-size: var(--wr-text-xs);
     --wr-color-picker-field-line-height: var(--wr-text-xs-leading);
+    --wr-color-picker-field-bg: var(--wr-color-surface);
+    --wr-color-picker-field-color: var(--wr-color-on-surface);
+    --wr-color-picker-field-border-focus: var(--wr-color-primary);
+    --wr-color-picker-field-disabled-bg: var(--wr-color-fill);
+    --wr-color-picker-field-disabled-color: var(--wr-color-on-surface-muted);
 
     display: flex;
     flex-direction: column;
@@ -257,11 +282,11 @@
     input {
       appearance: none;
       -moz-appearance: textfield;
-      background: var(--wr-color-surface);
+      background: var(--wr-color-picker-field-bg);
       border: 1px solid var(--wr-color-picker-field-border);
       border-radius: var(--wr-color-picker-field-radius);
       padding: var(--wr-color-picker-field-padding-y) var(--wr-color-picker-field-padding-x);
-      color: var(--wr-color-on-surface);
+      color: var(--wr-color-picker-field-color);
       font-family: var(--wr-color-picker-field-font-family);
       font-size: var(--wr-color-picker-field-font-size);
       line-height: var(--wr-color-picker-field-line-height);
@@ -277,13 +302,13 @@
       }
 
       &:focus {
-        border-color: var(--wr-color-primary);
+        border-color: var(--wr-color-picker-field-border-focus);
         box-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-focus-field-halo);
       }
 
       &:disabled {
-        background: var(--wr-color-fill);
-        color: var(--wr-color-on-surface-muted);
+        background: var(--wr-color-picker-field-disabled-bg);
+        color: var(--wr-color-picker-field-disabled-color);
         cursor: not-allowed;
       }
     }
@@ -300,9 +325,10 @@
   &__field-label {
     --wr-color-picker-field-label-font-size: var(--wr-text-2xs);
     --wr-color-picker-field-label-font-weight: var(--wr-font-weight-semibold);
+    --wr-color-picker-field-label-color: var(--wr-color-on-surface-muted);
 
     text-align: center;
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-color-picker-field-label-color);
     font-size: var(--wr-color-picker-field-label-font-size);
     font-weight: var(--wr-color-picker-field-label-font-weight);
     text-transform: uppercase;
@@ -321,13 +347,15 @@
 
   &__swatch {
     --wr-color-picker-swatch-radius: var(--wr-border-radius-sm);
+    --wr-color-picker-swatch-border: color-mix(in srgb, var(--wr-color-on-surface) 12%, transparent);
+    --wr-color-picker-swatch-hover-ring: color-mix(in srgb, var(--wr-color-primary) 25%, transparent);
 
     appearance: none;
     aspect-ratio: 1 / 1;
     // Use the dark token so the hairline tracks theme — fixed black at
     // 8% disappears against the dark-mode canvas, leaving swatches
     // bleeding into each other.
-    border: 1px solid color-mix(in srgb, var(--wr-color-on-surface) 12%, transparent);
+    border: 1px solid var(--wr-color-picker-swatch-border);
     border-radius: var(--wr-color-picker-swatch-radius);
     cursor: pointer;
     padding: 0;
@@ -335,7 +363,7 @@
 
     &:hover:not(:disabled) {
       transform: scale(1.08);
-      box-shadow: 0 0 0 2px color-mix(in srgb, var(--wr-color-primary) 25%, transparent);
+      box-shadow: 0 0 0 2px var(--wr-color-picker-swatch-hover-ring);
     }
 
     &:focus-visible {

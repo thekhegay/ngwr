@@ -156,6 +156,8 @@
 // carrying `cdk-drag wr-sortable-list__item cdk-drag-preview`.
 .cdk-drag-preview.wr-sortable-list__item {
   --wr-sortable-list-preview-color: var(--wr-color-on-surface);
+  --wr-sortable-list-preview-shadow-ambient: color-mix(in srgb, var(--wr-color-backdrop) 24%, transparent);
+  --wr-sortable-list-preview-shadow-key: color-mix(in srgb, var(--wr-color-backdrop) 16%, transparent);
 
   box-sizing: border-box;
   color: var(--wr-sortable-list-preview-color);
@@ -173,8 +175,8 @@
   // (drop-shadow, not box-shadow) so the preview box itself never shows
   // as a white slab around the card. Backdrop token stays black in dark
   // mode — `--wr-color-on-surface` would flip and glow instead.
-  filter: drop-shadow(0 8px 12px color-mix(in srgb, var(--wr-color-backdrop) 24%, transparent))
-    drop-shadow(0 2px 3px color-mix(in srgb, var(--wr-color-backdrop) 16%, transparent));
+  filter: drop-shadow(0 8px 12px var(--wr-sortable-list-preview-shadow-ambient))
+    drop-shadow(0 2px 3px var(--wr-sortable-list-preview-shadow-key));
   // CDK sets pointer-events to none on the preview; we keep visuals only.
 }
 
