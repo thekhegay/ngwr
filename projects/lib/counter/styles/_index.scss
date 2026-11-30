@@ -2,11 +2,13 @@
 @include theme.loaded('counter');
 
 .wr-counter {
+  --wr-counter-color: var(--wr-color-on-surface);
+
   display: inline-flex;
   align-items: baseline;
   font-variant-numeric: tabular-nums;
   line-height: 1;
-  color: var(--wr-color-on-surface);
+  color: var(--wr-counter-color);
 
   &__sr-only {
     @include theme.visually-hidden;

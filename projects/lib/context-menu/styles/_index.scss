@@ -65,6 +65,7 @@
 }
 
 .wr-context-menu {
+  --wr-context-menu-bg: var(--wr-color-surface);
   --wr-context-menu-border: var(--wr-border-base);
   --wr-context-menu-radius: var(--wr-border-radius-base);
   --wr-context-menu-shadow: var(--wr-shadow-overlay);
@@ -75,7 +76,7 @@
   // item's `:focus-visible` comment below relies on. Rounding it to a spacing
   // step would spend that pixel.
   padding: 0.3125rem;
-  background: var(--wr-color-surface, #fff);
+  background: var(--wr-context-menu-bg);
   border: 1px solid var(--wr-context-menu-border);
   // Soft rounded corners — smooth-br opts into native `corner-shape:
   // squircle` where supported, and falls back to plain

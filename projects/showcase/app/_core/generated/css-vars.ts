@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2002 hook(s) across 118 page(s). A property is here only when the
+ * 2026 hook(s) across 119 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 76 declaration(s) are one component setting
@@ -761,6 +761,12 @@ export const CSS_VARS = {
   "reference/components/back-top": {
     subpath: "ngwr/back-top",
     vars: [
+      { name: "--wr-back-top-bg", default: "var(--wr-color-primary)", scope: ".wr-back-top" },
+      { name: "--wr-back-top-color", default: "var(--wr-color-primary-contrast)", scope: ".wr-back-top" },
+      { name: "--wr-back-top-hover-bg", default: "var(--wr-back-top-bg)", scope: ".wr-back-top" },
+      { name: "--wr-back-top-offset", default: "1.5rem", scope: ".wr-back-top" },
+      { name: "--wr-back-top-shadow", default: "var(--wr-shadow-float)", scope: ".wr-back-top" },
+      { name: "--wr-back-top-size", default: "2.75rem", scope: ".wr-back-top" },
       { name: "--wr-back-top-z-index", default: "var(--wr-z-float)", scope: ".wr-back-top" },
     ],
   },
@@ -1114,13 +1120,17 @@ export const CSS_VARS = {
   "reference/components/compare": {
     subpath: "ngwr/compare",
     vars: [
+      { name: "--wr-compare-divider-color", default: "var(--wr-color-surface)", scope: ".wr-compare" },
       { name: "--wr-compare-divider-edge", default: "color-mix(in srgb, var(--wr-color-backdrop) 20%, transparent)", scope: ".wr-compare" },
+      { name: "--wr-compare-handle-bg", default: "var(--wr-color-surface)", scope: ".wr-compare" },
+      { name: "--wr-compare-handle-color", default: "var(--wr-color-on-surface)", scope: ".wr-compare" },
       { name: "--wr-compare-handle-shadow", default: "var(--wr-shadow-sm)", scope: ".wr-compare" },
     ],
   },
   "reference/components/context-menu": {
     subpath: "ngwr/context-menu",
     vars: [
+      { name: "--wr-context-menu-bg", default: "var(--wr-color-surface)", scope: ".wr-context-menu" },
       { name: "--wr-context-menu-border", default: "var(--wr-border-base)", scope: ".wr-context-menu" },
       { name: "--wr-context-menu-divider-bg", default: "var(--wr-border-base)", scope: ".wr-context-menu-divider" },
       { name: "--wr-context-menu-divider-margin-y", default: "var(--wr-space-xs)", scope: ".wr-context-menu-divider" },
@@ -1146,6 +1156,12 @@ export const CSS_VARS = {
       { name: "--wr-copy-value-button-radius", default: "var(--wr-border-radius-sm)", scope: ".wr-copy-value" },
       { name: "--wr-copy-value-empty-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-copy-value" },
       { name: "--wr-copy-value-gap", default: "var(--wr-space-xs)", scope: ".wr-copy-value" },
+    ],
+  },
+  "reference/components/counter": {
+    subpath: "ngwr/counter",
+    vars: [
+      { name: "--wr-counter-color", default: "var(--wr-color-on-surface)", scope: ".wr-counter" },
     ],
   },
   "reference/components/date-picker": {
@@ -1651,14 +1667,27 @@ export const CSS_VARS = {
   "reference/components/lightbox": {
     subpath: "ngwr/lightbox",
     vars: [
+      { name: "--wr-lightbox-backdrop-bg", default: "color-mix(in srgb, var(--wr-color-backdrop) 85%, transparent)", scope: ".wr-lightbox-backdrop" },
+      { name: "--wr-lightbox-bg", default: "var(--wr-color-hover)", scope: ".wr-lightbox" },
+      { name: "--wr-lightbox-shimmer", default: "color-mix(in srgb, var(--wr-color-surface) 45%, transparent)", scope: ".wr-lightbox" },
+      { name: "--wr-lightbox-viewer-caption-color", default: "rgb(255 255 255 / 85%)", scope: ".wr-lightbox-viewer__caption" },
       { name: "--wr-lightbox-viewer-caption-font-family", default: "var(--wr-font-family-base)", scope: ".wr-lightbox-viewer__caption" },
       { name: "--wr-lightbox-viewer-caption-font-size", default: "var(--wr-text-sm)", scope: ".wr-lightbox-viewer__caption" },
+      { name: "--wr-lightbox-viewer-close-bg", default: "rgb(255 255 255 / 12%)", scope: ".wr-lightbox-viewer__close" },
+      { name: "--wr-lightbox-viewer-close-color", default: "rgb(255 255 255 / 90%)", scope: ".wr-lightbox-viewer__close" },
+      { name: "--wr-lightbox-viewer-close-hover-bg", default: "rgb(255 255 255 / 20%)", scope: ".wr-lightbox-viewer__close" },
       { name: "--wr-lightbox-viewer-close-radius", default: "var(--wr-border-radius-pill)", scope: ".wr-lightbox-viewer__close" },
+      { name: "--wr-lightbox-viewer-close-ring", default: "rgb(255 255 255 / 90%)", scope: ".wr-lightbox-viewer__close" },
+      { name: "--wr-lightbox-viewer-counter-color", default: "rgb(255 255 255 / 85%)", scope: ".wr-lightbox-viewer__counter" },
       { name: "--wr-lightbox-viewer-counter-font-family", default: "var(--wr-font-family-base)", scope: ".wr-lightbox-viewer__counter" },
       { name: "--wr-lightbox-viewer-counter-font-size", default: "var(--wr-text-sm)", scope: ".wr-lightbox-viewer__counter" },
       { name: "--wr-lightbox-viewer-full-radius", default: "var(--wr-border-radius-base)", scope: ".wr-lightbox-viewer__full" },
       { name: "--wr-lightbox-viewer-gap", default: "var(--wr-space-lg)", scope: ".wr-lightbox-viewer" },
+      { name: "--wr-lightbox-viewer-nav-bg", default: "rgb(0 0 0 / 55%)", scope: ".wr-lightbox-viewer__nav" },
+      { name: "--wr-lightbox-viewer-nav-color", default: "rgb(255 255 255 / 90%)", scope: ".wr-lightbox-viewer__nav" },
+      { name: "--wr-lightbox-viewer-nav-hover-bg", default: "rgb(0 0 0 / 75%)", scope: ".wr-lightbox-viewer__nav" },
       { name: "--wr-lightbox-viewer-nav-radius", default: "var(--wr-border-radius-pill)", scope: ".wr-lightbox-viewer__nav" },
+      { name: "--wr-lightbox-viewer-nav-ring", default: "rgb(255 255 255 / 90%)", scope: ".wr-lightbox-viewer__nav" },
       { name: "--wr-lightbox-viewer-padding", default: "var(--wr-space-lg)", scope: ".wr-lightbox-viewer" },
     ],
   },
@@ -1838,7 +1867,7 @@ export const CSS_VARS = {
     subpath: "ngwr/rating",
     vars: [
       { name: "--wr-rating-empty", default: "var(--wr-border-base)", scope: ".wr-rating" },
-      { name: "--wr-rating-filled", default: "var(--wr-color-warning, #ffba00)", scope: ".wr-rating" },
+      { name: "--wr-rating-filled", default: "var(--wr-color-warning)", scope: ".wr-rating" },
       { name: "--wr-rating-font-family", default: "var(--wr-font-family-base)", scope: ".wr-rating" },
       { name: "--wr-rating-gap", default: "0.125rem", scope: ".wr-rating", overrides: 2 },
       { name: "--wr-rating-row-radius", default: "var(--wr-border-radius-sm)", scope: ".wr-rating__row" },
