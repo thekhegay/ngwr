@@ -15,6 +15,7 @@
   --wr-textarea-placeholder: var(--wr-color-placeholder);
   --wr-textarea-bg: var(--wr-color-surface);
   --wr-textarea-border: var(--wr-border-base);
+  --wr-textarea-border-hover: var(--wr-border-strong);
   --wr-textarea-radius: var(--wr-control-radius-md);
   --wr-textarea-ring: transparent;
   --wr-textarea-padding-y: var(--wr-space-sm);
@@ -30,14 +31,19 @@
   color: var(--wr-textarea-color);
   border: 1px solid var(--wr-textarea-border);
   @include theme.smooth-br(var(--wr-textarea-radius));
-  box-shadow: 0 0 0 3px var(--wr-textarea-ring);
+  box-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-textarea-ring);
   transition:
     border-color var(--wr-transition-base),
     background var(--wr-transition-base);
 
+  // Zero specificity past the class: an error state set through the hook wins.
+  &:where(:hover:not(.wr-textarea--focused, .wr-textarea--disabled, .wr-textarea--readonly)) {
+    --wr-textarea-border: var(--wr-textarea-border-hover);
+  }
+
   &--focused {
     --wr-textarea-border: var(--wr-color-primary);
-    --wr-textarea-ring: color-mix(in srgb, var(--wr-color-primary) 15%, transparent);
+    --wr-textarea-ring: var(--wr-focus-field-halo);
   }
 
   &--disabled {
@@ -50,7 +56,7 @@
   // submits — so the cue is the fill and the cursor, never the disabled
   // treatment. The same pair `.wr-input[readonly]` draws.
   &--readonly {
-    --wr-textarea-bg: var(--wr-color-fill);
+    --wr-textarea-bg: var(--wr-color-fill-subtle);
     cursor: default;
   }
 

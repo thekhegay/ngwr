@@ -812,6 +812,7 @@
     --wr-window-taskbar-rail-padding: var(--wr-space-xs);
     --wr-window-taskbar-rail-border: var(--wr-border-base);
     --wr-window-taskbar-rail-radius: var(--wr-border-radius-base);
+    --wr-window-taskbar-rail-shadow: var(--wr-shadow-overlay);
 
     display: flex;
     // One row, always. Each tab is as wide as its title, up to its max-width,
@@ -827,7 +828,7 @@
     background: var(--wr-color-surface);
     border: 1px solid var(--wr-window-taskbar-rail-border);
     @include theme.smooth-br(var(--wr-window-taskbar-rail-radius));
-    box-shadow: var(--wr-shadow-overlay);
+    box-shadow: var(--wr-window-taskbar-rail-shadow);
     pointer-events: auto;
   }
 

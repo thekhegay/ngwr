@@ -10,6 +10,7 @@
   --wr-select-color: var(--wr-color-on-surface);
   --wr-select-bg: var(--wr-color-surface);
   --wr-select-border: var(--wr-border-base);
+  --wr-select-border-hover: var(--wr-border-strong);
   --wr-select-radius: var(--wr-control-radius-md);
   --wr-select-padding-y: var(--wr-control-padding-y-md);
   --wr-select-padding-x: var(--wr-control-padding-x-md);
@@ -122,8 +123,12 @@
     --wr-select-bg: var(--wr-color-fill);
   }
 
+  &--readonly {
+    --wr-select-bg: var(--wr-color-fill-subtle);
+  }
+
   // A read-only select still takes focus and still shows what is selected, so it
-  // keeps the visual and only stops inviting the click that would open the
+  // keeps its text colour and only stops inviting the click that would open the
   // panel. `not-allowed` would say something false about a control that works —
   // the same call `.wr-select__tag-input:read-only` already makes.
   &--readonly &__trigger {
@@ -199,9 +204,15 @@
     }
   }
 
+  // The host states sit in `:where()`, which keeps this under the (0,3,0) an
+  // invalid form field paints its error edge at.
+  :where(&:not(#{&}--disabled, #{&}--readonly, #{&}--open)) &__trigger:hover:where(:not(:focus-visible, :focus-within)) {
+    border-color: var(--wr-select-border-hover);
+  }
+
   &--open &__trigger {
     border-color: var(--wr-color-primary);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--wr-color-primary) 15%, transparent);
+    box-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-focus-field-halo);
   }
 
   &__value,
@@ -270,7 +281,7 @@
 
     &:focus-within {
       border-color: var(--wr-color-primary);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--wr-color-primary) 15%, transparent);
+      box-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-focus-field-halo);
     }
   }
 
@@ -318,7 +329,7 @@
 
     &:focus-within {
       border-color: var(--wr-color-primary);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--wr-color-primary) 15%, transparent);
+      box-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-focus-field-halo);
     }
   }
 
@@ -443,6 +454,9 @@
     justify-content: center;
     width: 1.125rem;
     height: 1.125rem;
+    // Out of the line's cross size, as the cascader's × is: the box is taller
+    // than `sm`'s line, and at its touch size taller than every line.
+    margin-block: -1rem;
     margin-inline-end: -0.25rem;
     border-radius: var(--wr-select-clear-radius);
     color: var(--wr-color-on-surface-muted);

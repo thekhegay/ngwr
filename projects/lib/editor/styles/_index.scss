@@ -68,14 +68,14 @@
   color: var(--wr-editor-color);
   border: 1px solid var(--wr-editor-border);
   @include theme.smooth-br(var(--wr-editor-radius));
-  box-shadow: 0 0 0 3px var(--wr-editor-ring);
+  box-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-editor-ring);
   transition:
     border-color var(--wr-transition-base),
     background var(--wr-transition-base);
 
   &--focused {
     --wr-editor-border: var(--wr-color-primary);
-    --wr-editor-ring: color-mix(in srgb, var(--wr-color-primary) 15%, transparent);
+    --wr-editor-ring: var(--wr-focus-field-halo);
   }
 
   &--readonly &__surface {

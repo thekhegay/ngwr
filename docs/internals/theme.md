@@ -215,6 +215,13 @@ A rule that reads `--wr-color-surface` or `--wr-space-lg` directly leaves the
 consumer no hook of the component's own to restyle it with, and the hooks are
 public API (see `gen:css-vars` below).
 
+**Fields do not dim, buttons do.** A disabled field keeps full opacity and
+paints muted text on `--wr-color-fill`; a disabled button fades to
+`--wr-disabled-opacity`. A read-only field keeps its `on-surface` text on
+`--wr-color-fill-subtle`, so it never reads as disabled. At rest a field's
+border steps to `--wr-border-strong` on hover (`--wr-<block>-border-hover`),
+and on focus it turns primary with the `--wr-focus-field-halo` halo.
+
 **The base block class is static host metadata, and modifiers are bindings.**
 `host: { class: 'wr-btn', '[class]': 'classes()' }`, where `classes()` returns the
 modifiers only. In a zoneless app the first update pass can run a frame after the

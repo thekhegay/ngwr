@@ -79,6 +79,8 @@
   --wr-drawer-shadow: var(--wr-shadow-modal);
   --wr-drawer-font-family: var(--wr-font-family-base);
   --wr-drawer-radius: var(--wr-border-radius-lg);
+  // The edge facing the page, which the shadow alone does not hold on a dark one.
+  --wr-drawer-panel-border: var(--wr-border-subtle);
 
   display: flex;
   flex-direction: column;
@@ -104,15 +106,21 @@
 
   &--left {
     animation: wr-drawer-slide-left 0.22s ease-out;
+    // rtl-ok: physical `position`, the inner edge of a physically left-anchored panel
+    border-right: 1px solid var(--wr-drawer-panel-border);
   }
   &--right {
     animation: wr-drawer-slide-right 0.22s ease-out;
+    // rtl-ok: physical `position`, the inner edge of a physically right-anchored panel
+    border-left: 1px solid var(--wr-drawer-panel-border);
   }
   &--top {
     animation: wr-drawer-slide-top 0.22s ease-out;
+    border-bottom: 1px solid var(--wr-drawer-panel-border);
   }
   &--bottom {
     animation: wr-drawer-slide-bottom 0.22s ease-out;
+    border-top: 1px solid var(--wr-drawer-panel-border);
   }
 
   // Rounded leading corners

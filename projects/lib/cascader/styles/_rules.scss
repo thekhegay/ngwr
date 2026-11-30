@@ -16,6 +16,7 @@
   --wr-cascader-color: var(--wr-color-on-surface);
   --wr-cascader-bg: var(--wr-color-surface);
   --wr-cascader-border: var(--wr-border-base);
+  --wr-cascader-border-hover: var(--wr-border-strong);
   --wr-cascader-radius: var(--wr-control-radius-md);
   --wr-cascader-padding-y: var(--wr-control-padding-y-md);
   --wr-cascader-padding-x: var(--wr-control-padding-x-md);
@@ -162,15 +163,25 @@
     }
   }
 
+  &--readonly {
+    --wr-cascader-bg: var(--wr-color-fill-subtle);
+  }
+
   // A read-only trigger still takes focus and still shows its path, so it keeps
-  // the visual and only stops inviting the click that would open the panel.
+  // its text colour and only stops inviting the click that would open the panel.
   &--readonly &__trigger {
     cursor: default;
   }
 
+  // The host states sit in `:where()`, which keeps this under the (0,3,0) an
+  // invalid form field paints its error edge at.
+  :where(&:not(#{&}--disabled, #{&}--readonly, #{&}--open)) &__trigger:hover:where(:not(:focus-visible)) {
+    border-color: var(--wr-cascader-border-hover);
+  }
+
   &--open &__trigger {
     border-color: var(--wr-color-primary);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--wr-color-primary) 15%, transparent);
+    box-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-focus-field-halo);
   }
 
   &__value,

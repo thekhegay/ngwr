@@ -41,6 +41,7 @@
     border: 1px solid var(--wr-input-otp-border);
     @include theme.smooth-br(var(--wr-input-otp-radius));
     appearance: none;
+    outline: 0;
     transition: border-color var(--wr-transition-base);
 
     &::placeholder {
@@ -52,9 +53,8 @@
     }
 
     &:focus {
-      outline: none;
       border-color: var(--wr-input-otp-focus);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--wr-color-primary) 15%, transparent);
+      box-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-focus-field-halo);
     }
 
     // A read-only box still takes focus, still answers the arrow keys and still
