@@ -113,6 +113,8 @@ interface PreparedEdge {
   readonly id: string;
   readonly from: string;
   readonly to: string;
+  readonly color: string | null;
+  readonly label: string | null;
 }
 
 /** The inputs, cleaned: everything the layout reads, plus what dev mode reports. */
@@ -174,6 +176,32 @@ interface DrawnEdge {
   readonly from: string;
   readonly to: string;
   readonly d: string;
+  readonly color: string | null;
+  /** `url(#…)` of the arrowhead that matches `color`, or null for the shared one. */
+  readonly markerUrl: string | null;
+  readonly label: { readonly text: string; readonly transform: string } | null;
+}
+
+/** One arrowhead per distinct edge colour: a marker takes no colour from the path that uses it. */
+interface DrawnMarker {
+  readonly id: string;
+  readonly color: string;
+}
+
+/** The point halfway along a polyline by length. */
+function midpoint(points: readonly WrGraphPoint[]): WrGraphPoint {
+  const lengths = points.slice(1).map((to, i) => Math.hypot(to.x - points[i].x, to.y - points[i].y));
+  let rest = lengths.reduce((sum, length) => sum + length, 0) / 2;
+  for (let i = 0; i < lengths.length; i++) {
+    if (rest <= lengths[i] || i === lengths.length - 1) {
+      const t = lengths[i] ? rest / lengths[i] : 0;
+      const from = points[i];
+      const to = points[i + 1];
+      return { x: from.x + (to.x - from.x) * t, y: from.y + (to.y - from.y) * t };
+    }
+    rest -= lengths[i];
+  }
+  return points[0];
 }
 
 /** What the template binds: physical pixels, already mirrored for RTL. */
@@ -182,6 +210,7 @@ interface GraphView<TData> {
   readonly height: number;
   readonly nodes: readonly DrawnNode<TData>[];
   readonly edges: readonly DrawnEdge[];
+  readonly markers: readonly DrawnMarker[];
 }
 
 /** The viewport as measured: its box on screen, and where the stage starts inside it. */
@@ -239,7 +268,15 @@ function prepare<TData>(
   const keptEdges: PreparedEdge[] = [];
   const dangling: string[] = [];
   edges.forEach((edge, index) => {
-    if (kept.has(edge.from) && kept.has(edge.to)) keptEdges.push({ id: `e${index}`, from: edge.from, to: edge.to });
+    if (kept.has(edge.from) && kept.has(edge.to)) {
+      keptEdges.push({
+        id: `e${index}`,
+        from: edge.from,
+        to: edge.to,
+        color: edge.color?.trim() || null,
+        label: edge.label?.trim() || null,
+      });
+    }
     else dangling.push(`#${index} (from "${edge.from}" to "${edge.to}")`);
   });
 
@@ -247,7 +284,10 @@ function prepare<TData>(
   return {
     nodes: list,
     edges: keptEdges,
-    input: { nodes: list.map(({ node, width, height }) => ({ id: node.id, width, height })), edges: keptEdges },
+    input: {
+      nodes: list.map(({ node, width, height }) => ({ id: node.id, width, height })),
+      edges: keptEdges.map(({ id, from, to }) => ({ id, from, to })),
+    },
     duplicates,
     dangling,
     badSizes,
@@ -622,9 +662,14 @@ export class WrGraph<TData = unknown> {
       return [`M${at(start)}`, ...stretches].join(' ');
     };
 
+    const colors = [...new Set(edges.flatMap(({ edge }) => (edge.color ? [edge.color] : [])))];
+    const markers = colors.map((color, i) => ({ id: `${this.markerId}-c${i}`, color }));
+    const markerIds = new Map(markers.map(marker => [marker.color, marker.id]));
+
     return {
       width: px(width),
       height: px(height),
+      markers,
       nodes: nodes.map(placed => ({
         node: placed.node,
         width: placed.width,
@@ -636,9 +681,16 @@ export class WrGraph<TData = unknown> {
         from: edge.from,
         to: edge.to,
         d: curve(points, edge.from === edge.to),
+        color: edge.color,
+        markerUrl: edge.color ? `url(#${markerIds.get(edge.color)})` : null,
+        label: edge.label ? { text: edge.label, transform: this.labelTransform(midpoint(points), x) } : null,
       })),
     };
   });
+
+  private labelTransform(at: WrGraphPoint, x: (value: number) => number): string {
+    return `translate(${x(at.x)}px, ${px(at.y)}px) translate(-50%, -50%)`;
+  }
 
   /** The zoom bounds, cleaned: a positive minimum, and a maximum never under it. */
   private readonly bounds = computed(() => {
