@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2427 hook(s) across 120 page(s). A property is here only when the
+ * 2433 hook(s) across 120 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 78 declaration(s) are one component setting
@@ -1714,6 +1714,12 @@ export const CSS_VARS = {
       { name: "--wr-graph-controls-offset", default: "var(--wr-space-sm)", scope: ".wr-graph" },
       { name: "--wr-graph-dimmed-opacity", default: "0.4", scope: ".wr-graph" },
       { name: "--wr-graph-edge-color", default: "color-mix(in srgb, var(--wr-color-on-surface-muted) 60%, var(--wr-color-surface))", scope: ".wr-graph" },
+      { name: "--wr-graph-edge-label-background", default: "var(--wr-graph-background)", scope: ".wr-graph" },
+      { name: "--wr-graph-edge-label-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-graph" },
+      { name: "--wr-graph-edge-label-font-size", default: "var(--wr-text-xs)", scope: ".wr-graph" },
+      { name: "--wr-graph-edge-label-linked-color", default: "var(--wr-color-on-surface)", scope: ".wr-graph" },
+      { name: "--wr-graph-edge-label-padding", default: "0 var(--wr-space-xs)", scope: ".wr-graph" },
+      { name: "--wr-graph-edge-label-radius", default: "var(--wr-border-radius-sm)", scope: ".wr-graph" },
       { name: "--wr-graph-edge-width", default: "1px", scope: ".wr-graph" },
       { name: "--wr-graph-font-family", default: "var(--wr-font-family-base)", scope: ".wr-graph" },
       { name: "--wr-graph-linked-edge-color", default: "var(--wr-color-primary)", scope: ".wr-graph" },
