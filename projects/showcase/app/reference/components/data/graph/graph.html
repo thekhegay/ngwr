@@ -4,7 +4,7 @@
   [keywords]="['graph', 'wr-graph', 'org chart', 'dependency graph', 'diagram', 'hierarchy', 'dag']"
   [labels]="['Component', 'SSR-safe']"
   since="14.5.0"
-  updated="16.7.0"
+  updated="17.0.0"
 >
   <ngwr-doc-section
     title="Nodes and edges"
@@ -12,6 +12,15 @@
   >
     <ngwr-doc-snippet [files]="workflowFiles">
       <wr-graph style="width: 100%" [nodes]="workflowNodes" [edges]="workflowEdges" ariaLabel="Writing workflow" />
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Edge colour and label"
+    description="`color` paints one edge and its arrowhead; `label` sits at the middle of its route. Both are optional."
+  >
+    <ngwr-doc-snippet [files]="flowFiles">
+      <wr-graph style="width: 100%" [nodes]="flowNodes" [edges]="flowEdges" ariaLabel="Ore flows" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
 
@@ -244,12 +253,12 @@
 
   <ngwr-doc-section
     title="Accessibility"
-    description="Each node reads out its parents and children, and a selectable node is a button that says whether it is pressed. Keep links and controls out of a selectable node's template. Give every graph on a page its own `ariaLabel`."
+    description="Each node reads out its parents and children, and a selectable node is a button that says whether it is pressed. Keep links and controls out of a selectable node's template. An edge label is a visual note and is hidden from screen readers like the lines, so put what matters in the node labels. Give every graph on a page its own `ariaLabel`."
   />
 
   <ngwr-doc-section
     title="What it does not do"
-    description="No editing or edge labels. Content larger than its node box spills over, so size the box."
+    description="No editing. Content larger than its node box spills over, so size the box."
   />
 
   <ngwr-doc-section title="API">

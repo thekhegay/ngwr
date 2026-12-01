@@ -17,4 +17,15 @@ export interface WrGraphEdge {
   readonly from: string;
   /** Id of the child node. */
   readonly to: string;
+  /**
+   * Any CSS colour, `var(--x)` included. Paints this edge's line and its
+   * arrowhead, also while a selection lights it. Unset keeps `--wr-graph-edge-color`.
+   */
+  readonly color?: string;
+  /**
+   * Short text drawn at the middle of the edge's route, on a backing that keeps
+   * it readable over crossing lines. It is a visual annotation: the edges are
+   * hidden from assistive technology, and so is the label.
+   */
+  readonly label?: string;
 }

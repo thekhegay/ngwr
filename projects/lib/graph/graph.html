@@ -53,6 +53,20 @@
             <polygon points="0,1 10,5 0,9" />
           </marker>
         }
+        @for (marker of graph.markers; track marker.id) {
+          <marker
+            [attr.id]="marker.id"
+            viewBox="0 0 10 10"
+            refX="0"
+            refY="5"
+            markerUnits="userSpaceOnUse"
+            [attr.markerWidth]="arrowSize"
+            [attr.markerHeight]="arrowSize"
+            orient="auto"
+          >
+            <polygon points="0,1 10,5 0,9" [style.fill]="marker.color" />
+          </marker>
+        }
       </defs>
       @for (edge of graph.edges; track edge.id) {
         @let linked = !!lit?.edges.has(edge.id);
@@ -63,10 +77,26 @@
           [attr.d]="edge.d"
           [attr.data-from]="edge.from"
           [attr.data-to]="edge.to"
-          [attr.marker-end]="linked ? linkedMarkerUrl : markerUrl"
+          [style.stroke]="edge.color"
+          [attr.marker-end]="edge.markerUrl ?? (linked ? linkedMarkerUrl : markerUrl)"
         />
       }
     </svg>
+    <!-- Hidden like the lines they sit on; under the nodes, over the lines. -->
+    <div class="wr-graph__edge-labels" aria-hidden="true">
+      @for (edge of graph.edges; track edge.id) {
+        @if (edge.label; as label) {
+          @let linked = !!lit?.edges.has(edge.id);
+          <span
+            class="wr-graph__edge-label"
+            [class.wr-graph__edge-label--linked]="linked"
+            [class.wr-graph__edge-label--dimmed]="lit && !linked"
+            [style.transform]="label.transform"
+            >{{ label.text }}</span
+          >
+        }
+      }
+    </div>
     <!-- Items are DIRECT children of the list: a wrapper carrying ARIA or a tabindex would break ownership. -->
     <div class="wr-graph__nodes" [attr.role]="graph.nodes.length ? 'list' : null">
       @for (entry of graph.nodes; track entry.node.id) {

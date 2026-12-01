@@ -113,6 +113,8 @@ interface PreparedEdge {
   readonly id: string;
   readonly from: string;
   readonly to: string;
+  readonly color: string | null;
+  readonly label: string | null;
 }
 
 /** The inputs, cleaned: everything the layout reads, plus what dev mode reports. */
@@ -174,6 +176,56 @@ interface DrawnEdge {
   readonly from: string;
   readonly to: string;
   readonly d: string;
+  readonly color: string | null;
+  /** `url(#…)` of the arrowhead that matches `color`, or null for the shared one. */
+  readonly markerUrl: string | null;
+  readonly label: { readonly text: string; readonly transform: string } | null;
+}
+
+/** One arrowhead per distinct edge colour: a marker takes no colour from the path that uses it. */
+interface DrawnMarker {
+  readonly id: string;
+  readonly color: string;
+}
+
+/** Trimmed text, or null when nothing is left. */
+function nonBlank(value: string | undefined): string | null {
+  const text = value?.trim();
+  if (!text) return null;
+  return text;
+}
+
+/** How far a line stops short of its node: the arrowhead, then up to as much again of straight lead-in. */
+function arrowGap(room: number): { readonly head: number; readonly lead: number } {
+  const head = Math.min(ARROW_SIZE, room);
+  return { head, lead: Math.min(ARROW_SIZE, (room - head) / 2) };
+}
+
+/**
+ * Where an edge's label sits, in graph space: on the curve `WrGraph` draws, at the
+ * middle of the cubic for the leg holding the route's halfway point by length (a
+ * loop has one). A cubic's middle is (P0 + 3 P1 + 3 P2 + P3) / 8.
+ */
+function labelAnchor(points: readonly WrGraphPoint[], loop: boolean): WrGraphPoint {
+  const start = points[0];
+  const end = points[points.length - 1];
+  if (loop) {
+    const right = Math.max(...points.map(point => point.x));
+    const { head, lead } = arrowGap(right - end.x);
+    return { x: (start.x + 6 * right + end.x + head + lead) / 8, y: (start.y + end.y) / 2 };
+  }
+  const lengths = points.slice(1).map((to, i) => Math.hypot(to.x - points[i].x, to.y - points[i].y));
+  let rest = lengths.reduce((sum, length) => sum + length, 0) / 2;
+  let leg = 0;
+  while (leg < lengths.length - 1 && rest > lengths[leg]) rest -= lengths[leg++];
+  const from = points[leg];
+  const to = points[leg + 1];
+  let toY = to.y;
+  if (leg === points.length - 2) {
+    const { head, lead } = arrowGap(Math.abs(to.y - from.y));
+    toY += (to.y < from.y ? 1 : -1) * (head + lead);
+  }
+  return { x: (from.x + to.x) / 2, y: (from.y + toY) / 2 };
 }
 
 /** What the template binds: physical pixels, already mirrored for RTL. */
@@ -182,6 +234,7 @@ interface GraphView<TData> {
   readonly height: number;
   readonly nodes: readonly DrawnNode<TData>[];
   readonly edges: readonly DrawnEdge[];
+  readonly markers: readonly DrawnMarker[];
 }
 
 /** The viewport as measured: its box on screen, and where the stage starts inside it. */
@@ -239,15 +292,25 @@ function prepare<TData>(
   const keptEdges: PreparedEdge[] = [];
   const dangling: string[] = [];
   edges.forEach((edge, index) => {
-    if (kept.has(edge.from) && kept.has(edge.to)) keptEdges.push({ id: `e${index}`, from: edge.from, to: edge.to });
-    else dangling.push(`#${index} (from "${edge.from}" to "${edge.to}")`);
+    if (kept.has(edge.from) && kept.has(edge.to)) {
+      keptEdges.push({
+        id: `e${index}`,
+        from: edge.from,
+        to: edge.to,
+        color: nonBlank(edge.color),
+        label: nonBlank(edge.label),
+      });
+    } else dangling.push(`#${index} (from "${edge.from}" to "${edge.to}")`);
   });
 
   const list = [...kept.values()];
   return {
     nodes: list,
     edges: keptEdges,
-    input: { nodes: list.map(({ node, width, height }) => ({ id: node.id, width, height })), edges: keptEdges },
+    input: {
+      nodes: list.map(({ node, width, height }) => ({ id: node.id, width, height })),
+      edges: keptEdges.map(({ id, from, to }) => ({ id, from, to })),
+    },
     duplicates,
     dangling,
     badSizes,
@@ -599,8 +662,7 @@ export class WrGraph<TData = unknown> {
       const end = points[points.length - 1];
       if (loop) {
         const right = Math.max(...points.map(point => point.x));
-        const head = Math.min(ARROW_SIZE, right - end.x);
-        const lead = Math.min(ARROW_SIZE, (right - end.x - head) / 2);
+        const { head, lead } = arrowGap(right - end.x);
         const outer = x(right);
         const base = x(end.x + head);
         return `M${at(start)} C${outer} ${px(start.y)} ${outer} ${px(end.y)} ${x(end.x + head + lead)} ${px(end.y)} L${base} ${px(end.y)}`;
@@ -611,9 +673,7 @@ export class WrGraph<TData = unknown> {
           const middle = px((from.y + to.y) / 2);
           return `C${x(from.x)} ${middle} ${x(to.x)} ${middle} ${at(to)}`;
         }
-        const run = Math.abs(to.y - from.y);
-        const head = Math.min(ARROW_SIZE, run);
-        const lead = Math.min(ARROW_SIZE, (run - head) / 2);
+        const { head, lead } = arrowGap(Math.abs(to.y - from.y));
         const back = to.y < from.y ? 1 : -1;
         const toY = to.y + back * (head + lead);
         const middle = px((from.y + toY) / 2);
@@ -622,9 +682,14 @@ export class WrGraph<TData = unknown> {
       return [`M${at(start)}`, ...stretches].join(' ');
     };
 
+    const colors = [...new Set(edges.flatMap(({ edge }) => (edge.color ? [edge.color] : [])))];
+    const markers = colors.map((color, i) => ({ id: `${this.markerId}-c${i}`, color }));
+    const markerIds = new Map(markers.map(marker => [marker.color, marker.id]));
+
     return {
       width: px(width),
       height: px(height),
+      markers,
       nodes: nodes.map(placed => ({
         node: placed.node,
         width: placed.width,
@@ -636,9 +701,18 @@ export class WrGraph<TData = unknown> {
         from: edge.from,
         to: edge.to,
         d: curve(points, edge.from === edge.to),
+        color: edge.color,
+        markerUrl: edge.color ? `url(#${markerIds.get(edge.color)})` : null,
+        label: edge.label
+          ? { text: edge.label, transform: this.labelTransform(labelAnchor(points, edge.from === edge.to), x) }
+          : null,
       })),
     };
   });
+
+  private labelTransform(at: WrGraphPoint, x: (value: number) => number): string {
+    return `translate(${x(at.x)}px, ${px(at.y)}px) translate(-50%, -50%)`;
+  }
 
   /** The zoom bounds, cleaned: a positive minimum, and a maximum never under it. */
   private readonly bounds = computed(() => {

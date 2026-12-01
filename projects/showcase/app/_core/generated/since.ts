@@ -156,7 +156,7 @@ export const UPDATED = {
   "reference/components/file-upload": "17.0.0",
   "reference/components/form": "16.6.0",
   "reference/components/form-field": "15.0.0",
-  "reference/components/graph": "16.7.0",
+  "reference/components/graph": "17.0.0",
   "reference/components/icon": "16.0.0",
   "reference/components/image-cropper": "16.9.0",
   "reference/components/input": "17.0.0",
