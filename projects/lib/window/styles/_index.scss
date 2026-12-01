@@ -625,6 +625,12 @@
     overflow: auto;
     padding: var(--wr-window-body-padding);
     user-select: text;
+
+    // Last above an empty status bar, the body rounds the frame's bottom pair
+    // like the bar would, so a flush table or chat stays inside the curve.
+    &:has(+ .wr-window__status-bar:empty) {
+      @include _corner-pair(border-end-start-radius, border-end-end-radius, var(--wr-window-radius));
+    }
   }
 
   &--minimized &__body {
