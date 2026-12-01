@@ -5,8 +5,8 @@ import { compileSass } from '../spec-sass';
 describe('the input group affix padding', () => {
   const css = compileSass(`@use 'input/styles';`).replace(/\/\*[\s\S]*?\*\//g, '');
   const rules = [...css.matchAll(/(?:^|\n)\s*([^{}]*)\{([^}]*)\}/g)].map(([, list, decls]) => ({
-    list: list!.trim(),
-    decls: decls!,
+    list: list.trim(),
+    decls,
   }));
   const index = (pattern: RegExp): number => rules.findIndex(rule => pattern.test(rule.list));
 
