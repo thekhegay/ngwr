@@ -37,12 +37,12 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
   --wr-table-head-font-size: var(--wr-text-xs);
   --wr-table-head-font-weight: var(--wr-font-weight-semibold);
   --wr-table-row-hover: var(--wr-color-fill-subtle);
-  // The padding of a header, body and footer cell at density 1. Off the
-  // spacing scale: these are the lengths the table has always drawn, and each
-  // is multiplied by `--wr-density-y` / `-x` where it is read. `size="sm"`
-  // restates both (see `.wr-table--sm`).
-  --wr-table-cell-padding-y: 0.625rem;
-  --wr-table-cell-padding-x: 0.875rem;
+  // The padding of a header, body and footer cell at density 1, each multiplied
+  // by `--wr-density-y` / `-x` where it is read. On the spacing scale, so a cell
+  // lines up with the cards and fields around the table; the compact table is
+  // `size="sm"` (see `.wr-table--sm`).
+  --wr-table-cell-padding-y: var(--wr-space-md);
+  --wr-table-cell-padding-x: var(--wr-space-lg);
   // Head casing. The library renders column titles as the author wrote them —
   // forcing `uppercase` mutates their content, and a header written "ID" or
   // "created at" is the consumer's decision to make, not ours. Both halves stay
@@ -1121,9 +1121,9 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
 }
 
 // --- Compact size -----------------------------------------------------------
-// `size="sm"` restates the padding hooks one notch tighter, on the spacing
-// scale. The density multipliers still apply on top, so a compact table inside
-// a `sm` density is tighter again. After the base block, which declares the
+// `size="sm"` restates the padding hooks two steps down the spacing scale. The
+// density multipliers still apply on top, so a compact table inside a `sm`
+// density is tighter again. After the base block, which declares the
 // group hook last. The attribute form covers the frame before the first update
 // pass (see `static-variant-selectors.spec.ts`).
 .wr-table--sm,
@@ -1698,8 +1698,8 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
   // declared on `.wr-table`, which the preview has left, so they are passed with
   // the same defaults that block sets. `--wr-density-*` and `--wr-color-*` are
   // root-level and resolve as-is.
-  padding: calc(var(--wr-table-cell-padding-y, 0.625rem) * var(--wr-density-y, 1))
-    calc(var(--wr-table-cell-padding-x, 0.875rem) * var(--wr-density-x, 1));
+  padding: calc(var(--wr-table-cell-padding-y, var(--wr-space-md)) * var(--wr-density-y, 1))
+    calc(var(--wr-table-cell-padding-x, var(--wr-space-lg)) * var(--wr-density-x, 1));
   background: var(--wr-table-head-bg, var(--wr-color-fill));
   color: var(--wr-table-head-color, var(--wr-color-on-surface-muted));
   font-family: var(--wr-table-font-family, var(--wr-font-family-base));
