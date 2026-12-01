@@ -51,6 +51,8 @@ const part = (block: string, size: string, element: string): string =>
 
 /** entry, block, the element that declares the hook ('' for the host), hook, the `md` value. */
 const HOOKS: [entry: string, block: string, element: string, hook: string, md: string][] = [
+  ['select', 'wr-select', '', '--wr-select-icon-size', 'var(--wr-icon-size-md)'],
+  ['select', 'wr-select-panel', '', '--wr-option-icon-size', 'var(--wr-icon-size-md)'],
   ['badge', 'wr-tag', '', '--wr-tag-min-height', '1.375rem'],
   ['badge', 'wr-tag', '', '--wr-tag-padding-y', '0.125rem'],
   ['badge', 'wr-tag', '', '--wr-tag-padding-x', 'var(--wr-space-sm)'],
@@ -120,6 +122,16 @@ describe('a size scales its hooks', { timeout: COMPILE_TIMEOUT }, () => {
     expect(declared(entry, base, hook)).toBe(md);
     expect(declared(entry, part(block, 'sm', element), hook)).toBeNull();
     expect(rem(entry, declared(entry, part(block, 'lg', element), hook))).toBeGreaterThan(rem(entry, md));
+  });
+
+  // The group has no size of its own: it reads the field's.
+  it('sizes an affix icon in an input group by the field', () => {
+    const icon = (selector: string): number => rem('input', declared('input', selector, '--wr-input-group-icon-size'));
+
+    expect(declared('input', '.wr-input-group', '--wr-input-group-icon-size')).toBe('var(--wr-icon-size-md)');
+    expect(declared('input', '.wr-input-group__affix', '--wr-icon-size')).toBe('var(--wr-input-group-icon-size)');
+    expect(icon('.wr-input-group:has(> .wr-input--sm)')).toBeLessThan(icon('.wr-input-group'));
+    expect(icon('.wr-input-group:has(> .wr-input--lg)')).toBeGreaterThan(icon('.wr-input-group'));
   });
 
   // The tag's block padding is multiplied by the density, and a pill's wider

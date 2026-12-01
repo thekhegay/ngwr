@@ -142,6 +142,8 @@
   --wr-input-group-padding-x: var(--wr-control-padding-x-md);
   // The inner gutter the field keeps away from an adjacent affix.
   --wr-input-group-affix-gap: var(--wr-space-xs);
+  // A `<wr-icon>` that is an affix or sits in one, on the icon scale by the field's size.
+  --wr-input-group-icon-size: var(--wr-icon-size-md);
   --wr-input-group-font-family: var(--wr-font-family-base);
   --wr-input-group-font-size: var(--wr-text-sm);
   --wr-input-group-font-weight: var(--wr-font-weight-medium);
@@ -215,6 +217,8 @@
   }
 
   &__affix {
+    --wr-icon-size: var(--wr-input-group-icon-size);
+
     display: inline-flex;
     align-items: center;
     color: var(--wr-input-group-affix);
@@ -263,10 +267,12 @@
 
   &:has(> .wr-input--sm) {
     --wr-input-group-clear-icon-size: var(--wr-control-font-size-sm);
+    --wr-input-group-icon-size: var(--wr-icon-size-sm);
   }
 
   &:has(> .wr-input--lg) {
     --wr-input-group-clear-icon-size: var(--wr-control-font-size-lg);
+    --wr-input-group-icon-size: var(--wr-icon-size-lg);
   }
 
   // The clear (×) and the spinner sit after the field and before any suffix.
