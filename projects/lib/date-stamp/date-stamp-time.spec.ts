@@ -7,7 +7,7 @@ describe('the date stamp time size', () => {
 
   it('sits one text step below the date', () => {
     const block = [...css.matchAll(/(?:^|\n)\s*([^{}]*)\{([^}]*)\}/g)]
-      .filter(([, list]) => list!.trim() === '.wr-date-stamp')
+      .filter(([, list]) => list.trim() === '.wr-date-stamp')
       .map(([, , decls]) => decls)
       .join('\n');
     expect(block).toMatch(/--wr-date-stamp-time-font-size: max\(var\(--wr-text-2xs\), calc\(1em - 0\.125rem\)\)/);

@@ -5,7 +5,7 @@ import { compileSass } from '../spec-sass';
 describe('the popover panel width', () => {
   const css = compileSass(`@use 'popover/styles';`).replace(/\/\*[\s\S]*?\*\//g, '');
   const panel = [...css.matchAll(/(?:^|\n)\s*([^{}]*)\{([^}]*)\}/g)]
-    .filter(([, list]) => list!.trim() === '.wr-popover-overlay > *')
+    .filter(([, list]) => list.trim() === '.wr-popover-overlay > *')
     .map(([, , decls]) => decls)
     .join('\n');
 

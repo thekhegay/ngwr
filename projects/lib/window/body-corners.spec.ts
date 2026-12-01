@@ -7,7 +7,7 @@ describe('the window body corners', () => {
 
   it('rounds the bottom pair when the status bar is empty', () => {
     const body = [...css.matchAll(/(?:^|\n)\s*([^{}]*)\{([^}]*)\}/g)]
-      .filter(([, list]) => list!.trim() === '.wr-window__body:has(+ .wr-window__status-bar:empty)')
+      .filter(([, list]) => list.trim() === '.wr-window__body:has(+ .wr-window__status-bar:empty)')
       .map(([, , decls]) => decls)
       .join('\n');
     expect(body).toMatch(/border-end-start-radius: var\(--wr-window-radius\)/);
