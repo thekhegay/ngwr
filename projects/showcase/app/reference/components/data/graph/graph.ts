@@ -780,7 +780,8 @@ export class Dependencies {
     },
     {
       name: 'label',
-      description: 'Short text at the middle of the route, on a backing of the graph surface. Hidden from screen readers.',
+      description:
+        'Short text at the middle of the route, on a backing of the graph surface. Hidden from screen readers.',
       type: 'string',
       sub: true,
     },

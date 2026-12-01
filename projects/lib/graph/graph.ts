@@ -188,6 +188,13 @@ interface DrawnMarker {
   readonly color: string;
 }
 
+/** Trimmed text, or null when nothing is left. */
+function nonBlank(value: string | undefined): string | null {
+  const text = value?.trim();
+  if (!text) return null;
+  return text;
+}
+
 /** The point halfway along a polyline by length. */
 function midpoint(points: readonly WrGraphPoint[]): WrGraphPoint {
   const lengths = points.slice(1).map((to, i) => Math.hypot(to.x - points[i].x, to.y - points[i].y));
@@ -273,11 +280,10 @@ function prepare<TData>(
         id: `e${index}`,
         from: edge.from,
         to: edge.to,
-        color: edge.color?.trim() || null,
-        label: edge.label?.trim() || null,
+        color: nonBlank(edge.color),
+        label: nonBlank(edge.label),
       });
-    }
-    else dangling.push(`#${index} (from "${edge.from}" to "${edge.to}")`);
+    } else dangling.push(`#${index} (from "${edge.from}" to "${edge.to}")`);
   });
 
   const list = [...kept.values()];

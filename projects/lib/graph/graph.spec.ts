@@ -782,9 +782,7 @@ describe('WrGraph edge colour and label', () => {
     return fixture.nativeElement as HTMLElement;
   };
 
-  const labels = (root: ParentNode): HTMLElement[] => [
-    ...root.querySelectorAll<HTMLElement>('.wr-graph__edge-label'),
-  ];
+  const labels = (root: ParentNode): HTMLElement[] => [...root.querySelectorAll<HTMLElement>('.wr-graph__edge-label')];
   const markerOf = (root: ParentNode, path: Element): SVGMarkerElement | null =>
     root.querySelector<SVGMarkerElement>(`marker[id="${/url\(#(.+)\)/.exec(path.getAttribute('marker-end')!)![1]}"]`);
 
