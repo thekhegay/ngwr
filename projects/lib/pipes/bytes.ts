@@ -82,12 +82,6 @@ function format(locale: string, value: number, unit: number, fractionDigits: num
  * magnitude read exactly as they did — see `format` for the part of that which
  * is not free.
  *
- * The other consequence, kept here so nobody rediscovers it as a bug:
- * `<wr-file-upload>` prints its own sizes from `fileUpload.unitKb` and friends,
- * which are public catalog keys a consumer may have overridden, so it renders
- * `KB` where this pipe renders `kB`. Retiring those keys would silently break
- * every override that had been translating them, which is a major-version move.
- *
  * {@link wrFormatBytes} is the same output as a function.
  */
 @Pipe({ name: 'wrBytes' })

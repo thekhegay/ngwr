@@ -30,7 +30,8 @@ import type { FormValueControl } from '@angular/forms/signals';
 
 import { WrButton } from 'ngwr/button';
 import { useFormFieldAria } from 'ngwr/form';
-import { wrReadI18nText, useI18nFormatter, useI18nText } from 'ngwr/i18n';
+import { useI18nFormatter, useI18nText } from 'ngwr/i18n';
+import { wrFormatBytes } from 'ngwr/pipes';
 import { WrProgress } from 'ngwr/progress';
 import { wrRandomId, wrCheckStyles } from 'ngwr/utils';
 
@@ -376,61 +377,12 @@ export class WrFileUpload implements FormValueControl<File | readonly File[] | n
     return parts.join(' ');
   });
 
-  /**
-   * Human-readable file size (e.g. `1.2 MB`).
-   *
-   * Every piece of this used to be English and unreachable: a module-level unit
-   * table with no catalog key, and `toFixed()`, which writes an ASCII decimal
-   * point whatever `LOCALE_ID` says. A Russian page showed translated drop-zone
-   * copy above `3.4 KB`. The number now goes through `Intl.NumberFormat` and the
-   * unit through the catalog, joined by a template the catalog also owns — so a
-   * locale controls the separator, the digits and whether a space sits before
-   * the unit.
-   *
-   * Not a `computed`: it is called per file, with the file's size as its
-   * argument. It still re-runs on a locale switch, because the formatters it
-   * calls are signals read during the same change detection that renders the row.
-   */
+  /** Human-readable file size (`1.2 MB`), the same text `wrBytes` prints. */
   protected formatBytes(bytes: number): string {
-    if (!Number.isFinite(bytes) || bytes <= 0) {
-      return this.sizeText({ value: this.number(0, 0), unit: this.unitTexts[0]() });
-    }
-    // Under one byte the log is negative; a stored size can be fractional.
-    const i = Math.max(0, Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), this.unitTexts.length - 1));
-    const v = bytes / 1024 ** i;
-    const digits = v >= 100 || i === 0 ? 0 : 1;
-    return this.sizeText({ value: this.number(v, digits), unit: this.unitTexts[i]() });
+    return wrFormatBytes(bytes, this.locale);
   }
-
-  /** `{{value}} {{unit}}` — the join, so a locale owns the space too. */
-  private readonly sizeText = useI18nFormatter('fileUpload.size', '{{value}} {{unit}}');
-
-  /**
-   * One resolved signal per binary unit, indexed by the power of 1024 the
-   * arithmetic lands on.
-   *
-   * Spelled out rather than built from a key list: `i18n.spec.ts` reads every
-   * catalog key the library asks for out of the SOURCE, by matching a quoted
-   * dotted string inside the call, so a key built by interpolation is invisible
-   * to it. That spec fails rather than passing quietly, but either way the key
-   * would stop being checked.
-   */
-  private readonly unitTexts = [
-    wrReadI18nText('fileUpload.unitByte', 'B'),
-    wrReadI18nText('fileUpload.unitKb', 'KB'),
-    wrReadI18nText('fileUpload.unitMb', 'MB'),
-    wrReadI18nText('fileUpload.unitGb', 'GB'),
-    wrReadI18nText('fileUpload.unitTb', 'TB'),
-  ] as const;
 
   private readonly locale = inject(LOCALE_ID);
-
-  private number(value: number, digits: number): string {
-    return new Intl.NumberFormat(this.locale, {
-      minimumFractionDigits: digits,
-      maximumFractionDigits: digits,
-    }).format(value);
-  }
 
   constructor() {
     if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('file-upload');

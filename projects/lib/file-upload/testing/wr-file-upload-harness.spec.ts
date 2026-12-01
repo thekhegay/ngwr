@@ -194,7 +194,7 @@ describe('WrFileUploadHarness', () => {
 
     // The byte count never reaches the DOM — the component formats it, so a spec
     // that expects `'5000'` here is asserting something no one can see.
-    expect(await upload.getFileSizes()).toEqual(['4.9 KB']);
+    expect(await upload.getFileSizes()).toEqual(['4.9 kB']);
     expect((avatar() as File).size).toBe(5000);
   });
 

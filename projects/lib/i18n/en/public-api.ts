@@ -207,16 +207,6 @@ export const wrEn: WrI18nCatalog = {
     browse: 'Click to browse',
     dropZone: 'or drop files here',
     removeFile: 'Remove {{name}}',
-    // File size, as a template plus a unit table. The number itself goes through
-    // `Intl.NumberFormat`, so the decimal separator follows `LOCALE_ID`; what a
-    // catalog owns here is the unit abbreviation and whether a space sits before
-    // it. Binary units (1024), which is what the component counts in.
-    size: '{{value}} {{unit}}',
-    unitByte: 'B',
-    unitKb: 'KB',
-    unitMb: 'MB',
-    unitGb: 'GB',
-    unitTb: 'TB',
     // Per-file upload state. The three words name a row's state, and `status` joins
     // one to a file name for the progress bar's name and the live announcement.
     uploading: 'Uploading',
