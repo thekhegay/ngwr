@@ -1,5 +1,5 @@
 <div class="wr-result__icon" aria-hidden="true">
-  @switch (status()) {
+  @switch (type()) {
     @case ('success') {
       <svg width="64" height="64" viewBox="0 0 64 64">
         <circle cx="32" cy="32" r="28" fill="currentColor" opacity="0.12" />
@@ -32,7 +32,7 @@
         />
       </svg>
     }
-    @case ('error') {
+    @case ('danger') {
       <svg width="64" height="64" viewBox="0 0 64 64">
         <circle cx="32" cy="32" r="28" fill="currentColor" opacity="0.12" />
         <path

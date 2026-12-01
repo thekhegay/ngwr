@@ -10,7 +10,7 @@
     @if (errorTpl(); as custom) {
       <ng-container [ngTemplateOutlet]="custom.template" [ngTemplateOutletContext]="errorContext()" />
     } @else {
-      <wr-result class="wr-load-state__error" status="error" [title]="resolvedErrorLabel()">
+      <wr-result class="wr-load-state__error" type="danger" [title]="resolvedErrorLabel()">
         <wr-btn wrResultExtra class="wr-load-state__retry" size="sm" [loading]="retrying()" (click)="onRetry()">
           {{ resolvedRetryLabel() }}
         </wr-btn>

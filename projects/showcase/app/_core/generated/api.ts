@@ -1382,7 +1382,7 @@ export const API = {
   WrResult: [
     { name: "title", description: "The headline — the outcome in a few words. Pair it with `description` for the detail; a result with neither renders the illustration alone.", type: "string", default: "''" },
     { name: "description", description: "Secondary line under the title. Say what happens next, not what went wrong again — the title has already said it.", type: "string", default: "''" },
-    { name: "status", description: "Which illustration and tint to draw. `empty` is the quiet one, for a list with nothing in it rather than for something that failed.", type: "WrResultStatus", default: "'info'" },
+    { name: "type", description: "Which illustration and tint to draw. `empty` is the quiet one, for a list with nothing in it rather than for something that failed.", type: "WrResultType", default: "'info'" },
   ],
   // <wr-result-403>
   WrResult403: [

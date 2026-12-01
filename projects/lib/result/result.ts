@@ -9,7 +9,7 @@ import { Component, ViewEncapsulation, computed, input } from '@angular/core';
 
 import { wrCheckStyles } from 'ngwr/utils';
 
-import type { WrResultStatus } from './types';
+import type { WrResultType } from './types';
 
 /**
  * Large-illustration result / empty-state. Use after a successful action,
@@ -17,11 +17,11 @@ import type { WrResultStatus } from './types';
  *
  * @example
  * ```html
- * <wr-result status="success" title="Submitted!" description="We'll be in touch.">
+ * <wr-result type="success" title="Submitted!" description="We'll be in touch.">
  *   <button wr-btn color="primary" wrResultExtra>Continue</button>
  * </wr-result>
  *
- * <wr-result status="empty" title="No projects yet">
+ * <wr-result type="empty" title="No projects yet">
  *   <button wr-btn wrResultExtra>Create one</button>
  * </wr-result>
  * ```
@@ -55,9 +55,9 @@ export class WrResult {
    * Which illustration and tint to draw. `empty` is the quiet one, for a list with
    * nothing in it rather than for something that failed.
    */
-  readonly status = input<WrResultStatus>('info');
+  readonly type = input<WrResultType>('info');
 
-  protected readonly classes = computed(() => `wr-result--${this.status()}`);
+  protected readonly classes = computed(() => `wr-result--${this.type()}`);
 }
 
-export type { WrResultStatus } from './types';
+export type { WrResultType } from './types';

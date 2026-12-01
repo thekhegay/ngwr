@@ -194,7 +194,7 @@ export default class TypesCatalogPage {
           url: ['/reference/components', 'window'],
         },
         { name: 'WrPopoverPosition', description: 'Anchor side union.', url: ['/reference/components', 'popover'] },
-        { name: 'WrResultStatus', description: 'Result preset union.', url: ['/reference/components', 'result'] },
+        { name: 'WrResultType', description: 'Result type union.', url: ['/reference/components', 'result'] },
       ],
     },
     {
