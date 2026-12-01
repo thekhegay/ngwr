@@ -9,7 +9,7 @@ import { type MockInstance, afterEach, beforeEach, describe, expect, it, vi } fr
 import { WrGraph } from './graph';
 import { WrGraphNodeTemplate } from './graph-node-template';
 import { WrGraphLayout } from './internal/layout/types';
-import type { WrGraphLayoutInput, WrGraphLayoutResult } from './internal/layout/types';
+import type { WrGraphLayoutInput, WrGraphLayoutResult, WrGraphPoint } from './internal/layout/types';
 import type { WrGraphEdge, WrGraphNode } from './types';
 
 /**
@@ -750,22 +750,24 @@ describe('WrGraph list locale', () => {
 
 /**
  * Edge colour and label. A fixed layout makes the route known: every edge runs
- * 30 down and then 40 across, so its halfway point is 5 along the second leg.
+ * 30 down and then 40 across, so its halfway point by length lies on the second
+ * leg, whose curve has its middle at (20, 30). A test can swap in a loop route.
  */
 describe('WrGraph edge colour and label', () => {
+  const legs: readonly WrGraphPoint[] = [
+    { x: 0, y: 0 },
+    { x: 0, y: 30 },
+    { x: 40, y: 30 },
+  ];
+  let points = legs;
   const route = (input: WrGraphLayoutInput): WrGraphLayoutResult => ({
     width: 200,
     height: 100,
     nodes: input.nodes.map((node, i) => ({ id: node.id, x: i * 60, y: 0 })),
-    edges: input.edges.map(edge => ({
-      id: edge.id,
-      points: [
-        { x: 0, y: 0 },
-        { x: 0, y: 30 },
-        { x: 40, y: 30 },
-      ],
-    })),
+    edges: input.edges.map(edge => ({ id: edge.id, points })),
   });
+
+  afterEach(() => (points = legs));
 
   const mount = (edges: readonly WrGraphEdge[], dir: Direction = 'ltr'): HTMLElement => {
     TestBed.resetTestingModule();
@@ -814,16 +816,27 @@ describe('WrGraph edge colour and label', () => {
     expect(labels(root)).toHaveLength(0);
   });
 
-  it('puts the label at the middle of the route, by length', () => {
+  it('puts the label on the drawn curve, at the leg holding the middle of the route', () => {
     const root = mount([{ from: 'atlas', to: 'birch', label: 'iron ore' }]);
     const [label] = labels(root);
     expect(label.textContent).toBe('iron ore');
-    expect(label.getAttribute('style')).toContain('translate(5px, 30px)');
+    expect(label.getAttribute('style')).toContain('translate(20px, 30px)');
     expect(label.closest('[aria-hidden="true"]')).not.toBeNull();
   });
 
   it('mirrors the label across the stage under RTL', () => {
     const root = mount([{ from: 'atlas', to: 'birch', label: 'iron ore' }], 'rtl');
-    expect(labels(root)[0].getAttribute('style')).toContain('translate(195px, 30px)');
+    expect(labels(root)[0].getAttribute('style')).toContain('translate(180px, 30px)');
+  });
+
+  it('puts a loop label on the bulge the loop draws, not on its route', () => {
+    points = [
+      { x: 160, y: 24 },
+      { x: 360, y: 24 },
+      { x: 360, y: 40 },
+      { x: 160, y: 40 },
+    ];
+    const root = mount([{ from: 'atlas', to: 'atlas', label: 'recycle' }]);
+    expect(labels(root)[0].getAttribute('style')).toContain('translate(311.5px, 32px)');
   });
 });

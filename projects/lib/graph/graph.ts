@@ -195,20 +195,37 @@ function nonBlank(value: string | undefined): string | null {
   return text;
 }
 
-/** The point halfway along a polyline by length. */
-function midpoint(points: readonly WrGraphPoint[]): WrGraphPoint {
+/** How far a line stops short of its node: the arrowhead, then up to as much again of straight lead-in. */
+function arrowGap(room: number): { readonly head: number; readonly lead: number } {
+  const head = Math.min(ARROW_SIZE, room);
+  return { head, lead: Math.min(ARROW_SIZE, (room - head) / 2) };
+}
+
+/**
+ * Where an edge's label sits, in graph space: on the curve `WrGraph` draws, at the
+ * middle of the cubic for the leg holding the route's halfway point by length (a
+ * loop has one). A cubic's middle is (P0 + 3 P1 + 3 P2 + P3) / 8.
+ */
+function labelAnchor(points: readonly WrGraphPoint[], loop: boolean): WrGraphPoint {
+  const start = points[0];
+  const end = points[points.length - 1];
+  if (loop) {
+    const right = Math.max(...points.map(point => point.x));
+    const { head, lead } = arrowGap(right - end.x);
+    return { x: (start.x + 6 * right + end.x + head + lead) / 8, y: (start.y + end.y) / 2 };
+  }
   const lengths = points.slice(1).map((to, i) => Math.hypot(to.x - points[i].x, to.y - points[i].y));
   let rest = lengths.reduce((sum, length) => sum + length, 0) / 2;
-  for (let i = 0; i < lengths.length; i++) {
-    if (rest <= lengths[i] || i === lengths.length - 1) {
-      const t = lengths[i] ? rest / lengths[i] : 0;
-      const from = points[i];
-      const to = points[i + 1];
-      return { x: from.x + (to.x - from.x) * t, y: from.y + (to.y - from.y) * t };
-    }
-    rest -= lengths[i];
+  let leg = 0;
+  while (leg < lengths.length - 1 && rest > lengths[leg]) rest -= lengths[leg++];
+  const from = points[leg];
+  const to = points[leg + 1];
+  let toY = to.y;
+  if (leg === points.length - 2) {
+    const { head, lead } = arrowGap(Math.abs(to.y - from.y));
+    toY += (to.y < from.y ? 1 : -1) * (head + lead);
   }
-  return points[0];
+  return { x: (from.x + to.x) / 2, y: (from.y + toY) / 2 };
 }
 
 /** What the template binds: physical pixels, already mirrored for RTL. */
@@ -645,8 +662,7 @@ export class WrGraph<TData = unknown> {
       const end = points[points.length - 1];
       if (loop) {
         const right = Math.max(...points.map(point => point.x));
-        const head = Math.min(ARROW_SIZE, right - end.x);
-        const lead = Math.min(ARROW_SIZE, (right - end.x - head) / 2);
+        const { head, lead } = arrowGap(right - end.x);
         const outer = x(right);
         const base = x(end.x + head);
         return `M${at(start)} C${outer} ${px(start.y)} ${outer} ${px(end.y)} ${x(end.x + head + lead)} ${px(end.y)} L${base} ${px(end.y)}`;
@@ -657,9 +673,7 @@ export class WrGraph<TData = unknown> {
           const middle = px((from.y + to.y) / 2);
           return `C${x(from.x)} ${middle} ${x(to.x)} ${middle} ${at(to)}`;
         }
-        const run = Math.abs(to.y - from.y);
-        const head = Math.min(ARROW_SIZE, run);
-        const lead = Math.min(ARROW_SIZE, (run - head) / 2);
+        const { head, lead } = arrowGap(Math.abs(to.y - from.y));
         const back = to.y < from.y ? 1 : -1;
         const toY = to.y + back * (head + lead);
         const middle = px((from.y + toY) / 2);
@@ -689,7 +703,9 @@ export class WrGraph<TData = unknown> {
         d: curve(points, edge.from === edge.to),
         color: edge.color,
         markerUrl: edge.color ? `url(#${markerIds.get(edge.color)})` : null,
-        label: edge.label ? { text: edge.label, transform: this.labelTransform(midpoint(points), x) } : null,
+        label: edge.label
+          ? { text: edge.label, transform: this.labelTransform(labelAnchor(points, edge.from === edge.to), x) }
+          : null,
       })),
     };
   });
