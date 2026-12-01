@@ -16,10 +16,14 @@
   --wr-popover-font-family: var(--wr-font-family-base);
   --wr-popover-bg: var(--wr-color-surface);
   --wr-popover-color: var(--wr-color-on-surface);
+  // Width bounds of the panel. A wide template lifts the cap through `panelClass`:
+  // `.wide > * { --wr-popover-max-width: none; }`.
+  --wr-popover-min-width: 8rem;
+  --wr-popover-max-width: 22rem;
 
   display: block;
-  min-width: 8rem;
-  max-width: 22rem;
+  min-width: var(--wr-popover-min-width);
+  max-width: var(--wr-popover-max-width);
   background: var(--wr-popover-bg);
   border: 1px solid var(--wr-popover-border);
   @include theme.smooth-br(var(--wr-popover-radius));
