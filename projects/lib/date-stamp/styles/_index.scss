@@ -7,8 +7,9 @@
   --wr-date-stamp-line-height: var(--wr-text-sm-leading);
   --wr-date-stamp-date-color: inherit;
   --wr-date-stamp-time-color: var(--wr-color-on-surface-muted);
-  // Never larger than the date: in a table set below `sm` the time follows it down.
-  --wr-date-stamp-time-font-size: min(var(--wr-text-sm), 1em);
+  // One step of the text scale below the date, whose steps are 0.125rem apart,
+  // so a `sm` table's 12px date gets a 10px time. Floored at the smallest step.
+  --wr-date-stamp-time-font-size: max(var(--wr-text-2xs), calc(1em - 0.125rem));
   --wr-date-stamp-empty-color: var(--wr-color-on-surface-muted);
 
   display: inline-block;
