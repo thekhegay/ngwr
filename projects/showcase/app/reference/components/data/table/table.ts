@@ -839,7 +839,7 @@ const columns: WrTableColumns = {
 </section>`,
     virtual: `<wr-table
   virtualScroll
-  [rowHeight]="41"
+  [rowHeight]="45"
   [viewportHeight]="440"
   [columns]="columns"
   [items]="rows"
