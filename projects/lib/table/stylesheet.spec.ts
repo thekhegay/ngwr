@@ -167,3 +167,12 @@ describe('cell padding', () => {
     expect(css).not.toMatch(/calc\([\d.]+rem \* var\(--wr-density-/);
   });
 });
+
+describe('the table frame', () => {
+  it('draws the outer frame from its own hooks', () => {
+    const body = declarations('.wr-table');
+    expect(body).toMatch(/--wr-table-frame-width: 1px/);
+    expect(body).toMatch(/--wr-table-frame-color: var\(--wr-table-border\)/);
+    expect(body).toMatch(/border: var\(--wr-table-frame-width\) solid var\(--wr-table-frame-color\)/);
+  });
+});
