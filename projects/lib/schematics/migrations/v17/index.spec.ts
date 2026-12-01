@@ -155,6 +155,7 @@ describe('ng update ngwr to v17', () => {
       ['an inline style', '/a.html', '<div style="--wr-color-danger-soft-contrast: #600">x</div>'],
       ['a host binding', '/a.ts', "host: { '[style.--wr-color-text-faint]': 'faint' },"],
       ['setProperty()', '/a.ts', "root.style.setProperty('--wr-color-text-muted', '#888');"],
+      ['setProperty with a space', '/a.ts', "root.style.setProperty ('--wr-color-text-muted', '#888');"],
       ['Renderer2 setStyle()', '/a.ts', 'this.r.setStyle(el, `--wr-color-info-soft-contrast`, v, 2);'],
       ['a style object', '/a.ts', "export const vars = { '--wr-color-text-muted': '#888' };"],
     ])('of a token whose reads moved is listed, not renamed: %s', (_what, path, source) => {
@@ -257,6 +258,12 @@ export class Outcome {
       expect(after).toContain('<wr-load-state [status]="load()" />');
       expect(after).toContain("protected status: WrResultType = 'success';");
       expect(after).toContain("protected readonly failed = '.wr-result--danger';");
+    });
+
+    it('rewrites a static error value in an escaped double-quoted template', () => {
+      const after = rewrite(`@Component({ template: "<wr-result status=\\"error\\" />" })\n`, '/src/app/a.ts');
+
+      expect(after).toBe(`@Component({ template: "<wr-result type=\\"danger\\" />" })\n`);
     });
 
     it('moves the class and the hook in a stylesheet, and no longer name', () => {

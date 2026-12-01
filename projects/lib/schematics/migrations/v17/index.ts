@@ -68,7 +68,7 @@ const RESULT_TAG = String.raw`<wr-result(?![-\w])`;
 const INTENTS = String.raw`(?:primary|success|warning|danger|info)`;
 
 /** Where a custom property is set, as what comes right before the name. See `migration-v15`. */
-const DECLARING_CALL = String.raw`\bstyle\.|(?:setProperty|removeProperty)\(\s*['"\x60]|(?:setStyle|removeStyle)\([^,()]*,\s*['"\x60]`;
+const DECLARING_CALL = String.raw`\bstyle\.|(?:setProperty|removeProperty)\s*\(\s*['"\x60]|(?:setStyle|removeStyle)\s*\([^,()]*,\s*['"\x60]`;
 
 /** Where a custom property is set, as what comes right after the name. See `migration-v15`. */
 const DECLARING_KEY = String.raw`['"]?\s*:`;
@@ -107,8 +107,8 @@ const RESULT_NAMES: readonly Transform[] = [
 /** The value first: once the attribute is `type`, nothing says the value was a result's. */
 const RESULT_MARKUP: readonly Transform[] = [
   {
-    pattern: new RegExp(String.raw`(${RESULT_TAG}${IN_TAG}\s)status(\s*=\s*)(["'])error\3`, 'g'),
-    replacement: '$1type$2$3danger$3',
+    pattern: new RegExp(String.raw`(${RESULT_TAG}${IN_TAG}\s)status(\s*=\s*)(\\?)(["'])error\3\4`, 'g'),
+    replacement: '$1type$2$3$4danger$3$4',
   },
   {
     pattern: new RegExp(String.raw`(${RESULT_TAG}${IN_TAG}\s\[?)status(?![-\w])`, 'g'),
