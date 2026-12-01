@@ -190,6 +190,8 @@
     --wr-drawer-title-line-height: var(--wr-text-base-leading);
     --wr-drawer-title-border: var(--wr-border-base);
     --wr-drawer-title-color: var(--wr-color-on-surface);
+    // What a closable panel reserves at the title's end for the ×.
+    --wr-drawer-title-close-gutter: calc(var(--wr-space-xl) * 2);
 
     margin: 0;
     padding: var(--wr-drawer-title-padding-y) var(--wr-drawer-title-padding-x);
@@ -259,7 +261,7 @@
 
   // Reserve the gutter so a long heading wraps instead of running under the ×.
   &__panel--closable &__title {
-    padding-inline-end: 3rem;
+    padding-inline-end: var(--wr-drawer-title-close-gutter);
   }
 
   &__content {

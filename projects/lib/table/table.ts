@@ -2000,7 +2000,7 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
 
   /**
    * How tightly the cells are padded. `'sm'` is the compact table: it sets
-   * `--wr-table-cell-padding-y` and `-x` one notch tighter, for header, body
+   * `--wr-table-cell-padding-y` and `-x` tighter, for header, body
    * and footer cells alike. The app's density still multiplies both, so `sm`
    * is relative to it. Card mode keeps its own padding.
    * @default 'md'

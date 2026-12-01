@@ -122,11 +122,10 @@ describe('cell padding', () => {
   const padding =
     /padding: calc\(var\(--wr-table-cell-padding-y\) \* var\(--wr-density-y, 1\)\)\s+calc\(var\(--wr-table-cell-padding-x\) \* var\(--wr-density-x, 1\)\)/;
 
-  // The lengths the cells drew before the hooks existed, so nothing moves by default.
-  it('defaults the hooks to the padding the table has always drawn', () => {
+  it('defaults the hooks to the spacing scale', () => {
     const base = declarations('.wr-table');
-    expect(base).toMatch(/--wr-table-cell-padding-y: 0\.625rem;/);
-    expect(base).toMatch(/--wr-table-cell-padding-x: 0\.875rem;/);
+    expect(base).toMatch(/--wr-table-cell-padding-y: var\(--wr-space-md\);/);
+    expect(base).toMatch(/--wr-table-cell-padding-x: var\(--wr-space-lg\);/);
   });
 
   it.each(['wr-table__th', 'wr-table__td', 'wr-table__foot-cell'])(
@@ -146,7 +145,7 @@ describe('cell padding', () => {
   // The preview has left `.wr-table`, so each hook carries its default with it.
   it('keeps the default padding on a dragged header, outside the table', () => {
     expect(declarations('.cdk-drag-preview.wr-table__th')).toMatch(
-      /padding: calc\(var\(--wr-table-cell-padding-y, 0\.625rem\) \* var\(--wr-density-y, 1\)\)\s+calc\(var\(--wr-table-cell-padding-x, 0\.875rem\) \* var\(--wr-density-x, 1\)\)/
+      /padding: calc\(var\(--wr-table-cell-padding-y, var\(--wr-space-md\)\) \* var\(--wr-density-y, 1\)\)\s+calc\(var\(--wr-table-cell-padding-x, var\(--wr-space-lg\)\) \* var\(--wr-density-x, 1\)\)/
     );
   });
 
