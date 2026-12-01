@@ -1431,7 +1431,7 @@ export const CSS_VARS = {
       { name: "--wr-drawer-radius", default: "var(--wr-border-radius-lg)", scope: ".wr-drawer__panel" },
       { name: "--wr-drawer-shadow", default: "var(--wr-shadow-modal)", scope: ".wr-drawer__panel" },
       { name: "--wr-drawer-title-border", default: "var(--wr-border-base)", scope: ".wr-drawer__title" },
-      { name: "--wr-drawer-title-close-gutter", default: "calc(var(--wr-space-xl) * 2)", scope: ".wr-drawer__title" },
+      { name: "--wr-drawer-title-close-gutter", default: "3rem", scope: ".wr-drawer__title" },
       { name: "--wr-drawer-title-color", default: "var(--wr-color-on-surface)", scope: ".wr-drawer__title" },
       { name: "--wr-drawer-title-font-size", default: "var(--wr-text-lg)", scope: ".wr-drawer__title" },
       { name: "--wr-drawer-title-font-weight", default: "var(--wr-font-weight-semibold)", scope: ".wr-drawer__title" },
