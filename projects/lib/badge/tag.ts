@@ -127,7 +127,7 @@ export class WrTag {
 
   /**
    * Size variant. `md` is the 22px chip that sits beside an `sm` control, `sm`
-   * is 18px and `lg` 30px, the heights of a badge at those sizes.
+   * is 20px and `lg` 30px, the height of a large badge.
    *
    * @default 'md'
    */

@@ -1776,7 +1776,7 @@ export const API = {
   // <wr-tag>
   WrTag: [
     { name: "color", description: "Color variant — decoration or category, never the state on its own. The label carries the state (`Failed`, not a red `Build`): four of the five intents share one lightness and `success` against `danger` is 1.004:1, so a reader who cannot separate red from green cannot tell those two tags apart, and `primary` and `info` are the same blue to everyone. When a tag has to stand for a status by itself, give it an `icon` as well — register one with `provideWrIcons(wrLucideIcons({ 'octagon-alert': OctagonAlert }))`, then write `<wr-tag color=\"danger\" icon=\"octagon-alert\">Failed</wr-tag>`.", type: "WrColor | null", default: "'primary'" },
-    { name: "size", description: "Size variant. `md` is the 22px chip that sits beside an `sm` control, `sm` is 18px and `lg` 30px, the heights of a badge at those sizes.", type: "WrTagSize", default: "'md'" },
+    { name: "size", description: "Size variant. `md` is the 22px chip that sits beside an `sm` control, `sm` is 20px and `lg` 30px, the height of a large badge.", type: "WrTagSize", default: "'md'" },
     { name: "icon", description: "Icon name shown alongside the content — the one channel besides the label that a tag has, so the one to reach for when colour is carrying a status. Nothing ships built in: register the name through `provideWrIcons` first. The icon is replaced by a spinner when `loading` is true.", type: "WrIconName | null", default: "null" },
     { name: "iconPosition", description: "Where the icon/spinner is rendered.", type: "WrTagIconPosition", default: "'start'" },
     { name: "outlined", description: "Outlined style — colored text and border on a tinted background.", type: "boolean", default: "false" },
