@@ -50,6 +50,33 @@
   </ngwr-doc-section>
 
   <ngwr-doc-section
+    title="v16 to v17"
+    description="Three theme tokens that were a second name are gone, and `<wr-result>` takes `type`. `ng update` runs `migration-v17`."
+  >
+    <ngwr-doc-code [code]="snippets.v17Renames" language="diff" />
+    <ng-container
+      *ngTemplateOutlet="changes; context: { $implicit: v17Tokens, head: ['Before', 'After', 'Codemod'] }"
+    />
+    <ul>
+      <li>
+        A place that sets <code>--wr-color-text-muted</code>, <code>--wr-color-text-faint</code> or a
+        <code>-soft-contrast</code> is listed, not renamed. On the new name the value would restyle the library too.
+      </li>
+      <li><code>-ink</code> is tuned per intent, so text that read <code>-soft-contrast</code> shifts a shade.</li>
+    </ul>
+    <ng-container
+      *ngTemplateOutlet="changes; context: { $implicit: v17Result, head: ['Before', 'After', 'Codemod'] }"
+    />
+    <ul>
+      <li>The input is renamed on <code>&lt;wr-result&gt;</code> alone, in templates and inline templates.</li>
+      <li><code>status</code> on <code>&lt;wr-load-state&gt;</code> and on a step is unchanged.</li>
+      <li>Delete the six <code>fileUpload</code> keys from your catalogs. No key replaces them.</li>
+    </ul>
+    <p>What v17 draws differently, with nothing to rewrite:</p>
+    <ng-container *ngTemplateOutlet="changes; context: { $implicit: v17Visual, head: ['What', 'Change'] }" />
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
     title="v15 to v16"
     description="Every public function, constant and type carries the `wr`, `WR_` or `Wr` prefix, and four inputs and options changed name. `ng update` runs `migration-v16`."
   >
