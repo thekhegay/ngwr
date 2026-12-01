@@ -16,6 +16,8 @@ $skip: ':not(:where(.wr-not-typeset, .wr-not-typeset *))';
   // with nothing declared here.
   --wr-typeset-body: var(--wr-color-on-surface-soft);
   --wr-typeset-headings: var(--wr-color-on-surface);
+  // One weight for all six levels, the one the `wrTypography` heading variants draw.
+  --wr-typeset-headings-font-weight: var(--wr-font-weight-bold);
   --wr-typeset-lead: var(--wr-color-on-surface-muted);
   --wr-typeset-links: var(--wr-color-on-surface);
   --wr-typeset-bold: var(--wr-color-primary-ink);
@@ -138,46 +140,41 @@ $skip: ':not(:where(.wr-not-typeset, .wr-not-typeset *))';
   // own, so all six are set here, each a step below the last.
   :where(h1, h2, h3, h4, h5, h6)#{$skip} {
     color: var(--wr-typeset-headings);
+    font-weight: var(--wr-typeset-headings-font-weight);
     margin-bottom: 0.5em;
   }
 
   :where(h1)#{$skip} {
-    font-weight: var(--wr-font-weight-extrabold);
     font-size: 2.25em;
     margin-top: 0;
     line-height: 1.1111111;
   }
 
   :where(h2)#{$skip} {
-    font-weight: var(--wr-font-weight-bold);
     font-size: 1.5em;
     margin-top: 2em;
     line-height: 1.25;
   }
 
   :where(h3)#{$skip} {
-    font-weight: var(--wr-font-weight-semibold);
     font-size: 1.25em;
     margin-top: 1.6em;
     line-height: 1.4;
   }
 
   :where(h4)#{$skip} {
-    font-weight: var(--wr-font-weight-semibold);
     font-size: 1.125em;
     margin-top: 1.5em;
     line-height: 1.4;
   }
 
   :where(h5)#{$skip} {
-    font-weight: var(--wr-font-weight-semibold);
     font-size: 1em;
     margin-top: 1.5em;
     line-height: 1.5;
   }
 
   :where(h6)#{$skip} {
-    font-weight: var(--wr-font-weight-semibold);
     font-size: 0.875em;
     margin-top: 1.5em;
     line-height: 1.5;
