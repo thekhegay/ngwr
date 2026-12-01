@@ -63,7 +63,7 @@ describe('the chart theme', { timeout: COMPILE_TIMEOUT }, () => {
     expect(declared('gap')).toBe('20%');
     expect(declared('separator')).toBe('var(--wr-color-surface)');
     expect(declared('dim')).toBe('0.35');
-    expect(declared('track')).toBe('color-mix(in srgb, var(--wr-border-base) 60%, transparent)');
+    expect(declared('track')).toBe('var(--wr-color-fill-strong)');
     expect(declared('band')).toBe('color-mix(in srgb, var(--wr-color-on-surface) 6%, transparent)');
     expect(declared('duration')).toBe('var(--wr-duration-slow)');
     expect(declared('duration-short')).toBe('var(--wr-duration-base)');
