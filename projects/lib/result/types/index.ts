@@ -1,4 +1,4 @@
-/** Built-in status — picks the default icon + accent colour. */
-type WrResultStatus = 'success' | 'warning' | 'error' | 'info' | 'empty';
+/** Built-in type — picks the default icon + accent colour. */
+type WrResultType = 'success' | 'warning' | 'danger' | 'info' | 'empty';
 
-export type { WrResultStatus };
+export type { WrResultType };

@@ -11,7 +11,7 @@ import { useI18nText } from 'ngwr/i18n';
 import { wrCheckStyles } from 'ngwr/utils';
 
 import { WrResult } from './result';
-import type { WrResultStatus } from './types';
+import type { WrResultType } from './types';
 
 /**
  * Pre-set 404 result. Override `title` / `description` for localisation.
@@ -38,8 +38,8 @@ export class WrResult404 {
     if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('result');
   }
 
-  /** Bound by the shared template; not an input — a preset IS its status. */
-  protected readonly status: WrResultStatus = 'warning';
+  /** Bound by the shared template; not an input — a preset IS its type. */
+  protected readonly type: WrResultType = 'warning';
 
   /** The big figure. Defaults to `404`; override it for a localised or
    * differently-worded page. */
@@ -69,8 +69,8 @@ export class WrResult403 {
     if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('result');
   }
 
-  /** Bound by the shared template; not an input — a preset IS its status. */
-  protected readonly status: WrResultStatus = 'error';
+  /** Bound by the shared template; not an input — a preset IS its type. */
+  protected readonly type: WrResultType = 'danger';
 
   /** The big figure. Defaults to `403`; override it for a localised or
    * differently-worded page. */
@@ -100,8 +100,8 @@ export class WrResult500 {
     if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('result');
   }
 
-  /** Bound by the shared template; not an input — a preset IS its status. */
-  protected readonly status: WrResultStatus = 'error';
+  /** Bound by the shared template; not an input — a preset IS its type. */
+  protected readonly type: WrResultType = 'danger';
 
   /** The big figure. Defaults to `500`; override it for a localised or
    * differently-worded page. */

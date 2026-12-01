@@ -18,7 +18,7 @@
   --wr-result-description-color: var(--wr-color-on-surface-muted);
   --wr-result-success-color: var(--wr-color-success-ink);
   --wr-result-warning-color: var(--wr-color-warning-ink);
-  --wr-result-error-color: var(--wr-color-danger-ink);
+  --wr-result-danger-color: var(--wr-color-danger-ink);
   --wr-result-info-color: var(--wr-color-primary-ink);
   --wr-result-empty-color: var(--wr-color-on-surface-muted);
 
@@ -76,8 +76,8 @@
     color: var(--wr-result-warning-color);
   }
 
-  &--error &__icon {
-    color: var(--wr-result-error-color);
+  &--danger &__icon {
+    color: var(--wr-result-danger-color);
   }
 
   &--info &__icon {

@@ -1,5 +1,5 @@
 <!--
-  Shared by the three status presets, which differ only in the `status` each
+  Shared by the three presets, which differ only in the `type` each
   class declares.
 
   `ngProjectAs` is load-bearing: `<wr-result>` projects one slot,
@@ -9,6 +9,6 @@
   including the button each preset's own `@example` shows. `ngProjectAs` is what
   tells the outer slot what this pass-through stands for.
 -->
-<wr-result [status]="status" [title]="title()" [description]="desc()">
+<wr-result [type]="type" [title]="title()" [description]="desc()">
   <ng-content ngProjectAs="[wrResultExtra]" />
 </wr-result>

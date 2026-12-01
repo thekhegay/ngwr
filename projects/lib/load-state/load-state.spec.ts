@@ -146,7 +146,7 @@ describe('WrLoadState driven by a status', () => {
 
     expect(classesOf(host())).toEqual(['wr-load-state', 'wr-load-state--error']);
     expect(host().getAttribute('aria-busy')).toBeNull();
-    expect(root().querySelector('.wr-load-state__error.wr-result--error')).not.toBeNull();
+    expect(root().querySelector('.wr-load-state__error.wr-result--danger')).not.toBeNull();
     expect(text(root(), '.wr-result__title')).toBe('Could not load');
     expect(text(root(), '.wr-load-state__retry')).toBe('Try again');
     expect(announce()).toBe('Could not load');

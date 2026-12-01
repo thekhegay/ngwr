@@ -2109,11 +2109,11 @@ export const CSS_VARS = {
     subpath: "ngwr/result",
     vars: [
       { name: "--wr-result-color", default: "var(--wr-color-on-surface)", scope: ".wr-result" },
+      { name: "--wr-result-danger-color", default: "var(--wr-color-danger-ink)", scope: ".wr-result" },
       { name: "--wr-result-description-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-result" },
       { name: "--wr-result-description-font-size", default: "var(--wr-text-sm)", scope: ".wr-result" },
       { name: "--wr-result-description-line-height", default: "var(--wr-leading-relaxed)", scope: ".wr-result" },
       { name: "--wr-result-empty-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-result" },
-      { name: "--wr-result-error-color", default: "var(--wr-color-danger-ink)", scope: ".wr-result" },
       { name: "--wr-result-extra-gap", default: "var(--wr-space-sm)", scope: ".wr-result" },
       { name: "--wr-result-extra-margin-top", default: "var(--wr-space-sm)", scope: ".wr-result" },
       { name: "--wr-result-font-family", default: "var(--wr-font-family-base)", scope: ".wr-result" },

@@ -39,7 +39,7 @@ const isEmptyValue = (value: unknown): boolean => value == null || (Array.isArra
  *
  * The content and any custom part are templates, so nothing of the content is
  * created before it is ready. The defaults are `<wr-skeleton [lines]>`,
- * `<wr-result status="error">` with a retry button, and `<wr-empty>`, so the
+ * `<wr-result type="danger">` with a retry button, and `<wr-empty>`, so the
  * minimal use is the resource and a content template.
  *
  * What each resource status draws:
