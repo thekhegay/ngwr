@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2427 hook(s) across 120 page(s). A property is here only when the
+ * 2431 hook(s) across 120 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 78 declaration(s) are one component setting
@@ -1324,7 +1324,7 @@ export const CSS_VARS = {
       { name: "--wr-date-stamp-gap", default: "0", scope: ".wr-date-stamp" },
       { name: "--wr-date-stamp-line-height", default: "var(--wr-text-sm-leading)", scope: ".wr-date-stamp" },
       { name: "--wr-date-stamp-time-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-date-stamp" },
-      { name: "--wr-date-stamp-time-font-size", default: "min(var(--wr-text-sm), 1em)", scope: ".wr-date-stamp" },
+      { name: "--wr-date-stamp-time-font-size", default: "max(var(--wr-text-2xs), calc(1em - 0.125rem))", scope: ".wr-date-stamp" },
     ],
   },
   "reference/components/descriptions": {
@@ -1772,7 +1772,7 @@ export const CSS_VARS = {
       { name: "--wr-input-group-font-weight", default: "var(--wr-font-weight-medium)", scope: ".wr-input-group" },
       { name: "--wr-input-group-icon-size", default: "var(--wr-icon-size-md)", scope: ".wr-input-group", overrides: 2 },
       { name: "--wr-input-group-line-height", default: "var(--wr-control-line-height-md)", scope: ".wr-input-group" },
-      { name: "--wr-input-group-padding-x", default: "var(--wr-control-padding-x-md)", scope: ".wr-input-group", overrides: 1 },
+      { name: "--wr-input-group-padding-x", default: "var(--wr-control-padding-x-md)", scope: ".wr-input-group", overrides: 3 },
       { name: "--wr-input-group-radius", default: "var(--wr-control-radius-md)", scope: ".wr-input-group", overrides: 1 },
       { name: "--wr-input-group-ring", default: "transparent", scope: ".wr-input-group", overrides: 1 },
       { name: "--wr-input-group-toggle-hover-color", default: "var(--wr-color-primary)", scope: ".wr-input-group" },
@@ -2021,6 +2021,8 @@ export const CSS_VARS = {
       { name: "--wr-popover-border", default: "var(--wr-border-base)", scope: ".wr-popover-overlay > *" },
       { name: "--wr-popover-color", default: "var(--wr-color-on-surface)", scope: ".wr-popover-overlay > *" },
       { name: "--wr-popover-font-family", default: "var(--wr-font-family-base)", scope: ".wr-popover-overlay > *" },
+      { name: "--wr-popover-max-width", default: "22rem", scope: ".wr-popover-overlay > *" },
+      { name: "--wr-popover-min-width", default: "8rem", scope: ".wr-popover-overlay > *" },
       { name: "--wr-popover-radius", default: "var(--wr-border-radius-base)", scope: ".wr-popover-overlay > *" },
       { name: "--wr-popover-shadow", default: "var(--wr-shadow-overlay)", scope: ".wr-popover-overlay > *" },
       { name: "--wr-tooltip-bg", default: "var(--wr-color-surface)", scope: ".wr-tooltip" },
@@ -2557,6 +2559,8 @@ export const CSS_VARS = {
       { name: "--wr-table-font-size", default: "var(--wr-text-sm)", scope: ".wr-table" },
       { name: "--wr-table-foot-cell-font-weight", default: "var(--wr-font-weight-semibold)", scope: ".wr-table" },
       { name: "--wr-table-foot-height", default: "0px", scope: ".wr-table" },
+      { name: "--wr-table-frame-color", default: "var(--wr-table-border)", scope: ".wr-table" },
+      { name: "--wr-table-frame-width", default: "1px", scope: ".wr-table" },
       { name: "--wr-table-group-bg", default: "var(--wr-color-fill-subtle)", scope: ".wr-table" },
       { name: "--wr-table-group-count-bg", default: "var(--wr-color-fill-subtle)", scope: ".wr-table" },
       { name: "--wr-table-group-count-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-table" },
