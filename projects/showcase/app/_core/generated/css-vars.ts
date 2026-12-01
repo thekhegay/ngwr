@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2423 hook(s) across 120 page(s). A property is here only when the
+ * 2424 hook(s) across 120 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 76 declaration(s) are one component setting
@@ -2956,6 +2956,7 @@ export const CSS_VARS = {
       { name: "--wr-typeset-code-bg", default: "var(--wr-color-fill)", scope: ".wr-typeset" },
       { name: "--wr-typeset-counters", default: "var(--wr-color-on-surface-muted)", scope: ".wr-typeset" },
       { name: "--wr-typeset-headings", default: "var(--wr-color-on-surface)", scope: ".wr-typeset" },
+      { name: "--wr-typeset-headings-font-weight", default: "var(--wr-font-weight-bold)", scope: ".wr-typeset" },
       { name: "--wr-typeset-hr", default: "var(--wr-border-subtle)", scope: ".wr-typeset" },
       { name: "--wr-typeset-lead", default: "var(--wr-color-on-surface-muted)", scope: ".wr-typeset" },
       { name: "--wr-typeset-links", default: "var(--wr-color-on-surface)", scope: ".wr-typeset" },
