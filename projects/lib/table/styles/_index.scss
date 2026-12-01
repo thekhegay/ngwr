@@ -29,6 +29,10 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
 .wr-table {
   --wr-table-bg: var(--wr-color-surface);
   --wr-table-border: var(--wr-border-base);
+  // The outer frame alone; the lines between rows keep `--wr-table-border`.
+  // A table flush inside a card sets the width to 0.
+  --wr-table-frame-width: 1px;
+  --wr-table-frame-color: var(--wr-table-border);
   --wr-table-radius: var(--wr-border-radius-base);
   --wr-table-font-family: var(--wr-font-family-base);
   --wr-table-font-size: var(--wr-text-sm);
@@ -135,7 +139,7 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
   // pinned cells regardless of the surrounding page z-index.
   isolation: isolate;
   width: 100%;
-  border: 1px solid var(--wr-table-border);
+  border: var(--wr-table-frame-width) solid var(--wr-table-frame-color);
   @include theme.smooth-br(var(--wr-table-radius));
   overflow: hidden;
   font-family: var(--wr-table-font-family);
