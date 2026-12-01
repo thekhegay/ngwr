@@ -18,6 +18,8 @@
   --wr-select-line-height: var(--wr-control-line-height-md);
   --wr-select-font-family: var(--wr-font-family-base);
   --wr-select-trigger-gap: var(--wr-space-sm);
+  // A `<wr-icon>` in the trigger's leading visual, on the icon scale by the size.
+  --wr-select-icon-size: var(--wr-icon-size-md);
   --wr-select-tag-input-padding: var(--wr-space-xs);
   --wr-select-chips-gap: var(--wr-space-xs);
   --wr-select-chip-gap: var(--wr-space-xs);
@@ -101,6 +103,7 @@
     --wr-select-padding-x: var(--wr-control-padding-x-sm);
     --wr-select-font-size: var(--wr-control-font-size-sm);
     --wr-select-line-height: var(--wr-control-line-height-sm);
+    --wr-select-icon-size: var(--wr-icon-size-sm);
     // Chips nest inside the 22px control, so they drop to the sm text step.
     --wr-select-chip-font-size: var(--wr-text-xs);
   }
@@ -112,6 +115,7 @@
     --wr-select-padding-x: var(--wr-control-padding-x-lg);
     --wr-select-font-size: var(--wr-control-font-size-lg);
     --wr-select-line-height: var(--wr-control-line-height-lg);
+    --wr-select-icon-size: var(--wr-icon-size-lg);
   }
 
   &--rounded,
@@ -241,6 +245,8 @@
   // The selected option's leading visual on a single-mode button trigger. Never
   // shrinks: the label beside it is the part that truncates.
   &__value-leading {
+    --wr-icon-size: var(--wr-select-icon-size);
+
     display: inline-flex;
     flex: none;
     align-items: center;
@@ -528,6 +534,8 @@
   // `--wr-option-gap` above is the panel's row rhythm, a different axis; without
   // this one, a projected `<wr-icon>` sat flush against the text.
   --wr-option-inline-gap: var(--wr-space-sm);
+  // A `<wr-icon>` in a row, the size the trigger draws the same icon at.
+  --wr-option-icon-size: var(--wr-icon-size-md);
   --wr-option-radius: var(--wr-border-radius-sm);
   --wr-option-font-weight: var(--wr-font-weight-medium);
   --wr-select-panel-status-color: var(--wr-color-on-surface-muted);
@@ -561,6 +569,7 @@
     --wr-option-padding-x: var(--wr-space-sm);
     --wr-option-gap: 0.125rem;
     --wr-option-inline-gap: var(--wr-space-xs);
+    --wr-option-icon-size: var(--wr-icon-size-sm);
   }
 
   &--lg {
@@ -570,6 +579,7 @@
     --wr-option-padding-x: var(--wr-space-lg);
     --wr-option-gap: 0.25rem;
     --wr-option-inline-gap: var(--wr-space-md);
+    --wr-option-icon-size: var(--wr-icon-size-lg);
   }
 
   &__loading,
@@ -672,6 +682,8 @@
 }
 
 .wr-option {
+  --wr-icon-size: var(--wr-option-icon-size);
+
   display: flex;
   align-items: center;
   gap: var(--wr-option-inline-gap, 0.5rem);

@@ -13,10 +13,10 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2424 hook(s) across 120 page(s). A property is here only when the
+ * 2427 hook(s) across 120 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
- * declares it also owns it: 76 declaration(s) are one component setting
+ * declares it also owns it: 78 declaration(s) are one component setting
  * another's hook (`--wr-icon-size` inside its own `<wr-icon>`) and belong on
  * the owner's page, not on the setter's. A row marked `host` is one the
  * component writes on its own host, from an input or from its state, and never
@@ -1770,6 +1770,7 @@ export const CSS_VARS = {
       { name: "--wr-input-group-font-family", default: "var(--wr-font-family-base)", scope: ".wr-input-group" },
       { name: "--wr-input-group-font-size", default: "var(--wr-text-sm)", scope: ".wr-input-group" },
       { name: "--wr-input-group-font-weight", default: "var(--wr-font-weight-medium)", scope: ".wr-input-group" },
+      { name: "--wr-input-group-icon-size", default: "var(--wr-icon-size-md)", scope: ".wr-input-group", overrides: 2 },
       { name: "--wr-input-group-line-height", default: "var(--wr-control-line-height-md)", scope: ".wr-input-group" },
       { name: "--wr-input-group-padding-x", default: "var(--wr-control-padding-x-md)", scope: ".wr-input-group", overrides: 1 },
       { name: "--wr-input-group-radius", default: "var(--wr-control-radius-md)", scope: ".wr-input-group", overrides: 1 },
@@ -2185,6 +2186,7 @@ export const CSS_VARS = {
       { name: "--wr-option-group-margin-top", default: "var(--wr-space-xs)", scope: ".wr-option-group" },
       { name: "--wr-option-group-padding-top", default: "var(--wr-space-xs)", scope: ".wr-option-group" },
       { name: "--wr-option-hover-bg", default: "var(--wr-color-hover)", scope: ".wr-select-panel" },
+      { name: "--wr-option-icon-size", default: "var(--wr-icon-size-md)", scope: ".wr-select-panel", overrides: 2 },
       { name: "--wr-option-inline-gap", default: "var(--wr-space-sm)", scope: ".wr-select-panel", overrides: 2 },
       { name: "--wr-option-line-height", default: "var(--wr-control-line-height-md)", scope: ".wr-select-panel", overrides: 2 },
       { name: "--wr-option-padding-x", default: "var(--wr-space-md)", scope: ".wr-select-panel", overrides: 2 },
@@ -2224,6 +2226,7 @@ export const CSS_VARS = {
       { name: "--wr-select-frame-radius", default: "var(--wr-border-radius-base)", scope: ".wr-select-frame" },
       { name: "--wr-select-frame-shadow", default: "var(--wr-shadow-overlay)", scope: ".wr-select-frame" },
       { name: "--wr-select-frame-slot-padding", default: "var(--wr-space-sm)", scope: ".wr-select-frame" },
+      { name: "--wr-select-icon-size", default: "var(--wr-icon-size-md)", scope: ".wr-select", overrides: 2 },
       { name: "--wr-select-line-height", default: "var(--wr-control-line-height-md)", scope: ".wr-select", overrides: 2 },
       { name: "--wr-select-min-width", default: "10rem", scope: ".wr-select" },
       { name: "--wr-select-overlay-padding-top", default: "var(--wr-space-xs)", scope: ".wr-select-overlay" },
