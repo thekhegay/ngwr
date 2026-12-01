@@ -190,8 +190,8 @@
     --wr-drawer-title-line-height: var(--wr-text-base-leading);
     --wr-drawer-title-border: var(--wr-border-base);
     --wr-drawer-title-color: var(--wr-color-on-surface);
-    // What a closable panel reserves at the title's end for the ×.
-    --wr-drawer-title-close-gutter: calc(var(--wr-space-xl) * 2);
+    // Clears the ×, whose inset and size are fixed, so not a spacing step.
+    --wr-drawer-title-close-gutter: 3rem;
 
     margin: 0;
     padding: var(--wr-drawer-title-padding-y) var(--wr-drawer-title-padding-x);
