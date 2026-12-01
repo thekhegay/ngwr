@@ -176,6 +176,16 @@
     --wr-input-group-ring: var(--wr-focus-field-halo);
   }
 
+  // An affix keeps the field's own side padding. `:where` holds these at the
+  // block's weight, so the pill below still widens a rounded group.
+  &:where(:has(> .wr-input--sm)) {
+    --wr-input-group-padding-x: var(--wr-control-padding-x-sm);
+  }
+
+  &:where(:has(> .wr-input--lg)) {
+    --wr-input-group-padding-x: var(--wr-control-padding-x-lg);
+  }
+
   &--rounded,
   &:where([rounded]:not([rounded='false'])) {
     --wr-input-group-radius: var(--wr-border-radius-pill);
