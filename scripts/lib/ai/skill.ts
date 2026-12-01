@@ -115,7 +115,8 @@ guess gets backwards.
   reads and the renamed token reads, and lists by file and line what needs a
   decision, then \`migration-v16\`, which renames the exports that had no
   prefix: \`clamp\` is \`wrClamp\`, \`KEYS\` is \`WR_KEYS\`, \`Maybe\` is
-  \`WrMaybe\`. ${DOCS}/docs/migration lists every change.
+  \`WrMaybe\`, then \`migration-v17\`, which renames the dropped colour tokens
+  and \`status\` on \`<wr-result>\` to \`type\`. ${DOCS}/docs/migration lists every change.
 - **The selector is not always the entry point name.** The button is
   \`wr-btn\`, not \`wr-button\`. Check \`references/catalog.md\` before writing a tag.
 - **Check for a MODE before reaching for another component.** The catalog is

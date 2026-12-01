@@ -219,9 +219,18 @@ Names older majors used, which code written for them (and a model trained on
 that code) still spells. Each major's migration rewrites them: `ng update ngwr`
 runs `migration-v15`, which moves the paths, the provider calls, the readable
 `-rgb` reads and the renamed token reads, and lists the rest, then
-`migration-v16`, which renames the unprefixed exports. The lists below are the
-ones an agent most often meets; https://ngwr.dev/docs/migration is the complete
+`migration-v16`, which renames the unprefixed exports, then `migration-v17`,
+which renames the dropped colour tokens and the `<wr-result>` input. The lists
+below are the ones an agent most often meets; https://ngwr.dev/docs/migration is the complete
 list.
+
+- v17, theme and inputs: `--wr-color-white` is `--wr-color-surface`,
+  `--wr-color-text-muted` and `--wr-color-text-faint` are
+  `--wr-color-on-surface-muted`, and `--wr-color-<intent>-soft-contrast` is
+  `--wr-color-<intent>-ink`. `<wr-result>` takes `type`, not `status`, and says
+  `danger`, not `error` (`WrResultType`, `.wr-result--danger`). `<wr-file-upload>`
+  prints sizes through `wrFormatBytes` (`kB`); the `fileUpload.unit*` and
+  `fileUpload.size` catalog keys are gone.
 
 - v16, names: every public function, constant and type carries the prefix. A
   function takes `wr` and a capital (`clamp` is `wrClamp`, `isDefined` is
