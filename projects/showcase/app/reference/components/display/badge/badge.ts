@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 
-import { Bell, Check, CircleCheck, OctagonAlert } from 'lucide';
+import { Bell, Check, CircleCheck, OctagonAlert, TriangleAlert } from 'lucide';
 import { WrAvatar } from 'ngwr/avatar';
 import { type WrBadgeShape, type WrTagSize, WrBadge, WrTag } from 'ngwr/badge';
 import { WrButton } from 'ngwr/button';
@@ -33,7 +33,13 @@ import { API } from '#core/generated/api';
   ],
   providers: [
     provideWrIcons(
-      wrLucideIcons({ bell: Bell, checkmark: Check, 'circle-check': CircleCheck, 'octagon-alert': OctagonAlert })
+      wrLucideIcons({
+        bell: Bell,
+        checkmark: Check,
+        'circle-check': CircleCheck,
+        'octagon-alert': OctagonAlert,
+        'triangle-alert': TriangleAlert,
+      })
     ),
   ],
 })
@@ -96,16 +102,16 @@ export default class BadgeComponent {
     tagSizes: `<wr-tag size="sm" icon="checkmark" closable>Small</wr-tag>
 <wr-tag size="md" icon="checkmark" closable>Medium</wr-tag>
 <wr-tag size="lg" icon="checkmark" closable>Large</wr-tag>`,
-    statusIcons: `import { CircleCheck, OctagonAlert } from 'lucide';
+    statusIcons: `import { CircleCheck, OctagonAlert, TriangleAlert } from 'lucide';
 import { wrLucideIcons, provideWrIcons } from 'ngwr/icon';
 
 @Component({
-  providers: [provideWrIcons(wrLucideIcons({ 'circle-check': CircleCheck, 'octagon-alert': OctagonAlert }))],
+  providers: [provideWrIcons(wrLucideIcons({ 'circle-check': CircleCheck, 'octagon-alert': OctagonAlert, 'triangle-alert': TriangleAlert }))],
 })
 export class BuildStatus {}`,
     status: `<wr-tag color="success" icon="circle-check">Passed</wr-tag>
 <wr-tag color="danger" icon="octagon-alert">Failed</wr-tag>
-<wr-badge color="warning">Degraded</wr-badge>`,
+<wr-tag color="warning" icon="triangle-alert">Degraded</wr-tag>`,
   };
 
   protected readonly api = API.WrBadge;
@@ -117,7 +123,7 @@ export class BuildStatus {}`,
       type: 'WrColor | null',
       default: "'primary'",
     },
-    { name: 'size', description: 'Height, padding and text: 18, 22 or 30px tall.', type: 'WrTagSize', default: "'md'" },
+    { name: 'size', description: 'Height, padding and text: 20, 22 or 30px tall.', type: 'WrTagSize', default: "'md'" },
     {
       name: 'icon',
       description: 'Icon beside the label.',
