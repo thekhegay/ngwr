@@ -61,7 +61,7 @@ describe('WrFileUpload stored files', () => {
     await mount();
 
     expect(await upload.getFileNames()).toEqual(['contract.pdf', 'notes.txt']);
-    expect(await upload.getFileSizes()).toEqual(['2.0 KB']);
+    expect(await upload.getFileSizes()).toEqual(['2.0 kB']);
   });
 
   it('prints a size under one byte instead of throwing', async () => {

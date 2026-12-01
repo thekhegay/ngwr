@@ -150,15 +150,6 @@ export const wrHe: WrI18nCatalog = {
     browse: 'לחצו לבחירת קובץ',
     dropZone: 'או גררו קבצים לכאן',
     removeFile: 'הסרת {{name}}',
-    size: '{{value}} {{unit}}',
-    // יחידות הגודל נכתבות באותיות לטיניות, כמו ב-CLDR של עברית וכמו בכל מערכת
-    // הפעלה בעברית — «12.4 MB», לא «12.4 מ״ב». רק «בייט» מתורגם, וגם זו הצורה
-    // ש-CLDR נותן.
-    unitByte: 'בייט',
-    unitKb: 'KB',
-    unitMb: 'MB',
-    unitGb: 'GB',
-    unitTb: 'TB',
     uploading: 'מעלה',
     uploaded: 'הועלה',
     failed: 'ההעלאה נכשלה',
