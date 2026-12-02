@@ -1,7 +1,22 @@
 import { type Direction } from '@angular/cdk/bidi';
-import { DOCUMENT, isPlatformBrowser } from '@angular/common';
-import { Component, DestroyRef, ElementRef, PLATFORM_ID, computed, inject, signal } from '@angular/core';
-import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { DOCUMENT, NgTemplateOutlet, isPlatformBrowser } from '@angular/common';
+import {
+  Component,
+  DestroyRef,
+  ElementRef,
+  Injector,
+  PLATFORM_ID,
+  afterNextRender,
+  computed,
+  effect,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
+
+import { filter } from 'rxjs';
 
 import { ChevronDown, Search, Settings } from 'lucide';
 import { WrBurger } from 'ngwr/burger';
@@ -16,6 +31,7 @@ import { WrSegmented, type WrSegmentedOption } from 'ngwr/segmented';
 import { WrTheme, type WrThemeMode } from 'ngwr/theme';
 import { NGWR_VERSION_TOKEN } from 'ngwr/version';
 
+import { Sidebar } from '../../_layout/sidebar/sidebar';
 import { NGWR_PACKAGE } from '../../docs/package-spec';
 
 import { QUALITY } from '#core/generated/quality';
@@ -96,8 +112,10 @@ function docVersionList(version: string, next: boolean): readonly DocVersion[] {
   templateUrl: './header.html',
   styleUrl: './header.scss',
   imports: [
+    NgTemplateOutlet,
     RouterLink,
     RouterLinkActive,
+    Sidebar,
     WrBurger,
     WrCommandPalette,
     WrDrawer,
@@ -269,8 +287,15 @@ export class Header {
     },
   ];
 
-  /** Mobile nav sheet — the inline nav collapses to a burger below `xl`. */
+  /**
+   * The menu sheet. Below `xl` it holds the inline nav, which collapses to a
+   * burger there; below `md` it is the one menu, with the section list, the
+   * settings and the external links the header drops.
+   */
   protected readonly menuOpen = signal(false);
+
+  /** The section list inside the sheet, there once the deferred block has loaded. */
+  private readonly sectionNav = viewChild<Sidebar>('sectionNav');
 
   /** Segmented emits `T | null`; the panel's options are never null, so just guard. */
   protected onThemeChange(mode: WrThemeMode | null): void {
@@ -296,6 +321,23 @@ export class Header {
    * doesn't leak.
    */
   constructor() {
+    // Open the menu on the current row of the section list. After render: the
+    // drawer moves its content into the overlay as it opens.
+    const injector = inject(Injector);
+    effect(() => {
+      const nav = this.sectionNav();
+      if (!this.menuOpen() || !nav) return;
+      afterNextRender(() => nav.revealCurrent(), { injector });
+    });
+
+    // Close the menu once the picked page has loaded.
+    this.router.events
+      .pipe(
+        filter(e => e instanceof NavigationEnd),
+        takeUntilDestroyed()
+      )
+      .subscribe(() => this.menuOpen.set(false));
+
     const platformId = inject(PLATFORM_ID);
     if (!isPlatformBrowser(platformId)) return;
 

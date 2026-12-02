@@ -1,8 +1,8 @@
 @use 'lib/styles/breakpoints' as bp;
 
 :host {
-  // Below `md` the host renders inside the layout's wr-drawer and just
-  // fills the panel; the sticky-column chrome is desktop-only.
+  // The sticky-column chrome is desktop-only: below `md` the layout hides this
+  // column and the header's menu renders its own copy.
   display: block;
   width: 100%;
   height: 100%;
@@ -33,26 +33,65 @@
 
 // The host already insets the column, so the nav's own inset would double it.
 // Set on `.wr-sidebar` itself: the component declares its default there, which
-// shadows anything inherited from the host.
+// shadows anything inherited.
+//
+// One current-page mark on every level: the bar and the primary ink, no tint.
 .wr-sidebar {
   --wr-sidebar-padding: 0;
+  --wr-sidebar-row-active-bg: transparent;
+  --wr-sidebar-row-active-badge-bg: var(--wr-sidebar-badge-bg);
 }
 
-// The drawer reserves a band for its × as `padding-block-start` on this host,
-// which is also the scroll box, so a scrolled list ran under the button; and
-// the drawer opens scrolled to the current row. A margin keeps the band outside
-// the box. Same value as the drawer's own rule, which this one follows in the
-// cascade at the same specificity.
+// `::ng-deep` below: the rows are `<wr-sidebar>`'s own markup, which this
+// sheet's scoping attribute never reaches.
+//
+// Level 1 has no guide to carry the bar, so it sits on the row's own edge.
+:host ::ng-deep .wr-sidebar__row--active.wr-sidebar__row--level-1 {
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: var(--wr-sidebar-guide-width);
+    background: var(--wr-sidebar-row-active-indicator);
+  }
+
+  .wr-sidebar__badge--primary {
+    background: var(--wr-sidebar-badge-primary-bg);
+  }
+}
+
+// A mark sits at the end of the title's line, as a count does, so every row is
+// one line tall. The title keeps the flexible column and is cut before the mark.
+:host ::ng-deep .wr-sidebar__meta {
+  grid-area: 1 / 3;
+  min-width: auto;
+  min-height: 0;
+  height: var(--wr-sidebar-row-line-height);
+  margin-inline-start: var(--wr-space-sm);
+}
+
+:host ::ng-deep .wr-sidebar__end {
+  grid-area: 1 / 4;
+}
+
+:host ::ng-deep .wr-sidebar__meta + .wr-sidebar__end {
+  margin-inline-start: var(--wr-sidebar-meta-gap);
+}
+
+// The copy in the phone menu is one part of a list that scrolls as a whole.
 :host(.ngwr-sidebar--touch) {
-  margin-block-start: 3.25rem;
-  padding-block-start: var(--wr-space-sm);
+  height: auto;
+  overflow: visible;
+  padding: 0;
 }
 
-// The drawer copy is drawn at touch size whatever the pointer: the same three
-// hooks `<wr-sidebar>` moves under `pointer: coarse`, so a phone gets nothing
-// it would not have had anyway.
+// It is drawn at touch size whatever the pointer: the same three hooks
+// `<wr-sidebar>` moves under `pointer: coarse`, so a phone gets nothing it
+// would not have had anyway. The inset is the menu's own links'.
 :host(.ngwr-sidebar--touch) .wr-sidebar {
   --wr-sidebar-row-height: 2.75rem;
   --wr-sidebar-row-padding-y: 0.75rem;
+  --wr-sidebar-row-padding-x: 0.75rem;
   --wr-sidebar-chevron-size: 1rem;
 }
