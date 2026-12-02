@@ -10,8 +10,7 @@
     title="Basic"
     description="One value per axis per series. The first axis points up and the rest follow clockwise. The ring values sit between two spokes. Hovering an outline, a dot or a legend row dims the other series."
   >
-    <ngwr-doc-code [code]="snippets.basic" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.basic">
       <wr-radar-chart [axes]="axes" [series]="models" [max]="100" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -20,8 +19,7 @@
     title="Scale"
     description="With no `max` the scale runs from zero to a readable step above the data. A fixed `max` gets rings on a readable step that divides it: a rating out of 5 has one per point."
   >
-    <ngwr-doc-code [code]="snippets.scale" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.scale">
       <div style="display: flex; gap: 2rem; flex-wrap: wrap; justify-content: center; width: 100%">
         <wr-radar-chart [axes]="axes" [series]="models" [size]="220" />
         <wr-radar-chart [axes]="skills" [series]="ratings" [max]="5" [size]="220" />
@@ -33,9 +31,12 @@
     title="Polar area"
     description="With `variant` set to `polar-area`, each axis gets a wedge per series. The area of a wedge is its value. A missing value is a missing wedge."
   >
-    <ngwr-doc-code [code]="snippets.polar" language="angular-html" />
-    <ngwr-doc-code [code]="snippets.polarTs" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.polar },
+        { label: 'TS', language: 'angular-ts', code: snippets.polarTs },
+      ]"
+    >
       <wr-radar-chart variant="polar-area" [axes]="directions" [series]="wind" toggleableLegend />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -44,9 +45,12 @@
     title="Missing values"
     description="A missing value, `null` or a non-finite number, breaks the outline at its axis. The series is drawn open and not filled, so no reading is invented."
   >
-    <ngwr-doc-code [code]="snippets.gaps" language="angular-html" />
-    <ngwr-doc-code [code]="snippets.gapsTs" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.gaps },
+        { label: 'TS', language: 'angular-ts', code: snippets.gapsTs },
+      ]"
+    >
       <wr-radar-chart [axes]="axes" [series]="survey" [max]="100" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -55,9 +59,12 @@
     title="Toggle series"
     description="`toggleableLegend` makes each legend row a button. A hidden series leaves the drawing, the tooltip and the data table."
   >
-    <ngwr-doc-code [code]="snippets.toggle" language="angular-html" />
-    <ngwr-doc-code [code]="snippets.toggleTs" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.toggle },
+        { label: 'TS', language: 'angular-ts', code: snippets.toggleTs },
+      ]"
+    >
       <wr-radar-chart [axes]="axes" [series]="teams" [max]="100" toggleableLegend [(hiddenSeries)]="hiddenSeries" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -66,8 +73,7 @@
     title="Legend"
     description="`legendPosition` puts the legend at `bottom` (default), `top`, `start` or `end`, or leaves it out with `none`. A single series has no legend unless `showLegend` asks for one."
   >
-    <ngwr-doc-code [code]="snippets.legend" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.legend">
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption">
@@ -87,8 +93,7 @@
     title="Empty, loading and error"
     description="With no data the chart keeps its web and its axis names and says so. `loading` and `error` put their message in place of the series. Each message has a `*Label` input over the `chart.*` catalog keys."
   >
-    <ngwr-doc-code [code]="snippets.states" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.states">
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption">No data</p>
@@ -122,8 +127,7 @@
     title="Data table"
     description="`dataTable` adds a table only screen readers reach: a row per axis, a column per series shown. Nothing changes on screen."
   >
-    <ngwr-doc-code [code]="snippets.dataTable" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.dataTable">
       <wr-radar-chart [axes]="axes" [series]="models" [max]="100" ariaLabel="Two models compared" dataTable />
     </ngwr-doc-snippet>
   </ngwr-doc-section>

@@ -10,9 +10,12 @@
     title="Basic"
     description="One candle per period, evenly spaced. The y axis fits the lows and highs and is not forced to zero."
   >
-    <ngwr-doc-code [code]="snippets.basic" language="angular-html" />
-    <ngwr-doc-code [code]="snippets.basicTs" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.basic },
+        { label: 'TS', language: 'angular-ts', code: snippets.basicTs },
+      ]"
+    >
       <wr-candlestick-chart style="width: 100%" ariaLabel="ACME, daily" [data]="month" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -21,8 +24,7 @@
     title="Up and down"
     description="A rise is drawn in the success colour and a fall in the danger colour, both solid. `hollow` draws a rising body as an outline, so the fill tells them apart without colour. `increaseColor` and `decreaseColor` swap the colours for a market that draws rises in red."
   >
-    <ngwr-doc-code [code]="snippets.colors" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.colors">
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption">Solid (default)</p>
@@ -51,8 +53,7 @@
     title="Grid and axis"
     description="Gridlines cross the plot at every tick of the price axis, with the scale beside it. `showGrid` and `showAxis` turn each off. The period labels stay."
   >
-    <ngwr-doc-code [code]="snippets.grid" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.grid">
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption">
@@ -74,8 +75,7 @@
     title="Many candles"
     description="Bodies narrow with the room they have, and the labels thin out to what fits. With `hollow`, a rising body under 4px is dotted."
   >
-    <ngwr-doc-code [code]="snippets.many" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.many">
       <wr-candlestick-chart style="width: 100%" ariaLabel="ACME, 2026" [data]="year" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -84,8 +84,7 @@
     title="Decimation"
     description="Past two periods a pixel the chart merges them: each candle then stands for a run of periods, with the open of the first, the close of the last, the highest high and the lowest low. The tooltip and the data table keep every period. `decimate` off draws a candle per period."
   >
-    <ngwr-doc-code [code]="snippets.decimate" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.decimate">
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption">5,000 periods, merged (default)</p>
@@ -105,8 +104,7 @@
     title="Empty, loading and error"
     description="With no data the chart keeps its frame and says so. `loading` and `error` put their message in place of the candles. Each message has a `*Label` input over the `chart.*` catalog keys."
   >
-    <ngwr-doc-code [code]="snippets.states" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.states">
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption">No data</p>
@@ -138,9 +136,12 @@
     title="Number format"
     description="Prices follow `LOCALE_ID`. `valueFormat` replaces it for the ticks, the tooltip and the data table."
   >
-    <ngwr-doc-code [code]="snippets.format" language="angular-html" />
-    <ngwr-doc-code [code]="snippets.formatTs" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.format },
+        { label: 'TS', language: 'angular-ts', code: snippets.formatTs },
+      ]"
+    >
       <wr-candlestick-chart
         style="width: 100%"
         ariaLabel="ACME, daily, in dollars"
@@ -154,8 +155,7 @@
     title="Data table"
     description="`dataTable` renders every price as a table only screen readers reach: a row per period. Nothing changes on screen."
   >
-    <ngwr-doc-code [code]="snippets.table" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.table">
       <wr-candlestick-chart style="width: 100%" ariaLabel="ACME, daily, with a table" dataTable [data]="month" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>

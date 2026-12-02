@@ -6,8 +6,7 @@
   [labels]="['Component']"
 >
   <ngwr-doc-section title="With center label">
-    <ngwr-doc-code [code]="snippets.basic" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.basic">
       <wr-donut-chart [segments]="segments" centerLabel="Disk" centerValue="60%" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -16,8 +15,7 @@
     title="Pie"
     description="`pie` fills every slice to the centre. A pie prints no centre text. A thin slice gets a wider hover target where the slices beside it can spare the arc. The legend lists every slice. `gapless` draws the slices edge to edge, on a ring or a pie."
   >
-    <ngwr-doc-code [code]="snippets.pie" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.pie">
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption"><code>pie</code></p>
@@ -34,8 +32,7 @@
     title="Legend"
     description="`legendPosition` puts the legend at `bottom` (default), `top`, `start` or `end`, or leaves it out with `none`. A single segment has no legend unless `showLegend` asks for one. Hovering a row or a slice dims the others."
   >
-    <ngwr-doc-code [code]="snippets.legend" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.legend">
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption">
@@ -56,8 +53,7 @@
     title="Empty, loading and error"
     description="With no data the chart keeps its ring as a track and says so. `loading` and `error` put their message in place of the slices. Each message has a `*Label` input over the `chart.*` catalog keys."
   >
-    <ngwr-doc-code [code]="snippets.states" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.states">
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption">No data</p>
@@ -79,8 +75,7 @@
     </ngwr-doc-snippet>
   </ngwr-doc-section>
   <ngwr-doc-section title="Tooltip" description='Set `[tooltip]="false"` to turn it off.'>
-    <ngwr-doc-code [code]="snippets.tooltip" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.tooltip">
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption">On (default)</p>
@@ -99,9 +94,12 @@
     title="Toggle segments"
     description="`toggleableLegend` makes each legend row a button. The slices still shown fill the ring between them."
   >
-    <ngwr-doc-code [code]="snippets.toggle" language="angular-html" />
-    <ngwr-doc-code [code]="snippets.toggleTs" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.toggle },
+        { label: 'TS', language: 'angular-ts', code: snippets.toggleTs },
+      ]"
+    >
       <wr-donut-chart [segments]="sources" toggleableLegend [(hiddenSegments)]="hiddenSegments" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -109,8 +107,7 @@
     title="Data table"
     description="`dataTable` adds a table only screen readers reach: a row per slice shown, with its value and its share. Nothing changes on screen."
   >
-    <ngwr-doc-code [code]="snippets.dataTable" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.dataTable">
       <wr-donut-chart [segments]="sources" ariaLabel="Traffic by source" showLegend="false" dataTable />
     </ngwr-doc-snippet>
   </ngwr-doc-section>

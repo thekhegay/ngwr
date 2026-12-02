@@ -2,13 +2,7 @@ import { Component } from '@angular/core';
 
 import { WrBulletChart } from 'ngwr/charts/bullet-chart';
 
-import {
-  DocApiComponent,
-  DocCodeComponent,
-  DocPageComponent,
-  DocSectionComponent,
-  DocSnippetComponent,
-} from '#core/components';
+import { DocApiComponent, DocPageComponent, DocSectionComponent, DocSnippetComponent } from '#core/components';
 import { API } from '#core/generated/api';
 
 /** One row of the dashboard demo. */
@@ -23,14 +17,7 @@ interface Kpi {
 @Component({
   selector: 'ngwr-bullet-chart-page',
   templateUrl: './bullet-chart.html',
-  imports: [
-    WrBulletChart,
-    DocPageComponent,
-    DocSectionComponent,
-    DocSnippetComponent,
-    DocCodeComponent,
-    DocApiComponent,
-  ],
+  imports: [WrBulletChart, DocPageComponent, DocSectionComponent, DocSnippetComponent, DocApiComponent],
 })
 export default class BulletChartPageComponent {
   protected readonly kpis: readonly Kpi[] = [

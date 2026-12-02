@@ -10,8 +10,7 @@
     title="Basic"
     description="Pass each group's raw `values`. The chart works out the quartiles, the whiskers and the outliers. The value axis fits the data and is not forced to zero."
   >
-    <ngwr-doc-code [code]="snippets.basic" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.basic">
       <wr-boxplot-chart
         style="width: 100%"
         ariaLabel="Response time by region"
@@ -26,8 +25,7 @@
     title="Reading a box"
     description="Quartiles use linear interpolation: type 7, the default in R and NumPy, and Excel's QUARTILE.INC. Whiskers follow Tukey's rule."
   >
-    <ngwr-doc-code [code]="snippets.anatomy" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.anatomy">
       <wr-boxplot-chart style="width: 100%" ariaLabel="Eleven values, one outlier" [height]="200" [groups]="anatomy" />
     </ngwr-doc-snippet>
     <div class="ngwr-table">
@@ -69,9 +67,12 @@
     title="Precomputed stats"
     description="Already have the summary? Pass `stats` instead of `values`. It is drawn as given. A group's `color` overrides the chart's."
   >
-    <ngwr-doc-code [code]="snippets.stats" language="angular-html" />
-    <ngwr-doc-code [code]="snippets.statsTs" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.stats },
+        { label: 'TS', language: 'angular-ts', code: snippets.statsTs },
+      ]"
+    >
       <wr-boxplot-chart
         style="width: 100%"
         ariaLabel="Build time by release"
@@ -85,8 +86,7 @@
     title="Grid and axis"
     description="The value axis is snapped to round numbers and drawn as gridlines with a scale beside it. `showGrid` and `showAxis` turn each off. `yLabel` runs along the axis."
   >
-    <ngwr-doc-code [code]="snippets.grid" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.grid">
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption">Grid and axis (default)</p>
@@ -112,8 +112,7 @@
     title="Empty, loading and error"
     description="With no group to draw the chart keeps its frame and says so. `loading` and `error` put their message in place of the boxes. Each message has a `*Label` input over the `chart.*` catalog keys."
   >
-    <ngwr-doc-code [code]="snippets.states" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.states">
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption">No data</p>
@@ -145,8 +144,7 @@
     title="Large groups"
     description="Raw values are sorted once, in a typed array. A group with more than a hundred outliers on one side of its box draws a hundred of them, the nearest and the farthest included. The tooltip still counts every one."
   >
-    <ngwr-doc-code [code]="snippets.large" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.large">
       <wr-boxplot-chart
         style="width: 100%"
         ariaLabel="Request latency, 20,000 requests per service"
@@ -160,9 +158,12 @@
     title="Number format"
     description="Numbers follow `LOCALE_ID`. `valueFormat` replaces it for the ticks, the tooltip and the data table."
   >
-    <ngwr-doc-code [code]="snippets.format" language="angular-html" />
-    <ngwr-doc-code [code]="snippets.formatTs" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.format },
+        { label: 'TS', language: 'angular-ts', code: snippets.formatTs },
+      ]"
+    >
       <wr-boxplot-chart
         style="width: 100%"
         ariaLabel="Build time by release"
@@ -177,8 +178,7 @@
     title="Data table"
     description="`dataTable` adds a table only screen readers reach: a row per group, its five numbers and its outliers. Nothing changes on screen."
   >
-    <ngwr-doc-code [code]="snippets.table" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.table">
       <wr-boxplot-chart
         style="width: 100%"
         ariaLabel="Response time by region"

@@ -10,8 +10,7 @@
     title="Basic"
     description="It sits on a `<ul>` and renders the rows. Use it for a key several charts share; the bar, line, donut, meter group, scatter and radar charts draw their own legends with it."
   >
-    <ngwr-doc-code [code]="snippets.basic" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.basic">
       <ul wr-chart-legend [items]="sources"></ul>
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -20,8 +19,7 @@
     title="Lines and markers"
     description="`dash` draws the key as a line, `marker` as a shape. Both put the shape on the line."
   >
-    <ngwr-doc-code [code]="snippets.keys" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.keys">
       <ul wr-chart-legend [items]="keys"></ul>
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -30,9 +28,12 @@
     title="Toggle series"
     description="`toggleable` makes each row a toggle button. `hiddenSeries` holds the positions of the hidden series."
   >
-    <ngwr-doc-code [code]="snippets.toggle" language="angular-html" />
-    <ngwr-doc-code [code]="snippets.toggleTs" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.toggle },
+        { label: 'TS', language: 'angular-ts', code: snippets.toggleTs },
+      ]"
+    >
       <div style="display: grid; gap: var(--wr-space-md); width: 100%">
         <ul wr-chart-legend toggleable [items]="metricItems()" [(hiddenSeries)]="hidden"></ul>
         <div style="display: flex; flex-wrap: wrap; gap: var(--wr-space-lg); min-height: 2rem">
@@ -50,8 +51,7 @@
     title="Position"
     description="`position` lays the rows out for where the legend sits: a wrapping row for `top` and `bottom`, a column for `start` and `end`, nothing for `none`. A chart that draws its own legend forwards its `legendPosition` here. Hovering a row dims the other series of that chart."
   >
-    <ngwr-doc-code [code]="snippets.position" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.position">
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption">
@@ -73,8 +73,7 @@
     title="Scale key"
     description="`wr-chart-scale` is the key of a colour scale: its steps side by side, lowest first, between the labels of its two ends. The heatmap and the calendar heatmap draw their own with it, and it stands alone for a key several charts share. Each step is any CSS colour; the sequential tokens `--wr-chart-seq-1` to `-5` are the scale those charts use."
   >
-    <ngwr-doc-code [code]="snippets.scale" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.scale">
       <wr-chart-scale aria-hidden="true" minLabel="0" maxLabel="120" [steps]="scaleSteps" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>

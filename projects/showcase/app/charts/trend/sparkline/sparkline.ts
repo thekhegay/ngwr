@@ -2,19 +2,13 @@ import { Component } from '@angular/core';
 
 import { WrSparkline } from 'ngwr/charts/sparkline';
 
-import {
-  DocApiComponent,
-  DocCodeComponent,
-  DocPageComponent,
-  DocSectionComponent,
-  DocSnippetComponent,
-} from '#core/components';
+import { DocApiComponent, DocPageComponent, DocSectionComponent, DocSnippetComponent } from '#core/components';
 import { API } from '#core/generated/api';
 
 @Component({
   selector: 'ngwr-sparkline-page',
   templateUrl: './sparkline.html',
-  imports: [WrSparkline, DocPageComponent, DocSectionComponent, DocSnippetComponent, DocCodeComponent, DocApiComponent],
+  imports: [WrSparkline, DocPageComponent, DocSectionComponent, DocSnippetComponent, DocApiComponent],
 })
 export default class SparklinePageComponent {
   protected readonly data = [12, 18, 9, 22, 30, 25, 27, 35, 32, 41, 38, 45];

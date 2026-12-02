@@ -6,8 +6,7 @@
   [labels]="['Component']"
 >
   <ngwr-doc-section title="Basic">
-    <ngwr-doc-code [code]="snippets.basic" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.basic">
       <wr-gauge [value]="72" suffix="%" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -16,8 +15,7 @@
     title="Custom range and colour"
     description="Set `min`, `max` and `valueColor`. The arc defaults to the first chart palette colour, `--wr-chart-1`. Pass another palette token, or an intent once the reading crosses a threshold."
   >
-    <ngwr-doc-code [code]="snippets.colored" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.colored">
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption">A palette colour</p>
@@ -35,8 +33,7 @@
     title="Size and stroke"
     description="`strokeWidth` is in CSS pixels, so the arc is as thick at any `size`."
   >
-    <ngwr-doc-code [code]="snippets.stroke" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.stroke">
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption">
@@ -58,8 +55,7 @@
     title="Loading and error"
     description="`loading` and `error` put their message in place of the reading, over the track. Each message has a `*Label` input over the `chart.*` catalog keys."
   >
-    <ngwr-doc-code [code]="snippets.states" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.states">
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption">
@@ -81,8 +77,7 @@
     title="Tooltip"
     description='The tooltip names the reading by `ariaLabel`. With `showValue` off it is the only printed value. `[tooltip]="false"` turns it off.'
   >
-    <ngwr-doc-code [code]="snippets.tooltip" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.tooltip">
       <wr-gauge [value]="72" suffix="%" [showValue]="false" ariaLabel="CPU" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
