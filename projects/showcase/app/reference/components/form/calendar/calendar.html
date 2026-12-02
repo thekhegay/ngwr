@@ -11,8 +11,7 @@
     title="Single date"
     description="Bind `[(date)]`. Click the header label to pick a month or a year. Today is the day in the [display time zone](/docs/configuration)."
   >
-    <ngwr-doc-code [code]="snippets.single" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.single">
       <wr-calendar [(date)]="single" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -21,15 +20,13 @@
     title="Today button"
     description="`showToday` adds a button that picks today and shows its month. It is disabled when `min`, `max` or `dateFilter` rule today out. Single mode, day granularity."
   >
-    <ngwr-doc-code [code]="snippets.today" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.today">
       <wr-calendar showToday [(date)]="todayPick" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
 
   <ngwr-doc-section title="Date range" description='Set `mode="range"` and bind `[(range)]` to a `[start, end]` pair.'>
-    <ngwr-doc-code [code]="snippets.range" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.range">
       <wr-calendar mode="range" [(range)]="range" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -38,8 +35,7 @@
     title="Weeks, months, quarters and years"
     description="`granularity` sets what a pick names. The value is the period's first day; in range mode the end is the last day of the end period. A bound or a filter closes a period only when it closes every day in it."
   >
-    <ngwr-doc-code [code]="snippets.granularity" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.granularity">
       <div style="display: flex; flex-wrap: wrap; gap: 1rem">
         <wr-calendar granularity="week" [(date)]="week" />
         <wr-calendar granularity="quarter" [(date)]="quarter" />
@@ -52,8 +48,7 @@
     title="Bounds + filter"
     description="`min` and `max` limit the range. `dateFilter` turns single dates off, here weekends."
   >
-    <ngwr-doc-code [code]="snippets.bounds" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.bounds">
       <wr-calendar [(date)]="bounded" [min]="minDate" [max]="maxDate" [dateFilter]="isWeekday" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>

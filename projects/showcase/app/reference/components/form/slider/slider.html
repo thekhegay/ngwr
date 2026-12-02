@@ -90,8 +90,7 @@
     title="Sizes"
     description="`sm`, `md` (default) or `lg` scale the track, the thumb, the marks and the label text. Since v16.3."
   >
-    <ngwr-doc-code [code]="snippets.sizes" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.sizes">
       <div style="display: flex; flex-direction: column; gap: 1.5rem; width: 100%">
         @for (s of sizes; track s) {
           <wr-slider [size]="s" [value]="50" [marks]="levels" [ariaLabel]="`Level, ${s}`" />
