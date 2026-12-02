@@ -31,6 +31,7 @@
   --wr-pagination-total-font-size: var(--wr-text-sm);
   --wr-pagination-current-padding-x: var(--wr-space-sm);
   --wr-pagination-current-font-size: var(--wr-text-sm);
+  --wr-pagination-ellipsis-font-size: var(--wr-text-sm);
   // The radius `--square` leaves on the strip's end caps so it still reads as
   // one grouped control.
   --wr-pagination-jump-width: 3.5rem;
@@ -133,6 +134,7 @@
     min-width: var(--wr-pagination-cell);
     justify-content: center;
     color: var(--wr-pagination-ellipsis-color);
+    font-size: var(--wr-pagination-ellipsis-font-size);
     user-select: none;
   }
 

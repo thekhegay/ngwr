@@ -116,12 +116,13 @@ replaces them.
 
 No codemod here either, for the reason v10 gives. Check the pages.
 
-| What                                                           | Before                           | After                                          | To keep the old look                                                           |
-| -------------------------------------------------------------- | -------------------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------ |
-| Table cell padding                                             | 10px by 14px                     | 12px by 16px, on the spacing scale             | `--wr-table-cell-padding-y`, `-x`                                              |
-| Headings in `.wr-typeset`                                      | h1 extrabold, h3 to h6 semibold  | All six bold                                   | `--wr-typeset-headings-font-weight`, or your rule                              |
-| A `<wr-icon>` in a field affix, a select trigger and an option | The default icon size            | The icon scale by field size: `sm`, `md`, `lg` | `--wr-input-group-icon-size`, `--wr-select-icon-size`, `--wr-option-icon-size` |
-| `--wr-chart-track`                                             | A 60% wash of `--wr-border-base` | `--wr-color-fill-strong`                       | Set `--wr-chart-track`                                                         |
+| What                                                             | Before                                                   | After                                                                 | To keep the old look                                                                                                                               |
+| ---------------------------------------------------------------- | -------------------------------------------------------- | --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Table cell padding                                               | 10px by 14px                                             | 12px by 16px, on the spacing scale                                    | `--wr-table-cell-padding-y`, `-x`                                                                                                                  |
+| Headings in `.wr-typeset`                                        | h1 extrabold, h3 to h6 semibold                          | All six bold                                                          | `--wr-typeset-headings-font-weight`, or your rule                                                                                                  |
+| A `<wr-icon>` in a field affix, a select trigger and an option   | The default icon size                                    | The icon scale by field size: `sm`, `md`, `lg`                        | `--wr-input-group-icon-size`, `--wr-select-icon-size`, `--wr-option-icon-size`                                                                     |
+| Text in a card, a collapse, sortable list rows and transfer rows | The page's size (16px); transfer rows 12px, 14px at `lg` | 14px. A card header stays 16px. Transfer rows 12, 14 and 16px by size | `--wr-card-font-size`, `--wr-collapse-font-size`, `--wr-collapse-header-font-size`, `--wr-sortable-list-font-size`, `--wr-transfer-item-font-size` |
+| `--wr-chart-track`                                               | A 60% wash of `--wr-border-base`                         | `--wr-color-fill-strong`                                              | Set `--wr-chart-track`                                                                                                                             |
 
 ---
 

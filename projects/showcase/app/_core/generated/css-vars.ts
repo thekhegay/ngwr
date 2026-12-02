@@ -13,10 +13,10 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2437 hook(s) across 120 page(s). A property is here only when the
+ * 2446 hook(s) across 120 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
- * declares it also owns it: 78 declaration(s) are one component setting
+ * declares it also owns it: 80 declaration(s) are one component setting
  * another's hook (`--wr-icon-size` inside its own `<wr-icon>`) and belong on
  * the owner's page, not on the setter's. A row marked `host` is one the
  * component writes on its own host, from an input or from its state, and never
@@ -919,7 +919,9 @@ export const CSS_VARS = {
       { name: "--wr-card-border", default: "var(--wr-border-base)", scope: ".wr-card" },
       { name: "--wr-card-color", default: "var(--wr-color-on-surface)", scope: ".wr-card" },
       { name: "--wr-card-font-family", default: "var(--wr-font-family-base)", scope: ".wr-card" },
+      { name: "--wr-card-font-size", default: "var(--wr-text-sm)", scope: ".wr-card" },
       { name: "--wr-card-gap", default: "var(--wr-space-sm)", scope: ".wr-card" },
+      { name: "--wr-card-header-font-size", default: "var(--wr-text-base)", scope: ".wr-card" },
       { name: "--wr-card-header-font-weight", default: "var(--wr-font-weight-medium)", scope: ".wr-card" },
       { name: "--wr-card-loading-bg", default: "color-mix(in srgb, var(--wr-color-surface) 50%, transparent)", scope: ".wr-card" },
       { name: "--wr-card-padding-x", default: "var(--wr-space-xl)", scope: ".wr-card", overrides: 1 },
@@ -1021,7 +1023,8 @@ export const CSS_VARS = {
       { name: "--wr-collapse-border", default: "var(--wr-border-base)", scope: ".wr-collapse" },
       { name: "--wr-collapse-color", default: "var(--wr-color-on-surface)", scope: ".wr-collapse", overrides: 1 },
       { name: "--wr-collapse-font-family", default: "var(--wr-font-family-base)", scope: ".wr-collapse" },
-      { name: "--wr-collapse-header-font-size", default: "var(--wr-text-base)", scope: ".wr-collapse" },
+      { name: "--wr-collapse-font-size", default: "var(--wr-text-sm)", scope: ".wr-collapse" },
+      { name: "--wr-collapse-header-font-size", default: "var(--wr-text-sm)", scope: ".wr-collapse" },
       { name: "--wr-collapse-header-font-weight", default: "var(--wr-font-weight-medium)", scope: ".wr-collapse" },
       { name: "--wr-collapse-header-hover-bg", default: "var(--wr-color-fill)", scope: ".wr-collapse", overrides: 1 },
       { name: "--wr-collapse-header-padding-x", default: "var(--wr-space-lg)", scope: ".wr-collapse", overrides: 1 },
@@ -1743,6 +1746,7 @@ export const CSS_VARS = {
       { name: "--wr-image-cropper-empty-bg", default: "var(--wr-color-hover)", scope: ".wr-image-cropper__empty" },
       { name: "--wr-image-cropper-empty-border", default: "var(--wr-border-base)", scope: ".wr-image-cropper__empty" },
       { name: "--wr-image-cropper-empty-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-image-cropper__empty" },
+      { name: "--wr-image-cropper-empty-font-size", default: "var(--wr-text-sm)", scope: ".wr-image-cropper__empty" },
       { name: "--wr-image-cropper-empty-padding", default: "var(--wr-space-xl)", scope: ".wr-image-cropper__empty" },
       { name: "--wr-image-cropper-empty-radius", default: "var(--wr-border-radius-base)", scope: ".wr-image-cropper__empty" },
       { name: "--wr-image-cropper-font-family", default: "var(--wr-font-family-base)", scope: ".wr-image-cropper" },
@@ -1988,6 +1992,7 @@ export const CSS_VARS = {
       { name: "--wr-pagination-current-font-size", default: "var(--wr-text-sm)", scope: ".wr-pagination" },
       { name: "--wr-pagination-current-padding-x", default: "var(--wr-space-sm)", scope: ".wr-pagination" },
       { name: "--wr-pagination-ellipsis-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-pagination" },
+      { name: "--wr-pagination-ellipsis-font-size", default: "var(--wr-text-sm)", scope: ".wr-pagination" },
       { name: "--wr-pagination-font-family", default: "var(--wr-font-family-base)", scope: ".wr-pagination" },
       { name: "--wr-pagination-inner-gap", default: "var(--wr-space-lg)", scope: ".wr-pagination" },
       { name: "--wr-pagination-jump-width", default: "3.5rem", scope: ".wr-pagination" },
@@ -2364,6 +2369,7 @@ export const CSS_VARS = {
       { name: "--wr-drag-handle-hover-color", default: "var(--wr-color-on-surface)", scope: ".wr-drag-handle" },
       { name: "--wr-sortable-list-empty-color", default: "var(--wr-color-placeholder)", scope: ".wr-sortable-list" },
       { name: "--wr-sortable-list-empty-min-height", default: "calc(var(--wr-space-xl) * 2)", scope: ".wr-sortable-list" },
+      { name: "--wr-sortable-list-font-size", default: "var(--wr-text-sm)", scope: ".wr-sortable-list" },
       { name: "--wr-sortable-list-gap", default: "var(--wr-space-sm)", scope: ".wr-sortable-list" },
       { name: "--wr-sortable-list-item-font-family", default: "var(--wr-font-family-base)", scope: ".wr-sortable-list__item" },
       { name: "--wr-sortable-list-item-grabbed-outline", default: "var(--wr-color-primary)", scope: ".wr-sortable-list__item" },
@@ -2381,6 +2387,7 @@ export const CSS_VARS = {
       { name: "--wr-speed-dial-action-bg", default: "var(--wr-color-surface)", scope: ".wr-speed-dial" },
       { name: "--wr-speed-dial-action-border", default: "var(--wr-border-base)", scope: ".wr-speed-dial" },
       { name: "--wr-speed-dial-action-color", default: "var(--wr-color-on-surface)", scope: ".wr-speed-dial" },
+      { name: "--wr-speed-dial-action-font-size", default: "var(--wr-text-sm)", scope: ".wr-speed-dial" },
       { name: "--wr-speed-dial-action-hover-bg", default: "var(--wr-color-primary)", scope: ".wr-speed-dial" },
       { name: "--wr-speed-dial-action-hover-border", default: "var(--wr-color-primary)", scope: ".wr-speed-dial" },
       { name: "--wr-speed-dial-action-hover-color", default: "var(--wr-color-primary-contrast)", scope: ".wr-speed-dial" },
@@ -2780,7 +2787,9 @@ export const CSS_VARS = {
       { name: "--wr-transfer-head-gap", default: "var(--wr-space-sm)", scope: ".wr-transfer__head" },
       { name: "--wr-transfer-head-padding-x", default: "var(--wr-space-md)", scope: ".wr-transfer__head", overrides: 2 },
       { name: "--wr-transfer-head-padding-y", default: "var(--wr-space-sm)", scope: ".wr-transfer__head", overrides: 2 },
+      { name: "--wr-transfer-item-font-size", default: "var(--wr-text-sm)", scope: ".wr-transfer__item", overrides: 2 },
       { name: "--wr-transfer-item-hover-bg", default: "var(--wr-color-hover)", scope: ".wr-transfer__item" },
+      { name: "--wr-transfer-item-line-height", default: "var(--wr-control-line-height-md)", scope: ".wr-transfer__item", overrides: 2 },
       { name: "--wr-transfer-item-padding-x", default: "var(--wr-space-sm)", scope: ".wr-transfer__item", overrides: 2 },
       { name: "--wr-transfer-item-padding-y", default: "var(--wr-space-xs)", scope: ".wr-transfer__item", overrides: 1 },
       { name: "--wr-transfer-item-radius", default: "var(--wr-border-radius-sm)", scope: ".wr-transfer__item" },

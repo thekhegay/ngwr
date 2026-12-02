@@ -155,9 +155,9 @@ export class WrTransfer implements FormValueControl<readonly unknown[]> {
   protected readonly labelledBy = computed(() => this.ownLabelledBy ?? this.fieldAria.labelledBy());
 
   /**
-   * Control size: the panes, the headings, the rows and the move buttons. The
-   * checkboxes, search boxes and buttons inside are `sm` controls at `sm` and
-   * `md`, and `md` controls at `lg`.
+   * Control size: the panes, the headings, the rows and the move buttons. Row
+   * text is 12, 14 and 16px. The checkboxes, search boxes and buttons inside
+   * are `sm` controls at `sm` and `md`, and `md` controls at `lg`.
    *
    * @default 'md'
    */
