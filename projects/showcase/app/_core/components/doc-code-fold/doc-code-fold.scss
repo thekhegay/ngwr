@@ -1,0 +1,55 @@
+// Relative, not `showcase/styles/mixins`: the spec beside this sheet compiles
+// under the library's test target, which has no `projects` load path.
+@use '../../../../styles/mixins' as site;
+
+:host {
+  display: block;
+}
+
+.toggle {
+  display: block;
+  width: 100%;
+  padding: var(--wr-space-sm);
+  border: 0;
+  background: transparent;
+  color: var(--wr-color-on-surface-muted);
+  font: inherit;
+  font-size: var(--wr-text-sm);
+  font-weight: var(--wr-font-weight-medium);
+  line-height: var(--wr-text-sm-leading);
+  text-align: center;
+  cursor: pointer;
+  @include site.transition(background-color color);
+
+  &:hover {
+    background: var(--wr-color-fill-subtle);
+    color: var(--wr-color-on-surface);
+  }
+
+  // Inset: the playground card clips its overflow.
+  &:focus-visible {
+    @include site.focus-ring;
+    outline-offset: -2px;
+  }
+
+  // Closed, the strip is the frame's last row and follows its bottom corners.
+  &[aria-expanded='false'] {
+    border-end-start-radius: calc(var(--wr-border-radius-base) - 1px);
+    border-end-end-radius: calc(var(--wr-border-radius-base) - 1px);
+  }
+
+  &[aria-expanded='true'] {
+    border-bottom: 1px solid var(--wr-border-base);
+  }
+}
+
+@media print {
+  .toggle {
+    display: none;
+  }
+
+  .panel[hidden] {
+    display: block;
+    content-visibility: visible;
+  }
+}

@@ -30,7 +30,7 @@
   }
 
   // Divider lives only when there's source underneath.
-  &:has(+ .code) {
+  &:has(+ ngwr-doc-code-fold) {
     border-bottom: 1px solid var(--wr-border-base);
   }
 
