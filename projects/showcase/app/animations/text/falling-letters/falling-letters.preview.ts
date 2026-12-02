@@ -5,17 +5,8 @@ import { WrTypography } from 'ngwr/typography';
 
 @Component({
   selector: 'ngwr-falling-letters-preview',
-  host: { class: 'ngwr-preview ngwr-preview--fill' },
+  host: { class: 'ngwr-preview' },
   imports: [WrFallingLetters, WrTypography],
-  template: `
-    <div class="ngwr-demo-arena">
-      <p wrTypography variant="h4" wrFallingLetters>Click this line and watch it fall.</p>
-    </div>
-  `,
-  styles: `
-    .ngwr-demo-arena {
-      min-block-size: 11rem;
-    }
-  `,
+  template: `<p wrTypography variant="h4" wrFallingLetters>Click this line and watch it fall.</p>`,
 })
 export default class FallingLettersPreview {}

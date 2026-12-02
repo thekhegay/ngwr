@@ -21,7 +21,8 @@ import { PREVIEWS, PREVIEW_WIDTH } from '#core/constants/previews';
  * Empty in the prerendered page. In the browser it loads its preview when the
  * box comes within half a viewport and destroys it when the box leaves that zone, so an effect
  * that loops never runs off screen. The preview is laid out at its natural
- * width and scaled down as a whole to fit the box, never cropped.
+ * width and scaled down as a whole to fit the box, never cropped. One marked
+ * `fill` takes the box as it is.
  */
 @Component({
   selector: 'ngwr-doc-preview',
@@ -41,6 +42,7 @@ export class DocPreviewComponent {
 
   protected readonly shown = computed(() => (this.inView() ? this.type() : null));
   protected readonly width = computed(() => PREVIEWS[this.route()]?.width ?? PREVIEW_WIDTH);
+  protected readonly fill = computed(() => PREVIEWS[this.route()]?.fill ?? false);
 
   constructor() {
     const destroyRef = inject(DestroyRef);
