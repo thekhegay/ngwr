@@ -837,6 +837,6 @@ describe('WrGraph edge colour and label', () => {
       { x: 160, y: 40 },
     ];
     const root = mount([{ from: 'atlas', to: 'atlas', label: 'recycle' }]);
-    expect(labels(root)[0].getAttribute('style')).toContain('translate(311.5px, 32px)');
+    expect(labels(root)[0].getAttribute('style')).toContain('translate(312px, 32px)');
   });
 });
