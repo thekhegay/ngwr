@@ -36,7 +36,12 @@
     title="Colours"
     description="A stroke cycles through `--wr-fluid-cursor-color-1` to `-5`, primary, danger, warning, success and info by default, one full cycle every 900px of travel; set them on the host, where the defaults are declared. `rainbow` cycles the hue circle instead. The surface decides how the ink is laid: on a light one it covers as ink, its colour at full saturation under a coverage that rises with its density, so it reads as ink on white and not as a glow; on a dark one the thin end is pulled down, so a trail goes out crisply instead of hanging as haze."
   >
-    <ngwr-doc-snippet [code]="snippets.rainbow">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.rainbow },
+        { label: 'HTML, own colours', language: 'angular-html', code: snippets.colours },
+      ]"
+    >
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption"><code>rainbow</code></p>
@@ -62,7 +67,6 @@
         </div>
       </div>
     </ngwr-doc-snippet>
-    <ngwr-doc-code [code]="snippets.colours" language="angular-html" />
   </ngwr-doc-section>
 
   <ngwr-doc-section

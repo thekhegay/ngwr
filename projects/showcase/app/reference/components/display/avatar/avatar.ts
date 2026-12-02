@@ -8,7 +8,6 @@ import AvatarPreview from './avatar.preview';
 
 import {
   DocApiComponent,
-  DocCodeComponent,
   type DocCodeFile,
   DocOverviewComponent,
   DocPageComponent,
@@ -60,7 +59,6 @@ const PEOPLE: readonly Person[] = [
     DocPageComponent,
     DocSectionComponent,
     DocSnippetComponent,
-    DocCodeComponent,
     DocApiComponent,
   ],
 })

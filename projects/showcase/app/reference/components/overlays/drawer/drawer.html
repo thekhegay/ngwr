@@ -54,10 +54,12 @@
     title="Opening a drawer from code"
     description="`WrDrawerManager.open()` opens any component as a drawer and returns its close result. The content injects `WR_DRAWER_DATA` and `WrDrawerRef`."
   >
-    <ngwr-doc-code [code]="snippets.service" language="angular-ts" />
-    <ngwr-doc-code [code]="snippets.serviceContent" language="angular-ts" />
-
-    <ngwr-doc-snippet code="drawers.open(ChatComponent, { data, position: 'right', width: '24rem' })">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'TS', language: 'angular-ts', code: snippets.service },
+        { label: 'TS, content', language: 'angular-ts', code: snippets.serviceContent },
+      ]"
+    >
       <wr-btn color="primary" (click)="openChat()">Open chat drawer</wr-btn>
       <span style="color: var(--wr-color-on-surface-muted); font-size: 0.875rem; align-self: center">
         Last result: {{ lastResult() }}
