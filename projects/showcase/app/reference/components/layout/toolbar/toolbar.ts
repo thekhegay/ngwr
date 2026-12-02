@@ -3,9 +3,12 @@ import { Component } from '@angular/core';
 import { WrButton } from 'ngwr/button';
 import { WrToolbar } from 'ngwr/toolbar';
 
+import ToolbarPreview from './toolbar.preview';
+
 import {
   DocApiComponent,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -16,6 +19,8 @@ import { API } from '#core/generated/api';
   selector: 'ngwr-toolbar-page',
   templateUrl: './toolbar.html',
   imports: [
+    ToolbarPreview,
+    DocOverviewComponent,
     WrButton,
     WrToolbar,
     DocPageComponent,

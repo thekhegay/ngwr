@@ -3,9 +3,12 @@ import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { WrButton } from 'ngwr/button';
 import { WrPagination } from 'ngwr/pagination';
 
+import PaginationPreview from './pagination.preview';
+
 import {
   DocApiComponent,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -16,6 +19,8 @@ import { API } from '#core/generated/api';
   selector: 'ngwr-pagination-page',
   templateUrl: './pagination.html',
   imports: [
+    PaginationPreview,
+    DocOverviewComponent,
     WrButton,
     WrPagination,
     DocPageComponent,

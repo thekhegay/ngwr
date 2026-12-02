@@ -10,11 +10,14 @@ import {
 } from 'ngwr/sortable-list';
 import { WrTypography } from 'ngwr/typography';
 
+import SortableListPreview from './sortable-list.preview';
+
 import {
-  type DocApiRow,
   DocApiComponent,
+  type DocApiRow,
   DocCodeComponent,
   DocInstallComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -38,6 +41,8 @@ interface Column {
   templateUrl: './sortable-list.html',
   styleUrl: './sortable-list.scss',
   imports: [
+    SortableListPreview,
+    DocOverviewComponent,
     WrSortableList,
     WrSortableItem,
     WrDragHandle,

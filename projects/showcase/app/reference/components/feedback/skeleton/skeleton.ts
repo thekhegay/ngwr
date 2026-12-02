@@ -3,13 +3,29 @@ import { Component } from '@angular/core';
 import { WrSkeleton } from 'ngwr/skeleton';
 import { WR_COLORS } from 'ngwr/theme';
 
-import { DocApiComponent, DocPageComponent, DocSectionComponent, DocSnippetComponent } from '#core/components';
+import SkeletonPreview from './skeleton.preview';
+
+import {
+  DocApiComponent,
+  DocOverviewComponent,
+  DocPageComponent,
+  DocSectionComponent,
+  DocSnippetComponent,
+} from '#core/components';
 import { API } from '#core/generated/api';
 
 @Component({
   selector: 'ngwr-skeleton-page',
   templateUrl: './skeleton.html',
-  imports: [WrSkeleton, DocPageComponent, DocSectionComponent, DocSnippetComponent, DocApiComponent],
+  imports: [
+    SkeletonPreview,
+    DocOverviewComponent,
+    WrSkeleton,
+    DocPageComponent,
+    DocSectionComponent,
+    DocSnippetComponent,
+    DocApiComponent,
+  ],
 })
 export default class SkeletonComponent {
   protected readonly colors = WR_COLORS;

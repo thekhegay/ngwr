@@ -14,10 +14,13 @@ import {
   type WrGraphNode,
 } from 'ngwr/graph';
 
+import GraphPreview from './graph.preview';
+
 import {
   DocApiComponent,
   type DocApiRow,
   type DocCodeFile,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -170,6 +173,8 @@ class DelayedLayoutDirective {}
   templateUrl: './graph.html',
   styleUrl: './graph.scss',
   imports: [
+    GraphPreview,
+    DocOverviewComponent,
     WrGraph,
     WrGraphNodeTemplate,
     WrAvatar,

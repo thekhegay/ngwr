@@ -2,9 +2,12 @@ import { Component, signal } from '@angular/core';
 
 import { WrRating } from 'ngwr/rating';
 
+import RatingPreview from './rating.preview';
+
 import {
   DocApiComponent,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -14,7 +17,16 @@ import { API } from '#core/generated/api';
 @Component({
   selector: 'ngwr-rating-page',
   templateUrl: './rating.html',
-  imports: [WrRating, DocPageComponent, DocSectionComponent, DocSnippetComponent, DocCodeComponent, DocApiComponent],
+  imports: [
+    RatingPreview,
+    DocOverviewComponent,
+    WrRating,
+    DocPageComponent,
+    DocSectionComponent,
+    DocSnippetComponent,
+    DocCodeComponent,
+    DocApiComponent,
+  ],
 })
 export default class RatingPageComponent {
   protected readonly basic = signal<number | null>(3);

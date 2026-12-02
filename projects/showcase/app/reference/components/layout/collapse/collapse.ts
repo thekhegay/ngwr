@@ -2,9 +2,12 @@ import { Component } from '@angular/core';
 
 import { WrAccordion, WrCollapse, WrCollapseGroup } from 'ngwr/collapse';
 
+import CollapsePreview from './collapse.preview';
+
 import {
   DocApiComponent,
   type DocApiRow,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -15,6 +18,8 @@ import { API } from '#core/generated/api';
   selector: 'ngwr-collapse-page',
   templateUrl: './collapse.html',
   imports: [
+    CollapsePreview,
+    DocOverviewComponent,
     WrAccordion,
     WrCollapse,
     WrCollapseGroup,

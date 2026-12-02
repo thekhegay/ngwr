@@ -5,10 +5,13 @@ import { WrButton } from 'ngwr/button';
 import { WrCard, WrCardHeader } from 'ngwr/card';
 import { WrLayout, WrLayoutContent, WrLayoutFooter, WrLayoutHeader, WrLayoutSider } from 'ngwr/layout';
 
+import LayoutPreview from './layout.preview';
+
 import {
   DocApiComponent,
   type DocApiRow,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -18,6 +21,8 @@ import {
   selector: 'ngwr-layout-page',
   templateUrl: './layout.html',
   imports: [
+    LayoutPreview,
+    DocOverviewComponent,
     WrButton,
     WrCard,
     WrCardHeader,

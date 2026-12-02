@@ -2,9 +2,12 @@ import { Component, signal } from '@angular/core';
 
 import { WrInputOtp } from 'ngwr/input-otp';
 
+import InputOtpPreview from './input-otp.preview';
+
 import {
   DocApiComponent,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -14,7 +17,16 @@ import { API } from '#core/generated/api';
 @Component({
   selector: 'ngwr-input-otp-page',
   templateUrl: './input-otp.html',
-  imports: [WrInputOtp, DocPageComponent, DocSectionComponent, DocSnippetComponent, DocCodeComponent, DocApiComponent],
+  imports: [
+    InputOtpPreview,
+    DocOverviewComponent,
+    WrInputOtp,
+    DocPageComponent,
+    DocSectionComponent,
+    DocSnippetComponent,
+    DocCodeComponent,
+    DocApiComponent,
+  ],
 })
 export default class InputOtpPageComponent {
   protected code = '';

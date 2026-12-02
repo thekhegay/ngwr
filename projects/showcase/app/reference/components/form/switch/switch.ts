@@ -3,13 +3,30 @@ import { FormsModule } from '@angular/forms';
 
 import { WrSwitch } from 'ngwr/switch';
 
-import { DocApiComponent, DocPageComponent, DocSectionComponent, DocSnippetComponent } from '#core/components';
+import SwitchPreview from './switch.preview';
+
+import {
+  DocApiComponent,
+  DocOverviewComponent,
+  DocPageComponent,
+  DocSectionComponent,
+  DocSnippetComponent,
+} from '#core/components';
 import { API } from '#core/generated/api';
 
 @Component({
   selector: 'ngwr-switch-page',
   templateUrl: './switch.html',
-  imports: [FormsModule, WrSwitch, DocPageComponent, DocSectionComponent, DocSnippetComponent, DocApiComponent],
+  imports: [
+    SwitchPreview,
+    DocOverviewComponent,
+    FormsModule,
+    WrSwitch,
+    DocPageComponent,
+    DocSectionComponent,
+    DocSnippetComponent,
+    DocApiComponent,
+  ],
 })
 export default class SwitchPageComponent {
   protected readonly enabled = signal(true);

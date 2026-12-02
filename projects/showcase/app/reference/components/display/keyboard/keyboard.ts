@@ -3,10 +3,13 @@ import { Component } from '@angular/core';
 import { WrKbd } from 'ngwr/keyboard';
 import { WrTypography } from 'ngwr/typography';
 
+import KeyboardPreview from './keyboard.preview';
+
 import {
   DocApiComponent,
   type DocApiRow,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSeeAlsoComponent,
@@ -18,6 +21,8 @@ import {
   selector: 'ngwr-keyboard-page',
   templateUrl: './keyboard.html',
   imports: [
+    KeyboardPreview,
+    DocOverviewComponent,
     WrKbd,
     WrTypography,
     DocPageComponent,

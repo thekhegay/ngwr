@@ -6,10 +6,13 @@ import { type WrImageLoadError, type WrImageRotation, WrImageCropper } from 'ngw
 import { WrKbd } from 'ngwr/keyboard';
 import { type WrSliderValue, WrSlider } from 'ngwr/slider';
 
+import ImageCropperPreview from './image-cropper.preview';
+
 import {
   DocApiComponent,
   type DocApiRow,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -19,6 +22,8 @@ import {
   selector: 'ngwr-image-cropper-page',
   templateUrl: './image-cropper.html',
   imports: [
+    ImageCropperPreview,
+    DocOverviewComponent,
     WrAlert,
     WrButton,
     WrImageCropper,

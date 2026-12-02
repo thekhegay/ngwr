@@ -5,9 +5,12 @@ import { WrButton } from 'ngwr/button';
 import { WrComment, WrCommentComposer } from 'ngwr/comment';
 import { WrDate } from 'ngwr/pipes';
 
+import CommentPreview from './comment.preview';
+
 import {
   DocApiComponent,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -25,6 +28,8 @@ interface ChatMessage {
   selector: 'ngwr-comment-page',
   templateUrl: './comment.html',
   imports: [
+    CommentPreview,
+    DocOverviewComponent,
     WrAvatar,
     WrButton,
     WrComment,

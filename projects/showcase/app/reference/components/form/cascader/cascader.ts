@@ -5,10 +5,13 @@ import { FormsModule } from '@angular/forms';
 import { WrCascader, type WrCascaderOption } from 'ngwr/cascader';
 import { WrKbd } from 'ngwr/keyboard';
 
+import CascaderPreview from './cascader.preview';
+
 import {
-  type DocApiRow,
   DocApiComponent,
+  type DocApiRow,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -19,6 +22,8 @@ import { API } from '#core/generated/api';
   selector: 'ngwr-cascader-page',
   templateUrl: './cascader.html',
   imports: [
+    CascaderPreview,
+    DocOverviewComponent,
     FormsModule,
     JsonPipe,
     WrCascader,

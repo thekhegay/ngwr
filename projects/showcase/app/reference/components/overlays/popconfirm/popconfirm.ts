@@ -3,9 +3,12 @@ import { Component, signal } from '@angular/core';
 import { WrButton } from 'ngwr/button';
 import { type WrPopconfirmPosition, WrPopconfirm } from 'ngwr/popconfirm';
 
+import PopconfirmPreview from './popconfirm.preview';
+
 import {
   DocApiComponent,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -16,6 +19,8 @@ import { API } from '#core/generated/api';
   selector: 'ngwr-popconfirm-page',
   templateUrl: './popconfirm.html',
   imports: [
+    PopconfirmPreview,
+    DocOverviewComponent,
     WrButton,
     WrPopconfirm,
     DocPageComponent,

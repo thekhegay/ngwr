@@ -7,10 +7,13 @@ import { WrButton } from 'ngwr/button';
 import { wrLucideIcons, provideWrIcons } from 'ngwr/icon';
 import { WR_COLORS } from 'ngwr/theme';
 
+import BadgePreview from './badge.preview';
+
 import {
   DocApiComponent,
   type DocApiRow,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -21,6 +24,8 @@ import { API } from '#core/generated/api';
   selector: 'ngwr-badge-page',
   templateUrl: './badge.html',
   imports: [
+    BadgePreview,
+    DocOverviewComponent,
     WrBadge,
     WrTag,
     WrAvatar,

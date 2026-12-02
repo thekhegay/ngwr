@@ -29,13 +29,16 @@ import {
 } from 'ngwr/table';
 import { WrTableRouting } from 'ngwr/table/router';
 
+import TablePreview from './table.preview';
+
 import {
   DocApiComponent,
+  type DocApiRow,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
-  type DocApiRow,
 } from '#core/components';
 import { API } from '#core/generated/api';
 
@@ -158,6 +161,8 @@ const WIDE_ROWS: readonly Record<string, unknown>[] = [
   selector: 'ngwr-table-page',
   templateUrl: './table.html',
   imports: [
+    TablePreview,
+    DocOverviewComponent,
     RouterLink,
     WrTable,
     WrTableCell,

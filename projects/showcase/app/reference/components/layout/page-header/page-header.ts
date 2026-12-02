@@ -7,9 +7,12 @@ import { WrInput } from 'ngwr/input';
 import { WrPageHeader } from 'ngwr/page-header';
 import { WrOption, WrSelect } from 'ngwr/select';
 
+import PageHeaderPreview from './page-header.preview';
+
 import {
   DocApiComponent,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSeeAlsoComponent,
@@ -22,6 +25,8 @@ import { API } from '#core/generated/api';
   selector: 'ngwr-page-header-page',
   templateUrl: './page-header.html',
   imports: [
+    PageHeaderPreview,
+    DocOverviewComponent,
     WrBreadcrumbs,
     WrBreadcrumbsItem,
     WrButton,

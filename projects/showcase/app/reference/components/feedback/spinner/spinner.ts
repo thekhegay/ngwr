@@ -4,13 +4,23 @@ import { WrButton } from 'ngwr/button';
 import { WrInput } from 'ngwr/input';
 import { WrBusy, WrSpinner } from 'ngwr/spinner';
 
-import { DocApiComponent, DocPageComponent, DocSectionComponent, DocSnippetComponent } from '#core/components';
+import SpinnerPreview from './spinner.preview';
+
+import {
+  DocApiComponent,
+  DocOverviewComponent,
+  DocPageComponent,
+  DocSectionComponent,
+  DocSnippetComponent,
+} from '#core/components';
 import { API } from '#core/generated/api';
 
 @Component({
   selector: 'ngwr-spinner-page',
   templateUrl: './spinner.html',
   imports: [
+    SpinnerPreview,
+    DocOverviewComponent,
     WrSpinner,
     WrBusy,
     WrButton,

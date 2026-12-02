@@ -5,10 +5,13 @@ import { WrButton } from 'ngwr/button';
 import { WrFormError, WrFormField } from 'ngwr/form';
 import { WrInput } from 'ngwr/input';
 
+import FormFieldPreview from './form-field.preview';
+
 import {
-  type DocApiRow,
   DocApiComponent,
+  type DocApiRow,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSeeAlsoComponent,
@@ -20,6 +23,8 @@ import {
   selector: 'ngwr-form-field-page',
   templateUrl: './form-field.html',
   imports: [
+    FormFieldPreview,
+    DocOverviewComponent,
     ReactiveFormsModule,
     WrButton,
     WrFormError,

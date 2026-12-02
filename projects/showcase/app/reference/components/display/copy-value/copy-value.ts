@@ -2,9 +2,12 @@ import { Component } from '@angular/core';
 
 import { WrCopyValue } from 'ngwr/copy-value';
 
+import CopyValuePreview from './copy-value.preview';
+
 import {
   DocApiComponent,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -14,7 +17,16 @@ import { API } from '#core/generated/api';
 @Component({
   selector: 'ngwr-copy-value-page',
   templateUrl: './copy-value.html',
-  imports: [WrCopyValue, DocPageComponent, DocSectionComponent, DocSnippetComponent, DocCodeComponent, DocApiComponent],
+  imports: [
+    CopyValuePreview,
+    DocOverviewComponent,
+    WrCopyValue,
+    DocPageComponent,
+    DocSectionComponent,
+    DocSnippetComponent,
+    DocCodeComponent,
+    DocApiComponent,
+  ],
 })
 export default class CopyValuePageComponent {
   protected readonly orderId = 'ORD-1042';

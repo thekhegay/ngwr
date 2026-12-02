@@ -12,10 +12,13 @@ import {
   wrMoveTreeNode,
 } from 'ngwr/tree';
 
+import TreePreview from './tree.preview';
+
 import {
   DocApiComponent,
   type DocApiRow,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -26,6 +29,8 @@ import { API } from '#core/generated/api';
   selector: 'ngwr-tree-page',
   templateUrl: './tree.html',
   imports: [
+    TreePreview,
+    DocOverviewComponent,
     FormsModule,
     WrInput,
     WrTree,

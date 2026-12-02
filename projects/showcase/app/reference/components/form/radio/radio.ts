@@ -3,7 +3,15 @@ import { FormsModule } from '@angular/forms';
 
 import { WrRadio, WrRadioGroup } from 'ngwr/radio';
 
-import { DocApiComponent, DocPageComponent, DocSectionComponent, DocSnippetComponent } from '#core/components';
+import RadioPreview from './radio.preview';
+
+import {
+  DocApiComponent,
+  DocOverviewComponent,
+  DocPageComponent,
+  DocSectionComponent,
+  DocSnippetComponent,
+} from '#core/components';
 import { API } from '#core/generated/api';
 
 interface Tier {
@@ -15,6 +23,8 @@ interface Tier {
   selector: 'ngwr-radio-page',
   templateUrl: './radio.html',
   imports: [
+    RadioPreview,
+    DocOverviewComponent,
     FormsModule,
     WrRadio,
     WrRadioGroup,

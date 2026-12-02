@@ -5,10 +5,13 @@ import { WrContextMenu, WrContextMenuDivider, WrContextMenuItem, WrContextMenuPa
 import { wrLucideIcons, provideWrIcons } from 'ngwr/icon';
 import { WrKbd } from 'ngwr/keyboard';
 
+import ContextMenuPreview from './context-menu.preview';
+
 import {
   DocApiComponent,
   type DocApiRow,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -19,6 +22,8 @@ import {
   templateUrl: './context-menu.html',
   styleUrl: './context-menu.scss',
   imports: [
+    ContextMenuPreview,
+    DocOverviewComponent,
     WrKbd,
     WrContextMenu,
     WrContextMenuPanel,

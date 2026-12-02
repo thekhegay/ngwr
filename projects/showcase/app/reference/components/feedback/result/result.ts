@@ -3,9 +3,12 @@ import { Component } from '@angular/core';
 import { WrButton } from 'ngwr/button';
 import { WrResult, WrResult403, WrResult404, WrResult500 } from 'ngwr/result';
 
+import ResultPreview from './result.preview';
+
 import {
   DocApiComponent,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -17,6 +20,8 @@ import { API } from '#core/generated/api';
   templateUrl: './result.html',
   styleUrl: './result.scss',
   imports: [
+    ResultPreview,
+    DocOverviewComponent,
     WrButton,
     WrResult,
     WrResult404,
