@@ -236,6 +236,16 @@
         --ngwr-header-action-icon-bg: var(--wr-color-hover);
       }
     }
+
+    // A phone keeps search, the version and the menu button: these are in the menu.
+    &--settings,
+    &--github,
+    &--npm,
+    &--stackblitz {
+      @include bp.media-down(md) {
+        display: none;
+      }
+    }
   }
 
   // Version switcher — a text pill (overrides the square icon-action defaults)
@@ -287,7 +297,8 @@
     }
   }
 
-  // The animated menu toggle replaces the inline nav below `xl`. It opens
+  // The animated menu toggle replaces the inline nav below `xl`, and below
+  // `md` the section list and the actions the header hides there. It opens
   // the drawer; the matching close toggle lives inside the drawer panel
   // (`&__sheet-top`) so it renders in the overlay's top layer, above the
   // menu. Both share the `menuOpen` signal.
@@ -311,12 +322,43 @@
     --wr-burger-size: 2.25rem;
   }
 
-  // Mobile nav sheet (inside the burger drawer).
+  // The menu sheet (inside the burger drawer). The panel clips, so the list
+  // scrolls here, under the close toggle.
   &__sheet {
     display: flex;
+    flex: 1 1 auto;
     flex-direction: column;
     gap: 0.125rem;
+    min-height: 0;
+    overflow-y: auto;
     padding: 0.5rem 0.75rem 1rem;
+
+    &-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.125rem;
+    }
+
+    &-phone {
+      display: flex;
+      flex-direction: column;
+
+      @include bp.media-up(md) {
+        display: none;
+      }
+
+      // A page outside every section has no list, and no rule under it.
+      .ngwr-sidebar--empty,
+      .ngwr-sidebar--empty + .ngwr-header__sheet-divider {
+        display: none;
+      }
+
+      // The popover's panel, on the inset of the links around it.
+      .ngwr-header__settings {
+        min-width: 0;
+        padding: 0.5rem 0.75rem;
+      }
+    }
 
     &-link {
       display: flex;
