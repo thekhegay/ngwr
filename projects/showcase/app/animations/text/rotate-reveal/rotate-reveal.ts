@@ -3,27 +3,13 @@ import { Component } from '@angular/core';
 import { WrRotateReveal } from 'ngwr/animations/rotate-reveal';
 import { WrTypography } from 'ngwr/typography';
 
-import {
-  DocApiComponent,
-  DocCodeComponent,
-  DocPageComponent,
-  DocSectionComponent,
-  DocSnippetComponent,
-} from '#core/components';
+import { DocApiComponent, DocPageComponent, DocSectionComponent, DocSnippetComponent } from '#core/components';
 import { API } from '#core/generated/api';
 
 @Component({
   selector: 'ngwr-rotate-reveal-page',
   templateUrl: './rotate-reveal.html',
-  imports: [
-    WrRotateReveal,
-    WrTypography,
-    DocPageComponent,
-    DocSectionComponent,
-    DocSnippetComponent,
-    DocCodeComponent,
-    DocApiComponent,
-  ],
+  imports: [WrRotateReveal, WrTypography, DocPageComponent, DocSectionComponent, DocSnippetComponent, DocApiComponent],
 })
 export default class RotateRevealPageComponent {
   protected readonly qualities: readonly string[] = ['tree-shakable', 'accessible', 'RTL-ready', 'themeable'];

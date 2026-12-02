@@ -9,8 +9,7 @@
     title="Basic"
     description="Put `wrTilt` on the card. Each animation frame takes the target angles from the latest pointer position and eases the rendered angles toward them, an exponential step sized by the frame's real duration, then writes one inline `transform`; the loop runs only while the rendered angles are short of the target, so a still pointer costs no frames. On leave the target is flat and the same ease brings the card back; when it lands, the inline `transform` and `will-change` come off, so at rest the card is exactly as its stylesheet says. The ease is in the frame loop and not a CSS transition, so it never replaces the card's own transition and a fast pointer never lags."
   >
-    <ngwr-doc-code [code]="snippets.basic" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.basic">
       <div class="ngwr-link-grid" style="width: 100%">
         @for (tile of tiles; track tile.title) {
           <wr-card wrTilt>

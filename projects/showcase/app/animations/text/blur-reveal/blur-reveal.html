@@ -9,8 +9,7 @@
     title="Basic"
     description="Put `wrBlurReveal` on the element that holds the text. It plays once, when most of the element is in view, and leaves the element exactly as it was: the same nodes, bindings included, go back when the last piece lands."
   >
-    <ngwr-doc-code [code]="snippets.basic" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.basic">
       <ngwr-doc-replay>
         <ng-template>
           <p wrTypography variant="h2" wrBlurReveal>Signal Forms, with nothing in between.</p>
@@ -23,8 +22,7 @@
     title="Letters"
     description='`by="letters"` enters one grapheme at a time. The letters of a word sit in a no-wrap wrapper, so a word never breaks across lines mid-word, and an emoji or an accented letter is one piece.'
   >
-    <ngwr-doc-code [code]="snippets.letters" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.letters">
       <ngwr-doc-replay>
         <ng-template>
           <p wrTypography variant="h2" wrBlurReveal by="letters">Built on the new Angular.</p>
@@ -37,8 +35,7 @@
     title="From above"
     description='`from="above"` settles each piece down into its place instead of up.'
   >
-    <ngwr-doc-code [code]="snippets.above" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.above">
       <ngwr-doc-replay>
         <ng-template>
           <p wrTypography variant="h2" wrBlurReveal from="above">The checks behind ngwr.</p>
@@ -51,9 +48,12 @@
     title="Timing"
     description="`delay` is the pause between the element entering the viewport and the first piece. `stagger` is the gap from one piece to the next; unset, it is 70 ms for words and 28 ms for letters. Whatever the gap, the whole reveal spreads over 1.2 s at most, so a long paragraph does not keep the reader waiting. The blur, the offset, the duration and the easing are CSS variables."
   >
-    <ngwr-doc-code [code]="snippets.timing" language="angular-html" />
-    <ngwr-doc-code [code]="snippets.styled" language="scss" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.timing },
+        { label: 'SCSS', language: 'scss', code: snippets.styled },
+      ]"
+    >
       <ngwr-doc-replay>
         <ng-template>
           <p wrTypography variant="lead" wrBlurReveal delay="300" stagger="120">

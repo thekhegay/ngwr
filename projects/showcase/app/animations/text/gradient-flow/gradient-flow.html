@@ -9,8 +9,7 @@
     title="Basic"
     description="Put `wrGradientFlow` on an element that shrinks to its text: an inline, an inline-block, a flex item. The gradient spans the host's box, so a block stretched wider than its word shows the word only a slice of it. The static gradient is CSS alone; the directive only sets the drift running while the text is on screen and the page is visible, and pausing keeps the phase."
   >
-    <ngwr-doc-code [code]="snippets.basic" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.basic">
       <p wrTypography variant="h1"><span wrGradientFlow>ngtrue</span></p>
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -19,8 +18,7 @@
     title="Colours"
     description="`--wr-gradient-flow-from` is the colour the loop starts and ends on and `--wr-gradient-flow-via` the stops in between, a comma-separated list. The defaults are inks: each intent as text on the surface, so every blend along the word stays readable in both schemes."
   >
-    <ngwr-doc-code [code]="snippets.colours" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.colours">
       <p wrTypography variant="h1">
         <span
           wrGradientFlow

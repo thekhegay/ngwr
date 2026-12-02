@@ -4,13 +4,7 @@ import { RouterLink } from '@angular/router';
 import { WrMarquee, type WrMarqueeItem } from 'ngwr/animations/marquee';
 import { WrIcon, provideWrIcons } from 'ngwr/icon';
 
-import {
-  DocApiComponent,
-  DocCodeComponent,
-  DocPageComponent,
-  DocSectionComponent,
-  DocSnippetComponent,
-} from '#core/components';
+import { DocApiComponent, DocPageComponent, DocSectionComponent, DocSnippetComponent } from '#core/components';
 import { API } from '#core/generated/api';
 import { BRAND_ICONS } from '#core/icons';
 import { ROUTES, wrPath } from '#routes';
@@ -23,16 +17,7 @@ interface Logo extends WrMarqueeItem {
 @Component({
   selector: 'ngwr-marquee-page',
   templateUrl: './marquee.html',
-  imports: [
-    WrMarquee,
-    WrIcon,
-    RouterLink,
-    DocPageComponent,
-    DocSectionComponent,
-    DocSnippetComponent,
-    DocCodeComponent,
-    DocApiComponent,
-  ],
+  imports: [WrMarquee, WrIcon, RouterLink, DocPageComponent, DocSectionComponent, DocSnippetComponent, DocApiComponent],
   providers: [provideWrIcons([...BRAND_ICONS])],
 })
 export default class MarqueePageComponent {

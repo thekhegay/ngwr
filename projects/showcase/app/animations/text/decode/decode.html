@@ -9,8 +9,7 @@
     title="Basic"
     description="Put `wrDecode` on the element that holds the text. By default it plays once, when most of the element is in view. A glyph keeps the shape of the character it stands in for, so the word shape stays readable, and spaces never scramble."
   >
-    <ngwr-doc-code [code]="snippets.basic" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.basic">
       <ngwr-doc-replay>
         <ng-template>
           <div>
@@ -26,8 +25,7 @@
     title="Hover"
     description='`trigger="hover"` plays on every pointer enter and on focus, of the element or of its closest focusable ancestor, so a label inside a button decodes when the button is reached by keyboard too. A play in progress is never restarted.'
   >
-    <ngwr-doc-code [code]="snippets.hover" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.hover">
       <button wr-btn outlined type="button"><span wrDecode trigger="hover">Hover or focus me</span></button>
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -36,8 +34,7 @@
     title="Glyphs"
     description="`glyphs` is the set every slot draws from, instead of the shape of its own character: binary for a readout, a few symbols for a glitch."
   >
-    <ngwr-doc-code [code]="snippets.glyphs" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.glyphs">
       <ngwr-doc-replay>
         <ng-template>
           <p wrTypography variant="h3" wrDecode glyphs="01">Resolved in 2.4 ms</p>
@@ -50,9 +47,12 @@
     title="Timing"
     description="`delay` is the pause between the trigger and the first glyph; the text stands as authored meanwhile. `stagger` is the gap between one slot locking and the next, 36 ms unset, and the locks spread over 1.2 s at most. The colour a glyph paints in before it locks is `--wr-decode-tint`, mixed from the text's own colour."
   >
-    <ngwr-doc-code [code]="snippets.timing" language="angular-html" />
-    <ngwr-doc-code [code]="snippets.styled" language="scss" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.timing },
+        { label: 'SCSS', language: 'scss', code: snippets.styled },
+      ]"
+    >
       <ngwr-doc-replay>
         <ng-template>
           <p wrTypography variant="lead" wrDecode delay="400" stagger="80">Slow enough to watch each slot lock.</p>

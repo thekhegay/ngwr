@@ -9,8 +9,7 @@
     title="Basic"
     description="Put `wrDestruct` on the element that holds the text. The text stays real text: one hidden `<svg>` beside the host holds a fractal-noise displacement filter, and the host wears it only while the noise is above zero. The intensity eases in fast and out slower, and the noise field steps about fifteen times a second, often enough to live and seldom enough to read as haze."
   >
-    <ngwr-doc-code [code]="snippets.basic" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.basic">
       <p wrTypography variant="h1"><span wrDestruct>Hover me</span></p>
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -19,8 +18,7 @@
     title="Focus"
     description="The pointer and focus are read on the closest focusable ancestor, so a label inside a button or a link wobbles when the control is reached by keyboard too."
   >
-    <ngwr-doc-code [code]="snippets.focus" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.focus">
       <button wr-btn outlined type="button"><span wrDestruct>Hover or focus me</span></button>
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -29,8 +27,7 @@
     title="Shift"
     description="`shift` is how far a pixel of the text may move at full noise, each way, in em of the host's font size: 0.15 unset, small enough that the word reads at full noise. The frequency of the noise is set from the font size too, so the waves are the same share of a glyph at any size."
   >
-    <ngwr-doc-code [code]="snippets.shift" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.shift">
       <p wrTypography variant="h1"><span wrDestruct shift="0.4">Heat haze</span></p>
     </ngwr-doc-snippet>
   </ngwr-doc-section>

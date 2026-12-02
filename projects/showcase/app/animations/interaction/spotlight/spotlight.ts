@@ -4,20 +4,12 @@ import { WrSpotlight } from 'ngwr/animations/spotlight';
 import { WrCard } from 'ngwr/card';
 import { WrTypography } from 'ngwr/typography';
 
-import { DocCodeComponent, DocPageComponent, DocSectionComponent, DocSnippetComponent } from '#core/components';
+import { DocPageComponent, DocSectionComponent, DocSnippetComponent } from '#core/components';
 
 @Component({
   selector: 'ngwr-spotlight-page',
   templateUrl: './spotlight.html',
-  imports: [
-    WrSpotlight,
-    WrCard,
-    WrTypography,
-    DocPageComponent,
-    DocSectionComponent,
-    DocSnippetComponent,
-    DocCodeComponent,
-  ],
+  imports: [WrSpotlight, WrCard, WrTypography, DocPageComponent, DocSectionComponent, DocSnippetComponent],
 })
 export default class SpotlightPageComponent {
   protected readonly tiles = [

@@ -16,8 +16,7 @@
     title="Basic"
     description="Put `<wr-aurora />` first inside the region it should fill. The drawing is one WebGL pass: every pixel finds its place between the edge the curtain hangs from and the curtain's waving free edge, takes the brightness that place has (dim at the root, brightest just short of the free edge, soft past it), the shimmer of the rays, and the colour the three stops give at its place across the width. Nothing in the picture is sharp, so the canvas is drawn at half resolution at most and the browser's upscale softens it further for free. The context is made when the host is first on screen and sized, and the loop runs at thirty frames a second while it stays on screen and the document is visible. The parent takes the pointer, passively; a finger is ignored, so a scroll over the section is never fought."
   >
-    <ngwr-doc-code [code]="snippets.basic" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.basic">
       <div class="ngwr-demo-arena ngwr-demo-arena--backdrop">
         <wr-aurora />
         <h3 wrTypography variant="h3">Built on the new Angular.</h3>
@@ -37,8 +36,7 @@
     title="Edge and height"
     description="`edge` is the edge the curtain hangs from, the top unset or the bottom; `height` is how far into the region it reaches, as a share of the region's height, 0.45 unset. The brightest part sits just short of the free edge, so the text near the anchored edge reads over the dim root and the text near the free edge over the glow: a heading that sits where the glow lands wants the other edge, or a shorter curtain."
   >
-    <ngwr-doc-code [code]="snippets.edge" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.edge">
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption">Default</p>
@@ -62,8 +60,7 @@
     title="Colours"
     description="The colour flows across the width from `--wr-aurora-color-1` at the inline start through `-2` to `-3` at the inline end: the success, the primary and a primary-danger violet by default, bare intents, since the curtain is a graphic and not text. The three are mixed in OKLCh, lightness and chroma moving linearly and the hue walking the shorter arc, so the colour between two stops is as saturated as either and never the grey an sRGB mix falls into; keep the three hues turning one way, as the defaults do, and no mix is far from its neighbours. Set the hooks on the host, where the defaults are declared; they are read through `wrResolveCssColorChannels` and re-read when the scheme changes. The surface is read too, and it decides the look. On a dark one the curtain is light added to the surface, saturated and brightest at its lower border, with the rays inside it. On a light one nothing can glow, so it is a pale wash instead: each stop's hue at one high lightness and a fraction of its chroma, one broad soft shape with no bright border, a slower edge and a long dissolve into the surface, the rays a whisper of texture. The same stops drive both."
   >
-    <ngwr-doc-code [code]="snippets.colours" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.colours">
       <div class="ngwr-demo-arena ngwr-demo-arena--backdrop">
         <wr-aurora
           style="
@@ -81,8 +78,7 @@
     title="Calm vs lively"
     description="`amplitude` is how far the free edge's wave moves it, one being about a quarter of the curtain's height; `scale` is the size of the shapes, one putting about a wave and a half across the width; `speed` is how fast the wave, the rays and the hue move; `layers` is how many curtains hang at different depths, from one to three, the farther one broader, slower and dimmer. A single tall, slow wave is a calm sky; three short, quick ones are a storm of light."
   >
-    <ngwr-doc-code [code]="snippets.lively" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.lively">
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption"><code>amplitude="0.5" scale="1.6" speed="0.5" layers="1"</code></p>
@@ -106,8 +102,7 @@
     title="Rays"
     description="`rays` is how strongly the fine vertical rays show inside the curtain, from none to one, 0.6 unset: they are brightest near the free edge and fade toward the root, lean a little with the wave and shimmer on a clock of their own. None is a smooth curtain; one is all rays. `glow` scales the whole light, the wash's alpha on a light surface and the glow on a dark one. On a light surface the rays stay a whisper even at one: a hint of texture in the wash, never stripes."
   >
-    <ngwr-doc-code [code]="snippets.rays" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.rays">
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption"><code>rays="0"</code></p>
@@ -131,8 +126,7 @@
     title="Intro and the pointer"
     description="`intro` fades the curtain in and lengthens it from a third of its height the first time the host is on screen, over about two and a half seconds; under reduced motion it is whole from the first frame. `follow` is the drift toward the pointer over the parent: the shapes move a little toward it across and the curtain reaches a little further where it is lower, the far layer less than the near one, and it eases back when the pointer leaves. Off, the curtain only waves."
   >
-    <ngwr-doc-code [code]="snippets.intro" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.intro">
       <div class="ngwr-demo-arena ngwr-demo-arena--backdrop">
         <wr-aurora intro follow="false" />
         <h3 wrTypography variant="h3">Faded in on arrival.</h3>

@@ -16,8 +16,7 @@
     title="Basic"
     description="Put `<wr-flow-lines />` first inside the region it should fill. The drawing is one WebGL pass: every pixel measures its distance to the nearest line of the bent field, so a line is a crisp anti-aliased hairline and a curve is smooth whatever bends it, never a chain of segments. The context is made when the host is first on screen and sized, and the loop runs while it stays on screen and the document is visible: thirty frames a second while only the drift moves, the screen's rate while a wake, a ripple or the intro is live. The parent takes the pointer, passively; a moving finger is ignored, so a scroll over the section is never fought, and a tap may ripple."
   >
-    <ngwr-doc-code [code]="snippets.basic" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.basic">
       <div class="ngwr-demo-arena ngwr-demo-arena--backdrop">
         <wr-flow-lines />
         <h3 wrTypography variant="h3">Move the pointer through the field.</h3>
@@ -37,8 +36,7 @@
     title="Calmer"
     description="`spacing` is the distance between two lines, `amplitude` how far the drift bends a line at most, both in px, `speed` how fast the drift moves and `push` how hard the pointer pushes; none turns the push off. Wider lines, a lower and slower wave and a lighter touch is a field that barely stirs."
   >
-    <ngwr-doc-code [code]="snippets.calm" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.calm">
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption">Default</p>
@@ -62,8 +60,7 @@
     title="Vertical"
     description="`orientation` set to `vertical` runs the lines from top to bottom. Everything else, the drift, the pointer's push and the ripple, works the same way; `twist` tilts from whichever way they run."
   >
-    <ngwr-doc-code [code]="snippets.vertical" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.vertical">
       <div class="ngwr-demo-arena ngwr-demo-arena--backdrop">
         <wr-flow-lines orientation="vertical" />
         <h3 wrTypography variant="h3">Lines from top to bottom.</h3>
@@ -75,8 +72,7 @@
     title="Dense, with a twist"
     description="Closer lines, a finer `lineWidth` (px) and a `twist` (degrees; positive falls toward the inline end, mirrored under RTL) is a sheet of silk rather than a ruled page; a higher `amplitude` bends it further. The canvas renders under a pixel budget of its own, so a wide section is never a wide texture, and the cost is per pixel, not per line."
   >
-    <ngwr-doc-code [code]="snippets.dense" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.dense">
       <div class="ngwr-demo-arena ngwr-demo-arena--backdrop">
         <wr-flow-lines spacing="7" lineWidth="0.75" twist="-8" amplitude="36" />
         <h3 wrTypography variant="h3">A tilted sheet.</h3>
@@ -88,8 +84,7 @@
     title="Dashed"
     description="`dashed` cuts every line into dashes that stream along it, each line starting its dashes at a place of its own, so the field reads as a current rather than a grid. `speed` moves the dashes as it moves the drift."
   >
-    <ngwr-doc-code [code]="snippets.dashed" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.dashed">
       <div class="ngwr-demo-arena ngwr-demo-arena--backdrop">
         <wr-flow-lines dashed speed="1.4" />
         <h3 wrTypography variant="h3">A current.</h3>
@@ -101,8 +96,7 @@
     title="The push and the ripple"
     description="`reach` is how far from the pointer a line is still pushed, in px, with a smooth falloff to nothing at the edge; `push` is how far it moves them, a seventh of `reach` at one, nothing right at the pointer and the most about halfway out, so the lines part round it like water round a stone; `bounce` is how far a released line swings past its place before it settles, none settling without a swing. A click sends a ring out across the field, lifting the lines as it passes and tinting its crest; `ripple` turns it off."
   >
-    <ngwr-doc-code [code]="snippets.ripple" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.ripple">
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption">Default</p>
@@ -126,8 +120,7 @@
     title="Intro"
     description="`intro` draws the lines in from the inline start the first time the host is on screen, each line a little behind the one before, over about a second and a half. Under reduced motion the field is whole from the first frame."
   >
-    <ngwr-doc-code [code]="snippets.intro" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.intro">
       <div class="ngwr-demo-arena ngwr-demo-arena--backdrop">
         <wr-flow-lines intro />
         <h3 wrTypography variant="h3">Drawn in on arrival.</h3>
@@ -139,8 +132,7 @@
     title="Colours"
     description="A line is `--wr-flow-lines-color`, the muted ink by default, and a pushed line and a ripple's crest blend toward `--wr-flow-lines-accent`, the primary by default; set either on the host, where the defaults are declared. Both are read through `wrResolveCssColorChannels` and re-read when the scheme changes. The surface is read too: on a dark one the lines lay a little more light than they lay ink on a light one, so the field weighs the same under both schemes."
   >
-    <ngwr-doc-code [code]="snippets.colours" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.colours">
       <div class="ngwr-demo-arena ngwr-demo-arena--backdrop">
         <wr-flow-lines
           style="--wr-flow-lines-color: var(--wr-color-info); --wr-flow-lines-accent: var(--wr-color-warning)"
