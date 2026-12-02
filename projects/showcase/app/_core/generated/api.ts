@@ -1859,7 +1859,7 @@ export const API = {
     { name: "(touch)", description: "Emitted on blur / commit so a bound field marks itself touched.", type: "void" },
     { name: "disabled", description: "Disable the whole control.", type: "boolean", default: "false" },
     { name: "readonly", description: "Refuse changes to the value while both panes stay focusable and readable. Bound automatically from the field's readonly state when used with `[formField]`. The move buttons go inert and the row checkboxes go read-only; SEARCH keeps working, because filtering a pane changes what is shown and not what is chosen. No `aria-readonly` on the host: role `group` does not support the state, so each row's checkbox mirrors its own instead.", type: "boolean", default: "false" },
-    { name: "size", description: "Control size: the panes, the headings, the rows and the move buttons. The checkboxes, search boxes and buttons inside are `sm` controls at `sm` and `md`, and `md` controls at `lg`.", type: "WrTransferSize", default: "'md'" },
+    { name: "size", description: "Control size: the panes, the headings, the rows and the move buttons. Row text is 12, 14 and 16px. The checkboxes, search boxes and buttons inside are `sm` controls at `sm` and `md`, and `md` controls at `lg`.", type: "WrTransferSize", default: "'md'" },
     { name: "searchable", description: "Show a filter box above each pane.", type: "boolean", default: "false" },
     { name: "sourceTitle", description: "Heading above the left pane. Falls back to `transfer.source`.", type: "string | null", default: "null" },
     { name: "targetTitle", description: "Heading above the right pane. Falls back to `transfer.target`.", type: "string | null", default: "null" },

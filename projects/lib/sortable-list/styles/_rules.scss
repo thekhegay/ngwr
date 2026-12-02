@@ -21,6 +21,7 @@
 
 .wr-sortable-list {
   --wr-sortable-list-gap: var(--wr-space-sm);
+  --wr-sortable-list-font-size: var(--wr-text-sm);
   --wr-sortable-list-placeholder-radius: var(--wr-border-radius-base);
   --wr-sortable-list-empty-min-height: calc(var(--wr-space-xl) * 2);
   --wr-sortable-list-empty-color: var(--wr-color-placeholder);
@@ -28,6 +29,7 @@
   --wr-sortable-list-placeholder-outline: color-mix(in srgb, var(--wr-color-on-surface) 25%, transparent);
 
   display: block;
+  font-size: var(--wr-sortable-list-font-size);
 
   &__list {
     display: flex;
@@ -169,6 +171,8 @@
   // hook unconditionally, so an override on the host is shadowed in the live
   // list too, not only here.
   font-family: var(--wr-sortable-list-item-font-family, var(--wr-font-family-base));
+  // Outside the list the host's hook is out of reach, so the clone reads the default.
+  font-size: var(--wr-sortable-list-font-size, var(--wr-text-sm));
   // The preview must track the cursor 1:1 — never animate its transform.
   transition: none;
   // The lift-off shadow follows the row template's rendered shape
