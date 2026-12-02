@@ -1,21 +1,15 @@
-<ngwr-doc-page [title]="page.title" [description]="page.description" [keywords]="page.keywords ?? []">
+<ngwr-doc-page [title]="page.title" [description]="page.description" [keywords]="page.keywords ?? []" [toc]="!cards">
   @for (section of sections; track section.title) {
-    <ngwr-doc-section [title]="section.title">
-      <!-- Out of the typeset: its `li` margins skip the first item, which set the
-           first link 8px above the rest of its row. -->
-      <ul class="index wr-not-typeset">
-        @for (link of section.links; track link.title) {
-          <li>
-            @if (link.url && !link.disabled) {
-              <!-- The same mark the sidebar draws (new or updated), off the same
-                   rule: this page lists the same links, so a reader who arrived at the
-                   catalog instead of the nav sees the same thing. The comma is a real text
-                   node, read and never seen — without it the link's accessible name computes
-                   as "Graphnew" — and the title sits in its own element so Angular drops the
-                   whitespace around it and the name reads "Graph, new" rather than
-                   "Graph , new". -->
-              @let linkMark = mark(link);
-              <a class="index__link" [routerLink]="link.url">
+    <ngwr-doc-section [title]="section.title" [count]="cards ? count(section) : null">
+      @if (cards) {
+        <!-- The link is the card's only interactive element: its ::after covers the
+             card, and the preview above it is inert and hidden from assistive tech. -->
+        <ul class="ngwr-preview-grid wr-not-typeset">
+          @for (link of section.links; track link.title) {
+            @let linkMark = mark(link);
+            <li class="ngwr-preview-card">
+              <ngwr-doc-preview class="ngwr-preview-card__box" inert aria-hidden="true" [route]="link.url ?? ''" />
+              <a class="ngwr-preview-card__title" [routerLink]="link.url">
                 <span>{{ link.title }}</span>
                 @if (linkMark) {
                   <span class="index__sep">,&nbsp;</span>
@@ -27,12 +21,43 @@
                   >
                 }
               </a>
-            } @else {
-              <span class="index__link index__link--disabled">{{ link.title }}</span>
-            }
-          </li>
-        }
-      </ul>
+            </li>
+          }
+        </ul>
+      } @else {
+        <!-- Out of the typeset: its `li` margins skip the first item, which set the
+             first link 8px above the rest of its row. -->
+        <ul class="index wr-not-typeset">
+          @for (link of section.links; track link.title) {
+            <li>
+              @if (link.url && !link.disabled) {
+                <!-- The same mark the sidebar draws (new or updated), off the same
+                     rule: this page lists the same links, so a reader who arrived at the
+                     catalog instead of the nav sees the same thing. The comma is a real text
+                     node, read and never seen (without it the link's accessible name computes
+                     as "Graphnew"), and the title sits in its own element so Angular drops the
+                     whitespace around it and the name reads "Graph, new" rather than
+                     "Graph , new". -->
+                @let linkMark = mark(link);
+                <a class="index__link" [routerLink]="link.url">
+                  <span>{{ link.title }}</span>
+                  @if (linkMark) {
+                    <span class="index__sep">,&nbsp;</span>
+                    <small
+                      class="index__badge"
+                      [class.index__badge--new]="linkMark === 'new'"
+                      [class.index__badge--updated]="linkMark === 'updated'"
+                      >{{ linkMark }}</small
+                    >
+                  }
+                </a>
+              } @else {
+                <span class="index__link index__link--disabled">{{ link.title }}</span>
+              }
+            </li>
+          }
+        </ul>
+      }
     </ngwr-doc-section>
   }
 </ngwr-doc-page>

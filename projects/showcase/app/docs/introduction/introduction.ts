@@ -217,9 +217,8 @@ export default class IntroductionPage {
    * The page's See also, first in the shell's grid. Eight at most, which is the grid's own cap: Charts is left to the
    * "What you get" cards above, which link it with the same words.
    *
-   * Every card is a page, never a section root: `/guides` or `/reference/components` has no page of its own, only a
-   * redirect to its first child, so it has no kind label to give — and one card without one drops the labels from
-   * the whole grid.
+   * Every card is a page, never a section root: `/guides` has no page of its own, only a redirect to its first child,
+   * so it has no kind label to give, and one card without one drops the labels from the whole grid.
    */
   protected readonly next: readonly DocSeeAlsoLink[] = [
     { title: 'Installation', url: [this.paths.installation], description: 'Add ngwr to an app.' },
