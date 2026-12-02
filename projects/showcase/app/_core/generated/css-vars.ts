@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2448 hook(s) across 120 page(s). A property is here only when the
+ * 2454 hook(s) across 120 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 80 declaration(s) are one component setting
@@ -1728,6 +1728,7 @@ export const CSS_VARS = {
       { name: "--wr-graph-edge-width", default: "1px", scope: ".wr-graph" },
       { name: "--wr-graph-font-family", default: "var(--wr-font-family-base)", scope: ".wr-graph" },
       { name: "--wr-graph-linked-edge-color", default: "var(--wr-color-primary)", scope: ".wr-graph" },
+      { name: "--wr-graph-node-hover-shadow", default: "var(--wr-shadow-overlay)", scope: ".wr-graph" },
       { name: "--wr-graph-padding", default: "var(--wr-space-lg)", scope: ".wr-graph" },
       { name: "--wr-graph-select-radius", default: "var(--wr-graph-card-radius)", scope: ".wr-graph" },
       { name: "--wr-graph-selected-ring-color", default: "var(--wr-color-primary)", scope: ".wr-graph" },
@@ -2416,13 +2417,18 @@ export const CSS_VARS = {
   "reference/components/splitter": {
     subpath: "ngwr/splitter",
     vars: [
-      { name: "--wr-splitter-divider-bg", default: "var(--wr-border-base)", scope: ".wr-splitter" },
+      { name: "--wr-splitter-divider-bg", default: "var(--wr-border-subtle)", scope: ".wr-splitter" },
       { name: "--wr-splitter-divider-hover-bg", default: "var(--wr-color-primary)", scope: ".wr-splitter" },
+      { name: "--wr-splitter-divider-hover-tint", default: "var(--wr-color-primary-soft)", scope: ".wr-splitter" },
+      { name: "--wr-splitter-divider-line-size", default: "1px", scope: ".wr-splitter" },
+      { name: "--wr-splitter-divider-size", default: "var(--wr-space-sm)", scope: ".wr-splitter" },
       { name: "--wr-splitter-font-family", default: "var(--wr-font-family-base)", scope: ".wr-splitter" },
-      { name: "--wr-splitter-handle-bg", default: "var(--wr-color-surface)", scope: ".wr-splitter" },
-      { name: "--wr-splitter-handle-border", default: "var(--wr-border-base)", scope: ".wr-splitter" },
-      { name: "--wr-splitter-handle-radius", default: "var(--wr-control-radius-sm)", scope: ".wr-splitter" },
-      { name: "--wr-splitter-handle-shadow", default: "var(--wr-shadow-sm)", scope: ".wr-splitter" },
+      { name: "--wr-splitter-handle-bg", default: "var(--wr-border-base)", scope: ".wr-splitter" },
+      { name: "--wr-splitter-handle-hover-bg", default: "var(--wr-color-primary)", scope: ".wr-splitter" },
+      { name: "--wr-splitter-handle-length", default: "2rem", scope: ".wr-splitter" },
+      { name: "--wr-splitter-handle-radius", default: "var(--wr-border-radius-pill)", scope: ".wr-splitter" },
+      { name: "--wr-splitter-handle-shadow", default: "none", scope: ".wr-splitter" },
+      { name: "--wr-splitter-handle-thickness", default: "var(--wr-space-xs)", scope: ".wr-splitter" },
     ],
   },
   "reference/components/statistic": {

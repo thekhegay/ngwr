@@ -62,7 +62,7 @@ const DEFAULT_NODE_HEIGHT = 48;
  * A fixed user-space size rather than a multiple of the stroke, so a thinner or
  * thicker `--wr-graph-edge-width` never shrinks the arrow off its lead-in.
  */
-const ARROW_SIZE = 6;
+const ARROW_SIZE = 8;
 
 const DEFAULT_MIN_ZOOM = 0.25;
 const DEFAULT_MAX_ZOOM = 4;

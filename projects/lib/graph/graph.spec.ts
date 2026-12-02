@@ -205,7 +205,7 @@ describe('WrGraph', () => {
     // A fixed user-space arrow, so the edge width can change without the arrow
     // growing past its lead-in or shrinking to a speck.
     expect(marker.getAttribute('markerUnits')).toBe('userSpaceOnUse');
-    expect(marker.getAttribute('markerWidth')).toBe('6');
+    expect(marker.getAttribute('markerWidth')).toBe('8');
 
     // Guards the loop below: over zero paths every assertion in it would pass.
     expect(edgePaths(root())).toHaveLength(EDGES.length);
@@ -224,14 +224,14 @@ describe('WrGraph', () => {
       // The lead-in is vertical and exactly one arrowhead long.
       const [beforeLast, last] = places.slice(-2);
       expect(last.x).toBe(beforeLast.x);
-      expect(Math.abs(last.y - beforeLast.y)).toBe(6);
+      expect(Math.abs(last.y - beforeLast.y)).toBe(8);
     }
   });
 
   it('stops each line at the base of its arrowhead, whose tip is on the node', () => {
     const marker = root().querySelector('marker')!;
     // The marker hangs from its base: the triangle runs from x 0 to its tip at 10
-    // of 10, which `markerWidth` makes 6 pixels, all of them past the line's end.
+    // of 10, which `markerWidth` makes 8 pixels, all of them past the line's end.
     expect(marker.getAttribute('refX')).toBe('0');
     expect(marker.getAttribute('viewBox')).toBe('0 0 10 10');
     expect(marker.querySelector('polygon')!.getAttribute('points')).toBe('0,1 10,5 0,9');
@@ -272,7 +272,7 @@ describe('WrGraph', () => {
 
     // The line ends at the arrowhead's base, and the tip one arrowhead further in
     // is back on the vertical line it left from, the start above the end.
-    expect(endX - 6).toBe(startX);
+    expect(endX - 8).toBe(startX);
     expect(startY).toBeLessThan(endY);
     // The apex is one column further out than both ends, and each control point is
     // level with the end it belongs to, so the loop leaves and arrives horizontally.
@@ -288,7 +288,7 @@ describe('WrGraph', () => {
     // Both ends sit beside the node's right border, within its height.
     const ember = itemNamed(root(), 'Ember');
     const { x, y } = position(ember);
-    expect(endX - 6).toBeGreaterThan(x + parseFloat(ember.style.width));
+    expect(endX - 8).toBeGreaterThan(x + parseFloat(ember.style.width));
     for (const at of [startY, endY]) {
       expect(at).toBeGreaterThan(y);
       expect(at).toBeLessThan(y + parseFloat(ember.style.height));

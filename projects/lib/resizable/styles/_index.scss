@@ -27,63 +27,30 @@
   &__handle {
     position: absolute;
     z-index: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    outline: 0;
-    // Own the drag gesture: without this a coarse pointer can hand the drag to
-    // the browser as a pan and fire pointercancel mid-drag.
-    touch-action: none;
-    transition: background-color var(--wr-transition-base);
 
-    // Coarse pointers: a 44px tap area centred on the strip.
-    @include theme.touch-target($positioned: true);
-
-    &::before {
-      content: '';
-      position: absolute;
-      background: var(--wr-resizable-line-color);
-      transition: background-color var(--wr-transition-base);
-    }
-
-    &:hover,
-    &:focus-visible {
-      background: var(--wr-resizable-handle-hover-bg);
-
-      &::before {
-        background: var(--wr-resizable-line-active-color);
-      }
-    }
-
-    &:focus-visible {
-      @include theme.focus-ring;
-      // Inside the host, which may clip: an outset ring would be cut off.
-      outline-offset: calc(-1 * var(--wr-focus-ring-width));
-    }
-  }
-
-  &__grip {
-    flex: 0 0 auto;
-    background: var(--wr-resizable-grip-color);
-    border-radius: var(--wr-resizable-grip-radius);
-    transition: background-color var(--wr-transition-base);
-  }
-
-  &__handle:hover &__grip,
-  &__handle:focus-visible &__grip {
-    background: var(--wr-resizable-grip-active-color);
+    @include theme.resize-handle(
+      $grip: '.wr-resizable__grip',
+      $hover-bg: var(--wr-resizable-handle-hover-bg),
+      $line-color: var(--wr-resizable-line-color),
+      $line-active-color: var(--wr-resizable-line-active-color),
+      $grip-color: var(--wr-resizable-grip-color),
+      $grip-active-color: var(--wr-resizable-grip-active-color),
+      $grip-radius: var(--wr-resizable-grip-radius)
+    );
   }
 
   &--start > &__handle,
   &--end > &__handle {
     inset-block: 0;
-    width: var(--wr-resizable-handle-size);
-    cursor: col-resize;
 
-    &::before {
-      inset-block: 0;
-      width: var(--wr-resizable-line-size);
-    }
+    @include theme.resize-handle-axis(
+      inline,
+      '.wr-resizable__grip',
+      var(--wr-resizable-handle-size),
+      var(--wr-resizable-line-size),
+      var(--wr-resizable-grip-length),
+      var(--wr-resizable-grip-thickness)
+    );
   }
 
   &--start > &__handle,
@@ -99,13 +66,15 @@
   &--top > &__handle,
   &--bottom > &__handle {
     inset-inline: 0;
-    height: var(--wr-resizable-handle-size);
-    cursor: row-resize;
 
-    &::before {
-      inset-inline: 0;
-      height: var(--wr-resizable-line-size);
-    }
+    @include theme.resize-handle-axis(
+      block,
+      '.wr-resizable__grip',
+      var(--wr-resizable-handle-size),
+      var(--wr-resizable-line-size),
+      var(--wr-resizable-grip-length),
+      var(--wr-resizable-grip-thickness)
+    );
   }
 
   &--top > &__handle,
@@ -120,35 +89,11 @@
     bottom: 0;
   }
 
-  &--start > &__handle > &__grip,
-  &--end > &__handle > &__grip {
-    width: var(--wr-resizable-grip-thickness);
-    height: var(--wr-resizable-grip-length);
-  }
-
-  &--top > &__handle > &__grip,
-  &--bottom > &__handle > &__grip {
-    width: var(--wr-resizable-grip-length);
-    height: var(--wr-resizable-grip-thickness);
-  }
-
   &--collapsed > &__handle {
     visibility: hidden;
   }
 
   &--disabled > &__handle {
     cursor: not-allowed;
-
-    &:hover {
-      background: transparent;
-
-      &::before {
-        background: var(--wr-resizable-line-color);
-      }
-    }
-  }
-
-  &--disabled > &__handle:hover > &__grip {
-    background: var(--wr-resizable-grip-color);
   }
 }

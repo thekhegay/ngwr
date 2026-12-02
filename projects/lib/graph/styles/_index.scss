@@ -34,6 +34,8 @@
   --wr-graph-card-padding: var(--wr-space-sm) var(--wr-space-md);
   --wr-graph-card-font-size: var(--wr-text-sm);
   --wr-graph-card-line-height: var(--wr-leading-tight);
+  // The lift under the pointer, drawn only with `selectable`, where a node is a button.
+  --wr-graph-node-hover-shadow: var(--wr-shadow-overlay);
   // Selection, drawn only with `selectable`: the ring on the selected node, the
   // colour of its edges, and how far everything unrelated steps back.
   --wr-graph-selected-ring-color: var(--wr-color-primary);
@@ -165,6 +167,11 @@
     height: 100%;
     cursor: pointer;
     border-radius: var(--wr-graph-select-radius);
+
+    // Not while focused: the focus ring's halo is a box-shadow too.
+    &:hover:not(:focus-visible) {
+      box-shadow: var(--wr-graph-node-hover-shadow);
+    }
   }
 
   // Drawn over the content as a border, so it shows on any template, leaves the
