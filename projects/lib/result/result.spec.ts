@@ -68,6 +68,36 @@ describe('WrResult', () => {
     }
   });
 
+  it('sets every status glyph in the same tinted circle', () => {
+    const disc = (): string | undefined => icon().querySelector('circle')?.outerHTML;
+    fixture.componentInstance.type.set('success');
+    fixture.detectChanges();
+    const shared = disc();
+
+    expect(shared).toContain('r="28"');
+    expect(shared).toContain('opacity="0.12"');
+    for (const type of ['warning', 'danger', 'info'] as const) {
+      fixture.componentInstance.type.set(type);
+      fixture.detectChanges();
+      expect(disc(), type).toBe(shared);
+    }
+  });
+
+  it('draws warning as an outline triangle, so its shape differs from info', () => {
+    const glyph = (): SVGPathElement => icon().querySelector<SVGPathElement>('path')!;
+    fixture.componentInstance.type.set('info');
+    fixture.detectChanges();
+    const info = glyph().getAttribute('d')!;
+    fixture.componentInstance.type.set('warning');
+    fixture.detectChanges();
+
+    expect(glyph().getAttribute('fill')).toBe('none');
+    expect(glyph().getAttribute('stroke')).toBe('currentColor');
+    // A closed three-point outline, then the mark inside it.
+    expect(glyph().getAttribute('d')).toMatch(/^M[\d. ]+L[\d. ]+L[\d. ]+Z M/);
+    expect(info).not.toContain('Z');
+  });
+
   it('keeps the illustration out of the accessible tree', () => {
     // It is decoration for the title, which carries the meaning.
     expect(icon().getAttribute('aria-hidden')).toBe('true');
