@@ -1,7 +1,17 @@
 import { NgComponentOutlet } from '@angular/common';
-import { Component, ElementRef, type Type, computed, effect, inject, input, signal, viewChild } from '@angular/core';
-
-import { WrInView } from 'ngwr/directives';
+import {
+  Component,
+  DestroyRef,
+  ElementRef,
+  afterNextRender,
+  type Type,
+  computed,
+  effect,
+  inject,
+  input,
+  signal,
+  viewChild,
+} from '@angular/core';
 
 import { PREVIEWS, PREVIEW_WIDTH } from '#core/constants/previews';
 
@@ -9,14 +19,13 @@ import { PREVIEWS, PREVIEW_WIDTH } from '#core/constants/previews';
  * A catalog card's live preview, in a box of fixed height.
  *
  * Empty in the prerendered page. In the browser it loads its preview when the
- * box enters the viewport and destroys it when the box leaves, so an effect
+ * box comes within half a viewport and destroys it when the box leaves that zone, so an effect
  * that loops never runs off screen. The preview is laid out at its natural
  * width and scaled down as a whole to fit the box, never cropped.
  */
 @Component({
   selector: 'ngwr-doc-preview',
   imports: [NgComponentOutlet],
-  hostDirectives: [WrInView],
   templateUrl: './doc-preview.html',
   styleUrl: './doc-preview.scss',
 })
@@ -34,9 +43,20 @@ export class DocPreviewComponent {
   protected readonly width = computed(() => PREVIEWS[this.route()]?.width ?? PREVIEW_WIDTH);
 
   constructor() {
-    inject(WrInView, { self: true }).wrInView.subscribe(inView => {
-      this.inView.set(inView);
-      if (inView && !this.type()) void this.load();
+    const destroyRef = inject(DestroyRef);
+
+    // Half a viewport above and below, so a preview is ready before its card
+    // scrolls in and is destroyed once the card is well out of sight.
+    afterNextRender(() => {
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          this.inView.set(entry.isIntersecting);
+          if (entry.isIntersecting && !this.type()) void this.load();
+        },
+        { rootMargin: '50% 0px' }
+      );
+      observer.observe(this.host);
+      destroyRef.onDestroy(() => observer.disconnect());
     });
 
     effect(onCleanup => {
