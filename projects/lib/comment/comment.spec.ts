@@ -6,6 +6,8 @@ import { TestBed } from '@angular/core/testing';
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
+import { COMPILE_TIMEOUT, compileSass } from '../spec-sass';
+
 import { WrComment } from './comment';
 import type { WrCommentSide, WrCommentVariant } from './types';
 
@@ -225,6 +227,56 @@ describe('WrComment', () => {
  * reads the rule out of the sheet and runs its selector against rendered
  * wrappers, the way `toolbar.spec.ts` does for a zone.
  */
+describe('the thread line of a level of replies', () => {
+  const css = compileSass(`@use 'comment/styles';`).replace(/\/\*[\s\S]*?\*\//g, '');
+  /** The declarations of the first rule whose selector is exactly `selector`. */
+  const rule = (selector: string, sheet = css): string => {
+    for (const [, list, decls] of sheet.matchAll(/(?:^|\n)\s*([^{}@]+)\{([^{}]*)\}/g)) {
+      if (list.trim() === selector) return decls;
+    }
+    return '';
+  };
+
+  it(
+    'is drawn by the replies group from its own hooks, at the inline start',
+    () => {
+      expect(rule('.wr-comment')).toMatch(/--wr-comment-thread-color:\s*var\(--wr-border-base\);/);
+      expect(rule('.wr-comment')).toMatch(/--wr-comment-thread-width:\s*1px;/);
+
+      const line = rule('.wr-comment__replies::before');
+      expect(line).toMatch(/inset-inline-start:\s*0;/);
+      expect(line).toMatch(/inset-block:\s*0;/);
+      expect(line).toMatch(
+        /border-inline-start:\s*var\(--wr-comment-thread-width\) solid var\(--wr-comment-thread-color\);/
+      );
+    },
+    COMPILE_TIMEOUT
+  );
+
+  it(
+    'takes no room, so the indent stays the indent hook',
+    () => {
+      expect(rule('.wr-comment__replies::before')).toMatch(/position:\s*absolute;/);
+      expect(rule('.wr-comment__replies')).toMatch(/padding-inline-start:\s*var\(--wr-comment-indent\);/);
+      expect(rule('.wr-comment__replies')).not.toMatch(/border/);
+    },
+    COMPILE_TIMEOUT
+  );
+
+  it(
+    'goes with an empty group, and with a level that sits flush',
+    () => {
+      expect(rule('.wr-comment__replies:empty')).toMatch(/display:\s*none;/);
+      expect(rule('.wr-comment__replies .wr-comment__replies .wr-comment__replies::before')).toMatch(
+        /content:\s*none;/
+      );
+      const phone = /@media \(max-width: 480px\)\s*\{([\s\S]*?\})\s*\}/.exec(css)![1];
+      expect(rule('.wr-comment__replies .wr-comment__replies::before', phone)).toMatch(/content:\s*none;/);
+    },
+    COMPILE_TIMEOUT
+  );
+});
+
 describe('which action wrappers the stylesheet spaces', () => {
   const scss = readFileSync(join(process.cwd(), 'projects/lib/comment/styles/_index.scss'), 'utf8');
   const rule = /^(:where\(\.wr-comment__actions > div[^{]*\)) \{([^}]*)\}/m.exec(scss);

@@ -144,6 +144,7 @@ export const UPDATED = {
   "reference/components/collapse": "16.10.0",
   "reference/components/color-picker": "16.5.0",
   "reference/components/command-palette": "15.0.0",
+  "reference/components/comment": "17.0.0",
   "reference/components/context-menu": "16.5.0",
   "reference/components/date-picker": "16.10.0",
   "reference/components/date-stamp": "16.9.0",
