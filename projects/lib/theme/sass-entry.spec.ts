@@ -337,6 +337,14 @@ describe('rebrand()', { timeout: COMPILE_TIMEOUT }, () => {
     expect(set.get('--wr-color-primary-contrast')).toBe('light-dark(#ffffff, #000000)');
   });
 
+  it('keeps the alpha of a translucent seed in every shade', () => {
+    const set = tokens('(primary: rgba(#3969e2, 0.5))');
+
+    for (const suffix of ['-dark', '-darker', '-light', '-lighter']) {
+      expect(set.get(`--wr-color-primary${suffix}`), suffix).toMatch(/^rgba\(.*, 0\.5\)$/);
+    }
+  });
+
   it('re-includes the composed tokens on the element it lands on', () => {
     expect(tokens('(primary: #be123c)').get('--wr-color-primary-ink')).toBe(
       'color-mix(in srgb, var(--wr-color-primary) 77%, var(--wr-color-gray-6))'

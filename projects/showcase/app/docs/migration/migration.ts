@@ -111,7 +111,7 @@ export default class MigrationPageComponent {
     {
       before: 'The five intent colours',
       after:
-        'New values, same token names: `success` is emerald, `warning` a deeper amber, `info` a sky blue apart from `primary`, and the shades step in OKLCH. `$base-colors` or `rebrand()` with the old values (`#008800`, `#ffba00`, `#dc3137`, `#3472d9`) pins the old bases.',
+        'New values, same token names: `success` is emerald, `warning` a deeper amber, `info` a sky blue apart from `primary`, and the shades step in OKLCH. `rebrand()` pins the old bases: the light map takes `#008800`, `#ffba00`, `#dc3137`, `#3472d9`, the dark map `#23863c`, `#ffcc33`, `#ca4949`, `#3472d9`.',
     },
   ];
 

@@ -240,7 +240,8 @@ $ink-mix-more: (
     #000000,
     $red: math.round(color.channel($rgb, 'red')),
     $green: math.round(color.channel($rgb, 'green')),
-    $blue: math.round(color.channel($rgb, 'blue'))
+    $blue: math.round(color.channel($rgb, 'blue')),
+    $alpha: color.channel($c, 'alpha')
   );
 }
 
