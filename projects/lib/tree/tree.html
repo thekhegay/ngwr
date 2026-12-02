@@ -160,8 +160,18 @@
                 (click)="onStickyClick(pin.entry, $event)"
               >
                 <span class="wr-tree__toggle">
-                  <svg width="10" height="10" viewBox="0 0 10 10">
-                    <path d="M3 1 L7 5 L3 9 Z" fill="currentColor" />
+                  <svg
+                    class="wr-icon__svg"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m9 6 6 6-6 6" />
                   </svg>
                 </span>
                 @if (isCascade()) {
@@ -262,8 +272,18 @@
               [attr.aria-label]="expandedSet().has(entry.node.id) ? resolvedCollapseLabel() : resolvedExpandLabel()"
               (click)="onToggleClick(entry.node, $event)"
             >
-              <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
-                <path d="M3 1 L7 5 L3 9 Z" fill="currentColor" />
+              <svg
+                class="wr-icon__svg"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" />
               </svg>
             </button>
           } @else {
