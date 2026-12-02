@@ -5,8 +5,10 @@ export interface DocPreview {
   /** Lazy, so the catalog ships no preview until its card is on screen. */
   readonly load: () => Promise<{ readonly default: Type<unknown> }>;
   /**
-   * The width the preview is laid out at in a card, in px, when it needs more
-   * than {@link PREVIEW_WIDTH}. The card scales the whole preview down to fit.
+   * The width the preview is laid out at in a card, in px, when {@link PREVIEW_WIDTH}
+   * does not suit it. A wider one is scaled down whole to fit. A preview that
+   * measures its own box declares one narrower than any card instead, because
+   * a scaled box reports a smaller size than the one it is laid out at.
    */
   readonly width?: number;
 }
@@ -85,7 +87,7 @@ export const PREVIEWS: Readonly<Record<string, DocPreview>> = {
   },
   '/reference/components/image-cropper': {
     load: () => import('../../reference/components/display/image-cropper/image-cropper.preview'),
-    width: 420,
+    width: 136,
   },
   '/reference/components/qrcode': { load: () => import('../../reference/components/display/qr/qr.preview') },
   '/reference/components/statistic': {
@@ -278,7 +280,7 @@ export const PREVIEWS: Readonly<Record<string, DocPreview>> = {
     width: 360,
   },
   '/animations/glow-border': { load: () => import('../../animations/interaction/glow-border/glow-border.preview') },
-  '/animations/marquee': { load: () => import('../../animations/interaction/marquee/marquee.preview'), width: 420 },
+  '/animations/marquee': { load: () => import('../../animations/interaction/marquee/marquee.preview'), width: 168 },
   '/animations/spotlight': { load: () => import('../../animations/interaction/spotlight/spotlight.preview') },
   '/animations/tilt': { load: () => import('../../animations/interaction/tilt/tilt.preview') },
   // Animations: text
