@@ -49,6 +49,16 @@ const demo = (selector: string): string => `:is(ngwr-doc-snippet, ngwr-doc-playg
  */
 const demoAny = (...selectors: readonly string[]): string => selectors.map(demo).join(', ');
 
+/**
+ * Scope a selector to the live overlay.
+ *
+ * A page that opens with its preview carries a static picture of the open panel,
+ * drawn from the library's own classes and earlier in the document than any
+ * overlay, so a bare `.wr-dialog-panel` matches the picture first: visible
+ * before a single step has run.
+ */
+const overlay = (selector: string): string => `.wr-overlay-container ${selector}`;
+
 export const STATES: readonly State[] = [
   // ── Overlays. Prerendered HTML does not contain them at all, so every pixel
   // below this comment is unmeasured by both other gates.
@@ -73,36 +83,37 @@ export const STATES: readonly State[] = [
     // Opening leaves focus on the trigger: ArrowDown walks in, so the sweep
     // still sees a focused row.
     steps: [{ click: demo('.wr-dropdown-trigger') }, { press: 'ArrowDown' }],
-    target: '.wr-dropdown-menu',
-    scope: '.wr-dropdown-menu',
+    target: overlay('.wr-dropdown-menu'),
+    scope: overlay('.wr-dropdown-menu'),
   },
   {
     id: 'dropdown/item-hover',
     route: `${REF}/dropdown`,
-    steps: [{ click: demo('.wr-dropdown-trigger') }, { hover: '.wr-dropdown-item' }],
-    target: '.wr-dropdown-item',
-    scope: '.wr-dropdown-menu',
+    steps: [{ click: demo('.wr-dropdown-trigger') }, { hover: overlay('.wr-dropdown-item') }],
+    target: overlay('.wr-dropdown-item'),
+    scope: overlay('.wr-dropdown-menu'),
   },
   {
     id: 'context-menu/open',
     route: `${REF}/context-menu`,
     steps: [{ rightClick: demo('.wr-context-menu-host') }, { press: 'ArrowDown' }],
-    target: '.wr-context-menu-item',
-    scope: '.wr-context-menu',
+    target: overlay('.wr-context-menu-item'),
+    scope: overlay('.wr-context-menu'),
     note: 'Opening moves no focus; ArrowDown anywhere on the page walks in at the first row.',
   },
   {
     id: 'context-menu/item-hover',
     route: `${REF}/context-menu`,
-    steps: [{ rightClick: demo('.wr-context-menu-host') }, { hover: '.wr-context-menu-item' }],
-    target: '.wr-context-menu-item',
-    scope: '.wr-context-menu',
+    steps: [{ rightClick: demo('.wr-context-menu-host') }, { hover: overlay('.wr-context-menu-item') }],
+    target: overlay('.wr-context-menu-item'),
+    scope: overlay('.wr-context-menu'),
   },
   {
     id: 'command-palette/active-option',
     route: `${REF}/command-palette`,
     steps: [{ click: demo('button:has-text("Open palette")') }],
-    target: '.wr-command-palette__option--active',
+    // Under the root, which the page's static picture of the panel does not have.
+    target: '.wr-command-palette .wr-command-palette__option--active',
     scope: '.wr-command-palette',
     note: 'The shortcut <kbd> here measured 4.17:1 in light — a translucent chip over the active row tint.',
   },
@@ -132,29 +143,29 @@ export const STATES: readonly State[] = [
     id: 'dialog/open',
     route: `${REF}/dialog`,
     steps: [{ click: demo('.wr-btn:has-text("Open confirm dialog")') }],
-    target: '.wr-dialog-panel',
-    scope: '.wr-dialog-panel',
+    target: overlay('.wr-dialog-panel'),
+    scope: overlay('.wr-dialog-panel'),
   },
   {
     id: 'drawer/open',
     route: `${REF}/drawer`,
     steps: [{ click: demo('.wr-btn:has-text("Open drawer")') }],
-    target: '.wr-drawer__panel',
-    scope: '.wr-drawer__panel',
+    target: overlay('.wr-drawer__panel'),
+    scope: overlay('.wr-drawer__panel'),
   },
   {
     id: 'popconfirm/open',
     route: `${REF}/popconfirm`,
     steps: [{ click: demo('.wr-popconfirm-trigger') }],
-    target: '.wr-popconfirm',
-    scope: '.wr-popconfirm',
+    target: overlay('.wr-popconfirm'),
+    scope: overlay('.wr-popconfirm'),
   },
   {
     id: 'toast/danger',
     route: `${REF}/toast`,
     steps: [{ click: demo('.wr-btn:has-text("Danger")') }, { wait: 200 }],
-    target: '.wr-toast',
-    scope: '.wr-toast',
+    target: overlay('.wr-toast'),
+    scope: overlay('.wr-toast'),
   },
   {
     id: 'lightbox/open',
@@ -268,8 +279,8 @@ export const STATES: readonly State[] = [
     // DEFAULT (a convention, overridable with `showMinimize`), and a state whose
     // DOM depends on where the sweep runs cannot have a baseline.
     steps: [{ click: demo('.wr-btn:has-text("macOS")') }, { wait: 300 }],
-    target: '.wr-window',
-    scope: '.wr-window',
+    target: overlay('.wr-window'),
+    scope: overlay('.wr-window'),
     note: 'macOS chrome: 28px buttons painting 16px traffic lights, so target-size passes since 15.1.0.',
   },
   {
@@ -318,15 +329,15 @@ export const STATES: readonly State[] = [
     // The other arm of the same template — different markup, different button
     // sizes — and nothing had ever measured it.
     steps: [{ click: demo('.wr-btn:has-text("Windows")') }, { wait: 300 }],
-    target: '.wr-window--os-windows .wr-window__chrome-action--minimize',
-    scope: '.wr-window--os-windows',
+    target: overlay('.wr-window--os-windows .wr-window__chrome-action--minimize'),
+    scope: overlay('.wr-window--os-windows'),
   },
   {
     id: 'popover/open',
     route: `${REF}/popover`,
     steps: [{ click: demo('.wr-popover-trigger') }],
-    target: '.wr-popover-overlay',
-    scope: '.wr-popover-overlay',
+    target: overlay('.wr-popover-overlay'),
+    scope: overlay('.wr-popover-overlay'),
   },
 
   // ── Selected / active states that a page at rest never shows, and the hover
@@ -535,7 +546,7 @@ export const STATES: readonly State[] = [
     steps: [
       { click: demo('.wr-btn:has-text("macOS")') },
       { wait: 400 },
-      { click: '.wr-window__chrome-action--minimize' },
+      { click: overlay('.wr-window__chrome-action--minimize') },
       { wait: 400 },
     ],
     target: '.wr-window-taskbar__tab',
@@ -669,8 +680,8 @@ export const STATES: readonly State[] = [
     route: `${REF}/drawer`,
     viewport: 'mobile',
     steps: [{ click: demo('.wr-btn:has-text("Open drawer")') }, { wait: 300 }],
-    target: '.wr-drawer__panel',
-    scope: '.wr-drawer__panel',
+    target: overlay('.wr-drawer__panel'),
+    scope: overlay('.wr-drawer__panel'),
   },
   {
     id: 'calendar-heatmap/mobile-scroller',
