@@ -3,12 +3,17 @@
 
 .wr-splitter {
   --wr-splitter-font-family: var(--wr-font-family-base);
-  --wr-splitter-divider-bg: var(--wr-border-base);
-  --wr-splitter-handle-border: var(--wr-border-base);
-  --wr-splitter-handle-radius: var(--wr-control-radius-sm);
+  --wr-splitter-divider-size: var(--wr-space-sm);
+  --wr-splitter-divider-bg: var(--wr-border-subtle);
   --wr-splitter-divider-hover-bg: var(--wr-color-primary);
-  --wr-splitter-handle-bg: var(--wr-color-surface);
-  --wr-splitter-handle-shadow: var(--wr-shadow-sm);
+  --wr-splitter-divider-hover-tint: var(--wr-color-primary-soft);
+  --wr-splitter-divider-line-size: 1px;
+  --wr-splitter-handle-bg: var(--wr-border-base);
+  --wr-splitter-handle-hover-bg: var(--wr-color-primary);
+  --wr-splitter-handle-length: 2rem;
+  --wr-splitter-handle-thickness: var(--wr-space-xs);
+  --wr-splitter-handle-radius: var(--wr-border-radius-pill);
+  --wr-splitter-handle-shadow: none;
 
   display: flex;
   width: 100%;
@@ -29,9 +34,9 @@
   &__pane {
     flex-grow: 0;
     // Shrinkable on purpose. The two panes are sized in percentages that add up
-    // to 100, and the 4px divider sits between them — with `flex-shrink: 0` the
-    // row came to 100% + 4px and both panes hung over the container's edge.
-    // Shrinking splits that 4px between them and keeps the ratio the drag set.
+    // to 100, and the divider sits between them: with `flex-shrink: 0` the row
+    // came to 100% plus the divider and both panes hung over the container's edge.
+    // Shrinking splits the divider between them and keeps the ratio the drag set.
     // Safe to shrink: `min-width: 0` plus `overflow: auto` means content never
     // props a pane open.
     flex-shrink: 1;
@@ -47,60 +52,46 @@
     }
   }
 
+  // The strip is in the flow between the panes, with the line down its middle.
   &__divider {
     flex: 0 0 auto;
     position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--wr-splitter-divider-bg);
-    outline: 0;
-    // Own the drag gesture — without this a coarse pointer can hand the
-    // divider drag to the browser as a pan and fire pointercancel mid-drag.
-    touch-action: none;
-    transition: background var(--wr-transition-base);
 
-    // Coarse pointers: expand the 4px gutter to a 44px tap area.
-    @include theme.touch-target($positioned: true);
-
-    &:hover,
-    &:focus-visible {
-      background: var(--wr-splitter-divider-hover-bg);
-    }
-
-    &:focus-visible {
-      @include theme.focus-ring;
-    }
+    @include theme.resize-handle(
+      $grip: '.wr-splitter__handle',
+      $hover-bg: var(--wr-splitter-divider-hover-tint),
+      $line-color: var(--wr-splitter-divider-bg),
+      $line-active-color: var(--wr-splitter-divider-hover-bg),
+      $grip-color: var(--wr-splitter-handle-bg),
+      $grip-active-color: var(--wr-splitter-handle-hover-bg),
+      $grip-radius: var(--wr-splitter-handle-radius)
+    );
   }
 
   &--horizontal &__divider {
-    width: 4px;
-    cursor: ew-resize;
+    @include theme.resize-handle-axis(
+      inline,
+      '.wr-splitter__handle',
+      var(--wr-splitter-divider-size),
+      var(--wr-splitter-divider-line-size),
+      var(--wr-splitter-handle-length),
+      var(--wr-splitter-handle-thickness)
+    );
   }
 
   &--vertical &__divider {
-    height: 4px;
-    cursor: ns-resize;
+    @include theme.resize-handle-axis(
+      block,
+      '.wr-splitter__handle',
+      var(--wr-splitter-divider-size),
+      var(--wr-splitter-divider-line-size),
+      var(--wr-splitter-handle-length),
+      var(--wr-splitter-handle-thickness)
+    );
   }
 
   &__handle {
-    background: var(--wr-splitter-handle-bg);
-    border: 1px solid var(--wr-splitter-handle-border);
     box-shadow: var(--wr-splitter-handle-shadow);
-    display: inline-block;
-    flex: 0 0 auto;
-  }
-
-  &--horizontal &__handle {
-    width: 0.875rem;
-    height: 2rem;
-    @include theme.smooth-br(var(--wr-splitter-handle-radius));
-  }
-
-  &--vertical &__handle {
-    width: 2rem;
-    height: 0.875rem;
-    @include theme.smooth-br(var(--wr-splitter-handle-radius));
   }
 
   &--collapsed &__divider {
@@ -109,9 +100,5 @@
 
   &--disabled &__divider {
     cursor: not-allowed;
-
-    &:hover {
-      background: var(--wr-splitter-divider-bg);
-    }
   }
 }

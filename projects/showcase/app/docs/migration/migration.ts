@@ -118,6 +118,19 @@ export default class MigrationPageComponent {
       before: '`--wr-chart-track`',
       after: 'From a 60% wash of `--wr-border-base` to `--wr-color-fill-strong`.',
     },
+    {
+      before: 'The splitter divider',
+      after:
+        'From a 4px bar under a bordered pill to the handle `wrResizable` draws: an 8px strip, a hairline and a grip. `--wr-splitter-divider-*` and `--wr-splitter-handle-*` size and colour it. `--wr-splitter-handle-border` is gone.',
+    },
+    {
+      before: 'A `selectable` graph node under the pointer',
+      after: 'Lifts to the shadow of a hoverable card. `--wr-graph-node-hover-shadow: none` keeps it flat.',
+    },
+    {
+      before: 'Graph arrowheads',
+      after: 'From 6px long to 8px.',
+    },
   ];
 
   /** The v16 renames, one row per entry point. */
