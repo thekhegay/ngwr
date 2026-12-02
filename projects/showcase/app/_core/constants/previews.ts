@@ -11,6 +11,8 @@ export interface DocPreview {
    * a scaled box reports a smaller size than the one it is laid out at.
    */
   readonly width?: number;
+  /** Takes the whole card box, with no padding and no scaling: an animated background. */
+  readonly fill?: boolean;
 }
 
 /** The layout width of a preview that declares none: about one card. */
@@ -258,26 +260,26 @@ export const PREVIEWS: Readonly<Record<string, DocPreview>> = {
   '/reference/components/toast': { load: () => import('../../reference/components/overlays/toast/toast.preview') },
   '/reference/components/window': { load: () => import('../../reference/components/overlays/window/window.preview') },
   // Animations: backgrounds
-  '/animations/aurora': { load: () => import('../../animations/backgrounds/aurora/aurora.preview'), width: 360 },
-  '/animations/dot-grid': { load: () => import('../../animations/backgrounds/dot-grid/dot-grid.preview'), width: 360 },
+  '/animations/aurora': { load: () => import('../../animations/backgrounds/aurora/aurora.preview'), fill: true },
+  '/animations/dot-grid': { load: () => import('../../animations/backgrounds/dot-grid/dot-grid.preview'), fill: true },
   '/animations/flow-lines': {
     load: () => import('../../animations/backgrounds/flow-lines/flow-lines.preview'),
-    width: 360,
+    fill: true,
   },
   '/animations/ripple-grid': {
     load: () => import('../../animations/backgrounds/ripple-grid/ripple-grid.preview'),
-    width: 360,
+    fill: true,
   },
   '/animations/thread-lines': {
     load: () => import('../../animations/backgrounds/thread-lines/thread-lines.preview'),
-    width: 360,
+    fill: true,
   },
   // Animations: interaction
   '/animations/click-sparks': { load: () => import('../../animations/interaction/click-sparks/click-sparks.preview') },
   '/animations/confetti': { load: () => import('../../animations/interaction/confetti/confetti.preview') },
   '/animations/fluid-cursor': {
     load: () => import('../../animations/interaction/fluid-cursor/fluid-cursor.preview'),
-    width: 360,
+    fill: true,
   },
   '/animations/glow-border': { load: () => import('../../animations/interaction/glow-border/glow-border.preview') },
   '/animations/marquee': { load: () => import('../../animations/interaction/marquee/marquee.preview'), width: 168 },

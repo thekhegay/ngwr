@@ -1,5 +1,5 @@
 @if (shown(); as type) {
-  <div #canvas class="canvas" [style.inline-size.px]="width()">
+  <div #canvas class="canvas" [class.canvas--fill]="fill()" [style.inline-size.px]="fill() ? null : width()">
     <ng-container *ngComponentOutlet="type" />
   </div>
 }

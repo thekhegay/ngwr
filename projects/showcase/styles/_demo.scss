@@ -228,8 +228,17 @@ ngwr-doc-overview {
     inline-size: min(100%, 26rem);
   }
 
-  // As wide as it is given: a table, a calendar, a backdrop.
+  // As wide as it is given: a table, a calendar.
   &--fill {
     inline-size: 100%;
+  }
+
+  // The whole card box: an animated background, which fills its positioned,
+  // isolated parent. Its entry in `PREVIEWS` says `fill`.
+  &--backdrop {
+    position: relative;
+    isolation: isolate;
+    inline-size: 100%;
+    block-size: 100%;
   }
 }

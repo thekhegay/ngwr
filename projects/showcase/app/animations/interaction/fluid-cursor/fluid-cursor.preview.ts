@@ -5,19 +5,11 @@ import { WrTypography } from 'ngwr/typography';
 
 @Component({
   selector: 'ngwr-fluid-cursor-preview',
-  host: { class: 'ngwr-preview ngwr-preview--fill' },
+  host: { class: 'ngwr-preview ngwr-preview--backdrop' },
   imports: [WrFluidCursor, WrTypography],
   template: `
-    <div class="ngwr-demo-arena ngwr-demo-arena--backdrop">
-      <wr-fluid-cursor />
-      <p wrTypography variant="h5">Move the pointer here.</p>
-      <p wrTypography variant="small" tone="muted">The ink swirls on after the pointer stops.</p>
-    </div>
-  `,
-  styles: `
-    .ngwr-demo-arena {
-      min-block-size: 11rem;
-    }
+    <wr-fluid-cursor />
+    <p wrTypography variant="h5">Ink under the pointer</p>
   `,
 })
 export default class FluidCursorPreview {}
