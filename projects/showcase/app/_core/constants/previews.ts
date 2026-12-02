@@ -30,6 +30,7 @@ export const PREVIEWS: Readonly<Record<string, DocPreview>> = {
   },
   '/reference/components/speed-dial': {
     load: () => import('../../reference/components/buttons/speed-dial/speed-dial.preview'),
+    width: 280,
   },
   // Data
   '/reference/components/pagination': {
@@ -245,20 +246,35 @@ export const PREVIEWS: Readonly<Record<string, DocPreview>> = {
   // Overlays
   '/reference/components/command-palette': {
     load: () => import('../../reference/components/overlays/command-palette/command-palette.preview'),
+    width: 440,
   },
   '/reference/components/context-menu': {
     load: () => import('../../reference/components/overlays/context-menu/context-menu.preview'),
   },
-  '/reference/components/dialog': { load: () => import('../../reference/components/overlays/dialog/dialog.preview') },
-  '/reference/components/drawer': { load: () => import('../../reference/components/overlays/drawer/drawer.preview') },
+  '/reference/components/dialog': {
+    load: () => import('../../reference/components/overlays/dialog/dialog.preview'),
+    width: 340,
+  },
+  '/reference/components/drawer': {
+    load: () => import('../../reference/components/overlays/drawer/drawer.preview'),
+    width: 500,
+  },
   '/reference/components/popconfirm': {
     load: () => import('../../reference/components/overlays/popconfirm/popconfirm.preview'),
+    width: 260,
   },
   '/reference/components/popover': {
     load: () => import('../../reference/components/overlays/popover/popover.preview'),
+    width: 280,
   },
-  '/reference/components/toast': { load: () => import('../../reference/components/overlays/toast/toast.preview') },
-  '/reference/components/window': { load: () => import('../../reference/components/overlays/window/window.preview') },
+  '/reference/components/toast': {
+    load: () => import('../../reference/components/overlays/toast/toast.preview'),
+    width: 360,
+  },
+  '/reference/components/window': {
+    load: () => import('../../reference/components/overlays/window/window.preview'),
+    width: 500,
+  },
   // Animations: backgrounds
   '/animations/aurora': { load: () => import('../../animations/backgrounds/aurora/aurora.preview'), fill: true },
   '/animations/dot-grid': { load: () => import('../../animations/backgrounds/dot-grid/dot-grid.preview'), fill: true },

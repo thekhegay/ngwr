@@ -173,11 +173,49 @@
       width: auto;
       height: 6rem;
     }
+
+    // Holds a library panel that paints its own box (a drawer).
+    &--bare {
+      overflow: visible;
+      background: none;
+      box-shadow: none;
+    }
+  }
+
+  // A library backdrop (`.wr-drawer-backdrop`) dimming what the panel covers.
+  &__backdrop {
+    position: absolute;
+    inset: 0;
+  }
+
+  // A library box that floats over the stage on its own (a window), which is
+  // fixed to the viewport when it is live.
+  &__float {
+    position: absolute;
+    inset: var(--wr-space-lg) var(--wr-space-xl);
   }
 
   &__body {
     padding: var(--wr-space-lg);
   }
+}
+
+// A picture of an open overlay, drawn in place from the library's own classes
+// and carrying `inert` and `aria-hidden="true"`: at rest, so no enter animation,
+// which the library declares at a higher specificity than a demo class has.
+.ngwr-demo-open {
+  max-inline-size: 100%;
+
+  &,
+  & * {
+    animation: none !important;
+  }
+}
+
+// The button that opens the live one. A page needs it and a catalog card, which
+// is inert, does not.
+ngwr-doc-preview .ngwr-demo-open-trigger {
+  display: none;
 }
 
 // The stage a component page opens with (`<ngwr-doc-overview>`): the page's

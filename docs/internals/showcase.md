@@ -25,20 +25,27 @@ one takes these steps, all under `projects/showcase/app/`:
 
 **The preview is one small component with two uses.** The catalog pages
 (`/reference/components`, `/animations`) draw it in the page's card, and a
-component page opens with it: `<ngwr-doc-overview><ngwr-x-preview
-/></ngwr-doc-overview>` as the first child of `<ngwr-doc-page>`, imported
-statically so it prerenders. It has an inline template, real ngwr components
-and real-looking data, and its host carries `ngwr-preview` (plus `--field`,
-`--panel`, `--fill`, `--stack` or `--backdrop`, see `styles/_demo.scss`). An
-animated background takes `--backdrop` and `fill: true` in its row, and covers
-the whole card box. A preview can render twice on one page and sits inert in a
-card, so: no static ids, no timers, no overlay opened on load. An overlay
-component shows its trigger. A card loads its preview from `PREVIEWS` when it
-scrolls into view and destroys it when it leaves, lays it out at the `width`
-the row declares and scales it down whole to fit. A catalog draws cards only
-when every link under it has a preview, and `previews.spec.ts` fails on a
-sidebar link with no row, or a row with no link. The generators skip
-`*.preview.ts`, so a preview never changes a page's Installation recipe.
+component page opens with it:
+`<ngwr-doc-overview><ngwr-x-preview /></ngwr-doc-overview>` as the first child
+of `<ngwr-doc-page>`, imported statically so it prerenders. It has an inline
+template, real ngwr components and real-looking data, and its host carries
+`ngwr-preview` (plus `--field`, `--panel`, `--fill`, `--stack` or `--backdrop`,
+see `styles/_demo.scss`). An animated background takes `--backdrop` and
+`fill: true` in its row, and covers the whole card box. A preview can render
+twice on one page and sits inert in a card, so: no static ids, no timers, no
+overlay opened on load. An overlay component shows its open panel as a picture,
+drawn in place: the real component where it renders in place, otherwise the
+library's own classes on static markup under `ngwr-demo-open`, with `inert` and
+`aria-hidden="true"` and no role, live region or heading. The trigger that
+opens the live one stays beside it, and takes `ngwr-demo-open-trigger` when a
+card can do without it. A selector in `scripts/lib/state-a11y/states.ts` that
+such a picture could match goes through `overlay()`. A card loads its preview
+from `PREVIEWS` when it scrolls into view and destroys it when it leaves, lays
+it out at the `width` the row declares and scales it down whole to fit. A
+catalog draws cards only when every link under it has a preview, and
+`previews.spec.ts` fails on a sidebar link with no row, or a row with no link.
+The generators skip `*.preview.ts`, so a preview never changes a page's
+Installation recipe.
 
 Author it with the doc-page components from
 `#core/components`: `<ngwr-doc-page>`,
