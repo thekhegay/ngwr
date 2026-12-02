@@ -18,7 +18,7 @@
         class="ngwr-demo-frame ngwr-demo-frame--clip"
         style="width: 100%; aspect-ratio: 16 / 9"
       >
-        @for (slide of slides; track $index) {
+        @for (slide of slides; track slide.title) {
           <wr-carousel-slide>
             <div
               [style.background]="slide.fill"
@@ -33,7 +33,7 @@
                 font-weight: 600;
               "
             >
-              Slide {{ $index + 1 }}
+              {{ slide.title }}
             </div>
           </wr-carousel-slide>
         }

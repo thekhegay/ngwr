@@ -43,8 +43,9 @@ export default class CardPage {
   <wr-card-header>
     <h3>Settings</h3>
   </wr-card-header>
-  <p>Body content.</p>
+  <p>Manage account preferences and notification rules.</p>
   <wr-card-footer>
+    <button wr-btn type="button">Cancel</button>
     <button wr-btn type="button" color="primary">Save</button>
   </wr-card-footer>
 </wr-card>`,
