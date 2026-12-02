@@ -18,8 +18,7 @@
     title="Views"
     description="`view` and `date` are two-way. To use your own toolbar, bind them and set `hideHeader`."
   >
-    <ngwr-doc-code [code]="snippets.basic" language="html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.basic">
       <wr-event-calendar style="width: 100%" [events]="events()" [(view)]="view" [(date)]="anchor" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -35,9 +34,12 @@
     title="Drag to move and resize"
     description="Set `editable`. The calendar never changes `events`: apply `eventChange` to your own state, or ignore it to cancel the drag."
   >
-    <ngwr-doc-code [code]="snippets.editable" language="html" />
-    <ngwr-doc-code [code]="snippets.apply" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'html', code: snippets.editable },
+        { label: 'TS', language: 'angular-ts', code: snippets.apply },
+      ]"
+    >
       <div style="display: flex; flex-direction: column; gap: 0.5rem; width: 100%">
         <wr-event-calendar
           editable
@@ -60,8 +62,7 @@
     title="The time grid"
     description="`dayStartHour` and `dayEndHour` trim the visible band. `slotMinutes` sets both the row height and the drag snap."
   >
-    <ngwr-doc-code [code]="snippets.time" language="html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.time">
       <wr-event-calendar
         style="width: 100%"
         [events]="events()"

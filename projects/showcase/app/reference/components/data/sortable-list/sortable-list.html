@@ -25,9 +25,12 @@
     title="Basic usage"
     description="Bind `[(items)]` and write one `<wr-sortable-item>` per item in your own loop. A row has no padding, border or background: style it yourself."
   >
-    <ngwr-doc-code [code]="snippets.basic" language="angular-html" />
-    <ngwr-doc-code [code]="snippets.basicStyles" language="scss" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.basic },
+        { label: 'SCSS', language: 'scss', code: snippets.basicStyles },
+      ]"
+    >
       <div class="ngwr-sortable-demo">
         <wr-sortable-list [(items)]="tasks" (reorder)="onReorder($event)">
           @for (task of tasks(); track task.id) {
@@ -48,8 +51,7 @@
     title="With a drag handle"
     description="Put `wrDragHandle` on one element in the row, and only that element starts a drag."
   >
-    <ngwr-doc-code [code]="snippets.handle" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.handle">
       <div class="ngwr-sortable-demo">
         <wr-sortable-list [(items)]="tasks">
           @for (task of tasks(); track task.id) {
@@ -70,9 +72,12 @@
     title="Connected lists"
     description="Lists with the same `group` exchange items, by drag and by keyboard. The list an item arrives in emits `move` once, and both lists write `[(items)]`. `canEnter` refuses an item, and an empty list still takes a drop."
   >
-    <ngwr-doc-code [code]="snippets.group" language="angular-html" />
-    <ngwr-doc-code [code]="snippets.groupTs" language="typescript" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.group },
+        { label: 'TS', language: 'typescript', code: snippets.groupTs },
+      ]"
+    >
       <div class="ngwr-sortable-board">
         @for (column of board; track column.id) {
           <section class="ngwr-sortable-board__column">

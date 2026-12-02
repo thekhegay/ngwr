@@ -245,8 +245,7 @@
     title="Header hints and truncated cells"
     description="`headerHint` on a column explains its header in a tooltip and in the names of its sort and filter controls. `truncate: 'tooltip'` keeps a cell on one line and shows the full text in a tooltip, only while the text is cut."
   >
-    <ngwr-doc-code [code]="snippets.hints" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.hints" language="angular-ts">
       <div style="width: 100%">
         <wr-table [columns]="hintColumns" [items]="hintRows" />
       </div>
@@ -269,8 +268,7 @@
     title="Fixed layout"
     description='`layout="fixed"` keeps every column at its `width` and wraps the text, so sorting or paging never moves a column.'
   >
-    <ngwr-doc-code [code]="snippets.layout" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.layout" language="angular-ts">
       <div style="width: 100%">
         <wr-table layout="fixed" [columns]="layoutColumns" [items]="layoutRows" />
       </div>
@@ -391,8 +389,7 @@
     title="Sticky header"
     description="`stickyHeader` scrolls the rows inside the table, under a header that stays put. `viewportHeight` caps the scroll area; the pager sits below it."
   >
-    <ngwr-doc-code [code]="snippets.sticky" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.sticky">
       <div style="width: 100%">
         <wr-table
           stickyHeader
@@ -422,8 +419,7 @@
     title="Virtual scroll"
     description="Set `virtualScroll` and `viewportHeight`; all rows share one height. The header sticks without `stickyHeader`."
   >
-    <ngwr-doc-code [code]="snippets.virtual" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.virtual">
       <div style="width: 100%">
         <wr-table
           virtualScroll
@@ -447,8 +443,7 @@
     title="Row selection"
     description="Set `rowSelection` to `'multiple'` or `'single'`, `rowKey` to a property or function, and bind `[(selection)]` to the selected keys."
   >
-    <ngwr-doc-code [code]="snippets.selection" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.selection">
       <div style="width: 100%">
         <wr-table
           rowSelection="multiple"
@@ -467,8 +462,7 @@
       <code>items</code>: checked when all of them are selected, mixed when some are. It replaces reaching into the
       table's protected members. In server mode the table holds one page, so the scope stays that page.
     </p>
-    <ngwr-doc-code [code]="snippets.selectAllScope" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.selectAllScope">
       <div style="width: 100%">
         <wr-table
           rowSelection="multiple"
@@ -497,8 +491,7 @@
     title="Bulk actions"
     description="A `wrTableSelectionBar` template puts a bar over the header while rows are selected: the count, a clear button and your actions."
   >
-    <ngwr-doc-code [code]="snippets.selectionBar" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.selectionBar">
       <div style="width: 100%">
         <wr-table
           rowSelection="multiple"
@@ -571,8 +564,7 @@
     title="Expandable rows"
     description="`<ng-template wrTableExpand let-row>` adds a detail panel per row. Set `rowKey` and bind `[(expanded)]`."
   >
-    <ngwr-doc-code [code]="snippets.expandable" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.expandable">
       <div style="width: 100%">
         <wr-table rowKey="email" [(expanded)]="expanded" [columns]="columns" [items]="visibleRows()">
           <ng-template wrTableExpand let-row>
@@ -589,8 +581,7 @@
     title="Summary row"
     description="A column's `summary` adds a footer row: `'sum'`, `'avg'`, `'count'`, `'min'`, `'max'`, or a function of the rows and a context."
   >
-    <ngwr-doc-code [code]="snippets.summary" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.summary" language="angular-ts">
       <div style="width: 100%">
         <wr-table [columns]="summaryColumns" [items]="summaryRows" />
       </div>
@@ -601,8 +592,7 @@
     title="Decimal summaries"
     description="A column of decimal strings is summed as digits through `wrDecimal`, with no float error, and the footer is a string: `'0.1'` and `'0.2'` give `'0.3'`. A number column keeps the engine's arithmetic. `avg` divides at the widest scale among the cells, never fewer than two places, half away from zero."
   >
-    <ngwr-doc-code [code]="snippets.decimalSummary" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.decimalSummary" language="angular-ts">
       <div style="width: 100%">
         <wr-table [columns]="decimalColumns" [items]="decimalRows" />
       </div>
@@ -613,8 +603,7 @@
     title="Row grouping"
     description="Set `groupBy` to a property or function; `[(collapsedGroups)]` holds the collapsed groups. Grouping runs after paging, so sort by the same key or set `pageSize` to 0."
   >
-    <ngwr-doc-code [code]="snippets.grouping" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.grouping">
       <div style="width: 100%">
         <wr-table groupBy="role" [(collapsedGroups)]="groupCollapsed" [columns]="columns" [items]="visibleRows()" />
       </div>
@@ -625,8 +614,7 @@
     title="Group subtotals"
     description="`groupSummary` adds a subtotal row under each group. A summary function's second argument says which row it computes: `scope` is `'group'` or `'total'`. Set `pageSize` to 0 with it, since the footer totals every row."
   >
-    <ngwr-doc-code [code]="snippets.groupSummary" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.groupSummary" language="angular-ts">
       <div style="width: 100%">
         <wr-table groupBy="region" groupSummary [columns]="salesColumns" [items]="salesRows" />
       </div>
@@ -637,8 +625,7 @@
     title="Custom group header"
     description="`<ng-template wrTableGroupHeader>` replaces the group label. It gets `value`, `count`, `collapsed`, `toggle()` and more."
   >
-    <ngwr-doc-code [code]="snippets.groupHeader" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.groupHeader">
       <div style="width: 100%">
         <wr-table groupBy="role" [columns]="columns" [items]="visibleRows()">
           <ng-template wrTableGroupHeader let-value let-count="count">
@@ -654,8 +641,7 @@
     title="CSV export"
     description="`exportCsv()` downloads the current `items`, so one page in server mode. `toCsv()` returns the text; `{ selectedOnly: true }` exports the selection."
   >
-    <ngwr-doc-code [code]="snippets.csv" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.csv">
       <div style="display: flex; width: 100%; flex-direction: column; gap: 0.75rem">
         <wr-table #csvTable [columns]="columns" [items]="visibleRows()" />
         <div>
@@ -669,8 +655,7 @@
     title="Pinned columns"
     description="`pin: 'left'` or `pin: 'right'` keeps a column in place while the rest scrolls sideways. Its edge casts a shadow only while columns are hidden behind it."
   >
-    <ngwr-doc-code [code]="snippets.pinned" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.pinned" language="angular-ts">
       <div style="width: 34rem; max-width: 100%">
         <wr-table [columns]="wideColumns" [items]="wideRows" />
       </div>
@@ -681,8 +666,7 @@
     title="Grouped headers"
     description="`group` puts neighbouring columns under one header cell. A reorder, a hidden column or a pinned edge splits or shrinks it."
   >
-    <ngwr-doc-code [code]="snippets.grouped" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.grouped" language="angular-ts">
       <div style="width: 100%">
         <wr-table [columns]="groupedColumns" [items]="groupedRows" />
       </div>
@@ -693,8 +677,7 @@
     title="Resizable columns"
     description="`resizable: true` adds a drag handle to the header; `width` sets the starting width in px."
   >
-    <ngwr-doc-code [code]="snippets.resizable" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.resizable" language="angular-ts">
       <div style="width: 100%">
         <wr-table [columns]="resizableColumns" [items]="visibleRows()" />
       </div>
@@ -705,8 +688,7 @@
     title="Reorderable columns"
     description="With `reorderable`, headers can be dragged; `[(columnOrder)]` holds the order. Pinned columns do not move. Escape cancels a drag."
   >
-    <ngwr-doc-code [code]="snippets.reorderable" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.reorderable">
       <div style="width: 100%">
         <wr-table reorderable [columns]="columns" [items]="visibleRows()" />
       </div>
@@ -717,8 +699,7 @@
     title="Hidden columns"
     description="`[(hiddenColumns)]` holds the keys of the columns that are not drawn. `columnChooser` adds a button that lists every column."
   >
-    <ngwr-doc-code [code]="snippets.hiddenColumns" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.hiddenColumns" language="angular-ts">
       <div style="width: 100%">
         <wr-table columnChooser [(hiddenColumns)]="hiddenColumns" [columns]="chooserColumns" [items]="wideRows" />
         <div style="margin-top: 0.75rem; font-size: 0.875rem; color: var(--wr-color-on-surface-muted)">
@@ -789,8 +770,7 @@
     title="Saved view"
     description="`(stateChange)` reports sort, filters, page, page size, column order and hidden columns in one object, once per action. `[state]` restores all of it."
   >
-    <ngwr-doc-code [code]="snippets.savedView" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.savedView" language="angular-ts">
       <div style="width: 100%">
         <div style="display: flex; gap: 0.5rem; margin-bottom: 0.75rem">
           <button wr-btn type="button" size="sm" color="primary" (click)="saveView()">Save view</button>
@@ -924,8 +904,7 @@
     title="Tree rows"
     description="Set `childrenKey` and `items` become the roots. `rowKey` and `[(expanded)]` work as for expandable rows; `treeColumn` picks the indented column."
   >
-    <ngwr-doc-code [code]="snippets.tree" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.tree">
       <div style="width: 100%">
         <wr-table
           rowKey="id"
