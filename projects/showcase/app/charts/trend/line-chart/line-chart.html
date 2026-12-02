@@ -9,8 +9,7 @@
     title="Multi-series"
     description="Each series takes the next colour of the chart palette and its own dash. Hover a line or a legend row to dim the other series."
   >
-    <ngwr-doc-code [code]="snippets.basic" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.basic">
       <wr-line-chart style="width: 100%" [series]="series" [xLabels]="xLabels" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -18,8 +17,7 @@
     title="Area"
     description="`showArea` fills under each line down to zero. The lines stay on top, so the dashes still tell the series apart."
   >
-    <ngwr-doc-code [code]="snippets.area" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.area">
       <wr-line-chart style="width: 100%" [series]="series" [xLabels]="xLabels" showArea />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -27,8 +25,7 @@
     title="Stacked"
     description="`stacked` draws each series on top of the ones before it, so the top line is the total. Negative values stack down from zero. The tooltip still shows each series' own value."
   >
-    <ngwr-doc-code [code]="snippets.stacked" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.stacked">
       <wr-line-chart style="width: 100%" [series]="channels" [xLabels]="xLabels" showArea stacked />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -36,8 +33,7 @@
     title="Grid and axis"
     description="The y axis is snapped to round numbers and drawn as gridlines with a scale beside it; the line at zero is stronger. `showGrid` and `showAxis` turn each off."
   >
-    <ngwr-doc-code [code]="snippets.grid" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.grid">
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption">Grid and axis (default), zero line</p>
@@ -66,8 +62,7 @@
     title="Legend position"
     description="`legendPosition` puts the legend at `bottom` (default), `top`, `start` or `end`, or leaves it out with `none`. A single series has no legend unless `showLegend` asks for one."
   >
-    <ngwr-doc-code [code]="snippets.legend" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.legend">
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption">
@@ -96,8 +91,7 @@
     title="Empty, loading and error"
     description="With no data the chart keeps its frame and says so. `loading` and `error` put their message in place of the lines. Each message has a `*Label` input over the `chart.*` catalog keys."
   >
-    <ngwr-doc-code [code]="snippets.states" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.states">
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption">No data</p>
@@ -128,8 +122,7 @@
     title="Long series"
     description="Past two points a pixel, each pixel column keeps its first, lowest, highest and last point: the same line on screen from a fraction of the path. Peaks survive; the tooltip and the table still read every point. `decimate` turns it off."
   >
-    <ngwr-doc-code [code]="snippets.decimate" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.decimate">
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption">4,000 points, decimated (default)</p>
@@ -148,8 +141,7 @@
     title="Tooltip"
     description='The tooltip is the chip every chart shares: the x label over a row per series. `[tooltip]="false"` also hides the crosshair and markers.'
   >
-    <ngwr-doc-code [code]="snippets.tooltip" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.tooltip">
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption">On (default)</p>
@@ -168,9 +160,12 @@
     title="Toggle series"
     description="`toggleableLegend` makes each legend row a button. A hidden series leaves the lines, the y axis and the tooltip."
   >
-    <ngwr-doc-code [code]="snippets.toggle" language="angular-html" />
-    <ngwr-doc-code [code]="snippets.toggleTs" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.toggle },
+        { label: 'TS', language: 'angular-ts', code: snippets.toggleTs },
+      ]"
+    >
       <wr-line-chart
         style="width: 100%"
         [series]="traffic"
@@ -184,9 +179,12 @@
     title="Number format"
     description="Numbers follow `LOCALE_ID`, with compact ticks. `valueFormat` replaces it on the axis and in the tooltip."
   >
-    <ngwr-doc-code [code]="snippets.format" language="angular-html" />
-    <ngwr-doc-code [code]="snippets.formatTs" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.format },
+        { label: 'TS', language: 'angular-ts', code: snippets.formatTs },
+      ]"
+    >
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption">Default</p>
@@ -205,8 +203,7 @@
     title="Data table"
     description="`dataTable` adds a table only screen readers reach: a row per x label, a column per series shown. Nothing changes on screen."
   >
-    <ngwr-doc-code [code]="snippets.dataTable" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.dataTable">
       <wr-line-chart style="width: 100%" [series]="series" [xLabels]="xLabels" ariaLabel="Weekly traffic" dataTable />
     </ngwr-doc-snippet>
   </ngwr-doc-section>

@@ -2,19 +2,13 @@ import { Component } from '@angular/core';
 
 import { WrGauge } from 'ngwr/charts/gauge';
 
-import {
-  DocApiComponent,
-  DocCodeComponent,
-  DocPageComponent,
-  DocSectionComponent,
-  DocSnippetComponent,
-} from '#core/components';
+import { DocApiComponent, DocPageComponent, DocSectionComponent, DocSnippetComponent } from '#core/components';
 import { API } from '#core/generated/api';
 
 @Component({
   selector: 'ngwr-gauge-page',
   templateUrl: './gauge.html',
-  imports: [WrGauge, DocPageComponent, DocSectionComponent, DocSnippetComponent, DocCodeComponent, DocApiComponent],
+  imports: [WrGauge, DocPageComponent, DocSectionComponent, DocSnippetComponent, DocApiComponent],
 })
 export default class GaugePageComponent {
   protected readonly snippets = {

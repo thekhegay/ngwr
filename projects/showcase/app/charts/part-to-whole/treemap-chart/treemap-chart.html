@@ -10,9 +10,12 @@
     title="Basic"
     description="Each top-level node takes the next colour of the chart palette, and everything inside it shares it. Tiles are solid, parted by a 1px line. A group without a value is the sum of its children. Hover a tile to dim the other groups."
   >
-    <ngwr-doc-code [code]="snippets.basic" language="angular-html" />
-    <ngwr-doc-code [code]="snippets.basicTs" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.basic },
+        { label: 'TS', language: 'angular-ts', code: snippets.basicTs },
+      ]"
+    >
       <wr-treemap-chart style="width: 100%" ariaLabel="Budget by department" [data]="budget" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -21,9 +24,12 @@
     title="Groups"
     description="Give a group a value above its children's sum and the rest of its rectangle stays empty: what the children do not account for."
   >
-    <ngwr-doc-code [code]="snippets.groups" language="angular-html" />
-    <ngwr-doc-code [code]="snippets.groupsTs" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.groups },
+        { label: 'TS', language: 'angular-ts', code: snippets.groupsTs },
+      ]"
+    >
       <wr-treemap-chart style="width: 100%" ariaLabel="Disk usage, GB" [data]="disk" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -32,8 +38,7 @@
     title="Labels"
     description="Names go inside the tiles with room for them, a group's in a strip along its top. A name is cut with an ellipsis only where about nine letters of it stay; a smaller tile writes nothing, and the tooltip names it. `showValues` and `showLabels` turn the text off."
   >
-    <ngwr-doc-code [code]="snippets.labels" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.labels">
       <div style="display: grid; gap: 2rem; width: 100%">
         <wr-treemap-chart ariaLabel="Repository by lines of code" [data]="repo" [height]="320" />
         <wr-treemap-chart ariaLabel="Repository by lines of code" [data]="repo" [showValues]="false" />
@@ -45,8 +50,7 @@
     title="Legend"
     description="`showLegend` keys the top-level nodes, each with its value: useful when small tiles carry no name. `legendPosition` puts it at `bottom` (default), `top`, `start` or `end`. Hover a row to dim the other groups."
   >
-    <ngwr-doc-code [code]="snippets.legend" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.legend">
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption">
@@ -74,8 +78,7 @@
     title="Empty, loading and error"
     description="With no area to draw the chart keeps its box and says so. `loading` and `error` put their message in place of the tiles. Each message has a `*Label` input over the `chart.*` catalog keys."
   >
-    <ngwr-doc-code [code]="snippets.states" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.states">
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption">No data</p>
@@ -101,9 +104,12 @@
     title="Number format"
     description="Values and shares follow `LOCALE_ID`. `valueFormat` writes every value: in the tiles, the tooltip and the data table. A value wider than its tile is left out of it, never cut. `percentFormat` writes the shares, and it takes a ratio, so 0.25 is a quarter."
   >
-    <ngwr-doc-code [code]="snippets.format" language="angular-html" />
-    <ngwr-doc-code [code]="snippets.formatTs" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.format },
+        { label: 'TS', language: 'angular-ts', code: snippets.formatTs },
+      ]"
+    >
       <wr-treemap-chart
         style="width: 100%"
         ariaLabel="Budget by department"
@@ -118,8 +124,7 @@
     title="Right to left"
     description="The layout starts at the inline-start edge, so on a right-to-left page the largest node sits at the top right."
   >
-    <ngwr-doc-code [code]="snippets.rtl" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.rtl">
       <div dir="rtl" style="width: 100%">
         <wr-treemap-chart ariaLabel="Budget by department" [data]="budget" />
       </div>
@@ -130,8 +135,7 @@
     title="Data table"
     description="`dataTable` adds a table only screen readers reach: a row per node, headed by its path, with its value and its share of the whole. Nothing changes on screen."
   >
-    <ngwr-doc-code [code]="snippets.dataTable" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.dataTable">
       <wr-treemap-chart
         style="width: 100%"
         ariaLabel="Budget by department"

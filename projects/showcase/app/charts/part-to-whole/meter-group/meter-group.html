@@ -9,8 +9,7 @@
     title="Disk usage"
     description="Each segment takes its share of the sum, or of `max` when set, in the next colour of the chart palette. A 1px line parts two segments. What the segments leave of `max` is empty track. Hover a segment or a legend row to dim the others."
   >
-    <ngwr-doc-code [code]="snippet" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippet">
       <wr-meter-group style="width: 100%" [segments]="quota" [max]="100" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -19,8 +18,7 @@
     title="Legend position"
     description='`legendPosition` puts the legend at `bottom` (default), `top`, `start` or `end`, or leaves it out with `none`. `showLegend="auto"` drops it for a single segment.'
   >
-    <ngwr-doc-code [code]="legendSnippet" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="legendSnippet">
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption">
@@ -42,8 +40,7 @@
     title="Empty, loading and error"
     description="With no segment the bar is an empty track and the message sits under it. `loading` and `error` empty the bar and put their message there. Each message has a `*Label` input over the `chart.*` catalog keys."
   >
-    <ngwr-doc-code [code]="statesSnippet" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="statesSnippet">
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption">No data</p>
@@ -73,9 +70,12 @@
     title="Toggle segments"
     description="`toggleableLegend` makes each legend row a button. With no `max`, the segments still shown share the bar."
   >
-    <ngwr-doc-code [code]="toggleSnippet" language="angular-html" />
-    <ngwr-doc-code [code]="toggleTsSnippet" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: toggleSnippet },
+        { label: 'TS', language: 'angular-ts', code: toggleTsSnippet },
+      ]"
+    >
       <wr-meter-group style="width: 100%" [segments]="diskUsage" toggleableLegend [(hiddenSegments)]="hiddenSegments" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -84,8 +84,7 @@
     title="Data table"
     description="`dataTable` adds a table only screen readers reach: a row per segment shown, with its value and its share of `max` or of the sum. Nothing changes on screen."
   >
-    <ngwr-doc-code [code]="dataTableSnippet" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="dataTableSnippet">
       <wr-meter-group
         style="width: 100%"
         [segments]="quota"

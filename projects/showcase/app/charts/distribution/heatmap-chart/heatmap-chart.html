@@ -10,9 +10,12 @@
     title="Basic"
     description="One array per row, one value per column. The scale runs from the lowest value to the highest, cut into five levels: the five steps of the chart theme's sequential scale, `--wr-chart-seq-1` to `-5`. The key under the matrix shows them."
   >
-    <ngwr-doc-code [code]="snippets.basic" language="angular-html" />
-    <ngwr-doc-code [code]="snippets.basicTs" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.basic },
+        { label: 'TS', language: 'angular-ts', code: snippets.basicTs },
+      ]"
+    >
       <wr-heatmap-chart
         style="width: 100%"
         [rows]="days"
@@ -27,8 +30,7 @@
     title="Values"
     description="`showValues` prints each value in its cell, in black or white, whichever reads better there. A value wider than its cell is left out, never cut."
   >
-    <ngwr-doc-code [code]="snippets.values" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.values">
       <wr-heatmap-chart
         style="width: 100%"
         [rows]="days"
@@ -44,9 +46,12 @@
     title="Scale"
     description="`min` and `max` hold the scale, so two charts read the same. `levels` sets how many shares it is cut into, from 2 to 10."
   >
-    <ngwr-doc-code [code]="snippets.scale" language="angular-html" />
-    <ngwr-doc-code [code]="snippets.scaleTs" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.scale },
+        { label: 'TS', language: 'angular-ts', code: snippets.scaleTs },
+      ]"
+    >
       <wr-heatmap-chart
         style="width: 100%"
         [rows]="teams"
@@ -66,9 +71,12 @@
     title="Missing values"
     description="A `null` cell is no data, not zero: it is hatched and outlined, and the legend keys it. `noDataLabel` names it."
   >
-    <ngwr-doc-code [code]="snippets.empty" language="angular-html" />
-    <ngwr-doc-code [code]="snippets.emptyTs" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.empty },
+        { label: 'TS', language: 'angular-ts', code: snippets.emptyTs },
+      ]"
+    >
       <wr-heatmap-chart
         style="width: 100%"
         [rows]="stores"
@@ -85,9 +93,12 @@
     title="Many columns"
     description="Names wider than their columns are thinned to every second, third or later one. A screen reader, the tooltip and the table still get every name."
   >
-    <ngwr-doc-code [code]="snippets.hours" language="angular-html" />
-    <ngwr-doc-code [code]="snippets.hoursTs" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.hours },
+        { label: 'TS', language: 'angular-ts', code: snippets.hoursTs },
+      ]"
+    >
       <wr-heatmap-chart
         style="width: 100%"
         [rows]="days"
@@ -102,8 +113,7 @@
     title="Colour"
     description="With no `color` the levels are the theme's sequential scale. `color` sets the highest level, and the lower ones are stepped from it toward the surface in the same shares."
   >
-    <ngwr-doc-code [code]="snippets.color" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.color">
       <wr-heatmap-chart
         style="width: 100%"
         [rows]="stores"
@@ -121,8 +131,7 @@
     title="Scale key"
     description="`legendPosition` puts the key at `bottom` (default), `top`, `start` or `end`, or leaves it out with `none`. `showLegend` turns it off too."
   >
-    <ngwr-doc-code [code]="snippets.legend" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.legend">
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption">
@@ -144,8 +153,7 @@
     title="Empty, loading and error"
     description="A matrix with no row or column keeps a box and says so. `loading` and `error` put their message in place of the cells, beside the names. Each message has a `*Label` input over the `chart.*` catalog keys."
   >
-    <ngwr-doc-code [code]="snippets.states" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.states">
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption">No data</p>
@@ -171,8 +179,7 @@
     title="Data table"
     description="`dataTable` adds a table only screen readers reach: a row per row, a column per column. Nothing changes on screen."
   >
-    <ngwr-doc-code [code]="snippets.dataTable" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.dataTable">
       <wr-heatmap-chart
         style="width: 100%"
         [rows]="days"

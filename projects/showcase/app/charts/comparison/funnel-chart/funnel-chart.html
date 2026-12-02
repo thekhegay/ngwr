@@ -10,8 +10,7 @@
     title="Basic"
     description="One centred bar per stage, as wide as its share of the largest, in the first colour of the chart palette. Between two bars, the share of the stage above; under each value, the share of the first. Hover a stage to dim the others."
   >
-    <ngwr-doc-code [code]="snippets.basic" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.basic">
       <wr-funnel-chart style="width: 100%" ariaLabel="Sign-up funnel" [stages]="signups" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -20,9 +19,12 @@
     title="Conversions"
     description="`conversion` picks what the drawing prints. The tooltip, each stage's accessible name and the data table keep both."
   >
-    <ngwr-doc-code [code]="snippets.conversion" language="angular-html" />
-    <ngwr-doc-code [code]="snippets.conversionTs" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.conversion },
+        { label: 'TS', language: 'angular-ts', code: snippets.conversionTs },
+      ]"
+    >
       <div style="display: flex; flex-direction: column; gap: 1rem; width: 100%">
         <wr-segmented
           aria-label="Conversions shown"
@@ -39,9 +41,12 @@
     title="Growth, gaps and zeros"
     description="Nothing is sorted or clamped. A stage larger than the one before is drawn wider, above 100%. A missing value draws no bar and no band. Zero is a hairline."
   >
-    <ngwr-doc-code [code]="snippets.honest" language="angular-html" />
-    <ngwr-doc-code [code]="snippets.honestTs" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.honest },
+        { label: 'TS', language: 'angular-ts', code: snippets.honestTs },
+      ]"
+    >
       <wr-funnel-chart style="width: 100%" ariaLabel="Email campaign" [stages]="campaign" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -50,8 +55,7 @@
     title="Shared scale"
     description="With no `max` the largest stage is the full width. Give two funnels the same `max` to compare them."
   >
-    <ngwr-doc-code [code]="snippets.scale" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.scale">
       <div style="display: flex; flex-direction: column; gap: 2rem; width: 100%">
         <wr-funnel-chart ariaLabel="Web" [stages]="web" [max]="9000" />
         <wr-funnel-chart ariaLabel="Mobile" [stages]="mobile" [max]="9000" />
@@ -63,9 +67,12 @@
     title="Number format"
     description="Values and conversions follow `LOCALE_ID`. `valueFormat` replaces the values; `percentFormat` the conversions, and it takes a ratio, so 0.25 is a quarter."
   >
-    <ngwr-doc-code [code]="snippets.format" language="angular-html" />
-    <ngwr-doc-code [code]="snippets.formatTs" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.format },
+        { label: 'TS', language: 'angular-ts', code: snippets.formatTs },
+      ]"
+    >
       <wr-funnel-chart
         style="width: 100%"
         ariaLabel="Orders by value"
@@ -80,8 +87,7 @@
     title="Empty, loading and error"
     description="With no stage the chart keeps a box and says so. `loading` and `error` put their message in place of the stages. Each message has a `*Label` input over the `chart.*` catalog keys."
   >
-    <ngwr-doc-code [code]="snippets.states" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.states">
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption">No data</p>
@@ -106,8 +112,7 @@
     title="Data table"
     description="`dataTable` adds a table only screen readers reach: a row per stage, with its value and both conversions. Nothing changes on screen."
   >
-    <ngwr-doc-code [code]="snippets.dataTable" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.dataTable">
       <wr-funnel-chart style="width: 100%" [stages]="signups" ariaLabel="Sign-up funnel" dataTable />
     </ngwr-doc-snippet>
   </ngwr-doc-section>

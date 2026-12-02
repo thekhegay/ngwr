@@ -10,8 +10,7 @@
     title="Basic"
     description="Neither axis is forced to include zero. Each fits its data and snaps to round numbers."
   >
-    <ngwr-doc-code [code]="snippets.basic" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.basic">
       <wr-scatter-chart style="width: 100%" xLabel="Price" yLabel="Rating" [series]="products" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -20,8 +19,7 @@
     title="Several series"
     description="Each series takes the next colour of the chart palette and the next marker shape, so the shape tells them apart too. Hover a marker or a legend row to dim the other series."
   >
-    <ngwr-doc-code [code]="snippets.series" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.series">
       <wr-scatter-chart style="width: 100%" xLabel="Weight, kg" yLabel="Battery, h" [series]="devices" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -30,9 +28,12 @@
     title="Bubbles"
     description="`size` is drawn as the marker's area: the largest at `maxRadius`, none under 4px. Bubbles are see-through, since they overlap. `label` names a point."
   >
-    <ngwr-doc-code [code]="snippets.bubbles" language="angular-html" />
-    <ngwr-doc-code [code]="snippets.bubblesTs" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.bubbles },
+        { label: 'TS', language: 'angular-ts', code: snippets.bubblesTs },
+      ]"
+    >
       <wr-scatter-chart
         style="width: 100%"
         xLabel="Visitors a day"
@@ -47,9 +48,12 @@
     title="Grid and axes"
     description="Gridlines run across the plot at the y ticks, the one at zero stronger. `showGrid` and `showAxis` turn the lines and the scales off, each on its own. `--wr-scatter-chart-grid-x-color` draws the lines at the x ticks too."
   >
-    <ngwr-doc-code [code]="snippets.grid" language="angular-html" />
-    <ngwr-doc-code [code]="snippets.gridScss" language="scss" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.grid },
+        { label: 'SCSS', language: 'scss', code: snippets.gridScss },
+      ]"
+    >
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption">Grid and axes (default)</p>
@@ -85,8 +89,7 @@
     title="Legend position"
     description="`legendPosition` puts the legend at `bottom` (default), `top`, `start` or `end`, or leaves it out with `none`. A single series has no legend unless `showLegend` asks for one."
   >
-    <ngwr-doc-code [code]="snippets.legend" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.legend">
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption">
@@ -108,8 +111,7 @@
     title="Empty, loading and error"
     description="With no point to draw the chart keeps its frame and says so. `loading` and `error` put their message in place of the points. Each message has a `*Label` input over the `chart.*` catalog keys."
   >
-    <ngwr-doc-code [code]="snippets.states" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.states">
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption">No data</p>
@@ -135,9 +137,12 @@
     title="Number format"
     description="Numbers follow `LOCALE_ID`. `valueFormat` replaces it, and its second argument says which number it writes: `'x'`, `'y'` or `'size'`."
   >
-    <ngwr-doc-code [code]="snippets.format" language="angular-html" />
-    <ngwr-doc-code [code]="snippets.formatTs" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.format },
+        { label: 'TS', language: 'angular-ts', code: snippets.formatTs },
+      ]"
+    >
       <wr-scatter-chart style="width: 100%" xLabel="Price" yLabel="Rating" [series]="products" [valueFormat]="format" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -146,9 +151,12 @@
     title="Toggle series"
     description="`toggleableLegend` makes each legend row a button. A hidden series leaves the points, both axes, the tooltip and the data table."
   >
-    <ngwr-doc-code [code]="snippets.toggle" language="angular-html" />
-    <ngwr-doc-code [code]="snippets.toggleTs" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.toggle },
+        { label: 'TS', language: 'angular-ts', code: snippets.toggleTs },
+      ]"
+    >
       <wr-scatter-chart
         style="width: 100%"
         xLabel="Weight, kg"
@@ -164,8 +172,7 @@
     title="Data table"
     description="`dataTable` renders every value as a table only screen readers reach: a group per series, a row per point. Nothing changes on screen."
   >
-    <ngwr-doc-code [code]="snippets.table" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.table">
       <wr-scatter-chart
         style="width: 100%"
         ariaLabel="Weight against battery life"
@@ -223,8 +230,7 @@
     title="Many points"
     description="The pointer finds its point through a grid over the drawing: one lookup a move at any count. Past 2,000 points shown each series is one path instead of an element per point; bubbles are then drawn series by series."
   >
-    <ngwr-doc-code [code]="snippets.many" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.many">
       <wr-scatter-chart style="width: 100%" xLabel="Latency, ms" yLabel="Payload, kB" [series]="requests" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
