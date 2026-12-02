@@ -10,7 +10,6 @@ import LayoutPreview from './layout.preview';
 import {
   DocApiComponent,
   type DocApiRow,
-  DocCodeComponent,
   DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
@@ -34,7 +33,6 @@ import {
     DocPageComponent,
     DocSectionComponent,
     DocSnippetComponent,
-    DocCodeComponent,
     DocApiComponent,
   ],
 })

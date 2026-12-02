@@ -8,9 +8,7 @@
   <ngwr-doc-overview><ngwr-drawer-preview /></ngwr-doc-overview>
 
   <ngwr-doc-section title="Basic usage" description="Bind `[(open)]`; `position` picks the edge.">
-    <ngwr-doc-code [code]="snippets.basic" language="angular-html" />
-
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.basic">
       <wr-segmented [options]="positionOptions" [(value)]="position" />
       <wr-btn color="primary" (click)="open.set(true)">Open drawer</wr-btn>
     </ngwr-doc-snippet>
@@ -33,9 +31,7 @@
     title="Without a backdrop"
     description="Since v15 a drawer with `hasBackdrop` off is non-modal: the page stays clickable, scrollable and reachable with Tab."
   >
-    <ngwr-doc-code [code]="snippets.nonModal" language="angular-html" />
-
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.nonModal">
       <wr-btn (click)="panelOpen.set(!panelOpen())">{{ panelOpen() ? 'Close panel' : 'Open panel' }}</wr-btn>
     </ngwr-doc-snippet>
 

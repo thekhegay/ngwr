@@ -8,8 +8,7 @@
   <ngwr-doc-overview><ngwr-stepper-preview /></ngwr-doc-overview>
 
   <ngwr-doc-section title="Basic" description="Bind `[(active)]` to the step index. A header click jumps to its step.">
-    <ngwr-doc-code [code]="snippets.basic" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.basic">
       <wr-stepper [(active)]="basic">
         <wr-step label="Account">
           <p>Tell us about your account.</p>
@@ -28,8 +27,7 @@
     title="Linear"
     description="With `linear`, steps past the last `completed` one are locked. Move with `next()` and `prev()`."
   >
-    <ngwr-doc-code [code]="snippets.linear" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.linear">
       <wr-stepper #linearStepper [(active)]="linear" linear>
         <wr-step label="One" [completed]="linear() > 0">
           <p>Step one — click Next to advance.</p>
@@ -52,8 +50,7 @@
     title="Status"
     description="`status` on a step flags a problem: an error or a warning glyph replaces the number. Navigation stays the same."
   >
-    <ngwr-doc-code [code]="snippets.status" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.status">
       <wr-stepper [(active)]="status">
         <wr-step label="Account">
           <p>Tell us about your account.</p>
@@ -72,8 +69,7 @@
   </ngwr-doc-section>
 
   <ngwr-doc-section title="Vertical">
-    <ngwr-doc-code [code]="snippets.vertical" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.vertical">
       <wr-stepper [(active)]="vertical" orientation="vertical">
         <wr-step label="Pick a plan">
           <p>Choose monthly or yearly.</p>

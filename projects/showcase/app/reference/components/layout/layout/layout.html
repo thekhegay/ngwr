@@ -8,8 +8,7 @@
   <ngwr-doc-overview><ngwr-layout-preview /></ngwr-doc-overview>
 
   <ngwr-doc-section title="Header / content / footer">
-    <ngwr-doc-code [code]="snippets.basic" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.basic">
       <wr-layout class="ngwr-demo-frame ngwr-demo-frame--outlined ngwr-demo-frame--clip" style="height: 14rem">
         <wr-layout-header>App bar</wr-layout-header>
         <wr-layout-content>Main content area</wr-layout-content>
@@ -22,8 +21,7 @@
     title="Collapsible sider"
     description="A `<wr-layout>` holding a `<wr-layout-sider>` becomes a row. Bind `[(collapsed)]` on the sider."
   >
-    <ngwr-doc-code [code]="snippets.withSider" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.withSider">
       <wr-layout class="ngwr-demo-frame ngwr-demo-frame--outlined ngwr-demo-frame--clip" style="height: 16rem">
         <wr-layout-header>
           <button type="button" wr-btn size="sm" outlined (click)="toggleSider()">
@@ -44,8 +42,7 @@
     title="Content padding"
     description="`wr-layout-content` pads itself with `--wr-layout-content-padding`, one length. Set the hook on the element instead of undoing the padding with negative margins. A `wr-page-header` with `bleed` reads it to reach the edges."
   >
-    <ngwr-doc-code [code]="snippets.padding" language="scss" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.padding" language="scss">
       <wr-layout class="ngwr-demo-frame ngwr-demo-frame--outlined ngwr-demo-frame--clip" style="height: 10rem">
         <wr-layout-header>App bar</wr-layout-header>
         <wr-layout-content style="--wr-layout-content-padding: var(--wr-space-md)">Main content area</wr-layout-content>

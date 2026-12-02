@@ -8,7 +8,6 @@ import StepperPreview from './stepper.preview';
 import {
   DocApiComponent,
   type DocApiRow,
-  DocCodeComponent,
   DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
@@ -27,7 +26,6 @@ import {
     DocPageComponent,
     DocSectionComponent,
     DocSnippetComponent,
-    DocCodeComponent,
     DocApiComponent,
   ],
 })

@@ -10,8 +10,7 @@
     title="Demo"
     description="Pass `links` in document order; set `offset` to the height of a sticky header."
   >
-    <ngwr-doc-code [code]="snippet" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippet">
       <div style="display: flex; gap: 2rem; min-width: 0">
         <div style="flex: 0 0 12rem; max-width: 45%; position: sticky; top: 5rem; align-self: flex-start">
           <wr-anchor [links]="links" [offset]="80" />
@@ -38,8 +37,7 @@
     title="Scroll container"
     description="For targets inside a pane with its own scroll, pass that element as `container`. A click scrolls the pane, not the page; `null` follows the window."
   >
-    <ngwr-doc-code [code]="containerSnippet" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="containerSnippet">
       <div style="display: flex; gap: 2rem; min-width: 0; width: 100%">
         <div style="flex: 0 0 10rem; max-width: 40%">
           <wr-anchor [links]="paneLinks" [container]="pane" />
