@@ -223,13 +223,12 @@
     title="Leading visuals and an explicit label"
     description="Put an avatar or icon in an `<ng-template wrOptionLeading>`, not straight into the option. Set `label` when the row shows more than the name."
   >
-    <ngwr-doc-code [code]="snippets.leading" language="angular-html" />
-    <ngwr-doc-code [code]="snippets.leadingTs" language="angular-ts" />
-    <p>
-      Over <code>[options]</code> with <code>[valueWith]</code>, <code>let-item="item"</code> is the item behind the id.
-    </p>
-    <ngwr-doc-code [code]="snippets.leadingItem" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.leading },
+        { label: 'TS', language: 'angular-ts', code: snippets.leadingTs },
+      ]"
+    >
       <div style="display: flex; flex-direction: column; gap: 0.75rem; width: 100%; max-width: 28rem">
         <wr-select placeholder="Assign to" ariaLabel="Assignee" [(value)]="assignee">
           @for (p of people; track p.id) {
@@ -302,15 +301,22 @@
         >
       </div>
     </ngwr-doc-snippet>
+    <p>
+      Over <code>[options]</code> with <code>[valueWith]</code>, <code>let-item="item"</code> is the item behind the id.
+    </p>
+    <ngwr-doc-code [code]="snippets.leadingItem" language="angular-html" />
   </ngwr-doc-section>
 
   <ngwr-doc-section
     title="Server-side search"
     description="Fetch on `(searchChange)`, pass the results to `[options]` and `[loading]`, and add `serverSearch` to turn off the local filter."
   >
-    <ngwr-doc-code [code]="snippets.serverSearch" language="angular-html" />
-    <ngwr-doc-code [code]="snippets.serverSearchTs" language="typescript" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.serverSearch },
+        { label: 'TS', language: 'typescript', code: snippets.serverSearchTs },
+      ]"
+    >
       <div style="display: flex; flex-direction: column; gap: 0.5rem; width: 100%; max-width: 28rem">
         <wr-select
           mode="search"
@@ -425,8 +431,7 @@
     title="Virtual scroll"
     description="Add `virtualScroll` for a long `[options]` array, with or without search. Projected `<wr-option>`s are not virtualized."
   >
-    <ngwr-doc-code [code]="snippets.virtual" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.virtual">
       <div style="display: flex; flex-direction: column; gap: 0.5rem; width: 100%; max-width: 28rem">
         <wr-select
           mode="search"
@@ -470,9 +475,12 @@
     title="Use it in a form"
     description="`[formField]`, `formControlName` and `[(ngModel)]` all bind `value`. See [Forms](/guides/forms)."
   >
-    <ngwr-doc-code [code]="snippets.forms" language="angular-html" />
-    <ngwr-doc-code [code]="snippets.formsTs" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.forms },
+        { label: 'TS', language: 'angular-ts', code: snippets.formsTs },
+      ]"
+    >
       <form
         [formGroup]="reactiveForm"
         (ngSubmit)="submitReactive()"

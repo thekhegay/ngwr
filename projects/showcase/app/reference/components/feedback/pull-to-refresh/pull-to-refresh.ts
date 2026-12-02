@@ -8,7 +8,6 @@ import PullToRefreshPreview from './pull-to-refresh.preview';
 import {
   DocApiComponent,
   type DocApiRow,
-  DocCodeComponent,
   DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
@@ -26,7 +25,6 @@ import {
     DocPageComponent,
     DocSectionComponent,
     DocSnippetComponent,
-    DocCodeComponent,
     DocApiComponent,
   ],
 })

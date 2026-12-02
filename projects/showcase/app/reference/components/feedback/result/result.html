@@ -7,8 +7,7 @@
   <ngwr-doc-overview><ngwr-result-preview /></ngwr-doc-overview>
 
   <ngwr-doc-section title="Types" description="`type` is `success`, `warning`, `danger`, `info` (default) or `empty`.">
-    <ngwr-doc-code [code]="types" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="types">
       <div class="result-grid">
         <wr-result type="success" title="Submitted" />
         <wr-result type="warning" title="Heads up" />
@@ -23,8 +22,7 @@
     title="With an action"
     description="Mark a projected button with `wrResultExtra` to offer the next step."
   >
-    <ngwr-doc-code [code]="snippet" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippet">
       <wr-result type="success" title="Submitted!" description="We'll be in touch.">
         <button type="button" wr-btn color="primary" wrResultExtra>Continue</button>
       </wr-result>
@@ -35,8 +33,7 @@
     title="Presets"
     description="`<wr-result-404>`, `<wr-result-403>` and `<wr-result-500>` take `title` and `description` to replace their text."
   >
-    <ngwr-doc-code [code]="presets" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="presets">
       <div class="result-grid">
         <wr-result-404 />
         <wr-result-403 />

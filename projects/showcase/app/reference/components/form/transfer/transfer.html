@@ -11,8 +11,7 @@
     title="Basic usage"
     description="`[items]` is the full set and `[(value)]` the values on the right; ticked rows move when you press an arrow."
   >
-    <ngwr-doc-code [code]="snippets.basic" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.basic">
       <div style="width: 100%">
         <wr-transfer [items]="permissions" [(value)]="granted" />
         <p style="margin: 0.75rem 0 0; font-size: 0.875rem; color: var(--wr-color-on-surface-muted)">
@@ -26,8 +25,7 @@
     title="Search and titles"
     description="`searchable` adds a filter to each list; `sourceTitle` and `targetTitle` name them."
   >
-    <ngwr-doc-code [code]="snippets.searchable" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.searchable">
       <div style="width: 100%">
         <wr-transfer
           searchable
@@ -44,8 +42,7 @@
     title="Sizes"
     description="`sm`, `md` (default) or `lg` scale the lists, the headings and the rows; `lg` also steps the checkboxes, the search and the buttons up. Since v16.3."
   >
-    <ngwr-doc-code [code]="snippets.sizes" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.sizes">
       <div style="display: flex; flex-direction: column; gap: 1.5rem; width: 100%">
         @for (s of sizes; track s) {
           <wr-transfer searchable [size]="s" [items]="permissions" [value]="['read']" />

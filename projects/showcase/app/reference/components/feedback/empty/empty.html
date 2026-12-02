@@ -7,8 +7,7 @@
   <ngwr-doc-overview><ngwr-empty-preview /></ngwr-doc-overview>
 
   <ngwr-doc-section title="Default">
-    <ngwr-doc-code [code]="snippets.basic" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.basic">
       <wr-empty />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -17,8 +16,7 @@
     title="With description and action"
     description="Project the text; put buttons in `wrEmptyActions`."
   >
-    <ngwr-doc-code [code]="snippets.custom" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.custom">
       <wr-empty iconName="search" title="No results">
         Try a different query or clear filters.
         <ng-container wrEmptyActions>
@@ -32,8 +30,7 @@
     title="Without the illustration"
     description='`[icon]="false"` hides the artwork, for a placeholder inside a card or a table.'
   >
-    <ngwr-doc-code [code]="snippets.noIcon" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.noIcon">
       <wr-empty [icon]="false" title="No results">Try a different query.</wr-empty>
     </ngwr-doc-snippet>
   </ngwr-doc-section>

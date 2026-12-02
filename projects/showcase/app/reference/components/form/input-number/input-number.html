@@ -8,8 +8,7 @@
   <ngwr-doc-overview><ngwr-input-number-preview /></ngwr-doc-overview>
 
   <ngwr-doc-section title="Basic" description="The value is `number | null`, formatted in Angular's `LOCALE_ID`.">
-    <ngwr-doc-code [code]="snippets.basic" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.basic">
       <wr-input-number ariaLabel="Quantity" [(value)]="basic" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -18,8 +17,7 @@
     title="Min / max / step"
     description="Edits stay inside `[min]` / `[max]`; arrows move one `step`, Shift + arrow ten."
   >
-    <ngwr-doc-code [code]="snippets.bounded" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.bounded">
       <wr-input-number ariaLabel="Percentage" [(value)]="bounded" [min]="0" [max]="100" [step]="5" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -28,15 +26,13 @@
     title="Prefix and decimals"
     description="`decimals` rounds the value and shows that many places on blur."
   >
-    <ngwr-doc-code [code]="snippets.price" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.price">
       <wr-input-number ariaLabel="Price" prefix="$" [(value)]="price" [decimals]="2" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
 
   <ngwr-doc-section title="Suffix and fractional step">
-    <ngwr-doc-code [code]="snippets.weight" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.weight">
       <wr-input-number ariaLabel="Weight" suffix="kg" [(value)]="weight" [decimals]="1" [step]="0.1" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -45,8 +41,7 @@
     title="Decimal mode"
     description="`mode=&quot;decimal&quot;` holds `value` as a string, exact to every digit: `0.2` stepped by `0.1` is `'0.3'`. It reads a decimal comma and pasted spaces, and `min`, `max`, `step` and `decimals` go through the same core."
   >
-    <ngwr-doc-code [code]="snippets.decimal" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.decimal" language="angular-ts">
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption">
@@ -101,8 +96,7 @@
   </ngwr-doc-section>
 
   <ngwr-doc-section title="Without steppers" description='`[showSteppers]="false"` hides the buttons.'>
-    <ngwr-doc-code [code]="snippets.noSteppers" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.noSteppers">
       <wr-input-number ariaLabel="Value" [(value)]="noSteppers" [showSteppers]="false" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -111,8 +105,7 @@
     title="Block"
     description="`block` fills the parent's width. Inside a `<wr-form-field>` it fills the field without it."
   >
-    <ngwr-doc-code [code]="snippets.block" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.block">
       <div style="width: 100%">
         <wr-input-number block ariaLabel="Full-width quantity" [(value)]="blockValue" />
       </div>
@@ -123,8 +116,7 @@
     title="Clear button and loading"
     description="`clearable` draws a clear button that sets the value to `null`. `loading` draws a spinner and marks the field `aria-busy`; the field stays editable."
   >
-    <ngwr-doc-code [code]="snippets.clearable" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.clearable">
       <wr-input-number clearable ariaLabel="Clearable quantity" [(value)]="clearableValue" />
       <wr-input-number loading ariaLabel="Checking stock" [(value)]="loadingValue" />
     </ngwr-doc-snippet>

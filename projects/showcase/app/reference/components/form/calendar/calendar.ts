@@ -10,7 +10,6 @@ import CalendarPreview from './calendar.preview';
 
 import {
   DocApiComponent,
-  DocCodeComponent,
   type DocCodeFile,
   DocOverviewComponent,
   DocPageComponent,
@@ -33,7 +32,6 @@ import { API } from '#core/generated/api';
     DocPageComponent,
     DocSectionComponent,
     DocSnippetComponent,
-    DocCodeComponent,
     DocApiComponent,
   ],
 })
