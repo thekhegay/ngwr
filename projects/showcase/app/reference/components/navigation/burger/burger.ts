@@ -7,7 +7,6 @@ import BurgerPreview from './burger.preview';
 
 import {
   DocApiComponent,
-  DocCodeComponent,
   DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
@@ -25,7 +24,6 @@ import { API } from '#core/generated/api';
     WrDrawer,
     DocPageComponent,
     DocSectionComponent,
-    DocCodeComponent,
     DocSnippetComponent,
     DocApiComponent,
   ],

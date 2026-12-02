@@ -11,9 +11,12 @@
     title="Basic"
     description="Put `wrResizable` on the element. It writes the element's own `width` in pixels and nothing else, so a panel lying over other content stays over it. `[(size)]` changes when the drag is released; `(resizing)` fires on every move."
   >
-    <ngwr-doc-code [code]="snippets.basic" language="angular-html" />
-    <ngwr-doc-code [code]="snippets.basicStyles" language="scss" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.basic },
+        { label: 'SCSS', language: 'scss', code: snippets.basicStyles },
+      ]"
+    >
       <div class="ngwr-demo-stage">
         <p class="ngwr-demo-stage__under">size: {{ width() ?? 'not set' }}, resizing: {{ live() ?? 'not yet' }}</p>
         <aside class="ngwr-demo-stage__panel" wrResizable [(size)]="width" (resizing)="live.set($event)">
@@ -27,8 +30,7 @@
     title="Limits"
     description="`minSize` and `maxSize` take pixels or a percentage of the parent's matching dimension. The default range is `0` to `100%`; `null` removes a limit."
   >
-    <ngwr-doc-code [code]="snippets.limits" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.limits">
       <div class="ngwr-demo-stage">
         <aside class="ngwr-demo-stage__panel" wrResizable [minSize]="160" maxSize="60%">
           <div class="ngwr-demo-stage__body">160px to 60%</div>
@@ -41,8 +43,7 @@
     title="Edges"
     description="`edge` is `end` by default. `start` and `end` resize the width and swap sides under RTL; `top` and `bottom` resize the height."
   >
-    <ngwr-doc-code [code]="snippets.edges" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.edges">
       <div class="ngwr-demo-stage">
         <footer
           class="ngwr-demo-stage__panel ngwr-demo-stage__panel--bottom"
@@ -61,8 +62,7 @@
     title="Saved size"
     description="`persistKey` saves the size through `WrStorage` when a resize ends and restores it on the next visit. Enter or a double click on the handle goes back to `defaultSize`, or to the size the element started with."
   >
-    <ngwr-doc-code [code]="snippets.persist" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.persist">
       <div class="ngwr-demo-stage">
         <aside class="ngwr-demo-stage__panel" wrResizable persistKey="docs-resizable" [defaultSize]="256">
           <div class="ngwr-demo-stage__body">Resize, then reload</div>
@@ -75,8 +75,7 @@
     title="Collapsed and disabled"
     description="`collapsed` shrinks the element to zero, hides the handle and keeps `size`, so the element comes back as it was. `disabled` keeps the size and stops the handle. Keep padding and borders on an inner element: the host's own would stay visible at zero."
   >
-    <ngwr-doc-code [code]="snippets.collapsed" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.collapsed">
       <div class="ngwr-demo-stage">
         <p class="ngwr-demo-stage__under">
           <wr-btn (click)="open.set(!open())">{{ open() ? 'Collapse' : 'Expand' }}</wr-btn>

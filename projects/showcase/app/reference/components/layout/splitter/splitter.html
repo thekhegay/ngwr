@@ -10,8 +10,7 @@
     title="Horizontal"
     description="Give the splitter a height; bind `[(position)]`, a percentage from 0 to 100."
   >
-    <ngwr-doc-code [code]="snippet" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippet">
       <wr-splitter
         [(position)]="horizontalPos"
         class="ngwr-demo-frame ngwr-demo-frame--outlined ngwr-demo-frame--clip"
@@ -27,8 +26,7 @@
     title="Vertical"
     description="`wrSplitterStart` is the top pane; `position` is measured from the top."
   >
-    <ngwr-doc-code [code]="verticalSnippet" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="verticalSnippet">
       <wr-splitter
         [(position)]="verticalPos"
         orientation="vertical"
@@ -45,8 +43,7 @@
     title="Collapsible"
     description="`collapsible` names the pane that shuts. Enter on the divider or a double-click toggles it; `[(collapsed)]` does the same from outside. The position comes back on reopen."
   >
-    <ngwr-doc-code [code]="collapsibleSnippet" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="collapsibleSnippet">
       <div style="display: flex; flex-direction: column; gap: 0.75rem; width: 100%">
         <div>
           <wr-btn size="sm" (click)="filesClosed.set(!filesClosed())">
