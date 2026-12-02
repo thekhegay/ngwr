@@ -4,12 +4,12 @@ import { WrTilt } from 'ngwr/animations/tilt';
 import { WrCard } from 'ngwr/card';
 import { WrTypography } from 'ngwr/typography';
 
-import { DocCodeComponent, DocPageComponent, DocSectionComponent, DocSnippetComponent } from '#core/components';
+import { DocPageComponent, DocSectionComponent, DocSnippetComponent } from '#core/components';
 
 @Component({
   selector: 'ngwr-tilt-page',
   templateUrl: './tilt.html',
-  imports: [WrTilt, WrCard, WrTypography, DocPageComponent, DocSectionComponent, DocSnippetComponent, DocCodeComponent],
+  imports: [WrTilt, WrCard, WrTypography, DocPageComponent, DocSectionComponent, DocSnippetComponent],
 })
 export default class TiltPageComponent {
   protected readonly tiles = [

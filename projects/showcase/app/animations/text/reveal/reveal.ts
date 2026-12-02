@@ -6,7 +6,6 @@ import { WrTypography } from 'ngwr/typography';
 
 import {
   DocApiComponent,
-  DocCodeComponent,
   DocPageComponent,
   DocReplayComponent,
   DocSectionComponent,
@@ -25,7 +24,6 @@ import { API } from '#core/generated/api';
     DocSectionComponent,
     DocSnippetComponent,
     DocReplayComponent,
-    DocCodeComponent,
     DocApiComponent,
   ],
 })

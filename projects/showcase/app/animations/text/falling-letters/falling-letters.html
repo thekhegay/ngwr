@@ -9,8 +9,7 @@
     title="Basic"
     description="Put `wrFallingLetters` on the element that holds the text. The floor and the walls are the content box of the host's parent, measured when the fall starts, so give the line a container with room under it. No physics engine: a letter's path is gravity plus a drift and a spin drawn from a fixed sequence by its index, so the same text falls the same way every time. Letters meet on the floor, a letter that lands fast hops once or twice, and the heap lies still for `rest` ms, 4000 unset, before springing back."
   >
-    <ngwr-doc-code [code]="snippets.basic" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.basic">
       <div class="ngwr-demo-arena">
         <p wrTypography variant="h3" wrFallingLetters>Click this line and watch it fall.</p>
       </div>
@@ -28,8 +27,7 @@
     title="Floor"
     description="`floor` is a selector for the element whose content box is the floor and the walls, found with `closest` from the host; unset, the host's parent. On a `display: contents` host that is the box around it. On a `wr-*` host write it as a binding, since a static attribute that is not one of the component's inputs fails `check:attrs`."
   >
-    <ngwr-doc-code [code]="snippets.floor" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.floor">
       <div class="ngwr-demo-arena">
         <div>
           <p wrTypography variant="h3" wrFallingLetters floor=".ngwr-demo-arena" rest="2000">

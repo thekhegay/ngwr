@@ -9,8 +9,7 @@
     title="Basic"
     description="Put `wrGlitch` on the element that holds the text and move the pointer over it. It plays only under the pointer, never on its own, and stops the moment the pointer leaves. While it plays, the stylesheet loops six held steps per `--wr-glitch-cycle`, 1.2 s unset: each step a different thin slice of each copy, pushed a few pixels to one side."
   >
-    <ngwr-doc-code [code]="snippets.basic" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.basic">
       <p wrTypography variant="h1" wrGlitch>Hover me</p>
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -19,8 +18,7 @@
     title="A descendant as the target"
     description="A selector as the directive's value points it at one descendant of the host instead, for a heading a library component draws: the 404 page of this site glitches the title of `<wr-result-404>` this way. The pointer is read on the target, not the host. The target is looked up once after the first render by its public BEM class; a selector that matches nothing turns the effect off."
   >
-    <ngwr-doc-code [code]="snippets.target" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.target">
       <div wrGlitch=".ngwr-glitch-demo__title">
         <p wrTypography variant="h2" class="ngwr-glitch-demo__title">Page not found</p>
         <p wrTypography variant="caption" tone="muted">Only the heading above glitches, and only under the pointer.</p>
@@ -32,8 +30,7 @@
     title="Keyboard focus"
     description="The pointer and focus are read on the target's closest focusable ancestor, which is what a keyboard reaches: in a button or a link, the text glitches while the control has focus as well as under the pointer, and stops when focus moves on."
   >
-    <ngwr-doc-code [code]="snippets.hover" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.hover">
       <button wr-btn outlined type="button"><span wrGlitch>Hover or focus me</span></button>
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -42,8 +39,7 @@
     title="Without a pointer"
     description="`active` plays the effect exactly as a pointer does, hover and focus still work on top. Turn it on in short bursts to make text glitch by itself, and keep each burst at one cycle or more with longer gaps, which keeps the flash budget below."
   >
-    <ngwr-doc-code [code]="snippets.active" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.active">
       <p wrTypography variant="h2" wrGlitch [active]="active()">Signal lost</p>
       <button wr-btn outlined type="button" (click)="active.set(!active())">
         {{ active() ? 'Stop' : 'Start' }}
@@ -55,8 +51,7 @@
     title="Paint"
     description="`--wr-glitch-cycle` is one pass of the six steps, 1.2 s unset; keep it at a second or more, which is what holds the flash budget below. `--wr-glitch-shift` is how far a slice and the text jump, in em, and `--wr-glitch-skew` how far the text leans. The two copies are theme inks at `--wr-glitch-strength` over transparent, primary and danger by default; `--wr-glitch-tint-a` and `--wr-glitch-tint-b` set them outright."
   >
-    <ngwr-doc-code [code]="snippets.styled" language="scss" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.styled" language="scss">
       <p
         wrTypography
         variant="h2"

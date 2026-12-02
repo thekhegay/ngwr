@@ -9,8 +9,7 @@
     title="Basic"
     description="Put `wrGlowBorder` on a positioned element; `wr-btn` is one. Two pseudo-elements carry one conic gradient turned by a registered angle: the arc itself, masked down to the ring, and a wider, blurred copy under the host, so only what spills past the edge shows. The host's own hover and focus states are untouched, and its focus ring paints above the arc."
   >
-    <ngwr-doc-code [code]="snippets.basic" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.basic">
       <div class="ngwr-demo-arena ngwr-demo-arena--backdrop" style="align-items: center; justify-content: center">
         <button wr-btn outlined size="lg" type="button" wrGlowBorder>Get started</button>
       </div>
@@ -28,8 +27,7 @@
     title="Stopping the arc"
     description="`active` stops the arc without removing the directive: the ring stays lit and still. The same still ring is what a reader with reduced motion sees, and what a hidden tab holds."
   >
-    <ngwr-doc-code [code]="snippets.active" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.active">
       <div
         class="ngwr-demo-arena ngwr-demo-arena--backdrop"
         style="align-items: center; justify-content: center; gap: 1.5rem"
@@ -44,8 +42,7 @@
     title="Colours"
     description="`--wr-glow-border-color` is the arc's centre, primary by default; `-warm` and `-cool`, the two edges, are mixed from it toward danger and success, so one hook recolours the whole arc. Set it to a theme role on the host or above it: an intent for a call to action, the muted ink for a quiet ring."
   >
-    <ngwr-doc-code [code]="snippets.colours" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.colours">
       <div
         class="ngwr-demo-arena ngwr-demo-arena--backdrop"
         style="flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.5rem"
@@ -74,8 +71,7 @@
     title="Ring, glow and period"
     description="`--wr-glow-border-width` is the ring, `--wr-glow-border-blur` and `-strength` the glow that spills past the edge, and `--wr-glow-border-period` one turn, 4.5 s unset."
   >
-    <ngwr-doc-code [code]="snippets.period" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.period">
       <div class="ngwr-demo-arena ngwr-demo-arena--backdrop" style="align-items: center; justify-content: center">
         <button
           wr-btn

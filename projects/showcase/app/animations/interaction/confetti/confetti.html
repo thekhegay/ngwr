@@ -9,8 +9,7 @@
     title="Usage"
     description="Inject `WrConfetti` and call `burst()` with the element the pieces should come from. The first burst makes one fixed, full-viewport canvas in `document.body`, `aria-hidden` and under no pointer, and starts one frame loop that draws on the CPU every frame while pieces move, and stops when none are left; a burst that comes while pieces are in the air joins the same canvas, and the canvas goes when the last piece has faded or dropped off the bottom. Each piece is a rectangle, every fifth a thin strip, turning on the screen plane while its drawn height follows a cosine, so it flips like paper."
   >
-    <ngwr-doc-code [code]="snippets.usage" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.usage" language="angular-ts">
       <button wr-btn size="lg" type="button" (click)="burst($event)">Celebrate</button>
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -19,8 +18,7 @@
     title="Options"
     description="`count` is how many pieces a burst has; `seed` fixes the layout, so the same seed gives the same burst. `from` may be a plain rect in client coordinates instead of an element: a rect as wide as the viewport and no height showers the whole page from its top edge."
   >
-    <ngwr-doc-code [code]="snippets.options" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.options" language="angular-ts">
       <button wr-btn outlined type="button" (click)="burst($event, 24)">A few</button>
       <button wr-btn outlined type="button" (click)="burst($event, 160)">A lot</button>
     </ngwr-doc-snippet>

@@ -9,8 +9,7 @@
     title="Basic"
     description="Put `wrSpotlight` on a positioned card; `wr-card` is one. The directive feeds two numbers and one state, and the stylesheet paints: two pseudo-elements, the light and the ring, cover the border box at `z-index: -1` inside the host's own stacking context, so they paint over the card's background and border and under everything the card holds, and take no pointer. The point is read once per animation frame however many moves came in, and the host is measured at enter and on scroll or resize, never per move."
   >
-    <ngwr-doc-code [code]="snippets.basic" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.basic">
       <div class="ngwr-link-grid" style="width: 100%">
         @for (tile of tiles; track tile.title) {
           <wr-card wrSpotlight>
@@ -26,8 +25,7 @@
     title="Colour, reach, strength and ring"
     description="`--wr-spotlight-color` is the light's colour, primary by default: a role, never a step. `--wr-spotlight-radius` and `-ring-radius` are how far the light and the brighter border reach, `-strength` and `-ring-strength` how much of the colour each carries, and `--wr-spotlight-edge` the host's border width, so the ring is exactly as thick as the line it brightens. Each card below changes one thing."
   >
-    <ngwr-doc-code [code]="snippets.colour" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.colour">
       <div class="ngwr-link-grid" style="width: 100%">
         <wr-card wrSpotlight style="--wr-spotlight-color: var(--wr-color-success)">
           <h3 wrTypography variant="h5">Colour</h3>

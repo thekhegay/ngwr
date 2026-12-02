@@ -9,9 +9,12 @@
     title="Basic"
     description="`items` are the links, each a title and a URL, rendered as plain anchors. The belt holds the list twice and one CSS animation slides it by exactly the measured width of one copy, so the frame the cycle ends on is the frame it began on and the seam never shows. The width is read once the row is laid out and again when its size changes, and the duration is that width over `speed`, so the row moves at the same px per second whatever is in it. `label` names the list."
   >
-    <ngwr-doc-code [code]="snippets.items" language="angular-ts" />
-    <ngwr-doc-code [code]="snippets.basic" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'TS', language: 'angular-ts', code: snippets.items },
+        { label: 'HTML', language: 'angular-html', code: snippets.basic },
+      ]"
+    >
       <wr-marquee [items]="items" label="Text effects" style="width: 100%" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -20,8 +23,7 @@
     title="Router links"
     description="The library never imports the router, so a routed app projects an `<ng-template let-item>` with its own anchor and a `routerLink` on it; the marquee renders it for each item in both copies. The anchor carries `wr-marquee__link`, the class the stylesheet dresses a link with."
   >
-    <ngwr-doc-code [code]="snippets.router" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.router">
       <wr-marquee [items]="items" label="Text effects" style="width: 100%">
         <ng-template let-item>
           <a class="wr-marquee__link" [routerLink]="item.url">{{ item.title }}</a>
@@ -34,8 +36,7 @@
     title="Icons in the items"
     description="An item is whatever the template draws: a `wr-icon` before the name makes a row of logos. The link lays its icon and its name out on one line, and the icon takes the link's colour, muted at rest and primary under the pointer. Here the icons are the brand marks this site registers with `provideWrIcons`."
   >
-    <ngwr-doc-code [code]="snippets.icons" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.icons">
       <wr-marquee [items]="logos" label="Built with" style="width: 100%">
         <ng-template let-item>
           <a class="wr-marquee__link" [href]="item.url"><wr-icon [name]="item.icon" />{{ item.title }}</a>
@@ -48,8 +49,7 @@
     title="Speed"
     description="`speed` is in px per second, 40 by default. Nothing but `translate` animates, declared paused and set running by one modifier, so a pause keeps the phase: the row picks up where it stopped."
   >
-    <ngwr-doc-code [code]="snippets.speed" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.speed">
       <wr-marquee [items]="items" label="Text effects" speed="90" style="width: 100%" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -58,12 +58,10 @@
     title="Pause button"
     description='`pausable` adds a pause button at the end of a row that moves; a still row has none. Without it the row stops under the pointer and while focus is in it, nothing more. The name comes from the i18n catalog (`marquee.pause`, `marquee.play`), so an app with `ngwr/i18n/de` hears "Pausieren"; `pauseLabel` and `playLabel` override it for one instance.'
   >
-    <ngwr-doc-code [code]="snippets.pausable" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.pausable">
       <wr-marquee [items]="items" label="Text effects" pausable style="width: 100%" />
     </ngwr-doc-snippet>
-    <ngwr-doc-code [code]="snippets.labels" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.labels">
       <wr-marquee
         [items]="items"
         label="Text effects"

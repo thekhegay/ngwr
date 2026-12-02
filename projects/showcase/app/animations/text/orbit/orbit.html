@@ -9,8 +9,7 @@
     title="Basic"
     description="Pass the label as `text`, separators included, ending on the separator that joins its end to its start: `Open source · MIT · ` closes the loop as `… MIT · OPEN SOURCE …`. The glyphs are spread evenly over the exact circumference, so the last is followed by the first with the same gap as any two inside. What is projected sits in the middle and does not turn."
   >
-    <ngwr-doc-code [code]="snippets.basic" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.basic">
       <wr-orbit text="Open source · MIT · Signals-first · ">
         <wr-icon name="ngwr" />
       </wr-orbit>
@@ -21,8 +20,7 @@
     title="Size and speed"
     description="`size` is the box in px; unset, `--wr-orbit-size` decides. `speed` is the turn at rest in degrees per second, 10 unset: negative turns the other way, zero sits still. `hoverSpeed` is the turn while a pointer is over the ring or focus is in it, 40 unset. A change of speed bends the motion rather than jumping it."
   >
-    <ngwr-doc-code [code]="snippets.size" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.size">
       <wr-orbit text="Scroll down · " size="160" speed="-20" hoverSpeed="-80" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>

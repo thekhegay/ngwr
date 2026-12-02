@@ -9,8 +9,7 @@
     title="Basic"
     description="`<wr-reveal>` is inline, so it sits inside your heading and takes its font. Pass the text as `text`: it is split into graphemes in the template, each piece carries its index, and the stylesheet turns that into a delay. When the last piece lands the pieces are swapped for the plain text, so the headline at rest is exactly the text it would have been."
   >
-    <ngwr-doc-code [code]="snippets.basic" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.basic">
       <ngwr-doc-replay>
         <ng-template>
           <p wrTypography variant="h2"><wr-reveal text="Components that bind straight to Signal Forms." /></p>
@@ -20,8 +19,7 @@
   </ngwr-doc-section>
 
   <ngwr-doc-section title="Words" description='`by="words"` rises one word at a time, 70 ms apart instead of 28.'>
-    <ngwr-doc-code [code]="snippets.words" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.words">
       <ngwr-doc-replay>
         <ng-template>
           <p wrTypography variant="h2"><wr-reveal text="One word at a time." by="words" /></p>
@@ -34,8 +32,7 @@
     title="Masked"
     description="`masked` clips each word at a padded line box, so a letter comes up from under the line instead of fading in where it stands. Descenders and accents at rest sit inside the padding."
   >
-    <ngwr-doc-code [code]="snippets.masked" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.masked">
       <ngwr-doc-replay>
         <ng-template>
           <p wrTypography variant="h2"><wr-reveal text="Up from under the line." masked /></p>
@@ -48,8 +45,7 @@
     title="One sequence from several runs"
     description="A headline with markup inside it is several runs. Give each run the count of pieces before it as `start`, and they play as one sequence. An inline element that is not text, a logo chip, joins the sequence as class `wr-reveal__item` with `--wr-reveal-i` set inline. A sequence longer than 1.2 s shrinks its gap; set the same `stagger` on every run so the gap is one gap."
   >
-    <ngwr-doc-code [code]="snippets.sequence" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.sequence">
       <ngwr-doc-replay>
         <ng-template>
           <p wrTypography variant="h2">
@@ -66,9 +62,12 @@
     title="On scroll"
     description='`trigger="view"` keeps the pieces visible and plays them the first time most of the host is in the viewport, for a heading further down the page. `load`, the default, plays from first paint. The offset, the duration and the easing are CSS variables.'
   >
-    <ngwr-doc-code [code]="snippets.view" language="angular-html" />
-    <ngwr-doc-code [code]="snippets.styled" language="scss" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.view },
+        { label: 'SCSS', language: 'scss', code: snippets.styled },
+      ]"
+    >
       <p wrTypography variant="h3"><wr-reveal text="Plays when it scrolls into view." trigger="view" /></p>
     </ngwr-doc-snippet>
   </ngwr-doc-section>
