@@ -5,15 +5,13 @@
   [labels]="['Directive']"
 >
   <ngwr-doc-section title="Inline code" description='Wrap inline tokens in `<code wrTypography variant="code">`.'>
-    <ngwr-doc-code [code]="snippets.inline" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.inline">
       <p wrTypography>Inject the theme service with <code wrTypography variant="code">inject(WrTheme)</code>.</p>
     </ngwr-doc-snippet>
   </ngwr-doc-section>
 
   <ngwr-doc-section title="Force monospace" description="`[mono]` sets any variant in the monospace font.">
-    <ngwr-doc-code [code]="snippets.mono" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.mono">
       <p wrTypography [mono]="true" style="max-width: 32rem">
         Forces monospace on any variant — useful for ids, paths, version tags.
       </p>
@@ -24,8 +22,7 @@
     title="Tabular digits"
     description="`numeric` gives every digit the same width, so amounts line up. It keeps the font, and works with `mono`."
   >
-    <ngwr-doc-code [code]="snippets.numeric" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.numeric">
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption">Default</p>
@@ -42,8 +39,7 @@
   </ngwr-doc-section>
 
   <ngwr-doc-section title="Tones in code" description="A tone works on inline code too.">
-    <ngwr-doc-code [code]="snippets.tones" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.tones">
       <div style="display: flex; flex-direction: column; gap: 0.25rem; align-items: flex-start">
         <code wrTypography variant="code" tone="primary">ROUTES.docs.installation.path</code>
         <code wrTypography variant="code" tone="success">200 OK</code>

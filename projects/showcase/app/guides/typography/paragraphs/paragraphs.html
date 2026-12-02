@@ -6,8 +6,7 @@
   [labels]="['Directive']"
 >
   <ngwr-doc-section title="Variants" description="`body` is the default when no variant is set.">
-    <ngwr-doc-code [code]="snippets.variants" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.variants">
       <div style="display: flex; flex-direction: column; gap: 0.75rem; max-width: 32rem">
         <p wrTypography variant="lead">Lead paragraph — calmer subhead under a headline.</p>
         <p wrTypography>Body copy in the default variant.</p>
@@ -19,8 +18,7 @@
   </ngwr-doc-section>
 
   <ngwr-doc-section title="Tones" description="Without a tone, a variant keeps its own colour.">
-    <ngwr-doc-code [code]="snippets.tones" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.tones">
       <div style="display: flex; flex-direction: column; gap: 0.25rem">
         <p wrTypography>Body, untoned</p>
         <p wrTypography tone="base">Base</p>
@@ -34,8 +32,7 @@
   </ngwr-doc-section>
 
   <ngwr-doc-section title="Alignment">
-    <ngwr-doc-code [code]="snippets.align" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.align">
       <div style="display: flex; flex-direction: column; gap: 0.5rem; width: 100%">
         <p wrTypography align="start">Start (default)</p>
         <p wrTypography align="center">Centered</p>
@@ -49,8 +46,7 @@
   </ngwr-doc-section>
 
   <ngwr-doc-section title="Truncation" description="One line, cut with an ellipsis at the container edge.">
-    <ngwr-doc-code [code]="snippets.truncate" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.truncate">
       <p wrTypography [truncate]="true" style="max-width: 18rem; display: inline-block">
         A long line that gets ellipsized when it overflows the container.
       </p>

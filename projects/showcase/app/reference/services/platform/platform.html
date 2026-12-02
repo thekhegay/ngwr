@@ -6,8 +6,7 @@
   [labels]="['Service']"
 >
   <ngwr-doc-section title="Usage">
-    <ngwr-doc-code [code]="snippets.usage" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.usage" language="angular-ts">
       <div style="font-family: var(--wr-font-family-base); font-size: 0.875rem; line-height: 1.5">
         <div>
           isBrowser: <strong>{{ isBrowser }}</strong>
@@ -27,8 +26,7 @@
     title="Page state"
     description="`pageVisible` follows `visibilitychange`, `online` follows `online` and `offline`. Both are `true` on the server. `onReturn()` fires when the page is visible again after a real absence: one minute hidden by default, so a tab flick fires nothing. It needs an injection context and stops with it. A network that comes back while the page stays visible is not a return: read `online` for that."
   >
-    <ngwr-doc-code [code]="snippets.pageState" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.pageState" language="angular-ts">
       <div style="font-family: var(--wr-font-family-base); font-size: 0.875rem; line-height: 1.5">
         <div>
           pageVisible: <strong>{{ pageVisible() }}</strong>
@@ -49,8 +47,7 @@
     title="WrHaptics"
     description="Vibration presets for touch devices; a no-op on the server, in iOS Safari and wherever `navigator.vibrate` is missing."
   >
-    <ngwr-doc-code [code]="snippets.haptics" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.haptics" language="angular-ts">
       <div style="display: flex; flex-direction: column; gap: 0.75rem">
         <div style="display: flex; flex-wrap: wrap; gap: 0.5rem">
           <wr-btn size="sm" (click)="haptics.impact('light')">Impact light</wr-btn>

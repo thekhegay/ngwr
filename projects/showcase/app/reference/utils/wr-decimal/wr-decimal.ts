@@ -6,7 +6,6 @@ import { wrDecimalAdd } from 'ngwr/utils';
 import {
   DocApiComponent,
   type DocApiRow,
-  DocCodeComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSeeAlsoComponent,
@@ -20,7 +19,6 @@ import {
   imports: [
     DocPageComponent,
     DocSectionComponent,
-    DocCodeComponent,
     DocSnippetComponent,
     DocApiComponent,
     DocSeeAlsoComponent,

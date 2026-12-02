@@ -6,8 +6,7 @@
   [labels]="['Service']"
 >
   <ngwr-doc-section title="Usage" description="Pass `container` to scroll an element instead of the window.">
-    <ngwr-doc-code [code]="snippets.usage" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.usage" language="angular-ts">
       <div style="display: flex; flex-direction: column; gap: 0.75rem; width: 100%">
         <div style="display: flex; gap: 0.5rem; flex-wrap: wrap">
           <button wr-btn size="sm" outlined type="button" (click)="scrollToSection('one')">Section one</button>
@@ -32,8 +31,7 @@
     title="Follow the end"
     description="`wrScrollFollow` on a scrolling box keeps it at its end while rows are added or grow. Scrolling up stops it, scrolling back to the end resumes it."
   >
-    <ngwr-doc-code [code]="snippets.follow" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.follow">
       <div style="display: flex; flex-direction: column; gap: 0.75rem; width: 100%">
         <div style="display: flex; gap: 0.5rem; flex-wrap: wrap">
           <button wr-btn size="sm" outlined type="button" (click)="loadOlder()">Load older</button>

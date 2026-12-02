@@ -5,7 +5,6 @@ import { wrPoll } from 'ngwr/platform';
 import {
   DocApiComponent,
   type DocApiRow,
-  DocCodeComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSeeAlsoComponent,
@@ -16,14 +15,7 @@ import {
 @Component({
   selector: 'ngwr-utl-wr-poll-page',
   templateUrl: './wr-poll.html',
-  imports: [
-    DocPageComponent,
-    DocSectionComponent,
-    DocCodeComponent,
-    DocSnippetComponent,
-    DocApiComponent,
-    DocSeeAlsoComponent,
-  ],
+  imports: [DocPageComponent, DocSectionComponent, DocSnippetComponent, DocApiComponent, DocSeeAlsoComponent],
 })
 export default class WrPollPage {
   private count = 0;

@@ -9,8 +9,7 @@
     title="Named keys"
     description="Six presets that follow the app locale. With no argument, `shortDate`."
   >
-    <ngwr-doc-code [code]="snippets.named" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.named">
       <!-- Keep the <tbody>: without it hydration fails (NG0501). -->
       <div class="ngwr-table">
         <table>
@@ -33,8 +32,7 @@
     title="Seconds and hour cycle"
     description="`time` and `shortDateTime` take a `12h` or `24h` suffix to pin the clock, then `Seconds` to add seconds. New in v15."
   >
-    <ngwr-doc-code [code]="snippets.clock" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.clock">
       <!-- Keep the <tbody>: without it hydration fails (NG0501). -->
       <div class="ngwr-table">
         <table>
@@ -57,8 +55,7 @@
     title="Token strings"
     description="Tokens: `yyyy yy y MMMM MMM MM M dd d HH H hh h mm ss a`, plus 'quoted' text. `y` is the full year, as in `DatePipe`'s `d MMM y`. There is no weekday token."
   >
-    <ngwr-doc-code [code]="snippets.tokens" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.tokens">
       <div>
         {{ now() | wrDate: 'dd.MM.yyyy' }} · {{ now() | wrDate: 'd MMMM yyyy' }} · {{ now() | wrDate: 'HH:mm:ss' }}
       </div>

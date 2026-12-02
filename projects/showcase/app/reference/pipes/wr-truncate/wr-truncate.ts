@@ -5,7 +5,6 @@ import { WrTruncate } from 'ngwr/pipes';
 import {
   DocApiComponent,
   type DocApiRow,
-  DocCodeComponent,
   type DocControl,
   DocPageComponent,
   DocPlaygroundComponent,
@@ -21,7 +20,6 @@ import {
     DocPageComponent,
     DocSectionComponent,
     DocSnippetComponent,
-    DocCodeComponent,
     DocApiComponent,
     DocPlaygroundComponent,
   ],

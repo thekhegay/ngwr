@@ -2,12 +2,12 @@ import { Component } from '@angular/core';
 
 import { WrTypography } from 'ngwr/typography';
 
-import { DocCodeComponent, DocPageComponent, DocSectionComponent, DocSnippetComponent } from '#core/components';
+import { DocPageComponent, DocSectionComponent, DocSnippetComponent } from '#core/components';
 
 @Component({
   selector: 'ngwr-typo-lists-page',
   templateUrl: './lists.html',
-  imports: [WrTypography, DocPageComponent, DocSectionComponent, DocSnippetComponent, DocCodeComponent],
+  imports: [WrTypography, DocPageComponent, DocSectionComponent, DocSnippetComponent],
 })
 export default class TypographyListsPage {
   protected readonly snippets = {

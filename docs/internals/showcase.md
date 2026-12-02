@@ -43,6 +43,15 @@ Author it with the doc-page components from
 `<ngwr-doc-section>`, `<ngwr-doc-code>` (code blocks), `<ngwr-doc-snippet>` (live
 demo), and `<ngwr-doc-api>` (API table). A component isn't done without it.
 
+**A demo's code goes through its snippet, never in a separate block.** The demo
+comes first and its source sits folded under it, behind "Show code":
+`<ngwr-doc-snippet [code]="snippets.basic">` for one block (add `language` when
+it is not template markup), or `[files]` with `HTML`, `TS` and `SCSS` tabs when
+the demo has a TS or SCSS half. A snippet of template markup gets a derived TS
+tab, so a page that has a real TS half passes both as `[files]`. An open
+`<ngwr-doc-code>` is for code with no demo: installation, app config, a second
+usage. A demo with no source on the page takes no `code` attribute at all.
+
 **The Installation section is rendered by the SHELL, from the page's own
 imports.** `pnpm gen:install` writes `#core/generated/install.ts` — route →
 `{ path, symbols, styled }` — and `<ngwr-doc-page>` draws the section from it as

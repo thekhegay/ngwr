@@ -5,7 +5,6 @@ import { WrInView } from 'ngwr/directives';
 import {
   DocApiComponent,
   type DocApiRow,
-  DocCodeComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSeeAlsoComponent,
@@ -16,15 +15,7 @@ import {
 @Component({
   selector: 'ngwr-in-view-page',
   templateUrl: './in-view.html',
-  imports: [
-    WrInView,
-    DocPageComponent,
-    DocSectionComponent,
-    DocSnippetComponent,
-    DocCodeComponent,
-    DocApiComponent,
-    DocSeeAlsoComponent,
-  ],
+  imports: [WrInView, DocPageComponent, DocSectionComponent, DocSnippetComponent, DocApiComponent, DocSeeAlsoComponent],
 })
 export default class InViewPage {
   protected readonly seen = signal(false);

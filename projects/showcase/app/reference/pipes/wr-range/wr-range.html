@@ -5,8 +5,7 @@
   [labels]="['Pipe']"
 >
   <ngwr-doc-section title="Usage">
-    <ngwr-doc-code [code]="snippets.usage" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.usage">
       <ul>
         @for (i of 5 | wrRange; track i) {
           <li>Item {{ i + 1 }}</li>

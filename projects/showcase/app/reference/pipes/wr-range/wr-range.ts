@@ -5,7 +5,6 @@ import { WrRange } from 'ngwr/pipes';
 import {
   DocApiComponent,
   type DocApiRow,
-  DocCodeComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -14,7 +13,7 @@ import {
 @Component({
   selector: 'ngwr-pipe-wr-range-page',
   templateUrl: './wr-range.html',
-  imports: [WrRange, DocPageComponent, DocSectionComponent, DocSnippetComponent, DocCodeComponent, DocApiComponent],
+  imports: [WrRange, DocPageComponent, DocSectionComponent, DocSnippetComponent, DocApiComponent],
 })
 export default class RangePipePageComponent {
   protected readonly snippets = {
