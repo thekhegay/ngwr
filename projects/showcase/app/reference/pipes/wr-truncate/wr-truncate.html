@@ -5,15 +5,13 @@
   [labels]="['Pipe']"
 >
   <ngwr-doc-section title="Basic usage" description="A shorter string passes through unchanged.">
-    <ngwr-doc-code [code]="snippets.basic" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.basic">
       <div>{{ longText() | wrTruncate: 24 }}</div>
     </ngwr-doc-snippet>
   </ngwr-doc-section>
 
   <ngwr-doc-section title="Custom ellipsis" description="The third argument replaces `…` and is added after the cut.">
-    <ngwr-doc-code [code]="snippets.ellipsis" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.ellipsis">
       <div>{{ longText() | wrTruncate: 24 : ' [more]' }}</div>
     </ngwr-doc-snippet>
   </ngwr-doc-section>

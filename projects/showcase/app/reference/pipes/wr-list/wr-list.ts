@@ -5,7 +5,6 @@ import { WrList, type WrListType, wrFormatList } from 'ngwr/pipes';
 import {
   DocApiComponent,
   type DocApiRow,
-  DocCodeComponent,
   type DocCodeFile,
   type DocControl,
   DocPageComponent,
@@ -30,7 +29,6 @@ const LOCALES: readonly (readonly [locale: string, names: readonly string[]])[] 
     DocPageComponent,
     DocSectionComponent,
     DocSnippetComponent,
-    DocCodeComponent,
     DocApiComponent,
     DocPlaygroundComponent,
   ],

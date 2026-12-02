@@ -6,22 +6,19 @@
   [labels]="['Pipe']"
 >
   <ngwr-doc-section title="Decimal" description="The default: grouped digits.">
-    <ngwr-doc-code [code]="snippets.decimal" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.decimal">
       <div>{{ 1234.5 | wrNumber }} · {{ 9876543.21 | wrNumber }}</div>
     </ngwr-doc-snippet>
   </ngwr-doc-section>
 
   <ngwr-doc-section title="Percent" description="`'percent'` multiplies by 100.">
-    <ngwr-doc-code [code]="snippets.percent" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.percent">
       <div>{{ 0.875 | wrNumber: 'percent' }} · {{ 0.041 | wrNumber: 'percent' }}</div>
     </ngwr-doc-snippet>
   </ngwr-doc-section>
 
   <ngwr-doc-section title="Currency" description="`'currency'` takes the ISO 4217 code as the next argument.">
-    <ngwr-doc-code [code]="snippets.currency" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.currency">
       <div>
         {{ 19.99 | wrNumber: 'currency' : 'USD' }} · {{ 19.99 | wrNumber: 'currency' : 'EUR' }} ·
         {{ 250000 | wrNumber: 'currency' : 'UZS' }}
@@ -30,8 +27,7 @@
   </ngwr-doc-section>
 
   <ngwr-doc-section title="Custom options" description="Pass any `Intl.NumberFormatOptions` object.">
-    <ngwr-doc-code [code]="snippets.options" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.options">
       <div>{{ 19.9 | wrNumber: { minimumFractionDigits: 2 } }} · {{ 1234567 | wrNumber: { notation: 'compact' } }}</div>
     </ngwr-doc-snippet>
   </ngwr-doc-section>

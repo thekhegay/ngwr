@@ -3,7 +3,6 @@ import { Component } from '@angular/core';
 import { WrTypography } from 'ngwr/typography';
 
 import {
-  DocCodeComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSeeAlsoComponent,
@@ -14,14 +13,7 @@ import {
 @Component({
   selector: 'ngwr-typography-text-page',
   templateUrl: './paragraphs.html',
-  imports: [
-    WrTypography,
-    DocPageComponent,
-    DocSectionComponent,
-    DocSnippetComponent,
-    DocCodeComponent,
-    DocSeeAlsoComponent,
-  ],
+  imports: [WrTypography, DocPageComponent, DocSectionComponent, DocSnippetComponent, DocSeeAlsoComponent],
 })
 export default class TypographyTextPage {
   protected readonly snippets = {

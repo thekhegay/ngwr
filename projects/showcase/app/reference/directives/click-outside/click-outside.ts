@@ -5,7 +5,6 @@ import { WrClickOutside } from 'ngwr/directives';
 import {
   DocApiComponent,
   type DocApiRow,
-  DocCodeComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -14,14 +13,7 @@ import {
 @Component({
   selector: 'ngwr-click-outside-page',
   templateUrl: './click-outside.html',
-  imports: [
-    WrClickOutside,
-    DocPageComponent,
-    DocSectionComponent,
-    DocSnippetComponent,
-    DocCodeComponent,
-    DocApiComponent,
-  ],
+  imports: [WrClickOutside, DocPageComponent, DocSectionComponent, DocSnippetComponent, DocApiComponent],
 })
 export default class ClickOutsidePage {
   protected readonly outside = signal(0);

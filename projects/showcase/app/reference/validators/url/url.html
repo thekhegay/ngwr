@@ -5,7 +5,7 @@
   [labels]="['Validator']"
 >
   <ngwr-doc-section title="Live demo — any scheme">
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet>
       <div style="display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-start; min-width: 18rem">
         <input wrInput [formControl]="any" placeholder="https://ngwr.dev" />
         <code>errors: {{ any.errors | json }}</code>
@@ -14,7 +14,7 @@
   </ngwr-doc-section>
 
   <ngwr-doc-section title="Live demo — HTTPS only">
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet>
       <div style="display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-start; min-width: 18rem">
         <input wrInput [formControl]="httpsOnly" placeholder="https://ngwr.dev" />
         <code>errors: {{ httpsOnly.errors | json }}</code>

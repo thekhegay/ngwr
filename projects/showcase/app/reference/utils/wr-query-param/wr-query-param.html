@@ -21,8 +21,7 @@
     title="Usage"
     description="`set` and `update` work as on any signal. The signal takes the value at once, and one navigation per task carries every write made in it. Needs an injection context. Lives in `ngwr/utils/router`, since `@angular/router` is an optional peer."
   >
-    <ngwr-doc-code [code]="snippet" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippet" language="angular-ts">
       <div style="display: flex; flex-direction: column; gap: 0.75rem; align-items: flex-start">
         <input wrInput type="search" placeholder="Search" [value]="q()" (input)="search($event)" />
         <wr-pagination [total]="120" [(page)]="page" />

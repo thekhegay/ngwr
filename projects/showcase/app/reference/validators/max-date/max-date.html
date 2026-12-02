@@ -5,7 +5,7 @@
   [labels]="['Validator']"
 >
   <ngwr-doc-section title="Live demo" [description]="`Maximum is ${max}. Later dates fail.`">
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet>
       <div style="display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-start; min-width: 18rem">
         <wr-date-picker [formControl]="control" />
         <code>errors: {{ control.errors | json }}</code>

@@ -6,7 +6,7 @@
   [labels]="['Pipe']"
 >
   <ngwr-doc-section title="Live demo" description="Drag the count: English has two forms, Russian three.">
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet>
       <div style="display: flex; flex-direction: column; gap: 0.75rem; min-width: 18rem">
         <wr-slider [min]="0" [max]="25" [value]="count()" (valueChange)="setCount($event)" />
         <code>{{ count() | wrPlural: en }}</code>
