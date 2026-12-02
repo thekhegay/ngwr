@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2446 hook(s) across 120 page(s). A property is here only when the
+ * 2448 hook(s) across 120 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 80 declaration(s) are one component setting
@@ -1186,6 +1186,8 @@ export const CSS_VARS = {
       { name: "--wr-comment-line-height", default: "var(--wr-text-sm-leading)", scope: ".wr-comment" },
       { name: "--wr-comment-replies-gap", default: "var(--wr-space-lg)", scope: ".wr-comment" },
       { name: "--wr-comment-replies-margin-top", default: "var(--wr-space-lg)", scope: ".wr-comment" },
+      { name: "--wr-comment-thread-color", default: "var(--wr-border-base)", scope: ".wr-comment" },
+      { name: "--wr-comment-thread-width", default: "1px", scope: ".wr-comment" },
       { name: "--wr-comment-time-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-comment" },
       { name: "--wr-comment-time-font-size", default: "var(--wr-text-xs)", scope: ".wr-comment" },
     ],

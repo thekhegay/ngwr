@@ -271,6 +271,18 @@ describe('WrTree sticky parents', () => {
     expect(pinned()).toEqual(['Group 0', 'Sub 0']);
   });
 
+  it('draws the pinned arrow as the row draws its own', async () => {
+    await mount();
+    scrollTo(900);
+
+    const pinArrow = pins()[0].querySelector('.wr-tree__toggle svg')!;
+    scrollTo(0);
+    const rowArrow = el().querySelector('.wr-tree__row button.wr-tree__toggle svg')!;
+    expect(pinArrow.getAttribute('fill')).toBe('none');
+    expect(pinArrow.getAttribute('stroke')).toBe('currentColor');
+    expect(pinArrow.innerHTML).toBe(rowArrow.innerHTML);
+  });
+
   it('caps the stack at a third of the viewport', async () => {
     await mount();
     scrollTo(300);

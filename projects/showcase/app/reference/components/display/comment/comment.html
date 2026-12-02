@@ -1,6 +1,7 @@
 <ngwr-doc-page
   title="Comment"
   since="15.5.0"
+  updated="17.0.0"
   description="A discussion row with replies, a chat bubble, and a composer that sends on Enter."
   [keywords]="['comment', 'chat', 'composer', 'wr-comment', 'wr-comment-composer', 'bubble', 'thread']"
 >
@@ -12,26 +13,26 @@
     <ngwr-doc-snippet code="">
       <div style="width: 100%; display: grid; gap: var(--wr-space-lg)">
         <wr-comment author="Ann Lee" time="2 hours ago" datetime="2026-11-05T07:40:00Z">
-          <wr-avatar size="2.5rem" alt="">AL</wr-avatar>
+          <wr-avatar size="2.5rem" shape="circle" alt="">AL</wr-avatar>
           Looks good. One question on the empty state below: does it fall back to the placeholder, or stay blank?
           <div wrCommentActions>
-            <button wr-btn type="button" size="sm" outlined>Reply</button>
-            <button wr-btn type="button" size="sm" outlined>Like</button>
+            <button wr-btn type="button" size="sm" ghost>Reply</button>
+            <button wr-btn type="button" size="sm" ghost>Like</button>
           </div>
           <wr-comment author="Bob Ray" time="an hour ago" datetime="2026-11-05T08:40:00Z">
-            <wr-avatar size="2rem" alt="">BR</wr-avatar>
+            <wr-avatar size="2rem" shape="circle" alt="">BR</wr-avatar>
             It falls back to the placeholder, same as the input.
             <div wrCommentActions>
-              <button wr-btn type="button" size="sm" outlined>Reply</button>
+              <button wr-btn type="button" size="sm" ghost>Reply</button>
             </div>
             <wr-comment author="Ann Lee" time="40 minutes ago" datetime="2026-11-05T09:00:00Z">
-              <wr-avatar size="2rem" alt="">AL</wr-avatar>
+              <wr-avatar size="2rem" shape="circle" alt="">AL</wr-avatar>
               Then this is fine, thanks.
             </wr-comment>
           </wr-comment>
         </wr-comment>
         <wr-comment author="Cy Park" time="yesterday" datetime="2026-11-04">
-          <wr-avatar size="2.5rem" alt="">CP</wr-avatar>
+          <wr-avatar size="2.5rem" shape="circle" alt="">CP</wr-avatar>
           Approving.
           https://github.com/thekhegay/ngwr/pull/1234/files#diff-a-very-long-anchor-that-wraps-rather-than-overflowing
         </wr-comment>

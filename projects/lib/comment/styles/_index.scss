@@ -27,6 +27,9 @@
   --wr-comment-indent: var(--wr-space-xl);
   --wr-comment-replies-gap: var(--wr-space-lg);
   --wr-comment-replies-margin-top: var(--wr-space-lg);
+  // The line that runs down a level of replies.
+  --wr-comment-thread-color: var(--wr-border-base);
+  --wr-comment-thread-width: 1px;
   // Bubble variant. The reader's own side is a filled intent with its
   // `-contrast` label; the other side is a neutral fill with surface text.
   --wr-comment-bubble-bg: var(--wr-color-fill);
@@ -118,16 +121,31 @@
     margin-top: var(--wr-comment-replies-margin-top);
     padding-inline-start: var(--wr-comment-indent);
     min-width: 0;
+    position: relative;
 
     &:empty {
       display: none;
     }
 
+    // Out of flow, so the indent keeps its width. A border, not a background:
+    // forced colours drop backgrounds.
+    &::before {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 0;
+      border-inline-start: var(--wr-comment-thread-width) solid var(--wr-comment-thread-color);
+    }
+
     // The third level and deeper sit flush with their parent: each step takes
     // the indent plus an avatar column, and a phone has no body width left to
-    // give after two.
+    // give after two. A flush level shares the line of the level it sits in.
     .wr-comment__replies .wr-comment__replies {
       padding-inline-start: 0;
+
+      &::before {
+        content: none;
+      }
     }
   }
 
@@ -135,6 +153,10 @@
   @media (max-width: 480px) {
     &__replies .wr-comment__replies {
       padding-inline-start: 0;
+
+      &::before {
+        content: none;
+      }
     }
   }
 

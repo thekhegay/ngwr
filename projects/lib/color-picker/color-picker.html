@@ -89,13 +89,13 @@
           type="text"
           spellcheck="false"
           autocomplete="off"
+          [attr.aria-label]="channelHexLabel()"
           [value]="hexInput()"
           [disabled]="disabled()"
           [readonly]="readonly()"
           (input)="onHexInput($event)"
           (blur)="onHexBlur()"
         />
-        <span class="wr-color-picker__field-label">{{ channelHexLabel() }}</span>
       </label>
     </div>
   }

@@ -13,9 +13,9 @@ export type WrColorPickerTab = 'hex' | 'rgb' | 'hsl';
 /** Narrows which `<wr-color-picker>` a harness query matches. */
 export interface WrColorPickerHarnessFilters extends BaseHarnessFilters {
   /**
-   * Match the picker's current colour, as the preview swatch paints it — always
-   * hex, whatever `format` writes into `value`. A string is an exact match, a
-   * RegExp is tested.
+   * Match the picker's current colour, as the HEX field prints it: always hex,
+   * whatever `format` writes into `value`, with the alpha digits only below full
+   * opacity. A string is an exact match, a RegExp is tested.
    */
   readonly color?: string | RegExp;
   /** Match only pickers showing this tab. */

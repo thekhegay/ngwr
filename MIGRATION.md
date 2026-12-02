@@ -112,6 +112,11 @@ unit follow `LOCALE_ID`. The catalog keys `fileUpload.size`, `fileUpload.unitByt
 `unitMb`, `unitGb` and `unitTb` are gone: delete them from your catalogs. No codemod, since no key
 replaces them.
 
+**The colour picker's HEX field prints 6 digits at full opacity.** `value` is written as before. A
+spec that reads the field, `WrColorPickerHarness.getHex()` or the harness `color` filter expects
+`#3969e2`, not `#3969e2ff`. The `HEX` caption under the field is gone; the input is named by
+`aria-label`.
+
 ### Looks different in v17
 
 No codemod here either, for the reason v10 gives. Check the pages.

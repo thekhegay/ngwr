@@ -355,13 +355,19 @@
     &--leaf {
       visibility: hidden;
     }
+
+    // Sized in rem, not the shared 1em: a button does not inherit the row's font size.
+    .wr-icon__svg {
+      inline-size: 1rem;
+      block-size: 1rem;
+    }
   }
 
   &__row[aria-expanded='true'] &__toggle {
     transform: rotate(90deg);
   }
 
-  // The indent is logical and mirrors on its own, but the triangle is drawn
+  // The indent is logical and mirrors on its own, but the chevron is drawn
   // pointing physically right — so under `dir="rtl"` a collapsed node aims back
   // at its parent instead of at the children it would reveal. `tree.ts` already
   // swaps ArrowLeft / ArrowRight for the same reason; this is the picture of that
