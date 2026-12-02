@@ -9,10 +9,9 @@ import { WrAnchor, type WrAnchorLink } from 'ngwr/anchor';
   template: `<wr-anchor [links]="links" />`,
 })
 export default class AnchorPreview {
-  // The sections every component page has, so the links work in the overview.
+  // The sections the Anchor page has, so the links work in the overview.
   protected readonly links: readonly WrAnchorLink[] = [
     { id: 'installation', label: 'Installation' },
-    { id: 'basic-usage', label: 'Basic usage' },
     { id: 'api', label: 'API' },
   ];
 }

@@ -79,6 +79,9 @@ export class DocPreviewComponent {
 
   private async load(): Promise<void> {
     const preview = PREVIEWS[this.route()];
-    if (preview) this.type.set((await preview.load()).default);
+    if (!preview) return;
+    // A failed chunk leaves the box empty; the next pass of the card through the zone asks again.
+    const loaded = await preview.load().catch(() => null);
+    if (loaded) this.type.set(loaded.default);
   }
 }

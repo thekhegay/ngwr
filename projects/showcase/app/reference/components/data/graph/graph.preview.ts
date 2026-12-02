@@ -6,7 +6,7 @@ import { WrGraph, type WrGraphEdge, type WrGraphNode } from 'ngwr/graph';
   selector: 'ngwr-graph-preview',
   host: { class: 'ngwr-preview ngwr-preview--fill' },
   imports: [WrGraph],
-  template: `<wr-graph ariaLabel="Writing workflow" [nodes]="nodes" [edges]="edges" />`,
+  template: `<wr-graph ariaLabel="Writing workflow overview" [nodes]="nodes" [edges]="edges" />`,
 })
 export default class GraphPreview {
   protected readonly nodes: readonly WrGraphNode[] = [

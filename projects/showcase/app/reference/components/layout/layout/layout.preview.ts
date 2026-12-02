@@ -8,12 +8,12 @@ import { WrLayout, WrLayoutContent, WrLayoutFooter, WrLayoutHeader, WrLayoutSide
   imports: [WrLayout, WrLayoutContent, WrLayoutFooter, WrLayoutHeader, WrLayoutSider],
   template: `
     <wr-layout class="ngwr-demo-frame ngwr-demo-frame--outlined ngwr-demo-frame--clip">
-      <wr-layout-header>App bar</wr-layout-header>
+      <wr-layout-header role="presentation">App bar</wr-layout-header>
       <wr-layout>
-        <wr-layout-sider>Navigation</wr-layout-sider>
-        <wr-layout-content>Main content</wr-layout-content>
+        <wr-layout-sider role="presentation">Navigation</wr-layout-sider>
+        <wr-layout-content role="presentation">Main content</wr-layout-content>
       </wr-layout>
-      <wr-layout-footer>Status</wr-layout-footer>
+      <wr-layout-footer role="presentation">Status</wr-layout-footer>
     </wr-layout>
   `,
   styles: `

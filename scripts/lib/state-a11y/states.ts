@@ -519,8 +519,8 @@ export const STATES: readonly State[] = [
     id: 'tree/overlay-trigger',
     route: `${REF}/tree`,
     steps: [{ click: demo('.wr-tree__trigger') }, { wait: 200 }, { press: 'ArrowDown' }],
-    target: demo('.wr-tree__row'),
-    scope: '.wr-tree-overlay, .wr-tree',
+    target: '.wr-tree-panel .wr-tree__row',
+    scope: '.wr-tree-panel',
   },
   {
     id: 'window/taskbar',

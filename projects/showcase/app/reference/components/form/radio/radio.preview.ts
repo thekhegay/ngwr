@@ -7,7 +7,7 @@ import { WrRadio, WrRadioGroup } from 'ngwr/radio';
   host: { class: 'ngwr-preview' },
   imports: [WrRadio, WrRadioGroup],
   template: `
-    <wr-radio-group [(value)]="plan">
+    <wr-radio-group aria-label="Plan" [(value)]="plan">
       <wr-radio value="starter">Starter</wr-radio>
       <wr-radio value="team">Team</wr-radio>
       <wr-radio value="enterprise">Enterprise</wr-radio>
