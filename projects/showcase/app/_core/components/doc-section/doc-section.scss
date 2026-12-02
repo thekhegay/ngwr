@@ -8,6 +8,12 @@
 
 .title {
   letter-spacing: -0.375px;
+
+  &__count {
+    color: var(--wr-color-on-surface-muted);
+    font-weight: var(--wr-font-weight-regular);
+    font-variant-numeric: tabular-nums;
+  }
 }
 
 .description {

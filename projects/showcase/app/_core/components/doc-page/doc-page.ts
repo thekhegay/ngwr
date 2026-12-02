@@ -104,7 +104,7 @@ interface DepsRow {
   // `title` is an input, and a static attribute that feeds an input is still written
   // onto the host, where the browser shows it as a native tooltip over the whole
   // page or section.
-  host: { '[attr.title]': 'null' },
+  host: { '[attr.title]': 'null', '[class.no-toc]': '!toc()' },
   providers: [{ provide: DOC_PAGE_TITLE, useFactory: () => inject(DocPageComponent).title }],
 })
 export class DocPageComponent {
@@ -184,6 +184,9 @@ export class DocPageComponent {
    * ```
    */
   readonly updated = input<string | null>(null);
+
+  /** Whether the page keeps the "On this page" column. A catalog of cards gives it up for width. */
+  readonly toc = input(true);
 
   /**
    * Override the auto-derived category. Pass `null` to use the URL-derived
