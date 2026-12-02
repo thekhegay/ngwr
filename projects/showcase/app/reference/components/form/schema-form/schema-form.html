@@ -11,14 +11,17 @@
     title="Basic usage"
     description="Describe each field with `WR_FIELD` next to its rules. Error text comes from each rule's `{ message }` or your i18n catalog."
   >
-    <ngwr-doc-snippet [code]="snippets.basic" language="angular-ts">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'TS', language: 'angular-ts', code: snippets.basic },
+        { label: 'HTML', language: 'angular-html', code: snippets.template },
+      ]"
+    >
       <div style="max-width: 34rem">
         <wr-schema-form [field]="signup" [columns]="2" />
         <button wr-btn type="button" color="primary" style="margin-top: 1rem" (click)="submit()">Submit</button>
       </div>
     </ngwr-doc-snippet>
-
-    <ngwr-doc-code [code]="snippets.template" language="angular-html" />
   </ngwr-doc-section>
 
   <ngwr-doc-section

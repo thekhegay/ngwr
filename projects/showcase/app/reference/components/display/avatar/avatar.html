@@ -67,7 +67,12 @@
     title="Initials at every size"
     description="Initials shrink to fit the box, up to `--wr-avatar-initials-scale` of its size (`0.375` by default)."
   >
-    <ngwr-doc-snippet [code]="snippets.initialsScale">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.initialsScale },
+        { label: 'SCSS', language: 'scss', code: snippets.initialsScaleCss },
+      ]"
+    >
       <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; width: 100%">
         @for (size of scaleSizes; track size) {
           <wr-avatar
@@ -95,7 +100,6 @@
         }
       </div>
     </ngwr-doc-snippet>
-    <ngwr-doc-code [code]="snippets.initialsScaleCss" language="scss" />
   </ngwr-doc-section>
 
   <ngwr-doc-section

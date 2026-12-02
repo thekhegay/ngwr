@@ -183,8 +183,12 @@
     title="Colour is not a label"
     description="Write the state in the label (`Failed`, not a red `Build`), and give a status tag an `icon` you register."
   >
-    <ngwr-doc-code [code]="snippets.statusIcons" language="angular-ts" />
-    <ngwr-doc-snippet [code]="snippets.status">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'TS', language: 'angular-ts', code: snippets.statusIcons },
+        { label: 'HTML', language: 'angular-html', code: snippets.status },
+      ]"
+    >
       <div style="display: flex; flex-wrap: wrap; gap: 0.5rem">
         <wr-tag color="success" icon="circle-check">Passed</wr-tag>
         <wr-tag color="danger" icon="octagon-alert">Failed</wr-tag>
