@@ -57,42 +57,32 @@
   }
 }
 
+// The box, the hover and the focus ring are `.ngwr-link-card`; only the row is
+// this block's own, laid out like the compact ngtrue card.
 .intro-support {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  flex-direction: row;
+  align-items: flex-start;
   gap: var(--wr-space-md);
-  padding: var(--wr-space-xl);
-  border: 1px dashed var(--wr-border-base);
-  border-radius: var(--wr-border-radius-lg);
-  text-align: center;
 
-  p {
-    max-width: 36rem;
-    margin: 0;
+  &__text {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-width: 0;
+  }
+
+  &__arrow {
+    --wr-icon-size: 1rem;
+
+    flex: none;
+    align-self: center;
     color: var(--wr-color-on-surface-muted);
-    font-size: var(--wr-text-base);
-    line-height: 1.75;
+    @include site.transition(color);
   }
 
-  &__mark {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--wr-space-xs);
-    padding: var(--wr-space-sm) var(--wr-space-md);
-    border-radius: var(--wr-border-radius-pill);
-    background: var(--wr-color-fill);
-    color: var(--wr-color-on-surface);
-    font-size: 1.5rem;
-  }
-
-  &__heart {
-    color: var(--wr-color-danger);
-    font-size: 1.125rem;
-
-    ::ng-deep svg {
-      fill: currentColor;
-    }
+  &:hover &__arrow {
+    color: var(--wr-color-primary-ink);
   }
 }
 

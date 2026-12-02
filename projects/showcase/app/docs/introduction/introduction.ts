@@ -12,13 +12,12 @@ import {
   Package,
   Palette,
   Server,
+  Shapes,
   Sparkles,
   Zap,
 } from 'lucide';
-import { WrButton } from 'ngwr/button';
 import { wrLucideIcons, provideWrIcons, WrIcon } from 'ngwr/icon';
 import { WrStatistic, WrStatisticGroup } from 'ngwr/statistic';
-import { WrTypography } from 'ngwr/typography';
 
 import {
   DocPageComponent,
@@ -28,7 +27,6 @@ import {
   type DocSeeAlsoLink,
 } from '#core/components';
 import { QUALITY } from '#core/generated/quality';
-import { BRAND_ICONS } from '#core/icons';
 import { formatCount } from '#core/utils';
 import { ROUTES, wrPath } from '#routes';
 
@@ -57,20 +55,17 @@ interface Tier {
   styleUrl: './introduction.scss',
   imports: [
     RouterLink,
-    WrButton,
     WrIcon,
     WrStatistic,
     WrStatisticGroup,
-    WrTypography,
     DocPageComponent,
     DocRichPipe,
     DocSectionComponent,
     DocSeeAlsoComponent,
   ],
   providers: [
-    provideWrIcons([
-      ...BRAND_ICONS,
-      ...wrLucideIcons({
+    provideWrIcons(
+      wrLucideIcons({
         heart: Heart,
         accessibility: Accessibility,
         'chart-column': ChartColumn,
@@ -81,10 +76,11 @@ interface Tier {
         package: Package,
         palette: Palette,
         server: Server,
+        shapes: Shapes,
         sparkles: Sparkles,
         zap: Zap,
-      }),
-    ]),
+      })
+    ),
   ],
 })
 export default class IntroductionPage {
@@ -96,7 +92,6 @@ export default class IntroductionPage {
     mcp: wrPath(ROUTES.docs, ROUTES.docs.mcp),
     forms: wrPath(ROUTES.guides, ROUTES.guides.forms),
     theming: wrPath(ROUTES.guides, ROUTES.guides.theming),
-    colors: wrPath(ROUTES.guides, ROUTES.guides.tokens, ROUTES.guides.tokens.colors),
     overlay: wrPath(ROUTES.guides, ROUTES.guides.overlay),
     translations: wrPath(ROUTES.guides, ROUTES.guides.translations),
     ssr: wrPath(ROUTES.guides, ROUTES.guides.ssr),
@@ -104,6 +99,7 @@ export default class IntroductionPage {
     keyboard: wrPath(ROUTES.guides, ROUTES.guides.keyboard),
     theme: wrPath(ROUTES.reference, ROUTES.reference.services, ROUTES.reference.services.theme),
     charts: wrPath(ROUTES.charts),
+    icons: wrPath(ROUTES.icons, ROUTES.icons.overview),
   };
 
   protected readonly features: readonly Feature[] = [
@@ -182,6 +178,13 @@ export default class IntroductionPage {
       text: 'Follows the OS in CSS alone, through `light-dark()`.',
       url: this.paths.theme,
     },
+    {
+      icon: 'shapes',
+      tone: 'danger',
+      title: 'Icons',
+      text: 'Bring any icon set. Register only the icons you use.',
+      url: this.paths.icons,
+    },
   ];
 
   /**
@@ -214,8 +217,8 @@ export default class IntroductionPage {
   ];
 
   /**
-   * The page's See also, first in the shell's grid. Eight at most, which is the grid's own cap: Charts is left to the
-   * "What you get" cards above, which link it with the same words.
+   * The page's See also, first in the shell's grid. Six, which is the grid's own cap: Charts, Colors and SSR are left
+   * to the "What you get" cards above and the Theming guide.
    *
    * Every card is a page, never a section root: `/guides` has no page of its own, only a redirect to its first child,
    * so it has no kind label to give, and one card without one drops the labels from the whole grid.
@@ -225,9 +228,7 @@ export default class IntroductionPage {
     { title: 'Configuration', url: [this.paths.configuration], description: 'Set app-wide options at bootstrap.' },
     { title: 'Forms', url: [this.paths.forms], description: 'Bind controls to any Angular form.' },
     { title: 'Theming', url: [this.paths.theming], description: 'Light, dark and your own palette.' },
-    { title: 'Colors', url: [this.paths.colors], description: 'Which color token to use where.' },
     { title: 'Overlay', url: [this.paths.overlay], description: 'Floating panels and where focus goes.' },
-    { title: 'Server-side rendering', url: [this.paths.ssr], description: 'Prerender and hydrate cleanly.' },
     { title: 'Migration', url: [this.paths.migration], description: 'Upgrade from any earlier major.' },
   ];
 }

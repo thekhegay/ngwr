@@ -1,5 +1,5 @@
 /**
- * Components bento — zardui-style masonry of mini-UI tiles, each a live
+ * Components bento: four columns of mini-UI tiles, each a live
  * composed scene built from real ngwr components. Every field is
  * editable, every toggle responds, the theme segmented actually drives
  * `WrTheme`, and the tabs / pagination switch state.
@@ -7,6 +7,7 @@
 
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 
 import { Check, CreditCard, Folder, House, Settings } from 'lucide';
 import { WrAlert } from 'ngwr/alert';
@@ -31,6 +32,7 @@ import { WrToast } from 'ngwr/toast';
 import { WrTypography } from 'ngwr/typography';
 
 import { DocCodeComponent } from '#core/components';
+import { ROUTES, wrPath } from '#routes';
 
 @Component({
   selector: 'ngwr-components-bento',
@@ -39,6 +41,7 @@ import { DocCodeComponent } from '#core/components';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     FormsModule,
+    RouterLink,
     WrAlert,
     WrAvatar,
     WrBadge,
@@ -79,45 +82,47 @@ export class ComponentsBento {
   private readonly toast = inject(WrToast);
   protected readonly theme = inject(WrTheme);
 
-  // Sign-up form (tile 1)
+  protected readonly catalog = wrPath(ROUTES.reference, ROUTES.reference.components);
+
+  // Sign-up form
   protected readonly fullName = signal('Alice Kim');
   protected readonly signupEmail = signal('alice@ngwr.dev');
   protected readonly signupPassword = signal('correct-horse-battery');
   protected readonly signupConfirm = signal('correct-horse-battery');
   protected readonly agreeTerms = signal(true);
 
-  // Payment (tile 3)
+  // Payment
   protected readonly payAmount = signal('129.99');
   protected readonly payHolder = signal('Roman K.');
 
-  // Notifications (tile 4)
+  // Notifications
   protected readonly notifPush = signal(true);
   protected readonly notifDigest = signal(false);
   protected readonly notifBeta = signal(true);
 
-  // Tabs (tile 9)
+  // Tabs
   protected readonly activeTab = signal<string>('overview');
 
-  // Pagination (tile 10)
+  // Pagination
   protected readonly page = signal(2);
 
-  // Profile validation (tile 11)
+  // Profile validation
   protected readonly username = signal('alice_kim');
   protected readonly workspace = signal('acme-team');
 
-  // Theme switcher (tile 12)
+  // Theme switcher
   protected readonly themeOptions: readonly WrSegmentedOption<WrThemeMode>[] = [
     { label: 'Light', value: 'light' },
     { label: 'Dark', value: 'dark' },
     { label: 'Auto', value: 'auto' },
   ];
 
-  // Search (tile 13)
+  // Search
   protected readonly searchQuery = signal('');
 
   /**
-   * The person on the profile tile (tile 15) and — it is the same photograph —
-   * the named face in the avatar stack on tile 7. One constant rather than
+   * The person on the profile tile and, it is the same photograph,
+   * the named face in the avatar stack on the team tile. One constant rather than
    * three literals, because the name is rendered in the card, spoken through
    * the avatar's `alt`, and repeated in the follow toast, and it had already
    * drifted: the card read "Roman Kim" over a photograph of a woman.

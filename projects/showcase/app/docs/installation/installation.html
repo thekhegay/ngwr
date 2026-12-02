@@ -5,13 +5,22 @@
   [keywords]="['install', 'setup', 'getting started', 'schematics', 'ng-add', 'ng-generate', 'ng-update', 'cli']"
   [labels]="['Getting started']"
 >
-  <ngwr-doc-section title="Install" description="`ng add` installs the peers and adds the theme to your global styles.">
+  <!--
+    Three numbered steps. They stay sections and direct children of the page,
+    so each keeps its heading, its anchor and its "On this page" row.
+  -->
+  <ngwr-doc-section
+    class="ngwr-step"
+    title="Install"
+    description="`ng add` installs the peers and adds the theme to your global styles."
+  >
     <ngwr-doc-code [code]="snippets.ngAdd" language="bash" />
     <p>Or by hand:</p>
     <ngwr-doc-install [packages]="packages" />
   </ngwr-doc-section>
 
   <ngwr-doc-section
+    class="ngwr-step"
     title="Styles"
     description="In your global stylesheet: the theme first, then one line per component you render."
   >
@@ -53,6 +62,14 @@
   </ngwr-doc-section>
 
   <ngwr-doc-section
+    class="ngwr-step"
+    title="Use a component"
+    description="Import each component from its own entry point: `ngwr/button`, not `ngwr`."
+  >
+    <ngwr-doc-code [code]="snippets.usage" language="angular-ts" />
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
     title="Reset in a cascade layer"
     description="`ngwr/reset` styles bare elements. Unlayered, its `button { background: none }` beats every rule in a layer, whatever the specificity."
   >
@@ -69,13 +86,6 @@
       The reset no longer brings the theme with it: it only reads the tokens. Keep
       <code>&#64;use 'ngwr/theme'</code> in your styles, or headings fall to the body size.
     </p>
-  </ngwr-doc-section>
-
-  <ngwr-doc-section
-    title="Use a component"
-    description="Import each component from its own entry point: `ngwr/button`, not `ngwr`."
-  >
-    <ngwr-doc-code [code]="snippets.usage" language="angular-ts" />
   </ngwr-doc-section>
 
   <ngwr-doc-section
