@@ -4,13 +4,16 @@ import { FormsModule } from '@angular/forms';
 import { WrInput } from 'ngwr/input';
 import { WrMention, type WrMentionItem } from 'ngwr/mention';
 
+import MentionPreview from './mention.preview';
+
 import {
   DocApiComponent,
+  type DocApiRow,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
-  type DocApiRow,
 } from '#core/components';
 import { API } from '#core/generated/api';
 
@@ -23,6 +26,8 @@ type User = WrMentionItem & {
   selector: 'ngwr-mention-page',
   templateUrl: './mention.html',
   imports: [
+    MentionPreview,
+    DocOverviewComponent,
     WrInput,
     FormsModule,
     WrMention,

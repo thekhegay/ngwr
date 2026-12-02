@@ -22,6 +22,10 @@
   }
 }
 
+:host(.no-toc) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .header {
   grid-column: 1;
   display: flex;

@@ -6,10 +6,13 @@ import { WrFormField } from 'ngwr/form';
 import { WrKbd } from 'ngwr/keyboard';
 import { WrSwitch } from 'ngwr/switch';
 
+import CalendarPreview from './calendar.preview';
+
 import {
   DocApiComponent,
-  type DocCodeFile,
   DocCodeComponent,
+  type DocCodeFile,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -20,6 +23,8 @@ import { API } from '#core/generated/api';
   selector: 'ngwr-calendar-page',
   templateUrl: './calendar.html',
   imports: [
+    CalendarPreview,
+    DocOverviewComponent,
     FormField,
     WrCalendar,
     WrFormField,

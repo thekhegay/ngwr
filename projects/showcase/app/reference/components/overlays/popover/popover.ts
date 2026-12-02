@@ -5,9 +5,12 @@ import { WrButton } from 'ngwr/button';
 import { provideWrIcons, wrLucideIcons } from 'ngwr/icon';
 import { WrPopover, WrTooltip } from 'ngwr/popover';
 
+import PopoverPreview from './popover.preview';
+
 import {
   DocApiComponent,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -18,6 +21,8 @@ import { API } from '#core/generated/api';
   selector: 'ngwr-popover-page',
   templateUrl: './popover.html',
   imports: [
+    PopoverPreview,
+    DocOverviewComponent,
     WrButton,
     WrPopover,
     WrTooltip,

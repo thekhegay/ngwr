@@ -2,11 +2,13 @@ import { Component, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 
 import { DocPageComponent } from '../doc-page/doc-page';
+import { DocPreviewComponent } from '../doc-preview/doc-preview';
 import { DocSectionComponent } from '../doc-section/doc-section';
 
 import type { DocIndexData, DocIndexSection } from './types';
 
-import { type DocLinkMark, linkMark } from '#core/utils';
+import { PREVIEWS } from '#core/constants/previews';
+import { type DocLinkMark, formatCount, linkMark } from '#core/utils';
 import type { SidebarLink } from '#types';
 
 /**
@@ -34,7 +36,7 @@ import type { SidebarLink } from '#types';
   selector: 'ngwr-doc-index',
   templateUrl: './doc-index.html',
   styleUrl: './doc-index.scss',
-  imports: [DocPageComponent, DocSectionComponent, RouterLink],
+  imports: [DocPageComponent, DocPreviewComponent, DocSectionComponent, RouterLink],
 })
 export default class DocIndexComponent {
   private readonly route = inject(ActivatedRoute);
@@ -48,6 +50,18 @@ export default class DocIndexComponent {
   protected readonly page: DocIndexData = (this.route.snapshot.data as { index: DocIndexData }).index;
 
   protected readonly sections: readonly DocIndexSection[] = this.build();
+
+  /**
+   * A catalog of preview cards rather than a list of links: a cluster whose
+   * every page has a preview. A root that mixes clusters stays a list.
+   */
+  protected readonly cards: boolean = this.sections.every(section =>
+    section.links.every(link => !link.disabled && !!link.url && Object.hasOwn(PREVIEWS, link.url))
+  );
+
+  protected count(section: DocIndexSection): string {
+    return formatCount(section.links.length);
+  }
 
   /**
    * The sidebar's mark — `new` or `updated` — on the page that lists

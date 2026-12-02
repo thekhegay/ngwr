@@ -3,9 +3,12 @@ import { Component, signal } from '@angular/core';
 import { WrBurger } from 'ngwr/burger';
 import { WrDrawer } from 'ngwr/drawer';
 
+import BurgerPreview from './burger.preview';
+
 import {
   DocApiComponent,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -16,6 +19,8 @@ import { API } from '#core/generated/api';
   selector: 'ngwr-burger-page',
   templateUrl: './burger.html',
   imports: [
+    BurgerPreview,
+    DocOverviewComponent,
     WrBurger,
     WrDrawer,
     DocPageComponent,

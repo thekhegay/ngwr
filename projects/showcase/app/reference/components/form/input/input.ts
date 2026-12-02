@@ -4,11 +4,14 @@ import { FormsModule } from '@angular/forms';
 import { WrInput, WrInputGroup, WrInputPrefix, WrInputSuffix, WrPasswordToggle } from 'ngwr/input';
 import { NgxMaskDirective, provideNgxMask } from 'ngx-mask';
 
+import InputPreview from './input.preview';
+
 import {
   DocApiComponent,
   type DocApiRow,
   DocCodeComponent,
   DocInstallComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -20,6 +23,8 @@ import {
   // Component-level, so ngx-mask stays out of the root providers and the main bundle.
   providers: [provideNgxMask()],
   imports: [
+    InputPreview,
+    DocOverviewComponent,
     FormsModule,
     NgxMaskDirective,
     WrInput,

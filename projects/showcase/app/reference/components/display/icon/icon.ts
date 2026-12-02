@@ -3,10 +3,13 @@ import { Component } from '@angular/core';
 import { Plus, Trash } from 'lucide';
 import { wrLucideIcons, provideWrIcons, WrIcon } from 'ngwr/icon';
 
+import IconPreview from './icon.preview';
+
 import {
   DocApiComponent,
   DocCodeComponent,
   DocInstallComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSeeAlsoComponent,
@@ -19,6 +22,8 @@ import { API } from '#core/generated/api';
   selector: 'ngwr-icon-page',
   templateUrl: './icon.html',
   imports: [
+    IconPreview,
+    DocOverviewComponent,
     WrIcon,
     DocPageComponent,
     DocSectionComponent,

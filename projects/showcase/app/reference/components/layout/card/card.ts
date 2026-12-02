@@ -3,9 +3,12 @@ import { Component, signal } from '@angular/core';
 import { WrButton } from 'ngwr/button';
 import { WrCard, WrCardFooter, WrCardHeader } from 'ngwr/card';
 
+import CardPreview from './card.preview';
+
 import {
-  type DocApiRow,
   DocApiComponent,
+  type DocApiRow,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -15,6 +18,8 @@ import {
   selector: 'ngwr-card-page',
   templateUrl: './card.html',
   imports: [
+    CardPreview,
+    DocOverviewComponent,
     WrCard,
     WrCardHeader,
     WrCardFooter,

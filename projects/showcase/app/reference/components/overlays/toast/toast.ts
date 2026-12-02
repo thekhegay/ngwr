@@ -5,10 +5,13 @@ import { WrCheckbox } from 'ngwr/checkbox';
 import { WrSegmented, type WrSegmentedOption } from 'ngwr/segmented';
 import { WrToast, type WrToastMode, WrToastOutlet, type WrToastPosition, type WrToastType } from 'ngwr/toast';
 
+import ToastPreview from './toast.preview';
+
 import {
   DocApiComponent,
   type DocApiRow,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -21,6 +24,8 @@ type Intent = Exclude<WrToastType, 'loading'>;
   selector: 'ngwr-toast-page',
   templateUrl: './toast.html',
   imports: [
+    ToastPreview,
+    DocOverviewComponent,
     WrButton,
     WrCheckbox,
     WrSegmented,

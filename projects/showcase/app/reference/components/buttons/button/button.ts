@@ -7,9 +7,12 @@ import { WrPopover } from 'ngwr/popover';
 import { WR_COLORS } from 'ngwr/theme';
 import { WrTypography } from 'ngwr/typography';
 
+import ButtonPreview from './button.preview';
+
 import {
   DocApiComponent,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -20,6 +23,8 @@ import { API } from '#core/generated/api';
   selector: 'ngwr-button-page',
   templateUrl: './button.html',
   imports: [
+    ButtonPreview,
+    DocOverviewComponent,
     WrButton,
     WrPopover,
     WrTypography,

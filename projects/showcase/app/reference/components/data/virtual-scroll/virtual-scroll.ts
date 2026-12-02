@@ -2,11 +2,14 @@ import { Component, computed, signal } from '@angular/core';
 
 import { WrVirtualScroll } from 'ngwr/virtual-scroll';
 
+import VirtualScrollPreview from './virtual-scroll.preview';
+
 import {
+  DocApiComponent,
   type DocApiRow,
   type DocCodeFile,
   type DocControl,
-  DocApiComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocPlaygroundComponent,
   DocSectionComponent,
@@ -22,6 +25,8 @@ interface Row {
   selector: 'ngwr-virtual-scroll-page',
   templateUrl: './virtual-scroll.html',
   imports: [
+    VirtualScrollPreview,
+    DocOverviewComponent,
     WrVirtualScroll,
     DocPageComponent,
     DocSectionComponent,

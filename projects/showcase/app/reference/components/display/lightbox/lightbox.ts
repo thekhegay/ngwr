@@ -2,7 +2,15 @@ import { Component } from '@angular/core';
 
 import { WrLightbox } from 'ngwr/lightbox';
 
-import { DocApiComponent, DocPageComponent, DocSectionComponent, DocSnippetComponent } from '#core/components';
+import LightboxPreview from './lightbox.preview';
+
+import {
+  DocApiComponent,
+  DocOverviewComponent,
+  DocPageComponent,
+  DocSectionComponent,
+  DocSnippetComponent,
+} from '#core/components';
 import { API } from '#core/generated/api';
 
 const LANDSCAPE = 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1600&q=80';
@@ -33,7 +41,15 @@ const GALLERY = [
 @Component({
   selector: 'ngwr-lightbox-page',
   templateUrl: './lightbox.html',
-  imports: [WrLightbox, DocPageComponent, DocSectionComponent, DocSnippetComponent, DocApiComponent],
+  imports: [
+    LightboxPreview,
+    DocOverviewComponent,
+    WrLightbox,
+    DocPageComponent,
+    DocSectionComponent,
+    DocSnippetComponent,
+    DocApiComponent,
+  ],
 })
 export default class LightboxPage {
   protected readonly landscape = LANDSCAPE;

@@ -5,10 +5,13 @@ import { provideWrIcons, wrLucideIcons } from 'ngwr/icon';
 import { WrInput } from 'ngwr/input';
 import { WrTab, WrTabs } from 'ngwr/tabs';
 
+import TabsPreview from './tabs.preview';
+
 import {
   DocApiComponent,
   type DocApiRow,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -18,6 +21,8 @@ import {
   selector: 'ngwr-tabs-page',
   templateUrl: './tabs.html',
   imports: [
+    TabsPreview,
+    DocOverviewComponent,
     WrTabs,
     WrTab,
     WrInput,

@@ -6,12 +6,15 @@ import { WrEditor, type WrEditorTool, type WrEditorValue } from 'ngwr/editor';
 import { WrFormField } from 'ngwr/form';
 import { WrKbd } from 'ngwr/keyboard';
 
+import EditorPreview from './editor.preview';
+
 import {
   DocApiComponent,
   type DocApiRow,
   DocCodeComponent,
   type DocCodeFile,
   DocInstallComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -67,6 +70,8 @@ const COMMENT_TOOLS: readonly WrEditorTool[] = [
   templateUrl: './editor.html',
   styleUrl: './editor.scss',
   imports: [
+    EditorPreview,
+    DocOverviewComponent,
     JsonPipe,
     FormField,
     WrEditor,

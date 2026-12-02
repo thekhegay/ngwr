@@ -43,6 +43,9 @@ export class DocSectionComponent {
   readonly title = input.required<string>();
   readonly description = input<string | null>(null);
 
+  /** How many items the section lists, printed muted after the title. Not part of the anchor. */
+  readonly count = input<string | null>(null);
+
   /**
    * The id the page's "On this page" rail links to, and the page's only
    * deep-linkable handle.

@@ -4,13 +4,31 @@ import { FormsModule } from '@angular/forms';
 import { WrInput } from 'ngwr/input';
 import { WrQr } from 'ngwr/qr';
 
-import { DocApiComponent, DocPageComponent, DocSectionComponent, DocSnippetComponent } from '#core/components';
+import QrPreview from './qr.preview';
+
+import {
+  DocApiComponent,
+  DocOverviewComponent,
+  DocPageComponent,
+  DocSectionComponent,
+  DocSnippetComponent,
+} from '#core/components';
 import { API } from '#core/generated/api';
 
 @Component({
   selector: 'ngwr-qr-page',
   templateUrl: './qr.html',
-  imports: [FormsModule, WrQr, WrInput, DocPageComponent, DocSectionComponent, DocSnippetComponent, DocApiComponent],
+  imports: [
+    QrPreview,
+    DocOverviewComponent,
+    FormsModule,
+    WrQr,
+    WrInput,
+    DocPageComponent,
+    DocSectionComponent,
+    DocSnippetComponent,
+    DocApiComponent,
+  ],
 })
 export default class QrComponent {
   protected readonly text = signal('https://ngwr.dev');

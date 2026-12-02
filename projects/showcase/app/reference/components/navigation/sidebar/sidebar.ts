@@ -5,11 +5,14 @@ import { WrButton } from 'ngwr/button';
 import { wrLucideIcons, provideWrIcons } from 'ngwr/icon';
 import { WrSidebar, type WrSidebarEntry } from 'ngwr/sidebar';
 
+import SidebarPreview from './sidebar.preview';
+
 import {
-  type DocApiRow,
-  type DocCodeFile,
   DocApiComponent,
+  type DocApiRow,
   DocCodeComponent,
+  type DocCodeFile,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -20,6 +23,8 @@ import {
   templateUrl: './sidebar.html',
   styleUrl: './sidebar.scss',
   imports: [
+    SidebarPreview,
+    DocOverviewComponent,
     WrSidebar,
     WrButton,
     DocPageComponent,

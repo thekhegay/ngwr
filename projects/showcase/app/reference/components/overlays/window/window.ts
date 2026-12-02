@@ -13,11 +13,13 @@ import {
 } from 'ngwr/window';
 
 import WindowDemoBodyComponent from './window-demo-body';
+import WindowPreview from './window.preview';
 
 import {
   DocApiComponent,
   type DocApiRow,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -29,6 +31,8 @@ type DemoRef = WrWindowRef<WindowDemoBodyComponent, string>;
   selector: 'ngwr-window-page',
   templateUrl: './window.html',
   imports: [
+    WindowPreview,
+    DocOverviewComponent,
     WrButton,
     WrSegmented,
     WrTag,

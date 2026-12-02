@@ -10,10 +10,13 @@ import { WrInput } from 'ngwr/input';
 import { WrOption, WrSelect } from 'ngwr/select';
 import { WrTextarea } from 'ngwr/textarea';
 
+import FormPreview from './form.preview';
+
 import {
   DocApiComponent,
   type DocApiRow,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSeeAlsoComponent,
@@ -26,6 +29,8 @@ import { API } from '#core/generated/api';
   selector: 'ngwr-form-page',
   templateUrl: './form.html',
   imports: [
+    FormPreview,
+    DocOverviewComponent,
     FormsModule,
     ReactiveFormsModule,
     WrCheckbox,

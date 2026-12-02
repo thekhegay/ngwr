@@ -5,11 +5,13 @@ import { WrDrawerClose, WrDrawer, WrDrawerContent, WrDrawerFooter, WrDrawerManag
 import { WrSegmented, type WrSegmentedOption } from 'ngwr/segmented';
 
 import { type ChatData, ChatDrawerComponent } from './chat-drawer';
+import DrawerPreview from './drawer.preview';
 
 import {
   DocApiComponent,
   type DocApiRow,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -19,6 +21,8 @@ import {
   selector: 'ngwr-drawer-page',
   templateUrl: './drawer.html',
   imports: [
+    DrawerPreview,
+    DocOverviewComponent,
     WrButton,
     WrSegmented,
     WrDrawer,

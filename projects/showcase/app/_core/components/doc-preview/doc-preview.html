@@ -1,0 +1,5 @@
+@if (shown(); as type) {
+  <div #canvas class="canvas" [style.inline-size.px]="width()">
+    <ng-container *ngComponentOutlet="type" />
+  </div>
+}

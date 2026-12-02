@@ -16,10 +16,13 @@ import {
   WrSelectLoadError,
 } from 'ngwr/select';
 
+import SelectPreview from './select.preview';
+
 import {
   DocApiComponent,
   type DocApiRow,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -35,6 +38,8 @@ interface Plan {
   selector: 'ngwr-select-page',
   templateUrl: './select.html',
   imports: [
+    SelectPreview,
+    DocOverviewComponent,
     FormsModule,
     ReactiveFormsModule,
     JsonPipe,

@@ -35,6 +35,8 @@
 </header>
 
 <div class="content wr-typeset">
+  <ng-content select="ngwr-doc-overview" />
+
   <!--
     FIRST section on the page, and rendered by the shell for the same reason as
     the CSS-variables one below: 128 pages wrote the import by hand and not one
@@ -104,7 +106,7 @@
   }
 </div>
 
-@if (tocLinks().length > 1) {
+@if (toc() && tocLinks().length > 1) {
   <aside class="toc" aria-labelledby="toc-heading">
     <p class="toc__title" id="toc-heading">On this page</p>
     <wr-anchor [links]="tocLinks()" [offset]="96" />

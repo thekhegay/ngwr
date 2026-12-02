@@ -15,10 +15,13 @@ import {
 import { WrFormError, WrFormField } from 'ngwr/form';
 import { WrKbd } from 'ngwr/keyboard';
 
+import DatePickerPreview from './date-picker.preview';
+
 import {
   DocApiComponent,
   type DocApiRow,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -29,6 +32,8 @@ import { API } from '#core/generated/api';
   selector: 'ngwr-date-picker-page',
   templateUrl: './date-picker.html',
   imports: [
+    DatePickerPreview,
+    DocOverviewComponent,
     ReactiveFormsModule,
     WrDatePicker,
     WrDateRangePicker,

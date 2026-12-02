@@ -160,7 +160,7 @@ export const STATES: readonly State[] = [
     id: 'lightbox/open',
     route: `${REF}/lightbox`,
     steps: [{ click: demo('.wr-lightbox__trigger') }, { wait: 200 }],
-    target: '.wr-lightbox',
+    target: demo('.wr-lightbox'),
     scope: '.wr-lightbox',
   },
 
@@ -234,7 +234,7 @@ export const STATES: readonly State[] = [
     id: 'color-picker/panel',
     route: `${REF}/color-picker`,
     steps: [{ click: demo('.wr-color-picker') }, { wait: 300 }],
-    target: '.wr-color-picker__field',
+    target: demo('.wr-color-picker__field'),
     scope: '.wr-color-picker__inputs',
   },
   {
@@ -355,8 +355,8 @@ export const STATES: readonly State[] = [
   {
     id: 'tree/chip',
     route: `${REF}/tree`,
-    steps: [{ click: demo('.wr-tree__trigger') }, { click: '.wr-tree__label' }],
-    target: '.wr-tree__chip, .wr-tree__row--selected',
+    steps: [{ click: demo('.wr-tree__trigger') }, { click: demo('.wr-tree__label') }],
+    target: demoAny('.wr-tree__chip', '.wr-tree__row--selected'),
     scope: demo('.wr-tree'),
   },
   {
@@ -519,8 +519,8 @@ export const STATES: readonly State[] = [
     id: 'tree/overlay-trigger',
     route: `${REF}/tree`,
     steps: [{ click: demo('.wr-tree__trigger') }, { wait: 200 }, { press: 'ArrowDown' }],
-    target: '.wr-tree__row',
-    scope: '.wr-tree-overlay, .wr-tree',
+    target: '.wr-tree-panel .wr-tree__row',
+    scope: '.wr-tree-panel',
   },
   {
     id: 'window/taskbar',
@@ -801,13 +801,14 @@ export const STATES: readonly State[] = [
     id: 'back-top/visible',
     route: `${REF}/back-top`,
     steps: [{ scrollY: 1200 }],
-    target: '.wr-back-top__button',
+    // The page's own floating button: the overview above the sections holds one at rest.
+    target: 'ngwr-doc-section .wr-back-top__button',
   },
   {
     id: 'anchor/link-active',
     route: `${REF}/anchor`,
     steps: [{ scrollY: 900 }],
-    target: '.wr-anchor__link--active',
+    target: demo('.wr-anchor__link--active'),
   },
   {
     id: 'file-upload/chosen',

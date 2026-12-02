@@ -2,10 +2,13 @@ import { Component, computed, signal } from '@angular/core';
 
 import { WrList, WrListItem } from 'ngwr/list';
 
+import ListPreview from './list.preview';
+
 import {
+  DocApiComponent,
   type DocApiRow,
   type DocControl,
-  DocApiComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocPlaygroundComponent,
   DocSectionComponent,
@@ -21,6 +24,8 @@ interface Row {
   selector: 'ngwr-list-page',
   templateUrl: './list.html',
   imports: [
+    ListPreview,
+    DocOverviewComponent,
     WrList,
     WrListItem,
     DocPageComponent,

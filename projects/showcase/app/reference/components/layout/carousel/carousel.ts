@@ -2,9 +2,12 @@ import { Component, signal } from '@angular/core';
 
 import { WrCarousel, WrCarouselSlide } from 'ngwr/carousel';
 
+import CarouselPreview from './carousel.preview';
+
 import {
   DocApiComponent,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -15,6 +18,8 @@ import { API } from '#core/generated/api';
   selector: 'ngwr-carousel-page',
   templateUrl: './carousel.html',
   imports: [
+    CarouselPreview,
+    DocOverviewComponent,
     WrCarousel,
     WrCarouselSlide,
     DocPageComponent,

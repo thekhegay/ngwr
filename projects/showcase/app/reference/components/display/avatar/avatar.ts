@@ -4,10 +4,13 @@ import { WrAvatar, WrAvatarGroup } from 'ngwr/avatar';
 import { WrTag } from 'ngwr/badge';
 import { WrOptionLeading, WrSelect } from 'ngwr/select';
 
+import AvatarPreview from './avatar.preview';
+
 import {
   DocApiComponent,
   DocCodeComponent,
   type DocCodeFile,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -47,6 +50,8 @@ const PEOPLE: readonly Person[] = [
   selector: 'ngwr-avatar-page',
   templateUrl: './avatar.html',
   imports: [
+    AvatarPreview,
+    DocOverviewComponent,
     WrAvatar,
     WrAvatarGroup,
     WrOptionLeading,

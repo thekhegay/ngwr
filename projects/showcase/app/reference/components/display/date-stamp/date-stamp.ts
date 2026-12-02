@@ -3,9 +3,12 @@ import { Component } from '@angular/core';
 import { WrDateStamp } from 'ngwr/date-stamp';
 import { type WrTableColumns, WrTable, WrTableCell } from 'ngwr/table';
 
+import DateStampPreview from './date-stamp.preview';
+
 import {
   DocApiComponent,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -23,6 +26,8 @@ interface Shift {
   selector: 'ngwr-date-stamp-page',
   templateUrl: './date-stamp.html',
   imports: [
+    DateStampPreview,
+    DocOverviewComponent,
     WrDateStamp,
     WrTable,
     WrTableCell,

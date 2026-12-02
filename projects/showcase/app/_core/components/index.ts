@@ -1,5 +1,6 @@
 export { DocPageComponent } from './doc-page/doc-page';
 export { DocSectionComponent } from './doc-section/doc-section';
+export { DocOverviewComponent } from './doc-overview/doc-overview';
 export { DocSnippetComponent } from './doc-snippet/doc-snippet';
 export { DocReplayComponent } from './doc-replay/doc-replay';
 export { DocCodeComponent } from './doc-code/doc-code';

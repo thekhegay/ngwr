@@ -4,9 +4,12 @@ import { WrProgress, type WrProgressMark, type WrProgressSize } from 'ngwr/progr
 import { WrSlider } from 'ngwr/slider';
 import { WR_COLORS } from 'ngwr/theme';
 
+import ProgressPreview from './progress.preview';
+
 import {
   DocApiComponent,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -17,6 +20,8 @@ import { API } from '#core/generated/api';
   selector: 'ngwr-progress-page',
   templateUrl: './progress.html',
   imports: [
+    ProgressPreview,
+    DocOverviewComponent,
     WrProgress,
     WrSlider,
     DocPageComponent,

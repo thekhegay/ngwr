@@ -2,10 +2,13 @@ import { Component } from '@angular/core';
 
 import { WrTimeline, WrTimelineItem } from 'ngwr/timeline';
 
+import TimelinePreview from './timeline.preview';
+
 import {
   DocApiComponent,
   type DocApiRow,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -15,6 +18,8 @@ import {
   selector: 'ngwr-timeline-page',
   templateUrl: './timeline.html',
   imports: [
+    TimelinePreview,
+    DocOverviewComponent,
     WrTimeline,
     WrTimelineItem,
     DocPageComponent,

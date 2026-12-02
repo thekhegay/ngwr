@@ -1,5 +1,11 @@
 <header class="header wr-not-typeset">
-  <h2 wrTypography variant="h4" class="title">{{ title() }}</h2>
+  @if (count(); as n) {
+    <!-- One line: a break here is a space at each end of the heading's text. -->
+    <!-- prettier-ignore -->
+    <h2 wrTypography variant="h4" class="title">{{ title() }}<span class="title__count">&#32;{{ n }}</span></h2>
+  } @else {
+    <h2 wrTypography variant="h4" class="title">{{ title() }}</h2>
+  }
   @if (description(); as d) {
     <p class="description" [innerHTML]="d | wrDocRich"></p>
   }

@@ -9,10 +9,13 @@ import {
   WrColorPickerTrigger,
 } from 'ngwr/color-picker';
 
+import ColorPickerPreview from './color-picker.preview';
+
 import {
   DocApiComponent,
   type DocApiRow,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -22,6 +25,8 @@ import {
   selector: 'ngwr-color-picker-page',
   templateUrl: './color-picker.html',
   imports: [
+    ColorPickerPreview,
+    DocOverviewComponent,
     FormsModule,
     WrButton,
     WrColorPicker,

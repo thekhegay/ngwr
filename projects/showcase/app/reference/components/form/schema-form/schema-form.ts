@@ -17,11 +17,14 @@ import { WrButton } from 'ngwr/button';
 import { WR_FIELD } from 'ngwr/form';
 import { WrSchemaForm, type WrSchemaFormRejection } from 'ngwr/schema-form';
 
+import SchemaFormPreview from './schema-form.preview';
+
 import {
   DocApiComponent,
   type DocApiRow,
   DocCodeComponent,
   type DocCodeFile,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSeeAlsoComponent,
@@ -74,6 +77,8 @@ const PLANS = [
   selector: 'ngwr-schema-form-page',
   templateUrl: './schema-form.html',
   imports: [
+    SchemaFormPreview,
+    DocOverviewComponent,
     WrAlert,
     WrButton,
     WrSchemaForm,

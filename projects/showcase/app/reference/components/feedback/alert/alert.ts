@@ -5,13 +5,30 @@ import { WrAlert, type WrAlertType } from 'ngwr/alert';
 import { WrButton } from 'ngwr/button';
 import { wrLucideIcons, provideWrIcons } from 'ngwr/icon';
 
-import { DocApiComponent, DocPageComponent, DocSectionComponent, DocSnippetComponent } from '#core/components';
+import AlertPreview from './alert.preview';
+
+import {
+  DocApiComponent,
+  DocOverviewComponent,
+  DocPageComponent,
+  DocSectionComponent,
+  DocSnippetComponent,
+} from '#core/components';
 import { API } from '#core/generated/api';
 
 @Component({
   selector: 'ngwr-alert-page',
   templateUrl: './alert.html',
-  imports: [WrAlert, WrButton, DocPageComponent, DocSectionComponent, DocSnippetComponent, DocApiComponent],
+  imports: [
+    AlertPreview,
+    DocOverviewComponent,
+    WrAlert,
+    WrButton,
+    DocPageComponent,
+    DocSectionComponent,
+    DocSnippetComponent,
+    DocApiComponent,
+  ],
   providers: [provideWrIcons(wrLucideIcons({ sparkles: Sparkles }))],
 })
 export default class AlertComponent {

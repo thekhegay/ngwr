@@ -3,9 +3,12 @@ import { Component, signal } from '@angular/core';
 import { WrButton } from 'ngwr/button';
 import { WrSplitter } from 'ngwr/splitter';
 
+import SplitterPreview from './splitter.preview';
+
 import {
   DocApiComponent,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -16,6 +19,8 @@ import { API } from '#core/generated/api';
   selector: 'ngwr-splitter-page',
   templateUrl: './splitter.html',
   imports: [
+    SplitterPreview,
+    DocOverviewComponent,
     WrButton,
     WrSplitter,
     DocPageComponent,

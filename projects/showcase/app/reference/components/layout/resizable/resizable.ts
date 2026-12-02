@@ -3,9 +3,12 @@ import { Component, signal } from '@angular/core';
 import { WrButton } from 'ngwr/button';
 import { WrResizable } from 'ngwr/resizable';
 
+import ResizablePreview from './resizable.preview';
+
 import {
   DocApiComponent,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -16,6 +19,8 @@ import { API } from '#core/generated/api';
   selector: 'ngwr-resizable-page',
   templateUrl: './resizable.html',
   imports: [
+    ResizablePreview,
+    DocOverviewComponent,
     WrResizable,
     WrButton,
     DocPageComponent,

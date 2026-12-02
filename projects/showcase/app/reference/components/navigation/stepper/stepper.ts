@@ -3,10 +3,13 @@ import { Component, signal, viewChild } from '@angular/core';
 import { WrButton } from 'ngwr/button';
 import { WrStep, WrStepper } from 'ngwr/stepper';
 
+import StepperPreview from './stepper.preview';
+
 import {
   DocApiComponent,
   type DocApiRow,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -16,6 +19,8 @@ import {
   selector: 'ngwr-stepper-page',
   templateUrl: './stepper.html',
   imports: [
+    StepperPreview,
+    DocOverviewComponent,
     WrStepper,
     WrStep,
     WrButton,
