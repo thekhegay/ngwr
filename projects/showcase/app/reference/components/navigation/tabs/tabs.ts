@@ -39,9 +39,9 @@ export default class TabsPageComponent {
 
   protected readonly snippets = {
     basic: `<wr-tabs [(active)]="key">
-  <wr-tab key="overview" title="Overview">Overview content…</wr-tab>
-  <wr-tab key="details"  title="Details">Details content…</wr-tab>
-  <wr-tab key="logs"     title="Logs">Logs content…</wr-tab>
+  <wr-tab key="overview" title="Overview">Usage this month and what changed.</wr-tab>
+  <wr-tab key="details"  title="Details">Plan, region and the day it was created.</wr-tab>
+  <wr-tab key="logs"     title="Logs">2026-05-21 12:00:01 ready</wr-tab>
 </wr-tabs>`,
     router: `<!-- imports: [WrTabs, WrTab, WrTabsRouting] from 'ngwr/tabs' + 'ngwr/tabs/router' -->
 <wr-tabs wrTabsRouting>

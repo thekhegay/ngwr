@@ -16,8 +16,6 @@ import {
 } from '#core/components';
 import { API } from '#core/generated/api';
 
-const SAMPLE_URL = 'https://avatars.githubusercontent.com/u/9893827?v=4';
-
 /** An image the showcase ships itself. */
 const LOCAL_URL = 'images/image_1.webp';
 
@@ -63,7 +61,6 @@ const PEOPLE: readonly Person[] = [
   ],
 })
 export default class AvatarComponent {
-  protected readonly sampleUrl = SAMPLE_URL;
   protected readonly localUrl = LOCAL_URL;
   protected readonly brokenUrl = BROKEN_URL;
 
@@ -93,14 +90,14 @@ export default class AvatarComponent {
   }
 
   protected readonly snippets = {
-    basic: `<wr-avatar url="/me.png" alt="Roman" />`,
-    sizes: `<wr-avatar url="/me.png" alt="Roman" [size]="32" />
-<wr-avatar url="/me.png" alt="Roman" size="4rem" />
-<wr-avatar url="/me.png" alt="Roman" size="6rem" />`,
-    shape: `<wr-avatar url="/me.png" alt="Roman" shape="square" />
-<wr-avatar url="/me.png" alt="Roman" shape="rounded" />
-<wr-avatar url="/me.png" alt="Roman" shape="circle" />
-<wr-avatar url="/me.png" alt="Roman" shape="squircle" />`,
+    basic: `<wr-avatar url="images/image_1.webp" alt="Sofia Marin" />`,
+    sizes: `<wr-avatar url="images/image_1.webp" alt="Sofia Marin" [size]="32" />
+<wr-avatar url="images/image_1.webp" alt="Sofia Marin" size="4rem" />
+<wr-avatar url="images/image_1.webp" alt="Sofia Marin" size="6rem" />`,
+    shape: `<wr-avatar url="images/image_1.webp" alt="Sofia Marin" shape="square" />
+<wr-avatar url="images/image_1.webp" alt="Sofia Marin" shape="rounded" />
+<wr-avatar url="images/image_1.webp" alt="Sofia Marin" shape="circle" />
+<wr-avatar url="images/image_1.webp" alt="Sofia Marin" shape="squircle" />`,
     initials: `<wr-avatar [size]="48" shape="circle">RK</wr-avatar>`,
     name: `<wr-avatar name="Roman Khegay" [size]="48" shape="circle" />
 <wr-avatar name="Roman Khegay" [size]="48" shape="circle" tint />

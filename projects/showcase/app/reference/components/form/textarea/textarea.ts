@@ -29,7 +29,7 @@ import { API } from '#core/generated/api';
   ],
 })
 export default class TextareaComponent {
-  protected readonly text = signal('Hello world');
+  protected readonly text = signal('Call the supplier back before Friday.');
   protected readonly autoText = signal('Type to see autosize…');
   protected readonly clearText = signal('Clear me');
 
