@@ -7,10 +7,11 @@
   --wr-collapse-radius: var(--wr-border-radius-base);
   --wr-collapse-color: var(--wr-color-on-surface);
   --wr-collapse-font-family: var(--wr-font-family-base);
+  --wr-collapse-font-size: var(--wr-text-sm);
   --wr-collapse-margin-top: var(--wr-space-sm);
   --wr-collapse-header-padding-y: var(--wr-space-md);
   --wr-collapse-header-padding-x: var(--wr-space-lg);
-  --wr-collapse-header-font-size: var(--wr-text-base);
+  --wr-collapse-header-font-size: var(--wr-text-sm);
   --wr-collapse-header-font-weight: var(--wr-font-weight-medium);
   --wr-collapse-header-hover-bg: var(--wr-color-fill);
   --wr-collapse-inner-padding: var(--wr-space-lg);
@@ -23,6 +24,7 @@
   background: var(--wr-collapse-bg);
   color: var(--wr-collapse-color);
   font-family: var(--wr-collapse-font-family);
+  font-size: var(--wr-collapse-font-size);
   overflow: hidden;
 
   & + & {

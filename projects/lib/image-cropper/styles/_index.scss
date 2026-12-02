@@ -173,6 +173,7 @@
 
   &__empty {
     --wr-image-cropper-empty-padding: var(--wr-space-xl);
+    --wr-image-cropper-empty-font-size: var(--wr-text-sm);
     --wr-image-cropper-empty-border: var(--wr-border-base);
     --wr-image-cropper-empty-radius: var(--wr-border-radius-base);
     --wr-image-cropper-empty-color: var(--wr-color-on-surface-muted);
@@ -180,6 +181,7 @@
 
     padding: var(--wr-image-cropper-empty-padding);
     text-align: center;
+    font-size: var(--wr-image-cropper-empty-font-size);
     color: var(--wr-image-cropper-empty-color);
     background: var(--wr-image-cropper-empty-bg);
     border: 1px dashed var(--wr-image-cropper-empty-border);

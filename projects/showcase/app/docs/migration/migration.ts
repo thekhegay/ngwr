@@ -110,6 +110,11 @@ export default class MigrationPageComponent {
         'Follows the icon scale by field size. `--wr-input-group-icon-size`, `--wr-select-icon-size` and `--wr-option-icon-size` set it.',
     },
     {
+      before: 'Text in a card, a collapse, sortable list rows and transfer rows',
+      after:
+        'From the page size (16px) to 14px. A card header stays 16px. Transfer rows go from 12px (14px at `lg`) to 12, 14 and 16px by size. `--wr-card-font-size`, `--wr-collapse-font-size`, `--wr-collapse-header-font-size`, `--wr-sortable-list-font-size` and `--wr-transfer-item-font-size` set it.',
+    },
+    {
       before: '`--wr-chart-track`',
       after: 'From a 60% wash of `--wr-border-base` to `--wr-color-fill-strong`.',
     },

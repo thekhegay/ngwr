@@ -123,6 +123,8 @@
   &__item {
     --wr-transfer-item-padding-y: var(--wr-space-xs);
     --wr-transfer-item-padding-x: var(--wr-space-sm);
+    --wr-transfer-item-font-size: var(--wr-text-sm);
+    --wr-transfer-item-line-height: var(--wr-control-line-height-md);
     --wr-transfer-item-radius: var(--wr-border-radius-sm);
     --wr-transfer-item-hover-bg: var(--wr-color-hover);
 
@@ -135,6 +137,12 @@
 
     &--disabled:hover {
       background: transparent;
+    }
+
+    // The row's text is the checkbox label, sized by the checkbox's own hooks.
+    .wr-checkbox {
+      --wr-checkbox-font-size: var(--wr-transfer-item-font-size);
+      --wr-checkbox-line-height: var(--wr-transfer-item-line-height);
     }
   }
 
@@ -205,6 +213,8 @@
   &--sm &__item,
   &:where([size='sm']) &__item {
     --wr-transfer-item-padding-x: var(--wr-space-xs);
+    --wr-transfer-item-font-size: var(--wr-text-xs);
+    --wr-transfer-item-line-height: var(--wr-control-line-height-sm);
   }
 
   &--sm &__empty,
@@ -251,6 +261,8 @@
   &:where([size='lg']) &__item {
     --wr-transfer-item-padding-y: var(--wr-space-sm);
     --wr-transfer-item-padding-x: var(--wr-space-md);
+    --wr-transfer-item-font-size: var(--wr-text-base);
+    --wr-transfer-item-line-height: var(--wr-control-line-height-lg);
   }
 
   &--lg &__empty,
