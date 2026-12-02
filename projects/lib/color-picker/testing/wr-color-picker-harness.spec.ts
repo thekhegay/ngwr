@@ -70,11 +70,11 @@ describe('WrColorPickerHarness', () => {
 
   afterEach(() => fixture.destroy());
 
-  it('opens on the HEX tab and reads the canonical eight-digit string', async () => {
+  it('opens on the HEX tab and reads the field, six digits at full opacity', async () => {
     const harness = await picker();
 
     expect(await harness.getTab()).toBe('hex');
-    expect(await harness.getHex()).toBe('#ff8800ff');
+    expect(await harness.getHex()).toBe('#ff8800');
   });
 
   it('drops the alpha digits when the picker has no alpha', async () => {
@@ -176,7 +176,7 @@ describe('WrColorPickerHarness', () => {
 
     await harness.blurHex();
 
-    expect(await harness.getHex()).toBe('#ff8800ff');
+    expect(await harness.getHex()).toBe('#ff8800');
     expect(fixture.componentInstance.touched).toBe(1);
   });
 
@@ -226,7 +226,7 @@ describe('WrColorPickerHarness', () => {
     await harness.pickSwatch('#00ff00');
 
     // A six-digit preset says nothing about alpha, so the current alpha survives it.
-    expect(await harness.getHex()).toBe('#00ff00ff');
+    expect(await harness.getHex()).toBe('#00ff00');
   });
 
   it('names what it does offer when a preset is not there', async () => {
@@ -245,7 +245,7 @@ describe('WrColorPickerHarness', () => {
   });
 
   it('matches on the colour, the tab and the disabled state', async () => {
-    expect(await loader.getHarnessOrNull(WrColorPickerHarness.with({ color: '#ff8800ff' }))).not.toBeNull();
+    expect(await loader.getHarnessOrNull(WrColorPickerHarness.with({ color: '#ff8800' }))).not.toBeNull();
     expect(await loader.getHarnessOrNull(WrColorPickerHarness.with({ tab: 'hex' }))).not.toBeNull();
     expect(await loader.getHarnessOrNull(WrColorPickerHarness.with({ tab: 'rgb' }))).toBeNull();
     expect(await loader.getHarnessOrNull(WrColorPickerHarness.with({ disabled: true }))).toBeNull();
@@ -290,7 +290,7 @@ describe('WrColorPickerTriggerHarness', () => {
   it('hands back a picker bound to its own value', async () => {
     const picker = await (await trigger('Brand')).open();
 
-    expect(await picker.getHex()).toBe('#ff0000ff');
+    expect(await picker.getHex()).toBe('#ff0000');
 
     await picker.setHex('#3969e2');
     expect(fixture.componentInstance.brand()).toBe('#3969e2ff');
@@ -301,7 +301,7 @@ describe('WrColorPickerTriggerHarness', () => {
     const brand = await (await trigger('Brand')).open();
     const accent = await (await trigger('Accent')).open();
 
-    expect([await brand.getHex(), await accent.getHex()]).toEqual(['#ff0000ff', '#00ff00ff']);
+    expect([await brand.getHex(), await accent.getHex()]).toEqual(['#ff0000', '#00ff00']);
   });
 
   it('closes on a second click and on Escape', async () => {

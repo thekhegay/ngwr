@@ -87,6 +87,11 @@ export default class MigrationPageComponent {
       after: 'Gone. `<wr-file-upload>` prints sizes as `wrBytes` does: `3.4 kB`.',
       update: 'Nothing',
     },
+    {
+      before: 'The colour picker HEX field and `WrColorPickerHarness.getHex()` read `#3969e2ff`',
+      after: '`#3969e2` at full opacity. `value` is written as before.',
+      update: 'Nothing',
+    },
   ];
 
   /** What v17 draws differently. No codemod: nothing in the source changes. */

@@ -199,7 +199,7 @@ it('sets a time and steps it', async () => {
   const picker = await trigger.open();
 
   await picker.setHex('#3969e2');
-  expect(await picker.getHex()).toBe('#3969e2ff');
+  expect(await picker.getHex()).toBe('#3969e2');
 
   await picker.setTab('rgb');
   expect(await picker.getRgb()).toEqual({ r: 57, g: 105, b: 226 });
@@ -1258,7 +1258,7 @@ export class MyWidgetHarness extends ComponentHarness {
   protected readonly colorPickerApi: readonly DocApiRow[] = [
     {
       name: 'getHex() / setHex(text) / blurHex() / isHexFocused()',
-      description: 'The colour as hex, 8 digits with alpha. Not the same as `value`.',
+      description: 'The colour as the HEX field prints it: 6 digits, 8 below full opacity. Not the same as `value`.',
       type: 'Promise<…>',
     },
     {
