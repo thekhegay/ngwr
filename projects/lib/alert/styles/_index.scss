@@ -45,7 +45,7 @@ $alert-colors: (
   // has one border value, and it is the one a consumer can reach.
   --wr-alert-border: transparent;
   // `-ink`, never the bare intent: this is the intent used AS TEXT on its own
-  // soft tint, and a bare `--wr-color-warning` there is 1.71:1 in the light
+  // soft tint, and a bare `--wr-color-warning` there is 1.83:1 in the light
   // theme. See the token note in AGENTS.md — `-contrast` is the other
   // direction, a label ON a filled intent.
   --wr-alert-title: var(--wr-color-info-ink);

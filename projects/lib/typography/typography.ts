@@ -52,7 +52,7 @@ export class WrTypography {
    * the page ink.
    * Every other tone is emphasis only: a tone never carries a state on its
    * own. Four of the five intents share one lightness, and `success` against
-   * `danger` is 1.05:1 as text, so the words have to name the state
+   * `danger` is 1.01:1 as text, so the words have to name the state
    * (`500 Server Error`, not a red `Request`) — or reach for `<wr-alert>`,
    * which draws a glyph per type.
    */

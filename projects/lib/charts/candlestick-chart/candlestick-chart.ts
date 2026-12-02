@@ -141,7 +141,7 @@ interface DrawnCandle {
  * danger by default - the words, the modifiers and the hooks the waterfall chart uses
  * for a change up and a change down. Both bodies are SOLID: a hollow rising body was two
  * 1px edges, which read thin beside every other chart's marks. The two intents sit
- * within 1.004:1 of each other in luminance, so on the drawing alone the direction is
+ * within 1.005:1 of each other in luminance, so on the drawing alone the direction is
  * colour; the tooltip gives the open and the close, `dataTable` gives every price, and
  * `hollow` draws a rising body as an outline again, the cue that survives greyscale and
  * print. `increaseColor` and `decreaseColor` swap the colours, for a market that draws

@@ -49,7 +49,7 @@ export function wrChartColor(index: number): string {
  * so each keeps its look until it does; a chart on the theme reads
  * {@link WR_CHART_PALETTE}.
  *
- * `warning` measures 1.71:1 on a white surface, under the 3:1 a graphic needs, which
+ * `warning` measures 1.99:1 on a white surface, under the 3:1 a graphic needs, which
  * is one of the reasons the theme's palette replaced it.
  *
  * @internal

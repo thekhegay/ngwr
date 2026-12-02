@@ -114,9 +114,9 @@ export class WrTag {
   /**
    * Color variant — decoration or category, never the state on its own. The
    * label carries the state (`Failed`, not a red `Build`): four of the five
-   * intents share one lightness and `success` against `danger` is 1.004:1, so a
-   * reader who cannot separate red from green cannot tell those two tags
-   * apart, and `primary` and `info` are the same blue to everyone. When a tag has to stand
+   * intents share one lightness and `success` against `danger` is within 1.005:1,
+   * so a reader who cannot separate red from green cannot tell those two tags
+   * apart. When a tag has to stand
    * for a status by itself, give it an `icon` as well — register one with
    * `provideWrIcons(wrLucideIcons({ 'octagon-alert': OctagonAlert }))`, then write
    * `<wr-tag color="danger" icon="octagon-alert">Failed</wr-tag>`.

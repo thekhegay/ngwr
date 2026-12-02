@@ -327,7 +327,7 @@
         // `-ink`, not the bare intent. The label is TEXT on whatever surface the
         // host gives the transparent button, and the bare token does not clear
         // AA there: `#3567ff` on the dark canvas measures 4.06:1, and in light
-        // `warning` is 1.71:1 on white. `-ink` is the token calibrated for exactly
+        // `warning` is 1.99:1 on white. `-ink` is the token calibrated for exactly
         // this role — it darkens in light and lightens in dark, so one declaration
         // answers both. It reads a shade off the solid variant's fill rather than
         // identical to it, which is the price of a label anyone can read.

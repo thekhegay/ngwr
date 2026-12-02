@@ -64,7 +64,7 @@ import {
 import type { WrAuroraEdge } from './types';
 
 /** The stops' fallbacks where a hook resolves to nothing: green, blue, violet. */
-const FALLBACK_STOPS = ['#008800', '#3969e2', '#8a4fcf'] as const;
+const FALLBACK_STOPS = ['#008657', '#3969e2', '#8a4fcf'] as const;
 
 /**
  * A curtain of light hanging from one edge of a section and reaching part of

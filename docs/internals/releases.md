@@ -226,7 +226,8 @@ that sequence is a position rather than an oversight:
   reported, not edited. It has nothing for the `fileUpload.unit*` and
   `fileUpload.size` catalog keys, which have no successor, or for the visual
   changes (table cell padding, typeset heading weights, affix icon sizes, the
-  chart track): MIGRATION.md carries those, as it does for v10 and v11.
+  chart track, the intent palette rebuilt in OKLCH with `info` on its own hue):
+  MIGRATION.md carries those, as it does for v10 and v11.
 - **v14 ships `migration-v14`, split down the middle of the rule**, and that
   split is the thing to copy. It REWRITES the six renames — on `<wr-alert>`
   from `closeable` to `closable`, on `<wr-table>` from `totalItems` to `total`,

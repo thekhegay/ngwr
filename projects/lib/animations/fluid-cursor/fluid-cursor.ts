@@ -50,10 +50,10 @@ import type { WrFluidCursorQuality } from './types';
 /** The palette hooks, in stroke order, each with what it is read as where the sheet is missing. */
 const PALETTE_HOOKS: readonly (readonly [string, string])[] = [
   ['var(--wr-fluid-cursor-color-1)', '#3969e2'],
-  ['var(--wr-fluid-cursor-color-2)', '#dc3137'],
-  ['var(--wr-fluid-cursor-color-3)', '#ffba00'],
-  ['var(--wr-fluid-cursor-color-4)', '#008800'],
-  ['var(--wr-fluid-cursor-color-5)', '#3472d9'],
+  ['var(--wr-fluid-cursor-color-2)', '#d53c3d'],
+  ['var(--wr-fluid-cursor-color-3)', '#faa617'],
+  ['var(--wr-fluid-cursor-color-4)', '#008657'],
+  ['var(--wr-fluid-cursor-color-5)', '#007ea8'],
 ];
 
 /** How much of the pointer's speed a unit `force` hands the fluid. */

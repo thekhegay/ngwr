@@ -18,16 +18,16 @@
 // exactly how it reads as a bug rather than a boundary.
 //
 // It is a boundary, and the deriving is what could not be shipped. The dark
-// intents are not the light ones lightened: `success` and `danger` are moved
-// 33% and 21% to clear the black/white flip point on a dark ground, `warning`
-// is deliberately left alone because white cannot reach it at any tone worth
-// shipping, and `primary` is deepened until its label can go white — a
-// direction no formula would take on its own. A `color.scale()` applied to an
-// arbitrary seed reproduces none of that; what it reproduces is the class of
-// failure the hand-tuning exists to prevent, silently, in the scheme where
-// nobody looks first. Deriving the dark palette from the seed would trade a
-// visible wrong colour for an invisible failing contrast ratio, and that is
-// the worse of the two.
+// intents are not the light ones lightened: `success`, `danger` and `info` sit
+// at the same white-label cap as in light and lean to the hue that holds more
+// chroma there, `warning` is lightened because its label is black either way,
+// and `primary` is deepened until its label can go white, a direction no
+// formula would take on its own. A `color.scale()` applied to an arbitrary seed
+// reproduces none of that; what it reproduces is the class of failure the
+// hand-tuning exists to prevent, silently, in the scheme where nobody looks
+// first. Deriving the dark palette from the seed would trade a visible wrong
+// colour for an invisible failing contrast ratio, and that is the worse of the
+// two.
 //
 // So carry a rebrand across yourself, with the same arithmetic the light
 // palette uses. `rebrand()` below is that arithmetic, and its second argument
@@ -44,56 +44,56 @@
 // in yours. `contrast()` is exported for the same reason: it tells you which
 // label a candidate fill will get before you ship it.
 
-// Five intents are deliberately deeper than their "brand" tone, and the reason is
-// arithmetic rather than taste. `_contrast()` picks whichever of black / white
-// scores HIGHER against the fill, and those two are equal at √21 ≈ 4.58 — so an
-// intent lighter than that gets a black label whatever anyone prefers. At the old
-// tones white measured 3.10–3.99 (below AA) and black 5.26–6.77, so black won on
-// merit and the labels read muddy on a saturated mid-tone.
+// One family: the four intents with a white label share one tone, and the
+// reason is arithmetic rather than taste. `_contrast()` picks whichever of
+// black / white scores HIGHER against the fill, and those two are equal at
+// √21 ≈ 4.58, so an intent lighter than that gets a black label whatever anyone
+// prefers. `success`, `danger` and `info` sit just past the flip, at OKLCH
+// lightness 0.55 to 0.59: white 4.62 on each, black 4.54 or 4.55. `primary` is
+// the brand colour and a step deeper, at white 4.89.
 //
-// Each of the five now sits just past the flip: white 4.60–4.64, black 4.52–4.56.
-// The shift is 8–20% of the previous tone. `warning` is NOT in that set and
-// cannot be — white needs `#906900` on it, which is brown, not a warning colour;
-// it keeps its black label, which is correct at 12.28.
+// Chroma is matched as far as sRGB reaches at that tone: `primary` and `danger`
+// at 0.19, `success` (hue 160) and `info` (hue 231) at the gamut edge, 0.12 and
+// 0.11. `info` is 34 degrees of hue from `primary`.
+//
+// `warning` is NOT in that set and cannot be: white needs `#a26900` at its hue,
+// which is brown, not a warning colour. It keeps its black label, at 10.53.
 $base-colors: (
   primary: #3969e2,
-  success: #008800,
-  warning: #ffba00,
-  danger: #dc3137,
-  info: #3472d9,
+  success: #008657,
+  warning: #faa617,
+  danger: #d53c3d,
+  info: #007ea8,
 ) !default;
 
-// The intents re-tuned for the dark canvas — the second argument of each
+// The intents re-tuned for the dark canvas, the second argument of each
 // intent's `light-dark()` in the `:root` loop below. An intent missing here
-// (`info`) keeps its light value in both schemes.
+// keeps its light value in both schemes.
 //
 // A colour is a SEED, and its four shades are derived the way the light ones
 // are. A map pins them by hand instead, which is what `primary` needs: its
-// shades are not `color.adjust()` of its base, and the shipped values are the
-// ones hover and focus were measured with.
+// shades are not steps of its base, and the shipped values are the ones hover
+// and focus were measured with.
 //
 // `primary`: the light base reads a touch dim on the deep canvas. What carries
-// here is SATURATION, not lightness — `#3567ff` is only ~7% more luminous than
+// here is SATURATION, not lightness: `#3567ff` is only ~7% more luminous than
 // the light base but runs the blue channel to 255, and the shades follow it so
-// hover and focus rings stay visible against slate-900. Deep enough for a WHITE
-// label, and no deeper: the previous `#5b85ff` sat at white 3.36 / black 6.24,
-// so it took a BLACK label while the light theme's primary took white — one
-// intent labelled two ways across the schemes. `#3567ff` reads white 4.63 /
-// black 4.54. Scaling the channels toward black reaches the same ratio at
-// `#4c6fd6`, but that is S 63%, duller, which is the opposite of what the
-// re-tune exists for.
+// hover and focus rings stay visible against the canvas. Deep enough for a WHITE
+// label, and no deeper: white 4.63 / black 4.54. Scaling the channels toward
+// black reaches the same ratio at `#4c6fd6`, but that is S 63%, duller, which
+// is the opposite of what the re-tune exists for.
 //
-// `success` and `danger` are past the black/white flip point here too — see the
-// note above `$base-colors`. The dark canvas wants a LIGHTER fill, so the
-// deepening costs more here than in the light theme (33% and 21%), and that is
-// the trade: a duller green, in exchange for a label that is legible rather than
-// muddy. `warning` is lightened only — white cannot reach it at any tone worth
-// shipping.
+// `success`, `danger` and `info` follow the same idea inside the same cap. The
+// white label holds them to the light theme's tone (white 4.65, 4.63, 4.61), so
+// each takes the chroma the gamut gives instead: `success` at hue 155, `info`
+// at hue 235, `danger` a step more saturated. All four read 4.05 to 4.08 on the
+// dark surface, past the 3:1 a graphic needs. `warning` is lightened only, with
+// a black label at 11.79.
 //
 // Private on purpose. Configuring the dark side is `rebrand()`'s second
 // argument, which takes the same measuring as any other seed; a forwarded map
-// would be a second way to say it, and would replace all four entries the
-// moment an app named one.
+// would be a second way to say it, and would replace every entry the moment an
+// app named one.
 $_dark-intents: (
   primary: (
     base: #3567ff,
@@ -102,9 +102,10 @@ $_dark-intents: (
     dark: #2848aa,
     darker: #183179,
   ),
-  success: #23863c,
-  warning: #ffcc33,
-  danger: #ca4949,
+  success: #00864c,
+  warning: #fcb52c,
+  danger: #d93639,
+  info: #007daf,
 );
 
 // Dark text used on light backgrounds.
@@ -142,10 +143,10 @@ $contrast-light: #ffffff !default;
 /// and be read here without a cycle.
 $ink-mix-more: (
   primary: 53%,
-  success: 55%,
-  warning: 36%,
-  danger: 53%,
-  info: 54%,
+  success: 53%,
+  warning: 38%,
+  danger: 51%,
+  info: 53%,
 ) !default;
 
 // Adding a sixth intent to `$base-colors` without a share above would leave it
@@ -227,9 +228,25 @@ $ink-mix-more: (
   @return light-dark($light, $dark);
 }
 
+/// `$c` moved by `$delta` of OKLCH lightness, hue and chroma held, then mapped
+/// into sRGB and rounded to whole channels, so the token is a plain hex that
+/// `_contrast()` and a canvas parser can both read. OKLCH because its lightness
+/// is perceptual: one step is the same move on a green and on an amber.
+@function _step($c, $delta) {
+  $moved: color.adjust(color.to-space($c, oklch), $lightness: $delta);
+  $rgb: color.to-space(color.to-gamut($moved, $space: rgb, $method: local-minde), rgb);
+  // `color.change()` on a hex serialises as hex, where `rgb()` would print itself.
+  @return color.change(
+    #000000,
+    $red: math.round(color.channel($rgb, 'red')),
+    $green: math.round(color.channel($rgb, 'green')),
+    $blue: math.round(color.channel($rgb, 'blue'))
+  );
+}
+
 /// An intent's base and four shades in ONE scheme: from a seed, the shades are
-/// the same lightness steps both palettes have always used; from a map, any shade
-/// it names is taken as written.
+/// the same OKLCH lightness steps for every intent in both palettes; from a map,
+/// any shade it names is taken as written.
 @function _shades($spec) {
   $base: $spec;
   @if meta.type-of($spec) == 'map' {
@@ -238,10 +255,10 @@ $ink-mix-more: (
 
   $shades: (
     base: $base,
-    dark: color.adjust($base, $lightness: -5%),
-    darker: color.adjust($base, $lightness: -10%),
-    light: color.adjust($base, $lightness: 5%),
-    lighter: color.adjust($base, $lightness: 10%),
+    dark: _step($base, -5%),
+    darker: _step($base, -10%),
+    light: _step($base, 5%),
+    lighter: _step($base, 10%),
   );
 
   @if meta.type-of($spec) == 'map' {
@@ -430,55 +447,36 @@ $ink-mix-more: (
 
   // `-ink`: the intent used as TEXT on `--wr-color-surface`.
   //
-  // v10 fixed the opposite direction — `-contrast`, the label ON a filled
-  // intent. The inverse was never covered: an outlined / bordered variant paints
-  // the hue as its own label, and on a TINTED surface the light theme still
-  // fails there. Measured on #ebeff4, the lightest surface, after v11 deepened
-  // five of them: medium 4.01, success 4.02, danger 4.01, info and secondary
-  // 3.99 — all under the 4.5 bar — and warning 1.48, which nothing rescues.
-  // (On pure white those five now clear it at 4.61–4.64; the tint is what makes
-  // `-ink` necessary rather than optional.) Dark passes on all of them, because
-  // its bases are lighter for a dark canvas and that happens to be the
-  // accessible direction.
+  // `-contrast` is the label ON a filled intent; this is the inverse. An
+  // outlined or soft variant paints the hue as its own label, and the bare
+  // intent does not hold there: on its own `-soft` tint it reads 3.90 to 4.17
+  // in light and 3.64 to 3.75 in dark, and `warning` 1.83 in light.
   //
   // Mixing toward `--wr-color-gray-6` darkens in light and lightens in dark
-  // from ONE declaration, because that token itself flips. The share is per intent rather than uniform — warning has to travel
-  // furthest (a yellow readable on white is not yellow), and forcing every
-  // intent to warning's share would drag primary to near-navy for no reason.
-  // Each is the measured minimum that clears 4.5:1 in BOTH themes on the surface
-  // and on the tag's 6% / 10% tints, with 3pp of headroom.
-  // Calibrated against the `-soft` TINT, not the plain surface — it is the
+  // from ONE declaration, because that token itself flips. The share is per
+  // intent rather than uniform: `warning` has to travel furthest (a yellow
+  // readable on white is not yellow), and forcing every intent to its share
+  // would drag `primary` to near-navy for no reason.
+  //
+  // Calibrated against the `-soft` TINT, not the plain surface: it is the
   // darker of the two backgrounds `-ink` is documented for, in both themes, so
-  // it is the binding one.
+  // it is the binding one. The target is 5.0:1 rather than AA's 4.5, which sits
+  // inside rounding distance of the line: anything that shifts the background a
+  // little pushes a 4.6 under.
   //
-  // Each share is the LARGEST (most saturated) value that still reaches 5.0:1
-  // there. Targeting AA's 4.5 exactly is what the first pass did, and it left
-  // every intent between 4.59 and 4.83 — inside rounding distance of the line.
-  // Anything that shifted the background a little then pushed it under:
-  // `wr-typography--code` measured 4.24 with `success-ink`, `wr-tag--primary`
-  // 4.42. Half a point of headroom absorbs that, for 2–7 points of share.
-  //
-  // Going further is not free: 5.25 costs 7–11 points and 5.5 up to 14, which
-  // on `primary` meant 93% -> 79% and a visibly muddier blue. (That trade was
-  // priced on the PRE-v11 bases; moving a base reprices it, as `primary` below
-  // shows — 78% now buys 5.0, not 5.5.)
-  //
-  // `primary` was re-derived when the DARK base deepened to #3567ff so its label
-  // could go white: a deeper base makes the ink deeper too, which on a dark tint
-  // is the losing direction. axe measured the old 86% at 4.48:1 on the sidebar's
-  // own tint — under AA, never mind the target. 78% is the most saturated share
-  // that reaches 5.0 there (5.04), and it only helps the light theme, where a
-  // lower share means MORE `--wr-color-gray-6` and a deeper ink on a pale tint.
-  // Solved against the exact pair axe resolved on the page (#4e79fd on #0f1a36),
-  // because a hand-rolled composite of the tint over the canvas does not
-  // reproduce what the browser paints — this file's own numbers are arithmetic,
-  // and `pnpm check:contrast` is the authority.
+  // `primary` and `warning` take the LARGEST (most saturated) share that
+  // reaches 5.0:1 in the scheme that binds: 5.01 in dark and 5.15 in light.
+  // `success`, `danger` and `info` keep headroom, 5.5 to 6.0 in dark, for the
+  // harsher grounds an ink lands on: on `--wr-color-fill-strong` in dark they
+  // read 5.03 to 5.58, and their largest shares (77%, 75%, 77%) would leave
+  // 4.57 to 4.70 there. These are arithmetic on the tint composited over the
+  // surface, and `pnpm check:contrast` is the authority.
   $ink-mix: (
-    primary: 78%,
-    success: 67%,
-    warning: 48%,
-    danger: 72%,
-    info: 71%,
+    primary: 77%,
+    success: 65%,
+    warning: 51%,
+    danger: 68%,
+    info: 69%,
   );
 
   @each $name, $share in $ink-mix {
@@ -506,8 +504,8 @@ $ink-mix-more: (
 /// to say so. It is not, for two separate reasons, and each hits a different
 /// half of the set:
 ///
-/// - `-dark`, `-darker`, `-light` and `-lighter` are `color.adjust()` — Sass
-///   arithmetic, resolved when the stylesheet is COMPILED. No runtime value can
+/// - `-dark`, `-darker`, `-light` and `-lighter` are OKLCH lightness steps, Sass
+///   arithmetic resolved when the stylesheet is COMPILED. No runtime value can
 ///   feed them, so a pink subtree kept a blue `:hover`, which is `-dark`.
 /// - `-soft`, `-soft-border`, `-active` and `-ink` are written
 ///   in terms of `var()`, which is the mechanism that lets them re-derive — but
@@ -608,7 +606,7 @@ $ink-mix-more: (
   // through the `canvas` mixin. Both sides are steps of the fixed scale: 1.10:1
   // against the surface in light and 1.07:1 in dark. Body text reads 16.12:1 on
   // it in light and muted text 6.87:1; an `-ink` on its own `-soft` tint drops
-  // to 4.64:1 at worst (`warning`), above AA and under the 5.0 target, and dark
+  // to 4.75:1 at worst (`warning`), above AA and under the 5.0 target, and dark
   // only gains. Declared here and not in `derived()`: a `:root` rebrand would
   // re-declare it after the `prefers-contrast: more` override and switch that
   // off.

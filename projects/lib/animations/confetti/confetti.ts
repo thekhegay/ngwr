@@ -56,10 +56,10 @@ const CONFETTI_STRIP_EVERY = 5;
  */
 const CONFETTI_COLORS: readonly (readonly [hook: string, fallback: string])[] = [
   ['var(--wr-confetti-color-1)', '#3969e2'],
-  ['var(--wr-confetti-color-2)', '#008800'],
-  ['var(--wr-confetti-color-3)', '#ffba00'],
-  ['var(--wr-confetti-color-4)', '#dc3137'],
-  ['var(--wr-confetti-color-5)', '#3472d9'],
+  ['var(--wr-confetti-color-2)', '#008657'],
+  ['var(--wr-confetti-color-3)', '#faa617'],
+  ['var(--wr-confetti-color-4)', '#d53c3d'],
+  ['var(--wr-confetti-color-5)', '#007ea8'],
 ];
 
 /** One piece of paper in the air. Positions in CSS px, velocities in px/s, angles in rad. */

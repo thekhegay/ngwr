@@ -90,7 +90,7 @@ provideWr(withTheme({ defaultMode: 'light', storageKey: null }));`,
     success: #22c55e,
     warning: #f59e0b,
     danger: #f43f5e,
-    info: #3472d9,
+    info: #007ea8,
   )
 );
 

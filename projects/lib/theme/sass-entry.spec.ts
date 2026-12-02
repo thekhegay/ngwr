@@ -176,7 +176,7 @@ describe("the public entry `@use 'ngwr/theme'`", { timeout: COMPILE_TIMEOUT }, (
     // is `rebrand()`'s second argument, by design.
     const tokens = declarations(
       compile(
-        `@use 'theme' with ($base-colors: (primary: #4f46e5, success: #008800, warning: #ffba00, danger: #dc3137, info: #3472d9));`
+        `@use 'theme' with ($base-colors: (primary: #4f46e5, success: #008657, warning: #faa617, danger: #d53c3d, info: #007ea8));`
       )
     );
 
@@ -339,7 +339,7 @@ describe('rebrand()', { timeout: COMPILE_TIMEOUT }, () => {
 
   it('re-includes the composed tokens on the element it lands on', () => {
     expect(tokens('(primary: #be123c)').get('--wr-color-primary-ink')).toBe(
-      'color-mix(in srgb, var(--wr-color-primary) 78%, var(--wr-color-gray-6))'
+      'color-mix(in srgb, var(--wr-color-primary) 77%, var(--wr-color-gray-6))'
     );
   });
 

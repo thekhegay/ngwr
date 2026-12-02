@@ -2128,7 +2128,7 @@ export const CSS_VARS = {
       { name: "--wr-result-extra-margin-top", default: "var(--wr-space-sm)", scope: ".wr-result" },
       { name: "--wr-result-font-family", default: "var(--wr-font-family-base)", scope: ".wr-result" },
       { name: "--wr-result-gap", default: "var(--wr-space-md)", scope: ".wr-result" },
-      { name: "--wr-result-info-color", default: "var(--wr-color-primary-ink)", scope: ".wr-result" },
+      { name: "--wr-result-info-color", default: "var(--wr-color-info-ink)", scope: ".wr-result" },
       { name: "--wr-result-padding-x", default: "var(--wr-space-xl)", scope: ".wr-result" },
       { name: "--wr-result-padding-y", default: "var(--wr-space-xl)", scope: ".wr-result" },
       { name: "--wr-result-success-color", default: "var(--wr-color-success-ink)", scope: ".wr-result" },

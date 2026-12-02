@@ -61,10 +61,10 @@
     // reads, so the step moves up with it and the three strengths still ascend.
     --wr-border-strong: light-dark(var(--wr-color-gray-500), var(--wr-color-gray-400));
 
-    // The step behind the surface closes. On the light canvas an `-ink` at its
-    // high-contrast share reads 6.41:1 to 6.97:1 on a `-soft` tint for three
-    // intents, under the 7:1 this block promises, and the deepened hairline
-    // above already separates a card from the page.
+    // The step behind the surface closes. On the light canvas `warning-ink` at
+    // its high-contrast share reads 6.52:1 on its `-soft` tint, under the 7:1
+    // this block promises, and the deepened hairline above already separates a
+    // card from the page.
     --wr-color-canvas: var(--wr-color-surface);
 
     @each $name, $share in colors.$ink-mix-more {

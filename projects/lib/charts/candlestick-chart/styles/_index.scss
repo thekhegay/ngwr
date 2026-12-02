@@ -40,7 +40,7 @@ $-body: calc(100% - $-upper - $-lower);
   // down are: the status roles on purpose, since up and down are what they mean here,
   // where a series of the chart palette would mean nothing. Both measure over 4:1 against
   // the surface in either scheme, past the 3:1 WCAG 1.4.11 asks of a mark a reader needs.
-  // They sit within 1.004:1 of each other in luminance, so `hollow` is the cue for a
+  // They sit within 1.005:1 of each other in luminance, so `hollow` is the cue for a
   // reader who cannot split them: it draws a rising body as an outline.
   --wr-candlestick-chart-increase-color: var(--wr-color-success);
   --wr-candlestick-chart-decrease-color: var(--wr-color-danger);

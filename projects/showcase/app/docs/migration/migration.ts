@@ -108,6 +108,11 @@ export default class MigrationPageComponent {
       before: '`--wr-chart-track`',
       after: 'From a 60% wash of `--wr-border-base` to `--wr-color-fill-strong`.',
     },
+    {
+      before: 'The five intent colours',
+      after:
+        'New values, same token names: `success` is emerald, `warning` a deeper amber, `info` a sky blue apart from `primary`, and the shades step in OKLCH. `$base-colors` or `rebrand()` with the old values (`#008800`, `#ffba00`, `#dc3137`, `#3472d9`) pins the old bases.',
+    },
   ];
 
   /** The v16 renames, one row per entry point. */

@@ -63,8 +63,8 @@
   // no glyph and nothing beside it that names the state: `title` and `time` are
   // both optional, so an item written as `<wr-timeline-item color="danger">`
   // may carry no text of its own at all. Colour cannot do the work here —
-  // four of the five intents sit inside a 1.061:1 band of relative luminance
-  // in light and 1.006:1 in dark, and success against danger is 1.004:1.
+  // four of the five intents sit inside a 1.060:1 band of relative luminance
+  // in light and 1.008:1 in dark, and success against danger is within 1.005:1.
   //
   // The shapes follow the vocabulary the library already uses: a triangle is a
   // warning in `wr-alert` and `wr-result`, so it is a warning here. The base

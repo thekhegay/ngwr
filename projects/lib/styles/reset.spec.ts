@@ -98,7 +98,7 @@ describe("the reset `@use 'ngwr/reset'`", { timeout: COMPILE_TIMEOUT }, () => {
 
   it('compiles above a configured theme, which it no longer loads first', () => {
     const css = compile(
-      `${RESET} @use 'theme' with ($base-colors: (primary: #4f46e5, success: #008800, warning: #ffba00, danger: #dc3137, info: #3472d9));`
+      `${RESET} @use 'theme' with ($base-colors: (primary: #4f46e5, success: #008657, warning: #faa617, danger: #d53c3d, info: #007ea8));`
     );
 
     expect(css).toMatch(/--wr-color-primary:\s*light-dark\(#4f46e5,/);

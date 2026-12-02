@@ -310,7 +310,7 @@ describe('WrConfetti', () => {
     tick(0);
     expect(ctx.clearRect).toHaveBeenCalledTimes(1);
     expect(painted()).toBe(CONFETTI_COUNT);
-    expect(new Set(ctx.fills)).toEqual(new Set(['#3969e2', '#008800', '#ffba00', '#dc3137', '#3472d9']));
+    expect(new Set(ctx.fills)).toEqual(new Set(['#3969e2', '#008657', '#faa617', '#d53c3d', '#007ea8']));
 
     const gone = runOut();
 

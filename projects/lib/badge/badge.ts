@@ -54,7 +54,7 @@ export class WrBadge {
   /**
    * Color variant. Maps to `--wr-color-*` CSS variables from the theme. It is
    * decoration or category, never the state on its own: four of the five intents
-   * share one lightness and `success` against `danger` is 1.004:1, so the label
+   * share one lightness and `success` against `danger` is within 1.005:1, so the label
    * has to say the state (`Offline`, not a red `Status`). A badge draws no
    * icon — when a chip must stand for a status without words, use `<wr-tag>`
    * with its `icon` input.

@@ -165,7 +165,7 @@ makes the step visible. `@include theme.canvas` at a stylesheet root paints
 `:where(body)`; inside a rule it paints that element, which is how an app on
 `wr-layout` opts in (`.wr-layout-content { @include theme.canvas; }`), since the
 layout paints `surface` over `body`. In light an `-ink` on its `-soft` tint
-reads 4.64:1 at worst on the canvas (`warning`), above AA and under the 5.0
+reads 4.75:1 at worst on the canvas (`warning`), above AA and under the 5.0
 target; dark only gains. Under `prefers-contrast: more` the token is the
 surface: the 7:1 ink shares do not hold on the light canvas, and the deepened
 hairline separates a card from the page. `--wr-color-hover` and
@@ -322,16 +322,17 @@ values ARE the ceiling for every intent — there is no share to tune, and a
 extremes (`#000` / `#fff`), which puts every intent at its theoretical maximum.
 Because it picks, the label an intent gets is decided by the FILL: the two
 candidates are equal at √21 ≈ 4.58, so anything lighter than that takes a black
-label no matter what anyone prefers. That is the whole reason v11 deepened five
-intents — `secondary`, `success`, `danger`, `info`, `medium` — just past the flip
-(light theme: white 4.60–4.64, black 4.52–4.56, an 8–20% shift in tone); at the
-old tones white measured 3.10–3.99, below AA, so a muddy black label won on
-merit. `warning` (black at 12.28:1) is deliberately NOT in that set and cannot
-be — white needs `#906900` on it, which is brown, not a warning colour. Two of
-those five, `secondary` and `medium`, are gone with v15; the deepening stands
-for the three that remain. Every intent clears AA; the tightest is now `info`
-at 4.61:1 with `danger` at 4.63:1, where white already wins and pure white is
-the ceiling, so the only lever left is the fill itself.
+label no matter what anyone prefers. That is the whole reason `success`,
+`danger` and `info` sit just past the flip (light theme: white 4.62 on each,
+black 4.54 or 4.55), with `primary` a step deeper at 4.89. `warning` (black at
+10.53:1) is deliberately NOT in that set and cannot be: white needs `#a26900`
+on it, which is brown, not a warning colour. Every intent clears AA; the
+tightest is `info` in dark at 4.61:1, where white already wins and pure white
+is the ceiling, so the only lever left is the fill itself. Since v17 the five
+are one family in OKLCH: the four with a white label share a tone, chroma is
+matched as far as sRGB reaches (`success` and `info` sit at the gamut edge),
+`info` has a hue of its own, and the four shades are OKLCH lightness steps of
+5 and 10 points, mapped into sRGB.
 
 **In the DARK theme those two roles cannot both be satisfied, and the arithmetic
 says so.** A patch after v11 deepened the dark `primary` from `#5b85ff` to
@@ -386,16 +387,13 @@ over AA's 4.5: the first pass aimed at 4.5 exactly and left every intent between
 (`wr-typography--code` measured 4.24, `wr-tag--primary` 4.42). **v11 moved five of
 the bases without re-deriving the shares**, which cuts both ways: a deeper base
 darkens the ink, which raises contrast on a light tint and lowers it on a dark
-one, so the light theme sits at 5.03–6.56 while dark slipped. `primary` has since
-been re-derived from 86% to **78%** — the dark base deepening dropped it to
-4.48:1 on the sidebar's own tint, a real AA failure axe caught, and 78% is the
-most saturated share that reaches 5.0 there (5.04). Lowering a share only helps
-the light theme, where less intent means more `--wr-color-gray-6`. The one
-recorded laggard was `secondary-ink` in DARK at 4.78 — clear of AA, under the
-documented target — and v15 removed that intent, so nothing measured sits below
-the target today. That is not the same as everything clearing it: v11 moved
-`success` and `danger` without re-deriving either share, so measure before you
-trust the four that remain. **Derive against the pair axe resolved on
+one. **v17 re-derived all five with the new bases**, by arithmetic on the tint
+composited over `--wr-color-surface`: `primary` 77% (5.01 in dark, which
+binds) and `warning` 51% (5.15 in light, which binds) are the most saturated
+shares that reach 5.0; `success` 65%, `danger` 68% and `info` 69% keep headroom
+(5.5 to 6.0 in dark) for the harsher grounds an ink lands on, and their largest
+shares would be 77%, 75% and 77%. Lowering a share only helps the light theme,
+where less intent means more `--wr-color-gray-6`. **Derive against the pair axe resolved on
 the page, not against a hand-rolled composite:** compositing the `-soft` tint over
 the canvas by hand reproduces the ink colour exactly and the BACKGROUND not at all
 (4.14 computed where axe measured 4.48, and it missed the then-recorded
@@ -413,10 +411,10 @@ its own `-soft` tint. In the dark theme the bare token is now unusable as text f
 showcase learned this the hard way across 193 routes. The v11 deepening changed
 the first half of that story and
 not the second: a bare `--wr-color-<intent>` as text now clears AA on the plain
-light surface for every intent but `warning` (1.71:1) — but
+light surface for every intent but `warning` (1.99:1), but
 on its own `-soft` tint, which is where outlined / ghost / tinted variants
-actually paint it, it still fails everywhere (1.60–4.17 in light, 3.65–4.84 in
-dark). That tint is what `-ink` is calibrated against, so those variants take
+actually paint it, it still fails (1.83–4.17 in light, 3.64–3.75 in dark for
+the four with a white label). That tint is what `-ink` is calibrated against, so those variants take
 `-ink` regardless of how the bare intent scores on white. `-ink` is a
 `color-mix` toward `--wr-color-gray-6`, the ramp's ink
 step, which is itself a `light-dark()` pair — so one declaration darkens in light

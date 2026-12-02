@@ -35,8 +35,6 @@ export type WrTypographyAlign = 'start' | 'center' | 'end' | 'justify';
  * (`--wr-color-on-surface` and `-on-surface-muted`) rather than those intents,
  * so the rename moves the name onto what the value does.
  *
- * `info` is deliberately not here, and that is why five intents give four
- * tones: it is the same blue as `primary` to every reader, so as emphasis it
- * would be a second name for one appearance.
+ * `info` is not a tone, which is why five intents give four.
  */
 export type WrTypographyTone = 'base' | 'muted' | 'primary' | 'success' | 'warning' | 'danger';
