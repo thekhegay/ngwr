@@ -1,0 +1,45 @@
+// Numbered steps: a run of sibling `<ngwr-doc-section class="ngwr-step">`. Each
+// keeps its heading and anchor and shows its whole content; the number sits
+// beside the heading and a rail joins it to the next step.
+//
+// A class on the sections rather than an `<ol>` around them, because the page
+// shell reads its direct children for "On this page" and spaces them itself.
+// `wr-stepper` is not used: it shows the active step only.
+.ngwr-step {
+  position: relative;
+  padding-inline-start: 3rem;
+  counter-increment: ngwr-step;
+
+  &:not(.ngwr-step ~ .ngwr-step) {
+    counter-reset: ngwr-step;
+  }
+
+  // The size of the section heading's line box, so the two share a centre line.
+  &::before {
+    content: counter(ngwr-step);
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--wr-color-primary-soft);
+    color: var(--wr-color-primary-ink);
+    font-size: var(--wr-text-sm);
+    font-weight: var(--wr-font-weight-bold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  // The rail runs through the gap under the section and stops short of the
+  // next number. The last step has none.
+  &:has(+ .ngwr-step)::after {
+    content: '';
+    position: absolute;
+    inset-block: 2.5rem -1.5rem;
+    inset-inline-start: calc(1rem - 0.5px);
+    width: 1px;
+    background: var(--wr-border-base);
+  }
+}

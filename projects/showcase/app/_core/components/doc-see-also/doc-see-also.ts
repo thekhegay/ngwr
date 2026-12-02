@@ -10,9 +10,7 @@ import type { DocSeeAlsoKind, DocSeeAlsoLink } from './types';
 
 import { relatedOf, routeKey } from '#core/utils';
 import { type DocPageRef, pageOfRoute } from '#core/utils/deps';
-
-/** The most cards one grid shows, hand-picked ones included. */
-const MAX_LINKS = 8;
+import { SEE_ALSO_MAX, seeAlsoCount } from '#core/utils/related';
 
 /**
  * A page's description as a card's one line: the `wrDocRich` forms reduced to their words, and the first sentence
@@ -70,7 +68,7 @@ export class DocSeeAlsoComponent {
 
   /**
    * The hand-picked links, then the curated `RELATED` for this route, then the pages it is built on or demoed with —
-   * each route once, eight cards at most.
+   * each route once, cut to the count `seeAlsoCount()` gives, so the rows of the grid are full.
    */
   protected readonly all = computed<readonly DocSeeAlsoLink[]>(() => {
     const seen = new Set<string>();
@@ -82,10 +80,11 @@ export class DocSeeAlsoComponent {
         return true;
       })
       .map(link => filled(link, pageOfRoute(link.url.join('/'))));
-    const more = relatedOf(this.router.url, seen, MAX_LINKS - own.length).map(page =>
+    const more = relatedOf(this.router.url, seen, SEE_ALSO_MAX - own.length).map(page =>
       filled({ title: page.title, url: [`/${page.route}`] }, page)
     );
-    return [...own, ...more].slice(0, MAX_LINKS);
+    const all = [...own, ...more];
+    return all.slice(0, seeAlsoCount(all.length));
   });
 
   /** Whether every card has a kind label: one row, one set of parts. */

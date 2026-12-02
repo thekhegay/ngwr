@@ -77,17 +77,21 @@
     </ul>
   </ngwr-doc-section>
 
-  <div class="intro-support wr-not-typeset">
-    <div class="intro-support__mark">
-      <wr-icon name="ngwr" />
-      <wr-icon name="heart" class="intro-support__heart" />
-    </div>
-    <h2 wrTypography variant="h5">Support Open Source</h2>
-    <p>If ngwr saves you time, star it on GitHub.</p>
-    <a wr-btn color="primary" icon="github" href="https://github.com/thekhegay/ngwr" target="_blank" rel="noreferrer">
-      Star on GitHub
-    </a>
-  </div>
+  <a
+    class="ngwr-link-card intro-support wr-not-typeset"
+    href="https://github.com/thekhegay/ngwr"
+    target="_blank"
+    rel="noreferrer"
+  >
+    <span class="ngwr-icon-chip ngwr-icon-chip--sm" data-tone="danger" aria-hidden="true">
+      <wr-icon name="heart" />
+    </span>
+    <span class="intro-support__text">
+      <span class="ngwr-link-card__title">Support Open Source</span>
+      <span class="ngwr-link-card__desc">If ngwr saves you time, star it on GitHub.</span>
+    </span>
+    <wr-icon class="intro-support__arrow" name="arrow-forward" />
+  </a>
 
   <ngwr-doc-see-also [links]="next" />
 </ngwr-doc-page>
