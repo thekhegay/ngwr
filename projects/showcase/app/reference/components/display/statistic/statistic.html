@@ -6,8 +6,7 @@
   <ngwr-doc-overview><ngwr-statistic-preview /></ngwr-doc-overview>
 
   <ngwr-doc-section title="Basic">
-    <ngwr-doc-code [code]="snippet" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippet">
       <div style="display: flex; gap: 2.5rem; flex-wrap: wrap">
         <wr-statistic label="Active users" [value]="12345" />
         <wr-statistic label="Revenue" [value]="9512" prefix="$" [delta]="12.4" />
@@ -20,8 +19,7 @@
     title="Dashboard grid"
     description="`<wr-statistic-group>` reflows to its own width (drag the corner): `min` sets the narrowest column, `columns` the most per row."
   >
-    <ngwr-doc-code [code]="groupSnippet" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="groupSnippet">
       <div
         style="
           resize: horizontal;
@@ -47,8 +45,7 @@
     title="Count up"
     description="A new number counts up from the old one; `[animate]='false'` turns it off."
   >
-    <ngwr-doc-code [code]="countUpSnippet" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="countUpSnippet" language="angular-ts">
       <div style="display: flex; gap: 2.5rem; flex-wrap: wrap">
         <wr-statistic label="Revenue" prefix="$" [value]="revenue()" [precision]="2" [delta]="delta()" />
         <wr-statistic label="Sessions" [value]="sessions()" />
@@ -61,8 +58,7 @@
     title="Countdown"
     description="`<wr-statistic-countdown>` counts down to `target`; `format` takes `D`, `H`, `m`, `s` (doubled to pad) and `SSS`. A unit the format leaves out is carried into the largest one it shows, so `HH:mm:ss` reads `73:00:00` three days out."
   >
-    <ngwr-doc-code [code]="countdownSnippet" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="countdownSnippet" language="angular-ts">
       <div style="display: flex; gap: 2.5rem; flex-wrap: wrap">
         <wr-statistic-countdown label="Launch in" [target]="launchDate()" format="D days HH:mm:ss" />
         <wr-statistic-countdown

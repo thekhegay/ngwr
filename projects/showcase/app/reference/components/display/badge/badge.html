@@ -122,8 +122,7 @@
     title="Tag"
     description="`<wr-tag>`, also from `ngwr/badge`, adds `icon`, `loading` and `transparent`."
   >
-    <ngwr-doc-code [code]="snippets.tag" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.tag">
       <div style="display: flex; flex-wrap: wrap; gap: 0.5rem">
         <wr-tag color="success" icon="checkmark">Done</wr-tag>
         <wr-tag color="primary" outlined rounded>Beta</wr-tag>
@@ -136,8 +135,7 @@
     title="Tag sizes"
     description="`sm`, `md` (default) or `lg`. The icon and the remove button follow. Since v16.3."
   >
-    <ngwr-doc-code [code]="snippets.tagSizes" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.tagSizes">
       <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem">
         @for (s of tagSizes; track s) {
           <wr-tag color="success" icon="checkmark" closable [size]="s">{{ s }}</wr-tag>

@@ -8,7 +8,6 @@ import KeyboardPreview from './keyboard.preview';
 import {
   DocApiComponent,
   type DocApiRow,
-  DocCodeComponent,
   DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
@@ -28,7 +27,6 @@ import {
     DocPageComponent,
     DocSectionComponent,
     DocSnippetComponent,
-    DocCodeComponent,
     DocApiComponent,
     DocSeeAlsoComponent,
   ],

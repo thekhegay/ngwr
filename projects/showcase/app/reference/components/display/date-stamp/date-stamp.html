@@ -11,8 +11,7 @@
     title="Basic"
     description="Takes a `Date`, an epoch number or a string, read as `wrDate` reads it. Both lines sit in one `<time>` with the instant in `datetime`."
   >
-    <ngwr-doc-code [code]="snippets.basic" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.basic">
       <div style="display: flex; gap: var(--wr-space-xl); flex-wrap: wrap">
         <wr-date-stamp [value]="created" />
         <wr-date-stamp value="2026-11-12T08:45:00Z" />
@@ -24,8 +23,7 @@
     title="In a table"
     description="A `[wrTableCell]` template puts a stamp in a column. The digits are tabular, so a column lines up."
   >
-    <ngwr-doc-code [code]="snippets.table" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.table">
       <wr-table [columns]="columns" [items]="rows">
         <ng-template wrTableCell="createdAt" let-value>
           <wr-date-stamp [value]="value" />
@@ -41,8 +39,7 @@
     title="Formats"
     description="`dateFormat` and `timeFormat` take a named key or a token string, as `wrDate` does."
   >
-    <ngwr-doc-code [code]="snippets.formats" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.formats">
       <div style="display: flex; gap: var(--wr-space-xl); flex-wrap: wrap">
         <wr-date-stamp [value]="created" dateFormat="longDate" timeFormat="time24hSeconds" />
         <wr-date-stamp [value]="created" dateFormat="d MMM yyyy" timeFormat="HH:mm" />
@@ -54,8 +51,7 @@
     title="Today and seconds"
     description="`todayTimeOnly` shows the time alone for a value from today, as a message list does. Today is the day in the display zone, read when the stamp renders. `seconds` adds the seconds to `timeFormat`."
   >
-    <ngwr-doc-code [code]="snippets.today" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.today">
       <div style="display: flex; gap: var(--wr-space-xl); flex-wrap: wrap">
         <wr-date-stamp [value]="now" todayTimeOnly />
         <wr-date-stamp [value]="created" todayTimeOnly />
@@ -69,8 +65,7 @@
     title="Relative"
     description="`relative` shows how far the moment is from now, as [wrRelativeTime](/reference/pipes/wr-relative-time) writes it, and keeps the text current: each second under a minute, each minute under an hour, each hour under a day, then each day. The date and the time stay in the `title`."
   >
-    <ngwr-doc-code [code]="snippets.relative" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.relative">
       <div style="display: flex; gap: var(--wr-space-xl); flex-wrap: wrap">
         <wr-date-stamp [value]="now" relative />
         <wr-date-stamp [value]="soon" relative />
@@ -91,8 +86,7 @@
     title="Backend values"
     description="A number is epoch milliseconds, or what `epochUnit` says: `us`, `s`, or `auto` by size. The input overrides `withDates({ epochUnit })` for one stamp. A string with no offset is read as `withDates({ zonelessIn })` says, see [Configuration](/docs/configuration)."
   >
-    <ngwr-doc-code [code]="snippets.backend" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.backend">
       <div style="display: flex; gap: var(--wr-space-xl); flex-wrap: wrap">
         <wr-date-stamp [value]="1794473100000123" epochUnit="us" />
         <wr-date-stamp [value]="1794473100" epochUnit="auto" />
@@ -111,8 +105,7 @@
     title="Date only"
     description="A date-only string is a day: it shows the date line alone and does not shift with the zone."
   >
-    <ngwr-doc-code [code]="snippets.dateOnly" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.dateOnly">
       <wr-date-stamp value="2026-11-12" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -121,8 +114,7 @@
     title="Empty"
     description="`null`, `undefined`, `''` and a value that is not a date show `emptyLabel`. The `copyValue.empty` catalog key changes it everywhere, for `wr-copy-value` too."
   >
-    <ngwr-doc-code [code]="snippets.empty" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.empty">
       <div style="display: flex; gap: var(--wr-space-xl); flex-wrap: wrap">
         <wr-date-stamp [value]="null" />
         <wr-date-stamp [value]="null" emptyLabel="not closed" />

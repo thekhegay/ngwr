@@ -10,8 +10,7 @@
     title="Image compare"
     description="Mark the layers `wrCompareBefore` and `wrCompareAfter`; drag the divider or use the arrow keys (Shift moves 10 points)."
   >
-    <ngwr-doc-code [code]="snippets.images" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.images">
       <wr-compare
         [(position)]="imagePos"
         class="ngwr-demo-frame ngwr-demo-frame--clip"
@@ -24,8 +23,7 @@
   </ngwr-doc-section>
 
   <ngwr-doc-section title="Vertical split" description='`orientation="vertical"` splits top from bottom.'>
-    <ngwr-doc-code [code]="snippets.vertical" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.vertical">
       <wr-compare
         [(position)]="verticalPos"
         orientation="vertical"
@@ -42,8 +40,7 @@
     title="Arbitrary content"
     description="Any content works; without an image to size it, set a height on `<wr-compare>`."
   >
-    <ngwr-doc-code [code]="snippets.text" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.text">
       <wr-compare
         [(position)]="textPos"
         class="ngwr-demo-frame ngwr-demo-frame--outlined ngwr-demo-frame--clip"

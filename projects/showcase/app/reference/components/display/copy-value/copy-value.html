@@ -10,8 +10,7 @@
     title="Basic"
     description="Takes a string or a number. After a copy the button shows a tick and “Copied” is announced to screen readers."
   >
-    <ngwr-doc-code [code]="snippets.basic" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.basic">
       <div style="display: flex; gap: var(--wr-space-xl); flex-wrap: wrap">
         <wr-copy-value [value]="orderId" />
         <wr-copy-value [value]="serial" />
@@ -23,8 +22,7 @@
     title="Empty"
     description="`null`, `undefined` and `''` show `emptyLabel` and no button. `0` is a value."
   >
-    <ngwr-doc-code [code]="snippets.empty" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.empty">
       <div style="display: flex; gap: var(--wr-space-xl); flex-wrap: wrap">
         <wr-copy-value [value]="null" />
         <wr-copy-value value="" emptyLabel="not set" />
@@ -37,8 +35,7 @@
     title="Long values"
     description="A value that does not fit is cut with an ellipsis and keeps the full text in its `title`. The copy always takes the whole value."
   >
-    <ngwr-doc-code [code]="snippets.truncate" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.truncate">
       <div style="width: 16rem; max-width: 100%">
         <wr-copy-value [value]="token" />
       </div>
@@ -46,8 +43,7 @@
   </ngwr-doc-section>
 
   <ngwr-doc-section title="Wrap" description="`wrap` lets the value run over several lines instead.">
-    <ngwr-doc-code [code]="snippets.wrap" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.wrap">
       <div style="width: 16rem; max-width: 100%">
         <wr-copy-value [value]="address" wrap />
       </div>
@@ -58,8 +54,7 @@
     title="Labels"
     description="`copyLabel`, `copiedLabel` and `emptyLabel` override one instance. The `copyValue.copy`, `copyValue.copied` and `copyValue.empty` catalog keys change them all."
   >
-    <ngwr-doc-code [code]="snippets.labels" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.labels">
       <wr-copy-value [value]="orderId" copyLabel="Copy order id" copiedLabel="Order id copied" />
     </ngwr-doc-snippet>
     <ngwr-doc-code [code]="snippets.i18n" language="typescript" />

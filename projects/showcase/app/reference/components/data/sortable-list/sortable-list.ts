@@ -15,7 +15,6 @@ import SortableListPreview from './sortable-list.preview';
 import {
   DocApiComponent,
   type DocApiRow,
-  DocCodeComponent,
   DocInstallComponent,
   DocOverviewComponent,
   DocPageComponent,
@@ -50,7 +49,6 @@ interface Column {
     DocPageComponent,
     DocSectionComponent,
     DocSnippetComponent,
-    DocCodeComponent,
     DocInstallComponent,
     DocApiComponent,
   ],

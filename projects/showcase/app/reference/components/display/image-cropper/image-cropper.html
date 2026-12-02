@@ -11,8 +11,7 @@
     title="Basic"
     description="Drag the box to move it and a handle to resize it; `(cropped)` emits a `Blob` after each drag."
   >
-    <ngwr-doc-code [code]="snippets.basic" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.basic">
       <div style="display: flex; flex-direction: column; gap: 0.75rem; align-items: flex-start">
         <button wr-btn type="button" (click)="picker.click()">Choose an image</button>
         <input #picker type="file" accept="image/*" hidden (change)="onFileChange($event)" />
@@ -39,8 +38,7 @@
   </ngwr-doc-section>
 
   <ngwr-doc-section title="Square (1:1)" description="`aspectRatio` locks the shape of the box.">
-    <ngwr-doc-code [code]="snippets.square" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.square">
       <wr-image-cropper [src]="square()" [aspectRatio]="1" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -49,9 +47,12 @@
     title="Zoom and rotate"
     description="`zoom` enlarges the image under the box, up to 4, and `rotation` turns it by quarter turns. The cropper has no toolbar: bind your own controls. The wheel and a pinch zoom too, and a zoomed image is dragged by the area outside the box."
   >
-    <ngwr-doc-code [code]="snippets.transform" language="angular-html" />
-    <ngwr-doc-code [code]="snippets.transformTs" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.transform },
+        { label: 'TS', language: 'angular-ts', code: snippets.transformTs },
+      ]"
+    >
       <div style="display: flex; flex-direction: column; gap: 0.75rem; align-items: flex-start">
         <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center">
           <wr-slider
@@ -100,9 +101,12 @@
     title="Load errors"
     description="An unreadable source fires `(loadError)` and sets `status()` to `'failed'`; the cropper shows no message, so show your own. A URL on another origin needs CORS headers, or it fails the same way."
   >
-    <ngwr-doc-code [code]="snippets.loadError" language="angular-html" />
-    <ngwr-doc-code [code]="snippets.loadErrorTs" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.loadError },
+        { label: 'TS', language: 'angular-ts', code: snippets.loadErrorTs },
+      ]"
+    >
       <div style="display: flex; flex-direction: column; gap: 0.75rem; align-items: flex-start">
         <div style="display: flex; flex-wrap: wrap; gap: 0.5rem">
           <button wr-btn type="button" size="sm" (click)="pickUnreadable()">Pick an unreadable file</button>
