@@ -179,3 +179,57 @@
     padding: var(--wr-space-lg);
   }
 }
+
+// The stage a component page opens with (`<ngwr-doc-overview>`): the page's
+// preview at full size, centred. A preview wider than the stage scrolls inside
+// it, and the auto margins keep its start reachable where centring would not.
+ngwr-doc-overview {
+  display: flex;
+  padding: 2rem 1.5rem;
+  overflow: auto;
+  border: 1px solid var(--wr-border-base);
+  border-radius: var(--wr-border-radius-base);
+
+  > * {
+    margin: auto;
+  }
+}
+
+// A preview's host: what a catalog card and a page's overview both render. A
+// centred row by default. The width modifiers are columns that stretch their
+// children, so a control fills the width whatever its own `display` is.
+.ngwr-preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--wr-space-sm);
+  min-inline-size: 0;
+
+  &--stack {
+    flex-direction: column;
+  }
+
+  &--field,
+  &--panel,
+  &--fill {
+    flex-flow: column nowrap;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  // One control: an input, a select, a slider.
+  &--field {
+    inline-size: min(100%, 16rem);
+  }
+
+  // A block of content: an alert, a card, a list.
+  &--panel {
+    inline-size: min(100%, 26rem);
+  }
+
+  // As wide as it is given: a table, a calendar, a backdrop.
+  &--fill {
+    inline-size: 100%;
+  }
+}

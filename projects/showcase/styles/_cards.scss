@@ -1,3 +1,4 @@
+@use 'lib/styles/breakpoints' as bp;
 @use 'mixins' as site;
 
 // A grid of link cards: See also, the docs index pages, the home page's doors.
@@ -77,6 +78,88 @@
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
+  }
+}
+
+// A grid of preview cards: the component catalog and the animations catalog.
+// Fixed column counts, so a row keeps its rhythm whatever the names are.
+.ngwr-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include bp.media-down(xl) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @include bp.media-down(lg) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (width < 22.5rem) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// One page, as a card: a live preview over its name. The `<li>` is the card and
+// the name is its only link, stretched over the whole card through `::after`,
+// so nothing interactive ever sits inside a link. The preview is inert.
+.ngwr-preview-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--wr-border-base);
+  border-radius: var(--wr-border-radius-base);
+  background: var(--wr-color-surface);
+  // The hover shadow snaps rather than fades: `box-shadow` is the focus halo too.
+  @include site.transition(border-color);
+
+  &:hover {
+    border-color: var(--wr-color-primary);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--wr-color-primary) 8%, transparent);
+  }
+
+  // The ring follows the box a reader sees, not the line of text holding focus.
+  &:has(.ngwr-preview-card__title:focus-visible) {
+    @include site.focus-ring;
+  }
+
+  // Fixed height, so a preview that loads late moves nothing.
+  &__box {
+    block-size: 8.5rem;
+    border-bottom: 1px solid var(--wr-border-base);
+    border-start-start-radius: inherit;
+    border-start-end-radius: inherit;
+  }
+
+  &__title {
+    display: block;
+    padding: var(--wr-space-sm) var(--wr-space-md);
+    overflow: hidden;
+    color: var(--wr-color-on-surface);
+    font-size: var(--wr-text-sm);
+    font-weight: var(--wr-font-weight-medium);
+    line-height: 1.25rem;
+    text-decoration: none;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    &:focus-visible {
+      outline: none;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+    }
   }
 }
 
