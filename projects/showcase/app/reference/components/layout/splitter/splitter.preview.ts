@@ -18,6 +18,8 @@ import { WrSplitter } from 'ngwr/splitter';
     }
 
     .pane {
+      box-sizing: border-box;
+      min-block-size: 100%;
       padding: var(--wr-space-md);
     }
 
