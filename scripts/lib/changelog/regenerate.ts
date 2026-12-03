@@ -18,6 +18,7 @@ import semver from 'semver';
 
 import { CHANGELOG_PATH } from '../paths/changelog';
 import { LIB_PKG_PATH } from '../paths/lib-pkg';
+import { lastReleaseTag, previousTag } from '../version/previous-tag';
 
 import { moveShowcaseEntries } from './showcase-section';
 
@@ -27,10 +28,17 @@ export async function regenerateChangelog(): Promise<void> {
   // last stable one: counted from the newest rc tag, the 15.0.0 section would
   // hold only what landed after the last candidate. A candidate still counts
   // from the tag before it, rc tags included.
+  //
+  // The range is explicit, and the same one `release:check` reads. Left to
+  // itself the generator starts at the newest tag by date and opens a section
+  // per tag it meets, so a patch merged from main into `next` breaks both.
+  const from = (semver.prerelease(version) ? previousTag(version) : lastReleaseTag()) ?? undefined;
   const generator = new ConventionalChangelog()
     .readPackage(LIB_PKG_PATH)
     .readRepository()
-    .tags({ skipUnstable: semver.prerelease(version) === null })
+    .commits({ from, to: 'HEAD' })
+    .context({ previousTag: from, currentTag: `v${version}` })
+    .writer({ generateOn: () => false })
     .loadPreset('conventionalcommits');
 
   let section = '';
