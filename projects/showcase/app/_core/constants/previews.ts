@@ -50,7 +50,7 @@ export const PREVIEWS: Readonly<Record<string, DocPreview>> = {
   },
   '/reference/components/event-calendar': {
     load: () => import('../../reference/components/data/event-calendar/event-calendar.preview'),
-    width: 760,
+    width: 560,
   },
   '/reference/components/tree': { load: () => import('../../reference/components/data/tree/tree.preview') },
   '/reference/components/graph': {
