@@ -5,8 +5,8 @@ import { WrTypography } from 'ngwr/typography';
 
 @Component({
   selector: 'ngwr-decode-preview',
-  host: { class: 'ngwr-preview' },
+  host: { class: 'ngwr-preview ngwr-preview--text' },
   imports: [WrDecode, WrTypography],
-  template: `<p wrTypography variant="h3" wrDecode>Release 15.7 is out.</p>`,
+  template: `<p wrTypography wrDecode>Release 15.7 is out.</p>`,
 })
 export default class DecodePreview {}

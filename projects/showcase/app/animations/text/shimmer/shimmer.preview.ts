@@ -5,9 +5,9 @@ import { WrTypography } from 'ngwr/typography';
 
 @Component({
   selector: 'ngwr-shimmer-preview',
-  host: { class: 'ngwr-preview' },
+  host: { class: 'ngwr-preview ngwr-preview--text' },
   imports: [WrShimmer, WrTypography],
-  template: `<p wrTypography variant="h3"><span class="band" wrShimmer>A band of light across the glyphs.</span></p>`,
+  template: `<p wrTypography><span class="band" wrShimmer>A band of light across the glyphs.</span></p>`,
   styles: `
     .band {
       --wr-shimmer-peak: var(--wr-color-primary-ink);

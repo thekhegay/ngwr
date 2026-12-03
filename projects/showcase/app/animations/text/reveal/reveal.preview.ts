@@ -5,8 +5,8 @@ import { WrTypography } from 'ngwr/typography';
 
 @Component({
   selector: 'ngwr-reveal-preview',
-  host: { class: 'ngwr-preview' },
+  host: { class: 'ngwr-preview ngwr-preview--text' },
   imports: [WrReveal, WrTypography],
-  template: `<p wrTypography variant="h3"><wr-reveal text="Components that bind straight to Signal Forms." /></p>`,
+  template: `<p wrTypography><wr-reveal text="Components that bind straight to Signal Forms." /></p>`,
 })
 export default class RevealPreview {}
