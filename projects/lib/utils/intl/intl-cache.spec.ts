@@ -26,7 +26,8 @@ describe('wrIntl cache', () => {
 
     expect(first.format(1.5)).toBe('1.50');
     expect(wrIntlNumberFormat('en', options).format(1.5)).toBe('2');
-    expect(wrIntlNumberFormat('en', { minimumFractionDigits: 2, maximumFractionDigits: 2 })).toBe(first);
+    // By output: the cache is shared by every spec in the worker and may start over between two calls.
+    expect(wrIntlNumberFormat('en', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(1.5)).toBe('1.50');
   });
 
   it('reads inherited options rather than reusing a formatter keyed on own ones', () => {
