@@ -38,7 +38,7 @@ export const PREVIEWS: Readonly<Record<string, DocPreview>> = {
   },
   '/reference/components/table': {
     load: () => import('../../reference/components/data/table/table.preview'),
-    width: 560,
+    width: 500,
   },
   '/reference/components/virtual-scroll': {
     load: () => import('../../reference/components/data/virtual-scroll/virtual-scroll.preview'),
@@ -175,11 +175,11 @@ export const PREVIEWS: Readonly<Record<string, DocPreview>> = {
   '/reference/components/textarea': { load: () => import('../../reference/components/form/textarea/textarea.preview') },
   '/reference/components/transfer': {
     load: () => import('../../reference/components/form/transfer/transfer.preview'),
-    width: 560,
+    width: 500,
   },
   '/reference/components/editor': {
     load: () => import('../../reference/components/form/editor/editor.preview'),
-    width: 520,
+    width: 500,
   },
   // Layout
   '/reference/components/card': {
@@ -204,7 +204,7 @@ export const PREVIEWS: Readonly<Record<string, DocPreview>> = {
   },
   '/reference/components/page-header': {
     load: () => import('../../reference/components/layout/page-header/page-header.preview'),
-    width: 520,
+    width: 500,
   },
   '/reference/components/resizable': {
     load: () => import('../../reference/components/layout/resizable/resizable.preview'),
@@ -236,7 +236,7 @@ export const PREVIEWS: Readonly<Record<string, DocPreview>> = {
   },
   '/reference/components/stepper': {
     load: () => import('../../reference/components/navigation/stepper/stepper.preview'),
-    width: 560,
+    width: 500,
   },
   '/reference/components/tabs': {
     load: () => import('../../reference/components/navigation/tabs/tabs.preview'),
@@ -288,7 +288,7 @@ export const PREVIEWS: Readonly<Record<string, DocPreview>> = {
   // Animations: text
   '/animations/blur-reveal': {
     load: () => import('../../animations/text/blur-reveal/blur-reveal.preview'),
-    width: 520,
+    width: 480,
   },
   '/animations/decode': { load: () => import('../../animations/text/decode/decode.preview'), width: 360 },
   '/animations/destruct': { load: () => import('../../animations/text/destruct/destruct.preview'), width: 280 },
@@ -302,7 +302,7 @@ export const PREVIEWS: Readonly<Record<string, DocPreview>> = {
   '/animations/reveal': { load: () => import('../../animations/text/reveal/reveal.preview'), width: 460 },
   '/animations/rotate-reveal': {
     load: () => import('../../animations/text/rotate-reveal/rotate-reveal.preview'),
-    width: 420,
+    width: 440,
   },
   '/animations/shimmer': { load: () => import('../../animations/text/shimmer/shimmer.preview'), width: 480 },
   '/animations/typewriter': { load: () => import('../../animations/text/typewriter/typewriter.preview'), width: 320 },
