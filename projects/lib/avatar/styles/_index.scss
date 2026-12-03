@@ -255,7 +255,8 @@
   // the image being absent rather than loaded, so nothing moves when a photo
   // arrives. The next avatar is taken to be the same size.
   > .wr-avatar:not([hidden], :has(> .wr-avatar__img)):has(~ .wr-avatar:not([hidden])) {
-    margin-inline-end: calc(
+    margin-inline-end: max(
+      0px,
       var(--wr-avatar-size) * (var(--wr-avatar-group-overlap) - var(--wr-avatar-group-fallback-overlap)) +
         var(--wr-avatar-group-ring-width)
     );

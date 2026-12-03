@@ -223,7 +223,7 @@ describe('WrAvatarGroup', () => {
       expect(css).toContain(selector);
       expect(css).toContain('--wr-avatar-group-fallback-overlap: 0.1');
       expect(rule).toContain(
-        'margin-inline-end: calc(var(--wr-avatar-size) * (var(--wr-avatar-group-overlap) - var(--wr-avatar-group-fallback-overlap)) + var(--wr-avatar-group-ring-width))'
+        'margin-inline-end: max(0px, var(--wr-avatar-size) * (var(--wr-avatar-group-overlap) - var(--wr-avatar-group-fallback-overlap)) + var(--wr-avatar-group-ring-width))'
       );
     });
   });
