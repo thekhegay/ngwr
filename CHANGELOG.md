@@ -110,6 +110,14 @@
 
 * lazy lucide catalog, ngx-mask and header overlays, size budget ([55cf077](https://github.com/thekhegay/ngwr/commit/55cf0778fbd29dc22f49ae4506e0a266050ca54d))
 
+## [16.9.1](https://github.com/thekhegay/ngwr/compare/v16.9.0...v16.9.1) (2026-12-01)
+
+### Bug Fixes
+
+* **editor:** prosemirror-inputrules peer floor at 1.7 ([8abd9a5](https://github.com/thekhegay/ngwr/commit/8abd9a5c66e753a3250843014299122e69c05ce8))
+* **editor:** prosemirror-view peer floor at 1.43 ([88db7f7](https://github.com/thekhegay/ngwr/commit/88db7f7bceaf0f15b97fb6bdd96028b2ff9c3060))
+* **select:** small chips in a small multi or tag select ([6d0298c](https://github.com/thekhegay/ngwr/commit/6d0298c095b6d5c51615b8b3d9217c336b22e3a8))
+
 ## [16.9.0](https://github.com/thekhegay/ngwr/compare/v16.8.0...v16.9.0) (2026-11-24)
 
 ### Features
