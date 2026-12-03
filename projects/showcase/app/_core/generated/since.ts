@@ -133,7 +133,7 @@ export const UPDATED = {
   "icons/overview": "16.0.0",
   "reference/components/alert": "15.6.0",
   "reference/components/anchor": "16.9.0",
-  "reference/components/avatar": "16.7.0",
+  "reference/components/avatar": "17.0.0",
   "reference/components/badge": "16.10.0",
   "reference/components/breadcrumbs": "16.6.0",
   "reference/components/button": "16.10.0",
