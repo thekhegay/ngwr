@@ -15,10 +15,13 @@ import {
 import { WrSegmented, type WrSegmentedOption } from 'ngwr/segmented';
 import { WrSpinner } from 'ngwr/spinner';
 
+import LoadStatePreview from './load-state.preview';
+
 import {
   DocApiComponent,
   type DocApiRow,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -45,6 +48,8 @@ const wait = (ms: number): Promise<void> => new Promise(resolve => setTimeout(re
   selector: 'ngwr-load-state-page',
   templateUrl: './load-state.html',
   imports: [
+    LoadStatePreview,
+    DocOverviewComponent,
     WrLoadState,
     WrLoadStateContent,
     WrLoadStateLoading,

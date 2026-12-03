@@ -27,6 +27,9 @@
   --wr-comment-indent: var(--wr-space-xl);
   --wr-comment-replies-gap: var(--wr-space-lg);
   --wr-comment-replies-margin-top: var(--wr-space-lg);
+  // The line that runs down a level of replies.
+  --wr-comment-thread-color: var(--wr-border-base);
+  --wr-comment-thread-width: 1px;
   // Bubble variant. The reader's own side is a filled intent with its
   // `-contrast` label; the other side is a neutral fill with surface text.
   --wr-comment-bubble-bg: var(--wr-color-fill);
@@ -118,16 +121,31 @@
     margin-top: var(--wr-comment-replies-margin-top);
     padding-inline-start: var(--wr-comment-indent);
     min-width: 0;
+    position: relative;
 
     &:empty {
       display: none;
     }
 
+    // Out of flow, so the indent keeps its width. A border, not a background:
+    // forced colours drop backgrounds.
+    &::before {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 0;
+      border-inline-start: var(--wr-comment-thread-width) solid var(--wr-comment-thread-color);
+    }
+
     // The third level and deeper sit flush with their parent: each step takes
     // the indent plus an avatar column, and a phone has no body width left to
-    // give after two.
+    // give after two. A flush level shares the line of the level it sits in.
     .wr-comment__replies .wr-comment__replies {
       padding-inline-start: 0;
+
+      &::before {
+        content: none;
+      }
     }
   }
 
@@ -135,6 +153,10 @@
   @media (max-width: 480px) {
     &__replies .wr-comment__replies {
       padding-inline-start: 0;
+
+      &::before {
+        content: none;
+      }
     }
   }
 
@@ -180,6 +202,16 @@
   }
 }
 
+// `<div wrCommentActions>` is one child of the row, so the row's gap never
+// reaches the buttons inside it. A bare wrapper takes the gap itself, on the
+// terms `.wr-toolbar__zone > div` sets out in `toolbar/styles`.
+:where(.wr-comment__actions > div:not([hidden], [class]:not([class='']), [style]:not([style='']))) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: inherit;
+}
+
 .wr-comment-composer {
   --wr-comment-composer-bg: var(--wr-color-surface);
   --wr-comment-composer-border: var(--wr-border-base);
@@ -202,7 +234,7 @@
   background: var(--wr-comment-composer-bg);
   border: 1px solid var(--wr-comment-composer-border);
   @include theme.smooth-br(var(--wr-comment-composer-radius));
-  box-shadow: 0 0 0 3px var(--wr-comment-composer-ring);
+  box-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-comment-composer-ring);
   transition:
     border-color var(--wr-transition-base),
     box-shadow var(--wr-transition-base);
@@ -211,7 +243,7 @@
   // own: no border, no ring, no fill, in every state.
   &:focus-within {
     --wr-comment-composer-border: var(--wr-color-primary);
-    --wr-comment-composer-ring: color-mix(in srgb, var(--wr-color-primary) 15%, transparent);
+    --wr-comment-composer-ring: var(--wr-focus-field-halo);
   }
 
   &--disabled {
@@ -259,8 +291,8 @@
 
     .wr-icon__svg {
       display: block;
-      width: 1.125rem;
-      height: 1.125rem;
+      width: var(--wr-icon-size-lg);
+      height: var(--wr-icon-size-lg);
     }
 
     // The glyph points toward the inline end, so it turns with the direction.

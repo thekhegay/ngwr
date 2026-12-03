@@ -14,6 +14,13 @@
     --wr-file-upload-zone-padding: var(--wr-space-xl);
     --wr-file-upload-zone-border: var(--wr-border-base);
     --wr-file-upload-zone-radius: var(--wr-border-radius-base);
+    --wr-file-upload-zone-bg: var(--wr-color-surface);
+    --wr-file-upload-zone-color: var(--wr-color-on-surface);
+    --wr-file-upload-zone-hover-border: var(--wr-color-primary);
+    --wr-file-upload-zone-hover-bg: color-mix(in srgb, var(--wr-color-primary) 4%, transparent);
+    --wr-file-upload-zone-dragging-border: var(--wr-color-primary);
+    --wr-file-upload-zone-dragging-bg: color-mix(in srgb, var(--wr-color-primary) 8%, transparent);
+    --wr-file-upload-zone-dragging-color: var(--wr-color-primary-ink);
 
     position: relative;
     display: flex;
@@ -22,10 +29,10 @@
     justify-content: center;
     gap: var(--wr-file-upload-zone-gap);
     padding: var(--wr-file-upload-zone-padding);
-    background: var(--wr-color-surface);
+    background: var(--wr-file-upload-zone-bg);
     border: 1.5px dashed var(--wr-file-upload-zone-border);
     @include theme.smooth-br(var(--wr-file-upload-zone-radius));
-    color: var(--wr-color-on-surface);
+    color: var(--wr-file-upload-zone-color);
     text-align: center;
     cursor: pointer;
     outline: 0;
@@ -36,17 +43,17 @@
 
     &:hover,
     &:focus-visible {
-      border-color: var(--wr-color-primary);
-      background: color-mix(in srgb, var(--wr-color-primary) 4%, transparent);
+      border-color: var(--wr-file-upload-zone-hover-border);
+      background: var(--wr-file-upload-zone-hover-bg);
     }
   }
 
   &--dragging &__zone {
-    border-color: var(--wr-color-primary);
-    background: color-mix(in srgb, var(--wr-color-primary) 8%, transparent);
+    border-color: var(--wr-file-upload-zone-dragging-border);
+    background: var(--wr-file-upload-zone-dragging-bg);
     // Text on the drag tint — same role as the hint above, same token. The border
     // stays the bare intent: it is a graphic, and 3:1 is its bar.
-    color: var(--wr-color-primary-ink);
+    color: var(--wr-file-upload-zone-dragging-color);
   }
 
   // A read-only zone still takes focus and still shows the list it holds, so it
@@ -63,16 +70,18 @@
 
   &__icon {
     --wr-file-upload-icon-size: 2rem;
+    --wr-file-upload-icon-color: var(--wr-color-on-surface-muted);
+    --wr-file-upload-icon-active-color: var(--wr-color-primary);
 
     width: var(--wr-file-upload-icon-size);
     height: var(--wr-file-upload-icon-size);
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-file-upload-icon-color);
     transition: color var(--wr-transition-base);
   }
 
   &--dragging &__icon,
   &__zone:hover &__icon {
-    color: var(--wr-color-primary);
+    color: var(--wr-file-upload-icon-active-color);
   }
 
   &__hint {
@@ -82,6 +91,9 @@
     --wr-file-upload-hint-strong-font-weight: var(--wr-font-weight-semibold);
     --wr-file-upload-hint-small-margin-top: var(--wr-space-xs);
     --wr-file-upload-hint-small-font-size: var(--wr-text-xs);
+    --wr-file-upload-hint-strong-color: var(--wr-color-primary-ink);
+    --wr-file-upload-hint-text-color: var(--wr-color-on-surface-muted);
+    --wr-file-upload-hint-small-color: var(--wr-color-on-surface-muted);
 
     display: flex;
     flex-direction: column;
@@ -94,16 +106,16 @@
       // `-ink`, not the bare intent: this is the intent used AS text on the zone
       // surface. The bare token measured 4.06:1 in dark once `primary` deepened
       // far enough to take a white label — the two roles pull apart there.
-      color: var(--wr-color-primary-ink);
+      color: var(--wr-file-upload-hint-strong-color);
     }
 
     span {
-      color: var(--wr-color-on-surface-muted);
+      color: var(--wr-file-upload-hint-text-color);
     }
 
     small {
       margin-top: var(--wr-file-upload-hint-small-margin-top);
-      color: var(--wr-color-on-surface-muted);
+      color: var(--wr-file-upload-hint-small-color);
       font-size: var(--wr-file-upload-hint-small-font-size);
     }
   }
@@ -145,12 +157,13 @@
     // line, and the edge of a failed one.
     --wr-file-upload-item-row-gap: var(--wr-space-xs);
     --wr-file-upload-item-error-border: var(--wr-color-danger);
+    --wr-file-upload-item-bg: var(--wr-color-surface);
 
     display: flex;
     align-items: center;
     gap: var(--wr-file-upload-item-gap);
     padding: var(--wr-file-upload-item-padding-y) var(--wr-file-upload-item-padding-x);
-    background: var(--wr-color-surface);
+    background: var(--wr-file-upload-item-bg);
     border: 1px solid var(--wr-file-upload-item-border);
     @include theme.smooth-br(var(--wr-file-upload-item-radius));
     font-size: var(--wr-file-upload-item-font-size);
@@ -158,11 +171,13 @@
   }
 
   &__name {
+    --wr-file-upload-name-color: var(--wr-color-on-surface);
+
     flex: 1 1 auto;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    color: var(--wr-color-on-surface);
+    color: var(--wr-file-upload-name-color);
   }
 
   &__link {
@@ -182,8 +197,10 @@
   }
 
   &__size {
+    --wr-file-upload-size-color: var(--wr-color-on-surface-muted);
+
     flex: 0 0 auto;
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-file-upload-size-color);
     font-variant-numeric: tabular-nums;
   }
 
@@ -209,13 +226,14 @@
   &__preview {
     --wr-file-upload-preview-size: 2rem;
     --wr-file-upload-preview-radius: var(--wr-border-radius-sm);
+    --wr-file-upload-preview-bg: var(--wr-color-fill);
 
     flex: 0 0 auto;
     width: var(--wr-file-upload-preview-size);
     height: var(--wr-file-upload-preview-size);
     object-fit: cover;
     border-radius: var(--wr-file-upload-preview-radius);
-    background: var(--wr-color-fill);
+    background: var(--wr-file-upload-preview-bg);
   }
 
   &__done {
@@ -261,12 +279,15 @@
   &__remove {
     --wr-file-upload-remove-padding: var(--wr-space-xs);
     --wr-file-upload-remove-radius: var(--wr-border-radius-sm);
+    --wr-file-upload-remove-hover-color: var(--wr-color-danger);
+    --wr-file-upload-remove-hover-bg: var(--wr-color-danger-soft);
+    --wr-file-upload-remove-color: var(--wr-color-on-surface-muted);
 
     appearance: none;
     background: transparent;
     border: 0;
     padding: var(--wr-file-upload-remove-padding);
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-file-upload-remove-color);
     border-radius: var(--wr-file-upload-remove-radius);
     cursor: pointer;
     display: inline-flex;
@@ -277,8 +298,8 @@
       background var(--wr-transition-base);
 
     &:hover:not(:disabled) {
-      color: var(--wr-color-danger, var(--wr-color-primary));
-      background: color-mix(in srgb, var(--wr-color-primary) 8%, transparent);
+      color: var(--wr-file-upload-remove-hover-color);
+      background: var(--wr-file-upload-remove-hover-bg);
     }
 
     &:disabled {

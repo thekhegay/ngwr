@@ -135,13 +135,13 @@ Part of [AGENTS.md](../../AGENTS.md). Read this before changing tokens, colours,
 (`@use 'ngwr/theme'`, plain CSS on `:root`): five intent colors
 `--wr-color-{primary,success,warning,danger,info}`,
 each with `-contrast / -light / -lighter / -dark / -darker`, plus the
-soft set (`-soft / -soft-border / -soft-contrast / -active`) and `-ink`. **The
+soft set (`-soft / -soft-border / -active`) and `-ink`. **The
 neutrals are not intents** — v15 cut `secondary`, `light`, `medium` and `dark`,
 because the first was a second brand colour nobody had and the other three were
 fills wearing the names of surfaces. What replaced them is a six-step gray ramp
 (`--wr-color-gray-1` … `-6`, faintest wash to body text) that each theme SETS
 rather than mirrors, plus the semantic role aliases that resolve through it
-(`--wr-color-{surface,on-surface,on-surface-muted,placeholder,hover,fill,fill-subtle,fill-strong}`
+(`--wr-color-{surface,on-surface,on-surface-soft,on-surface-muted,placeholder,hover,fill,fill-subtle,fill-strong}`
 and the border family `--wr-border-{subtle,base,strong}`).
 **Scrollbars are a bare thumb, opt-in, a mixin in `theme/styles/_scrollbar.scss`.**
 Loading the theme emits no scrollbar rule, only the tokens
@@ -158,7 +158,7 @@ it on their own viewport, so they look the same without the page-wide opt-in.
 `forced-colors` keeps the system scrollbar. The docs page is `/guides/scrollbar`.
 **The canvas is a role for the page, opt-in, one step behind the surface.**
 `--wr-color-canvas` is `light-dark(var(--wr-color-gray-100), var(--wr-color-gray-950))`,
-declared on `:root` beside `--wr-color-white` and outside `derived()`, so a
+declared on `:root` beside `--wr-color-surface` and outside `derived()`, so a
 `:root` rebrand does not re-declare it after the high-contrast override. No
 component paints with it: cards, tables and panels keep `surface`, which is what
 makes the step visible. `@include theme.canvas` at a stylesheet root paints
@@ -214,6 +214,18 @@ space or other theme token, and its rules read only those variables:
 A rule that reads `--wr-color-surface` or `--wr-space-lg` directly leaves the
 consumer no hook of the component's own to restyle it with, and the hooks are
 public API (see `gen:css-vars` below).
+
+**A button is one space step wider than a field.** Height, font and radius come
+from the `--wr-control-*` size contract for both, but `--wr-btn-padding-x` reads
+`--wr-space-md` / `-lg` / `-xl` (12 / 16 / 24px) at `sm` / `md` / `lg`, one step
+past the field's `--wr-control-padding-x-*` (8 / 12 / 16px).
+
+**Fields do not dim, buttons do.** A disabled field keeps full opacity and
+paints muted text on `--wr-color-fill`; a disabled button fades to
+`--wr-disabled-opacity`. A read-only field keeps its `on-surface` text on
+`--wr-color-fill-subtle`, so it never reads as disabled. At rest a field's
+border steps to `--wr-border-strong` on hover (`--wr-<block>-border-hover`),
+and on focus it turns primary with the `--wr-focus-field-halo` halo.
 
 **The base block class is static host metadata, and modifiers are bindings.**
 `host: { class: 'wr-btn', '[class]': 'classes()' }`, where `classes()` returns the
@@ -405,8 +417,8 @@ light surface for every intent but `warning` (1.71:1) — but
 on its own `-soft` tint, which is where outlined / ghost / tinted variants
 actually paint it, it still fails everywhere (1.60–4.17 in light, 3.65–4.84 in
 dark). That tint is what `-ink` is calibrated against, so those variants take
-`-ink` regardless of how the bare intent scores on white. `-ink` and
-`-soft-contrast` are `color-mix`es toward `--wr-color-gray-6`, the ramp's ink
+`-ink` regardless of how the bare intent scores on white. `-ink` is a
+`color-mix` toward `--wr-color-gray-6`, the ramp's ink
 step, which is itself a `light-dark()` pair — so one declaration darkens in light
 and lightens in dark. For muted prose the role alias `--wr-color-on-surface-muted`
 is the answer, and v15 removed the trap that used to sit beside it: the `medium`
@@ -418,5 +430,4 @@ reads it, including the component hooks (`--wr-input-placeholder`,
 `--wr-textarea-placeholder`), and `theme/styles.spec.ts` fails on one that reads
 anything else, a hook defaulting to the muted role it equals today included. It replaced four strengths, the weakest an
 `rgba(…, 0.7)` at 2.91:1, and no softer tier can exist under it: 4.5:1 needs
-0.93 alpha on white and 0.98 on a readonly field's fill. `--wr-color-text-faint`
-is decorative only and nothing in the library paints with it.
+0.93 alpha on white and 0.98 on a readonly field's fill.

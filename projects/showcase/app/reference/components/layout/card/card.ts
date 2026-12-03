@@ -3,9 +3,12 @@ import { Component, signal } from '@angular/core';
 import { WrButton } from 'ngwr/button';
 import { WrCard, WrCardFooter, WrCardHeader } from 'ngwr/card';
 
+import CardPreview from './card.preview';
+
 import {
-  type DocApiRow,
   DocApiComponent,
+  type DocApiRow,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -15,6 +18,8 @@ import {
   selector: 'ngwr-card-page',
   templateUrl: './card.html',
   imports: [
+    CardPreview,
+    DocOverviewComponent,
     WrCard,
     WrCardHeader,
     WrCardFooter,
@@ -38,8 +43,9 @@ export default class CardPage {
   <wr-card-header>
     <h3>Settings</h3>
   </wr-card-header>
-  <p>Body content.</p>
+  <p>Manage account preferences and notification rules.</p>
   <wr-card-footer>
+    <button wr-btn type="button">Cancel</button>
     <button wr-btn type="button" color="primary">Save</button>
   </wr-card-footer>
 </wr-card>`,

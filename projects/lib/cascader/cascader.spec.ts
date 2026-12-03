@@ -173,6 +173,17 @@ describe('WrCascader', () => {
       return event;
     };
 
+    it('asks for a visible ring on the option an arrow moves to', async () => {
+      await openOnly();
+      const stop = document.querySelector<HTMLElement>('[role="treeitem"][tabindex="0"]')!;
+      const focus = vi.spyOn(stop, 'focus');
+
+      press('ArrowDown');
+
+      expect(focus).toHaveBeenCalledWith({ focusVisible: true });
+      expect(document.activeElement).toBe(stop);
+    });
+
     it('clears from the keyboard — Backspace on the closed trigger is the ×', () => {
       fixture.componentInstance.picked.set(['eu', 'de', 'ber']);
       fixture.detectChanges();

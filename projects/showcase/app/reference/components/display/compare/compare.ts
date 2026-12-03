@@ -2,10 +2,12 @@ import { Component, signal } from '@angular/core';
 
 import { WrCompare } from 'ngwr/compare';
 
+import ComparePreview from './compare.preview';
+
 import {
   DocApiComponent,
   type DocApiRow,
-  DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -15,7 +17,15 @@ import { API } from '#core/generated/api';
 @Component({
   selector: 'ngwr-compare-page',
   templateUrl: './compare.html',
-  imports: [WrCompare, DocPageComponent, DocSectionComponent, DocSnippetComponent, DocCodeComponent, DocApiComponent],
+  imports: [
+    ComparePreview,
+    DocOverviewComponent,
+    WrCompare,
+    DocPageComponent,
+    DocSectionComponent,
+    DocSnippetComponent,
+    DocApiComponent,
+  ],
 })
 export default class ComparePageComponent {
   protected readonly imagePos = signal(50);

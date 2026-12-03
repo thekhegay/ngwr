@@ -53,6 +53,7 @@ export const wrEn: WrI18nCatalog = {
     itemsPerPage: 'Items per page',
     perPage: '{{size}} / page',
     goToPage: 'Go to page {{page}}',
+    jump: 'Go to page',
     label: 'Pagination',
     pageOf: 'Page {{current}} of {{total}}',
     // The whole "1–10 of 235" line, as ONE template. It used to be assembled in
@@ -206,16 +207,6 @@ export const wrEn: WrI18nCatalog = {
     browse: 'Click to browse',
     dropZone: 'or drop files here',
     removeFile: 'Remove {{name}}',
-    // File size, as a template plus a unit table. The number itself goes through
-    // `Intl.NumberFormat`, so the decimal separator follows `LOCALE_ID`; what a
-    // catalog owns here is the unit abbreviation and whether a space sits before
-    // it. Binary units (1024), which is what the component counts in.
-    size: '{{value}} {{unit}}',
-    unitByte: 'B',
-    unitKb: 'KB',
-    unitMb: 'MB',
-    unitGb: 'GB',
-    unitTb: 'TB',
     // Per-file upload state. The three words name a row's state, and `status` joins
     // one to a file name for the progress bar's name and the live announcement.
     uploading: 'Uploading',
@@ -293,6 +284,7 @@ export const wrEn: WrI18nCatalog = {
     quarter: 'Q{{quarter}}',
     prevYears: 'Previous 12 years',
     nextYears: 'Next 12 years',
+    today: 'Today',
     // The header above the grid, as ONE template. It was `${month} ${year}` in
     // TypeScript, which is English word order with an English separator: ja-JP
     // writes 2026年3月 and cannot get there by translating a word.
@@ -472,6 +464,7 @@ export const wrEn: WrI18nCatalog = {
     label: 'Carousel',
     goToSlide: 'Go to slide {{index}}',
     position: 'Slide {{current}} of {{total}}',
+    slidePosition: '{{current}} of {{total}}',
     prev: 'Previous slide',
     next: 'Next slide',
     pagination: 'Carousel pagination',

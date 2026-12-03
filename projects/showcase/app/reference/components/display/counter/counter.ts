@@ -3,9 +3,11 @@ import { Component, signal } from '@angular/core';
 import { WrButton } from 'ngwr/button';
 import { WrCounter, WrCountUp } from 'ngwr/counter';
 
+import CounterPreview from './counter.preview';
+
 import {
   DocApiComponent,
-  DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -16,13 +18,14 @@ import { API } from '#core/generated/api';
   selector: 'ngwr-counter-page',
   templateUrl: './counter.html',
   imports: [
+    CounterPreview,
+    DocOverviewComponent,
     WrCounter,
     WrCountUp,
     WrButton,
     DocPageComponent,
     DocSectionComponent,
     DocSnippetComponent,
-    DocCodeComponent,
     DocApiComponent,
   ],
 })

@@ -117,11 +117,14 @@ const isSkipped = (el: Element): boolean => {
  * standing in a slot that means something else. The page's own twin still
  * carries the version, off the `since` chip, which is where the fact belongs.
  *
+ * A catalog heading's count rides here too: "Buttons 3" is a heading called
+ * "Buttons".
+ *
  * Kept apart from {@link SKIP} rather than folded into it: that set is checked
  * on BLOCK children only, and widening its reach would silently change every
  * paragraph and table cell that happens to hold one of its four selectors.
  */
-const MARKS = new Set(['index__sep', 'index__badge']);
+const MARKS = new Set(['index__sep', 'index__badge', 'title__count']);
 
 /** Collapse runs of whitespace the way HTML rendering does. */
 const squash = (text: string): string => text.replace(/\s+/g, ' ');

@@ -5,12 +5,13 @@
   [keywords]="['mention', 'autocomplete', 'wr-mention', 'tagging']"
   [labels]="['Directive']"
 >
+  <ngwr-doc-overview><ngwr-mention-preview /></ngwr-doc-overview>
+
   <ngwr-doc-section
     title="Basic"
     description="Type `@` at the start of a word to open the list; arrows move, Enter or Tab inserts, Esc closes."
   >
-    <ngwr-doc-code [code]="snippets.basic" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.basic">
       <textarea
         wrInput
         wrMention
@@ -27,8 +28,7 @@
     title="Custom trigger"
     description="`triggers` sets the characters that open the list, such as `#` for tags."
   >
-    <ngwr-doc-code [code]="snippets.multi" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.multi">
       <textarea
         wrInput
         wrMention

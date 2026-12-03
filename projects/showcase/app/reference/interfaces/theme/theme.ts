@@ -6,7 +6,6 @@ import { WR_COLORS } from 'ngwr/theme';
 import {
   DocApiComponent,
   type DocApiRow,
-  DocCodeComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSeeAlsoComponent,
@@ -17,15 +16,7 @@ import {
 @Component({
   selector: 'ngwr-interfaces-theme-page',
   templateUrl: './theme.html',
-  imports: [
-    WrBadge,
-    DocPageComponent,
-    DocSectionComponent,
-    DocCodeComponent,
-    DocSnippetComponent,
-    DocApiComponent,
-    DocSeeAlsoComponent,
-  ],
+  imports: [WrBadge, DocPageComponent, DocSectionComponent, DocSnippetComponent, DocApiComponent, DocSeeAlsoComponent],
 })
 export default class ThemeTypesPage {
   protected readonly colors = WR_COLORS;

@@ -4,7 +4,7 @@
 
 // Declared rather than left to `auto`, for the reason `doc-api.scss` records at
 // length: under `auto` one column's content volume decides another's width, and
-// the widest chip here is a `var(--wr-color-primary-soft-contrast)` default that
+// the widest chip here is a `var(--wr-color-primary-soft-border)` default that
 // would otherwise take the table. Names and defaults both hold long unbreakable
 // tokens, so they split the width evenly and the selector column — short, and
 // the least read of the three — takes what is left.

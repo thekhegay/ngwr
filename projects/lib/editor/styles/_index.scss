@@ -45,6 +45,10 @@
   --wr-editor-tool-active-bg: var(--wr-color-primary-soft);
   --wr-editor-tool-active-color: var(--wr-color-primary-ink);
   --wr-editor-task-radius: var(--wr-border-radius-sm);
+  --wr-editor-task-border: var(--wr-border-base);
+  --wr-editor-task-bg: var(--wr-color-surface);
+  --wr-editor-task-checked-bg: var(--wr-color-primary);
+  --wr-editor-task-checked-color: var(--wr-color-primary-contrast);
 
   // The rendered document — the elements ProseMirror and the static preview
   // both draw, so one hook per role covers them together.
@@ -63,19 +67,28 @@
   --wr-editor-content-cell-padding-x: var(--wr-space-md);
   --wr-editor-content-th-font-weight: var(--wr-font-weight-semibold);
   --wr-editor-content-image-radius: var(--wr-border-radius-sm);
+  --wr-editor-content-link-color: var(--wr-color-primary-ink);
+  --wr-editor-content-code-bg: var(--wr-color-fill);
+  --wr-editor-content-code-color: var(--wr-color-on-surface);
+  --wr-editor-content-pre-bg: var(--wr-color-fill);
+  --wr-editor-content-blockquote-border: var(--wr-border-base);
+  --wr-editor-content-blockquote-color: var(--wr-color-on-surface-muted);
+  --wr-editor-content-hr-color: var(--wr-border-base);
+  --wr-editor-content-cell-border: var(--wr-border-base);
+  --wr-editor-content-th-bg: var(--wr-color-fill-subtle);
 
   background: var(--wr-editor-bg);
   color: var(--wr-editor-color);
   border: 1px solid var(--wr-editor-border);
   @include theme.smooth-br(var(--wr-editor-radius));
-  box-shadow: 0 0 0 3px var(--wr-editor-ring);
+  box-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-editor-ring);
   transition:
     border-color var(--wr-transition-base),
     background var(--wr-transition-base);
 
   &--focused {
     --wr-editor-border: var(--wr-color-primary);
-    --wr-editor-ring: color-mix(in srgb, var(--wr-color-primary) 15%, transparent);
+    --wr-editor-ring: var(--wr-focus-field-halo);
   }
 
   &--readonly &__surface {
@@ -162,8 +175,8 @@
   }
 
   &__icon {
-    inline-size: 1rem;
-    block-size: 1rem;
+    inline-size: var(--wr-icon-size-md);
+    block-size: var(--wr-icon-size-md);
     flex: 0 0 auto;
   }
 
@@ -277,7 +290,7 @@
     }
 
     a {
-      color: var(--wr-color-primary-ink);
+      color: var(--wr-editor-content-link-color);
       text-decoration: underline;
       text-underline-offset: 0.15em;
     }
@@ -285,9 +298,9 @@
     code {
       padding: 0.1em 0.3em;
       border-radius: var(--wr-editor-content-code-radius);
-      background: var(--wr-color-fill);
+      background: var(--wr-editor-content-code-bg);
       // `-ink`: code on a tint is text, and the bare colour fails AA there.
-      color: var(--wr-color-on-surface);
+      color: var(--wr-editor-content-code-color);
       font-family: var(--wr-editor-content-code-font-family);
       font-size: 0.9em;
     }
@@ -297,7 +310,7 @@
       padding: var(--wr-editor-content-pre-padding);
       overflow-x: auto;
       border-radius: var(--wr-editor-content-pre-radius);
-      background: var(--wr-color-fill);
+      background: var(--wr-editor-content-pre-bg);
       white-space: pre-wrap;
       tab-size: 2;
       // Code is not prose: under RTL `foo();` would be reordered to `;foo()`.
@@ -315,8 +328,8 @@
       margin-block: 0 0.75em;
       margin-inline: 0;
       padding-inline-start: 1em;
-      border-inline-start: 3px solid var(--wr-border-base);
-      color: var(--wr-color-on-surface-muted);
+      border-inline-start: 3px solid var(--wr-editor-content-blockquote-border);
+      color: var(--wr-editor-content-blockquote-color);
     }
 
     ul,
@@ -342,7 +355,7 @@
     hr {
       margin-block: 1.25em;
       border: 0;
-      border-block-start: 1px solid var(--wr-border-base);
+      border-block-start: 1px solid var(--wr-editor-content-hr-color);
     }
 
     table {
@@ -355,7 +368,7 @@
     th,
     td {
       padding: var(--wr-editor-content-cell-padding-y) var(--wr-editor-content-cell-padding-x);
-      border: 1px solid var(--wr-border-base);
+      border: 1px solid var(--wr-editor-content-cell-border);
       vertical-align: top;
 
       > p {
@@ -364,7 +377,7 @@
     }
 
     th {
-      background: var(--wr-color-fill-subtle);
+      background: var(--wr-editor-content-th-bg);
       font-weight: var(--wr-editor-content-th-font-weight);
     }
 
@@ -390,14 +403,14 @@
     inline-size: 1em;
     block-size: 1em;
     margin-block-start: 0.3em;
-    border: 1px solid var(--wr-border-base);
+    border: 1px solid var(--wr-editor-task-border);
     border-radius: var(--wr-editor-task-radius);
-    background: var(--wr-color-surface);
+    background: var(--wr-editor-task-bg);
     user-select: none;
 
     &--checked {
-      border-color: var(--wr-color-primary);
-      background: var(--wr-color-primary);
+      border-color: var(--wr-editor-task-checked-bg);
+      background: var(--wr-editor-task-checked-bg);
 
       &::after {
         position: absolute;
@@ -405,7 +418,7 @@
         inset-inline-start: 0.3em;
         width: 0.3em;
         height: 0.55em;
-        border: solid var(--wr-color-primary-contrast);
+        border: solid var(--wr-editor-task-checked-color);
         border-width: 0 2px 2px 0; // rtl-ok: a tick is a glyph, not a layout — mirroring it would draw it backwards
         content: '';
         rotate: 45deg;
@@ -461,6 +474,8 @@
   --wr-editor-link-label-font-weight: var(--wr-font-weight-medium);
   --wr-editor-link-error-font-size: var(--wr-text-xs);
   --wr-editor-link-actions-gap: var(--wr-space-sm);
+  --wr-editor-link-label-color: var(--wr-color-on-surface);
+  --wr-editor-link-error-color: var(--wr-color-danger-ink);
 
   inline-size: min(22rem, calc(100vw - 2rem));
 
@@ -474,13 +489,13 @@
   &__label {
     font-size: var(--wr-editor-link-label-font-size);
     font-weight: var(--wr-editor-link-label-font-weight);
-    color: var(--wr-color-on-surface);
+    color: var(--wr-editor-link-label-color);
   }
 
   &__error {
     margin: 0;
     font-size: var(--wr-editor-link-error-font-size);
-    color: var(--wr-color-danger-ink);
+    color: var(--wr-editor-link-error-color);
   }
 
   &__actions {

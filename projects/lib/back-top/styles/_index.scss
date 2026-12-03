@@ -2,17 +2,25 @@
 @include theme.loaded('back-top');
 
 .wr-back-top {
+  --wr-back-top-size: 2.75rem;
+  --wr-back-top-offset: 1.5rem;
+  --wr-back-top-bg: var(--wr-color-primary);
+  --wr-back-top-hover-bg: var(--wr-back-top-bg);
+  --wr-back-top-color: var(--wr-color-primary-contrast);
+  --wr-back-top-shadow: var(--wr-shadow-float);
+  --wr-back-top-z-index: var(--wr-z-float);
+
   position: fixed;
   // Safe-area: lift the floating button clear of the home indicator / rounded
   // corner on mobile. env() is 0 without insets, so desktop stays 1.5rem.
-  bottom: calc(1.5rem + env(safe-area-inset-bottom));
+  bottom: calc(var(--wr-back-top-offset) + env(safe-area-inset-bottom));
   // The button parks at the reader's trailing corner, so the inset is logical.
   // Its safe-area term cannot be: `env()` names the device's physical right
   // edge and does not flip, so under RTL it pads the corner the button no
   // longer sits in (a landscape-only 0-vs-inset difference; the 1.5rem base
   // still holds it off the edge).
-  inset-inline-end: calc(1.5rem + env(safe-area-inset-right));
-  z-index: 50;
+  inset-inline-end: calc(var(--wr-back-top-offset) + env(safe-area-inset-right));
+  z-index: var(--wr-back-top-z-index);
   opacity: 0;
   pointer-events: none;
   transform: translateY(0.5rem);
@@ -27,23 +35,23 @@
   }
 
   &__button {
-    width: 2.75rem;
-    height: 2.75rem;
+    width: var(--wr-back-top-size);
+    height: var(--wr-back-top-size);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     border: 0;
     border-radius: 50%;
-    background: var(--wr-color-primary);
-    color: var(--wr-color-primary-contrast, var(--wr-color-surface));
+    background: var(--wr-back-top-bg);
+    color: var(--wr-back-top-color);
     cursor: pointer;
-    box-shadow: var(--wr-shadow-float);
+    box-shadow: var(--wr-back-top-shadow);
     transition:
       background var(--wr-transition-base),
       transform var(--wr-transition-base);
 
     &:hover {
-      background: var(--wr-color-primary-dark, var(--wr-color-primary));
+      background: var(--wr-back-top-hover-bg);
       transform: translateY(-2px);
     }
   }

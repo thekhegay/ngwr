@@ -105,7 +105,8 @@ function docPageTags(html: string): (ReadonlyMap<string, string> | null)[] {
 function pageNgwrImports(dir: string): Map<string, Set<string>> {
   const out = new Map<string, Set<string>>();
   for (const file of readdirSync(dir)) {
-    if (!file.endsWith('.ts') || file.endsWith('.routing.ts') || file.endsWith('.spec.ts')) continue;
+    // A preview is the catalog card's picture, not part of the page's recipe.
+    if (!file.endsWith('.ts') || /\.(routing|spec|preview)\.ts$/.test(file)) continue;
     const src = readFileSync(join(dir, file), 'utf8').replace(/`(?:\\.|[^`\\])*`/g, '``');
 
     for (const [, typeOnly, names, path] of src.matchAll(/import\s+(type\s+)?\{([^}]*)\}\s+from\s+'(ngwr\/[^']+)'/g)) {

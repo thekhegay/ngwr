@@ -50,6 +50,8 @@ describe('WrColorPicker', () => {
   const alphaBar = (): HTMLElement | null => root().querySelector<HTMLElement>('.wr-color-picker__slider--alpha');
   const hexField = (): HTMLInputElement =>
     root().querySelector<HTMLInputElement>('.wr-color-picker__inputs--hex input')!;
+  /** A colour as the hex field prints it: the alpha digits only below full opacity. */
+  const printed = (hex: string): string => hex.toLowerCase().replace(/^(#[0-9a-f]{6})ff$/, '$1');
   const swatches = (): HTMLButtonElement[] => [
     ...root().querySelectorAll<HTMLButtonElement>('.wr-color-picker__swatch'),
   ];
@@ -100,7 +102,7 @@ describe('WrColorPicker', () => {
   });
 
   it('reads the incoming colour into the surfaces and the hex field', () => {
-    expect(hexField().value).toBe('#ff8800ff');
+    expect(hexField().value).toBe('#ff8800');
     expect(root().querySelector<HTMLElement>('.wr-color-picker__thumb')!.style.left).toBe('100%');
   });
 
@@ -108,7 +110,7 @@ describe('WrColorPicker', () => {
     fixture.componentInstance.value.set('not a colour');
     fixture.detectChanges();
 
-    expect(hexField().value).toBe('#000000ff');
+    expect(hexField().value).toBe('#000000');
   });
 
   describe('the format it emits', () => {
@@ -156,9 +158,9 @@ describe('WrColorPicker', () => {
       // floating point. That is the maths, not the parsing.
       for (const [written, expected] of [
         ['rgba(0, 128, 255, 0.5)', '#0080ff80'],
-        ['rgb(0 128 255)', '#0080ffff'],
+        ['rgb(0 128 255)', '#0080ff'],
         ['hsla(210, 100%, 50%, 0.5)', '#007fff80'],
-        ['hsl(210deg 100% 50%)', '#007fffff'],
+        ['hsl(210deg 100% 50%)', '#007fff'],
       ] as const) {
         fixture.componentInstance.value.set(written);
         fixture.detectChanges();
@@ -258,6 +260,52 @@ describe('WrColorPicker', () => {
     });
   });
 
+  describe('what the hex field prints', () => {
+    const type = (text: string): void => {
+      hexField().value = text;
+      hexField().dispatchEvent(new Event('input'));
+      fixture.detectChanges();
+      hexField().dispatchEvent(new Event('blur'));
+      fixture.detectChanges();
+    };
+
+    it('prints six digits at full opacity while value keeps its eight', () => {
+      fixture.componentInstance.value.set('#3969e2ff');
+      fixture.detectChanges();
+
+      expect(hexField().value).toBe('#3969e2');
+
+      drag(hue(), 0);
+      expect(value().toLowerCase()).toBe('#e23939ff');
+      expect(hexField().value).toBe('#e23939');
+    });
+
+    it('prints eight digits once the colour is translucent', () => {
+      fixture.componentInstance.value.set('#3969e280');
+      fixture.detectChanges();
+
+      expect(hexField().value).toBe('#3969e280');
+
+      drag(alphaBar()!, 200);
+      expect(value().toLowerCase()).toBe('#3969e2ff');
+      expect(hexField().value).toBe('#3969e2');
+    });
+
+    it('takes a typed hex of six digits or of eight', () => {
+      type('#00ff00');
+      expect(value().toLowerCase()).toBe('#00ff00ff');
+      expect(hexField().value).toBe('#00ff00');
+
+      type('#00ff0080');
+      expect(value().toLowerCase()).toBe('#00ff0080');
+      expect(hexField().value).toBe('#00ff0080');
+
+      type('#0000ffff');
+      expect(value().toLowerCase()).toBe('#0000ffff');
+      expect(hexField().value).toBe('#0000ff');
+    });
+  });
+
   describe('typing and swatches', () => {
     it('takes a hex the moment it becomes valid, and ignores it until then', () => {
       const field = hexField();
@@ -304,7 +352,7 @@ describe('WrColorPicker', () => {
       await fixture.whenStable();
       fixture.detectChanges();
 
-      expect(hexField().value.toLowerCase(), 'the write-back was swallowed').toBe(emitted.toLowerCase());
+      expect(hexField().value.toLowerCase(), 'the write-back was swallowed').toBe(printed(emitted));
     });
 
     it('honours a write back to a colour it emitted without moving', async () => {
@@ -328,12 +376,12 @@ describe('WrColorPicker', () => {
 
       fixture.componentInstance.value.set('#00ff00ff');
       await settle();
-      expect(hexField().value.toLowerCase()).toBe('#00ff00ff');
+      expect(hexField().value.toLowerCase()).toBe('#00ff00');
 
       fixture.componentInstance.value.set(held);
       await settle();
 
-      expect(hexField().value.toLowerCase(), 'the write-back was swallowed').toBe(held.toLowerCase());
+      expect(hexField().value.toLowerCase(), 'the write-back was swallowed').toBe(printed(held));
       expect(hue().getAttribute('aria-valuenow')).toBe('32');
       expect(sv().getAttribute('aria-label')).toBe('Saturation and brightness, 100% and 100%');
     });
@@ -349,7 +397,7 @@ describe('WrColorPicker', () => {
       field.dispatchEvent(new Event('blur'));
       fixture.detectChanges();
 
-      expect(field.value).toBe('#ff8800ff');
+      expect(field.value).toBe('#ff8800');
       expect(fixture.componentInstance.touched).toBe(1);
     });
 
@@ -645,7 +693,11 @@ describe('WrColorPicker — channel captions are localizable', () => {
     await mount();
 
     expect(tabs()).toEqual(['HEX', 'RGB', 'HSL']);
-    expect(captions()).toEqual(['HEX']);
+    // The strip above already says HEX: the field is named, not captioned.
+    expect(captions()).toEqual([]);
+    const field = root().querySelector<HTMLInputElement>('.wr-color-picker__inputs--hex input')!;
+    expect(field.getAttribute('aria-label')).toBe('HEX');
+    expect(field.closest('label')!.textContent.trim()).toBe('');
   });
 
   it('reads every RGB caption from the catalog, sign and all', async () => {

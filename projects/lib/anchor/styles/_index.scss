@@ -17,6 +17,10 @@ $indent: 0.875rem;
   --wr-anchor-link-font-size: var(--wr-text-sm);
   --wr-anchor-link-line-height: var(--wr-leading-snug);
   --wr-anchor-link-active-font-weight: var(--wr-font-weight-semibold);
+  --wr-anchor-link-color: var(--wr-color-on-surface-muted);
+  --wr-anchor-link-hover-color: var(--wr-color-on-surface);
+  --wr-anchor-link-active-color: var(--wr-color-primary-ink);
+  --wr-anchor-link-active-indicator: var(--wr-color-primary);
 
   display: block;
   font-family: var(--wr-anchor-font-family);
@@ -53,7 +57,7 @@ $indent: 0.875rem;
     display: block;
     padding: var(--wr-anchor-link-padding-y) var(--wr-anchor-link-padding-x);
     border-radius: var(--wr-anchor-link-radius);
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-anchor-link-color);
     font-size: var(--wr-anchor-link-font-size);
     line-height: var(--wr-anchor-link-line-height);
     transition:
@@ -72,16 +76,16 @@ $indent: 0.875rem;
     }
 
     &:hover {
-      color: var(--wr-color-on-surface);
+      color: var(--wr-anchor-link-hover-color);
     }
 
     &--active {
       // Text, on the page surface — `-ink` is the token for the intent AS text.
-      color: var(--wr-color-primary-ink);
+      color: var(--wr-anchor-link-active-color);
       font-weight: var(--wr-anchor-link-active-font-weight);
 
       &::before {
-        background: var(--wr-color-primary);
+        background: var(--wr-anchor-link-active-indicator);
       }
     }
   }

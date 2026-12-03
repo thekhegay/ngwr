@@ -1,0 +1,17 @@
+<button
+  type="button"
+  class="toggle"
+  [attr.aria-expanded]="open()"
+  [attr.aria-controls]="panelId"
+  [attr.aria-label]="label()"
+  (click)="open.set(!open())"
+>
+  {{ text() }}
+</button>
+<!--
+  No author `display` on the panel: where `until-found` is unsupported the
+  attribute is plain `hidden`, and only the browser's own `display: none` hides it.
+-->
+<div class="panel" [id]="panelId" [attr.hidden]="open() ? null : 'until-found'" (beforematch)="open.set(true)">
+  <ng-content />
+</div>

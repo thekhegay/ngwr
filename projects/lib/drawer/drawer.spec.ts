@@ -144,6 +144,24 @@ describe('WrDrawer', () => {
     titled.destroy();
   });
 
+  it('does not rewrite aria-labelledby on renders that change nothing', async () => {
+    TestBed.resetTestingModule();
+    const titled = TestBed.createComponent(TitleHost);
+    titled.detectChanges();
+    titled.componentInstance.open.set(true);
+    await titled.whenStable();
+
+    const set = vi.spyOn(panel()!, 'setAttribute');
+    const remove = vi.spyOn(panel()!, 'removeAttribute');
+    titled.detectChanges();
+    await titled.whenStable();
+    titled.detectChanges();
+
+    expect(set).not.toHaveBeenCalledWith('aria-labelledby', expect.anything());
+    expect(remove).not.toHaveBeenCalledWith('aria-labelledby');
+    titled.destroy();
+  });
+
   it('takes itself back out of the document on close', () => {
     open();
     fixture.componentInstance.open.set(false);
@@ -377,6 +395,24 @@ describe('WrDrawer without a backdrop', () => {
     expect(panel()!.getAttribute('role')).toBe('dialog');
     expect(panel()!.hasAttribute('aria-modal')).toBe(false);
     expect(document.querySelector('.cdk-overlay-backdrop')).toBeNull();
+  });
+
+  it('leaves the page reachable, and makes it inert only as a modal', async () => {
+    const page = fixture.nativeElement as HTMLElement;
+    await openFrom(q('.opener'));
+    expect(page.hasAttribute('inert')).toBe(false);
+
+    fixture.componentInstance.open.set(false);
+    fixture.componentInstance.hasBackdrop.set(true);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    await openFrom(q('.opener'));
+    expect(page.hasAttribute('inert')).toBe(true);
+
+    fixture.componentInstance.open.set(false);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(page.hasAttribute('inert')).toBe(false);
   });
 
   it('still moves focus into the panel on open', async () => {

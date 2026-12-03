@@ -4,6 +4,7 @@ import { WrButton } from 'ngwr/button';
 import { WrDialog, type WrDialogIntent, type WrDialogSize } from 'ngwr/dialog';
 
 import { ConfirmDialogComponent, type ConfirmData } from './confirm-dialog';
+import DialogPreview from './dialog.preview';
 import { SizedDialogComponent } from './sized-dialog';
 import { WaitingDialogComponent } from './waiting-dialog';
 
@@ -11,6 +12,7 @@ import {
   DocApiComponent,
   type DocApiRow,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -19,7 +21,16 @@ import {
 @Component({
   selector: 'ngwr-dialog-page',
   templateUrl: './dialog.html',
-  imports: [WrButton, DocPageComponent, DocSectionComponent, DocSnippetComponent, DocCodeComponent, DocApiComponent],
+  imports: [
+    DialogPreview,
+    DocOverviewComponent,
+    WrButton,
+    DocPageComponent,
+    DocSectionComponent,
+    DocSnippetComponent,
+    DocCodeComponent,
+    DocApiComponent,
+  ],
 })
 export default class DialogPageComponent {
   private readonly dialog = inject(WrDialog);

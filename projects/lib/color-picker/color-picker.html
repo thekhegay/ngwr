@@ -72,7 +72,7 @@
 }
 
 <div class="wr-color-picker__chrome">
-  <span class="wr-color-picker__preview" [style.background]="hex()"></span>
+  <span class="wr-color-picker__preview" [style.color]="hex()"></span>
   <wr-segmented
     class="wr-color-picker__tabs"
     [options]="tabOptions()"
@@ -89,13 +89,13 @@
           type="text"
           spellcheck="false"
           autocomplete="off"
+          [attr.aria-label]="channelHexLabel()"
           [value]="hexInput()"
           [disabled]="disabled()"
           [readonly]="readonly()"
           (input)="onHexInput($event)"
           (blur)="onHexBlur()"
         />
-        <span class="wr-color-picker__field-label">{{ channelHexLabel() }}</span>
       </label>
     </div>
   }

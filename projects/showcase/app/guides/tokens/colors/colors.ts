@@ -47,13 +47,13 @@ export default class TokensColorsPage {
     { name: '--wr-color-{intent}-soft-border', use: 'Border on a tinted fill' },
     { name: '--wr-color-{intent}-active', use: 'Pressed tinted fill' },
     { name: '--wr-color-{intent}-ink', use: 'The intent as text, on a surface or a tinted fill' },
-    { name: '--wr-color-{intent}-soft-contrast', use: 'Older text-on-tint token. Use -ink instead' },
   ];
 
   protected readonly neutralTokens: readonly Token[] = [
     { name: '--wr-color-surface', use: 'Card, table and panel background, and the page by default' },
     { name: '--wr-color-canvas', use: 'Page background one step behind the surface, opt-in' },
     { name: '--wr-color-on-surface', use: 'Body text' },
+    { name: '--wr-color-on-surface-soft', use: 'Long-form prose, a step softer' },
     { name: '--wr-color-on-surface-muted', use: 'Secondary text' },
     { name: '--wr-color-placeholder', use: 'Placeholder text' },
     { name: '--wr-color-hover', use: 'Hover tint on rows and icon buttons' },
@@ -72,6 +72,8 @@ export default class TokensColorsPage {
     { name: '--wr-focus-ring-width', value: '2px' },
     { name: '--wr-focus-ring-offset', value: '2px' },
     { name: '--wr-focus-ring-halo', value: 'color-mix(in srgb, var(--wr-color-primary) 25%, transparent)' },
+    { name: '--wr-focus-field-halo', value: 'color-mix(in srgb, var(--wr-focus-ring-color) 15%, transparent)' },
+    { name: '--wr-focus-field-halo-width', value: '3px' },
   ];
 
   protected readonly snippets = {

@@ -2,13 +2,17 @@ import { Component, computed, signal } from '@angular/core';
 
 import { WrList, WrListItem } from 'ngwr/list';
 
+import ListPreview from './list.preview';
+
 import {
+  DocApiComponent,
   type DocApiRow,
   type DocControl,
-  DocApiComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocPlaygroundComponent,
   DocSectionComponent,
+  DocSnippetComponent,
 } from '#core/components';
 
 interface Row {
@@ -19,7 +23,17 @@ interface Row {
 @Component({
   selector: 'ngwr-list-page',
   templateUrl: './list.html',
-  imports: [WrList, WrListItem, DocPageComponent, DocSectionComponent, DocPlaygroundComponent, DocApiComponent],
+  imports: [
+    ListPreview,
+    DocOverviewComponent,
+    WrList,
+    WrListItem,
+    DocPageComponent,
+    DocSectionComponent,
+    DocPlaygroundComponent,
+    DocSnippetComponent,
+    DocApiComponent,
+  ],
 })
 export default class ListPage {
   protected readonly bordered = signal(true);
@@ -27,6 +41,18 @@ export default class ListPage {
   protected readonly dense = signal(false);
   protected readonly interactive = signal(true);
   protected readonly lastPick = signal<string | null>(null);
+  protected readonly folder = signal<string | null>('Invoices');
+  protected readonly folders = signal<readonly string[]>(['Reports']);
+
+  protected readonly selectableSnippet = `<wr-list selection="single" ariaLabel="Folder" [(value)]="folder">
+  <wr-list-item value="reports">Reports</wr-list-item>
+  <wr-list-item value="invoices">Invoices</wr-list-item>
+</wr-list>
+
+<wr-list selection="multiple" ariaLabel="Folders" [(value)]="folders">
+  <wr-list-item value="reports">Reports</wr-list-item>
+  <wr-list-item value="invoices">Invoices</wr-list-item>
+</wr-list>`;
 
   protected readonly rows: readonly Row[] = [
     { label: 'Reports', meta: '12' },
@@ -88,6 +114,41 @@ export default class ListPage {
       default: "''",
     },
     {
+      name: 'selection',
+      sub: true,
+      description: 'Makes the list a `role="listbox"` of options the user picks from.',
+      type: "'single' | 'multiple' | null",
+      default: 'null',
+    },
+    {
+      name: 'value',
+      sub: true,
+      description: "The picked row's `value` under `single`, an array under `multiple`. Two-way, or `[formField]`.",
+      type: 'unknown',
+      default: 'null',
+    },
+    {
+      name: 'disabled',
+      sub: true,
+      description: 'Disables a selectable list: no row takes focus or a click.',
+      type: 'boolean',
+      default: 'false',
+    },
+    {
+      name: 'readonly',
+      sub: true,
+      description: 'Refuses a pick while the rows stay focusable.',
+      type: 'boolean',
+      default: 'false',
+    },
+    {
+      name: '(touch)',
+      sub: true,
+      description: 'Focus left a selectable list.',
+      type: 'void',
+      default: '—',
+    },
+    {
       name: '<wr-list-item>',
       description: 'Row with three projection slots: `[wrListItemLeading]`, default body, `[wrListItemTrailing]`.',
       type: 'component',
@@ -99,6 +160,13 @@ export default class ListPage {
       description: 'Hover state, a tab stop and Enter / Space activation.',
       type: 'boolean',
       default: 'false',
+    },
+    {
+      name: 'value',
+      sub: true,
+      description: 'What the row stands for in a selectable list.',
+      type: 'unknown',
+      default: 'undefined',
     },
     {
       name: 'disabled',

@@ -14,6 +14,9 @@
   --wr-input-otp-cell-font-family: var(--wr-font-family-mono, monospace);
   --wr-input-otp-cell-font-weight: var(--wr-font-weight-medium);
   --wr-input-otp-cell-line-height: var(--wr-leading-none);
+  --wr-input-otp-placeholder: var(--wr-color-placeholder);
+  --wr-input-otp-disabled-bg: var(--wr-color-fill-strong);
+  --wr-input-otp-disabled-color: var(--wr-color-on-surface-muted);
 
   display: inline-flex;
   align-items: center;
@@ -41,6 +44,7 @@
     border: 1px solid var(--wr-input-otp-border);
     @include theme.smooth-br(var(--wr-input-otp-radius));
     appearance: none;
+    outline: 0;
     transition: border-color var(--wr-transition-base);
 
     &::placeholder {
@@ -48,13 +52,12 @@
       // started on gave it 2.43:1 in light. It read `--wr-color-text-muted`
       // (4.81) next, and reads the placeholder role now, like every field in the
       // catalog: one colour for "nothing entered yet" rather than four.
-      color: var(--wr-color-placeholder);
+      color: var(--wr-input-otp-placeholder);
     }
 
     &:focus {
-      outline: none;
       border-color: var(--wr-input-otp-focus);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--wr-color-primary) 15%, transparent);
+      box-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-focus-field-halo);
     }
 
     // A read-only box still takes focus, still answers the arrow keys and still
@@ -66,8 +69,8 @@
     }
 
     &:disabled {
-      background: var(--wr-color-fill-strong);
-      color: var(--wr-color-on-surface-muted);
+      background: var(--wr-input-otp-disabled-bg);
+      color: var(--wr-input-otp-disabled-color);
       cursor: not-allowed;
     }
   }

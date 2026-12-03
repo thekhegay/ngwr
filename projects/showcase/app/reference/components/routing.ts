@@ -20,7 +20,9 @@ import { ROUTES } from '#routes';
 const components = ROUTES.reference.components;
 
 export default [
-  { path: '', pathMatch: 'full', redirectTo: components.alert.path },
+  // The cluster root is the catalog page, with the `data.index` it inherits
+  // from `reference/routing.ts`.
+  { path: '', pathMatch: 'full', loadComponent: () => import('#core/components/doc-index/doc-index') },
   ...BUTTONS_ROUTES,
   ...DATA_ROUTES,
   ...DISPLAY_ROUTES,

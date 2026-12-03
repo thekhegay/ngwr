@@ -9,8 +9,7 @@
     title="Basic usage"
     description="The pipe writes through `Intl.RelativeTimeFormat` in `LOCALE_ID` and reads a value as `wrDate` does."
   >
-    <ngwr-doc-code [code]="snippets.basic" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.basic">
       <!-- Keep the <tbody>: without it hydration fails (NG0501). -->
       <div class="ngwr-table">
         <table>
@@ -45,7 +44,7 @@
     title="Units"
     description="The unit follows the distance. The count is cut, not rounded: 119 seconds is one minute. A year is 365 days and a month a twelfth of it. A date-only string is compared with today as a day."
   >
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet>
       <!-- Keep the <tbody>: without it hydration fails (NG0501). -->
       <div class="ngwr-table">
         <table>
@@ -85,8 +84,7 @@
     title="In TypeScript"
     description="`wrFormatRelativeTime` gives the same text for a string built in code, in the locale you pass."
   >
-    <ngwr-doc-code [code]="snippets.fn" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.fn" language="angular-ts">
       <!-- Keep the <tbody>: without it hydration fails (NG0501). -->
       <div class="ngwr-table">
         <table>

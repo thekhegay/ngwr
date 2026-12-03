@@ -32,7 +32,14 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { useI18nText } from 'ngwr/i18n';
 import { WR_OVERLAY, WrOverlayOrder, WrScrollBlock, wrFocusOverlay, wrFollowDirection } from 'ngwr/overlay';
-import { wrIsComposing, wrToClassList, wrCheckStyles, type WrClassInput, wrRestoreFocus } from 'ngwr/utils';
+import {
+  wrIsComposing,
+  wrToClassList,
+  wrCheckStyles,
+  type WrClassInput,
+  wrRestoreFocus,
+  wrSetAttribute,
+} from 'ngwr/utils';
 
 import { WrDrawerTitle } from './directives/drawer-title';
 import { drawerHasFocus, focusIsLost } from './drawer-focus';
@@ -249,8 +256,7 @@ export class WrDrawer {
     if (!host) return;
 
     const titleEl = host.querySelector<HTMLElement>('[wrDrawerTitle], [wr-drawer-title]');
-    if (titleEl?.id) host.setAttribute('aria-labelledby', titleEl.id);
-    else host.removeAttribute('aria-labelledby');
+    wrSetAttribute(host, 'aria-labelledby', titleEl?.id);
   }
 
   private positionStrategy(pos: WrDrawerPosition): GlobalPositionStrategy {
@@ -330,13 +336,17 @@ export class WrDrawer {
     // the whole point, since the direction inside the drawer really did change.
     wrFollowDirection(this.overlayRef, this.dir, this.injector);
 
+    if (this.isBrowser) {
+      // Read before the attach, which makes the page behind a modal inert.
+      const active = document.activeElement;
+      this.previouslyFocused = active instanceof HTMLElement ? active : null;
+    }
+
     const portal = new TemplatePortal(this.panelTpl(), this.vcr);
     this.overlayRef.attach(portal);
     this.overlayRef.detachments().subscribe(this.order.add(this.overlayRef.hostElement, this.toasts()));
 
     if (this.isBrowser) {
-      const active = document.activeElement;
-      this.previouslyFocused = active instanceof HTMLElement ? active : null;
       const host = this.overlayRef.overlayElement;
       host.setAttribute('role', 'dialog');
       if (modal) host.setAttribute('aria-modal', 'true');

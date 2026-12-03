@@ -5,9 +5,10 @@
   [keywords]="['kbd', 'keyboard', 'keycap', 'shortcut', 'chord', 'wr-kbd']"
   [labels]="['Display']"
 >
+  <ngwr-doc-overview><ngwr-keyboard-preview /></ngwr-doc-overview>
+
   <ngwr-doc-section title="Basic" description="Put a plain `+` between caps for a chord.">
-    <ngwr-doc-code [code]="snippets.basic" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.basic">
       <p>Open the command palette: <wr-kbd>⌘</wr-kbd> + <wr-kbd>K</wr-kbd></p>
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -16,8 +17,7 @@
     title="From a chord"
     description="One cap prints a `WrHotkey` chord: `⌘K` on macOS, `Ctrl+K` elsewhere, the key words from the i18n catalog. The server prints the Ctrl form and the cap switches after its first render, so hydration sees matching text."
   >
-    <ngwr-doc-code [code]="snippets.chord" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.chord">
       <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap">
         <wr-kbd chord="mod+k" />
         <wr-kbd chord="mod+shift+enter" />
@@ -28,8 +28,7 @@
   </ngwr-doc-section>
 
   <ngwr-doc-section title="Sizes">
-    <ngwr-doc-code [code]="snippets.sizes" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.sizes">
       <div style="display: flex; align-items: center; gap: 0.5rem">
         <wr-kbd size="sm">Esc</wr-kbd>
         <wr-kbd size="md">Enter</wr-kbd>
@@ -42,8 +41,7 @@
     title="Full keyboard"
     description="Lay caps out with flex or grid, and set the width of wide keys yourself."
   >
-    <ngwr-doc-code [code]="snippets.layout" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.layout">
       <!-- Fixed-width rows: the panel scrolls, not the page. -->
       <div
         style="
@@ -78,8 +76,7 @@
     title="Inside prose"
     description="A cap does not take the size of the text around it: use `md` in body copy and `sm` in small text."
   >
-    <ngwr-doc-code [code]="snippets.prose" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.prose">
       <p wrTypography style="max-width: 32rem">
         Press <wr-kbd>⌘</wr-kbd> + <wr-kbd>P</wr-kbd> to open the command palette.
       </p>

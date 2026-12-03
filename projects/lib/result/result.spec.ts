@@ -5,24 +5,24 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { WrResult403, WrResult404, WrResult500 } from './presets';
 import { WrResult } from './result';
-import type { WrResultStatus } from './types';
+import type { WrResultType } from './types';
 
 @Component({
   imports: [WrResult],
   template: `
-    <wr-result [status]="status()" [title]="title()" [description]="description()">
+    <wr-result [type]="type()" [title]="title()" [description]="description()">
       <button type="button" wrResultExtra class="cta">Continue</button>
     </wr-result>
   `,
 })
 class Host {
-  readonly status = signal<WrResultStatus>('info');
+  readonly type = signal<WrResultType>('info');
   readonly title = signal('Submitted!');
   readonly description = signal("We'll be in touch.");
 }
 
 /**
- * Five statuses, five illustrations, one of which is the `@default` branch — so the
+ * Five types, five illustrations, one of which is the `@default` branch — so the
  * test walks all five rather than trusting the switch. The heading level is part of
  * the contract too: an `<h2>` is what the page outline gets.
  */
@@ -58,14 +58,44 @@ describe('WrResult', () => {
     expect(root().querySelector('.wr-result__description')).toBeNull();
   });
 
-  it('carries the status as a modifier and draws an illustration for each', () => {
-    for (const status of ['success', 'warning', 'error', 'info', 'empty'] as const) {
-      fixture.componentInstance.status.set(status);
+  it('carries the type as a modifier and draws an illustration for each', () => {
+    for (const type of ['success', 'warning', 'danger', 'info', 'empty'] as const) {
+      fixture.componentInstance.type.set(type);
       fixture.detectChanges();
 
-      expect(host().className, status).toBe(`wr-result wr-result--${status}`);
-      expect(icon().querySelector('svg'), status).not.toBeNull();
+      expect(host().className, type).toBe(`wr-result wr-result--${type}`);
+      expect(icon().querySelector('svg'), type).not.toBeNull();
     }
+  });
+
+  it('sets every status glyph in the same tinted circle', () => {
+    const disc = (): string | undefined => icon().querySelector('circle')?.outerHTML;
+    fixture.componentInstance.type.set('success');
+    fixture.detectChanges();
+    const shared = disc();
+
+    expect(shared).toContain('r="28"');
+    expect(shared).toContain('opacity="0.12"');
+    for (const type of ['warning', 'danger', 'info'] as const) {
+      fixture.componentInstance.type.set(type);
+      fixture.detectChanges();
+      expect(disc(), type).toBe(shared);
+    }
+  });
+
+  it('draws warning as an outline triangle, so its shape differs from info', () => {
+    const glyph = (): SVGPathElement => icon().querySelector<SVGPathElement>('path')!;
+    fixture.componentInstance.type.set('info');
+    fixture.detectChanges();
+    const info = glyph().getAttribute('d')!;
+    fixture.componentInstance.type.set('warning');
+    fixture.detectChanges();
+
+    expect(glyph().getAttribute('fill')).toBe('none');
+    expect(glyph().getAttribute('stroke')).toBe('currentColor');
+    // A closed three-point outline, then the mark inside it.
+    expect(glyph().getAttribute('d')).toMatch(/^M[\d. ]+L[\d. ]+L[\d. ]+Z M/);
+    expect(info).not.toContain('Z');
   });
 
   it('keeps the illustration out of the accessible tree', () => {
@@ -78,7 +108,7 @@ describe('WrResult', () => {
   });
 });
 
-describe('the status presets', () => {
+describe('the presets', () => {
   /**
    * The `@example` on each preset shows a `[wrResultExtra]` button inside it,
    * and until this spec existed that example did not work.

@@ -72,8 +72,8 @@ The lib ships an `ng` schematics suite — source in `projects/lib/schematics/`
 - `ng update ngwr@<latest major>` — ONE command from any earlier major. The CLI
   installs the target, then runs every migration in the TARGET's
   `migrations.json` whose version is above the installed one and at or below
-  the target, in order, so an 8.x app gets v9, v12, v13, v14, v15 and v16 in
-  one pass. "At or below the target" is read with the target's prerelease
+  the target, in order, so an 8.x app gets v9, v12, v13, v14, v15, v16 and v17
+  in one pass. "At or below the target" is read with the target's prerelease
   stripped (`executeMigrations` in the CLI's `utilities/migration.js`), which
   is why `migration-v15` at `15.0.0` runs for an rc target too.
   **Never document stepping through the majors, and never a 7.x, 8.x or 9.x
@@ -106,6 +106,10 @@ The lib ships an `ng` schematics suite — source in `projects/lib/schematics/`
   `closable` and its harness's `isClosable()`, plus a report for
   `ngwr/animations/core` and for a write to a popover's, dropdown's or
   popconfirm's read-only `isOpen`**,
+  **v17 the colour tokens that were a second name (`--wr-color-white`,
+  `-text-muted`, `-text-faint`, `-soft-contrast`) and `<wr-result>`'s `status`
+  to `type` with its type, class and hook, plus a report for a removed token
+  that is set and for a bound `'error'`**,
   plus **v13, which reports every host-`id` selector on `<wr-checkbox>` /
   `<wr-radio>` / `<wr-switch>` and rewrites nothing** — all
   registered in `schematics/migrations.json`. There is deliberately no

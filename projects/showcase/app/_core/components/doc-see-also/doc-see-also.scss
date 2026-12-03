@@ -1,14 +1,20 @@
 :host {
   display: block;
-  margin-top: 3rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--wr-border-base);
+}
+
+// With no links there is no section, and the host takes no room in the page.
+:host(:empty) {
+  display: none;
 }
 
 // The grid and the cards are the site's link cards (`styles/_cards.scss`), and
 // the title is `wrTypography` h4 like every section heading; only the spacing
 // and the label's placement are this block's own.
 .see-also {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--wr-border-base);
+
   // `wrTypography` zeroes a heading's margin. The gap under it and the tracking
   // are doc-section's, so the last heading on a page reads like the others.
   &__title {

@@ -9,8 +9,7 @@
     title="Usage"
     description="`(copied)` fires once the text is on the clipboard. A refusal emits `(copyFailed)`."
   >
-    <ngwr-doc-code [code]="snippets.usage" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.usage">
       <button wr-btn type="button" [wrCopyToClipboard]="clipboardText()" (copied)="onCopied($event)">
         Copy "{{ clipboardText() }}"
       </button>
@@ -26,8 +25,7 @@
     title="Feedback"
     description="For a moment after a copy the host carries `wr-copy-to-clipboard--copied`, a tooltip reads Copied and the text is announced politely. A refused write shows nothing."
   >
-    <ngwr-doc-code [code]="snippets.feedback" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.feedback">
       <div style="display: flex; gap: 0.5rem; flex-wrap: wrap">
         <button wr-btn type="button" [wrCopyToClipboard]="clipboardText()">Tooltip</button>
         <button wr-btn type="button" wrCopyToClipboardToast [wrCopyToClipboard]="clipboardText()">Toast</button>

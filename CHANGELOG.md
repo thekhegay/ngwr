@@ -1,5 +1,178 @@
 # Changelog
 
+## [17.0.0-rc.1](https://github.com/thekhegay/ngwr/compare/v17.0.0-rc.0...v17.0.0-rc.1) (2026-12-03)
+
+### ⚠ BREAKING CHANGES
+
+* **theme:** one content size of 14px across card, collapse, list and transfer
+* **splitter:** share the resizable handle and lift graph nodes on hover
+
+### Features
+
+* **color-picker:** hex field drops its caption and the opaque alpha digits ([0625168](https://github.com/thekhegay/ngwr/commit/0625168563db9eb9e0120a1eb3cbc598ffbf71d5))
+* **comment:** thread line beside replies, round avatars in the docs ([f98e1b0](https://github.com/thekhegay/ngwr/commit/f98e1b01e0f384a477293a5f8227fa5a68ea0eda))
+* **graph:** edge colour and label ([1d2c5a3](https://github.com/thekhegay/ngwr/commit/1d2c5a389cf19e268f39a013d51b84fa2055cf2a))
+* **popover:** min and max width hooks for the panel ([ca50a16](https://github.com/thekhegay/ngwr/commit/ca50a16ef6b8505533a52d2f4ba57b350e20ac8c))
+* **result:** warning sits in the shared circle as an outline triangle ([b61378c](https://github.com/thekhegay/ngwr/commit/b61378c94cb1f2212f1a2b68868a320ead49b346))
+* **splitter:** share the resizable handle and lift graph nodes on hover ([2c760a5](https://github.com/thekhegay/ngwr/commit/2c760a5d4a13635aadc6ff9937b630f157553bf5))
+* **table:** frame width and colour hooks apart from the row lines ([7b8f2eb](https://github.com/thekhegay/ngwr/commit/7b8f2eb0bd4c7a51edb1964095f56d1d7362ecb2))
+* **theme:** one content size of 14px across card, collapse, list and transfer ([7ba50a4](https://github.com/thekhegay/ngwr/commit/7ba50a4526ad7d9e4958c6d66842b0d0cb3c929a))
+* **tree:** node toggle draws the outline chevron ([e9e6db7](https://github.com/thekhegay/ngwr/commit/e9e6db7ed77d4953ba1f507605f57da134e8b2ea))
+
+### Bug Fixes
+
+* **avatar:** keep a smaller overlap a group already asks for ([8bb3ca0](https://github.com/thekhegay/ngwr/commit/8bb3ca091e50d89540314a3e8af0fc93354d0213))
+* **avatar:** opaque tint and readable initials in a group ([aabca8e](https://github.com/thekhegay/ngwr/commit/aabca8eeb60f0d4c79726bdf0ba2af5de6a32fc4))
+* **date-stamp:** time sits one text step below the date ([b6750fa](https://github.com/thekhegay/ngwr/commit/b6750fab08989b56c0730fb6008561380a8c4212))
+* **graph:** edge label sits on the drawn curve, loops included ([379c624](https://github.com/thekhegay/ngwr/commit/379c624a713b7a6880041053d3a90a32fb0ded9d))
+* **input:** affix padding in a group follows a sm or lg field ([9d1c62a](https://github.com/thekhegay/ngwr/commit/9d1c62af4a73c75d78de30d77f51c1a713c76651))
+* **release:** changelog counts from the tag its version follows ([f1250e9](https://github.com/thekhegay/ngwr/commit/f1250e99ac90acb6730ab74be515e6c8fcf11d6b))
+* **select:** small chips in a small multi or tag select ([6d0298c](https://github.com/thekhegay/ngwr/commit/6d0298c095b6d5c51615b8b3d9217c336b22e3a8))
+* **splitter:** panes meet the divider line ([476c8bf](https://github.com/thekhegay/ngwr/commit/476c8bf67497e3bcecd3ad75705aba0557db0b63))
+* **window:** body rounds the bottom corners when no status bar follows ([209fa77](https://github.com/thekhegay/ngwr/commit/209fa7731a9d2034bf4235eb2c5ea034e4091334))
+
+### Showcase
+
+* component and animation catalogs as preview cards ([4fa4271](https://github.com/thekhegay/ngwr/commit/4fa4271ac9c1db7c6c0909a21a8d6a47f0be7576))
+* fold the code under a live demo ([f77f824](https://github.com/thekhegay/ngwr/commit/f77f82421e01e36d7714f95802fe60634cf094fe))
+* larger page title and lead ([b014bae](https://github.com/thekhegay/ngwr/commit/b014bae59cbeb47a4d8677c8406e768486d262af))
+* level home grid, full card rows and numbered install steps ([eaf0b9f](https://github.com/thekhegay/ngwr/commit/eaf0b9ffc4df6757c929f90140a5c4b078fd9d24))
+* one sidebar style and one phone menu ([1f54f19](https://github.com/thekhegay/ngwr/commit/1f54f191aed5ab6a2c7251a5d3c402f9697d9f1d))
+* open every component page with its overview ([612e327](https://github.com/thekhegay/ngwr/commit/612e3271d846a2053b594aab3eb082e9f45ac30d))
+* overlay previews show the open panel ([283d967](https://github.com/thekhegay/ngwr/commit/283d96768dfcbc1dfd4832cd14e6ee879e6f4908))
+* preload a card preview half a viewport ahead ([1c79641](https://github.com/thekhegay/ngwr/commit/1c796417f6dbe8508661f1c36752922796aa18b2))
+* preview map, lazy preview box and overview slot ([db4e2a4](https://github.com/thekhegay/ngwr/commit/db4e2a4dbb1497ef5d484c29a6e6a7ad77277541))
+* previews for button, data and display components ([589f1b0](https://github.com/thekhegay/ngwr/commit/589f1b0a0f2b4791f8160de70ba5219989454064))
+* previews for feedback, form and layout components ([3f636b4](https://github.com/thekhegay/ngwr/commit/3f636b42744cf4aef05c3c99d3ce8106ef1d2c7e))
+* previews for navigation and overlay components ([fe59e42](https://github.com/thekhegay/ngwr/commit/fe59e423bc42016cff6cb91c8e2cf34ee795c53b))
+* previews for the animations ([c48a4b0](https://github.com/thekhegay/ngwr/commit/c48a4b06bbc168d28f3b3c6588cbd55e755dbe53))
+* shared styles for preview cards, previews and the overview ([c1eba15](https://github.com/thekhegay/ngwr/commit/c1eba151841abc04b01d5972661baefbf2c00eb4))
+* background effects fill their catalog card ([9f517a1](https://github.com/thekhegay/ngwr/commit/9f517a1fe88d8c4370d8db5c97998744ae43e725))
+* card demo heading keeps its line height ([6479ef3](https://github.com/thekhegay/ngwr/commit/6479ef3864dd754ff27043c004a73e5e8a4be897))
+* centre the graph preview ([8d2c7d0](https://github.com/thekhegay/ngwr/commit/8d2c7d0d2b120d37b60046e1c6a832b28920ce88))
+* comment, cropper, calendar and marquee previews fit a card ([dea963e](https://github.com/thekhegay/ngwr/commit/dea963e9f380b1c6150a5cb5e0cbd3503a5bd5d9))
+* compact calendar preview for a phone card ([7add228](https://github.com/thekhegay/ngwr/commit/7add2284a552c89c331c2df192aa2c1836f4afbb))
+* duration demos import their pipe ([f2b5da0](https://github.com/thekhegay/ngwr/commit/f2b5da0af8d9b6dc05f279b28270299df5a623e7))
+* load state preview retries without a timer ([c235601](https://github.com/thekhegay/ngwr/commit/c23560164f47795abdaaced75f014f69999ab4cf))
+* no cut-off words behind the drawer and window previews ([d81d56b](https://github.com/thekhegay/ngwr/commit/d81d56b6780d9cd3cd6933f64fe301080a06201c))
+* one preview card per row on phones ([265dddc](https://github.com/thekhegay/ngwr/commit/265dddce57cefcae573394aa34ca90626eaf687d))
+* previews answer sort and retry, and name their regions ([5469a4c](https://github.com/thekhegay/ngwr/commit/5469a4caaad2fd636f62577e203d2e579e5deace))
+* regenerate install data and drop the header spec ([a179ab9](https://github.com/thekhegay/ngwr/commit/a179ab9e1a0d2351a935ea34f4e4b46a26f8f109))
+* section heading text has no space at its ends ([3daf97e](https://github.com/thekhegay/ngwr/commit/3daf97e9e558020af6a6c2c97937f9b3ef28fdbb))
+* see also takes no room when it has no links ([38dd0af](https://github.com/thekhegay/ngwr/commit/38dd0af0c9150b0404575d66c731f9b7f5bee1cd))
+* skeleton, layout, splitter and statistic previews ([2ad6ad1](https://github.com/thekhegay/ngwr/commit/2ad6ad13bb6fa07314e3e1a0aa7139436d71aee2))
+* text effect previews centred in one size and colour ([aa1d16f](https://github.com/thekhegay/ngwr/commit/aa1d16fdfa1e92b50c60d3b4a40cf9b83102cc3e))
+
+## [17.0.0-rc.0](https://github.com/thekhegay/ngwr/compare/v16.9.0...v17.0.0-rc.0) (2026-12-01)
+
+### ⚠ BREAKING CHANGES
+
+* **theme:** drop soft-contrast, text-muted, text-faint and white tokens
+* **file-upload:** sizes print through the bytes formatter
+* **result:** type input like alert and toast, error is danger
+
+### Features
+
+* **badge:** count, dot and anchored badge ([b35ecff](https://github.com/thekhegay/ngwr/commit/b35ecff081e2c32b2e4f7cc71378e59ed1e39953))
+* **button:** pressed state for a toggle button ([bee64d5](https://github.com/thekhegay/ngwr/commit/bee64d58ed58588b4f878f42f37979360c1574f2))
+* **collapse:** opt-in heading level for the header ([77afb7b](https://github.com/thekhegay/ngwr/commit/77afb7b614a24c8c92103bbcad0bfb58672c4b0e))
+* **date-picker:** today button in the panel ([599c97f](https://github.com/thekhegay/ngwr/commit/599c97f8efd0df4c22ac7ec060eaa40c959079a9))
+* **date:** zone-aware day helpers and day arithmetic ([27f0101](https://github.com/thekhegay/ngwr/commit/27f010113a0ed129aab90a033c22b1be61dec5d9))
+* **input:** affix and select icons on the icon scale by field size ([e4dc277](https://github.com/thekhegay/ngwr/commit/e4dc27740f16079fb20d34e007fb28a618e7065d))
+* **list:** selectable list as a listbox ([0257976](https://github.com/thekhegay/ngwr/commit/0257976eda6d88c78aa39d3c5907573bb43ade3a))
+* **pagination:** jump to a page ([f522bb0](https://github.com/thekhegay/ngwr/commit/f522bb05a5631a1e868892f23c01a572d9b64358))
+* **schema-form:** pass refused files through a rejected output ([75f3d65](https://github.com/thekhegay/ngwr/commit/75f3d6533b3f84ebc5e16f8aa6bd0788a03fe629))
+* **schematics:** migration-v17 for the colour tokens and wr-result type ([d318fd8](https://github.com/thekhegay/ngwr/commit/d318fd8e17499a23b7a28cba761eb58a10dbd778))
+* **select:** header and footer slots in the panel ([03c98aa](https://github.com/thekhegay/ngwr/commit/03c98aaf8caf55f3045e24dd4ee1acfab5ae5670))
+* **spinner:** busy overlay for a container ([05747a8](https://github.com/thekhegay/ngwr/commit/05747a8c5d181600991960814425cd67d179e0fe))
+* **splitter:** collapsible pane ([15fc631](https://github.com/thekhegay/ngwr/commit/15fc631af43802f34f7a2adcf7a919b0b8a7342f))
+* **table:** cell padding on the spacing scale, drawer title gutter hook ([1475452](https://github.com/thekhegay/ngwr/commit/1475452d96075afa533b1409addd27233fe0ca57))
+* **table:** grouped column headers ([97f2f34](https://github.com/thekhegay/ngwr/commit/97f2f341d2b64467482f95ed3132a06bfb88865a))
+* **tabs:** keep visited panels mounted ([319900a](https://github.com/thekhegay/ngwr/commit/319900a7af0c74eff0a030a3128d86a58e42d6cc))
+* **tabs:** tab icon and vertical orientation ([40203bc](https://github.com/thekhegay/ngwr/commit/40203bc9e05572f008c723ac920a6e490575cd9b))
+* **tag:** checkable tag for filter chips ([22c2297](https://github.com/thekhegay/ngwr/commit/22c22973d25be039a1b26df876342cc62448a47f))
+* **theme:** backdrop filter hooks for dialog, drawer and table veil ([2c7d1c3](https://github.com/thekhegay/ngwr/commit/2c7d1c3b37f04ee91e6b70d295f72c11f8911415))
+* **toast:** update a toast, loading type and promise ([173911c](https://github.com/thekhegay/ngwr/commit/173911c428121a2246382284c2e5c7e144f619b6))
+* **tree:** sticky parents while a long tree scrolls ([58dfecf](https://github.com/thekhegay/ngwr/commit/58dfecf4ac88b75568fe271a4ff6007ab2d4aae6))
+* **typography:** typeset headings take the bold weight through a hook ([c1a2f22](https://github.com/thekhegay/ngwr/commit/c1a2f22967f0f50b36f586f746c561a02a94978b))
+* **virtual-scroll:** horizontal orientation ([1683cce](https://github.com/thekhegay/ngwr/commit/1683ccebc811c1db57a7db49ca06eb6ec37127dd))
+
+### Bug Fixes
+
+* **a11y:** address review on the arrow-key focus ring ([2397524](https://github.com/thekhegay/ngwr/commit/23975242629daf18f0079f06ab67d14c394d60f9))
+* **a11y:** show the focus ring on arrow-key moves in firefox ([784620a](https://github.com/thekhegay/ngwr/commit/784620a6e9df6285b5edba32657bf51c23ca80d5))
+* address review on badge dot, tag tabindex and select slots ([b517274](https://github.com/thekhegay/ngwr/commit/b517274cd293733f5fe20f265744cf0cce001879))
+* address review on inert page, busy overlay and toast promise ([70c016b](https://github.com/thekhegay/ngwr/commit/70c016b8c1cdbd3902aed3c865c473c721aff4e5))
+* address review on keep-mounted tabs, pressed, today and jump ([2cefcdc](https://github.com/thekhegay/ngwr/commit/2cefcdc23df9b473cfd40c3553215ce308aeb2bb))
+* address review on table groups, textarea grow and horizontal virtual scroll ([18700c0](https://github.com/thekhegay/ngwr/commit/18700c059c6d4613b4b1a6f8f2cb67a7d10aaae3))
+* **alert:** a named icon in a neutral alert reads the muted colour ([b7e124e](https://github.com/thekhegay/ngwr/commit/b7e124eae691adfc3916f4984b9afc1a0990a549))
+* **button:** leave a consumer aria-pressed alone outside toggle mode ([b2aa2fb](https://github.com/thekhegay/ngwr/commit/b2aa2fb44f9c61a870620f34a231006815dcd31f))
+* **carousel:** name each slide by its position ([469666c](https://github.com/thekhegay/ngwr/commit/469666c5081c25212cfb7c35addbdb79c0b001fc))
+* **charts:** track reads the fill role, so high contrast leaves it light ([ef7541c](https://github.com/thekhegay/ngwr/commit/ef7541cf7e1979a200746d40ce91c276dd9da309))
+* **color-picker:** preview binds the colour, so the checkerboard shows ([7f96c67](https://github.com/thekhegay/ngwr/commit/7f96c672f076093cc3d1c9b8ee71ace9a7aadd8e))
+* **command-palette:** rows start on the search field and footer line ([38f8e86](https://github.com/thekhegay/ngwr/commit/38f8e8630f6b4bfebf865c9176bff8f20a3bb1d5))
+* **date-picker:** time panel radius follows the pane hook ([bfbdf7b](https://github.com/thekhegay/ngwr/commit/bfbdf7bacbbdf48f9e8026614d1816e93dbd2338))
+* **date:** keep year 0000 and refuse a skipped day in a zone ([a3ca498](https://github.com/thekhegay/ngwr/commit/a3ca49875a359f93f8273d9d95e3da6b026307f2))
+* **drawer:** title gutter clears the fixed close button, not a spacing step ([15baa47](https://github.com/thekhegay/ngwr/commit/15baa4722105b22795255319e7408f28c0a6b3ae))
+* **editor:** prosemirror-inputrules peer floor at 1.7 ([8abd9a5](https://github.com/thekhegay/ngwr/commit/8abd9a5c66e753a3250843014299122e69c05ce8))
+* **editor:** prosemirror-view peer floor at 1.43 ([88db7f7](https://github.com/thekhegay/ngwr/commit/88db7f7bceaf0f15b97fb6bdd96028b2ff9c3060))
+* **form:** grouped and boxed controls read the invalid border hook ([026c47f](https://github.com/thekhegay/ngwr/commit/026c47f28c10a63f86c1a7b5b430b70f2973480b))
+* **icon:** rebuild the icon map when a registered array changes ([e4982d5](https://github.com/thekhegay/ngwr/commit/e4982d537befa9c01edf0f63d97fee3d69530a1b))
+* **icon:** rebuild the icon map when a registered entry is renamed ([f16a861](https://github.com/thekhegay/ngwr/commit/f16a8610752adbf4b22b684c374d1e1496155d09))
+* **icon:** rebuild the icon map when a registered entry is replaced ([9fff99e](https://github.com/thekhegay/ngwr/commit/9fff99ed54b081ec8aa4602daeb31d57c7f91614))
+* inert check through shadow roots, keep a changed position priority ([86a0ce8](https://github.com/thekhegay/ngwr/commit/86a0ce89d4c9198a7a95118876c8124f334149f5))
+* keyboard cursor bar follows the row corners in select, tree and lists ([abe687d](https://github.com/thekhegay/ngwr/commit/abe687d716ca0b79f557c4e2e0dc48eb525d4ded))
+* **list:** leave a click on a nested list's row to that list ([0167c30](https://github.com/thekhegay/ngwr/commit/0167c3050d30eb2e33b3b29e655e45bdc5e613a9))
+* **list:** pick rows inside a wrapper, not those of a nested list ([a085a3a](https://github.com/thekhegay/ngwr/commit/a085a3a61bb7bddfedae939e66ef467763696c18))
+* **mention:** refresh the open list when its items or filter change ([a865bc1](https://github.com/thekhegay/ngwr/commit/a865bc1d1a4a3d705f9186015cecdfc4101f6769))
+* **overlay:** make the page behind a modal inert ([a1de87c](https://github.com/thekhegay/ngwr/commit/a1de87ccc1c5d356b6c794ac6c2682a4ada9025d))
+* **schematics:** v17 catches escaped quotes and a spaced setter call ([f736019](https://github.com/thekhegay/ngwr/commit/f7360191cf473a6096ef387679a1c1fbb2c2aa8c))
+* select touch clear inside the trigger, line-chart forced specs ([ffbd531](https://github.com/thekhegay/ngwr/commit/ffbd531eac6332e5f92fff74e7b73f2827b4df92))
+* **select:** re-sort the option order after any removal ([2142350](https://github.com/thekhegay/ngwr/commit/2142350782f5ac4066598c11a111be36b8bbdaac))
+* **select:** small chips in a small multi or tag select ([b6a02ab](https://github.com/thekhegay/ngwr/commit/b6a02ab6547873d5521fcc560c440f7157d5659d))
+* **statistic:** fire the countdown end in a hidden tab ([ecb67e9](https://github.com/thekhegay/ngwr/commit/ecb67e995355fb51ab84a27aaad220be98d07c9b))
+* **statistic:** re-arm the hidden countdown timer past its longest delay ([ad37ecd](https://github.com/thekhegay/ngwr/commit/ad37ecd7321dc4946e85e49e03b86c57b61793c6))
+* sticky group header line and palette escape over a drawer ([f110c8f](https://github.com/thekhegay/ngwr/commit/f110c8fa19be579b775a19662d2612a58ad465fe))
+* **table:** keep the empty label in view in a wide table ([7c12a7a](https://github.com/thekhegay/ngwr/commit/7c12a7a9780af513c98dd9127790b340ee0f8b3b))
+* **table:** let a fixed-layout header title wrap ([a3ecbba](https://github.com/thekhegay/ngwr/commit/a3ecbba18c8d47d4ed9c9d33cbbe51300781b004))
+* **tag:** lg floor lets a compact density shrink it ([f36cbec](https://github.com/thekhegay/ngwr/commit/f36cbec70fd21bdff19f6c2100b0fcd55ed9a7a5))
+* **theme:** components paint borders, fills, text and shadows through hooks ([7717f73](https://github.com/thekhegay/ngwr/commit/7717f73185d5ac62708f2c29a3207541c451b043))
+* **theme:** controls follow the size contract and density ([f4ee4ee](https://github.com/thekhegay/ngwr/commit/f4ee4eeef36c4154190e4019a983a291812db1c0))
+* **theme:** design audit spot fixes ([9c6154d](https://github.com/thekhegay/ngwr/commit/9c6154d07d71afe647d83439da5296867c02b663))
+* **theme:** field focus, hover and readonly states ([fc73d4a](https://github.com/thekhegay/ngwr/commit/fc73d4a2ff7db471019014cd017b149b93c57487))
+* **theme:** hooks for compare, counter, back-top and the lightbox viewer ([d35faf8](https://github.com/thekhegay/ngwr/commit/d35faf8e49bc4e0d178829b9df9b14360fec915a))
+* **theme:** hooks for the edges and the back-top layer ([00db5e1](https://github.com/thekhegay/ngwr/commit/00db5e1f5a743661cb9490cbba8cc6d64af81472))
+* **theme:** hooks for the fifteen components the first sweep left ([f602a40](https://github.com/thekhegay/ngwr/commit/f602a40eff6f541ddcc0b7611c3b22d1a95e84e7))
+* **theme:** icon size scale, tab icon on a whole pixel ([3e23116](https://github.com/thekhegay/ngwr/commit/3e231161181bb12029a3b5356e1692d9ab285d27))
+* **theme:** shadows, motion, layers, micro text and spacing on tokens ([3d249ff](https://github.com/thekhegay/ngwr/commit/3d249ffea5803a76d46dfdea5814fcaea0299d61))
+* **toast:** untitled icon offset reads the icon token ([b5cc190](https://github.com/thekhegay/ngwr/commit/b5cc190b20056027263c4c2b70f922c8b14ba78b))
+* **tree:** ask for the focus ring when autofocus follows a keyboard open ([7f9f52b](https://github.com/thekhegay/ngwr/commit/7f9f52b0add989236d77801174d14173287ef215))
+* **tree:** forget a keyboard open on close ([9a34f4e](https://github.com/thekhegay/ngwr/commit/9a34f4ee43295325701d0a3b24123df4807a2631))
+* **tree:** square pinned rows over the sticky line ([7f5993c](https://github.com/thekhegay/ngwr/commit/7f5993cd3423aa78606c2311cd010e452e398972))
+* **typography:** typeset paints with roles and weight tokens ([9ae149e](https://github.com/thekhegay/ngwr/commit/9ae149e78e6dddb288966df168dd88233f6e2bbe))
+* **utils:** key and build intl formatters from one options snapshot ([1358ade](https://github.com/thekhegay/ngwr/commit/1358adeda848575cf1992fa8dafb12715c38f914))
+* **utils:** key intl options by value type ([bfc59b1](https://github.com/thekhegay/ngwr/commit/bfc59b17ce1ebe2fb3d3606e61327e7d6d67ba99))
+* **utils:** skip the intl cache for options it cannot key ([d261a5c](https://github.com/thekhegay/ngwr/commit/d261a5cfdc399d6459716b5acd0789af87193ff6))
+
+### Performance Improvements
+
+* **dom:** passive touch, one outside listener, pause hidden timers ([0f43eaa](https://github.com/thekhegay/ngwr/commit/0f43eaaeb56c13bae7af196537dd562b8a815962))
+* **icon:** memoise registry and svg parse, share intl formatters ([e3c881a](https://github.com/thekhegay/ngwr/commit/e3c881a5ff20c3dc61fbf2664e91b7cd8c21abf2))
+* **misc:** lazy popover focus monitor, skip repeat caret and i18n work ([a0ace0f](https://github.com/thekhegay/ngwr/commit/a0ace0f12db76c349cfc5fce5bf5ba816221d19f))
+* **select:** cheaper virtual window, option labels and tree wiring ([ed09623](https://github.com/thekhegay/ngwr/commit/ed09623b09e5b01b9007696a7c6a1bf49f1a00d0))
+* **table:** steady window, resize and sort reads, listed transitions ([0df7802](https://github.com/thekhegay/ngwr/commit/0df780280743fa0384213e3661b35045eb256fec))
+* **textarea:** grow with field-sizing where supported ([d8fd21e](https://github.com/thekhegay/ngwr/commit/d8fd21e83d96d9f98a9cf9902ae02d0ba82a2843))
+
+### Code Refactoring
+
+* **file-upload:** sizes print through the bytes formatter ([4c9f325](https://github.com/thekhegay/ngwr/commit/4c9f3253057f83402d39736cfc9bd736bd8cf03d))
+* **result:** type input like alert and toast, error is danger ([ba5648c](https://github.com/thekhegay/ngwr/commit/ba5648ca6cf068e857d04ac186afb79d6dc95513))
+* **theme:** drop soft-contrast, text-muted, text-faint and white tokens ([df6acb2](https://github.com/thekhegay/ngwr/commit/df6acb2aa38477f227c41c20defc7b9a96c69d59))
+
+### Showcase
+
+* lazy lucide catalog, ngx-mask and header overlays, size budget ([55cf077](https://github.com/thekhegay/ngwr/commit/55cf0778fbd29dc22f49ae4506e0a266050ca54d))
+
 ## [16.9.1](https://github.com/thekhegay/ngwr/compare/v16.9.0...v16.9.1) (2026-12-01)
 
 ### Bug Fixes

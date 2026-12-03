@@ -130,6 +130,13 @@
           },
           "configurations": {
             "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "1500kB",
+                  "maximumError": "1800kB"
+                }
+              ],
               "outputHashing": "all",
               "extractLicenses": false,
               "sourceMap": false,

@@ -651,6 +651,17 @@ describe('WrEditor', () => {
         .filter(b => b.tabIndex === 0)
         .map(b => b.getAttribute('aria-label')!);
 
+    it('asks for a visible ring on the tool an arrow moves to', async () => {
+      await mount();
+      tool('Bold').focus();
+      const focus = vi.spyOn(tool('Italic'), 'focus');
+
+      key(tool('Bold'), { key: 'ArrowRight' });
+
+      expect(focus).toHaveBeenCalledWith({ focusVisible: true });
+      expect(document.activeElement).toBe(tool('Italic'));
+    });
+
     it('is one tab stop that the arrows rove, wrapping at the ends', async () => {
       await mount();
       expect(root().querySelector('[role="toolbar"]')?.getAttribute('aria-label')).toBe('Formatting');
@@ -721,6 +732,21 @@ describe('WrEditor', () => {
       expect(host().value()).toEqual(doc(para(text('Hello'))));
       expect(tool('Undo').disabled).toBe(true);
       expect(document.activeElement).toBe(surface());
+    });
+
+    it('leaves the toolbar alone when the caret moves inside the same formatting', async () => {
+      await mount();
+      await caretIn('Hello', 1);
+      const toolbar = root().querySelector('[role="toolbar"]')!;
+      const records: MutationRecord[] = [];
+      const observer = new MutationObserver(r => records.push(...r));
+      observer.observe(toolbar, { subtree: true, attributes: true, childList: true, characterData: true });
+
+      await caretIn('Hello', 3);
+      records.push(...observer.takeRecords());
+      observer.disconnect();
+
+      expect(records).toEqual([]);
     });
 
     it('draws only the separators between two groups', async () => {

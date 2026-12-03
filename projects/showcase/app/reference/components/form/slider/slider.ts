@@ -3,9 +3,11 @@ import { FormsModule } from '@angular/forms';
 
 import { WrSlider, type WrSliderMark, type WrSliderSize } from 'ngwr/slider';
 
+import SliderPreview from './slider.preview';
+
 import {
   DocApiComponent,
-  DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -16,12 +18,13 @@ import { API } from '#core/generated/api';
   selector: 'ngwr-slider-page',
   templateUrl: './slider.html',
   imports: [
+    SliderPreview,
+    DocOverviewComponent,
     FormsModule,
     WrSlider,
     DocPageComponent,
     DocSectionComponent,
     DocSnippetComponent,
-    DocCodeComponent,
     DocApiComponent,
   ],
 })

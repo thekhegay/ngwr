@@ -5,14 +5,18 @@
   [keywords]="['dialog', 'modal', 'wr-dialog', 'overlay', 'portal']"
   [labels]="['Service', 'Directives', 'CDK Dialog']"
 >
+  <ngwr-doc-overview><ngwr-dialog-preview /></ngwr-doc-overview>
+
   <ngwr-doc-section
     title="Open a dialog"
     description="`open()` returns a ref; `awaitClose()` resolves with the value the dialog closed with."
   >
-    <ngwr-doc-code [code]="snippets.open" language="angular-ts" />
-    <ngwr-doc-code [code]="snippets.template" language="angular-html" />
-
-    <ngwr-doc-snippet code="dialog.open(ConfirmComponent, { data, width: '24rem' })">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'TS', language: 'angular-ts', code: snippets.open },
+        { label: 'HTML', language: 'angular-html', code: snippets.template },
+      ]"
+    >
       <wr-btn color="danger" (click)="openConfirm()">Open confirm dialog</wr-btn>
       <span style="color: var(--wr-color-on-surface-muted); font-size: 0.875rem; align-self: center">
         Last result: {{ lastResult() }}
@@ -24,9 +28,7 @@
     title="Size"
     description="`size` picks a width step and scales the dialog: padding, title, text, the dismiss button and the footer gap. `wr-btn`s inside follow it."
   >
-    <ngwr-doc-code [code]="snippets.size" language="typescript" />
-
-    <ngwr-doc-snippet code="dialog.open(RenameLampComponent, { size })">
+    <ngwr-doc-snippet [code]="snippets.size" language="typescript">
       <wr-btn (click)="openSized('sm')">Small</wr-btn>
       <wr-btn (click)="openSized('md')">Medium</wr-btn>
       <wr-btn (click)="openSized('lg')">Large</wr-btn>
@@ -97,9 +99,7 @@
     title="Confirm"
     description="One call for a yes-or-no question. Only the confirm button resolves `true`; every other way out is `false`."
   >
-    <ngwr-doc-code [code]="snippets.confirm" language="typescript" />
-
-    <ngwr-doc-snippet code="dialog.confirm({ title, message, confirmLabel, confirmColor })">
+    <ngwr-doc-snippet [code]="snippets.confirm" language="typescript">
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption">Default: focus starts on the confirm button</p>
@@ -149,9 +149,7 @@
     title="Alert"
     description="One call for a message with one button. It resolves with no value, whichever way the user dismisses it."
   >
-    <ngwr-doc-code [code]="snippets.alert" language="typescript" />
-
-    <ngwr-doc-snippet code="dialog.alert({ title, message, okLabel, intent })">
+    <ngwr-doc-snippet [code]="snippets.alert" language="typescript">
       <wr-btn (click)="exportRange()">Export 90 days</wr-btn>
     </ngwr-doc-snippet>
 
@@ -165,9 +163,7 @@
     title="Intent"
     description="`intent` puts an icon before the title of a confirm or an alert. On a confirm, `danger` and `warning` also color the confirm button unless `confirmColor` is set."
   >
-    <ngwr-doc-code [code]="snippets.intent" language="typescript" />
-
-    <ngwr-doc-snippet code="dialog.confirm({ title, message, confirmLabel, intent })">
+    <ngwr-doc-snippet [code]="snippets.intent" language="typescript">
       <wr-btn color="danger" (click)="askIntent('danger')">Delete layer</wr-btn>
       <wr-btn color="warning" (click)="askIntent('warning')">Overwrite file</wr-btn>
       <wr-btn (click)="askIntent('info')">Share map</wr-btn>
@@ -184,9 +180,7 @@
     title="Close on a signal"
     description="`closeWhen(source, result?)` closes the dialog once `source` is `true`. The watcher belongs to the dialog and dies with it."
   >
-    <ngwr-doc-code [code]="snippets.closeWhen" language="typescript" />
-
-    <ngwr-doc-snippet code="ref.closeWhen(done, 'uploaded')">
+    <ngwr-doc-snippet [code]="snippets.closeWhen" language="typescript">
       <wr-btn (click)="openUntilDone()">Open and wait</wr-btn>
       <span style="color: var(--wr-color-on-surface-muted); font-size: 0.875rem; align-self: center">
         Last result: {{ lastSignalResult() }}
@@ -212,9 +206,7 @@
     title="Tab title"
     description="`tabTitle: true` puts the dialog's title in front of the page title while it is open. The text is read from `[wrDialogTitle]`, so it is already translated. `withDialog()` sets it for every dialog."
   >
-    <ngwr-doc-code [code]="snippets.tabTitle" language="typescript" />
-
-    <ngwr-doc-snippet code="dialog.open(ConfirmComponent, { tabTitle: true })">
+    <ngwr-doc-snippet [code]="snippets.tabTitle" language="typescript">
       <wr-btn (click)="openNamed()">Open and watch the tab</wr-btn>
     </ngwr-doc-snippet>
 

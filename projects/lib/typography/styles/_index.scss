@@ -11,18 +11,22 @@
   --wr-typography-padding-y: 0;
   --wr-typography-padding-x: 0;
   --wr-typography-radius: var(--wr-border-radius-sm);
+  --wr-typography-color: var(--wr-color-on-surface);
+  --wr-typography-code-bg: var(--wr-color-fill-strong);
   --wr-typography-list-margin-top: var(--wr-space-xs);
   --wr-typography-list-padding-start: var(--wr-space-xl);
   --wr-typography-list-dt-margin-top: var(--wr-space-md);
   --wr-typography-list-dt-margin-bottom: var(--wr-space-xs);
   --wr-typography-list-dt-padding-top: var(--wr-space-md);
   --wr-typography-list-dt-border: var(--wr-border-base);
+  --wr-typography-list-dt-color: var(--wr-color-on-surface-muted);
+  --wr-typography-list-dd-color: var(--wr-color-on-surface);
   --wr-typography-list-dd-font-size: var(--wr-text-lg);
   --wr-typography-list-dd-font-weight: var(--wr-font-weight-medium);
 
   // Inherit the host element's native display (block for h1/p, inline for span).
   margin: 0;
-  color: var(--wr-color-on-surface);
+  color: var(--wr-typography-color);
   font-family: var(--wr-typography-font-family);
 
   &--display {
@@ -106,11 +110,11 @@
     --wr-typography-font-size: var(--wr-text-xl);
     --wr-typography-font-weight: var(--wr-font-weight-regular);
     --wr-typography-line-height: var(--wr-leading-relaxed);
+    --wr-typography-color: var(--wr-color-on-surface-muted);
 
     font-size: var(--wr-typography-font-size);
     font-weight: var(--wr-typography-font-weight);
     line-height: var(--wr-typography-line-height);
-    color: var(--wr-color-on-surface-muted);
   }
 
   &--body {
@@ -134,22 +138,22 @@
   &--caption {
     --wr-typography-font-size: var(--wr-text-xs);
     --wr-typography-line-height: var(--wr-leading-normal);
+    --wr-typography-color: var(--wr-color-on-surface-muted);
 
     font-size: var(--wr-typography-font-size);
     line-height: var(--wr-typography-line-height);
-    color: var(--wr-color-on-surface-muted);
   }
 
   &--overline {
     --wr-typography-font-size: var(--wr-text-xs);
     --wr-typography-font-weight: var(--wr-font-weight-semibold);
     --wr-typography-letter-spacing: var(--wr-tracking-widest);
+    --wr-typography-color: var(--wr-color-on-surface-muted);
 
     font-size: var(--wr-typography-font-size);
     font-weight: var(--wr-typography-font-weight);
     text-transform: uppercase;
     letter-spacing: var(--wr-typography-letter-spacing);
-    color: var(--wr-color-on-surface-muted);
   }
 
   &--code {
@@ -158,7 +162,7 @@
     --wr-typography-padding-x: var(--wr-space-sm);
 
     padding: var(--wr-typography-padding-y) var(--wr-typography-padding-x);
-    background: var(--wr-color-fill-strong);
+    background: var(--wr-typography-code-bg);
     border-radius: var(--wr-typography-radius);
     font-size: 0.875em;
   }
@@ -168,13 +172,13 @@
   &--list {
     --wr-typography-font-size: var(--wr-text-base);
     --wr-typography-line-height: var(--wr-leading-normal);
+    --wr-typography-color: var(--wr-color-on-surface-muted);
 
     // Browser default padding-inline-start doubles the indent next to
     // `inside` markers — the variant owns its own spacing.
     padding: 0;
     font-size: var(--wr-typography-font-size);
     line-height: var(--wr-typography-line-height);
-    color: var(--wr-color-on-surface-muted);
 
     > li + li,
     > li > ul,
@@ -208,13 +212,13 @@
 
     dl#{&}--list dt {
       margin-bottom: var(--wr-typography-list-dt-margin-bottom);
-      color: var(--wr-color-on-surface-muted);
+      color: var(--wr-typography-list-dt-color);
     }
 
     dl#{&}--list dd {
       font-size: var(--wr-typography-list-dd-font-size);
       font-weight: var(--wr-typography-list-dd-font-weight);
-      color: var(--wr-color-on-surface);
+      color: var(--wr-typography-list-dd-color);
     }
 
     dl#{&}--list dd + dt {
@@ -245,9 +249,9 @@
   // rule at all, so a keyboard reached it and nothing on screen said so.
   &--link {
     --wr-typography-font-weight: var(--wr-font-weight-medium);
+    --wr-typography-color: var(--wr-color-primary-ink);
 
     font-weight: var(--wr-typography-font-weight);
-    color: var(--wr-color-primary-ink);
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 2px;
@@ -264,22 +268,22 @@
 
   // Tones
   &--tone-base {
-    color: var(--wr-color-on-surface);
+    --wr-typography-color: var(--wr-color-on-surface);
   }
   &--tone-muted {
-    color: var(--wr-color-on-surface-muted);
+    --wr-typography-color: var(--wr-color-on-surface-muted);
   }
   &--tone-primary {
-    color: var(--wr-color-primary-ink);
+    --wr-typography-color: var(--wr-color-primary-ink);
   }
   &--tone-success {
-    color: var(--wr-color-success-ink);
+    --wr-typography-color: var(--wr-color-success-ink);
   }
   &--tone-warning {
-    color: var(--wr-color-warning-ink);
+    --wr-typography-color: var(--wr-color-warning-ink);
   }
   &--tone-danger {
-    color: var(--wr-color-danger-ink);
+    --wr-typography-color: var(--wr-color-danger-ink);
   }
 
   // Modifiers

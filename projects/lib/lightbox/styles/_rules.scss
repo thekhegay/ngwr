@@ -11,11 +11,14 @@
 @use '../../theme/styles/focus';
 
 .wr-lightbox {
+  --wr-lightbox-bg: var(--wr-color-hover);
+  --wr-lightbox-shimmer: color-mix(in srgb, var(--wr-color-surface) 45%, transparent);
+
   display: inline-block;
   position: relative;
   overflow: hidden;
   @include theme.smooth-br(var(--wr-lightbox-radius, var(--wr-border-radius-base)));
-  background: var(--wr-color-hover);
+  background: var(--wr-lightbox-bg);
   // No `cursor: zoom-in` here: `disablePreview` renders a plain thumbnail with no
   // trigger and nothing to open, and the zoom cursor invited a click that did
   // nothing. `&__trigger` carries it — that is the element that opens the viewer.
@@ -35,7 +38,7 @@
     background: linear-gradient(
       90deg,
       transparent 0%,
-      color-mix(in srgb, var(--wr-color-surface) 45%, transparent) 50%,
+      var(--wr-lightbox-shimmer) 50%,
       transparent 100%
     );
     background-size: 200% 100%;
@@ -110,7 +113,9 @@
 }
 
 .wr-lightbox-backdrop {
-  background: color-mix(in srgb, var(--wr-color-backdrop) 85%, transparent);
+  --wr-lightbox-backdrop-bg: color-mix(in srgb, var(--wr-color-backdrop) 85%, transparent);
+
+  background: var(--wr-lightbox-backdrop-bg);
 }
 
 .wr-lightbox-overlay {
@@ -126,16 +131,21 @@
   align-items: center;
   gap: var(--wr-lightbox-viewer-gap);
   max-width: 95vw;
-  max-height: 95vh;
   max-height: 95dvh;
   padding: var(--wr-lightbox-viewer-padding);
-  animation: wr-lightbox-viewer-in 0.18s ease;
+  animation: wr-lightbox-viewer-in var(--wr-overlay-duration) var(--wr-overlay-ease);
   outline: none;
   // Own the swipe-down-to-dismiss gesture; no scroll/zoom to defer to.
   touch-action: none;
 
   &__close {
     --wr-lightbox-viewer-close-radius: var(--wr-border-radius-pill);
+    // The viewer is dark in both schemes, so these defaults are literals: a role
+    // follows the scheme and would vanish into the backdrop in dark.
+    --wr-lightbox-viewer-close-bg: rgb(255 255 255 / 12%);
+    --wr-lightbox-viewer-close-hover-bg: rgb(255 255 255 / 20%);
+    --wr-lightbox-viewer-close-color: rgb(255 255 255 / 90%);
+    --wr-lightbox-viewer-close-ring: rgb(255 255 255 / 90%);
 
     // A bare `.wr-icon__svg` in a `<button>`: `1em`, and a button inherits no
     // font-size — so the ✕ came out at the browser's control font, about
@@ -155,22 +165,17 @@
     padding: 0;
     border: 0;
     border-radius: var(--wr-lightbox-viewer-close-radius);
-    // White in BOTH schemes, as a literal. The control sits on the backdrop,
-    // which is black in both, while every role token follows the scheme:
-    // `--wr-color-surface`, which this used to read, is near-black in dark, so
-    // the button, its focus ring and the caption below all but vanished into
-    // the backdrop — and `--wr-color-white` turns into the dark canvas too.
-    background: rgb(255 255 255 / 12%);
-    color: rgb(255 255 255 / 90%);
+    background: var(--wr-lightbox-viewer-close-bg);
+    color: var(--wr-lightbox-viewer-close-color);
     cursor: pointer;
     transition:
-      background 0.15s ease,
-      transform 0.15s ease;
+      background var(--wr-transition-base),
+      transform var(--wr-transition-base);
 
     @include theme.touch-target($positioned: true); // 36px -> 44px tap area on touch
 
     &:hover {
-      background: rgb(255 255 255 / 20%);
+      background: var(--wr-lightbox-viewer-close-hover-bg);
     }
 
     &:active {
@@ -178,7 +183,7 @@
     }
 
     &:focus-visible {
-      outline: 2px solid rgb(255 255 255 / 90%);
+      outline: 2px solid var(--wr-lightbox-viewer-close-ring);
       outline-offset: 2px;
     }
   }
@@ -188,6 +193,10 @@
   // which disappears against a bright photograph.
   &__nav {
     --wr-lightbox-viewer-nav-radius: var(--wr-border-radius-pill);
+    --wr-lightbox-viewer-nav-bg: rgb(0 0 0 / 55%);
+    --wr-lightbox-viewer-nav-hover-bg: rgb(0 0 0 / 75%);
+    --wr-lightbox-viewer-nav-color: rgb(255 255 255 / 90%);
+    --wr-lightbox-viewer-nav-ring: rgb(255 255 255 / 90%);
 
     font-size: inherit;
     position: absolute;
@@ -201,12 +210,12 @@
     padding: 0;
     border: 0;
     border-radius: var(--wr-lightbox-viewer-nav-radius);
-    background: rgb(0 0 0 / 55%);
-    color: rgb(255 255 255 / 90%);
+    background: var(--wr-lightbox-viewer-nav-bg);
+    color: var(--wr-lightbox-viewer-nav-color);
     cursor: pointer;
     transition:
-      background 0.15s ease,
-      transform 0.15s ease;
+      background var(--wr-transition-base),
+      transform var(--wr-transition-base);
 
     @include theme.touch-target($positioned: true);
 
@@ -225,7 +234,7 @@
     }
 
     &:hover {
-      background: rgb(0 0 0 / 75%);
+      background: var(--wr-lightbox-viewer-nav-hover-bg);
     }
 
     &:active {
@@ -233,7 +242,7 @@
     }
 
     &:focus-visible {
-      outline: 2px solid rgb(255 255 255 / 90%);
+      outline: 2px solid var(--wr-lightbox-viewer-nav-ring);
       outline-offset: 2px;
     }
 
@@ -242,7 +251,7 @@
       cursor: default;
 
       &:hover {
-        background: rgb(0 0 0 / 55%);
+        background: var(--wr-lightbox-viewer-nav-bg);
       }
 
       &:active {
@@ -254,12 +263,12 @@
   &__counter {
     --wr-lightbox-viewer-counter-font-family: var(--wr-font-family-base);
     --wr-lightbox-viewer-counter-font-size: var(--wr-text-sm);
+    --wr-lightbox-viewer-counter-color: rgb(255 255 255 / 85%);
 
     position: absolute;
     top: 1rem;
     inset-inline-start: 1rem;
-    // On the backdrop, so white in both schemes — see `__close`.
-    color: rgb(255 255 255 / 85%);
+    color: var(--wr-lightbox-viewer-counter-color);
     font-family: var(--wr-lightbox-viewer-counter-font-family);
     font-size: var(--wr-lightbox-viewer-counter-font-size);
     font-variant-numeric: tabular-nums;
@@ -284,7 +293,6 @@
 
     display: block;
     max-width: 100%;
-    max-height: calc(95vh - 4rem);
     max-height: calc(95dvh - 4rem);
     object-fit: contain;
     cursor: zoom-out;
@@ -294,9 +302,9 @@
   &__caption {
     --wr-lightbox-viewer-caption-font-family: var(--wr-font-family-base);
     --wr-lightbox-viewer-caption-font-size: var(--wr-text-sm);
+    --wr-lightbox-viewer-caption-color: rgb(255 255 255 / 85%);
 
-    // On the backdrop, so white in both schemes — see `__close`.
-    color: rgb(255 255 255 / 85%);
+    color: var(--wr-lightbox-viewer-caption-color);
     font-family: var(--wr-lightbox-viewer-caption-font-family);
     font-size: var(--wr-lightbox-viewer-caption-font-size);
     text-align: center;

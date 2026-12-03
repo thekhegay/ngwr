@@ -1,10 +1,12 @@
 <ngwr-doc-page
   title="Button"
-  updated="16.7.0"
+  updated="17.0.0"
   description="A button for an action or a link."
   [keywords]="['button', 'wr-btn']"
   [labels]="['Component']"
 >
+  <ngwr-doc-overview><ngwr-button-preview /></ngwr-doc-overview>
+
   <ngwr-doc-section title="Basic usage" description="Use it as `<wr-btn>`, `<button wr-btn>` or `<a wr-btn>`.">
     <ngwr-doc-snippet [code]="snippets.basic">
       <wr-btn>Default</wr-btn>
@@ -97,6 +99,17 @@
       <wr-btn disabled>Disabled</wr-btn>
       <wr-btn color="primary" disabled>Disabled</wr-btn>
       <wr-btn color="danger" outlined disabled>Disabled</wr-btn>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Pressed"
+    description="`[(pressed)]` makes a toggle button: `aria-pressed`, a `wr-btn--pressed` look and a click that flips it. Leave it unset for a plain button."
+  >
+    <ngwr-doc-snippet [code]="snippets.pressed">
+      <button type="button" wr-btn [(pressed)]="bold">Bold</button>
+      <button type="button" wr-btn color="primary" outlined [(pressed)]="bold">Bold</button>
+      <button type="button" wr-btn color="primary" ghost [(pressed)]="bold">Bold</button>
     </ngwr-doc-snippet>
   </ngwr-doc-section>
 

@@ -8,6 +8,8 @@
 import { LOCALE_ID, Pipe, inject } from '@angular/core';
 import type { PipeTransform } from '@angular/core';
 
+import { wrIntlNumberFormat } from 'ngwr/utils';
+
 /**
  * Binary magnitudes, as the `Intl` unit that labels each one. The COUNTING is
  * 1024-based and these names are decimal — which is the same thing the old
@@ -31,7 +33,7 @@ const UNITS = ['byte', 'kilobyte', 'megabyte', 'gigabyte', 'terabyte', 'petabyte
  * such locale into English order.
  */
 function format(locale: string, value: number, unit: number, fractionDigits: number): string {
-  const parts = new Intl.NumberFormat(locale, {
+  const parts = wrIntlNumberFormat(locale, {
     style: 'unit',
     unit: UNITS[unit],
     unitDisplay: 'narrow',
@@ -79,12 +81,6 @@ function format(locale: string, value: number, unit: number, fractionDigits: num
  * is what CLDR calls that unit. `B`, the space before it and every other
  * magnitude read exactly as they did — see `format` for the part of that which
  * is not free.
- *
- * The other consequence, kept here so nobody rediscovers it as a bug:
- * `<wr-file-upload>` prints its own sizes from `fileUpload.unitKb` and friends,
- * which are public catalog keys a consumer may have overridden, so it renders
- * `KB` where this pipe renders `kB`. Retiring those keys would silently break
- * every override that had been translating them, which is a major-version move.
  *
  * {@link wrFormatBytes} is the same output as a function.
  */

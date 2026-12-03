@@ -5,9 +5,12 @@ import { WrButton, WrButtonGroup } from 'ngwr/button';
 import { WrDropdown, WrDropdownItem, WrDropdownMenu, WrDropdownSubmenu } from 'ngwr/dropdown';
 import { wrLucideIcons, provideWrIcons } from 'ngwr/icon';
 
+import DropdownPreview from './dropdown.preview';
+
 import {
   DocApiComponent,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -18,6 +21,8 @@ import { API } from '#core/generated/api';
   selector: 'ngwr-dropdown-page',
   templateUrl: './dropdown.html',
   imports: [
+    DropdownPreview,
+    DocOverviewComponent,
     WrButton,
     WrButtonGroup,
     WrDropdown,

@@ -44,7 +44,7 @@ interface Band {
 const DEFAULT_GAPS: Gaps = { nodeGap: 24, layerGap: 48 };
 const EPSILON = 1e-6;
 /** The component's arrowhead: the last stretch of a drawn edge ends on a straight lead-in this long. */
-const ARROW_SIZE = 6;
+const ARROW_SIZE = 8;
 
 function graph(
   ids: readonly string[],

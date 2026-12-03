@@ -14,6 +14,13 @@
   --wr-result-description-line-height: var(--wr-leading-relaxed);
   --wr-result-extra-gap: var(--wr-space-sm);
   --wr-result-extra-margin-top: var(--wr-space-sm);
+  --wr-result-color: var(--wr-color-on-surface);
+  --wr-result-description-color: var(--wr-color-on-surface-muted);
+  --wr-result-success-color: var(--wr-color-success-ink);
+  --wr-result-warning-color: var(--wr-color-warning-ink);
+  --wr-result-danger-color: var(--wr-color-danger-ink);
+  --wr-result-info-color: var(--wr-color-primary-ink);
+  --wr-result-empty-color: var(--wr-color-on-surface-muted);
 
   display: flex;
   flex-direction: column;
@@ -27,7 +34,7 @@
   min-height: 100%;
   text-align: center;
   font-family: var(--wr-result-font-family);
-  color: var(--wr-color-on-surface);
+  color: var(--wr-result-color);
 
   &__icon {
     line-height: 0;
@@ -45,7 +52,7 @@
     margin: 0;
     max-width: 32rem;
     font-size: var(--wr-result-description-font-size);
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-result-description-color);
     line-height: var(--wr-result-description-line-height);
   }
 
@@ -62,24 +69,24 @@
   }
 
   &--success &__icon {
-    color: var(--wr-color-success-ink);
+    color: var(--wr-result-success-color);
   }
 
   &--warning &__icon {
-    color: var(--wr-color-warning-ink);
+    color: var(--wr-result-warning-color);
   }
 
-  &--error &__icon {
-    color: var(--wr-color-danger-ink);
+  &--danger &__icon {
+    color: var(--wr-result-danger-color);
   }
 
   &--info &__icon {
     // `-ink`, like the three variants above. This one alone carried the bare
     // intent, which is what made the set inconsistent rather than deliberate.
-    color: var(--wr-color-primary-ink);
+    color: var(--wr-result-info-color);
   }
 
   &--empty &__icon {
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-result-empty-color);
   }
 }

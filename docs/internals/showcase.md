@@ -3,7 +3,7 @@
 Part of [AGENTS.md](../../AGENTS.md). Read this before changing a docs page, a mark, a printed claim or the AI assets.
 
 **Showcase page = the docs.** Every component ships a docs page, and a new
-one takes four steps, all under `projects/showcase/app/`:
+one takes these steps, all under `projects/showcase/app/`:
 
 1. Create the page in `reference/components/<group>/<name>/`,
    `charts/<group>/<name>/` or `animations/<group>/<name>/`. The group folder is the
@@ -20,11 +20,49 @@ one takes four steps, all under `projects/showcase/app/`:
 4. Add a `wrLink(...)` row to the sidebar config in
    `_layout/sidebar/configs/`: `COMPONENT_GROUPS` in `components.config.ts`,
    `charts.config.ts` or `animations.config.ts`.
+5. For a component or an animation, add `<name>.preview.ts` beside the page
+   and its row to `PREVIEWS` in `_core/constants/previews.ts`.
+
+**The preview is one small component with two uses.** The catalog pages
+(`/reference/components`, `/animations`) draw it in the page's card, and a
+component page opens with it:
+`<ngwr-doc-overview><ngwr-x-preview /></ngwr-doc-overview>` as the first child
+of `<ngwr-doc-page>`, imported statically so it prerenders. It has an inline
+template, real ngwr components and real-looking data, and its host carries
+`ngwr-preview` (plus `--field`, `--panel`, `--fill`, `--stack` or `--backdrop`,
+see `styles/_demo.scss`). An animated background takes `--backdrop` and
+`fill: true` in its row, and covers the whole card box. A preview can render
+twice on one page and sits inert in a card, so: no static ids, no timers, no
+overlay opened on load. An overlay component shows its open panel as a picture,
+drawn in place: the real component where it renders in place, otherwise the
+library's own classes on static markup under `ngwr-demo-open`, with `inert` and
+`aria-hidden="true"` and no role, live region or heading. The trigger that
+opens the live one stays beside it, and takes `ngwr-demo-open-trigger` when a
+card can do without it. A selector in `scripts/lib/state-a11y/states.ts` that
+such a picture could match goes through `overlay()`. A card loads its preview
+from `PREVIEWS` when it scrolls into view and destroys it when it leaves, lays
+it out at the `width` the row declares and scales it down whole to fit. A
+catalog draws cards only when every link under it has a preview, and
+`previews.spec.ts` fails on a sidebar link with no row, or a row with no link.
+The generators skip `*.preview.ts`, so a preview never changes a page's
+Installation recipe.
 
 Author it with the doc-page components from
 `#core/components`: `<ngwr-doc-page>`,
 `<ngwr-doc-section>`, `<ngwr-doc-code>` (code blocks), `<ngwr-doc-snippet>` (live
 demo), and `<ngwr-doc-api>` (API table). A component isn't done without it.
+
+A text effect's preview also takes `ngwr-preview--text`, which centres its line and
+sets one size and colour for all of them.
+
+**A demo's code goes through its snippet, never in a separate block.** The demo
+comes first and its source sits folded under it, behind "Show code":
+`<ngwr-doc-snippet [code]="snippets.basic">` for one block (add `language` when
+it is not template markup), or `[files]` with `HTML`, `TS` and `SCSS` tabs when
+the demo has a TS or SCSS half. A snippet of template markup gets a derived TS
+tab, so a page that has a real TS half passes both as `[files]`. An open
+`<ngwr-doc-code>` is for code with no demo: installation, app config, a second
+usage. A demo with no source on the page takes no `code` attribute at all.
 
 **The Installation section is rendered by the SHELL, from the page's own
 imports.** `pnpm gen:install` writes `#core/generated/install.ts` — route →

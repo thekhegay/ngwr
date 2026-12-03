@@ -20,9 +20,13 @@ import {
 } from '@angular/core';
 
 import { type WrDurationUnit, wrSplitDuration } from 'ngwr/pipes';
+import { WrPlatform } from 'ngwr/platform';
 import { wrNumAttr, wrCheckStyles } from 'ngwr/utils';
 
 // Helpers
+
+/** A longer `setTimeout` delay overflows and fires at once. */
+const MAX_DELAY = 2_147_483_647;
 
 function toMs(value: Date | string | number): number {
   if (value instanceof Date) return value.getTime();
@@ -127,6 +131,7 @@ export class WrStatisticCountdown {
   readonly countdownEnd = output<void>();
 
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  private readonly platform = inject(WrPlatform);
 
   private readonly targetMs = computed(() => toMs(this.target()));
 
@@ -174,6 +179,27 @@ export class WrStatisticCountdown {
     // the new one.
     effect(onCleanup => {
       if (this.finished()) return;
+      if (!this.platform.pageVisible()) {
+        // Hidden, nobody reads the time, but `countdownEnd` still fires on time:
+        // one timer for the target instead of a tick each second.
+        const target = this.targetMs();
+        if (!Number.isFinite(target)) return;
+        let handle: ReturnType<typeof setTimeout>;
+        const arm = (): void => {
+          handle = setTimeout(
+            () => {
+              this.tick();
+              if (!this.finished()) arm();
+            },
+            Math.min(Math.max(0, target - Date.now()), MAX_DELAY)
+          );
+        };
+        arm();
+        onCleanup(() => clearTimeout(handle));
+        return;
+      }
+      // The shown time comes from the clock, so a hidden stretch is caught up at once.
+      untracked(() => this.tick());
       const handle = setInterval(() => this.tick(), this.tickMs());
       onCleanup(() => clearInterval(handle));
     });

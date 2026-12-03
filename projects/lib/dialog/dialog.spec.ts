@@ -148,6 +148,19 @@ describe('WrDialog', () => {
     expect(document.getElementById(labelledBy!)?.textContent?.trim()).toBe('Delete item');
   });
 
+  it('does not rewrite aria-labelledby on renders that change nothing', async () => {
+    await open();
+    const set = vi.spyOn(panel()!, 'setAttribute');
+    const remove = vi.spyOn(panel()!, 'removeAttribute');
+
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(set).not.toHaveBeenCalledWith('aria-labelledby', expect.anything());
+    expect(remove).not.toHaveBeenCalledWith('aria-labelledby');
+  });
+
   it('keeps the id of a title that has one, and names the dialog by it', async () => {
     @Component({ imports: [WrDialogTitle], template: `<h2 wrDialogTitle id="my-title">Own id</h2>` })
     class OwnId {}
@@ -320,6 +333,36 @@ describe('WrDialog', () => {
     } finally {
       delete (document.documentElement as { scrollHeight?: number }).scrollHeight;
     }
+  });
+
+  it('makes the page behind inert until the last of two stacked dialogs closes', async () => {
+    const page = fixture.nativeElement as HTMLElement;
+    expect(page.hasAttribute('inert')).toBe(false);
+
+    const first = await open();
+    const second = await open();
+    expect(page.hasAttribute('inert')).toBe(true);
+    expect(document.querySelector('.wr-overlay-container')!.hasAttribute('inert')).toBe(false);
+
+    first.close();
+    await settle();
+    expect(page.hasAttribute('inert')).toBe(true);
+
+    second.close();
+    await settle();
+    expect(page.hasAttribute('inert')).toBe(false);
+  });
+
+  it('leaves a page that was inert already inert after the dialog closes', async () => {
+    const page = fixture.nativeElement as HTMLElement;
+    page.setAttribute('inert', '');
+
+    const ref = await open();
+    ref.close();
+    await settle();
+
+    expect(page.hasAttribute('inert')).toBe(true);
+    page.removeAttribute('inert');
   });
 
   it('ignores Escape when closeOnEscape is false', async () => {

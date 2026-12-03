@@ -1,14 +1,14 @@
 <ngwr-doc-page
   title="Drawer"
-  updated="16.5.0"
+  updated="17.0.0"
   description="A side panel that slides in from any edge of the screen."
   [keywords]="['drawer', 'wr-drawer', 'panel', 'overlay', 'sheet']"
   [labels]="['Component', 'Service', 'Directives', 'CDK Overlay']"
 >
-  <ngwr-doc-section title="Basic usage" description="Bind `[(open)]`; `position` picks the edge.">
-    <ngwr-doc-code [code]="snippets.basic" language="angular-html" />
+  <ngwr-doc-overview><ngwr-drawer-preview /></ngwr-doc-overview>
 
-    <ngwr-doc-snippet code="">
+  <ngwr-doc-section title="Basic usage" description="Bind `[(open)]`; `position` picks the edge.">
+    <ngwr-doc-snippet [code]="snippets.basic">
       <wr-segmented [options]="positionOptions" [(value)]="position" />
       <wr-btn color="primary" (click)="open.set(true)">Open drawer</wr-btn>
     </ngwr-doc-snippet>
@@ -31,9 +31,7 @@
     title="Without a backdrop"
     description="Since v15 a drawer with `hasBackdrop` off is non-modal: the page stays clickable, scrollable and reachable with Tab."
   >
-    <ngwr-doc-code [code]="snippets.nonModal" language="angular-html" />
-
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.nonModal">
       <wr-btn (click)="panelOpen.set(!panelOpen())">{{ panelOpen() ? 'Close panel' : 'Open panel' }}</wr-btn>
     </ngwr-doc-snippet>
 
@@ -56,10 +54,12 @@
     title="Opening a drawer from code"
     description="`WrDrawerManager.open()` opens any component as a drawer and returns its close result. The content injects `WR_DRAWER_DATA` and `WrDrawerRef`."
   >
-    <ngwr-doc-code [code]="snippets.service" language="angular-ts" />
-    <ngwr-doc-code [code]="snippets.serviceContent" language="angular-ts" />
-
-    <ngwr-doc-snippet code="drawers.open(ChatComponent, { data, position: 'right', width: '24rem' })">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'TS', language: 'angular-ts', code: snippets.service },
+        { label: 'TS, content', language: 'angular-ts', code: snippets.serviceContent },
+      ]"
+    >
       <wr-btn color="primary" (click)="openChat()">Open chat drawer</wr-btn>
       <span style="color: var(--wr-color-on-surface-muted); font-size: 0.875rem; align-self: center">
         Last result: {{ lastResult() }}

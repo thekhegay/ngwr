@@ -34,6 +34,7 @@
   --wr-avatar-bg: transparent;
   --wr-avatar-initials-color: var(--wr-color-on-surface);
   --wr-avatar-initials-weight: var(--wr-font-weight-semibold);
+  --wr-avatar-spinner-color: var(--wr-color-on-surface-muted);
 
   display: inline-flex;
   align-items: center;
@@ -207,7 +208,7 @@
     // A loading indicator is a status GRAPHIC, which 1.4.11 holds to 3:1: the
     // muted role is 5.35:1 light and 7.64:1 dark on the surface it sits over.
     // Not the faint tier, which is 2.43:1 in light.
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-avatar-spinner-color);
     --wr-spinner-size: 40%;
   }
 
@@ -225,10 +226,18 @@
 // `wr-avatar-group`: avatars stacked with a small overlap. The ring is a box
 // shadow in the surface colour, so it cuts the avatar behind it; the avatar's own
 // inset ring is kept beside it. A later avatar paints over the one before it.
+//
+// `--wr-avatar-group-ring-color` is the surface the group sits on: the ring is
+// drawn in it and every avatar is filled with it under its own `--wr-avatar-bg`.
+// A group on another surface sets that one hook.
 .wr-avatar-group {
   // The overlap as a share of each avatar's own box (`--wr-avatar-size`), so one
   // value fits every size.
   --wr-avatar-group-overlap: 0.25;
+  // The same share for an avatar with no image, measured to the outer edge of the
+  // next avatar's ring, since the ring covers letters as the avatar does. The widest
+  // initials `--wr-avatar-initials-scale` allows end about 0.9 of the box in.
+  --wr-avatar-group-fallback-overlap: 0.1;
   --wr-avatar-group-ring-width: var(--wr-space-xs);
   --wr-avatar-group-ring-color: var(--wr-color-surface);
   --wr-avatar-group-more-bg: var(--wr-color-fill-subtle);
@@ -242,10 +251,30 @@
     margin-inline-start: calc(var(--wr-avatar-size) * var(--wr-avatar-group-overlap) * -1);
   }
 
+  // Gives back what the rule above takes, on the avatar that is covered. Keyed on
+  // the image being absent rather than loaded, so nothing moves when a photo
+  // arrives. The next avatar is taken to be the same size.
+  > .wr-avatar:not([hidden], :has(> .wr-avatar__img)):has(~ .wr-avatar:not([hidden])) {
+    margin-inline-end: max(
+      0px,
+      var(--wr-avatar-size) * (var(--wr-avatar-group-overlap) - var(--wr-avatar-group-fallback-overlap)) +
+        var(--wr-avatar-group-ring-width)
+    );
+  }
+
   > .wr-avatar {
+    // Opaque, so the avatar behind does not show through a `-soft` tint. A tint
+    // layered over the surface composites to the colour it has outside a group.
+    background-color: var(--wr-avatar-group-ring-color);
+    background-image: linear-gradient(var(--wr-avatar-bg), var(--wr-avatar-bg));
     box-shadow:
       inset 0 0 0 1px var(--wr-avatar-ring),
       0 0 0 var(--wr-avatar-group-ring-width) var(--wr-avatar-group-ring-color);
+
+    // A gradient is not repainted in system colours, and the text over it is.
+    @media (forced-colors: active) {
+      background-image: none;
+    }
   }
 
   // The `hidden` attribute loses to `.wr-avatar { display: inline-flex }`.

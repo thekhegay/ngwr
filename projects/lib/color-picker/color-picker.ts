@@ -60,6 +60,12 @@ function hasAlphaDigits(hex: string): boolean {
   return digits === 4 || digits === 8;
 }
 
+/** The hex with its alpha digits dropped at full opacity, where they say nothing. */
+function fieldHex(rgb: WrRgb, withAlpha: boolean): string {
+  const hex = wrToHex(rgb, withAlpha);
+  return withAlpha && hex.endsWith('ff') ? hex.slice(0, 7) : hex;
+}
+
 /**
  * Inline colour picker — HSV canvas, hue slider, optional alpha slider, HEX
  * input.
@@ -206,8 +212,11 @@ export class WrColorPicker implements FormValueControl<string> {
   /** RGB view of the current colour, computed lazily. */
   protected readonly rgb = computed<WrRgb>(() => wrHsvToRgb({ h: this.h(), s: this.s(), v: this.v(), a: this.a() }));
 
-  /** Canonical hex — what the HEX field shows, whatever `format` emits. */
+  /** Canonical hex, whatever `format` emits. */
   protected readonly hex = computed(() => wrToHex(this.rgb(), this.alpha()));
+
+  /** What the HEX field prints: the alpha digits only when the colour is not opaque. */
+  protected readonly hexField = computed(() => fieldHex(this.rgb(), this.alpha()));
 
   /** The colour as the consumer asked for it; this is what `value` receives. */
   protected readonly formatted = computed(() => formatColor(this.rgb(), this.format(), this.alpha()));
@@ -400,7 +409,7 @@ export class WrColorPicker implements FormValueControl<string> {
       this.s.set(hsv.s);
       this.v.set(hsv.v);
       this.a.set(hsv.a);
-      this.hexInput.set(wrToHex(rgb, this.alpha()));
+      this.hexInput.set(fieldHex(rgb, this.alpha()));
     });
   }
 
@@ -599,7 +608,7 @@ export class WrColorPicker implements FormValueControl<string> {
 
   protected onHexBlur(): void {
     // Re-sync the input with the canonical value (in case the user typed invalid).
-    this.hexInput.set(this.hex());
+    this.hexInput.set(this.hexField());
     this.touch.emit();
   }
 
@@ -607,7 +616,7 @@ export class WrColorPicker implements FormValueControl<string> {
 
   private emit(): void {
     this.emitWithoutHexSync();
-    this.hexInput.set(this.hex());
+    this.hexInput.set(this.hexField());
   }
 
   private emitWithoutHexSync(): void {

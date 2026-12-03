@@ -5,13 +5,16 @@ import { wrLucideIcons, provideWrIcons } from 'ngwr/icon';
 import { WrSegmented, type WrSegmentedOption } from 'ngwr/segmented';
 import { WrSpeedDial, type WrSpeedDialAction, type WrSpeedDialDirection } from 'ngwr/speed-dial';
 
+import SpeedDialPreview from './speed-dial.preview';
+
 import {
   DocApiComponent,
+  type DocApiRow,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
-  type DocApiRow,
 } from '#core/components';
 import { API } from '#core/generated/api';
 
@@ -20,6 +23,8 @@ import { API } from '#core/generated/api';
   templateUrl: './speed-dial.html',
   styleUrl: './speed-dial.scss',
   imports: [
+    SpeedDialPreview,
+    DocOverviewComponent,
     WrSegmented,
     WrSpeedDial,
     DocPageComponent,

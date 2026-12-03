@@ -2,9 +2,11 @@ import { Component } from '@angular/core';
 
 import { WrDescriptionItem, WrDescriptions } from 'ngwr/descriptions';
 
+import DescriptionsPreview from './descriptions.preview';
+
 import {
   DocApiComponent,
-  DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -15,12 +17,13 @@ import { API } from '#core/generated/api';
   selector: 'ngwr-descriptions-page',
   templateUrl: './descriptions.html',
   imports: [
+    DescriptionsPreview,
+    DocOverviewComponent,
     WrDescriptions,
     WrDescriptionItem,
     DocPageComponent,
     DocSectionComponent,
     DocSnippetComponent,
-    DocCodeComponent,
     DocApiComponent,
   ],
 })

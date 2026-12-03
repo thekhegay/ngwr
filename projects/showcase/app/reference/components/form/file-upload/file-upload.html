@@ -1,20 +1,20 @@
 <ngwr-doc-page
   title="File Upload"
-  updated="16.7.0"
+  updated="17.0.0"
   description="Pick files by dropping them on a zone or browsing."
   [keywords]="['file', 'upload', 'drop zone', 'wr-file-upload']"
   [labels]="['Signal Forms']"
 >
+  <ngwr-doc-overview><ngwr-file-upload-preview /></ngwr-doc-overview>
+
   <ngwr-doc-section title="Single file" description="The value is the last accepted `File`, or `null`.">
-    <ngwr-doc-code [code]="snippets.single" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.single">
       <wr-file-upload [(value)]="single" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
 
   <ngwr-doc-section title="Multiple files" description="`multiple` makes the value a `File[]`; `maxFiles` caps it.">
-    <ngwr-doc-code [code]="snippets.multi" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.multi">
       <wr-file-upload [(value)]="multi" [multiple]="true" [maxFiles]="5" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -23,8 +23,7 @@
     title="Constrained"
     description="`accept` and `maxSize` (bytes) filter files; the rest arrive in `(rejected)`."
   >
-    <ngwr-doc-code [code]="snippets.constrained" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.constrained">
       <wr-file-upload
         [(value)]="avatar"
         accept=".png,.jpg,image/webp"
@@ -44,8 +43,7 @@
     title="Sizes"
     description="`sm`, `md` (default) or `lg` scale the zone's padding, icon and text, and the file rows. Since v16.3."
   >
-    <ngwr-doc-code [code]="snippets.sizes" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.sizes">
       <div style="display: flex; flex-direction: column; gap: 1rem; width: 100%">
         @for (s of sizes; track s) {
           <wr-file-upload [size]="s" [multiple]="true" />
@@ -58,9 +56,12 @@
     title="Upload progress"
     description="The component does no HTTP. Upload each file yourself and set its state in `[status]`, a `Map` keyed by `File`: `pending`, `uploading` (with a `percent`, or indeterminate without), `done` or `error`. A failed row shows your `message` and a button that emits `(retry)`. Since v16.3."
   >
-    <ngwr-doc-code [code]="snippets.progress" language="angular-html" />
-    <ngwr-doc-code [code]="snippets.progressTs" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.progress },
+        { label: 'TS', language: 'angular-ts', code: snippets.progressTs },
+      ]"
+    >
       <div style="display: flex; flex-direction: column; gap: 0.75rem; width: 100%">
         <wr-file-upload
           [multiple]="true"
@@ -79,8 +80,7 @@
     title="Image previews"
     description="`previews` shows a thumbnail beside each image file. Since v16.3."
   >
-    <ngwr-doc-code [code]="snippets.previews" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.previews">
       <wr-file-upload [(value)]="previewed" [multiple]="true" [previews]="true" accept="image/*" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -89,8 +89,7 @@
     title="Paste"
     description="`acceptPaste` takes files pasted with Ctrl/Cmd+V while the zone has focus, under the same `accept`, `maxSize` and `maxFiles` rules as a drop. Since v16.3."
   >
-    <ngwr-doc-code [code]="snippets.paste" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.paste">
       <wr-file-upload
         [(value)]="pasted"
         [multiple]="true"
@@ -104,9 +103,12 @@
     title="Stored files"
     description="Files already on a server go in `[stored]` as `{ name, size?, url? }`. They are listed first, with the same look, and stay out of `value`, so the form holds only what the user picked. A `url` makes the name a link that opens in a new tab. Remove emits `(storedRemove)` with the descriptor: drop it from the list you pass in. In multiple mode they count toward `maxFiles`. Since v16.7."
   >
-    <ngwr-doc-code [code]="snippets.stored" language="angular-html" />
-    <ngwr-doc-code [code]="snippets.storedTs" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.stored },
+        { label: 'TS', language: 'angular-ts', code: snippets.storedTs },
+      ]"
+    >
       <wr-file-upload [(value)]="added" [multiple]="true" [stored]="stored()" (storedRemove)="onStoredRemove($event)" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>

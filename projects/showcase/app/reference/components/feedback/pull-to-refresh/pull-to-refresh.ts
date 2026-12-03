@@ -3,25 +3,28 @@ import { Component, signal } from '@angular/core';
 import { WrButton } from 'ngwr/button';
 import { WrPullToRefresh } from 'ngwr/pull-to-refresh';
 
+import PullToRefreshPreview from './pull-to-refresh.preview';
+
 import {
   DocApiComponent,
-  DocCodeComponent,
+  type DocApiRow,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
-  type DocApiRow,
 } from '#core/components';
 
 @Component({
   selector: 'ngwr-pull-to-refresh-page',
   templateUrl: './pull-to-refresh.html',
   imports: [
+    PullToRefreshPreview,
+    DocOverviewComponent,
     WrPullToRefresh,
     WrButton,
     DocPageComponent,
     DocSectionComponent,
     DocSnippetComponent,
-    DocCodeComponent,
     DocApiComponent,
   ],
 })

@@ -39,12 +39,15 @@
   // The remove button reads the tag's own colour and radius, so it follows
   // every variant: contrast on a fill, ink on a tint, round in a pill. Its box
   // is the tag's content height, 22px less the border and the block padding.
-  --wr-tag-icon-size: 0.875rem;
+  --wr-tag-icon-size: var(--wr-icon-size-sm);
   --wr-tag-remove-size: 1rem;
   --wr-tag-remove-icon-size: 0.75rem;
   --wr-tag-remove-color: var(--wr-tag-color);
   --wr-tag-remove-hover-bg: color-mix(in srgb, var(--wr-tag-color) 16%, transparent);
   --wr-tag-remove-radius: var(--wr-tag-radius);
+  --wr-tag-selected-bg: var(--wr-color-fill-strong);
+  --wr-tag-selected-border: var(--wr-tag-color);
+  --wr-tag-selected-color: var(--wr-tag-color);
 
   color: var(--wr-tag-color);
   background: var(--wr-tag-bg);
@@ -56,7 +59,10 @@
   font-size: var(--wr-tag-font-size);
   font-weight: var(--wr-tag-font-weight);
   line-height: var(--wr-tag-line-height);
-  transition: var(--wr-transition-base);
+  transition:
+    color var(--wr-transition-base),
+    background-color var(--wr-transition-base),
+    border-color var(--wr-transition-base);
 
   // Shape
   &--rounded,
@@ -69,9 +75,10 @@
   // per size, so `rounded` keeps its extra step at every size.
   &--sm,
   &:where([size='sm']) {
+    // Off the space scale, as at `md`: 1px keeps the content under the 20px
+    // floor, so `--wr-tag-min-height` sets the box. 6px is one tier under 8px.
     --wr-tag-padding-y: 0.0625rem;
     --wr-tag-padding-x: 0.375rem;
-    --wr-tag-font-size: 0.6875rem; // 11px, a label and not a count, so above the badge's 10px
     --wr-tag-min-height: 1.25rem;
     --wr-tag-icon-size: 0.75rem;
     --wr-tag-remove-size: 0.875rem;
@@ -85,13 +92,17 @@
 
   &--lg,
   &:where([size='lg']) {
-    --wr-tag-padding-y: 0.25rem;
+    // The `md` control: its line, its block padding, 30px.
+    --wr-tag-padding-y: var(--wr-control-padding-y-md);
     --wr-tag-padding-x: var(--wr-space-md);
     --wr-tag-font-size: var(--wr-text-base);
-    --wr-tag-min-height: 2rem;
-    --wr-tag-icon-size: 1.125rem;
-    --wr-tag-remove-size: 1.375rem;
-    --wr-tag-remove-icon-size: 1rem;
+    --wr-tag-line-height: var(--wr-control-line-height-md);
+    // A floor only: the line and the density-scaled padding make the 30px, so
+    // it stays under the 26.4px a compact density leaves.
+    --wr-tag-min-height: 1.5rem;
+    --wr-tag-icon-size: var(--wr-icon-size-lg);
+    --wr-tag-remove-size: 1.25rem;
+    --wr-tag-remove-icon-size: var(--wr-icon-size-md);
 
     &.wr-tag--rounded,
     &:where([rounded]:not([rounded='false'])) {
@@ -143,6 +154,30 @@
     }
   }
 
+  // A toggle (`selected` set) is a button.
+  &:where([aria-pressed]:not([aria-disabled='true'])) {
+    cursor: pointer;
+
+    &:hover {
+      filter: brightness(0.95);
+    }
+  }
+
+  // Selected: a deeper fill plus an inner ring, so the state is not the hue
+  // alone. The ring is a shadow, so the tag keeps its size.
+  &--selected {
+    color: var(--wr-tag-selected-color);
+    background: var(--wr-tag-selected-bg);
+    box-shadow: inset 0 0 0 1px var(--wr-tag-selected-border);
+
+    @media (forced-colors: active) {
+      --wr-tag-remove-color: HighlightText;
+
+      color: HighlightText;
+      background: Highlight;
+    }
+  }
+
   // Loading: keep size; dim text a touch
   &--loading {
     opacity: 0.85;
@@ -155,6 +190,8 @@
       --wr-tag-color: var(--wr-color-#{$name}-contrast);
       --wr-tag-bg: var(--wr-color-#{$name});
       --wr-tag-border: var(--wr-color-#{$name});
+      --wr-tag-selected-bg: var(--wr-color-#{$name}-darker);
+      --wr-tag-selected-border: var(--wr-color-#{$name}-contrast);
 
       // The ring reads from `-soft-border` rather than a hand-rolled alpha, so
       // it is the same hairline `wr-badge--outlined` draws — one alpha in one
@@ -167,6 +204,8 @@
         --wr-tag-color: var(--wr-color-#{$name}-ink);
         --wr-tag-bg: color-mix(in srgb, var(--wr-color-#{$name}) 6%, transparent);
         --wr-tag-border: var(--wr-color-#{$name}-soft-border);
+        --wr-tag-selected-bg: color-mix(in srgb, var(--wr-color-#{$name}) 20%, transparent);
+        --wr-tag-selected-border: var(--wr-color-#{$name}-ink);
       }
 
       &.wr-tag--transparent,
@@ -174,6 +213,8 @@
         --wr-tag-color: var(--wr-color-#{$name}-ink);
         --wr-tag-bg: color-mix(in srgb, var(--wr-color-#{$name}) 10%, transparent);
         --wr-tag-border: transparent;
+        --wr-tag-selected-bg: color-mix(in srgb, var(--wr-color-#{$name}) 24%, transparent);
+        --wr-tag-selected-border: var(--wr-color-#{$name}-ink);
       }
     }
   }

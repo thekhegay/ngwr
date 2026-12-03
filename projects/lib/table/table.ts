@@ -126,6 +126,22 @@ type RenderRow =
     }
   | { readonly kind: 'group-foot'; readonly id: string; readonly summaries: ReadonlyMap<string, unknown> };
 
+/** A cell of the group row: a group over its columns, or a blank over columns with none. */
+interface HeadGroup {
+  /** Key of its first column. */
+  readonly key: string;
+  readonly label: string | null;
+  readonly pin: 'left' | 'right' | null;
+  readonly span: number;
+  /** Positions of its columns among the shown ones, for its `<colgroup>`. */
+  readonly cols: readonly number[];
+  readonly edgeLeft: boolean;
+  readonly edgeRight: boolean;
+  /** Sticky offsets of a pinned cell: its first column's start, its last column's end. */
+  readonly start: number | null;
+  readonly end: number | null;
+}
+
 /**
  * A display column with everything its cells draw from the column alone, so a
  * cell binding reads a property instead of calling a method on every pass.
@@ -145,8 +161,6 @@ interface CellColumn<T extends WrTableRow> {
   /** Sticky `inset-inline-start` / `-end` offsets in px, `null` off the pinned set. */
   readonly start: number | null;
   readonly end: number | null;
-  /** The `<col>` width in px, `null` for auto. A live resize wins. */
-  readonly width: number | null;
   /** The `width` a truncated column's cells are capped at. */
   readonly maxWidth: number | null;
   /** Whether its template renders inside `.wr-table__actions`. */
@@ -1078,8 +1092,8 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
    */
   readonly pageSizeOptions = input<readonly number[]>([]);
 
-  /** Size of the pager under the table: its cells and its size menu. @default 'sm' */
-  readonly paginationSize = input<WrPaginationSize>('sm');
+  /** Size of the pager under the table: its cells and its size menu. @default 'md' */
+  readonly paginationSize = input<WrPaginationSize>('md');
 
   /** Fires with the size the reader picks in the pager's size menu. */
   readonly pageSizeChange = output<number>();
@@ -1315,6 +1329,7 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
       return {
         key,
         title: column.title || (column.headerHint ?? key),
+        ...(column.group ? { group: column.group } : {}),
         hidden,
         hideable: column.hideable !== false,
         locked: column.hideable === false || (!hidden && shown.size === 1),
@@ -1718,6 +1733,44 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
       onCleanup(() => observer.disconnect());
     });
 
+    // (D) The titles stick under the group row, at its height.
+    effect(onCleanup => {
+      const row = this.headGroupsEl()?.nativeElement;
+      if (!row || !this.scrollable() || !isPlatformBrowser(this.platformId) || typeof ResizeObserver === 'undefined') {
+        this.headGroupHeight.set(null);
+        return;
+      }
+      const measure = (): void => {
+        const height = row.getBoundingClientRect().height;
+        this.headGroupHeight.set(height > 0 ? height : null);
+      };
+      const observer = new ResizeObserver(measure);
+      observer.observe(row);
+      measure();
+      onCleanup(() => observer.disconnect());
+    });
+
+    // (E) The empty label centres on the visible width of the scroll box, not on
+    // a table wider than it.
+    effect(onCleanup => {
+      const el = this.scrollEl()?.nativeElement;
+      if (
+        !el ||
+        this.loading() ||
+        this.renderRows().length ||
+        !isPlatformBrowser(this.platformId) ||
+        typeof ResizeObserver === 'undefined'
+      ) {
+        this.emptyWidth.set(null);
+        return;
+      }
+      const measure = (): void => this.emptyWidth.set(el.clientWidth);
+      const observer = new ResizeObserver(measure);
+      observer.observe(el);
+      measure();
+      onCleanup(() => observer.disconnect());
+    });
+
     // (D) A pinned edge casts its shadow only over content hidden behind it, so
     // the scroll area reports which inline sides it overflows on.
     effect(onCleanup => {
@@ -1824,7 +1877,6 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
   protected readonly cellColumns = computed<readonly CellColumn<T>[]>(() => {
     const contexts = this.cellContexts();
     const pins = this.pins();
-    const resized = this.resizeWidths();
     const templates = this.cellMap();
     const editors = this.editMap();
     const tableTruncate = this.truncate();
@@ -1850,7 +1902,6 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
         edgeRight: pins.rightEdge === key,
         start: pins.left.get(key) ?? null,
         end: pins.right.get(key) ?? null,
-        width: resized.get(key) ?? column.width ?? null,
         maxWidth: truncates ? (column.width ?? null) : null,
         actions: !!column.actions,
         label: key === labelKey,
@@ -1861,6 +1912,57 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
         contexts: contexts.get(key)!,
       };
     });
+  });
+
+  /**
+   * The cells of the group row, `null` while no shown column has a `group`:
+   * the header then stays one row. One cell per run of neighbours that share
+   * a group and a pinned side.
+   */
+  protected readonly headGroups = computed<readonly HeadGroup[] | null>(() => {
+    const cols = this.cellColumns();
+    if (!cols.some(c => c.column.group)) return null;
+    const cells: HeadGroup[] = [];
+    for (const [index, col] of cols.entries()) {
+      const label = col.column.group ?? null;
+      const pin = col.column.pin ?? null;
+      const last = cells.at(-1);
+      if (last?.label === label && last.pin === pin) {
+        cells[cells.length - 1] = {
+          ...last,
+          span: last.span + 1,
+          cols: [...last.cols, index],
+          edgeLeft: last.edgeLeft || col.edgeLeft,
+          edgeRight: last.edgeRight || col.edgeRight,
+          end: col.end,
+        };
+      } else {
+        cells.push({
+          key: col.key,
+          label,
+          pin,
+          span: 1,
+          cols: [index],
+          edgeLeft: col.edgeLeft,
+          edgeRight: col.edgeRight,
+          start: col.start,
+          end: col.end,
+        });
+      }
+    }
+    return cells;
+  });
+
+  /** Header rows, for the row numbers a virtualized table announces. */
+  protected readonly headRows = computed<number>(() => (this.headGroups() ? 2 : 1));
+
+  /** Measured height (px) of the group row, the sticky offset of the titles under it; `null` until measured. */
+  protected readonly headGroupHeight = signal<number | null>(null);
+
+  /** The `<col>` widths in px by column position, `null` for auto. A live resize wins; kept apart so a drag does not rebuild the cells. */
+  protected readonly colWidths = computed<readonly (number | null)[]>(() => {
+    const resized = this.resizeWidths();
+    return this.displayColumns().map(({ key, column }) => resized.get(key) ?? column.width ?? null);
   });
 
   private readonly hasPins = computed<boolean>(() => this.displayColumns().some(c => c.column.pin));
@@ -1898,7 +2000,7 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
 
   /**
    * How tightly the cells are padded. `'sm'` is the compact table: it sets
-   * `--wr-table-cell-padding-y` and `-x` one notch tighter, for header, body
+   * `--wr-table-cell-padding-y` and `-x` tighter, for header, body
    * and footer cells alike. The app's density still multiplies both, so `sm`
    * is relative to it. Card mode keeps its own padding.
    * @default 'md'
@@ -2065,6 +2167,7 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
   /** The `.wr-table__scroll` div (always in the template; only read when virtual). */
   private readonly scrollEl = viewChild<ElementRef<HTMLElement>>('scroll');
   private readonly headEl = viewChild<ElementRef<HTMLElement>>('head');
+  private readonly headGroupsEl = viewChild<ElementRef<HTMLElement>>('headGroupsRow');
   private readonly footEl = viewChild<ElementRef<HTMLElement>>('foot');
   /** Live vertical scroll offset (px); 0 on the server / before first scroll. */
   private readonly scrollTop = signal(0);
@@ -2125,28 +2228,35 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
   });
 
   /** Measured heights (px) of the sticky header and footer, which `scroll-padding` keeps clear; `null` until measured. */
+  /** The scroll box's visible width while the empty row shows, else `null`. */
+  protected readonly emptyWidth = signal<number | null>(null);
   protected readonly stickyEdges = signal<{ head: number | null; foot: number | null }>({ head: null, foot: null });
 
   /** Rendered window [start,end) + spacer pads (px). Pure math, O(1) per scroll frame. */
-  protected readonly virtualWindow = computed<{ start: number; end: number; padTop: number; padBottom: number }>(() => {
-    const total = this.renderRows().length;
-    if (!this.virtualized() || total === 0) return { start: 0, end: total, padTop: 0, padBottom: 0 };
-    const h = this.effRowH();
-    const vp = this.viewportPx() || this.fallbackViewportPx();
-    const over = this.overscan();
-    // Clamp `first` to the last row: the window is a pure function of a pixel
-    // offset, so if the row list shrinks while the user is scrolled deep — a
-    // consumer filtering `items`, or a future hierarchy collapsing — `start`
-    // overshoots `end` and `slice` returns nothing, leaving a blank body under a
-    // spacer the old length's worth of pixels tall.
-    const first = Math.min(Math.floor(this.scrollTop() / h), total - 1);
-    // `+ 1` covers the partial row at the viewport's bottom edge: at overscan 0
-    // with the scroll resting mid-row, `ceil(vp / h)` alone stops one row short.
-    const count = Math.ceil(vp / h) + 1;
-    const start = Math.max(0, first - over);
-    const end = Math.min(total, first + count + over);
-    return { start, end, padTop: start * h, padBottom: (total - end) * h };
-  });
+  protected readonly virtualWindow = computed<{ start: number; end: number; padTop: number; padBottom: number }>(
+    () => {
+      const total = this.renderRows().length;
+      if (!this.virtualized() || total === 0) return { start: 0, end: total, padTop: 0, padBottom: 0 };
+      const h = this.effRowH();
+      const vp = this.viewportPx() || this.fallbackViewportPx();
+      const over = this.overscan();
+      // Clamp `first` to the last row: the window is a pure function of a pixel
+      // offset, so if the row list shrinks while the user is scrolled deep — a
+      // consumer filtering `items`, or a future hierarchy collapsing — `start`
+      // overshoots `end` and `slice` returns nothing, leaving a blank body under a
+      // spacer the old length's worth of pixels tall.
+      const first = Math.min(Math.floor(this.scrollTop() / h), total - 1);
+      // `+ 1` covers the partial row at the viewport's bottom edge: at overscan 0
+      // with the scroll resting mid-row, `ceil(vp / h)` alone stops one row short.
+      const count = Math.ceil(vp / h) + 1;
+      const start = Math.max(0, first - over);
+      const end = Math.min(total, first + count + over);
+      return { start, end, padTop: start * h, padBottom: (total - end) * h };
+    },
+    {
+      equal: (a, b) => a.start === b.start && a.end === b.end && a.padTop === b.padTop && a.padBottom === b.padBottom,
+    }
+  );
 
   /** Flat index of the first rendered window row (for `aria-rowindex`). */
   protected readonly windowStart = computed<number>(() => this.virtualWindow().start);
@@ -2723,7 +2833,7 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
     const entry = this.treeRows()[index];
     if (!entry) return;
     this.activeRow.set({ key: this.rowKeyOf(entry.row) });
-    this.rowEls()[index]?.nativeElement.focus();
+    this.rowEls()[index]?.nativeElement.focus({ focusVisible: true });
   }
 
   // --- Inline editing ---------------------------------------------------------
@@ -2873,7 +2983,7 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
       default:
         return false;
     }
-    target?.focus();
+    target?.focus({ focusVisible: true });
     return true;
   }
 
@@ -2891,7 +3001,7 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
       this.endEdit(true, true);
     } else if (event.key === WR_KEYS.TAB) {
       this.endEdit(true, true);
-      this.editableSibling(edit, event.shiftKey ? -1 : 1)?.focus();
+      this.editableSibling(edit, event.shiftKey ? -1 : 1)?.focus({ focusVisible: true });
     } else {
       return;
     }
@@ -3061,13 +3171,7 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
       const rows = this.visibleItems() ?? [];
       const by = this.groupBy();
       if (by === null) return [{ value: WR_TABLE_UNGROUPED, rows }];
-      const buckets = new Map<unknown, Record<string, unknown>[]>();
-      for (const row of rows) {
-        const value = typeof by === 'function' ? by(row) : row[by];
-        const bucket = buckets.get(value);
-        if (bucket) bucket.push(row);
-        else buckets.set(value, [row]);
-      }
+      const buckets = Map.groupBy(rows, row => (typeof by === 'function' ? by(row) : row[by]));
       return Array.from(buckets, ([value, groupRows]) => ({ value, rows: groupRows }));
     }
   );

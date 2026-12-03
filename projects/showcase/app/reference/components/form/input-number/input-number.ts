@@ -2,9 +2,11 @@ import { Component, signal } from '@angular/core';
 
 import { WrInputNumber } from 'ngwr/input-number';
 
+import InputNumberPreview from './input-number.preview';
+
 import {
   DocApiComponent,
-  DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -15,11 +17,12 @@ import { API } from '#core/generated/api';
   selector: 'ngwr-input-number-page',
   templateUrl: './input-number.html',
   imports: [
+    InputNumberPreview,
+    DocOverviewComponent,
     WrInputNumber,
     DocPageComponent,
     DocSectionComponent,
     DocSnippetComponent,
-    DocCodeComponent,
     DocApiComponent,
   ],
 })

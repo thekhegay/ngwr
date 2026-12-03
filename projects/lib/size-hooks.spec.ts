@@ -51,11 +51,12 @@ const part = (block: string, size: string, element: string): string =>
 
 /** entry, block, the element that declares the hook ('' for the host), hook, the `md` value. */
 const HOOKS: [entry: string, block: string, element: string, hook: string, md: string][] = [
+  ['select', 'wr-select', '', '--wr-select-icon-size', 'var(--wr-icon-size-md)'],
+  ['select', 'wr-select-panel', '', '--wr-option-icon-size', 'var(--wr-icon-size-md)'],
   ['badge', 'wr-tag', '', '--wr-tag-min-height', '1.375rem'],
   ['badge', 'wr-tag', '', '--wr-tag-padding-y', '0.125rem'],
   ['badge', 'wr-tag', '', '--wr-tag-padding-x', 'var(--wr-space-sm)'],
-  ['badge', 'wr-tag', '', '--wr-tag-font-size', 'var(--wr-text-xs)'],
-  ['badge', 'wr-tag', '', '--wr-tag-icon-size', '0.875rem'],
+  ['badge', 'wr-tag', '', '--wr-tag-icon-size', 'var(--wr-icon-size-sm)'],
   ['badge', 'wr-tag', '', '--wr-tag-remove-size', '1rem'],
   ['badge', 'wr-tag', '', '--wr-tag-remove-icon-size', '0.75rem'],
   ['progress', 'wr-progress', '', '--wr-progress-height', '0.5rem'],
@@ -91,6 +92,8 @@ const HOOKS: [entry: string, block: string, element: string, hook: string, md: s
 
 /** Hooks only `lg` moves: at `sm` the part is already at the smallest target it may be. */
 const LG_ONLY: [entry: string, block: string, element: string, hook: string, md: string][] = [
+  // The type scale has no step under `xs`.
+  ['badge', 'wr-tag', '', '--wr-tag-font-size', 'var(--wr-text-xs)'],
   ['color-picker', 'wr-color-picker', '', '--wr-color-picker-slider-height', '0.75rem'],
   // A smaller thumb at `sm` brings the hue and alpha targets under 2.5.8's spacing.
   ['color-picker', 'wr-color-picker', '', '--wr-color-picker-thumb-size', '0.875rem'],
@@ -119,6 +122,16 @@ describe('a size scales its hooks', { timeout: COMPILE_TIMEOUT }, () => {
     expect(declared(entry, base, hook)).toBe(md);
     expect(declared(entry, part(block, 'sm', element), hook)).toBeNull();
     expect(rem(entry, declared(entry, part(block, 'lg', element), hook))).toBeGreaterThan(rem(entry, md));
+  });
+
+  // The group has no size of its own: it reads the field's.
+  it('sizes an affix icon in an input group by the field', () => {
+    const icon = (selector: string): number => rem('input', declared('input', selector, '--wr-input-group-icon-size'));
+
+    expect(declared('input', '.wr-input-group', '--wr-input-group-icon-size')).toBe('var(--wr-icon-size-md)');
+    expect(declared('input', '.wr-input-group__affix', '--wr-icon-size')).toBe('var(--wr-input-group-icon-size)');
+    expect(icon('.wr-input-group:has(> .wr-input--sm)')).toBeLessThan(icon('.wr-input-group'));
+    expect(icon('.wr-input-group:has(> .wr-input--lg)')).toBeGreaterThan(icon('.wr-input-group'));
   });
 
   // The tag's block padding is multiplied by the density, and a pill's wider

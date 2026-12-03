@@ -30,7 +30,7 @@
   }
 
   // Divider lives only when there's source underneath.
-  &:has(+ .code) {
+  &:has(+ ngwr-doc-code-fold) {
     border-bottom: 1px solid var(--wr-border-base);
   }
 
@@ -53,7 +53,7 @@
   width: 2rem;
   height: 2rem;
   border: 1px solid var(--wr-border-base);
-  border-radius: 0.5rem;
+  border-radius: var(--wr-border-radius-base);
   background: var(--wr-color-surface);
   color: var(--wr-color-on-surface);
   cursor: pointer;
@@ -99,7 +99,7 @@
   min-height: 2.75rem;
   padding: 0.625rem 0.875rem;
   border: 1px solid var(--wr-border-base);
-  border-radius: 0.5rem;
+  border-radius: var(--wr-border-radius-base);
   // A fill role, for the reason spelled out in `doc-code.scss`: the border
   // token darkens under `prefers-contrast: more`, so using it as a FILL made
   // every control label here harder to read in the mode meant to help —

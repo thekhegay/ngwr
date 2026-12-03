@@ -1,25 +1,41 @@
 <ngwr-doc-page
   title="Tabs"
   description="Switch between panels, or between routes."
-  updated="16.7.0"
+  updated="17.0.0"
   [keywords]="['tabs', 'wr-tabs', 'wr-tab']"
   [labels]="['Component']"
 >
+  <ngwr-doc-overview><ngwr-tabs-preview /></ngwr-doc-overview>
+
   <ngwr-doc-section title="Content tabs" description="Bind `[(active)]` to a tab `key`.">
     <ngwr-doc-snippet [code]="snippets.basic">
       <div style="width: 100%">
         <wr-tabs [(active)]="active">
           <wr-tab key="overview" title="Overview">
-            <p style="margin: 0; color: var(--wr-color-on-surface-muted)">Overview content — short and friendly.</p>
+            <p style="margin: 0; color: var(--wr-color-on-surface-muted)">Usage this month and what changed.</p>
           </wr-tab>
           <wr-tab key="details" title="Details">
-            <p style="margin: 0; color: var(--wr-color-on-surface-muted)">Detail-heavy content here.</p>
+            <p style="margin: 0; color: var(--wr-color-on-surface-muted)">Plan, region and the day it was created.</p>
           </wr-tab>
           <wr-tab key="logs" title="Logs">
             <pre style="margin: 0; color: var(--wr-color-on-surface-muted); font-family: var(--wr-font-family-mono)">
 2026-05-21 12:00:00 boot ok
 2026-05-21 12:00:01 ready</pre>
           </wr-tab>
+        </wr-tabs>
+      </div>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Keep panels mounted"
+    description="`keepMounted` renders each panel on its first visit and keeps it, hidden, so typed text and scroll position survive a switch. Content tabs only."
+  >
+    <ngwr-doc-snippet [code]="snippets.keepMounted">
+      <div style="width: 100%">
+        <wr-tabs keepMounted>
+          <wr-tab key="draft" title="Draft"><input wrInput placeholder="Type, switch, come back" /></wr-tab>
+          <wr-tab key="other" title="Other">Other</wr-tab>
         </wr-tabs>
       </div>
     </ngwr-doc-snippet>
@@ -49,6 +65,36 @@
           <wr-tab key="inbox" title="Inbox" [count]="3">Inbox</wr-tab>
           <wr-tab key="drafts" title="Drafts" [count]="12">Drafts</wr-tab>
           <wr-tab key="sent" title="Sent">Sent</wr-tab>
+        </wr-tabs>
+      </div>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Icon"
+    description="`icon` draws a registered icon before the label, in content and router tabs. It is decorative: the label stays the name."
+  >
+    <ngwr-doc-snippet [code]="snippets.icon">
+      <div style="width: 100%">
+        <wr-tabs>
+          <wr-tab key="profile" title="Profile" icon="user">Profile</wr-tab>
+          <wr-tab key="alerts" title="Alerts" icon="bell" [count]="2">Alerts</wr-tab>
+          <wr-tab key="security" title="Security" icon="shield">Security</wr-tab>
+        </wr-tabs>
+      </div>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Vertical"
+    description='`orientation="vertical"` puts the strip at the inline start with the panel beside it. Up and Down move between tabs. `--wr-tabs-strip-width` sizes the strip.'
+  >
+    <ngwr-doc-snippet [code]="snippets.vertical">
+      <div style="width: 100%">
+        <wr-tabs orientation="vertical">
+          <wr-tab key="profile" title="Profile" icon="user">Profile settings</wr-tab>
+          <wr-tab key="alerts" title="Alerts" icon="bell">Alert settings</wr-tab>
+          <wr-tab key="security" title="Security" icon="shield">Security settings</wr-tab>
         </wr-tabs>
       </div>
     </ngwr-doc-snippet>

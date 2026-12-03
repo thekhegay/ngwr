@@ -44,6 +44,7 @@ import { WrMark } from 'ngwr/pipes';
 import { WrSpinner } from 'ngwr/spinner';
 import { WR_LIVE_LOCALE, wrToClassList, wrCheckStyles, wrTypeahead, type WrClassInput } from 'ngwr/utils';
 
+import { treeRowSpans, treeStickyChain } from './sticky-chain';
 import type {
   WrTreeCanDrop,
   WrTreeChildrenLoader,
@@ -112,6 +113,14 @@ const MOVE_KEYS: ReadonlySet<string> = new Set([
 
 /** How long a drag rests on a collapsed branch before it opens. */
 const HOVER_EXPAND_MS = 700;
+
+/** Pads follow from `start`, `end`, the row height and the total, so a scroll inside one row changes nothing. */
+function sameWindow(
+  a: { start: number; end: number; padTop: number; padBottom: number },
+  b: { start: number; end: number; padTop: number; padBottom: number }
+): boolean {
+  return a.start === b.start && a.end === b.end && a.padTop === b.padTop && a.padBottom === b.padBottom;
+}
 
 function isLazy<TId>(node: WrTreeNode<TId>): boolean {
   return node.children === undefined && node.hasChildren === true;
@@ -319,6 +328,19 @@ export class WrTree<TId = string> implements FormValueControl<unknown> {
 
   /** Extra rows kept rendered above and below the viewport as scroll headroom. @default 6 */
   readonly overscan = input(6, { transform: (v: unknown): number => Math.max(0, coerceNumberProperty(v, 6)) });
+
+  /**
+   * Pins the open ancestors of the row at the top of the scroll area while the
+   * tree scrolls: one row per level, outermost first. The next branch pushes a
+   * pinned row out as its own rows run out. A click on a pinned row scrolls to
+   * the real one and puts the cursor on it, and its arrow collapses the branch.
+   * The pinned rows are a copy for the eye, hidden from assistive technology.
+   * They take a third of the viewport at most (one row at least): a deeper
+   * chain pins its outermost levels only. Needs `virtualScroll`, which is what
+   * gives the tree a scroll area of its own.
+   * @default false
+   */
+  readonly stickyParents = input(false, { transform: coerceBooleanProperty });
 
   /**
    * `openOn="overlay"` only: focus the cursor row when the panel opens (the
@@ -758,6 +780,8 @@ export class WrTree<TId = string> implements FormValueControl<unknown> {
   });
 
   private readonly openState = signal(false);
+  /** The pending open came from a key, so `autoFocus` asks for the ring. */
+  private openedByKey = false;
 
   /**
    * Whether the overlay panel is open. Read-only: `open()` and `close()` change it.
@@ -798,6 +822,9 @@ export class WrTree<TId = string> implements FormValueControl<unknown> {
   /** Measured first-row height (px) when `rowHeight` is auto; 0 until measured. */
   private readonly measuredRowPx = signal(0);
 
+  /** The list's own block-start padding (px): the rows start that far below scroll offset 0. */
+  private readonly listPadPx = signal(0);
+
   /** Virtualization active (opt-in and there is anything to window). */
   protected readonly virtualized = computed(() => this.virtualScroll() && this.flat().length > 0);
 
@@ -820,27 +847,54 @@ export class WrTree<TId = string> implements FormValueControl<unknown> {
   });
 
   /** Rendered window [start,end) + spacer pads (px). Pure math from `scrollTop`. */
-  protected readonly virtualWindow = computed<{ start: number; end: number; padTop: number; padBottom: number }>(() => {
-    const total = this.flat().length;
-    if (!this.virtualized() || total === 0) return { start: 0, end: total, padTop: 0, padBottom: 0 };
-    const h = this.effRowH();
-    const vp = this.viewportPx() || this.fallbackViewportPx();
-    const over = this.overscan();
-    // Clamp `first` so a transient effRowH shrink (auto-measure landing below the
-    // fallback within one frame) can't push it past the list and slice to empty.
-    const first = Math.min(Math.floor(this.scrollTop() / h), total - 1);
-    // `+ 1` covers the partial row at the viewport's bottom edge even at overscan 0.
-    const count = Math.ceil(vp / h) + 1;
-    const start = Math.max(0, first - over);
-    const end = Math.min(total, first + count + over);
-    return { start, end, padTop: start * h, padBottom: (total - end) * h };
-  });
+  protected readonly virtualWindow = computed<{ start: number; end: number; padTop: number; padBottom: number }>(
+    () => {
+      const total = this.flat().length;
+      if (!this.virtualized() || total === 0) return { start: 0, end: total, padTop: 0, padBottom: 0 };
+      const h = this.effRowH();
+      const vp = this.viewportPx() || this.fallbackViewportPx();
+      const over = this.overscan();
+      // Clamp `first` so a transient effRowH shrink (auto-measure landing below the
+      // fallback within one frame) can't push it past the list and slice to empty.
+      const first = Math.min(Math.floor(this.scrollTop() / h), total - 1);
+      // `+ 1` covers the partial row at the viewport's bottom edge even at overscan 0.
+      const count = Math.ceil(vp / h) + 1;
+      const start = Math.max(0, first - over);
+      const end = Math.min(total, first + count + over);
+      return { start, end, padTop: start * h, padBottom: (total - end) * h };
+    },
+    { equal: sameWindow }
+  );
 
   /** Nodes placed in the list. SAME array instance as `flat()` when off → byte-identical DOM. */
   protected readonly windowRows = computed<readonly FlatNode<TId>[]>(() => {
     if (!this.virtualized()) return this.flat();
     const { start, end } = this.virtualWindow();
     return this.flat().slice(start, end);
+  });
+
+  protected readonly sticky = computed(() => this.stickyParents() && this.virtualized());
+
+  private readonly rowSpans = computed(() => (this.sticky() ? treeRowSpans(this.flat()) : NO_NODES));
+
+  /** The most rows the stack may pin: a third of the viewport, one row at least. */
+  private readonly stickyMax = computed(() => {
+    const vp = this.viewportPx() || this.fallbackViewportPx();
+    return Math.max(1, Math.floor(vp / this.effRowH() / 3));
+  });
+
+  /** The pinned copies, outermost first, each with its offset from the viewport's top. */
+  protected readonly stickyRows = computed<readonly { readonly entry: FlatNode<TId>; readonly top: number }[]>(() => {
+    if (!this.sticky()) return NO_NODES;
+    const flat = this.flat();
+    return treeStickyChain(this.rowSpans(), this.scrollTop() - this.listPadPx(), this.effRowH(), this.stickyMax()).map(
+      ({ index, top }) => ({ entry: flat[index], top })
+    );
+  });
+
+  protected readonly stickyHeight = computed(() => {
+    const rows = this.stickyRows();
+    return rows.length ? Math.max(0, rows[rows.length - 1].top + this.effRowH()) : 0;
   });
 
   /** Stable id for a row at flat index `i` — the `aria-activedescendant` target. */
@@ -873,8 +927,12 @@ export class WrTree<TId = string> implements FormValueControl<unknown> {
     const vp = this.viewportPx() || this.fallbackViewportPx();
     const top = i * h;
     const cur = this.scrollTop();
+    // Sticky: the stack that would cover row `i` at the top is its pinned
+    // ancestors, so the row lands right under them.
+    const lead = this.sticky() ? Math.min(this.flat()[i]?.depth ?? 0, this.stickyMax()) * h : 0;
+    const from = this.sticky() ? Math.max(0, top + this.listPadPx() - lead) : top;
     let next = cur;
-    if (top < cur) next = top;
+    if (from < cur) next = from;
     else if (top + h > cur + vp) next = top + h - vp;
     if (next !== cur) {
       this.scrollTop.set(next);
@@ -945,7 +1003,8 @@ export class WrTree<TId = string> implements FormValueControl<unknown> {
     effect(onCleanup => {
       if (!isPlatformBrowser(this.platformId) || !this.virtualScroll()) return;
       const open = this.isOverlay() ? this.isOpen() : true;
-      this.flat();
+      // Rows appearing in an empty list are what mounts the measured row, so track that flip alone.
+      this.virtualized();
       if (!open) return;
       let raf = 0;
       let ro: ResizeObserver | null = null;
@@ -957,6 +1016,12 @@ export class WrTree<TId = string> implements FormValueControl<unknown> {
       // `ResizeObserver` that nothing is left to remove.
       let cancelled = false;
       const onScroll = (): void => {
+        // Written in the event itself, so the pinned rows repaint in the frame
+        // that scrolled: a frame behind, the row being pushed out trails the push.
+        if (el && this.stickyParents()) {
+          this.scrollTop.set(el.scrollTop);
+          return;
+        }
         if (raf) return;
         raf = requestAnimationFrame(() => {
           raf = 0;
@@ -973,8 +1038,13 @@ export class WrTree<TId = string> implements FormValueControl<unknown> {
         // while the new DOM sits at scrollTop 0). No-op on first open / inline.
         if (el.scrollTop !== this.scrollTop()) el.scrollTop = this.scrollTop();
         this.viewportPx.set(el.clientHeight);
+        this.listPadPx.set(parseFloat(getComputedStyle(el).paddingTop) || 0);
         if (this.rowHeight() === 0) {
-          const h = el.querySelector<HTMLElement>('.wr-tree__row')?.offsetHeight ?? 0;
+          // The rect keeps the fraction `offsetHeight` rounds away: half a pixel a
+          // row is a whole row every sixty-odd. A rect further off is a transformed one.
+          const row = el.querySelector<HTMLElement>('.wr-tree__row');
+          const exact = row?.getBoundingClientRect().height ?? 0;
+          const h = row && Math.abs(exact - row.offsetHeight) < 1 ? exact : (row?.offsetHeight ?? 0);
           if (h > 0) this.measuredRowPx.set(h);
         }
         el.addEventListener('scroll', onScroll, { passive: true });
@@ -1032,6 +1102,17 @@ export class WrTree<TId = string> implements FormValueControl<unknown> {
     this.select(flat.node.id, event.ctrlKey || event.metaKey);
   }
 
+  /** A pinned row: its arrow collapses the branch, the rest of it goes to the real row. */
+  protected onStickyClick(flat: FlatNode<TId>, event: MouseEvent): void {
+    if (this.disabled()) return;
+    if (!flat.node.disabled && (event.target as HTMLElement).closest('.wr-tree__toggle')) {
+      this.toggleExpanded(flat.node.id);
+      this.ensureVisible(flat.index);
+      return;
+    }
+    this.focusIndex(flat.index);
+  }
+
   protected onToggleClick(node: WrTreeNode<TId>, event: MouseEvent): void {
     event.stopPropagation();
     if (this.disabled() || node.disabled) return;
@@ -1084,18 +1165,18 @@ export class WrTree<TId = string> implements FormValueControl<unknown> {
     switch (this.inlineKey(event.key)) {
       case 'ArrowDown':
         event.preventDefault();
-        this.focusIndex(Math.min(flat.length - 1, i + 1));
+        this.focusIndex(Math.min(flat.length - 1, i + 1), true);
         break;
       case 'ArrowUp':
         event.preventDefault();
-        this.focusIndex(Math.max(0, i - 1));
+        this.focusIndex(Math.max(0, i - 1), true);
         break;
       case 'ArrowRight':
         event.preventDefault();
         if (current.hasChildren && !this.expandedSet().has(current.node.id)) {
           this.toggleExpanded(current.node.id);
         } else if (current.hasChildren) {
-          this.focusIndex(Math.min(flat.length - 1, i + 1));
+          this.focusIndex(Math.min(flat.length - 1, i + 1), true);
         }
         break;
       case 'ArrowLeft':
@@ -1105,7 +1186,7 @@ export class WrTree<TId = string> implements FormValueControl<unknown> {
         } else if (current.depth > 0) {
           for (let j = i - 1; j >= 0; j--) {
             if (flat[j].depth < current.depth) {
-              this.focusIndex(j);
+              this.focusIndex(j, true);
               break;
             }
           }
@@ -1113,11 +1194,11 @@ export class WrTree<TId = string> implements FormValueControl<unknown> {
         break;
       case 'Home':
         event.preventDefault();
-        this.focusIndex(0);
+        this.focusIndex(0, true);
         break;
       case 'End':
         event.preventDefault();
-        this.focusIndex(flat.length - 1);
+        this.focusIndex(flat.length - 1, true);
         break;
       case 'Enter':
       case ' ':
@@ -1161,8 +1242,10 @@ export class WrTree<TId = string> implements FormValueControl<unknown> {
 
   // Overlay-mode trigger handlers
 
-  protected onTriggerClick(): void {
+  protected onTriggerClick(event: MouseEvent): void {
     if (this.disabled() || this.readonly()) return;
+    // Enter and Space reach here as a click with no pointer detail.
+    this.openedByKey = !this.isOpen() && event.detail === 0;
     this.openState.update(v => !v);
   }
 
@@ -1228,7 +1311,7 @@ export class WrTree<TId = string> implements FormValueControl<unknown> {
       if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp' && event.key !== 'Tab') return;
       if (this.flat().length === 0) return;
       event.preventDefault();
-      this.focusPanel();
+      this.focusPanel(true);
       return;
     }
     // The APG combobox keys, and the ones `wr-select` and `wr-cascader` open on:
@@ -1237,6 +1320,7 @@ export class WrTree<TId = string> implements FormValueControl<unknown> {
     if ((event.key === 'ArrowDown' || event.key === 'ArrowUp') && !this.isOpen()) {
       if (this.disabled() || this.readonly()) return;
       event.preventDefault();
+      this.openedByKey = true;
       this.openState.set(true);
       return;
     }
@@ -1270,7 +1354,7 @@ export class WrTree<TId = string> implements FormValueControl<unknown> {
       this.flat().map(row => ({ label: row.node.label, disabled: row.status !== null })),
       from
     );
-    if (match >= 0) this.focusIndex(match);
+    if (match >= 0) this.focusIndex(match, true);
     return true;
   }
 
@@ -1755,7 +1839,8 @@ export class WrTree<TId = string> implements FormValueControl<unknown> {
     );
   }
 
-  private focusIndex(i: number): void {
+  /** `byKey` is a keyboard move: Firefox draws no focus ring on a scripted focus after a click unless asked. */
+  private focusIndex(i: number, byKey = false): void {
     this.focusedIndex.set(i);
     const row = this.flat()[i];
     // A status row has no id of its own: the slot index alone holds the cursor there.
@@ -1766,7 +1851,7 @@ export class WrTree<TId = string> implements FormValueControl<unknown> {
       // detection pass, so the id referenced by `aria-activedescendant` is present
       // — no rAF/microtask race, no "points at an absent id" gap.
       this.ensureVisible(i);
-      this.listElement?.focus();
+      this.listElement?.focus(byKey ? { focusVisible: true } : undefined);
       return;
     }
     // Non-virtual roving tabindex: defer so the DOM has updated tabindex, then
@@ -1774,7 +1859,7 @@ export class WrTree<TId = string> implements FormValueControl<unknown> {
     queueMicrotask(() => {
       const root = this.overlayRef?.overlayElement ?? this.host.nativeElement;
       const row = root.querySelector<HTMLElement>(`[data-tree-index="${i}"]`);
-      row?.focus();
+      row?.focus(byKey ? { focusVisible: true } : undefined);
     });
   }
 
@@ -1833,7 +1918,9 @@ export class WrTree<TId = string> implements FormValueControl<unknown> {
     // runs change detection in a macrotask, so a microtask queued here fires
     // first and focuses whatever the panel held before this open — the same trap
     // that once left `wr-calendar`'s ring and real focus on different days.
-    if (this.autoFocus()) afterNextRender(() => this.focusPanel(), { injector: this.injector });
+    const byKey = this.openedByKey;
+    this.openedByKey = false;
+    if (this.autoFocus()) afterNextRender(() => this.focusPanel(byKey), { injector: this.injector });
 
     this.outsideClick
       .outsidePointerEvents(this.overlayRef)
@@ -1880,12 +1967,15 @@ export class WrTree<TId = string> implements FormValueControl<unknown> {
    * focus via `aria-activedescendant`); the non-virtual shape focuses the
    * roving row, which carries the tab stop.
    */
-  private focusPanel(): void {
+  private focusPanel(byKey = false): void {
+    const options = byKey ? { focusVisible: true } : undefined;
     if (this.virtualized()) {
-      this.listElement?.focus();
+      this.listElement?.focus(options);
       return;
     }
-    this.overlayRef?.overlayElement.querySelector<HTMLElement>(`[data-tree-index="${this.cursorIndex()}"]`)?.focus();
+    this.overlayRef?.overlayElement
+      .querySelector<HTMLElement>(`[data-tree-index="${this.cursorIndex()}"]`)
+      ?.focus(options);
   }
 
   /** `notify: false` is the destroy path: an output cannot emit from a destroyed view. */

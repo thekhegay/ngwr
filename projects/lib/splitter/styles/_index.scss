@@ -1,11 +1,22 @@
 @use '../../theme/styles' as theme;
 @include theme.loaded('splitter');
 
+// Takes the strip back to its line: half of what is left over, on each side.
+$overhang: calc((var(--wr-splitter-divider-line-size) - var(--wr-splitter-divider-size)) / 2);
+
 .wr-splitter {
   --wr-splitter-font-family: var(--wr-font-family-base);
-  --wr-splitter-divider-bg: var(--wr-border-base);
-  --wr-splitter-handle-border: var(--wr-border-base);
-  --wr-splitter-handle-radius: var(--wr-control-radius-sm);
+  --wr-splitter-divider-size: var(--wr-space-sm);
+  --wr-splitter-divider-bg: var(--wr-border-subtle);
+  --wr-splitter-divider-hover-bg: var(--wr-color-primary);
+  --wr-splitter-divider-hover-tint: var(--wr-color-primary-soft);
+  --wr-splitter-divider-line-size: 1px;
+  --wr-splitter-handle-bg: var(--wr-border-base);
+  --wr-splitter-handle-hover-bg: var(--wr-color-primary);
+  --wr-splitter-handle-length: 2rem;
+  --wr-splitter-handle-thickness: var(--wr-space-xs);
+  --wr-splitter-handle-radius: var(--wr-border-radius-pill);
+  --wr-splitter-handle-shadow: none;
 
   display: flex;
   width: 100%;
@@ -26,78 +37,94 @@
   &__pane {
     flex-grow: 0;
     // Shrinkable on purpose. The two panes are sized in percentages that add up
-    // to 100, and the 4px divider sits between them — with `flex-shrink: 0` the
-    // row came to 100% + 4px and both panes hung over the container's edge.
-    // Shrinking splits that 4px between them and keeps the ratio the drag set.
+    // to 100, and the divider sits between them: with `flex-shrink: 0` the row
+    // came to 100% plus the divider and both panes hung over the container's edge.
+    // Shrinking splits the divider between them and keeps the ratio the drag set.
     // Safe to shrink: `min-width: 0` plus `overflow: auto` means content never
     // props a pane open.
     flex-shrink: 1;
     min-width: 0;
     min-height: 0;
     overflow: auto;
+
+    // With `inert` on the pane: nothing in a shut pane paints past its zero box
+    // or takes focus where `inert` is not supported.
+    &--collapsed {
+      visibility: hidden;
+      overflow: hidden;
+    }
   }
 
+  // The strip lies over the panes and takes only its line between them, so a
+  // pane's fill ends at the line.
   &__divider {
     flex: 0 0 auto;
     position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--wr-splitter-divider-bg);
-    outline: 0;
-    // Own the drag gesture — without this a coarse pointer can hand the
-    // divider drag to the browser as a pan and fire pointercancel mid-drag.
-    touch-action: none;
-    transition: background var(--wr-transition-base);
+    z-index: 1;
 
-    // Coarse pointers: expand the 4px gutter to a 44px tap area.
-    @include theme.touch-target($positioned: true);
-
-    &:hover,
-    &:focus-visible {
-      background: var(--wr-color-primary);
-    }
-
-    &:focus-visible {
-      @include theme.focus-ring;
-    }
+    @include theme.resize-handle(
+      $grip: '.wr-splitter__handle',
+      $hover-bg: var(--wr-splitter-divider-hover-tint),
+      $line-color: var(--wr-splitter-divider-bg),
+      $line-active-color: var(--wr-splitter-divider-hover-bg),
+      $grip-color: var(--wr-splitter-handle-bg),
+      $grip-active-color: var(--wr-splitter-handle-hover-bg),
+      $grip-radius: var(--wr-splitter-handle-radius)
+    );
   }
 
   &--horizontal &__divider {
-    width: 4px;
-    cursor: ew-resize;
+    margin-inline: $overhang;
+
+    @include theme.resize-handle-axis(
+      inline,
+      '.wr-splitter__handle',
+      var(--wr-splitter-divider-size),
+      var(--wr-splitter-divider-line-size),
+      var(--wr-splitter-handle-length),
+      var(--wr-splitter-handle-thickness)
+    );
   }
 
   &--vertical &__divider {
-    height: 4px;
-    cursor: ns-resize;
+    margin-block: $overhang;
+
+    @include theme.resize-handle-axis(
+      block,
+      '.wr-splitter__handle',
+      var(--wr-splitter-divider-size),
+      var(--wr-splitter-divider-line-size),
+      var(--wr-splitter-handle-length),
+      var(--wr-splitter-handle-thickness)
+    );
+  }
+
+  // At an edge the whole strip stays inside the host, which may clip.
+  &--horizontal &__divider--at-start {
+    margin-inline-start: 0;
+  }
+
+  &--horizontal &__divider--at-end {
+    margin-inline-end: 0;
+  }
+
+  &--vertical &__divider--at-start {
+    margin-block-start: 0;
+  }
+
+  &--vertical &__divider--at-end {
+    margin-block-end: 0;
   }
 
   &__handle {
-    background: var(--wr-color-surface);
-    border: 1px solid var(--wr-splitter-handle-border);
-    box-shadow: var(--wr-shadow-sm);
-    display: inline-block;
-    flex: 0 0 auto;
+    box-shadow: var(--wr-splitter-handle-shadow);
   }
 
-  &--horizontal &__handle {
-    width: 0.875rem;
-    height: 2rem;
-    @include theme.smooth-br(var(--wr-splitter-handle-radius));
-  }
-
-  &--vertical &__handle {
-    width: 2rem;
-    height: 0.875rem;
-    @include theme.smooth-br(var(--wr-splitter-handle-radius));
+  &--collapsed &__divider {
+    cursor: pointer;
   }
 
   &--disabled &__divider {
     cursor: not-allowed;
-
-    &:hover {
-      background: var(--wr-splitter-divider-bg);
-    }
   }
 }

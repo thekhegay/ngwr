@@ -198,6 +198,7 @@ export class WrMention<T extends WrMentionItem = WrMentionItem> {
    */
   private readonly caretOffset = { dx: 0, dy: 0, lineHeight: 0 };
   private state: ActiveState | null = null;
+  private filteredFrom: readonly unknown[] = [];
   private readonly activeIndex = signal(0);
   private readonly filteredItems = signal<readonly T[]>([]);
   private readonly panelOpen = signal(false);
@@ -319,7 +320,7 @@ export class WrMention<T extends WrMentionItem = WrMentionItem> {
     ) {
       return;
     }
-    this.detect();
+    this.detect(true);
   }
 
   /** @internal */
@@ -381,7 +382,9 @@ export class WrMention<T extends WrMentionItem = WrMentionItem> {
 
   // Detection
 
-  private detect(): boolean {
+  // `sameAsOpen` skips the work when the panel already shows this exact trigger, query and
+  // start: the keyup of a typed character follows the `input` that measured it.
+  private detect(sameAsOpen = false): boolean {
     const el = this.host.nativeElement;
     if (el.disabled || el.readOnly) {
       this.close();
@@ -400,7 +403,7 @@ export class WrMention<T extends WrMentionItem = WrMentionItem> {
         const before = i - 2 >= 0 ? text[i - 2] : '';
         if (i - 2 < 0 || /\s/.test(before)) {
           const query = text.substring(i);
-          this.activate(ch, query, i - 1);
+          this.activate(ch, query, i - 1, false, sameAsOpen);
           return true;
         }
         break;
@@ -415,7 +418,7 @@ export class WrMention<T extends WrMentionItem = WrMentionItem> {
     if (implicit && caret >= implicit.startIndex) {
       const query = text.substring(implicit.startIndex);
       if (!/\s/.test(query)) {
-        this.activate(implicit.trigger, query, implicit.startIndex, true);
+        this.activate(implicit.trigger, query, implicit.startIndex, true, sameAsOpen);
         return true;
       }
     }
@@ -423,9 +426,23 @@ export class WrMention<T extends WrMentionItem = WrMentionItem> {
     return false;
   }
 
-  private activate(trigger: string, query: string, startIndex: number, implicit = false): void {
+  private activate(trigger: string, query: string, startIndex: number, implicit = false, sameAsOpen = false): void {
+    const open = this.state;
+    if (
+      sameAsOpen &&
+      open &&
+      this.panelOpen() &&
+      open.trigger === trigger &&
+      open.query === query &&
+      open.startIndex === startIndex &&
+      open.implicit === implicit &&
+      this.filterInputs().every((value, i) => value === this.filteredFrom[i])
+    ) {
+      return;
+    }
     this.state = { trigger, query, startIndex, implicit };
     const previousCount = this.filteredItems().length;
+    this.filteredFrom = this.filterInputs();
     const filtered = this.filter(query).slice(0, this.maxResults());
     this.filteredItems.set(filtered);
     if (filtered.length === 0) {
@@ -440,6 +457,11 @@ export class WrMention<T extends WrMentionItem = WrMentionItem> {
     // Only when the size actually changes. Re-announcing the same count on every
     // keystroke would talk over the per-option speech from activedescendant.
     if (filtered.length !== previousCount) this.announce(this.availableText({ count: filtered.length }));
+  }
+
+  /** What `filter()` and the result cap read, so a skipped refresh never shows a stale list. */
+  private filterInputs(): readonly unknown[] {
+    return [this.wrMentionItems(), this.filterWith(), this.displayWith(), this.maxResults()];
   }
 
   private filter(query: string): readonly T[] {

@@ -10,6 +10,7 @@
   --wr-select-color: var(--wr-color-on-surface);
   --wr-select-bg: var(--wr-color-surface);
   --wr-select-border: var(--wr-border-base);
+  --wr-select-border-hover: var(--wr-border-strong);
   --wr-select-radius: var(--wr-control-radius-md);
   --wr-select-padding-y: var(--wr-control-padding-y-md);
   --wr-select-padding-x: var(--wr-control-padding-x-md);
@@ -17,14 +18,18 @@
   --wr-select-line-height: var(--wr-control-line-height-md);
   --wr-select-font-family: var(--wr-font-family-base);
   --wr-select-trigger-gap: var(--wr-space-sm);
+  // A `<wr-icon>` in the trigger's leading visual, on the icon scale by the size.
+  --wr-select-icon-size: var(--wr-icon-size-md);
   --wr-select-tag-input-padding: var(--wr-space-xs);
   --wr-select-chips-gap: var(--wr-space-xs);
   --wr-select-chip-gap: var(--wr-space-xs);
-  --wr-select-chip-padding-block: var(--wr-space-xs);
+  // A chip is as tall as the trigger's line, so one row of chips is the field's
+  // height at every size and density. The trigger grows only when they wrap.
+  --wr-select-chip-padding-block: 0;
   --wr-select-chip-padding-inline-start: var(--wr-space-sm);
   --wr-select-chip-padding-inline-end: var(--wr-space-xs);
   --wr-select-chip-font-size: var(--wr-text-sm);
-  --wr-select-chip-line-height: var(--wr-leading-snug);
+  --wr-select-chip-line-height: var(--wr-select-line-height);
   --wr-select-clear-radius: var(--wr-border-radius-pill);
   // The floor that keeps a bare `<wr-select>` from collapsing to its
   // placeholder. Despite the name it is a DEFAULT width rather than a minimum:
@@ -34,6 +39,17 @@
   // way to lower it: a `min-width` on `.wr-select__trigger`, the override that
   // did it before the hook existed, no longer reaches the floor.
   --wr-select-min-width: 10rem;
+  --wr-select-border-focus: var(--wr-color-primary);
+  --wr-select-placeholder: var(--wr-color-placeholder);
+  --wr-select-chevron-color: var(--wr-color-on-surface-muted);
+  --wr-select-chip-bg: var(--wr-color-primary-soft);
+  --wr-select-chip-color: var(--wr-color-primary-ink);
+  --wr-select-chip-remove-hover-bg: var(--wr-color-primary-active);
+  --wr-select-chip-more-bg: color-mix(in srgb, var(--wr-color-on-surface) 8%, transparent);
+  --wr-select-chip-more-color: color-mix(in srgb, var(--wr-color-on-surface) 70%, transparent);
+  --wr-select-clear-color: var(--wr-color-on-surface-muted);
+  --wr-select-clear-hover-bg: color-mix(in srgb, var(--wr-color-on-surface) 6%, transparent);
+  --wr-select-clear-hover-color: var(--wr-color-on-surface);
 
   // One column that shrinks to whatever the layout gives it and, left to size
   // itself, grows to the widest thing in it — the trigger's content or the
@@ -87,9 +103,8 @@
     --wr-select-padding-x: var(--wr-control-padding-x-sm);
     --wr-select-font-size: var(--wr-control-font-size-sm);
     --wr-select-line-height: var(--wr-control-line-height-sm);
-    // Chips nest inside the 22px control, so they drop to the sm text step and
-    // lose their block padding or the trigger grows past its neighbours.
-    --wr-select-chip-padding-block: 0;
+    --wr-select-icon-size: var(--wr-icon-size-sm);
+    // Chips nest inside the 22px control, so they drop to the sm text step.
     --wr-select-chip-font-size: var(--wr-text-xs);
   }
 
@@ -100,6 +115,7 @@
     --wr-select-padding-x: var(--wr-control-padding-x-lg);
     --wr-select-font-size: var(--wr-control-font-size-lg);
     --wr-select-line-height: var(--wr-control-line-height-lg);
+    --wr-select-icon-size: var(--wr-icon-size-lg);
   }
 
   &--rounded,
@@ -122,8 +138,12 @@
     --wr-select-bg: var(--wr-color-fill);
   }
 
+  &--readonly {
+    --wr-select-bg: var(--wr-color-fill-subtle);
+  }
+
   // A read-only select still takes focus and still shows what is selected, so it
-  // keeps the visual and only stops inviting the click that would open the
+  // keeps its text colour and only stops inviting the click that would open the
   // panel. `not-allowed` would say something false about a control that works —
   // the same call `.wr-select__tag-input:read-only` already makes.
   &--readonly &__trigger {
@@ -167,7 +187,7 @@
     transition: border-color var(--wr-transition-base);
 
     &:focus-visible {
-      border-color: var(--wr-color-primary);
+      border-color: var(--wr-select-border-focus);
       @include theme.focus-ring;
     }
 
@@ -199,9 +219,15 @@
     }
   }
 
+  // The host states sit in `:where()`, which keeps this under the (0,3,0) an
+  // invalid form field paints its error edge at.
+  :where(&:not(#{&}--disabled, #{&}--readonly, #{&}--open)) &__trigger:hover:where(:not(:focus-visible, :focus-within)) {
+    border-color: var(--wr-select-border-hover);
+  }
+
   &--open &__trigger {
-    border-color: var(--wr-color-primary);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--wr-color-primary) 15%, transparent);
+    border-color: var(--wr-select-border-focus);
+    box-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-focus-field-halo);
   }
 
   &__value,
@@ -213,12 +239,14 @@
   }
 
   &__placeholder {
-    color: var(--wr-color-placeholder);
+    color: var(--wr-select-placeholder);
   }
 
   // The selected option's leading visual on a single-mode button trigger. Never
   // shrinks: the label beside it is the part that truncates.
   &__value-leading {
+    --wr-icon-size: var(--wr-select-icon-size);
+
     display: inline-flex;
     flex: none;
     align-items: center;
@@ -226,7 +254,7 @@
 
   &__chevron {
     flex: 0 0 auto;
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-select-chevron-color);
     transition: transform var(--wr-transition-base);
   }
 
@@ -269,8 +297,8 @@
     padding-inline: 0 calc(var(--wr-select-padding-x) * var(--wr-density-x, 1));
 
     &:focus-within {
-      border-color: var(--wr-color-primary);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--wr-color-primary) 15%, transparent);
+      border-color: var(--wr-select-border-focus);
+      box-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-focus-field-halo);
     }
   }
 
@@ -304,7 +332,7 @@
     line-height: var(--wr-select-line-height);
 
     &::placeholder {
-      color: var(--wr-color-placeholder);
+      color: var(--wr-select-placeholder);
     }
 
     &:disabled {
@@ -317,8 +345,8 @@
     cursor: text;
 
     &:focus-within {
-      border-color: var(--wr-color-primary);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--wr-color-primary) 15%, transparent);
+      border-color: var(--wr-select-border-focus);
+      box-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-focus-field-halo);
     }
   }
 
@@ -331,7 +359,8 @@
     max-width: 100%;
     border: 0;
     outline: 0;
-    padding: var(--wr-select-tag-input-padding);
+    // Inline only: the field is one trigger line tall, as a chip is.
+    padding: 0 var(--wr-select-tag-input-padding);
     background: transparent;
     color: inherit;
     font: inherit;
@@ -339,7 +368,7 @@
     line-height: var(--wr-select-line-height);
 
     &::placeholder {
-      color: var(--wr-color-placeholder);
+      color: var(--wr-select-placeholder);
     }
 
     // At `maxItems` the input goes READONLY rather than disabled — it is the
@@ -382,10 +411,10 @@
     // a pill select still gets pill chips — the shape follows the control rather
     // than being decided twice.
     border-radius: var(--wr-select-radius);
-    background: var(--wr-color-primary-soft);
+    background: var(--wr-select-chip-bg);
     // `-ink`, not the raw intent: the chip paints the hue on its own soft tint,
     // where the base lands at 4.17:1.
-    color: var(--wr-color-primary-ink);
+    color: var(--wr-select-chip-color);
     font-size: var(--wr-select-chip-font-size);
     line-height: var(--wr-select-chip-line-height);
     user-select: none;
@@ -414,23 +443,23 @@
     justify-content: center;
     width: 1rem;
     height: 1rem;
-    // Concentric with the chip: the remove is inset from the chip's edge by the
-    // chip's 2px block padding, and an inner corner only nests cleanly when it
-    // is the outer corner minus that inset. `max()` keeps the value legal for a
-    // consumer who sets `--wr-select-radius: 0` — a negative radius would
-    // invalidate the declaration outright.
+    // Concentric with the chip: the 1rem remove sits 2px inside the edge of an
+    // `md` chip, and an inner corner only nests cleanly when it is the outer
+    // corner minus that inset. `max()` keeps the value legal for a consumer who
+    // sets `--wr-select-radius: 0` — a negative radius would invalidate the
+    // declaration outright.
     border-radius: max(0px, calc(var(--wr-select-radius) - 2px));
     cursor: pointer;
-    transition: background 0.12s ease;
+    transition: background var(--wr-transition-short);
 
     &:hover {
-      background: var(--wr-color-primary-active);
+      background: var(--wr-select-chip-remove-hover-bg);
     }
   }
 
   &__chip--more {
-    background: color-mix(in srgb, var(--wr-color-on-surface) 8%, transparent);
-    color: color-mix(in srgb, var(--wr-color-on-surface) 70%, transparent);
+    background: var(--wr-select-chip-more-bg);
+    color: var(--wr-select-chip-more-color);
   }
 
   &__clear {
@@ -442,17 +471,20 @@
     justify-content: center;
     width: 1.125rem;
     height: 1.125rem;
+    // Out of the line's cross size, as the cascader's × is: the box is taller
+    // than `sm`'s line, and at its touch size taller than every line.
+    margin-block: -1rem;
     margin-inline-end: -0.25rem;
     border-radius: var(--wr-select-clear-radius);
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-select-clear-color);
     cursor: pointer;
     transition:
-      background 0.12s ease,
-      color 0.12s ease;
+      background var(--wr-transition-short),
+      color var(--wr-transition-short);
 
     &:hover {
-      background: color-mix(in srgb, var(--wr-color-on-surface) 6%, transparent);
-      color: var(--wr-color-on-surface);
+      background: var(--wr-select-clear-hover-bg);
+      color: var(--wr-select-clear-hover-color);
     }
   }
 }
@@ -502,8 +534,18 @@
   // `--wr-option-gap` above is the panel's row rhythm, a different axis; without
   // this one, a projected `<wr-icon>` sat flush against the text.
   --wr-option-inline-gap: var(--wr-space-sm);
+  // A `<wr-icon>` in a row, the size the trigger draws the same icon at.
+  --wr-option-icon-size: var(--wr-icon-size-md);
   --wr-option-radius: var(--wr-border-radius-sm);
   --wr-option-font-weight: var(--wr-font-weight-medium);
+  --wr-select-panel-status-color: var(--wr-color-on-surface-muted);
+  --wr-select-panel-select-all-color: var(--wr-color-on-surface);
+  --wr-select-panel-select-all-disabled-color: var(--wr-color-on-surface-muted);
+  --wr-option-color: var(--wr-color-on-surface);
+  --wr-option-hover-bg: var(--wr-color-hover);
+  --wr-option-selected-bg: var(--wr-color-primary-soft);
+  --wr-option-selected-color: var(--wr-color-primary-ink);
+  --wr-option-disabled-color: var(--wr-color-on-surface-muted);
 
   display: flex;
   flex-direction: column;
@@ -527,6 +569,7 @@
     --wr-option-padding-x: var(--wr-space-sm);
     --wr-option-gap: 0.125rem;
     --wr-option-inline-gap: var(--wr-space-xs);
+    --wr-option-icon-size: var(--wr-icon-size-sm);
   }
 
   &--lg {
@@ -536,13 +579,14 @@
     --wr-option-padding-x: var(--wr-space-lg);
     --wr-option-gap: 0.25rem;
     --wr-option-inline-gap: var(--wr-space-md);
+    --wr-option-icon-size: var(--wr-icon-size-lg);
   }
 
   &__loading,
   &__empty,
   &__error {
     padding: var(--wr-select-panel-message-padding);
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-select-panel-status-color);
     font-size: var(--wr-option-font-size);
     text-align: center;
   }
@@ -568,7 +612,7 @@
     padding-inline: calc(var(--wr-option-padding-x) + var(--wr-select-panel-padding));
     background-color: var(--wr-select-panel-bg);
     box-shadow: 0 1px 0 var(--wr-select-panel-border);
-    color: var(--wr-color-on-surface);
+    color: var(--wr-select-panel-select-all-color);
     font-size: var(--wr-option-font-size);
     font-weight: var(--wr-option-font-weight);
     line-height: var(--wr-option-line-height);
@@ -585,17 +629,12 @@
 
     // The keyboard cursor: focus stays in the trigger, so this bar is the only
     // sign of where the arrows are, as it is on a virtual row.
-    &--active::before {
-      content: '';
-      position: absolute;
-      inset-block: 0;
-      inset-inline-start: 0;
-      width: 2px;
-      background: var(--wr-select-panel-select-all-cursor);
+    &--active {
+      @include theme.cursor-bar(var(--wr-select-panel-select-all-cursor));
     }
 
     &--disabled {
-      color: var(--wr-color-on-surface-muted);
+      color: var(--wr-select-panel-select-all-disabled-color);
       cursor: not-allowed;
       opacity: var(--wr-disabled-opacity);
 
@@ -643,12 +682,14 @@
 }
 
 .wr-option {
+  --wr-icon-size: var(--wr-option-icon-size);
+
   display: flex;
   align-items: center;
   gap: var(--wr-option-inline-gap, 0.5rem);
   padding: var(--wr-option-padding-y) var(--wr-option-padding-x);
   border-radius: var(--wr-option-radius);
-  color: var(--wr-color-on-surface);
+  color: var(--wr-option-color);
   font-size: var(--wr-option-font-size);
   line-height: var(--wr-option-line-height);
   cursor: pointer;
@@ -658,7 +699,7 @@
   position: relative;
 
   &:hover {
-    background: var(--wr-color-hover);
+    background: var(--wr-option-hover-bg);
   }
 
   // Keyboard cursor highlight — the list is navigated by
@@ -669,30 +710,23 @@
   // the arrows reached and a row under the mouse were indistinguishable. The
   // bar is the channel; the tint stays as reinforcement.
   &--active {
-    background: var(--wr-color-hover);
+    background: var(--wr-option-hover-bg);
 
-    &::before {
-      content: '';
-      position: absolute;
-      inset-block: 0;
-      inset-inline-start: 0;
-      width: 2px;
-      background: var(--wr-color-primary);
-    }
+    @include theme.cursor-bar;
   }
 
   // After the cursor, so a selected row keeps its own tint (the bar still shows
   // the cursor on it, since it is a pseudo-element and not a background).
   &--selected {
-    background: var(--wr-color-primary-soft);
+    background: var(--wr-option-selected-bg);
     // Text on the intent's own `-soft` tint: `-ink`, by calibration.
     // Bare measured 4.17:1 light / 3.65:1 dark.
-    color: var(--wr-color-primary-ink);
+    color: var(--wr-option-selected-color);
     font-weight: var(--wr-option-font-weight);
   }
 
   &--disabled {
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-option-disabled-color);
     cursor: not-allowed;
     opacity: var(--wr-disabled-opacity);
 
@@ -713,6 +747,52 @@
   // DOM so registration order survives the panel re-open.
   &--hidden {
     display: none;
+  }
+}
+
+// --- Header and footer slots -------------------------------------------------
+// Drawn only around a panel that has a slot: the frame takes over the panel's
+// box (border, radius, shadow), and the panel inside is the scroller alone.
+.wr-select-frame {
+  --wr-select-frame-bg: var(--wr-color-surface);
+  --wr-select-frame-color: var(--wr-color-on-surface);
+  --wr-select-frame-border: var(--wr-border-base);
+  --wr-select-frame-radius: var(--wr-border-radius-base);
+  --wr-select-frame-shadow: var(--wr-shadow-overlay);
+  --wr-select-frame-font-family: var(--wr-font-family-base);
+  --wr-select-frame-font-size: var(--wr-control-font-size-md);
+  --wr-select-frame-slot-padding: var(--wr-space-sm);
+
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  background: var(--wr-select-frame-bg);
+  border: 1px solid var(--wr-select-frame-border);
+  @include theme.smooth-br(var(--wr-select-frame-radius));
+  box-shadow: var(--wr-select-frame-shadow);
+  color: var(--wr-select-frame-color);
+  font-family: var(--wr-select-frame-font-family);
+  font-size: var(--wr-select-frame-font-size);
+
+  > .wr-select-panel {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  &__header,
+  &__footer {
+    flex: none;
+    padding: var(--wr-select-frame-slot-padding);
+  }
+
+  &__header {
+    border-block-end: 1px solid var(--wr-select-frame-border);
+  }
+
+  &__footer {
+    border-block-start: 1px solid var(--wr-select-frame-border);
   }
 }
 
@@ -759,6 +839,7 @@
   --wr-option-group-label-padding: var(--wr-space-sm) var(--wr-space-md) var(--wr-space-xs);
   --wr-option-group-label-font-size: var(--wr-text-xs);
   --wr-option-group-label-font-weight: var(--wr-font-weight-semibold);
+  --wr-option-group-label-color: var(--wr-color-on-surface-muted);
 
   display: flex;
   flex-direction: column;
@@ -774,7 +855,7 @@
 
   &__label {
     padding: var(--wr-option-group-label-padding);
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-option-group-label-color);
     font-size: var(--wr-option-group-label-font-size);
     font-weight: var(--wr-option-group-label-font-weight);
     letter-spacing: 0.04em;
@@ -818,5 +899,12 @@
 
   .wr-select__clear {
     margin-inline-end: 0;
+  }
+
+  // The 2rem × is out of the line's cross size, so it would overhang an `sm`
+  // trigger, and a tap just outside the field would clear it. The block axis is
+  // clipped to the trigger, as the cascader's is; `clip` makes no scroll container.
+  .wr-select__trigger {
+    overflow-y: clip;
   }
 }

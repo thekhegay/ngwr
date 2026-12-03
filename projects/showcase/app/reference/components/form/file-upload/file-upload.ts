@@ -10,13 +10,16 @@ import {
   type WrStoredFile,
 } from 'ngwr/file-upload';
 
+import FileUploadPreview from './file-upload.preview';
+
 import {
   DocApiComponent,
+  type DocApiRow,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
-  type DocApiRow,
 } from '#core/components';
 import { API } from '#core/generated/api';
 
@@ -24,6 +27,8 @@ import { API } from '#core/generated/api';
   selector: 'ngwr-file-upload-page',
   templateUrl: './file-upload.html',
   imports: [
+    FileUploadPreview,
+    DocOverviewComponent,
     WrButton,
     WrFileUpload,
     DocPageComponent,

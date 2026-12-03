@@ -26,6 +26,12 @@
   --wr-tree-match-bg: var(--wr-color-warning-soft);
   --wr-tree-match-color: var(--wr-color-warning-ink);
   --wr-tree-drop-color: var(--wr-color-primary);
+  --wr-tree-sticky-bg: var(--wr-color-surface);
+  --wr-tree-sticky-border: var(--wr-border-base);
+  --wr-tree-row-selected-bg: var(--wr-color-primary-soft);
+  --wr-tree-row-selected-color: var(--wr-color-primary-ink);
+  --wr-tree-toggle-color: var(--wr-color-on-surface-muted);
+  --wr-tree-toggle-hover-color: var(--wr-color-primary);
 }
 
 .wr-tree {
@@ -61,11 +67,23 @@
   --wr-tree-chip-font-size: var(--wr-text-sm);
   --wr-tree-chip-line-height: var(--wr-leading-snug);
   --wr-tree-clear-radius: var(--wr-border-radius-pill);
+  --wr-tree-color: var(--wr-color-on-surface);
+  --wr-tree-trigger-border-focus: var(--wr-color-primary);
+  --wr-tree-placeholder: var(--wr-color-placeholder);
+  --wr-tree-chevron-color: var(--wr-color-on-surface-muted);
+  --wr-tree-clear-color: var(--wr-color-on-surface-muted);
+  --wr-tree-clear-hover-bg: color-mix(in srgb, var(--wr-color-on-surface) 6%, transparent);
+  --wr-tree-clear-hover-color: var(--wr-color-on-surface);
+  --wr-tree-chip-bg: var(--wr-color-primary-soft);
+  --wr-tree-chip-color: var(--wr-color-primary-ink);
+  --wr-tree-chip-remove-hover-bg: var(--wr-color-primary-active);
+  --wr-tree-chip-more-bg: color-mix(in srgb, var(--wr-color-on-surface) 8%, transparent);
+  --wr-tree-chip-more-color: color-mix(in srgb, var(--wr-color-on-surface) 70%, transparent);
 
   display: block;
   font-family: var(--wr-tree-font-family);
   font-size: var(--wr-tree-font-size);
-  color: var(--wr-color-on-surface);
+  color: var(--wr-tree-color);
 
   &__list {
     list-style: none;
@@ -99,10 +117,10 @@
     // `selectionMode="multiple"` any number of rows were marked by a 1.17:1
     // wash and nothing else. The weight is what a reader without hue has.
     &--selected {
-      background: var(--wr-color-primary-soft);
+      background: var(--wr-tree-row-selected-bg);
       font-weight: var(--wr-tree-row-selected-font-weight);
       // Text on the `-soft` tint: `-ink`. Bare measured 4.19:1 light / 3.63:1 dark.
-      color: var(--wr-color-primary-ink);
+      color: var(--wr-tree-row-selected-color);
     }
 
     // Cascade: the box says it, so a checked row keeps its plain face. `:where`
@@ -163,17 +181,9 @@
     // another row. The bar is what separates them, and it is a shape rather
     // than a colour so a selected row (also a tint) stays distinct too.
     &--active {
-      background: var(--wr-color-hover);
+      background: var(--wr-tree-row-hover-bg);
 
-      &::before {
-        content: '';
-        position: absolute;
-        inset-block: 0;
-        inset-inline-start: 0;
-        width: 2px;
-        border-radius: inherit;
-        background: var(--wr-color-primary);
-      }
+      @include theme.cursor-bar;
     }
   }
 
@@ -201,7 +211,7 @@
     }
 
     &--active {
-      background: var(--wr-color-hover);
+      background: var(--wr-tree-row-hover-bg);
     }
   }
 
@@ -254,6 +264,68 @@
     }
   }
 
+  // `stickyParents`: the pinned copies. The anchor is a zero-height sticky item,
+  // so the stack rides the top of the scroll area and adds no scroll extent.
+  &__sticky {
+    position: sticky;
+    // A sticky box stops at the scroller's padding edge: step back over it.
+    inset-block-start: calc(-1 * var(--wr-tree-list-padding-y));
+    z-index: 1;
+    height: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  // Opaque, and clipped: a row being pushed out slides under the one above it.
+  &__sticky-stack {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    box-sizing: content-box;
+    overflow: hidden;
+    background: var(--wr-tree-sticky-bg);
+    border-block-end: 1px solid var(--wr-tree-sticky-border);
+  }
+
+  // The real row's box, square like the select's pinned select-all: a rounded
+  // tint sat badly on the stack's straight bottom line. The tints are layered
+  // over the surface as an image, so a translucent one cannot let the rows
+  // beneath show through.
+  &__sticky-row {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: var(--wr-tree-row-gap);
+    padding: var(--wr-tree-row-padding-y) var(--wr-tree-row-padding-x);
+    padding-inline-start: calc(0.5rem + var(--wr-tree-depth, 0) * var(--wr-tree-indent));
+    background-color: var(--wr-tree-sticky-bg);
+    cursor: pointer;
+    user-select: none;
+
+    &--selected {
+      background-image: linear-gradient(var(--wr-tree-row-selected-bg), var(--wr-tree-row-selected-bg));
+      font-weight: var(--wr-tree-row-selected-font-weight);
+      color: var(--wr-tree-row-selected-color);
+    }
+
+    &:hover {
+      background-image: linear-gradient(var(--wr-tree-row-hover-bg), var(--wr-tree-row-hover-bg));
+    }
+
+    &--disabled {
+      // Mixed toward the surface, not `opacity`: the copy has to stay opaque.
+      color: color-mix(in srgb, currentColor calc(var(--wr-disabled-opacity) * 100%), var(--wr-tree-sticky-bg));
+    }
+  }
+
+  &__sticky-row &__toggle {
+    transform: rotate(90deg);
+  }
+
   // Height-only reserved rows contribute nothing but scroll extent.
   &__spacer {
     list-style: none;
@@ -271,17 +343,23 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-tree-toggle-color);
     cursor: pointer;
     border-radius: var(--wr-tree-toggle-radius);
     transition: transform var(--wr-transition-base);
 
     &:hover:not(:disabled) {
-      color: var(--wr-color-primary);
+      color: var(--wr-tree-toggle-hover-color);
     }
 
     &--leaf {
       visibility: hidden;
+    }
+
+    // Sized in rem, not the shared 1em: a button does not inherit the row's font size.
+    .wr-icon__svg {
+      inline-size: 1rem;
+      block-size: 1rem;
     }
   }
 
@@ -289,7 +367,7 @@
     transform: rotate(90deg);
   }
 
-  // The indent is logical and mirrors on its own, but the triangle is drawn
+  // The indent is logical and mirrors on its own, but the chevron is drawn
   // pointing physically right — so under `dir="rtl"` a collapsed node aims back
   // at its parent instead of at the children it would reveal. `tree.ts` already
   // swaps ArrowLeft / ArrowRight for the same reason; this is the picture of that
@@ -413,7 +491,7 @@
     background: var(--wr-tree-trigger-bg);
     color: var(--wr-tree-trigger-color);
     border: 1px solid var(--wr-tree-trigger-border);
-    border-radius: var(--wr-tree-trigger-radius);
+    @include theme.smooth-br(var(--wr-tree-trigger-radius));
     // Density-multiplied like select / input / textarea / button. The comment
     // above promises this trigger "lines up with select / input / button", and
     // that only holds at `md` without the multiplier: at `touch` the others
@@ -428,7 +506,7 @@
     transition: border-color var(--wr-transition-base);
 
     &:focus-visible {
-      border-color: var(--wr-color-primary);
+      border-color: var(--wr-tree-trigger-border-focus);
       @include theme.focus-ring;
     }
 
@@ -438,8 +516,8 @@
   }
 
   &--open &__trigger {
-    border-color: var(--wr-color-primary);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--wr-color-primary) 15%, transparent);
+    border-color: var(--wr-tree-trigger-border-focus);
+    box-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-focus-field-halo);
   }
 
   &__value,
@@ -451,12 +529,12 @@
   }
 
   &__placeholder {
-    color: var(--wr-color-placeholder);
+    color: var(--wr-tree-placeholder);
   }
 
   &__chevron {
     flex: 0 0 auto;
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-tree-chevron-color);
     transition: transform var(--wr-transition-base);
   }
 
@@ -471,15 +549,15 @@
     width: 1.125rem;
     height: 1.125rem;
     border-radius: var(--wr-tree-clear-radius);
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-tree-clear-color);
     cursor: pointer;
     transition:
-      background 0.12s ease,
-      color 0.12s ease;
+      background var(--wr-transition-short),
+      color var(--wr-transition-short);
 
     &:hover {
-      background: color-mix(in srgb, var(--wr-color-on-surface) 6%, transparent);
-      color: var(--wr-color-on-surface);
+      background: var(--wr-tree-clear-hover-bg);
+      color: var(--wr-tree-clear-hover-color);
     }
   }
 
@@ -518,9 +596,9 @@
     // trigger's own corner instead of deciding one for itself — and an override
     // of `--wr-tree-trigger-radius` carries the chips with it.
     border-radius: var(--wr-tree-trigger-radius);
-    background: var(--wr-color-primary-soft);
+    background: var(--wr-tree-chip-bg);
     // The chip wraps a label, so this paints text on the chip's own tint.
-    color: var(--wr-color-primary-ink);
+    color: var(--wr-tree-chip-color);
     font-size: var(--wr-tree-chip-font-size);
     line-height: var(--wr-tree-chip-line-height);
     user-select: none;
@@ -545,16 +623,16 @@
     // whole declaration.
     border-radius: max(0px, calc(var(--wr-tree-trigger-radius) - 2px));
     cursor: pointer;
-    transition: background 0.12s ease;
+    transition: background var(--wr-transition-short);
 
     &:hover {
-      background: var(--wr-color-primary-active);
+      background: var(--wr-tree-chip-remove-hover-bg);
     }
   }
 
   &__chip--more {
-    background: color-mix(in srgb, var(--wr-color-on-surface) 8%, transparent);
-    color: color-mix(in srgb, var(--wr-color-on-surface) 70%, transparent);
+    background: var(--wr-tree-chip-more-bg);
+    color: var(--wr-tree-chip-more-color);
   }
 }
 
@@ -567,12 +645,14 @@
 .wr-tree-panel {
   --wr-tree-panel-border: var(--wr-border-base);
   --wr-tree-panel-radius: var(--wr-border-radius-base);
+  --wr-tree-panel-shadow: var(--wr-shadow-overlay);
   --wr-tree-panel-padding: var(--wr-space-sm);
+  --wr-tree-panel-bg: var(--wr-color-surface);
 
-  background: var(--wr-color-surface);
+  background: var(--wr-tree-panel-bg);
   border: 1px solid var(--wr-tree-panel-border);
   border-radius: var(--wr-tree-panel-radius);
-  box-shadow: var(--wr-shadow-overlay);
+  box-shadow: var(--wr-tree-panel-shadow);
   padding: var(--wr-tree-panel-padding);
   max-height: var(--wr-tree-panel-max-height, 18rem);
   overflow-y: auto;
@@ -589,7 +669,8 @@
 // both the row and its toggle are comfortable tap targets. Fine pointers keep
 // the compact desktop rows above.
 @media (pointer: coarse) {
-  .wr-tree__row {
+  .wr-tree__row,
+  .wr-tree__sticky-row {
     --wr-tree-row-padding-y: var(--wr-space-sm);
   }
 

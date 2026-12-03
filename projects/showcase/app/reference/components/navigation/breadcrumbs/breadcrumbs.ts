@@ -4,11 +4,14 @@ import { Folder, Home as HomeIcon } from 'lucide';
 import { WrBreadcrumbs, WrBreadcrumbsItem } from 'ngwr/breadcrumbs';
 import { wrLucideIcons, provideWrIcons } from 'ngwr/icon';
 
+import BreadcrumbsPreview from './breadcrumbs.preview';
+
 import {
-  type DocApiRow,
-  type DocControl,
   DocApiComponent,
+  type DocApiRow,
   DocCodeComponent,
+  type DocControl,
+  DocOverviewComponent,
   DocPageComponent,
   DocPlaygroundComponent,
   DocSectionComponent,
@@ -19,6 +22,8 @@ import {
   selector: 'ngwr-breadcrumbs-page',
   templateUrl: './breadcrumbs.html',
   imports: [
+    BreadcrumbsPreview,
+    DocOverviewComponent,
     WrBreadcrumbs,
     WrBreadcrumbsItem,
     DocPageComponent,

@@ -81,7 +81,7 @@ export class Welcome {
     virtual: `<wr-table
   virtualScroll
   [viewportHeight]="400"
-  [rowHeight]="40"
+  [rowHeight]="45"
   [columns]="cols"
   [items]="rows"
 />`,

@@ -5,8 +5,20 @@
  * found in the LICENSE file at https://github.com/thekhegay/ngwr/blob/main/LICENSE
  */
 
-import { Component, ElementRef, ViewEncapsulation, computed, inject, input, output, signal } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  ElementRef,
+  ViewEncapsulation,
+  afterNextRender,
+  computed,
+  inject,
+  input,
+  output,
+  signal,
+} from '@angular/core';
 
+import { WrSpinner } from 'ngwr/spinner';
 import { wrToClassList, wrCheckStyles, type WrClassInput } from 'ngwr/utils';
 
 import type { WrToastConfig, WrToastType } from './types';
@@ -21,6 +33,7 @@ import type { WrToastConfig, WrToastType } from './types';
   selector: 'wr-toast',
   templateUrl: './toast-item.html',
   encapsulation: ViewEncapsulation.None,
+  imports: [WrSpinner],
   host: {
     // See `WrAlert`: a static `title=` feeds the input AND lands on the host.
     '[attr.title]': 'null',
@@ -36,8 +49,6 @@ import type { WrToastConfig, WrToastType } from './types';
     '(mouseleave)': 'onPointer(false)',
     '(focusin)': 'onFocusIn()',
     '(focusout)': 'onFocusOut($event)',
-    '(touchstart)': 'onSwipeStart($event)',
-    '(touchmove)': 'onSwipeMove($event)',
     '(touchend)': 'onSwipeEnd()',
     '(touchcancel)': 'onSwipeEnd()',
   },
@@ -45,6 +56,18 @@ import type { WrToastConfig, WrToastType } from './types';
 export class WrToastItem {
   constructor() {
     if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('toast');
+    const destroyRef = inject(DestroyRef);
+    // Passive, so the browser never waits on the handlers to scroll: neither calls `preventDefault`.
+    afterNextRender(() => {
+      const el = this.elRef.nativeElement;
+      const stop = new AbortController();
+      el.addEventListener('touchstart', event => this.onSwipeStart(event), { passive: true, signal: stop.signal });
+      el.addEventListener('touchmove', event => this.onSwipeMove(event), { passive: true, signal: stop.signal });
+      destroyRef.onDestroy(() => stop.abort());
+    });
+    destroyRef.onDestroy(() => {
+      if (this.copyResetTimer) clearTimeout(this.copyResetTimer);
+    });
   }
 
   readonly type = input<WrToastType>('info');
@@ -59,6 +82,8 @@ export class WrToastItem {
   readonly extraClass = input<WrClassInput>(null);
   /** Auto-dismiss duration in ms — used to scale the progress bar. `0` hides it. */
   readonly duration = input<number>(0);
+  /** Goes up with every update, which starts the countdown and so the progress bar again. */
+  readonly revision = input<number>(0);
   /**
    * Already resolved by the host — strings, not the config's nullable shape.
    * The item renders them and never reaches for the catalog itself.

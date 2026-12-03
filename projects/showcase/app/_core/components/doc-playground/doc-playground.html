@@ -21,7 +21,9 @@
     }
   </div>
   @if (hasCode()) {
-    <ngwr-doc-code class="code" [code]="code()" [language]="language()" [files]="resolvedFiles()" />
+    <ngwr-doc-code-fold>
+      <ngwr-doc-code class="code" [code]="code()" [language]="language()" [files]="resolvedFiles()" />
+    </ngwr-doc-code-fold>
   }
 </div>
 

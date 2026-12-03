@@ -13,7 +13,9 @@ because it is guidance rather than a plan.
 - `wr-list`'s interactive row keeps `role="listitem"`: inside a
   `<ul role="list">` a `button` or `option` child role breaks the structure
   the container promises. Project a real button into `[wrListItemTrailing]`
-  when the action itself must be announced.
+  when the action itself must be announced. `selection` on `wr-list` keeps
+  that rule by switching the whole container: a `role="listbox"` of
+  `role="option"` rows, never an option inside a `list`.
 - `wr-stepper`'s `linear` REFUSES rather than greys — the disabled header is
   the hint, `onHeaderClick` is the rule. (A real `.click()` on a
   `<button disabled>` is swallowed by the DOM, so dispatch the event
@@ -76,6 +78,20 @@ because it is guidance rather than a plan.
   `tabindex="-1"` with `outline: none` on `:focus`. The library's own
   `cdkFocusInitial` (confirm, alert) follows the option and is only emitted
   under `'first-tabbable'`; the consumer's own always wins.
+- While a modal is open every other child of `<body>` is `inert`: the dialog,
+  a drawer with its backdrop and the lightbox viewer, all through
+  `WrScrollBlock`, which counts holders and releases with the last one.
+  It is what `aria-modal="true"` promises. Left alone: the overlay containers
+  (global toasts and other overlays live there), an element holding one, live
+  regions, and anything that was inert already, which stays inert after. A
+  `<wr-toast-outlet>` in the page is behind the modal and goes inert with it. A
+  drawer without a backdrop and the tour card make nothing inert: the page
+  beside them is the point. Neither does `wr-command-palette`, which renders
+  inside the page (`strategy(false)`): an inert page would take it along.
+  Opened over a modal, it moves its root into the overlay container for as
+  long as it is open, because the top layer does not lift inherited inertness.
+  A child appended to `<body>` while a modal is open goes inert too, under the
+  same exclusions.
 - Components do not move focus on open unless asked; keyboard navigation
   inside composites does (since 16.5). An overlay that is a dialog (a
   popconfirm, a tour card, the lightbox viewer, a window) focuses its PANEL,
@@ -252,6 +268,13 @@ because it is guidance rather than a plan.
   sent to a name with no outlet in the page is kept, capped the same way, and
   its countdown starts when the outlet mounts; `dismissAll()` with no name is
   the global stack only, because the global "Close all" button calls it.
+- A `loading` toast ignores `duration` and stays until `update()` gives it
+  another type; the duration then applies to that type. Every `update()` starts
+  the countdown again, a message-only one included, so the new text gets its
+  full time. `WrToast.promise()` returns the promise it was given, not a chain,
+  and a toast dismissed while pending shows no outcome: an update to a toast
+  that is gone is a no-op, never a new toast. A `success` or `error` function
+  that throws dismisses the loading toast and the error goes to `ErrorHandler`.
 - `wr-graph` prerenders EMPTY, pending, with an asynchronous `WrGraphLayout`:
   the server never waits for the Promise (no `PendingTasks`), because a layout
   in a worker cannot run there and one that never settles would hang the
@@ -299,3 +322,4 @@ because it is guidance rather than a plan.
   strength, so its ring is too.
 - `wr-table` selection survives a `search`: rows the search hides stay selected, and the bar's count, its `$implicit` and `toCsv({ selectedOnly })` all use the whole selection, never only the visible part.
 - `wr-table` rows tint on hover only when they lead somewhere: a row with a `rowLink`, or every row while `rowClick` is bound. A plain table has no row hover, and `--wr-table-row-hover` only colours those two.
+- `wr-select` closes on Tab from its open trigger, except when a `wrSelectHeader` or `wrSelectFooter` holds a control: then Tab moves into it, since nothing else reaches it from the keyboard. Shift+Tab off the first control returns to the trigger, Tab off the last closes the panel and returns there too. Under `freeText` Tab still closes, because leaving the field commits the query. The slots render in a `.wr-select-frame` beside the listbox, never in it, and only when one is projected.

@@ -201,7 +201,9 @@ one component folder. Reach for them instead of hand-rolling:
   one instant. It must stay free of the adapter and of DI.
   **Day strings** (16.7): `wrToDay`, `wrToday` and `wrFromDay` are plain
   functions too, for a `YYYY-MM-DD` value: the browser-local day, never the UTC
-  one. `wrFromDay` is strict where `wrParseDate` is lenient: that exact form
+  one, unless a `timeZone` is passed (17.0): the same resolver as `withDates`,
+  so an unknown zone reads in the browser's. `wrAddDays` and `wrAddMonths` work
+  on the string through UTC fields, so no zone or DST reaches them. `wrFromDay` is strict where `wrParseDate` is lenient: that exact form
   and a day the calendar has, else `null`. It reads through `wrToLocalDate`
   and checks the result by writing it back, since an engine may carry
   `2026-02-30` over into March. `valueFormat="day"` on `wr-date-picker` holds
@@ -375,7 +377,15 @@ one component folder. Reach for them instead of hand-rolling:
   `[wrTableSelectionBar]` template draws a bar over the header while rows are
   selected: it sits in a box of no height in front of the scroll area, so it
   needs no sticky rule in any mode, leaves the select-all cell uncovered and
-  makes the header cells under it `inert`. `stateChange` reports reader actions
+  makes the header cells under it `inert`. A column's `group` adds a row above
+  the titles (`headGroups`, `.wr-table__head-groups`): a `<th scope="colgroup">`
+  per run of neighbours sharing a group and a pinned side, a blank `<td>` over
+  the rest, and a `<colgroup>` per cell of that row, which is what bounds a
+  `colgroup` header to its own columns (ungrouped, the table keeps its one
+  `<colgroup>`). The title row stays the one `#thCell` list every measurement and
+  the drop list read, so its cells never take a `rowspan`; under a sticky
+  header it sticks at `--wr-table-head-group-height`, the group row's measured
+  height. `stateChange` reports reader actions
   only and is emitted from an effect, which is what folds an action that writes
   two parts into one event; `[state]` restores by object identity. A
   `[wrTableEditCell]` template makes its column editable and the table a `grid`
@@ -481,10 +491,10 @@ one component folder. Reach for them instead of hand-rolling:
 **Responsive / touch.** Adaptive components take a `responsive` opt-in modifier
 (container-query reflow). Touch ergonomics use the `touch-target` SCSS mixin
 (≥44px hit area gated `@media (pointer: coarse)`); the `touch` density preset
-enlarges the controls that read the multipliers — **ten stylesheets**, not every
+enlarges the controls that read the multipliers — **thirteen stylesheets**, not every
 control: `button`, `input`, `textarea`, `select`, `list`, `table`, `badge/_tag`,
 `editor` (its text padding and its tools), plus `cascader` and `tree`, which only joined when a sweep found their triggers
-frozen at the `md` height in every tier. A component with fixed geometry does not
+frozen at the `md` height in every tier, and `segmented`, `tabs` and `pagination`, which stood taller than the fields beside them. A component with fixed geometry does not
 move. `--wr-density-text` is published for consumers with **no `var()` reader
 anywhere in the library**; `--wr-density-gap` is published for them too, and its
 only readers inside the library are the gaps a layout component puts between the

@@ -1,13 +1,14 @@
 <ngwr-doc-page
   title="Date Picker"
-  updated="16.7.0"
+  updated="17.0.0"
   description="A text field with a popup for picking a date, a time, both, or a week, month, quarter or year."
   [keywords]="['date', 'time', 'datetime', 'month', 'quarter', 'year', 'week', 'period', 'picker', 'wr-date-picker']"
   [labels]="['Signal Forms', 'CDK Overlay']"
 >
+  <ngwr-doc-overview><ngwr-date-picker-preview /></ngwr-doc-overview>
+
   <ngwr-doc-section title="Basic" description="Bind `[(value)]`. The default format follows the locale.">
-    <ngwr-doc-code [code]="snippets.basic" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.basic">
       <wr-date-picker [(value)]="basic" placeholder="Pick a date" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -16,9 +17,17 @@
     title="Custom format"
     description="`format` takes these tokens: `yyyy yy MMMM MMM MM M dd d HH H hh h mm ss a`."
   >
-    <ngwr-doc-code [code]="snippets.format" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.format">
       <wr-date-picker [(value)]="formatted" format="dd.MM.yyyy" placeholder="dd.MM.yyyy" />
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Today button"
+    description="`showToday` adds a Today button to the panel. It commits today and closes, and is disabled when `min`, `max` or `dateFilter` rule today out. Date mode only, not the range picker."
+  >
+    <ngwr-doc-snippet [code]="snippets.today">
+      <wr-date-picker showToday [(value)]="todayPick" placeholder="Pick a date" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
 
@@ -26,8 +35,7 @@
     title="Bounds + filter"
     description="`min` and `max` are inclusive and `dateFilter` turns single dates off, for typed dates too."
   >
-    <ngwr-doc-code [code]="snippets.bounds" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.bounds">
       <wr-date-picker [(value)]="bounded" [min]="today" [max]="firstOfNextMonth" [dateFilter]="isWeekday" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -36,9 +44,12 @@
     title="Day strings"
     description='`valueFormat="day"` holds the value as a `YYYY-MM-DD` string, the local day, so a form posts what the picker holds. `min` and `max` take such a string too. In code the same conversion is `wrToDay` and `wrFromDay`, see [wrDate](/reference/pipes/wr-date). New in v16.7.'
   >
-    <ngwr-doc-code [code]="snippets.dayTs" language="angular-ts" />
-    <ngwr-doc-code [code]="snippets.day" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'TS', language: 'angular-ts', code: snippets.dayTs },
+        { label: 'HTML', language: 'angular-html', code: snippets.day },
+      ]"
+    >
       <div style="display: flex; flex-direction: column; gap: 0.5rem">
         <wr-date-picker valueFormat="day" [(value)]="day" min="2026-01-01" max="2026-12-31" placeholder="Pick a day" />
         <span style="color: var(--wr-color-on-surface-muted); font-size: 0.875rem">
@@ -60,8 +71,7 @@
     title="Refused input"
     description="Unreadable text leaves the value unchanged and shows as invalid on Enter or blur; try `07.09.1994`."
   >
-    <ngwr-doc-code [code]="snippets.refused" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.refused">
       <div style="display: flex; flex-direction: column; gap: 0.5rem">
         <wr-date-picker
           #refusing
@@ -90,8 +100,7 @@
     title="Time mode"
     description='`mode="time"` shows a time stepper instead of the calendar. The date part of the value is kept.'
   >
-    <ngwr-doc-code [code]="snippets.time" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.time">
       <wr-date-picker mode="time" [(value)]="time" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -100,8 +109,7 @@
     title="Time — 24-hour"
     description='`timeFormat="24h"` forces the 24-hour clock, in the panel and in the field.'
   >
-    <ngwr-doc-code [code]="snippets.time24" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.time24">
       <wr-date-picker mode="time" timeFormat="24h" [(value)]="time24" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -110,8 +118,7 @@
     title="Time — seconds + step"
     description="`showSeconds` adds seconds to the panel and the field. `step` applies to minutes and seconds."
   >
-    <ngwr-doc-code [code]="snippets.timeSeconds" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.timeSeconds">
       <wr-date-picker mode="time" timeFormat="24h" [showSeconds]="true" [step]="5" [(value)]="timeSeconds" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -120,15 +127,13 @@
     title="Date + Time mode"
     description='`mode="datetime"` adds the time stepper under the calendar. Picking a date keeps the popup open. A value with a time is shown in the [display time zone](/docs/configuration); `mode="date"` holds a day and does not shift.'
   >
-    <ngwr-doc-code [code]="snippets.datetime" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.datetime">
       <wr-date-picker mode="datetime" [(value)]="datetime" placeholder="Pick date & time" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
 
   <ngwr-doc-section title="Date + Time — custom format, seconds, step">
-    <ngwr-doc-code [code]="snippets.datetimeSeconds" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.datetimeSeconds">
       <wr-date-picker
         mode="datetime"
         format="dd.MM.yyyy HH:mm:ss"
@@ -144,8 +149,7 @@
     title="Periods"
     description="Four modes pick a period instead of a day. The value is the period's first day, and the field shows the period and reads it back, so it can be typed."
   >
-    <ngwr-doc-code [code]="snippets.periods" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.periods">
       <div style="display: flex; flex-direction: column; gap: 0.5rem">
         <wr-date-picker mode="month" [(value)]="month" placeholder="Month" />
         <wr-date-picker mode="quarter" [(value)]="quarter" placeholder="Quarter" />
@@ -220,9 +224,12 @@
     title="Date range"
     description="`<wr-date-range-picker>` binds a `[start, end]` pair. Picking the second date closes the popup."
   >
-    <ngwr-doc-code [code]="snippets.range" language="angular-ts" />
-    <ngwr-doc-code [code]="snippets.rangeTemplate" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'TS', language: 'angular-ts', code: snippets.range },
+        { label: 'HTML', language: 'angular-html', code: snippets.rangeTemplate },
+      ]"
+    >
       <div style="display: flex; flex-direction: column; gap: 0.5rem">
         <wr-date-range-picker [(value)]="period" startPlaceholder="From" endPlaceholder="To" />
         <span style="color: var(--wr-color-on-surface-muted); font-size: 0.875rem">
@@ -236,8 +243,7 @@
     title="Date range + time"
     description='`mode="datetime"` adds a time stepper for each end. Picking dates keeps the popup open.'
   >
-    <ngwr-doc-code [code]="snippets.rangeDateTime" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.rangeDateTime">
       <div style="display: flex; flex-direction: column; gap: 0.5rem">
         <wr-date-range-picker
           mode="datetime"
@@ -258,8 +264,7 @@
     title="Range of periods"
     description='`mode="month"`, `"quarter"` or `"year"` on the range picker picks two periods. The range runs from the first day of the start period to the last day of the end period.'
   >
-    <ngwr-doc-code [code]="snippets.rangePeriods" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.rangePeriods">
       <div style="display: flex; flex-direction: column; gap: 0.5rem">
         <wr-date-range-picker mode="month" [(value)]="months" startPlaceholder="From month" endPlaceholder="To month" />
         <span style="color: var(--wr-color-on-surface-muted); font-size: 0.875rem">
@@ -283,9 +288,12 @@
     title="Presets"
     description="`[presets]` adds one-click ranges beside the calendar. A click commits the range and closes the popup. The labels are yours."
   >
-    <ngwr-doc-code [code]="snippets.presets" language="angular-ts" />
-    <ngwr-doc-code [code]="snippets.presetsTemplate" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'TS', language: 'angular-ts', code: snippets.presets },
+        { label: 'HTML', language: 'angular-html', code: snippets.presetsTemplate },
+      ]"
+    >
       <div style="display: flex; flex-direction: column; gap: 0.5rem">
         <wr-date-range-picker
           presetsLabel="Quick ranges"
@@ -349,15 +357,14 @@
     title="Sizes"
     description="`sm`, `md` (default) or `lg`, on both pickers. The popup keeps its size."
   >
-    <ngwr-doc-code [code]="snippets.sizes" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.sizes">
       <div style="display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap">
         @for (s of sizes; track s) {
           <wr-date-picker [size]="s" [(value)]="sized" [placeholder]="s" />
         }
       </div>
     </ngwr-doc-snippet>
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet>
       <div style="display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap">
         @for (s of sizes; track s) {
           <wr-date-range-picker [size]="s" [(value)]="sizedPeriod" startPlaceholder="From" endPlaceholder="To" />
@@ -367,8 +374,7 @@
   </ngwr-doc-section>
 
   <ngwr-doc-section title="Rounded" description="`rounded` gives the field pill corners, on both pickers.">
-    <ngwr-doc-code [code]="snippets.rounded" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.rounded">
       <div style="display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap">
         <wr-date-picker rounded [(value)]="roundedDate" placeholder="Pick a date" />
         <wr-date-range-picker rounded [(value)]="roundedPeriod" startPlaceholder="From" endPlaceholder="To" />
@@ -380,8 +386,7 @@
     title="Block"
     description="`block` fills the parent's width, on both pickers. Inside a `<wr-form-field>` it fills the field without it. The panel keeps its size."
   >
-    <ngwr-doc-code [code]="snippets.block" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.block">
       <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; width: 100%">
         <wr-date-picker block [(value)]="blockDate" placeholder="Pick a date" />
         <wr-date-range-picker block [(value)]="blockPeriod" startPlaceholder="From" endPlaceholder="To" />
@@ -393,8 +398,7 @@
     title="Clearable"
     description="`clearable` adds a clear button once there is a value. From the keyboard, empty the field."
   >
-    <ngwr-doc-code [code]="snippets.clearable" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.clearable">
       <div style="display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap">
         <wr-date-picker clearable [(value)]="clearableDate" placeholder="Pick a date" />
         <wr-date-range-picker clearable [(value)]="clearablePeriod" startPlaceholder="From" endPlaceholder="To" />
@@ -456,9 +460,12 @@
     title="Use it in a form"
     description="Bind `[formField]`, `formControlName` or `[(ngModel)]`; see [Forms](/guides/forms)."
   >
-    <ngwr-doc-code [code]="snippets.forms" language="angular-html" />
-    <ngwr-doc-code [code]="snippets.formsTs" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.forms },
+        { label: 'TS', language: 'angular-ts', code: snippets.formsTs },
+      ]"
+    >
       <form
         [formGroup]="reactiveForm"
         (ngSubmit)="submitReactive()"

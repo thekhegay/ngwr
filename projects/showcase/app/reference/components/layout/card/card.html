@@ -1,14 +1,17 @@
 <ngwr-doc-page
   title="Card"
+  updated="17.0.0"
   description="A surface that groups related content."
   [keywords]="['card', 'panel', 'surface', 'wr-card']"
   [labels]="['Component']"
 >
+  <ngwr-doc-overview><ngwr-card-preview /></ngwr-doc-overview>
+
   <ngwr-doc-section title="Basic usage" description="`<wr-card-header>` and `<wr-card-footer>` are optional.">
     <ngwr-doc-snippet [code]="snippets.basic">
       <wr-card style="max-width: 22rem">
         <wr-card-header>
-          <h3 style="margin: 0; font-size: 1rem">Settings</h3>
+          <h3 style="margin: 0; font-size: inherit; font-weight: inherit">Settings</h3>
         </wr-card-header>
         <p style="margin: 0">Manage account preferences and notification rules.</p>
         <wr-card-footer>

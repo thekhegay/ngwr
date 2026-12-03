@@ -5,6 +5,8 @@
   [keywords]="['command palette', 'cmd-k', 'spotlight', 'wr-command-palette']"
   [labels]="['Component']"
 >
+  <ngwr-doc-overview><ngwr-command-palette-preview /></ngwr-doc-overview>
+
   <ngwr-doc-section
     title="Basic usage"
     description="Add one palette to your app shell; `mod+k` opens it. `(picked)` fires after the item's own `action()`."
@@ -16,7 +18,7 @@
     title="Live demo"
     description="Press ⌘⇧K / Ctrl+Shift+K: the site header owns ⌘K, and when two palettes share a hotkey the first one wins."
   >
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet>
       <div style="display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-start">
         <button wr-btn type="button" color="primary" (click)="open.set(true)">Open palette</button>
         <p style="margin: 0; color: var(--wr-color-on-surface-muted); font-size: 0.875rem">

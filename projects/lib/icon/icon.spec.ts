@@ -84,6 +84,47 @@ describe('WrIcon and its registry', () => {
     expect(svgOf(fixture)!.innerHTML).toContain('M2 2l12 12');
   });
 
+  it('finds an icon pushed into the registered array after the first render', () => {
+    const icons = [wrSvgIcon('check', CHECK)];
+    render([provideWrIcons(icons)]);
+    icons.push(wrSvgIcon('cross', CROSS));
+
+    const later = TestBed.createComponent(Host);
+    later.componentInstance.name.set('cross');
+    later.detectChanges();
+
+    expect(svgOf(later)!.querySelector('path')!.getAttribute('d')).toBe('M2 2l12 12M14 2L2 14');
+    expect(errors).toEqual([]);
+  });
+
+  it('follows an entry replaced in place in the registered array', () => {
+    const icons = [wrSvgIcon('check', CHECK)];
+    render([provideWrIcons(icons)]);
+    icons[0] = wrSvgIcon('cross', CROSS);
+
+    const crossed = TestBed.createComponent(Host);
+    crossed.componentInstance.name.set('cross');
+    crossed.detectChanges();
+    expect(svgOf(crossed)!.querySelector('path')!.getAttribute('d')).toBe('M2 2l12 12M14 2L2 14');
+
+    const gone = TestBed.createComponent(Host);
+    gone.detectChanges();
+    expect(svgOf(gone)).toBeNull();
+    expect(errors.some(message => message.includes('No icon named "check"'))).toBe(true);
+  });
+
+  it('follows an entry renamed in place', () => {
+    const icons = [wrSvgIcon('check', CHECK)];
+    render([provideWrIcons(icons)]);
+    (icons[0] as { name: string }).name = 'cross';
+
+    const later = TestBed.createComponent(Host);
+    later.componentInstance.name.set('cross');
+    later.detectChanges();
+
+    expect(svgOf(later)!.querySelector('path')!.getAttribute('d')).toBe('M2 8l4 4 8-8');
+  });
+
   describe('an unknown name', () => {
     it('reports the problem without throwing, and renders nothing', () => {
       const fixture = render([provideWrIcons([wrSvgIcon('cross', CROSS)])]);
@@ -202,5 +243,38 @@ describe('WrIcon and its registry', () => {
 
       expect(svgOf(fixture)!.querySelector('circle')).not.toBeNull();
     });
+  });
+});
+
+describe('WrIcon sanitising cost', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+    TestBed.resetTestingModule();
+  });
+
+  @Component({
+    imports: [WrIcon],
+    template: `
+      <wr-icon name="check" />
+      <wr-icon name="check" />
+      <wr-icon name="check" />
+    `,
+  })
+  class Three {}
+
+  it('parses an icon once however many instances render it, and gives each its own tree', () => {
+    const parse = vi.spyOn(DOMParser.prototype, 'parseFromString');
+    TestBed.configureTestingModule({ providers: [provideWrIcons([wrSvgIcon('check', CHECK)])] });
+    const fixture = TestBed.createComponent(Three);
+    fixture.detectChanges();
+
+    const svgs = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('svg'));
+    expect(svgs).toHaveLength(3);
+    expect(parse).toHaveBeenCalledTimes(1);
+    expect(new Set(svgs).size).toBe(3);
+    expect(svgs.every(svg => svg.getAttribute('aria-hidden') === 'true')).toBe(true);
+
+    svgs[0].setAttribute('data-touched', '');
+    expect(svgs[1].hasAttribute('data-touched')).toBe(false);
   });
 });

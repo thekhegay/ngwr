@@ -6,7 +6,6 @@ import { WrHaptics, WrPlatform } from 'ngwr/platform';
 import {
   DocApiComponent,
   type DocApiRow,
-  DocCodeComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSeeAlsoComponent,
@@ -17,15 +16,7 @@ import {
 @Component({
   selector: 'ngwr-svc-platform-page',
   templateUrl: './platform.html',
-  imports: [
-    WrButton,
-    DocPageComponent,
-    DocSectionComponent,
-    DocSnippetComponent,
-    DocCodeComponent,
-    DocApiComponent,
-    DocSeeAlsoComponent,
-  ],
+  imports: [WrButton, DocPageComponent, DocSectionComponent, DocSnippetComponent, DocApiComponent, DocSeeAlsoComponent],
 })
 export default class PlatformServicePageComponent {
   private readonly platformService = inject(WrPlatform);

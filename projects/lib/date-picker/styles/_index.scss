@@ -44,12 +44,14 @@
     // Box of the calendar / clock glyph. It follows the control's font size, the
     // way the select chevron and the input-number steppers do.
     --wr-date-picker-trigger-icon-size: var(--wr-control-font-size-md);
+    --wr-date-picker-trigger-color: var(--wr-color-on-surface-muted);
+    --wr-date-picker-trigger-hover-color: var(--wr-color-primary);
 
     appearance: none;
     background: transparent;
     border: 0;
     padding: 0 var(--wr-input-group-padding-x, 0.75rem);
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-date-picker-trigger-color);
     cursor: pointer;
     display: inline-flex;
     align-items: center;
@@ -57,7 +59,7 @@
     transition: color var(--wr-transition-base);
 
     &:hover:not(:disabled) {
-      color: var(--wr-color-primary);
+      color: var(--wr-date-picker-trigger-hover-color);
     }
 
     &:disabled {
@@ -79,6 +81,9 @@
   --wr-date-picker-clear-radius: var(--wr-border-radius-pill);
   // The glyph is a bare `.wr-icon__svg`, which is `1em`.
   --wr-date-picker-clear-icon-size: var(--wr-control-font-size-md);
+  --wr-date-picker-clear-color: var(--wr-color-on-surface-muted);
+  --wr-date-picker-clear-hover-bg: color-mix(in srgb, var(--wr-color-on-surface) 6%, transparent);
+  --wr-date-picker-clear-hover-color: var(--wr-color-on-surface);
 
   flex: 0 0 auto;
   align-self: center;
@@ -88,7 +93,7 @@
   width: 1.125rem;
   height: 1.125rem;
   border-radius: var(--wr-date-picker-clear-radius);
-  color: var(--wr-color-on-surface-muted);
+  color: var(--wr-date-picker-clear-color);
   font-size: var(--wr-date-picker-clear-icon-size);
   cursor: pointer;
   transition:
@@ -96,8 +101,8 @@
     color 0.12s ease;
 
   &:hover {
-    background: color-mix(in srgb, var(--wr-color-on-surface) 6%, transparent);
-    color: var(--wr-color-on-surface);
+    background: var(--wr-date-picker-clear-hover-bg);
+    color: var(--wr-date-picker-clear-hover-color);
   }
 }
 
@@ -203,11 +208,12 @@
     // the group past 22px.
     --wr-date-range-picker-separator-font-size: inherit;
     --wr-date-range-picker-separator-line-height: inherit;
+    --wr-date-range-picker-separator-color: var(--wr-color-on-surface-muted);
 
     display: inline-flex;
     align-items: center;
     padding: 0 var(--wr-date-range-picker-separator-padding-x);
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-date-range-picker-separator-color);
     font-size: var(--wr-date-range-picker-separator-font-size);
     line-height: var(--wr-date-range-picker-separator-line-height);
     user-select: none;
@@ -253,12 +259,22 @@
 // open under a modal dialog: the dialog's backdrop intercepts either way, the
 // calendar is unreachable either way, and nothing on screen moves.
 //
-// <wr-calendar> and the time panel bring their own chrome, so the pane needs
-// no paint rule. It does need to scroll: with room for the panel on neither side
-// of the field, the position strategy shrinks the pane to the larger side
-// instead of pushing it over the field, and what no longer fits scrolls.
+// <wr-calendar> and the time panel bring their own fill and border. The pane
+// has to scroll: with room for the panel on neither side of the field, the
+// position strategy shrinks the pane to the larger side instead of pushing it
+// over the field, and what no longer fits scrolls.
+//
+// That `overflow` clips a shadow drawn by anything inside the pane, so the
+// shadow is the pane's own, and the radius is here to give it the panel's
+// corners. The time-only panel takes this radius; a calendar keeps its own
+// hook, so a calendar radius set apart from this one needs it set too.
 .wr-date-picker-overlay {
+  --wr-date-picker-panel-radius: var(--wr-border-radius-base);
+  --wr-date-picker-panel-shadow: var(--wr-shadow-overlay);
+
   overflow: auto;
+  @include theme.smooth-br(var(--wr-date-picker-panel-radius));
+  box-shadow: var(--wr-date-picker-panel-shadow);
 }
 
 // Time-only mode attaches the bare stepper as the overlay content — it
@@ -266,13 +282,12 @@
 .wr-date-picker-overlay > .wr-time-picker {
   --wr-time-picker-overlay-padding-y: var(--wr-space-sm);
   --wr-time-picker-overlay-padding-x: var(--wr-space-md);
-  --wr-time-picker-overlay-radius: var(--wr-border-radius-base);
+  --wr-time-picker-overlay-radius: var(--wr-date-picker-panel-radius);
 
   padding: var(--wr-time-picker-overlay-padding-y) var(--wr-time-picker-overlay-padding-x);
   background: var(--wr-time-picker-bg);
   border: 1px solid var(--wr-time-picker-border);
-  border-radius: var(--wr-time-picker-overlay-radius);
-  box-shadow: var(--wr-shadow-overlay);
+  @include theme.smooth-br(var(--wr-time-picker-overlay-radius));
 }
 
 //
@@ -314,6 +329,8 @@
   &__step {
     --wr-time-picker-step-line-height: var(--wr-leading-none);
     --wr-time-picker-step-radius: var(--wr-border-radius-sm);
+    --wr-time-picker-step-hover-color: var(--wr-color-primary);
+    --wr-time-picker-step-hover-bg: var(--wr-color-hover);
 
     appearance: none;
     display: inline-flex;
@@ -327,8 +344,8 @@
     line-height: var(--wr-time-picker-step-line-height);
 
     svg {
-      width: 0.875rem;
-      height: 0.875rem;
+      width: var(--wr-icon-size-sm);
+      height: var(--wr-icon-size-sm);
     }
     border-radius: var(--wr-time-picker-step-radius);
     cursor: pointer;
@@ -337,8 +354,8 @@
       background var(--wr-transition-base);
 
     &:hover:not(:disabled) {
-      color: var(--wr-color-primary);
-      background: var(--wr-color-hover);
+      color: var(--wr-time-picker-step-hover-color);
+      background: var(--wr-time-picker-step-hover-bg);
     }
 
     &:focus-visible {
@@ -357,6 +374,8 @@
     --wr-time-picker-input-font-size: var(--wr-text-sm);
     --wr-time-picker-input-line-height: var(--wr-text-sm-leading);
     --wr-time-picker-input-font-weight: var(--wr-font-weight-semibold);
+    --wr-time-picker-input-border-focus: var(--wr-color-primary);
+    --wr-time-picker-input-disabled-bg: var(--wr-color-fill);
 
     width: 100%;
     padding: var(--wr-time-picker-input-padding);
@@ -381,12 +400,12 @@
     }
 
     &:focus {
-      border-color: var(--wr-color-primary);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--wr-color-primary) 15%, transparent);
+      border-color: var(--wr-time-picker-input-border-focus);
+      box-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-focus-field-halo);
     }
 
     &:disabled {
-      background: var(--wr-color-fill);
+      background: var(--wr-time-picker-input-disabled-bg);
       color: var(--wr-time-picker-muted);
       cursor: not-allowed;
     }
@@ -448,14 +467,22 @@
     --wr-date-time-panel-time-padding: var(--wr-space-md);
     --wr-date-time-panel-time-border: var(--wr-border-base);
     --wr-date-time-panel-time-radius: var(--wr-border-radius-base);
+    --wr-date-time-panel-time-bg: var(--wr-color-surface);
 
     display: flex;
     justify-content: center;
     padding: var(--wr-date-time-panel-time-padding);
-    background: var(--wr-color-surface);
+    background: var(--wr-date-time-panel-time-bg);
     border: 1px solid var(--wr-date-time-panel-time-border);
     border-top: 0;
     border-radius: 0 0 var(--wr-date-time-panel-time-radius) var(--wr-date-time-panel-time-radius);
+
+    // The squircle of `theme.smooth-br`, on the two corners the row closes.
+    @supports (corner-shape: squircle) {
+      corner-shape: squircle;
+      border-radius: 0 0 calc(var(--wr-date-time-panel-time-radius) * 1.85)
+        calc(var(--wr-date-time-panel-time-radius) * 1.85);
+    }
   }
 }
 
@@ -523,8 +550,9 @@
   &__time-label {
     --wr-date-range-panel-time-label-font-size: var(--wr-text-xs);
     --wr-date-range-panel-time-label-font-weight: var(--wr-font-weight-semibold);
+    --wr-date-range-panel-time-label-color: var(--wr-color-on-surface-muted);
 
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-date-range-panel-time-label-color);
     font-size: var(--wr-date-range-panel-time-label-font-size);
     font-weight: var(--wr-date-range-panel-time-label-font-weight);
   }

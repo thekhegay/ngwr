@@ -3,10 +3,13 @@ import { Component, signal } from '@angular/core';
 import { WrButton } from 'ngwr/button';
 import { WrCommandPalette, type WrCommandItem } from 'ngwr/command-palette';
 
+import CommandPalettePreview from './command-palette.preview';
+
 import {
-  type DocApiRow,
   DocApiComponent,
+  type DocApiRow,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -17,6 +20,8 @@ import { API } from '#core/generated/api';
   selector: 'ngwr-command-palette-page',
   templateUrl: './command-palette.html',
   imports: [
+    CommandPalettePreview,
+    DocOverviewComponent,
     WrButton,
     WrCommandPalette,
     DocPageComponent,

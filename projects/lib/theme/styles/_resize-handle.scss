@@ -1,0 +1,119 @@
+@use 'focus';
+@use 'mixins';
+
+/// The handle a pane or a box is resized by, drawn the same wherever it is: a
+/// strip that takes the pointer, a hairline along it and a short grip in its
+/// middle. The strip tints, and the line and the grip take their active colour,
+/// on hover, while pressed and under keyboard focus. A handle that carries
+/// `aria-disabled="true"` keeps its resting look.
+///
+/// The host must be positioned. The line sits where the caller insets it across
+/// the strip, and in the middle with no inset. Pair it with `resize-handle-axis`.
+///
+/// @param {String} $grip - Selector of the grip inside the handle.
+///
+/// @example scss
+///   .wr-resizable__handle {
+///     position: absolute;
+///     @include resize-handle($grip: '.wr-resizable__grip', $hover-bg: var(--wr-resizable-handle-hover-bg), ...);
+///   }
+@mixin resize-handle($grip, $hover-bg, $line-color, $line-active-color, $grip-color, $grip-active-color, $grip-radius) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: 0;
+  // Own the drag gesture: without this a coarse pointer can hand the drag to
+  // the browser as a pan and fire pointercancel mid-drag.
+  touch-action: none;
+  transition: background-color var(--wr-transition-base);
+
+  // Coarse pointers: a 44px tap area centred on the strip.
+  @include mixins.touch-target($positioned: true);
+
+  &::before {
+    content: '';
+    position: absolute;
+    background: $line-color;
+    transition: background-color var(--wr-transition-base);
+  }
+
+  #{$grip} {
+    flex: 0 0 auto;
+    // Over the line, which is positioned.
+    position: relative;
+    background: $grip-color;
+    border-radius: $grip-radius;
+    transition: background-color var(--wr-transition-base);
+  }
+
+  &:focus-visible,
+  &:not([aria-disabled='true']):is(:hover, :active) {
+    background: $hover-bg;
+
+    &::before {
+      background: $line-active-color;
+    }
+
+    #{$grip} {
+      background: $grip-active-color;
+    }
+  }
+
+  &:focus-visible {
+    @include focus.focus-ring;
+    // The strip may lie inside a box that clips: an outset ring would be cut off.
+    outline-offset: calc(-1 * var(--wr-focus-ring-width));
+  }
+
+  // Forced colours repaint a background with the page's own, which would leave
+  // nothing to see, so the line and the grip take system colours.
+  @media (forced-colors: active) {
+    &::before,
+    #{$grip} {
+      background: CanvasText;
+    }
+
+    &:focus-visible,
+    &:not([aria-disabled='true']):is(:hover, :active) {
+      &::before,
+      #{$grip} {
+        background: Highlight;
+      }
+    }
+  }
+}
+
+/// The geometry of a `resize-handle` along one axis: `inline` is the upright
+/// handle that changes a width, `block` the level one that changes a height.
+///
+/// @param {String} $axis - `inline` or `block`.
+/// @param {String} $grip - Selector of the grip inside the handle.
+@mixin resize-handle-axis($axis, $grip, $size, $line-size, $grip-length, $grip-thickness) {
+  @if $axis == inline {
+    width: $size;
+    cursor: col-resize;
+
+    &::before {
+      inset-block: 0;
+      width: $line-size;
+    }
+
+    #{$grip} {
+      width: $grip-thickness;
+      height: $grip-length;
+    }
+  } @else {
+    height: $size;
+    cursor: row-resize;
+
+    &::before {
+      inset-inline: 0;
+      height: $line-size;
+    }
+
+    #{$grip} {
+      width: $grip-length;
+      height: $grip-thickness;
+    }
+  }
+}

@@ -2,26 +2,29 @@ import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
 
 import { WrStatistic, WrStatisticCountdown, WrStatisticGroup } from 'ngwr/statistic';
 
+import StatisticPreview from './statistic.preview';
+
 import {
   DocApiComponent,
-  DocCodeComponent,
+  type DocApiRow,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
-  type DocApiRow,
 } from '#core/components';
 
 @Component({
   selector: 'ngwr-statistic-page',
   templateUrl: './statistic.html',
   imports: [
+    StatisticPreview,
+    DocOverviewComponent,
     WrStatistic,
     WrStatisticCountdown,
     WrStatisticGroup,
     DocPageComponent,
     DocSectionComponent,
     DocSnippetComponent,
-    DocCodeComponent,
     DocApiComponent,
   ],
 })

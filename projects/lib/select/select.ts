@@ -64,6 +64,8 @@ import {
   wrIsComposing,
   wrToClassList,
   wrCheckStyles,
+  wrGetFocusableElements,
+  wrIsTabStop,
   wrTypeahead,
   type WrClassInput,
   type WrTypeaheadItem,
@@ -72,6 +74,7 @@ import {
 import { WrSelectLoadError } from './load-error';
 import { WrOption } from './option';
 import { WrOptionLeading } from './option-leading';
+import { WrSelectFooter, WrSelectHeader } from './panel-slots';
 import { WR_SELECT } from './tokens';
 import type {
   WrOptionLeadingContext,
@@ -98,6 +101,14 @@ const SELECT_ALL_INDEX = -2;
  * than the gap between two keystrokes, so typing does not queue announcements.
  */
 const ANNOUNCE_DELAY = 500;
+
+/** Pads follow from `start`, `end`, the row height and the total, so a scroll inside one row changes nothing. */
+function sameWindow(
+  a: { start: number; end: number; padTop: number; padBottom: number },
+  b: { start: number; end: number; padTop: number; padBottom: number }
+): boolean {
+  return a.start === b.start && a.end === b.end && a.padTop === b.padTop && a.padBottom === b.padBottom;
+}
 
 function searchLabelOf(option: WrSelectOptionRegistration): string {
   return option.searchLabel ? option.searchLabel() : option.label().toLowerCase();
@@ -1141,18 +1152,21 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
   });
 
   /** Rendered window [start,end) + spacer pads (px). */
-  protected readonly virtualWindow = computed<{ start: number; end: number; padTop: number; padBottom: number }>(() => {
-    const total = this.filteredDynamicOptions().length;
-    if (!this.virtualActive() || total === 0) return { start: 0, end: total, padTop: 0, padBottom: 0 };
-    const h = this.effRowH();
-    const vp = this.viewportPx() || this.fallbackViewportPx();
-    const over = this.overscan();
-    const first = Math.min(Math.floor(this.scrollTop() / h), total - 1);
-    const count = Math.ceil(vp / h) + 1;
-    const start = Math.max(0, first - over);
-    const end = Math.min(total, first + count + over);
-    return { start, end, padTop: start * h, padBottom: (total - end) * h };
-  });
+  protected readonly virtualWindow = computed<{ start: number; end: number; padTop: number; padBottom: number }>(
+    () => {
+      const total = this.filteredDynamicOptions().length;
+      if (!this.virtualActive() || total === 0) return { start: 0, end: total, padTop: 0, padBottom: 0 };
+      const h = this.effRowH();
+      const vp = this.viewportPx() || this.fallbackViewportPx();
+      const over = this.overscan();
+      const first = Math.min(Math.floor(this.scrollTop() / h), total - 1);
+      const count = Math.ceil(vp / h) + 1;
+      const start = Math.max(0, first - over);
+      const end = Math.min(total, first + count + over);
+      return { start, end, padTop: start * h, padBottom: (total - end) * h };
+    },
+    { equal: sameWindow }
+  );
 
   /** The windowed slice of options, each carrying its absolute index. */
   protected readonly windowOptions = computed<readonly { item: T; value: V; index: number }[]>(() => {
@@ -1348,6 +1362,12 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
 
   /** A `<ng-template wrSelectLoadError>` declared as a direct child, or `undefined`. */
   protected readonly loadErrorTpl = contentChild(WrSelectLoadError, { descendants: false });
+
+  /** A `wrSelectHeader` declared as a direct child, or `undefined`. */
+  protected readonly headerSlot = contentChild(WrSelectHeader, { descendants: false });
+
+  /** A `wrSelectFooter` declared as a direct child, or `undefined`. */
+  protected readonly footerSlot = contentChild(WrSelectFooter, { descendants: false });
 
   /** What `wrSelectLoadError` is handed. */
   protected readonly loadErrorContext = computed(() => ({
@@ -1617,6 +1637,36 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
     target.addEventListener('pointerup', () => this.endPanelPress(), options);
     // A touch that becomes a scroll ends with `pointercancel` and never lifts.
     target.addEventListener('pointercancel', () => this.endPanelPress(), options);
+  }
+
+  /** The frame around the panel, there only while a header or footer is drawn. */
+  private frameEl(): HTMLElement | null {
+    return this.overlayRef?.overlayElement.querySelector<HTMLElement>('.wr-select-frame') ?? null;
+  }
+
+  /** The controls of the header and the footer Tab lands on, in Tab order. */
+  private slotTabStops(): readonly HTMLElement[] {
+    const frame = this.frameEl();
+    if (!frame) return [];
+    const controls = Array.from(
+      frame.querySelectorAll<HTMLElement>(':scope > .wr-select-frame__header, :scope > .wr-select-frame__footer')
+    ).flatMap(slot => wrGetFocusableElements(slot));
+    return controls.filter(el => wrIsTabStop(el, controls));
+  }
+
+  /**
+   * Tab inside a slot. The pane is the last thing in the document, so a Tab left
+   * alone at either end walks out of the page: Shift+Tab off the first control
+   * goes back to the trigger, and Tab off the last closes the panel and lands
+   * there too, where the next Tab goes on through the page.
+   */
+  protected onFrameKey(event: KeyboardEvent): void {
+    if (event.key !== 'Tab') return;
+    const stops = this.slotTabStops();
+    if (event.target !== (event.shiftKey ? stops[0] : stops.at(-1))) return;
+    event.preventDefault();
+    if (!event.shiftKey) this.openState.set(false);
+    this.focus();
   }
 
   private endPanelPress(): void {
@@ -1905,9 +1955,14 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
     effect(onCleanup => {
       if (!isPlatformBrowser(this.platformId)) return;
       if (!this.isOpen() || !this.virtualActive()) return;
+      // The first slot to appear and the last to go re-create the viewport.
+      this.headerSlot();
+      this.footerSlot();
       let raf = 0;
       let ro: ResizeObserver | null = null;
       let el: HTMLElement | null = null;
+      // The cleanup can run before the microtask: nothing would be attached yet to remove.
+      let cancelled = false;
       const onScroll = (): void => {
         if (raf) return;
         raf = requestAnimationFrame(() => {
@@ -1916,6 +1971,7 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
         });
       };
       queueMicrotask(() => {
+        if (cancelled) return;
         el = this.vlistElement;
         if (!el) return;
         this.viewportPx.set(el.clientHeight);
@@ -1939,6 +1995,7 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
         }
       });
       onCleanup(() => {
+        cancelled = true;
         if (raf) cancelAnimationFrame(raf);
         if (el) el.removeEventListener('scroll', onScroll);
         ro?.disconnect();
@@ -2244,6 +2301,18 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
         // Closing does NOT commit the active option. The cursor is SEEDED on open, so
         // tabbing straight through would select a row the user never looked at — and
         // in multi / search / freeText modes there is no single "the option" to take.
+        //
+        // A header or footer control is the one place Tab goes instead, or it would
+        // be a pointer-only function. Not under `freeText`, where leaving the field
+        // commits the query and closes.
+        if (!event.shiftKey && !this.freeText()) {
+          const stop = this.slotTabStops()[0];
+          if (stop) {
+            event.preventDefault();
+            stop.focus();
+            break;
+          }
+        }
         this.openState.set(false);
         break;
       case 'ArrowDown':
@@ -2500,7 +2569,8 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
       .keydownEvents()
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(event => {
-        if (event.key === 'Escape') {
+        // A slot may hold a field of the app's own, with a conversion open in it.
+        if (event.key === 'Escape' && !this.imeOwnsKey(event)) {
           event.preventDefault();
           this.openState.set(false);
         }
@@ -2519,8 +2589,13 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
   /** `notify: false` is the destroy path: an output cannot emit from a destroyed view. */
   private closeOverlay(notify = true): void {
     if (!this.overlayRef) return;
+    // A slot control that holds focus goes with the pane, and focus with it.
+    const focusInSlot = this.frameEl()?.contains(this.host.nativeElement.ownerDocument.activeElement) ?? false;
     this.overlayRef.dispose();
     this.overlayRef = null;
-    if (notify) this.closed.emit();
+    if (notify) {
+      if (focusInSlot) this.focus();
+      this.closed.emit();
+    }
   }
 }

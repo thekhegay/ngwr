@@ -8,9 +8,12 @@ import {
 } from 'ngwr/event-calendar';
 import { WrKbd } from 'ngwr/keyboard';
 
+import EventCalendarPreview from './event-calendar.preview';
+
 import {
   DocApiComponent,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -30,6 +33,8 @@ function at(dayOffset: number, hour: number, minutes = 0): Date {
   selector: 'ngwr-event-calendar-page',
   templateUrl: './event-calendar.html',
   imports: [
+    EventCalendarPreview,
+    DocOverviewComponent,
     WrEventCalendar,
     WrKbd,
     DocPageComponent,

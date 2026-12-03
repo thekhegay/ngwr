@@ -10,6 +10,7 @@ import { WrSwitch } from 'ngwr/switch';
 import { DocCodeComponent } from '../doc-code/doc-code';
 import { useExampleFiles } from '../doc-code/example-files';
 import type { DocCodeFile } from '../doc-code/types';
+import { DocCodeFoldComponent } from '../doc-code-fold/doc-code-fold';
 
 import type { DocControl, DocSliderControl } from './types';
 
@@ -57,7 +58,17 @@ import type { ShikiLang } from '#core/shiki';
   host: { class: 'wr-not-typeset' },
   templateUrl: './doc-playground.html',
   styleUrl: './doc-playground.scss',
-  imports: [DocCodeComponent, FormsModule, WrColorPickerTrigger, WrInput, WrOption, WrSelect, WrSlider, WrSwitch],
+  imports: [
+    DocCodeComponent,
+    DocCodeFoldComponent,
+    FormsModule,
+    WrColorPickerTrigger,
+    WrInput,
+    WrOption,
+    WrSelect,
+    WrSlider,
+    WrSwitch,
+  ],
 })
 export class DocPlaygroundComponent {
   /** Single source snippet shown beneath the preview. Pass `''` to omit. */

@@ -22,6 +22,10 @@
   }
 }
 
+:host(.no-toc) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .header {
   grid-column: 1;
   display: flex;
@@ -72,8 +76,18 @@
   }
 }
 
+// 38px sits between the scale's 4xl and 5xl, so the size is the head's own.
+// The `h2` variant supplies the weight and the tracking.
 .title {
-  letter-spacing: var(--wr-tracking-tight);
+  --wr-typography-font-size: 2.375rem;
+  --wr-typography-line-height: 2.75rem;
+
+  overflow-wrap: anywhere;
+
+  @include bp.media-down(sm) {
+    --wr-typography-font-size: var(--wr-text-3xl);
+    --wr-typography-line-height: var(--wr-text-3xl-leading);
+  }
 }
 
 .description {
@@ -81,9 +95,9 @@
   // the global rule in `styles.scss` — the same chip as every other.
   margin: 0;
   color: var(--wr-color-on-surface-muted);
-  font-size: var(--wr-text-base);
+  font-size: var(--wr-text-lg);
   font-weight: var(--wr-font-weight-regular);
-  line-height: var(--wr-text-base-leading);
+  line-height: var(--wr-text-lg-leading);
 }
 
 // The box, the row header and the note are `.ngwr-table`'s. Only the label

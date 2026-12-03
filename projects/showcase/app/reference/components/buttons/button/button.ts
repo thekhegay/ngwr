@@ -7,9 +7,12 @@ import { WrPopover } from 'ngwr/popover';
 import { WR_COLORS } from 'ngwr/theme';
 import { WrTypography } from 'ngwr/typography';
 
+import ButtonPreview from './button.preview';
+
 import {
   DocApiComponent,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -20,6 +23,8 @@ import { API } from '#core/generated/api';
   selector: 'ngwr-button-page',
   templateUrl: './button.html',
   imports: [
+    ButtonPreview,
+    DocOverviewComponent,
     WrButton,
     WrPopover,
     WrTypography,
@@ -46,6 +51,7 @@ export default class ButtonComponent {
   protected readonly colors = WR_COLORS;
   protected readonly shapes: readonly WrButtonShape[] = ['rounded', 'pill', 'squircle'];
   protected readonly loading = signal(false);
+  protected readonly bold = signal<boolean | undefined>(false);
 
   protected readonly snippets = {
     basic: `<wr-btn>Default</wr-btn>
@@ -84,6 +90,7 @@ export default class ButtonComponent {
 <!-- No tooltip: name it yourself -->
 <wr-btn icon="add" color="primary" aria-label="Add" />`,
     disabled: `<wr-btn disabled>Disabled</wr-btn>`,
+    pressed: `<button type="button" wr-btn [(pressed)]="bold">Bold</button>`,
     loading: `<wr-btn [loading]="loading()" [disabledWhenLoading]="false" color="primary" (click)="loading.set(!loading())">
   Click to toggle
 </wr-btn>`,

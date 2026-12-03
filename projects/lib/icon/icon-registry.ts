@@ -32,15 +32,34 @@ export class WrIconRegistry {
   /** Icons registered at *this* level only. */
   private readonly own = inject(WR_ICONS, { self: true, optional: true }) ?? [];
 
+  private resolved?: Map<string, WrIconDef>;
+  private resolvedFrom?: Map<string, WrIconDef>;
+  private resolvedSets: (readonly [WrIconDef, string])[][] = [];
+
   /**
    * Every icon visible from this level, nearest last so a local registration
-   * wins over an identically named one further up.
+   * wins over an identically named one further up. The map is shared, so
+   * callers read it and never write to it. `provideWrIcons()` keeps the
+   * caller's array and an app may fill or edit it later, so the map is built
+   * again when the parent's map, a registered entry or its name changed;
+   * comparing those is far cheaper than building the map for every `<wr-icon>`.
    */
   resolve(): Map<string, WrIconDef> {
-    const map = this.parent?.resolve() ?? new Map<string, WrIconDef>();
+    const from = this.parent?.resolve();
+    if (this.resolved && from === this.resolvedFrom && this.sameSets()) return this.resolved;
+    const map = new Map<string, WrIconDef>(from);
     for (const set of this.own) {
       for (const icon of set) map.set(icon.name, icon);
     }
-    return map;
+    this.resolvedFrom = from;
+    this.resolvedSets = this.own.map(set => set.map(icon => [icon, icon.name] as const));
+    return (this.resolved = map);
+  }
+
+  private sameSets(): boolean {
+    return this.own.every((set, i) => {
+      const seen = this.resolvedSets[i];
+      return set.length === seen.length && set.every((icon, j) => icon === seen[j][0] && icon.name === seen[j][1]);
+    });
   }
 }

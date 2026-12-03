@@ -1,15 +1,18 @@
 import { Component, signal } from '@angular/core';
 
-import { Check, CircleCheck, OctagonAlert } from 'lucide';
+import { Bell, Check, CircleCheck, OctagonAlert, TriangleAlert } from 'lucide';
+import { WrAvatar } from 'ngwr/avatar';
 import { type WrBadgeShape, type WrTagSize, WrBadge, WrTag } from 'ngwr/badge';
 import { WrButton } from 'ngwr/button';
 import { wrLucideIcons, provideWrIcons } from 'ngwr/icon';
 import { WR_COLORS } from 'ngwr/theme';
 
+import BadgePreview from './badge.preview';
+
 import {
   DocApiComponent,
   type DocApiRow,
-  DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -20,17 +23,27 @@ import { API } from '#core/generated/api';
   selector: 'ngwr-badge-page',
   templateUrl: './badge.html',
   imports: [
+    BadgePreview,
+    DocOverviewComponent,
     WrBadge,
     WrTag,
+    WrAvatar,
     WrButton,
     DocPageComponent,
     DocSectionComponent,
     DocSnippetComponent,
-    DocCodeComponent,
     DocApiComponent,
   ],
   providers: [
-    provideWrIcons(wrLucideIcons({ checkmark: Check, 'circle-check': CircleCheck, 'octagon-alert': OctagonAlert })),
+    provideWrIcons(
+      wrLucideIcons({
+        bell: Bell,
+        checkmark: Check,
+        'circle-check': CircleCheck,
+        'octagon-alert': OctagonAlert,
+        'triangle-alert': TriangleAlert,
+      })
+    ),
   ],
 })
 export default class BadgeComponent {
@@ -42,9 +55,25 @@ export default class BadgeComponent {
   protected readonly allTopics = ['Angular', 'Signals', 'Forms'];
   protected readonly topics = signal(this.allTopics);
 
+  protected readonly unread = signal(5);
+
+  protected readonly filters = ['Open', 'Mine', 'Urgent'];
+  protected readonly active = signal<readonly string[]>(['Open']);
+
   protected readonly snippets = {
     removable: `@for (topic of topics(); track topic) {
   <wr-tag closable outlined (removed)="drop(topic)">{{ topic }}</wr-tag>
+}`,
+    checkable: `@for (filter of filters; track filter) {
+  <wr-tag
+    outlined
+    rounded
+    [icon]="active().includes(filter) ? 'checkmark' : null"
+    [selected]="active().includes(filter)"
+    (selectedChange)="toggle(filter, $event)"
+  >
+    {{ filter }}
+  </wr-tag>
 }`,
     basic: `<wr-badge>New</wr-badge>`,
     colors: `<wr-badge color="primary">Primary</wr-badge>
@@ -56,22 +85,36 @@ export default class BadgeComponent {
 <wr-badge color="primary" shape="pill">Beta</wr-badge>
 <wr-badge color="primary" shape="squircle">Beta</wr-badge>`,
     outlined: `<wr-badge color="primary" outlined>Beta</wr-badge>`,
+    count: `<wr-badge color="danger" shape="pill" [count]="unread()" />
+<wr-badge color="danger" shape="pill" [count]="120" />
+<wr-badge color="danger" shape="pill" [count]="0" showZero />`,
+    dot: `<wr-badge dot color="success" ariaLabel="Online" />
+<wr-badge dot color="danger" /> Build failed`,
+    anchor: `<span class="wr-badge-anchor">
+  <wr-btn icon="bell" outlined aria-label="Notifications" />
+  <wr-badge anchor color="danger" size="sm" shape="pill" [count]="unread()" [ariaLabel]="\`\${unread()} unread\`" />
+</span>
+
+<span class="wr-badge-anchor">
+  <wr-avatar name="Ada Lovelace" shape="circle" />
+  <wr-badge anchor dot color="success" ariaLabel="Online" style="--wr-badge-anchor-offset-x: 14%; --wr-badge-anchor-offset-y: 14%" />
+</span>`,
     tag: `<wr-tag color="success" icon="checkmark">Done</wr-tag>
 <wr-tag color="primary" outlined rounded>Beta</wr-tag>
 <wr-tag color="warning" loading>Saving</wr-tag>`,
     tagSizes: `<wr-tag size="sm" icon="checkmark" closable>Small</wr-tag>
 <wr-tag size="md" icon="checkmark" closable>Medium</wr-tag>
 <wr-tag size="lg" icon="checkmark" closable>Large</wr-tag>`,
-    statusIcons: `import { CircleCheck, OctagonAlert } from 'lucide';
+    statusIcons: `import { CircleCheck, OctagonAlert, TriangleAlert } from 'lucide';
 import { wrLucideIcons, provideWrIcons } from 'ngwr/icon';
 
 @Component({
-  providers: [provideWrIcons(wrLucideIcons({ 'circle-check': CircleCheck, 'octagon-alert': OctagonAlert }))],
+  providers: [provideWrIcons(wrLucideIcons({ 'circle-check': CircleCheck, 'octagon-alert': OctagonAlert, 'triangle-alert': TriangleAlert }))],
 })
 export class BuildStatus {}`,
     status: `<wr-tag color="success" icon="circle-check">Passed</wr-tag>
 <wr-tag color="danger" icon="octagon-alert">Failed</wr-tag>
-<wr-badge color="warning">Degraded</wr-badge>`,
+<wr-tag color="warning" icon="triangle-alert">Degraded</wr-tag>`,
   };
 
   protected readonly api = API.WrBadge;
@@ -83,7 +126,7 @@ export class BuildStatus {}`,
       type: 'WrColor | null',
       default: "'primary'",
     },
-    { name: 'size', description: 'Height, padding and text: 18, 22 or 30px tall.', type: 'WrTagSize', default: "'md'" },
+    { name: 'size', description: 'Height, padding and text: 20, 22 or 30px tall.', type: 'WrTagSize', default: "'md'" },
     {
       name: 'icon',
       description: 'Icon beside the label.',
@@ -114,11 +157,22 @@ export class BuildStatus {}`,
       default: 'null',
     },
     {
+      name: '[(selected)]',
+      description:
+        'Toggle state. A boolean makes the tag a toggle button with `aria-pressed`. Unset is a plain tag. Since v17.',
+      type: 'boolean | undefined',
+      default: 'undefined',
+    },
+    {
       name: '(removed)',
       description: 'The user removed the tag: the button, or Delete / Backspace on it. Drop the tag yourself.',
       type: 'void',
     },
   ];
+
+  protected toggle(filter: string, on: boolean | undefined): void {
+    this.active.update(all => (on ? [...all, filter] : all.filter(f => f !== filter)));
+  }
 
   protected drop(topic: string): void {
     this.topics.update(all => all.filter(t => t !== topic));

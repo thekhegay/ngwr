@@ -4,13 +4,18 @@
   [keywords]="['pull-to-refresh', 'pull to refresh', 'refresh', 'mobile', 'gesture']"
   [labels]="['Component']"
 >
+  <ngwr-doc-overview><ngwr-pull-to-refresh-preview /></ngwr-doc-overview>
+
   <ngwr-doc-section
     title="Basic"
     description="Start the fetch on `(refresh)` and keep `refreshing` true until it settles; the button does the same without touch."
   >
-    <ngwr-doc-code [code]="htmlSnippet" language="angular-html" />
-    <ngwr-doc-code [code]="tsSnippet" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: htmlSnippet },
+        { label: 'TS', language: 'angular-ts', code: tsSnippet },
+      ]"
+    >
       <div style="max-width: 22rem">
         <div style="display: flex; justify-content: flex-end; margin-bottom: 0.5rem">
           <wr-btn size="sm" [disabled]="loading()" (click)="reload()">Refresh programmatically</wr-btn>

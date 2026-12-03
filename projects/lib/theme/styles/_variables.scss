@@ -53,6 +53,12 @@
   --wr-control-radius-md: 6px;
   --wr-control-radius-lg: 7px;
 
+  // Icon size, one step per control size: a chevron or a glyph beside small
+  // text takes `sm`.
+  --wr-icon-size-sm: 0.875rem; // 14px, in a sm control
+  --wr-icon-size-md: 1rem; // 16px, in a md control
+  --wr-icon-size-lg: 1.125rem; // 18px, in a lg control
+
   // Easing curves
   --wr-ease-linear: linear;
   --wr-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -143,6 +149,11 @@
   --wr-focus-ring-color: var(--wr-color-primary);
   --wr-focus-ring-halo: color-mix(in srgb, var(--wr-color-primary) 25%, transparent);
 
+  // A text field marks focus with its border colour and this halo, not with the
+  // outline. `forced-colors` drops the halo, and `_focus.scss` answers it there.
+  --wr-focus-field-halo: color-mix(in srgb, var(--wr-focus-ring-color) 15%, transparent);
+  --wr-focus-field-halo-width: 3px;
+
   // Scrollbar: the thumb alone, no track. `-size` is the box the browser
   // reserves (thumb plus its 2px inset each side). The colours are a mix of the
   // text role, so both schemes work with one declaration; a consumer retunes
@@ -154,7 +165,9 @@
   // Z-index scale
   //
   // Overlay panels inside the CDK container inherit its stacking; these
-  // are for the lib's own fixed-position chrome.
+  // are for the lib's own fixed-position chrome. `-float` is a floating page
+  // control: over sticky content, under every overlay.
+  --wr-z-float: 50;
   --wr-z-overlay: 1000;
   --wr-z-window: 1100;
   --wr-z-top: 9999;
@@ -164,6 +177,8 @@
   // reference these so global timing tweaks land everywhere in one place.
   --wr-overlay-duration: var(--wr-duration-base);
   --wr-overlay-ease: var(--wr-ease-out);
+  // The blur behind a modal backdrop and the table loading veil.
+  --wr-overlay-backdrop-filter: blur(2px);
 
   // Typography
   //
@@ -175,7 +190,9 @@
   --wr-font-family-mono:
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
 
-  // Font size scale (1rem = 16px)
+  // Font size scale (1rem = 16px). `2xs` is for a count or a mark beside text,
+  // never for running text.
+  --wr-text-2xs: 0.625rem;
   --wr-text-xs: 0.75rem;
   --wr-text-sm: 0.875rem;
   --wr-text-base: 1rem;
@@ -198,6 +215,7 @@
   // Rem rather than unitless on purpose: at these sizes the leading is a
   // vertical-rhythm decision, not a ratio, and the ratio a unitless value would
   // need differs per step (1.33 at `xs`, 1.11 at `4xl`).
+  --wr-text-2xs-leading: 0.75rem;
   --wr-text-xs-leading: 1rem;
   --wr-text-sm-leading: 1.25rem;
   --wr-text-base-leading: 1.5rem;

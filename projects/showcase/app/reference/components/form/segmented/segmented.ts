@@ -4,20 +4,32 @@ import { Moon, Settings, Sun } from 'lucide';
 import { wrLucideIcons, provideWrIcons } from 'ngwr/icon';
 import { WrSegmented, type WrSegmentedOption } from 'ngwr/segmented';
 
+import SegmentedPreview from './segmented.preview';
+
 import {
   DocApiComponent,
+  type DocApiRow,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
-  type DocApiRow,
 } from '#core/components';
 import { API } from '#core/generated/api';
 
 @Component({
   selector: 'ngwr-segmented-page',
   templateUrl: './segmented.html',
-  imports: [WrSegmented, DocPageComponent, DocSectionComponent, DocSnippetComponent, DocCodeComponent, DocApiComponent],
+  imports: [
+    SegmentedPreview,
+    DocOverviewComponent,
+    WrSegmented,
+    DocPageComponent,
+    DocSectionComponent,
+    DocSnippetComponent,
+    DocCodeComponent,
+    DocApiComponent,
+  ],
   providers: [provideWrIcons(wrLucideIcons({ sun: Sun, moon: Moon, cog: Settings }))],
 })
 export default class SegmentedPageComponent {

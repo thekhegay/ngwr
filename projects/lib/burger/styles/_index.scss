@@ -18,6 +18,7 @@
   --wr-burger-offset-2: 0;
   --wr-burger-stroke-3: 60 207;
   --wr-burger-offset-3: 0;
+  --wr-burger-hover-bg: var(--wr-color-hover);
 
   display: inline-flex;
 
@@ -39,7 +40,7 @@
     transition: background var(--wr-transition-base);
 
     &:hover {
-      background: var(--wr-color-hover);
+      background: var(--wr-burger-hover-bg);
     }
 
     &:focus-visible {

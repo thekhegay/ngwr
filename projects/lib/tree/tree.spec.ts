@@ -2,6 +2,7 @@ import { type Direction, Directionality } from '@angular/cdk/bidi';
 import { Component, signal, viewChild } from '@angular/core';
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormField, form } from '@angular/forms/signals';
+import { By } from '@angular/platform-browser';
 
 import { Subject } from 'rxjs';
 
@@ -337,6 +338,16 @@ describe('WrTree keyboard cursor', () => {
     expect(press('ArrowUp').defaultPrevented).toBe(true);
   });
 
+  it('asks for a visible ring on the row an arrow moves to', async () => {
+    const focus = vi.spyOn(rows()[1], 'focus');
+
+    press('ArrowDown');
+    await fixture.whenStable();
+
+    expect(focus).toHaveBeenCalledWith({ focusVisible: true });
+    expect(document.activeElement).toBe(rows()[1]);
+  });
+
   it('follows a collapsed ancestor rather than whichever row takes its index', async () => {
     // The cursor was a bare index: collapsing `src` with the mouse while it sat
     // on `main.ts` (index 2) handed the tab stop to whatever row index 2 now
@@ -606,6 +617,16 @@ describe('WrTree arrow keys follow the reading direction', () => {
 
   afterEach(() => fixture.destroy());
 
+  it('asks for a visible ring on the windowed list an arrow moves the cursor in', () => {
+    mount('ltr', true);
+    const focus = vi.spyOn(list(), 'focus');
+
+    press('ArrowDown');
+
+    expect(focus).toHaveBeenCalledWith({ focusVisible: true });
+    expect(document.activeElement).toBe(list());
+  });
+
   it('opens the branch under the cursor on ArrowRight in LTR', () => {
     mount('ltr');
 
@@ -830,6 +851,17 @@ describe('WrTree in overlay mode', () => {
       fixture.detectChanges();
     };
 
+    it('asks for a visible ring on the row the trigger arrow walks into', async () => {
+      await openOnly();
+      const row = document.querySelector<HTMLElement>('[data-tree-index="0"]')!;
+      const focus = vi.spyOn(row, 'focus');
+
+      pressTrigger('ArrowDown');
+
+      expect(focus).toHaveBeenCalledWith({ focusVisible: true });
+      expect(document.activeElement).toBe(row);
+    });
+
     it('leaves focus on the trigger when a click or a key opens the panel', async () => {
       await openOnly();
       expect(list()).not.toBeNull();
@@ -891,6 +923,60 @@ describe('WrTree in overlay mode', () => {
       await openOnly();
 
       expect(document.activeElement).toBe(document.querySelector<HTMLElement>('[data-tree-index="0"]'));
+    });
+
+    it('asks for the focus ring when autoFocus follows a keyboard open, not a pointer one', async () => {
+      fixture.destroy();
+      fixture = TestBed.createComponent(AutoFocusOverlayHost) as unknown as typeof fixture;
+      fixture.detectChanges();
+      const focus = vi.spyOn(HTMLElement.prototype, 'focus');
+      const row = (): HTMLElement => document.querySelector<HTMLElement>('[data-tree-index="0"]')!;
+      const rowCall = (): unknown[] | undefined => focus.mock.calls[focus.mock.contexts.lastIndexOf(row())];
+
+      trigger().focus();
+      pressTrigger('ArrowDown');
+      await fixture.whenStable();
+      fixture.detectChanges();
+      expect(document.activeElement).toBe(row());
+      expect(rowCall()).toEqual([{ focusVisible: true }]);
+
+      const pointerClick = async (): Promise<void> => {
+        trigger().dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }));
+        fixture.detectChanges();
+        await fixture.whenStable();
+        fixture.detectChanges();
+      };
+      await pointerClick();
+      expect(row()).toBeNull();
+      await pointerClick();
+      expect(document.activeElement).toBe(row());
+      expect(rowCall()).toEqual([undefined]);
+      focus.mockRestore();
+    });
+
+    it('asks for no ring when a keyboard close is followed by a script open', async () => {
+      fixture.destroy();
+      fixture = TestBed.createComponent(AutoFocusOverlayHost) as unknown as typeof fixture;
+      fixture.detectChanges();
+      const focus = vi.spyOn(HTMLElement.prototype, 'focus');
+      const row = (): HTMLElement => document.querySelector<HTMLElement>('[data-tree-index="0"]')!;
+      const settle = async (): Promise<void> => {
+        fixture.detectChanges();
+        await fixture.whenStable();
+        fixture.detectChanges();
+      };
+
+      trigger().dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }));
+      await settle();
+      trigger().dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 0 }));
+      await settle();
+      expect(row()).toBeNull();
+
+      (fixture.debugElement.query(By.directive(WrTree)).componentInstance as WrTree).open();
+      await settle();
+      expect(document.activeElement).toBe(row());
+      expect(focus.mock.calls[focus.mock.contexts.lastIndexOf(row())]).toEqual([undefined]);
+      focus.mockRestore();
     });
 
     it('expands a branch from the keyboard', async () => {

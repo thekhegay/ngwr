@@ -19,9 +19,12 @@
     title="Usage"
     description="Unbind the handle `bind()` returns on destroy, or use `[wrHotkey]`, which unbinds itself."
   >
-    <ngwr-doc-code [code]="snippets.usage" language="angular-ts" />
-    <ngwr-doc-code [code]="snippets.directive" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'TS', language: 'angular-ts', code: snippets.usage },
+        { label: 'HTML', language: 'angular-html', code: snippets.directive },
+      ]"
+    >
       <div style="font-family: var(--wr-font-family-base); font-size: 0.875rem; line-height: 1.5">
         <div style="display: flex; align-items: center; gap: 0.375rem; flex-wrap: wrap">
           Press <wr-kbd chord="mod+/" /> anywhere on this page.
@@ -39,8 +42,7 @@
     title="Cheat sheet"
     description="`bindings()` is a signal of every active binding: the chord as registered and the `label` the registration gave. A binding leaves when it unbinds or its directive host is destroyed. One without a label still lists: the site's command palette is the `mod+k` row."
   >
-    <ngwr-doc-code [code]="snippets.cheatSheet" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.cheatSheet">
       <div class="ngwr-table">
         <table>
           <thead>
@@ -95,8 +97,7 @@
     title="Match a chord yourself"
     description="`wrParseHotkeySpec()` turns a spec into flags and a key, and `wrMatchesHotkey()` tests a `KeyboardEvent` against them. They are what `bind()` runs, for a listener of your own: a canvas, a grid cell, an editor command."
   >
-    <ngwr-doc-code [code]="snippets.match" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.match" language="angular-ts">
       <div style="display: grid; gap: var(--wr-space-sm); justify-items: start">
         <button wr-btn outlined type="button" (keydown)="onChord($event)">Focus here, then press a chord</button>
         <small style="color: var(--wr-color-on-surface-muted)" aria-live="polite">

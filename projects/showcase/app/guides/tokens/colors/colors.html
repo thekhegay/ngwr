@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Colors"
-  updated="16.6.0"
+  updated="17.0.0"
   description="The `--wr-color-*` tokens, and which one to use for fills, text and borders."
   [keywords]="['colors', 'tokens', 'palette', 'theme', 'dark mode', 'css variables', 'soft', 'contrast']"
   [labels]="['Tokens', 'Reference']"
@@ -50,10 +50,11 @@
     <div style="display: flex; flex-direction: column; gap: 0.5rem">
       @for (intent of intents; track intent) {
         <div
+          class="ngwr-demo-frame"
           [style.background]="`var(--wr-color-${intent}-soft)`"
           [style.border]="`1px solid var(--wr-color-${intent}-soft-border)`"
           [style.color]="`var(--wr-color-${intent}-ink)`"
-          style="padding: 0.625rem 0.875rem; border-radius: 0.5rem; font-size: 0.875rem"
+          style="padding: 0.625rem 0.875rem; font-size: 0.875rem"
         >
           <strong style="color: inherit">{{ intent }}</strong> · -soft fill, -soft-border, -ink text
         </div>
@@ -128,7 +129,7 @@
 
   <ngwr-doc-section
     title="Focus ring"
-    description="Text fields mark focus with their border instead, so these tokens do not reach them."
+    description="Text fields mark focus with their border and a halo instead of the ring: the two field tokens are theirs."
   >
     <div class="ngwr-table">
       <table>

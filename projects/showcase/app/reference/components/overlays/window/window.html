@@ -5,6 +5,8 @@
   [keywords]="['window', 'floating', 'panel', 'wr-window', 'taskbar', 'snap']"
   [labels]="['Service', 'a11y']"
 >
+  <ngwr-doc-overview><ngwr-window-preview /></ngwr-doc-overview>
+
   <ngwr-doc-section
     title="Setup"
     description="Inject `WrWindowManager`, and add `<wr-window-taskbar />` once to your shell for minimized windows."
@@ -16,8 +18,7 @@
     title="Basic"
     description="`open()` returns a `WrWindowRef`; `afterClosed()` resolves with the value passed to `close()`."
   >
-    <ngwr-doc-code [code]="snippets.basic" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.basic" language="angular-ts">
       <wr-btn (click)="openBasic()">Open window</wr-btn>
       @if (lastProgrammaticResult(); as result) {
         <small style="display: block; margin-top: 0.75rem; color: var(--wr-color-on-surface-muted)">
@@ -31,8 +32,7 @@
     title="OS chrome presets"
     description="`os` picks the title-bar style; `'auto'` (default) follows the visitor's platform."
   >
-    <ngwr-doc-code [code]="snippets.os" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.os" language="angular-ts">
       <wr-btn (click)="openOs('auto')">Auto (detect)</wr-btn>
       <wr-btn outlined (click)="openOs('macos')">macOS</wr-btn>
       <wr-btn outlined (click)="openOs('windows')">Windows</wr-btn>
@@ -41,7 +41,7 @@
   </ngwr-doc-section>
 
   <ngwr-doc-section title="Compact chrome" description="`chromeSize: 'sm'` makes the title bar smaller.">
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet>
       <wr-btn (click)="openCompact()">Open compact window</wr-btn>
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -50,8 +50,7 @@
     title="Active window"
     description="One window has the keyboard: the one last clicked, focused or switched to. The others dim their title bar."
   >
-    <ngwr-doc-code [code]="snippets.active" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.active" language="angular-ts">
       <wr-btn (click)="openActive('First')">Open first</wr-btn>
       <wr-btn (click)="openActive('Second')">Open second</wr-btn>
       <wr-btn outlined (click)="manager.activatePrevious()">Previous window</wr-btn>
@@ -68,8 +67,7 @@
     title="Keyboard move and resize"
     description="Alt+F7 moves the window and Alt+F8 resizes it: arrow keys step 10px, Shift 1px, Enter keeps it, Escape puts it back."
   >
-    <ngwr-doc-code [code]="snippets.keyboard" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.keyboard" language="angular-ts">
       <wr-btn (click)="openKeyboard()">Open window</wr-btn>
       <wr-btn outlined [disabled]="!keyboardRef()" (click)="keyboardRef()?.startMove()">Move with the keyboard</wr-btn>
       <wr-btn outlined [disabled]="!keyboardRef()" (click)="keyboardRef()?.startResize()"
@@ -83,8 +81,7 @@
     title="Snap regions"
     description="`snap: 'edges'` snaps to halves; `'all'` adds the corners. Drag a maximized or snapped window to get its own size back."
   >
-    <ngwr-doc-code [code]="snippets.snap" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.snap" language="angular-ts">
       <wr-btn (click)="openSnap()">Open snappable window</wr-btn>
       <wr-btn outlined (click)="snapTo('left')">Left half</wr-btn>
       <wr-btn outlined (click)="snapTo('top-right')">Top-right quarter</wr-btn>
@@ -96,8 +93,7 @@
     title="Work area"
     description="`bounds` is what maximize, snapping and the cascade keep inside: the viewport, insets from its edges, or an element."
   >
-    <ngwr-doc-code [code]="snippets.bounds" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.bounds" language="angular-ts">
       <wr-btn (click)="openBounded()">Open below the header</wr-btn>
     </ngwr-doc-snippet>
     <p>A taskbar that shows tabs reserves its strip as well, so a maximized window stops short of it.</p>
@@ -107,8 +103,7 @@
     title="Taskbar"
     description='`<wr-window-taskbar />` lists minimized windows; `show="all"` lists every window. `taskbar: false` leaves a window out.'
   >
-    <ngwr-doc-code [code]="snippets.taskbar" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.taskbar">
       <wr-segmented [options]="taskbarShowOptions" [(value)]="taskbarShow" />
       <wr-segmented [options]="taskbarMaxOptions" [(value)]="taskbarMax" />
       <wr-btn (click)="openManyTaskbarDemos()">Open six</wr-btn>
@@ -135,8 +130,7 @@
     title="Arrange"
     description="Cascade or tile the windows on screen, or minimize and restore them all."
   >
-    <ngwr-doc-code [code]="snippets.arrange" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.arrange" language="angular-ts">
       <wr-btn (click)="openMany()">Open four windows</wr-btn>
       <wr-btn outlined (click)="manager.cascade()">Cascade</wr-btn>
       <wr-btn outlined (click)="manager.tile()">Tile</wr-btn>
@@ -150,8 +144,7 @@
     title="Title bar and status bar"
     description="`titleExtra` and `statusBar` take a template or a component."
   >
-    <ngwr-doc-code [code]="snippets.slots" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.slots" language="angular-ts">
       <wr-btn (click)="openSlots()">Open window</wr-btn>
     </ngwr-doc-snippet>
     <ng-template #titleBadge><wr-tag color="warning">Draft</wr-tag></ng-template>
@@ -165,8 +158,7 @@
     title="Update after open"
     description="`ref.update()` changes the title, bounds and behaviour of an open window."
   >
-    <ngwr-doc-code [code]="snippets.update" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.update" language="angular-ts">
       <wr-btn (click)="openLockable()">Open window</wr-btn>
       <wr-btn outlined [disabled]="!lockRef()" (click)="toggleLock()">{{ locked() ? 'Unlock' : 'Lock' }}</wr-btn>
     </ngwr-doc-snippet>
@@ -180,8 +172,7 @@
     title="Persisted position"
     description="`storage` saves the window's geometry, so it reopens where it was left — fitted to a smaller screen."
   >
-    <ngwr-doc-code [code]="snippets.persist" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.persist" language="angular-ts">
       <wr-btn
         (click)="
           openDemo({
@@ -203,8 +194,7 @@
     title="Workspace save / restore"
     description="`saveLayout(name)` saves every open window; `restoreLayout(name)` puts them back, matched by `id`."
   >
-    <ngwr-doc-code [code]="snippets.workspace" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.workspace" language="angular-ts">
       <wr-btn (click)="saveLayout()">Save layout</wr-btn>
       <wr-btn outlined (click)="restoreLayout()">Restore layout</wr-btn>
       <wr-btn outlined (click)="closeAll()">Close all</wr-btn>

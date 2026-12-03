@@ -5,9 +5,12 @@ import { WrButton } from 'ngwr/button';
 import { WrComment, WrCommentComposer } from 'ngwr/comment';
 import { WrDate } from 'ngwr/pipes';
 
+import CommentPreview from './comment.preview';
+
 import {
   DocApiComponent,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -25,6 +28,8 @@ interface ChatMessage {
   selector: 'ngwr-comment-page',
   templateUrl: './comment.html',
   imports: [
+    CommentPreview,
+    DocOverviewComponent,
     WrAvatar,
     WrButton,
     WrComment,
@@ -70,13 +75,14 @@ export default class CommentPageComponent {
 
   protected readonly snippets = {
     thread: `<wr-comment author="Ann Lee" time="2 hours ago" [datetime]="posted">
-  <wr-avatar size="2.5rem" alt="">AL</wr-avatar>
+  <wr-avatar size="2.5rem" shape="circle" alt="">AL</wr-avatar>
   Looks good. One question on the empty state below.
   <div wrCommentActions>
-    <button wr-btn size="sm" outlined>Reply</button>
+    <button wr-btn size="sm" ghost>Reply</button>
+    <button wr-btn size="sm" ghost>Like</button>
   </div>
   <wr-comment author="Bob Ray" time="an hour ago">
-    <wr-avatar size="2rem" alt="">BR</wr-avatar>
+    <wr-avatar size="2rem" shape="circle" alt="">BR</wr-avatar>
     It falls back to the placeholder, same as the input.
   </wr-comment>
 </wr-comment>`,

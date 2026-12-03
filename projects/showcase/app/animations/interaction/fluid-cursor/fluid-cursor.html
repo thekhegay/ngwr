@@ -16,8 +16,7 @@
     title="Basic"
     description="Put `<wr-fluid-cursor />` first inside the region it should fill. The parent takes the pointer, passively: the host and its canvas never do, and a finger that draws is never stopped from scrolling. The fluid is a stable-fluids solver in WebGL, one canvas; the context is made at the first move, not at mount, and the frame loop runs only while the host is on screen, the document is visible and the last move is nearer than `trail`, then stops on its own. Move the pointer over the box; click in it."
   >
-    <ngwr-doc-code [code]="snippets.basic" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.basic">
       <div class="ngwr-demo-arena ngwr-demo-arena--backdrop">
         <wr-fluid-cursor />
         <h3 wrTypography variant="h3">Move the pointer here.</h3>
@@ -37,8 +36,12 @@
     title="Colours"
     description="A stroke cycles through `--wr-fluid-cursor-color-1` to `-5`, primary, danger, warning, success and info by default, one full cycle every 900px of travel; set them on the host, where the defaults are declared. `rainbow` cycles the hue circle instead. The surface decides how the ink is laid: on a light one it covers as ink, its colour at full saturation under a coverage that rises with its density, so it reads as ink on white and not as a glow; on a dark one the thin end is pulled down, so a trail goes out crisply instead of hanging as haze."
   >
-    <ngwr-doc-code [code]="snippets.rainbow" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.rainbow },
+        { label: 'HTML, own colours', language: 'angular-html', code: snippets.colours },
+      ]"
+    >
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption"><code>rainbow</code></p>
@@ -64,15 +67,13 @@
         </div>
       </div>
     </ngwr-doc-snippet>
-    <ngwr-doc-code [code]="snippets.colours" language="angular-html" />
   </ngwr-doc-section>
 
   <ngwr-doc-section
     title="Calmer"
     description="`swirl` is how strongly the eddies are fed back, `force` how much of the pointer's speed the fluid takes, `size` the radius of what a move lays, in px, `intensity` how much dye it lays, `trail` how long the dye lasts, in seconds, and `momentum` how long the motion does. Less swirl and force with a wider, longer trail is slow ink in still water."
   >
-    <ngwr-doc-code [code]="snippets.calm" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.calm">
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption">Default</p>
@@ -98,8 +99,7 @@
     title="Click splash"
     description="A primary click or a tap on the parent splashes the ink outward from the point, a ring of eight rays in the next colour of the cycle; `clickSplash` false turns it off. The listener is passive and stops nothing, so a link or a button over the ink works as before."
   >
-    <ngwr-doc-code [code]="snippets.splash" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.splash">
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption">Default</p>

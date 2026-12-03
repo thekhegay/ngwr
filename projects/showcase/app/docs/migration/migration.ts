@@ -26,6 +26,11 @@ export default class MigrationPageComponent {
   /** What `ng update ngwr` does for each major, newest first. */
   protected readonly majors: readonly Change[] = [
     {
+      before: 'v17',
+      after:
+        'Rewrites the renamed colour tokens and the `<wr-result>` input, type, class and hook, lists a removed token that is set and a bound `error`.',
+    },
+    {
       before: 'v16',
       after:
         'Rewrites the renamed functions, constants, types, inputs, toast option and harness method, lists `ngwr/animations/core` and `isOpen.set()`.',
@@ -52,6 +57,79 @@ export default class MigrationPageComponent {
     {
       before: 'You are on 15.0.0-rc.0 or rc.1, which shipped without a codemod',
       after: '`migration-v15`. The next `ng update ngwr` runs it too.',
+    },
+  ];
+
+  /** The theme tokens v17 dropped, each a second name for its successor. */
+  protected readonly v17Tokens: readonly Change[] = [
+    { before: '`--wr-color-white`', after: '`--wr-color-surface`', update: 'Rewrites' },
+    {
+      before: '`--wr-color-text-muted`, `--wr-color-text-faint`',
+      after: '`--wr-color-on-surface-muted`',
+      update: 'Rewrites reads, lists a value set',
+    },
+    {
+      before: '`--wr-color-<intent>-soft-contrast`',
+      after: '`--wr-color-<intent>-ink`',
+      update: 'Rewrites reads, lists a value set',
+    },
+  ];
+
+  protected readonly v17Result: readonly Change[] = [
+    { before: '`status` on `<wr-result>`', after: '`type`', update: 'Rewrites' },
+    { before: '`status="error"`', after: '`type="danger"`', update: 'Rewrites' },
+    { before: "`'error'` in a `[type]` binding", after: "`'danger'`", update: 'Lists files' },
+    { before: '`WrResultStatus`', after: '`WrResultType`', update: 'Rewrites' },
+    { before: '`.wr-result--error`', after: '`.wr-result--danger`', update: 'Rewrites' },
+    { before: '`--wr-result-error-color`', after: '`--wr-result-danger-color`', update: 'Rewrites' },
+    {
+      before: '`fileUpload.size`, `fileUpload.unitByte`, `unitKb`, `unitMb`, `unitGb`, `unitTb`',
+      after: 'Gone. `<wr-file-upload>` prints sizes as `wrBytes` does: `3.4 kB`.',
+      update: 'Nothing',
+    },
+    {
+      before: 'The colour picker HEX field and `WrColorPickerHarness.getHex()` read `#3969e2ff`',
+      after: '`#3969e2` at full opacity. `value` is written as before.',
+      update: 'Nothing',
+    },
+  ];
+
+  /** What v17 draws differently. No codemod: nothing in the source changes. */
+  protected readonly v17Visual: readonly Change[] = [
+    {
+      before: 'Table cell padding',
+      after: 'From 10px by 14px to 12px by 16px. Set `--wr-table-cell-padding-y` and `-x` to keep the old one.',
+    },
+    {
+      before: 'Headings in `.wr-typeset`',
+      after: 'All six are bold. `--wr-typeset-headings-font-weight` sets the weight.',
+    },
+    {
+      before: 'A `<wr-icon>` in a field affix, a select trigger and an option',
+      after:
+        'Follows the icon scale by field size. `--wr-input-group-icon-size`, `--wr-select-icon-size` and `--wr-option-icon-size` set it.',
+    },
+    {
+      before: 'Text in a card, a collapse, sortable list rows and transfer rows',
+      after:
+        'From the page size (16px) to 14px. A card header stays 16px. Transfer rows go from 12px (14px at `lg`) to 12, 14 and 16px by size. `--wr-card-font-size`, `--wr-collapse-font-size`, `--wr-collapse-header-font-size`, `--wr-sortable-list-font-size` and `--wr-transfer-item-font-size` set it.',
+    },
+    {
+      before: '`--wr-chart-track`',
+      after: 'From a 60% wash of `--wr-border-base` to `--wr-color-fill-strong`.',
+    },
+    {
+      before: 'The splitter divider',
+      after:
+        'From a 4px bar under a bordered pill to the handle `wrResizable` draws: an 8px strip, a hairline and a grip. `--wr-splitter-divider-*` and `--wr-splitter-handle-*` size and colour it. `--wr-splitter-handle-border` is gone.',
+    },
+    {
+      before: 'A `selectable` graph node under the pointer',
+      after: 'Lifts to the shadow of a hoverable card. `--wr-graph-node-hover-shadow: none` keeps it flat.',
+    },
+    {
+      before: 'Graph arrowheads',
+      after: 'From 6px long to 8px.',
     },
   ];
 
@@ -565,6 +643,12 @@ export default class MigrationPageComponent {
     recover: `ng update ${NGWR_PACKAGE}
 git commit -am "chore: update ngwr"
 ng update ngwr --migrate-only --name=migration-v14`,
+
+    v17Renames: `- <wr-result status="error" title="Failed" />
++ <wr-result type="danger" title="Failed" />
+
+- .card { background: var(--wr-color-white); color: var(--wr-color-text-muted); }
++ .card { background: var(--wr-color-surface); color: var(--wr-color-on-surface-muted); }`,
 
     v16Renames: `- import { KEYS, clamp, type Maybe } from 'ngwr/utils';
 + import { WR_KEYS, wrClamp, type WrMaybe } from 'ngwr/utils';

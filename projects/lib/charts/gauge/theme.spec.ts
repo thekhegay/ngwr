@@ -191,7 +191,7 @@ describe('WrGauge stylesheet on the chart theme', { timeout: COMPILE_TIMEOUT }, 
 
   it('declares the chart theme, so the default colours resolve with this sheet alone', () => {
     expect(css()).toMatch(/--wr-chart-1: var\(--wr-color-primary\)/);
-    expect(css()).toMatch(/--wr-chart-track: color-mix\(in srgb, var\(--wr-border-base\) 60%, transparent\)/);
+    expect(css()).toMatch(/--wr-chart-track: var\(--wr-color-fill-strong\)/);
   });
 
   it('prints the reading at xl and mutes its unit in the chart label colour', () => {

@@ -29,13 +29,16 @@ import {
 } from 'ngwr/table';
 import { WrTableRouting } from 'ngwr/table/router';
 
+import TablePreview from './table.preview';
+
 import {
   DocApiComponent,
+  type DocApiRow,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
-  type DocApiRow,
 } from '#core/components';
 import { API } from '#core/generated/api';
 
@@ -158,6 +161,8 @@ const WIDE_ROWS: readonly Record<string, unknown>[] = [
   selector: 'ngwr-table-page',
   templateUrl: './table.html',
   imports: [
+    TablePreview,
+    DocOverviewComponent,
     RouterLink,
     WrTable,
     WrTableCell,
@@ -369,6 +374,19 @@ export default class TablePageComponent {
     location: { title: 'Location' },
     joined: { title: 'Joined', sortable: true },
     status: { title: 'Status', pin: 'right' },
+  };
+
+  protected readonly groupedRows: readonly Record<string, unknown>[] = [
+    { region: 'Europe', revenueQ1: 420, revenueQ2: 465, costsQ1: 310, costsQ2: 322 },
+    { region: 'Asia', revenueQ1: 380, revenueQ2: 441, costsQ1: 270, costsQ2: 296 },
+    { region: 'Americas', revenueQ1: 510, revenueQ2: 498, costsQ1: 365, costsQ2: 371 },
+  ];
+  protected readonly groupedColumns: WrTableColumns = {
+    region: { title: 'Region' },
+    revenueQ1: { title: 'Q1', group: 'Revenue', align: 'end' },
+    revenueQ2: { title: 'Q2', group: 'Revenue', align: 'end' },
+    costsQ1: { title: 'Q1', group: 'Costs', align: 'end' },
+    costsQ2: { title: 'Q2', group: 'Costs', align: 'end' },
   };
 
   protected readonly resizableColumns: WrTableColumns = {
@@ -681,6 +699,13 @@ effect(() => {
   // …more columns in between…
   status: { title: 'Status', pin: 'right' },
 };`,
+    grouped: `const columns: WrTableColumns = {
+  region: { title: 'Region' },
+  revenueQ1: { title: 'Q1', group: 'Revenue', align: 'end' },
+  revenueQ2: { title: 'Q2', group: 'Revenue', align: 'end' },
+  costsQ1: { title: 'Q1', group: 'Costs', align: 'end' },
+  costsQ2: { title: 'Q2', group: 'Costs', align: 'end' },
+};`,
     resizable: `const columns: WrTableColumns = {
   name:  { title: 'Name', resizable: true },
   email: { title: 'Email', resizable: true, width: 240 },
@@ -819,7 +844,7 @@ const columns: WrTableColumns = {
 </section>`,
     virtual: `<wr-table
   virtualScroll
-  [rowHeight]="41"
+  [rowHeight]="45"
   [viewportHeight]="440"
   [columns]="columns"
   [items]="rows"
@@ -1095,6 +1120,7 @@ interface WrTableColumn<T = object> {
   sortable?: boolean;
   filterItems?: readonly WrTableFilterItem[];
   pin?: 'left' | 'right';
+  group?: string;
   hideable?: boolean;
   editable?: boolean;
   resizable?: boolean;

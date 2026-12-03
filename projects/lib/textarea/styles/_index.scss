@@ -15,6 +15,7 @@
   --wr-textarea-placeholder: var(--wr-color-placeholder);
   --wr-textarea-bg: var(--wr-color-surface);
   --wr-textarea-border: var(--wr-border-base);
+  --wr-textarea-border-hover: var(--wr-border-strong);
   --wr-textarea-radius: var(--wr-control-radius-md);
   --wr-textarea-ring: transparent;
   --wr-textarea-padding-y: var(--wr-space-sm);
@@ -23,6 +24,11 @@
   --wr-textarea-font-size: var(--wr-text-sm);
   --wr-textarea-line-height: var(--wr-control-line-height-md);
   --wr-textarea-clear-radius: var(--wr-border-radius-pill);
+  --wr-textarea-actions-color: var(--wr-color-on-surface-muted);
+  --wr-textarea-clear-hover-bg: color-mix(in srgb, var(--wr-color-on-surface) 6%, transparent);
+  --wr-textarea-clear-hover-color: var(--wr-color-on-surface);
+  --wr-textarea-resize-color: var(--wr-color-on-surface-muted);
+  --wr-textarea-resize-hover-color: var(--wr-color-on-surface);
   // The box the × and the spinner each take, and the room the text leaves for it.
   --_action-size: 1.125rem;
 
@@ -30,14 +36,19 @@
   color: var(--wr-textarea-color);
   border: 1px solid var(--wr-textarea-border);
   @include theme.smooth-br(var(--wr-textarea-radius));
-  box-shadow: 0 0 0 3px var(--wr-textarea-ring);
+  box-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-textarea-ring);
   transition:
     border-color var(--wr-transition-base),
     background var(--wr-transition-base);
 
+  // Zero specificity past the class: an error state set through the hook wins.
+  &:where(:hover:not(.wr-textarea--focused, .wr-textarea--disabled, .wr-textarea--readonly)) {
+    --wr-textarea-border: var(--wr-textarea-border-hover);
+  }
+
   &--focused {
     --wr-textarea-border: var(--wr-color-primary);
-    --wr-textarea-ring: color-mix(in srgb, var(--wr-color-primary) 15%, transparent);
+    --wr-textarea-ring: var(--wr-focus-field-halo);
   }
 
   &--disabled {
@@ -50,7 +61,7 @@
   // submits — so the cue is the fill and the cursor, never the disabled
   // treatment. The same pair `.wr-input[readonly]` draws.
   &--readonly {
-    --wr-textarea-bg: var(--wr-color-fill);
+    --wr-textarea-bg: var(--wr-color-fill-subtle);
     cursor: default;
   }
 
@@ -103,6 +114,22 @@
 
   &--no-resize &__native {
     resize: none;
+  }
+
+  // `autosize` where the browser has `field-sizing`: layout grows the field and
+  // these are the heights the measuring script lands on. `rows` is the floor,
+  // because the attribute stops sizing the field here, and `maxRows` the
+  // ceiling, which also wins over a taller `rows`. The field is border-box with
+  // no border, so each bound is its lines plus the block padding.
+  &--grow &__native {
+    --_pad-block: calc(2 * var(--wr-textarea-padding-y) * var(--wr-density-y, 1));
+    --_floor: calc(var(--_rows) * 1lh + var(--_pad-block));
+    // Invalid without `--_max-rows`, which is what makes the fallbacks apply.
+    --_cap: calc(var(--_max-rows) * var(--_cap-row, 1lh) + var(--_pad-block));
+
+    field-sizing: content;
+    min-height: min(var(--_floor), var(--_cap, var(--_floor)));
+    max-height: var(--_cap, none);
   }
 
   &__native {
@@ -158,7 +185,7 @@
     gap: var(--wr-space-xs);
     // One line of the field's own text tall, so both centre on the first line.
     height: var(--wr-textarea-line-height);
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-textarea-actions-color);
     font-size: var(--wr-textarea-font-size);
   }
 
@@ -176,8 +203,8 @@
       color 0.12s ease;
 
     &:hover {
-      background: color-mix(in srgb, var(--wr-color-on-surface) 6%, transparent);
-      color: var(--wr-color-on-surface);
+      background: var(--wr-textarea-clear-hover-bg);
+      color: var(--wr-textarea-clear-hover-color);
     }
   }
 
@@ -204,7 +231,7 @@
     // only ground it is drawn on: `--disabled` is the one state that repaints the
     // field, and `showHandle()` hides the grip there. No gate reports this: axe
     // ships no non-text-contrast rule.
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-textarea-resize-color);
     touch-action: none;
     transition: color var(--wr-transition-base);
 
@@ -226,8 +253,8 @@
     }
 
     .wr-icon__svg {
-      width: 0.875rem;
-      height: 0.875rem;
+      width: var(--wr-icon-size-sm);
+      height: var(--wr-icon-size-sm);
     }
 
     // One step up from rest. This repeated the rest colour from the day the rest
@@ -235,7 +262,7 @@
     // `-on-surface` is the next role up, 17.85:1 light and 15.73:1 dark against
     // the 5.35 and 7.64 at rest.
     &:hover {
-      color: var(--wr-color-on-surface);
+      color: var(--wr-textarea-resize-hover-color);
     }
   }
 }

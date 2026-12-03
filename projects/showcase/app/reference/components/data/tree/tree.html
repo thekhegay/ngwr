@@ -1,16 +1,17 @@
 <ngwr-doc-page
   title="Tree"
-  updated="16.5.0"
+  updated="17.0.0"
   description="A nested list to browse and select from, inline or as a dropdown picker."
   [keywords]="['tree', 'tree-select', 'wr-tree', 'hierarchy', 'folders']"
   [labels]="['Composite']"
 >
+  <ngwr-doc-overview><ngwr-tree-preview /></ngwr-doc-overview>
+
   <ngwr-doc-section
     title="Single selection"
     description="Bind `[(selected)]` and `[(expanded)]` to arrays of node ids. A click anywhere on a branch row opens it; turn `expandOnClick` off to leave that to the arrow."
   >
-    <ngwr-doc-code [code]="snippets.single" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.single">
       <wr-tree ariaLabel="Project files" [nodes]="folders" [(selected)]="singleSelected" [(expanded)]="expanded" />
       <small style="display: block; margin-top: 0.5rem; color: var(--wr-color-on-surface-muted)">
         Selected: {{ singleSelected().join(', ') || '(none)' }}
@@ -22,8 +23,7 @@
     title="Multi selection"
     description="A plain click replaces the selection; Cmd or Ctrl + click adds and removes a row."
   >
-    <ngwr-doc-code [code]="snippets.multi" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.multi">
       <wr-tree ariaLabel="Project files" [nodes]="folders" [(selected)]="multiSelected" selectionMode="multi" />
       <small style="display: block; margin-top: 0.5rem; color: var(--wr-color-on-surface-muted)">
         Selected: {{ multiSelected().join(', ') || '(none)' }}
@@ -35,8 +35,7 @@
     title="Combobox mode — single"
     description='`openOn="overlay"` makes the tree a dropdown picker. Bind `[(value)]` or `[formField]`.'
   >
-    <ngwr-doc-code [code]="snippets.overlaySingle" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.overlaySingle">
       <wr-tree
         openOn="overlay"
         [nodes]="folders"
@@ -51,8 +50,7 @@
   </ngwr-doc-section>
 
   <ngwr-doc-section title="Combobox mode — sizes" description="`size` is `sm`, `md` (default) or `lg`, on the trigger.">
-    <ngwr-doc-code [code]="snippets.overlaySizes" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.overlaySizes">
       <div style="display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap">
         @for (s of sizes; track s) {
           <wr-tree openOn="overlay" [size]="s" [nodes]="folders" [placeholder]="s" [(value)]="comboSized" />
@@ -65,8 +63,7 @@
     title="Combobox mode — multi + chips"
     description="`maxTagCount` caps the chips shown before `+N more`. `defaultExpandAll` opens every parent on first open."
   >
-    <ngwr-doc-code [code]="snippets.overlayMulti" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.overlayMulti">
       <wr-tree
         openOn="overlay"
         [nodes]="folders"
@@ -91,8 +88,7 @@
     title="Virtual scroll"
     description="For a large tree, set `virtualScroll` and `viewportHeight`. `rowHeight` is measured when left at `0`."
   >
-    <ngwr-doc-code [code]="snippets.virtual" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.virtual">
       <wr-tree
         ariaLabel="Generated folders"
         [nodes]="bigTree"
@@ -108,12 +104,36 @@
   </ngwr-doc-section>
 
   <ngwr-doc-section
+    title="Sticky parents"
+    description="With `virtualScroll` on, `stickyParents` pins the open parents of the top row while the tree scrolls. Click a pinned row to go back to it, or its arrow to collapse it."
+  >
+    <ngwr-doc-snippet [code]="snippets.sticky">
+      <wr-tree
+        ariaLabel="Generated folders"
+        [nodes]="bigTree"
+        [(expanded)]="stickyExpanded"
+        virtualScroll
+        stickyParents
+        [viewportHeight]="320"
+      />
+    </ngwr-doc-snippet>
+    <p>
+      The pinned rows take a third of the viewport at most, outermost levels first. They paint through
+      <code>--wr-tree-sticky-bg</code> and <code>--wr-tree-sticky-border</code>: set the first when the tree sits on a
+      surface of another colour.
+    </p>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
     title="Lazy children"
     description="A node with `hasChildren` and no `children` loads them on its first expand, through `loadChildren`. The answer is cached; a failed load shows a retry."
   >
-    <ngwr-doc-code [code]="snippets.lazy" language="angular-html" />
-    <ngwr-doc-code [code]="snippets.lazyTs" language="typescript" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.lazy },
+        { label: 'TS', language: 'typescript', code: snippets.lazyTs },
+      ]"
+    >
       <wr-tree ariaLabel="Mail folders" selectionMode="none" [nodes]="remote" [loadChildren]="loadFolder" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -122,8 +142,7 @@
     title="Filter"
     description="`filter` keeps the matching nodes and their ancestors, opens the ancestors and highlights the match. `[(expanded)]` is not written, so clearing the text restores it. `filterFn` replaces the label match. A filter that matches nothing shows an empty state, `noMatchesLabel` sets its text."
   >
-    <ngwr-doc-code [code]="snippets.filter" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.filter">
       <input
         wrInput
         placeholder="Filter files"
@@ -145,8 +164,7 @@
     title="Cascading checks"
     description="In multi mode, `cascade` draws a checkbox on every row. Checking a parent checks what is below it, and a parent with some of it checked is mixed. The value holds every checked node, parents included, and never a mixed one."
   >
-    <ngwr-doc-code [code]="snippets.cascade" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.cascade">
       <wr-tree
         ariaLabel="Project files"
         selectionMode="multi"
@@ -165,9 +183,12 @@
     title="Drag and drop"
     description="`draggable` lets a row be dragged between rows to reorder, or onto a row to become its child. The tree emits `nodeMove` and does not change `nodes`: apply it with `wrMoveTreeNode`. `canDrop` refuses a target."
   >
-    <ngwr-doc-code [code]="snippets.drag" language="angular-html" />
-    <ngwr-doc-code [code]="snippets.dragTs" language="typescript" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.drag },
+        { label: 'TS', language: 'typescript', code: snippets.dragTs },
+      ]"
+    >
       <wr-tree
         ariaLabel="Project files"
         selectionMode="none"

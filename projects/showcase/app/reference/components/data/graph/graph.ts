@@ -14,10 +14,13 @@ import {
   type WrGraphNode,
 } from 'ngwr/graph';
 
+import GraphPreview from './graph.preview';
+
 import {
   DocApiComponent,
   type DocApiRow,
   type DocCodeFile,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -52,6 +55,20 @@ const WORKFLOW_EDGES: readonly WrGraphEdge[] = [
   { from: 'sketch', to: 'draft' },
   { from: 'outline', to: 'draft' },
   { from: 'draft', to: 'publish' },
+];
+
+const FLOW_NODES: readonly WrGraphNode[] = [
+  { id: 'mine', label: 'Mine' },
+  { id: 'smelter', label: 'Smelter' },
+  { id: 'mill', label: 'Mill' },
+  { id: 'depot', label: 'Depot' },
+];
+
+const FLOW_EDGES: readonly WrGraphEdge[] = [
+  { from: 'mine', to: 'smelter', color: 'var(--wr-color-warning)', label: 'iron ore' },
+  { from: 'mine', to: 'mill', color: 'var(--wr-color-info)', label: 'stone' },
+  { from: 'smelter', to: 'depot', color: 'var(--wr-color-warning)', label: 'ingots' },
+  { from: 'mill', to: 'depot', label: 'gravel' },
 ];
 
 const TEAM_NODES: readonly WrGraphNode<TeamEntry>[] = [
@@ -156,6 +173,8 @@ class DelayedLayoutDirective {}
   templateUrl: './graph.html',
   styleUrl: './graph.scss',
   imports: [
+    GraphPreview,
+    DocOverviewComponent,
     WrGraph,
     WrGraphNodeTemplate,
     WrAvatar,
@@ -170,6 +189,8 @@ class DelayedLayoutDirective {}
 export default class GraphPageComponent {
   protected readonly workflowNodes = WORKFLOW_NODES;
   protected readonly workflowEdges = WORKFLOW_EDGES;
+  protected readonly flowNodes = FLOW_NODES;
+  protected readonly flowEdges = FLOW_EDGES;
   protected readonly teamNodes = TEAM_NODES;
   protected readonly teamEdges = TEAM_EDGES;
   protected readonly packageNodes = PACKAGE_NODES;
@@ -228,6 +249,34 @@ export class Workflow {
     { from: 'outline', to: 'draft' },
     { from: 'draft', to: 'publish' },
   ];
+}`,
+    },
+  ];
+
+  protected readonly flowFiles: readonly DocCodeFile[] = [
+    {
+      label: 'HTML',
+      language: 'angular-html',
+      code: `<wr-graph [nodes]="nodes" [edges]="edges" ariaLabel="Ore flows" />`,
+    },
+    {
+      label: 'TS',
+      language: 'angular-ts',
+      code: `protected readonly edges: readonly WrGraphEdge[] = [
+  { from: 'mine', to: 'smelter', color: 'var(--wr-color-warning)', label: 'iron ore' },
+  { from: 'mine', to: 'mill', color: 'var(--wr-color-info)', label: 'stone' },
+  { from: 'smelter', to: 'depot', color: 'var(--wr-color-warning)', label: 'ingots' },
+  // No colour: the \`--wr-graph-edge-color\` look.
+  { from: 'mill', to: 'depot', label: 'gravel' },
+];`,
+    },
+    {
+      label: 'SCSS',
+      language: 'scss',
+      code: `wr-graph {
+  --wr-graph-edge-label-color: var(--wr-color-on-surface-muted);
+  --wr-graph-edge-label-background: var(--wr-graph-background);
+  --wr-graph-edge-label-font-size: var(--wr-text-xs);
 }`,
     },
   ];
@@ -728,6 +777,19 @@ export class Dependencies {
       sub: true,
     },
     { name: 'to', description: 'Id of the child.', type: 'string', required: true, sub: true },
+    {
+      name: 'color',
+      description: 'Any CSS colour, `var(--x)` included. Paints the line and its arrowhead, selected or not.',
+      type: 'string',
+      sub: true,
+    },
+    {
+      name: 'label',
+      description:
+        'Short text at the middle of the route, on a backing of the graph surface. Hidden from screen readers.',
+      type: 'string',
+      sub: true,
+    },
     {
       name: 'WrGraphLayout',
       description: 'The layout engine, and its DI token. Provide a subclass to replace the built-in layout.',

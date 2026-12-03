@@ -53,8 +53,10 @@
   --wr-chart-separator: var(--wr-color-surface);
   // The opacity of everything but the series under the pointer.
   --wr-chart-dim: 0.35;
-  // The unfilled part of a gauge, a meter or a bullet, and a cell with no data.
-  --wr-chart-track: color-mix(in srgb, var(--wr-border-base) 60%, transparent);
+  // The unfilled part of a gauge, a meter or a bullet, and a cell with no data. A fill
+  // role, not a wash of the border: `prefers-contrast: more` darkens the border, and
+  // what is drawn or written on the track would lose contrast with it.
+  --wr-chart-track: var(--wr-color-fill-strong);
   // The band behind the category under the pointer.
   --wr-chart-band: color-mix(in srgb, var(--wr-color-on-surface) 6%, transparent);
   // A mark moving to a new value, and a hover change. Both are 0s under reduced motion.

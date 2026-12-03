@@ -3,6 +3,7 @@ import { Component, computed, input } from '@angular/core';
 import { DocCodeComponent } from '../doc-code/doc-code';
 import { useExampleFiles } from '../doc-code/example-files';
 import type { DocCodeFile } from '../doc-code/types';
+import { DocCodeFoldComponent } from '../doc-code-fold/doc-code-fold';
 
 import type { ShikiLang } from '#core/shiki';
 
@@ -10,9 +11,9 @@ import type { ShikiLang } from '#core/shiki';
  * Live demo paired with its source code.
  *
  * Project the live demo as default content; pass the matching source via
- * the `code` input (single file) or `files` (multi-tab). Empty source
- * collapses the code block, leaving just the demo. Indentation is
- * normalized internally.
+ * the `code` input (single file) or `files` (multi-tab). The source sits
+ * folded under the demo, behind a "Show code" strip; empty source renders
+ * neither, leaving just the demo. Indentation is normalized internally.
  *
  * The demo used to carry two buttons of its own — "Open in StackBlitz" and a
  * phone-frame toggle. Both are gone: the playground is one link in the header
@@ -34,7 +35,7 @@ import type { ShikiLang } from '#core/shiki';
   host: { class: 'wr-not-typeset' },
   templateUrl: './doc-snippet.html',
   styleUrl: './doc-snippet.scss',
-  imports: [DocCodeComponent],
+  imports: [DocCodeComponent, DocCodeFoldComponent],
 })
 export class DocSnippetComponent {
   readonly code = input<string>('');
@@ -43,7 +44,7 @@ export class DocSnippetComponent {
 
   protected readonly resolvedFiles = useExampleFiles({ code: this.code, language: this.language, files: this.files });
 
-  /** Drives the border between demo + code (hidden when nothing to show). */
+  /** Whether there is source to fold under the demo. */
   protected readonly hasCode = computed(() => {
     const fs = this.resolvedFiles();
     if (fs?.some(f => f.code.trim().length > 0)) return true;

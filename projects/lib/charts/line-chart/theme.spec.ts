@@ -789,7 +789,9 @@ describe('WrLineChart stylesheet on the chart theme', { timeout: COMPILE_TIMEOUT
   });
 
   it('gives forced colors its own strokes for the frame and the ring', () => {
-    const forced = /@media \(forced-colors: active\)\s*\{([\s\S]*?)\n\}/.exec(css())?.[1] ?? '';
+    const forced = [...css().matchAll(/@media \(forced-colors: active\)\s*\{([\s\S]*?)\n\}/g)]
+      .map(m => m[1])
+      .join('\n');
     expect(forced).toMatch(/\.wr-line-chart__grid-line \{\s*stroke: GrayText/);
     expect(forced).toMatch(/\.wr-line-chart__grid-line--zero,\s*\.wr-line-chart__crosshair \{\s*stroke: CanvasText/);
     expect(forced).toMatch(/\.wr-line-chart__hover-dot-ring \{\s*stroke: Canvas;/);

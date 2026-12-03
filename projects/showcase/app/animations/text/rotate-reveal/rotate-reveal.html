@@ -9,8 +9,7 @@
     title="Basic"
     description="`<wr-rotate-reveal>` is inline: put it in the sentence where the word goes and pass the words as `words`. The first word is what the server and a still page show. The list plays once, and after the last word the first comes back and stays. The widths come from one measurement in the browser, never from a layout read per swap."
   >
-    <ngwr-doc-code [code]="snippets.basic" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.basic">
       <p wrTypography variant="lead">
         Zoneless, SSR-safe, <wr-rotate-reveal [words]="qualities" /> with no accessor layer in between.
       </p>
@@ -21,8 +20,7 @@
     title="Loop and hold"
     description="`hold` is how long a word stands before the next replaces it, 2400 ms unset. `loop` keeps cycling instead of stopping on the first word after one pass. A pointer over the sentence, or focus in it, pauses the hold so the word being read does not change under the reader; leaving resumes it."
   >
-    <ngwr-doc-code [code]="snippets.loop" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.loop">
       <p wrTypography variant="lead">
         Signal Forms <wr-rotate-reveal [words]="verbs" loop hold="1200" /> on every keystroke.
       </p>
@@ -33,9 +31,12 @@
     title="Delay"
     description="`delay` is the pause before the first word's hold starts counting, from the moment the host is in view: room for an entrance above it to finish. The offset a letter travels and the gap between letters are CSS variables."
   >
-    <ngwr-doc-code [code]="snippets.delay" language="angular-html" />
-    <ngwr-doc-code [code]="snippets.styled" language="scss" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.delay },
+        { label: 'SCSS', language: 'scss', code: snippets.styled },
+      ]"
+    >
       <p wrTypography variant="lead">Built to be <wr-rotate-reveal [words]="tones" delay="1700" />.</p>
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -44,8 +45,7 @@
     title="The phrase a screen reader hears"
     description='The slot is `aria-hidden` and a visually hidden phrase beside it names every word once: "A, B and C". The joining word comes from the i18n catalog (`rotateReveal.conjunction`), so an app with `ngwr/i18n/de` hears "und"; `conjunctionLabel` overrides it for one instance.'
   >
-    <ngwr-doc-code [code]="snippets.label" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.label">
       <p wrTypography variant="lead">Built to be <wr-rotate-reveal [words]="tones" conjunctionLabel="or" />.</p>
     </ngwr-doc-snippet>
   </ngwr-doc-section>

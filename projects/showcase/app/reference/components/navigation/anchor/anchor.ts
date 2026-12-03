@@ -2,20 +2,32 @@ import { Component } from '@angular/core';
 
 import { WrAnchor, type WrAnchorLink } from 'ngwr/anchor';
 
+import AnchorPreview from './anchor.preview';
+
 import {
   DocApiComponent,
+  type DocApiRow,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
-  type DocApiRow,
 } from '#core/components';
 import { API } from '#core/generated/api';
 
 @Component({
   selector: 'ngwr-anchor-page',
   templateUrl: './anchor.html',
-  imports: [WrAnchor, DocPageComponent, DocSectionComponent, DocSnippetComponent, DocCodeComponent, DocApiComponent],
+  imports: [
+    AnchorPreview,
+    DocOverviewComponent,
+    WrAnchor,
+    DocPageComponent,
+    DocSectionComponent,
+    DocSnippetComponent,
+    DocCodeComponent,
+    DocApiComponent,
+  ],
 })
 export default class AnchorPageComponent {
   protected readonly links: readonly WrAnchorLink[] = [

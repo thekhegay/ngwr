@@ -38,8 +38,8 @@
     --wr-slider-mark-size: 0.375rem;
     --wr-slider-label-font-size: var(--wr-text-xs);
     --wr-slider-label-line-height: var(--wr-text-xs-leading);
-    // 11px: the scale stops at `xs`, which is what a mark's label reads at `md`.
-    --wr-slider-mark-label-font-size: 0.6875rem;
+    // One step under `md`, whose mark label reads `xs`.
+    --wr-slider-mark-label-font-size: var(--wr-text-2xs);
   }
 
   &--lg,

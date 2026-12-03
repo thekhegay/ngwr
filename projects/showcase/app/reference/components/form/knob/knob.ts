@@ -2,9 +2,11 @@ import { Component, signal } from '@angular/core';
 
 import { WrKnob } from 'ngwr/knob';
 
+import KnobPreview from './knob.preview';
+
 import {
   DocApiComponent,
-  DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -14,7 +16,15 @@ import { API } from '#core/generated/api';
 @Component({
   selector: 'ngwr-knob-page',
   templateUrl: './knob.html',
-  imports: [WrKnob, DocPageComponent, DocSectionComponent, DocSnippetComponent, DocCodeComponent, DocApiComponent],
+  imports: [
+    KnobPreview,
+    DocOverviewComponent,
+    WrKnob,
+    DocPageComponent,
+    DocSectionComponent,
+    DocSnippetComponent,
+    DocApiComponent,
+  ],
 })
 export default class KnobPageComponent {
   protected readonly value = signal(45);

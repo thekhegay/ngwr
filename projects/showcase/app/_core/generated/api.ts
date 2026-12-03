@@ -21,6 +21,10 @@ import type { DocApiRow } from '#core/components';
  * compile error instead of `undefined` at runtime.
  */
 export const API = {
+  // <wr-accordion>
+  WrAccordion: [
+    { name: "headingLevel", description: "Heading level (1 to 6) a child header sits in when the child sets none. `null` leaves the header a bare button.", type: "WrCollapseHeadingLevel | null", default: "null" },
+  ],
   // <[wrAffix]>
   WrAffix: [
     { name: "wrAffixOffsetTop", description: "Pixels from the top of the scroll container when stuck.", type: "number", default: "0" },
@@ -93,6 +97,12 @@ export const API = {
     { name: "size", description: "Size variant.", type: "WrBadgeSize", default: "'md'" },
     { name: "shape", description: "Corner treatment. Mirrors `<wr-btn>` — `rounded` (default) uses the small form-radius; `pill` rounds the ends fully.", type: "WrBadgeShape", default: "'rounded'" },
     { name: "outlined", description: "Outlined style — transparent fill, colored border and text.", type: "boolean", default: "false" },
+    { name: "count", description: "A number the badge draws itself, grouped per `LOCALE_ID`. `null` draws nothing and leaves the badge to its projected text. `0` hides the badge unless `showZero` is set.", type: "number | null", default: "null" },
+    { name: "max", description: "The largest `count` drawn as is: past it the badge reads `99+`.", type: "number", default: "99" },
+    { name: "showZero", description: "Keep a `count` of `0` on screen.", type: "boolean", default: "false" },
+    { name: "dot", description: "A small circle with no text, which also drops the `count` and any projected text. Colour is all it shows, so name it with `ariaLabel` unless the words beside it already say the state.", type: "boolean", default: "false" },
+    { name: "ariaLabel", description: "Text for a screen reader, drawn visually hidden: the name of a `dot`, or what a `count` counts (`3 unread messages`), read in place of the bare number.", type: "string | null", default: "null" },
+    { name: "anchor", description: "Pin the badge to the top end corner of the nearest `.wr-badge-anchor` wrapper, over an icon button or an avatar. An anchored badge with nothing to draw is hidden.", type: "boolean", default: "false" },
   ],
   // <wr-bar-chart>
   WrBarChart: [
@@ -187,6 +197,11 @@ export const API = {
     { name: "label", description: "Accessible name for the toggle button. Falls back to `burger.label`, then `'Toggle menu'`.", type: "string | null", default: "null" },
     { name: "disabled", description: "Disable the toggle.", type: "boolean", default: "false" },
   ],
+  // <[wrBusy]>
+  WrBusy: [
+    { name: "wrBusy", description: "Whether the host is busy.", type: "boolean", default: "false" },
+    { name: "wrBusyLabel", description: "What is announced when the host turns busy. Falls back to `spinner.label`, then `'Loading'`.", type: "string | null", default: "null" },
+  ],
   // <wr-btn, button[wr-btn], a[wr-btn]>
   WrButton: [
     { name: "color", description: "Color variant. Omit for the neutral default style.", type: "WrColor | null", default: "null" },
@@ -200,6 +215,7 @@ export const API = {
     { name: "block", description: "Stretch the button to fill its parent's width.", type: "boolean", default: "false" },
     { name: "loading", description: "Show a spinner overlaying the label. Layout is preserved.", type: "boolean", default: "false" },
     { name: "disabledWhenLoading", description: "When `loading` is `true` and this is also `true`, pointer events are suppressed and the button reports as disabled to assistive tech.", type: "boolean", default: "true" },
+    { name: "pressed", description: "Toggle state. `undefined` (default) is a plain button: no `aria-pressed`, and a click changes nothing. A boolean makes it a toggle button: `aria-pressed`, the `wr-btn--pressed` modifier, and a click flips it (unless the button is disabled or loading). A `model()` takes no attribute transform, so set it as `[pressed]=\"true\"` or two-way as `[(pressed)]=\"on\"`; a bare `pressed` attribute is not a value. Has no effect on an `<a wr-btn>`, which is a link, not a button.", type: "boolean | undefined", default: "undefined" },
   ],
   // <wr-btn-group>
   WrButtonGroup: [
@@ -219,6 +235,7 @@ export const API = {
     { name: "autoFocus", description: "Move real focus onto the roving cell as soon as the grid is on screen. Off by default: a standalone `<wr-calendar>` sitting in a page must not steal focus on load. `wr-date-picker` turns it on for the popup it opens from its trigger, where the user asked to be taken to the calendar.", type: "boolean", default: "false" },
     { name: "disabled", description: "Disable interaction entirely.", type: "boolean", default: "false" },
     { name: "readonly", description: "Read-only: the grid keeps its tab stop, the arrows still move the cursor and the header still pages through months and years, but picking a day writes nothing. Bound automatically from the field's readonly state when used with `[formField]`. Mirrored as `aria-readonly` on the day grid.", type: "boolean", default: "false" },
+    { name: "showToday", description: "Shows a Today button under the grid: it picks today, if `min`, `max` and `dateFilter` allow it, and brings the day view to its month. Single mode and day granularity only; a range or a period view has no such pick.", type: "boolean", default: "false" },
     { name: "ariaLabel", description: "Accessible name of the day grid, for a calendar that stands alone: a `role=\"grid\"` has no name of its own. Inside a `<wr-form-field>` the field's label names the grid instead.", type: "string | null", default: "null" },
     { name: "prevMonthLabel", description: "Accessible name of the back arrow on the day view. Falls back to `calendar.prevMonth`, then `'Previous month'`.", type: "string | null", default: "null" },
     { name: "nextMonthLabel", description: "Accessible name of the forward arrow on the day view. Falls back to `calendar.nextMonth`, then `'Next month'`.", type: "string | null", default: "null" },
@@ -229,6 +246,7 @@ export const API = {
     { name: "nextYearLabel", description: "Accessible name of the forward arrow on the month view. Falls back to `calendar.nextYear`, then `'Next year'`.", type: "string | null", default: "null" },
     { name: "prevYearsLabel", description: "Accessible name of the back arrow on the year view. Falls back to `calendar.prevYears`, then `'Previous 12 years'`.", type: "string | null", default: "null" },
     { name: "nextYearsLabel", description: "Accessible name of the forward arrow on the year view. Falls back to `calendar.nextYears`, then `'Next 12 years'`.", type: "string | null", default: "null" },
+    { name: "todayLabel", description: "Label of the Today button, `showToday`. Falls back to `calendar.today`.", type: "string | null", default: "null" },
   ],
   // <wr-calendar-heatmap>
   WrCalendarHeatmap: [
@@ -299,6 +317,7 @@ export const API = {
   // <wr-carousel-slide>
   WrCarouselSlide: [
     { name: "roledescription", description: "Word a screen reader speaks IN PLACE OF the `group` role. Falls back to `carousel.slideRoledescription`, then `'slide'`.", type: "string | null", default: "null" },
+    { name: "ariaLabel", description: "Accessible name of the slide. Falls back to its position, \"1 of 6\" (`carousel.slidePosition`); a slide outside a carousel has none.", type: "string | null", default: "null" },
   ],
   // <wr-cascader>
   WrCascader: [
@@ -375,10 +394,12 @@ export const API = {
     { name: "disabled", description: "Disable interaction.", type: "boolean", default: "false" },
     { name: "bordered", description: "Draws the frame, the panel background and the rounded corners. Turn it off for a flat list: no frame, rows split by a divider line between neighbours.", type: "boolean", default: "true" },
     { name: "indicator", description: "The header glyph: `chevron` turns over, `plus` becomes a minus while open.", type: "WrCollapseIndicator", default: "'chevron'" },
+    { name: "headingLevel", description: "Wraps the header button in an element with `role=\"heading\"` at this `aria-level` (1 to 6). When unset the group's level applies; with neither the header is a bare button.", type: "WrCollapseHeadingLevel | null", default: "null" },
   ],
   // <wr-collapse-group>
   WrCollapseGroup: [
     { name: "accordion", description: "When true, only one child may be open at a time.", type: "boolean", default: "false" },
+    { name: "headingLevel", description: "Heading level (1 to 6) a child header sits in when the child sets none. `null` leaves the header a bare button.", type: "WrCollapseHeadingLevel | null", default: "null" },
   ],
   // <wr-color-picker>
   WrColorPicker: [
@@ -525,6 +546,7 @@ export const API = {
     { name: "min", description: "Min selectable date (forwarded to the calendar): a `Date`, or a `YYYY-MM-DD` string under any `valueFormat`. Ignored in `time` mode, and a string that is not a valid day is no bound. A period mode refuses a period that ends before it.", type: "Date | string | undefined", default: "undefined" },
     { name: "max", description: "Max selectable date (forwarded to the calendar): a `Date`, or a `YYYY-MM-DD` string under any `valueFormat`. Ignored in `time` mode, and a string that is not a valid day is no bound. A period mode refuses a period that starts after it.", type: "Date | string | undefined", default: "undefined" },
     { name: "dateFilter", description: "Predicate to disable specific dates (forwarded to the calendar). Ignored in `time` mode. Called with a `Date` at local midnight under either `valueFormat`.", type: "((date: Date) => boolean) | null", default: "null" },
+    { name: "showToday", description: "Shows a Today button in the date panel: it commits today, if `min`, `max` and `dateFilter` allow it, and closes the panel as a day click does. Date mode only, with no period; the range picker has presets for this.", type: "boolean", default: "false" },
     { name: "timeFormat", description: "12 / 24-hour clock, in the time panel and in the field, unless `format` is set. `'auto'` follows the locale. Applies in `time` + `datetime` modes.", type: "'auto' | '12h' | '24h'", default: "'auto'" },
     { name: "showSeconds", description: "Show seconds, in the time panel and in the field, unless `format` is set. Applies in `time` + `datetime` modes.", type: "boolean", default: "false" },
     { name: "step", description: "Minute / second step for the time panel.", type: "number", default: "1" },
@@ -1099,11 +1121,17 @@ export const API = {
     { name: "dividers", description: "Draw a thin divider between items.", type: "boolean", default: "false" },
     { name: "dense", description: "Use compact padding on every item.", type: "boolean", default: "false" },
     { name: "ariaLabel", description: "Optional accessible label for the list.", type: "string", default: "''" },
+    { name: "selection", description: "Make the list a listbox the user picks rows from. `null` keeps the plain `role=\"list\"`. Set, each row is an option carrying its own `value`: Up, Down, Home and End move the focus, typing jumps to a row by its text, and Space, Enter or a click selects. `'single'` keeps one row, `'multiple'` toggles each. A row is one option, so it holds no control of its own in this mode.", type: "WrListSelection | null", default: "null" },
+    { name: "value", description: "The selection: the picked row's `value` or `null` under `selection=\"single\"`, an array of them under `'multiple'`. Bound by `[formField]`, or two-way via `[(value)]`. Unused while `selection` is `null`.", type: "unknown", default: "null" },
+    { name: "(touch)", description: "Emitted when focus leaves a selectable list, so a bound field can mark itself touched.", type: "void" },
+    { name: "disabled", description: "Disable a selectable list: no row takes focus or a click. Bound automatically from the field's disabled state when used with `[formField]`.", type: "boolean", default: "false" },
+    { name: "readonly", description: "Refuse changes to a selectable list while its rows stay focusable and the value still submits. Mirrored as `aria-readonly` on the listbox. Bound automatically from the field's readonly state when used with `[formField]`.", type: "boolean", default: "false" },
   ],
   // <wr-list-item>
   WrListItem: [
     { name: "interactive", description: "Adds hover / cursor styles + keyboard activation.", type: "boolean", default: "false" },
     { name: "disabled", description: "Visual disabled state. Suppresses hover + keyboard activation.", type: "boolean", default: "false" },
+    { name: "value", description: "What the row stands for in a `<wr-list selection>`: the list's `value` is this, or an array of these. Unused in a plain list.", type: "unknown", default: "undefined" },
   ],
   // <wr-loading-bar>
   WrLoadingBarComponent: [
@@ -1204,11 +1232,13 @@ export const API = {
     { name: "showSizeChanger", description: "Render the page-size dropdown.", type: "boolean", default: "false" },
     { name: "showTotal", description: "Render the \"X–Y of Z\" total label.", type: "boolean", default: "false" },
     { name: "align", description: "Horizontal alignment.", type: "WrPaginationAlign", default: "'start'" },
-    { name: "size", description: "Size variant — cascades to every internal button.", type: "WrPaginationSize", default: "'sm'" },
+    { name: "size", description: "Size variant — cascades to every internal button.", type: "WrPaginationSize", default: "'md'" },
     { name: "shape", description: "Cell corner treatment.", type: "WrPaginationShape", default: "'rounded'" },
     { name: "disabled", description: "Disable interaction.", type: "boolean", default: "false" },
     { name: "responsive", description: "Collapse to a compact `‹ page / total ›` pager when the control's own box is too narrow for the full numbered strip (a container query on its own width, not the viewport).", type: "boolean", default: "false" },
     { name: "hideOnSinglePage", description: "Render nothing while everything fits on one page, an empty list included. The host stays in the DOM with `display: none`: no layout box, no tab stop, no landmark, and the total label goes with the strip. With `showSizeChanger` it hides only when the smallest size on offer also gives one page, so choosing a large size cannot remove the way back.", type: "boolean", default: "false" },
+    { name: "showJumper", description: "Render a small field to type a page number into. It commits on Enter and on blur, clamps to the first and last page, ignores anything that is not a whole number, and clears itself afterwards.", type: "boolean", default: "false" },
+    { name: "jumpLabel", description: "Jump field aria-label. Falls back to `pagination.jump`.", type: "string | null", default: "null" },
     { name: "prevLabel", description: "Previous-page button aria-label. Falls back to `pagination.prev`.", type: "string | null", default: "null" },
     { name: "nextLabel", description: "Next-page button aria-label. Falls back to `pagination.next`.", type: "string | null", default: "null" },
     { name: "itemsPerPageLabel", description: "\"Items per page\" label. Falls back to `pagination.itemsPerPage`.", type: "string | null", default: "null" },
@@ -1352,7 +1382,7 @@ export const API = {
   WrResult: [
     { name: "title", description: "The headline — the outcome in a few words. Pair it with `description` for the detail; a result with neither renders the illustration alone.", type: "string", default: "''" },
     { name: "description", description: "Secondary line under the title. Say what happens next, not what went wrong again — the title has already said it.", type: "string", default: "''" },
-    { name: "status", description: "Which illustration and tint to draw. `empty` is the quiet one, for a list with nothing in it rather than for something that failed.", type: "WrResultStatus", default: "'info'" },
+    { name: "type", description: "Which illustration and tint to draw. `empty` is the quiet one, for a list with nothing in it rather than for something that failed.", type: "WrResultType", default: "'info'" },
   ],
   // <wr-result-403>
   WrResult403: [
@@ -1421,6 +1451,7 @@ export const API = {
     { name: "columns", description: "Grid columns. A field spans one of them unless its spec says otherwise.", type: "number", default: "1" },
     { name: "addLabel", description: "Text of the button that adds an item to a repeating group. Falls back to `common.add`.", type: "string | null", default: "null" },
     { name: "removeLabel", description: "Text of the button that removes one item of a repeating group. Falls back to `common.remove`.", type: "string | null", default: "null" },
+    { name: "(rejected)", description: "Fires when a `kind: 'file'` field refuses files past its `accept`, `maxSize` or `maxFiles`, once per refusal, with the field's key, the field itself and the refused files with their reasons. A field inside a repeating group reaches this output too, `field` telling its item from the others.", type: "WrSchemaFormRejection" },
   ],
   // <[wrScrollFollow]>
   WrScrollFollow: [
@@ -1572,6 +1603,8 @@ export const API = {
     { name: "minPosition", description: "Minimum allowed position.", type: "number", default: "0" },
     { name: "maxPosition", description: "Maximum allowed position.", type: "number", default: "100" },
     { name: "disabled", description: "Disable dragging.", type: "boolean", default: "false" },
+    { name: "collapsible", description: "The pane `collapsed` shuts: `'start'` or `'end'`. Set, Enter on the divider and a double-click on it toggle `collapsed`. `null` leaves both alone.", type: "'start' | 'end' | null", default: "null" },
+    { name: "collapsed", description: "Whether the `collapsible` pane is shut. Two-way bindable. A shut pane takes no space and its content is inert; `position` is kept, so reopening brings the divider back to where it was. While shut, the divider reports the collapsed edge (0 or 100) and ignores the drag and the arrows. Ignored without `collapsible`.", type: "boolean", default: "false" },
     { name: "dividerLabel", description: "Accessible name of the divider. A focusable `role=\"separator\"` is an interactive widget, so it needs one — without it a screen reader reaching the divider announces nothing but \"separator\" and its number. Falls back to `splitter.divider`.", type: "string | null", default: "null" },
   ],
   // <wr-statistic>
@@ -1637,6 +1670,7 @@ export const API = {
     { name: "routerLink", description: "Router target — when set, the tab becomes a `[routerLink]` link.", type: "string | readonly string[] | null", default: "null" },
     { name: "exact", description: "Router tab only: select it on its own path, not on the paths below it, so an \"Overview\" tab at `/project/42` is not selected on `/project/42/settings`. Query params, fragment and matrix params are matched as without it.", type: "boolean", default: "false" },
     { name: "count", description: "A count after the label, as a small badge: unread messages, results. `null` (default) shows nothing, `0` shows `0`. The tab's accessible name becomes the label and the count, \"Inbox, 3\".", type: "number | null", default: "null" },
+    { name: "icon", description: "Name of a registered icon, drawn before the label in both content and router tabs. Decorative: the label stays the accessible name.", type: "WrIconName | null", default: "null" },
     { name: "disabled", description: "Disable the tab.", type: "boolean", default: "false" },
   ],
   // <wr-table>
@@ -1683,7 +1717,7 @@ export const API = {
     { name: "rowLink", description: "Makes a row a link: a function from the row to its href, or to `null` for a row that leads nowhere. Each linked row renders one real `<a>` laid under its cells, so Enter, middle click, ctrl / cmd click and \"copy link\" work anywhere on the row, and the row is one tab stop. The link is named by the row's label cell: the tree column in tree mode, else the first column. Controls in the row stay their own: the same list `rowClick` skips, with `wrTableIgnoreRowClick` for anything else. A plain href loads the page. In a routed app add `WrTableRouting` from `ngwr/table/router` to the table, and the value becomes a router link: a URL string or an array of commands. Linked rows wear `wr-table__tr--link` and tint on hover.", type: "WrTableRowLink<T> | null", default: "null" },
     { name: "pageSize", description: "Rows per page. Set to `0` (default) to disable client-side pagination and render every row at once.", type: "number", default: "0" },
     { name: "pageSizeOptions", description: "Sizes the pager offers in a size menu. Empty (default) shows no menu. A size the reader picks pages the rows at once and fires `pageSizeChange`, so `[(pageSize)]` keeps it on the host; the page moves to keep the first visible row on screen.", type: "readonly number[]", default: "[]" },
-    { name: "paginationSize", description: "Size of the pager under the table: its cells and its size menu.", type: "WrPaginationSize", default: "'sm'" },
+    { name: "paginationSize", description: "Size of the pager under the table: its cells and its size menu.", type: "WrPaginationSize", default: "'md'" },
     { name: "(pageSizeChange)", description: "Fires with the size the reader picks in the pager's size menu.", type: "number" },
     { name: "page", description: "Two-way bindable 1-based current page.", type: "number", default: "1" },
     { name: "total", description: "Total row count for server-side pagination — when set, the table shows the pager but does NOT slice `items` (you provide the current page's slice yourself and react to `(page)` changes). Spelled `total` / `page` to match `<wr-pagination>`, which is the control this input renders. The two used to disagree about both words — `totalItems` / `page` here against `total` / `currentPage` there — which is a real cost for two components designed to sit on one screen. `null` rather than `0` is the difference that remains, and it carries meaning: it is the OFF switch for server mode, where the pager's own `total` is a count and `0` means an empty list.", type: "number | null", default: "null" },
@@ -1694,7 +1728,7 @@ export const API = {
     { name: "overscan", description: "Extra rows kept rendered above and below the viewport as scroll headroom.", type: "number", default: "6" },
     { name: "truncate", description: "`'tooltip'` cuts every body cell to one line with an ellipsis and shows a cut cell's full text in a tooltip on hover and focus; a cell that fits shows none. A column's own `truncate` wins, and `null` there turns it off for that column. A cell is cut only where its column cannot grow: give the column a `width`, or the table a fixed layout (`layout=\"fixed\"`, and a resized or virtualized one has it).", type: "WrTableTruncate | null", default: "null" },
     { name: "layout", description: "How the columns are sized. `'auto'` lets the browser size each column to its content. `'fixed'` keeps every column at its `width`, shares what is left between the columns without one, and wraps the text of the header and body cells: sorting or paging never moves a column. A column's `truncate` still cuts its cells to one line. Resizing works in both; a virtualized table keeps its one-line rows.", type: "WrTableLayout", default: "'auto'" },
-    { name: "size", description: "How tightly the cells are padded. `'sm'` is the compact table: it sets `--wr-table-cell-padding-y` and `-x` one notch tighter, for header, body and footer cells alike. The app's density still multiplies both, so `sm` is relative to it. Card mode keeps its own padding.", type: "WrTableSize", default: "'md'" },
+    { name: "size", description: "How tightly the cells are padded. `'sm'` is the compact table: it sets `--wr-table-cell-padding-y` and `-x` tighter, for header, body and footer cells alike. The app's density still multiplies both, so `sm` is relative to it. Card mode keeps its own padding.", type: "WrTableSize", default: "'md'" },
     { name: "editable", description: "Vetoes the edit of single cells: called with the row and the column key, `false` keeps that cell read-only. Asked only for a column that has a `[wrTableEditCell]` template and does not say `editable: false`.", type: "WrTableEditable<T> | null", default: "null" },
     { name: "(cellEdit)", description: "Emits when a cell edit commits with a value other than the cell's own. The table does not write it: update the data behind `items` in the handler.", type: "WrTableCellEdit<T>" },
   ],
@@ -1736,11 +1770,13 @@ export const API = {
   WrTabs: [
     { name: "active", description: "Two-way bindable active tab key (content mode).", type: "string | null", default: "null" },
     { name: "size", description: "Visual size variant.", type: "WrTabsSize", default: "'md'" },
+    { name: "orientation", description: "Axis of the strip. `vertical` stacks the tabs at the inline start with the panel beside them, and ArrowUp / ArrowDown walk the strip instead of ArrowLeft / ArrowRight. A vertical strip scrolls only when the host has a bounded height.", type: "WrTabsOrientation", default: "'horizontal'" },
+    { name: "keepMounted", description: "Content mode only: render each panel on its first visit and keep it in the DOM, hidden while its tab is inactive, so a form, a scroll position or a chart survives a tab switch. Router mode is out of scope: it renders no panel and ignores this.", type: "boolean", default: "false" },
   ],
   // <wr-tag>
   WrTag: [
     { name: "color", description: "Color variant — decoration or category, never the state on its own. The label carries the state (`Failed`, not a red `Build`): four of the five intents share one lightness and `success` against `danger` is 1.004:1, so a reader who cannot separate red from green cannot tell those two tags apart, and `primary` and `info` are the same blue to everyone. When a tag has to stand for a status by itself, give it an `icon` as well — register one with `provideWrIcons(wrLucideIcons({ 'octagon-alert': OctagonAlert }))`, then write `<wr-tag color=\"danger\" icon=\"octagon-alert\">Failed</wr-tag>`.", type: "WrColor | null", default: "'primary'" },
-    { name: "size", description: "Size variant. `md` is the 22px chip that sits beside an `sm` control, `sm` is 18px and `lg` 30px, the heights of a badge at those sizes.", type: "WrTagSize", default: "'md'" },
+    { name: "size", description: "Size variant. `md` is the 22px chip that sits beside an `sm` control, `sm` is 20px and `lg` 30px, the height of a large badge.", type: "WrTagSize", default: "'md'" },
     { name: "icon", description: "Icon name shown alongside the content — the one channel besides the label that a tag has, so the one to reach for when colour is carrying a status. Nothing ships built in: register the name through `provideWrIcons` first. The icon is replaced by a spinner when `loading` is true.", type: "WrIconName | null", default: "null" },
     { name: "iconPosition", description: "Where the icon/spinner is rendered.", type: "WrTagIconPosition", default: "'start'" },
     { name: "outlined", description: "Outlined style — colored text and border on a tinted background.", type: "boolean", default: "false" },
@@ -1750,6 +1786,7 @@ export const API = {
     { name: "loading", description: "Show a spinner in place of the icon.", type: "boolean", default: "false" },
     { name: "closable", description: "Renders a remove button at the end of the tag. The tag does not remove itself: drop it from your list in `(removed)`. A `loading` tag keeps the button; bind `[closable]=\"!saving\"` to withhold it.", type: "boolean", default: "false" },
     { name: "removeLabel", description: "Accessible name of the remove button. Falls back to the catalog's `tag.remove` with the tag's own text, \"Remove Angular\", or to `common.remove` for a tag with no text.", type: "string | null", default: "null" },
+    { name: "selected", description: "Toggle state, for a filter chip. `undefined` (default) is a plain tag. A boolean makes the tag a toggle button: `role=\"button\"`, a tab stop, `aria-pressed`, the `wr-tag--selected` modifier, and a click, Enter or Space flips it (not while `loading`). A `model()` takes no attribute transform, so set it as `[selected]=\"true\"` or two-way as `[(selected)]=\"on\"`; a bare `selected` attribute is not a value. Leave `closable` off such a tag: a button inside a button does not reach every screen reader.", type: "boolean | undefined", default: "undefined" },
     { name: "(removed)", description: "Emitted when the user removes the tag: a click on the remove button, or Delete / Backspace on it (or on the tag itself, if you made it focusable). The click does not reach a `(click)` on the tag. If the button had focus and the tag is gone after the next render, focus moves to the next tab stop, or the one before it when nothing follows.", type: "void" },
   ],
   // <[wrT]>
@@ -1822,7 +1859,7 @@ export const API = {
     { name: "(touch)", description: "Emitted on blur / commit so a bound field marks itself touched.", type: "void" },
     { name: "disabled", description: "Disable the whole control.", type: "boolean", default: "false" },
     { name: "readonly", description: "Refuse changes to the value while both panes stay focusable and readable. Bound automatically from the field's readonly state when used with `[formField]`. The move buttons go inert and the row checkboxes go read-only; SEARCH keeps working, because filtering a pane changes what is shown and not what is chosen. No `aria-readonly` on the host: role `group` does not support the state, so each row's checkbox mirrors its own instead.", type: "boolean", default: "false" },
-    { name: "size", description: "Control size: the panes, the headings, the rows and the move buttons. The checkboxes, search boxes and buttons inside are `sm` controls at `sm` and `md`, and `md` controls at `lg`.", type: "WrTransferSize", default: "'md'" },
+    { name: "size", description: "Control size: the panes, the headings, the rows and the move buttons. Row text is 12, 14 and 16px. The checkboxes, search boxes and buttons inside are `sm` controls at `sm` and `md`, and `md` controls at `lg`.", type: "WrTransferSize", default: "'md'" },
     { name: "searchable", description: "Show a filter box above each pane.", type: "boolean", default: "false" },
     { name: "sourceTitle", description: "Heading above the left pane. Falls back to `transfer.source`.", type: "string | null", default: "null" },
     { name: "targetTitle", description: "Heading above the right pane. Falls back to `transfer.target`.", type: "string | null", default: "null" },
@@ -1852,6 +1889,7 @@ export const API = {
     { name: "rowHeight", description: "Uniform row height in px used to map scroll offset to node index. `0` (default) measures the first rendered row once and reuses it, so it adapts to the active density / touch target automatically. Read only when `virtualScroll` is on.", type: "number", default: "0" },
     { name: "viewportHeight", description: "Height of the scroll viewport when `virtualScroll` is on — a number (px) or any CSS length (`'60vh'`). A numeric px value lets the server prerender the exact first window.", type: "number | string", default: "288" },
     { name: "overscan", description: "Extra rows kept rendered above and below the viewport as scroll headroom.", type: "number", default: "6" },
+    { name: "stickyParents", description: "Pins the open ancestors of the row at the top of the scroll area while the tree scrolls: one row per level, outermost first. The next branch pushes a pinned row out as its own rows run out. A click on a pinned row scrolls to the real one and puts the cursor on it, and its arrow collapses the branch. The pinned rows are a copy for the eye, hidden from assistive technology. They take a third of the viewport at most (one row at least): a deeper chain pins its outermost levels only. Needs `virtualScroll`, which is what gives the tree a scroll area of its own.", type: "boolean", default: "false" },
     { name: "autoFocus", description: "`openOn=\"overlay\"` only: focus the cursor row when the panel opens (the list itself in a virtual tree). Off, focus stays on the trigger: ArrowDown, ArrowUp or Tab there move into the panel, and a letter jumps to the row it starts.", type: "boolean", default: "false" },
     { name: "panelClass", description: "Extra CSS classes for the overlay pane, when `openOn` puts the tree in one. The pane is appended to the overlay container, not to this component, so nothing in the consumer's own template encloses it and no descendant rule written around the trigger can reach it. This input is the only per-instance handle on it. A space-separated string works as well as an array. Inline trees never open an overlay, so this input does nothing for the default `openOn=\"inline\"` — the host element is right there to take a class of its own.", type: "WrClassInput", default: "null" },
     { name: "loadChildren", description: "Loads the children of a node that set `hasChildren` and left `children` undefined. Runs once, on the first expand, and the answer is cached by node id: the row shows a loading row meanwhile and an error row with a retry when the loader fails. Accepts an array, a Promise or an Observable.", type: "WrTreeChildrenLoader<TId> | null", default: "null" },
@@ -1914,9 +1952,10 @@ export const API = {
   // <wr-virtual-scroll>
   WrVirtualScroll: [
     { name: "items", description: "Items to render.", type: "readonly T[]", required: true },
-    { name: "itemSize", description: "Per-item pixel height. All rows must be the same height.", type: "number", default: "32" },
-    { name: "height", description: "Viewport height. Pass a number (`px`) or any CSS length string (`'80vh'`, `'40rem'`).", type: "number | string", default: "256" },
-    { name: "minBufferPx", description: "Pixels of rendered content kept above + below the viewport. CDK keeps adding rows until at least this many pixels are buffered.", type: "number | undefined", default: "itemSize * 4" },
+    { name: "itemSize", description: "Per-item pixel size along the scroll axis: the height of a row, or the width of an item when `orientation` is `'horizontal'`. All items must share it.", type: "number", default: "32" },
+    { name: "height", description: "Viewport height. Pass a number (`px`) or any CSS length string (`'80vh'`, `'40rem'`). A horizontal viewport fills the width of its container, and `height` is then the height of the strip.", type: "number | string", default: "256" },
+    { name: "orientation", description: "Scroll axis. `'horizontal'` lays the items out in one row along the inline axis, so it follows the text direction. The scroll offsets take the direction from the CDK's `Directionality`, like every ngwr component: the document's `dir`, or a `dir` under `BidiModule`. A bare `dir=\"rtl\"` on an ancestor reverses the row and not the offsets.", type: "'vertical' | 'horizontal'", default: "'vertical'" },
+    { name: "minBufferPx", description: "Pixels of rendered content kept before + after the viewport. CDK keeps adding rows until at least this many pixels are buffered.", type: "number | undefined", default: "itemSize * 4" },
     { name: "maxBufferPx", description: "Maximum pixels of buffered content before CDK starts recycling rows. Must be ≥ `minBufferPx`.", type: "number | undefined", default: "itemSize * 8" },
     { name: "trackBy", description: "`trackBy` function for the inner `*cdkVirtualFor`. Defaults to identity (recreates rows when the item reference changes).", type: "TrackByFunction<T>", default: "(_, item) => item" },
   ],

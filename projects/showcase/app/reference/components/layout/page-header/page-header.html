@@ -5,9 +5,10 @@
   [keywords]="['page-header', 'wr-page-header', 'sticky', 'compact']"
   [labels]="['Composite']"
 >
+  <ngwr-doc-overview><ngwr-page-header-preview /></ngwr-doc-overview>
+
   <ngwr-doc-section title="Basic">
-    <ngwr-doc-code [code]="snippet" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippet">
       <wr-page-header title="Settings" subtitle="Manage your workspace">
         <div wrPageHeaderActions>
           <wr-btn>Invite</wr-btn>
@@ -37,8 +38,7 @@
     title="Breadcrumbs, actions and tags"
     description="Put `wrPageHeaderBreadcrumbs`, `wrPageHeaderActions` or `wrPageHeaderExtra` on any element; nothing to import. Project tags through an `<ng-container>`."
   >
-    <ngwr-doc-code [code]="allSlots" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="allSlots">
       <wr-page-header title="Billing" subtitle="Plan, invoices and payment method">
         <wr-breadcrumbs wrPageHeaderBreadcrumbs>
           <wr-breadcrumbs-item>Workspace</wr-breadcrumbs-item>
@@ -64,8 +64,7 @@
     title="Compact"
     description="`compact` puts the crumbs beside the title and the subtitle after it, on one line. The line wraps when there is no room: long crumbs wrap in their own box, the title drops below them. Works with `responsive`."
   >
-    <ngwr-doc-code [code]="compact" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="compact">
       <wr-page-header compact title="Billing" subtitle="Plan, invoices and payment method">
         <wr-breadcrumbs wrPageHeaderBreadcrumbs>
           <wr-breadcrumbs-item>Workspace</wr-breadcrumbs-item>
@@ -90,8 +89,7 @@
     title="Filter row"
     description="`wrPageHeaderFilters` is a last row under the head, full width, wrapping its controls. It renders only when projected. A bare `<div>` wrapper is spaced like the actions wrapper, following density."
   >
-    <ngwr-doc-code [code]="filters" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="filters">
       <wr-page-header compact title="Invoices">
         <div wrPageHeaderActions>
           <wr-btn color="primary">New invoice</wr-btn>
@@ -111,8 +109,7 @@
     title="Sticky"
     description="`sticky` keeps the header in view while the page scrolls: CSS `position: sticky`, nothing listens to scroll. Scroll inside the box, or tab through its rows."
   >
-    <ngwr-doc-code [code]="sticky" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="sticky">
       <div class="ngwr-demo-scroll" tabindex="0" style="--ngwr-demo-scroll-padding: 4.5rem">
         <wr-page-header sticky compact title="Invoices" subtitle="24 this month">
           <wr-breadcrumbs wrPageHeaderBreadcrumbs>
@@ -173,8 +170,7 @@
     title="Sticky with a second row"
     description="The filter row is inside the sticky box, so it stays in view with the title. `bleed` runs the header over the padding of `wr-layout-content`, to the top and both side edges, and pads it by as much. Make it the first thing in the content."
   >
-    <ngwr-doc-code [code]="bleed" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="bleed">
       <!-- A div stands in for wr-layout-content: the page has its own main landmark. -->
       <div
         class="ngwr-demo-scroll"

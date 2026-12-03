@@ -3,9 +3,11 @@ import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } 
 
 import { type WrCheckboxSize, WrCheckbox, WrCheckboxGroup } from 'ngwr/checkbox';
 
+import CheckboxPreview from './checkbox.preview';
+
 import {
   DocApiComponent,
-  DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -16,6 +18,8 @@ import { API } from '#core/generated/api';
   selector: 'ngwr-checkbox-page',
   templateUrl: './checkbox.html',
   imports: [
+    CheckboxPreview,
+    DocOverviewComponent,
     FormsModule,
     ReactiveFormsModule,
     WrCheckbox,
@@ -23,7 +27,6 @@ import { API } from '#core/generated/api';
     DocPageComponent,
     DocSectionComponent,
     DocSnippetComponent,
-    DocCodeComponent,
     DocApiComponent,
   ],
 })

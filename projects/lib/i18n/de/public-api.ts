@@ -30,6 +30,7 @@ export const wrDe: WrI18nCatalog = {
     itemsPerPage: 'Einträge pro Seite',
     perPage: '{{size}} / Seite',
     goToPage: 'Zu Seite {{page}} wechseln',
+    jump: 'Gehe zu Seite',
     label: 'Seitennavigation',
     pageOf: 'Seite {{current}} von {{total}}',
     range: '{{from}}–{{to}} von {{total}}',
@@ -148,12 +149,6 @@ export const wrDe: WrI18nCatalog = {
     browse: 'Zum Auswählen klicken',
     dropZone: 'oder Dateien hierher ziehen',
     removeFile: '{{name}} entfernen',
-    size: '{{value}} {{unit}}',
-    unitByte: 'B',
-    unitKb: 'KB',
-    unitMb: 'MB',
-    unitGb: 'GB',
-    unitTb: 'TB',
     uploading: 'Wird hochgeladen',
     uploaded: 'Hochgeladen',
     failed: 'Hochladen fehlgeschlagen',
@@ -224,6 +219,7 @@ export const wrDe: WrI18nCatalog = {
     quarter: '{{quarter}}. Quartal',
     prevYears: 'Vorherige 12 Jahre',
     nextYears: 'Nächste 12 Jahre',
+    today: 'Heute',
     header: '{{month}} {{year}}',
     yearRange: '{{from}} – {{to}}',
     dayLabel: '{{weekday}}, {{date}}',
@@ -376,6 +372,7 @@ export const wrDe: WrI18nCatalog = {
     label: 'Karussell',
     goToSlide: 'Zu Folie {{index}} wechseln',
     position: 'Folie {{current}} von {{total}}',
+    slidePosition: '{{current}} von {{total}}',
     prev: 'Vorherige Folie',
     next: 'Nächste Folie',
     pagination: 'Karussell-Navigation',
@@ -561,7 +558,7 @@ export const wrDe: WrI18nCatalog = {
   statistic: {
     // Der Join, den die Sprache besitzt: im Deutschen steht zwischen Zahl und
     // Einheit ein Leerzeichen — „+12,4 %“, nicht „+12,4%“ (DIN 5008), wie auch
-    // bei `fileUpload.size` und `colorPicker.area`.
+    // bei `colorPicker.area`.
     delta: '{{value}} {{suffix}}',
     deltaSuffix: '%',
   },

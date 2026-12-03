@@ -40,6 +40,17 @@ class Host {
   readonly saves = signal(0);
 }
 
+@Component({
+  imports: [WrTab, WrTabs],
+  template: `
+    <wr-tabs keepMounted>
+      <wr-tab title="One" key="one">Panel one</wr-tab>
+      <wr-tab title="Two" key="two">Panel two</wr-tab>
+    </wr-tabs>
+  `,
+})
+class KeepHost {}
+
 @Component({ template: 'Routed page' })
 class Page {}
 
@@ -80,6 +91,18 @@ class NestedHost {}
 @Component({ imports: [WrTabs], template: '<wr-tabs />' })
 class EmptyHost {}
 
+@Component({
+  imports: [WrTab, WrTabs],
+  template: `
+    <wr-tabs orientation="vertical">
+      <wr-tab title="One" key="one">Panel one</wr-tab>
+      <wr-tab title="Two" key="two">Panel two</wr-tab>
+      <wr-tab title="Three" key="three">Panel three</wr-tab>
+    </wr-tabs>
+  `,
+})
+class VerticalHost {}
+
 describe('WrTabsHarness', () => {
   let fixture: ReturnType<typeof TestBed.createComponent<Host>>;
   let loader: ReturnType<typeof TestbedHarnessEnvironment.loader>;
@@ -107,9 +130,9 @@ describe('WrTabsHarness', () => {
     const tabs = await loader.getHarness(WrTabsHarness);
     const strip = (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('.wr-tabs__strip')!;
 
-    // The component hard-codes `horizontal`, so an assertion of `horizontal` passes
-    // whatever the harness reads — including nothing. Changing the attribute in the
-    // rendered DOM is what pins the read to that attribute.
+    // `horizontal` is also the answer for a missing attribute, so an assertion of it
+    // passes whatever the harness reads. Changing the attribute in the rendered DOM is
+    // what pins the read to that attribute.
     strip.setAttribute('aria-orientation', 'vertical');
     expect(await tabs.getOrientation()).toBe('vertical');
 
@@ -715,6 +738,46 @@ describe('WrTabHarness — count', () => {
     expect(await sent.getCount()).toBeNull();
     expect(await sent.getAccessibleName()).toBe('Sent');
     expect(await rating.getCount()).toBe(2.5);
+    fixture.destroy();
+  });
+});
+
+describe('WrTabHarness under keepMounted', () => {
+  it('counts only the showing panel, though a visited one stays in the DOM', async () => {
+    const fixture = TestBed.createComponent(KeepHost);
+    const loader = TestbedHarnessEnvironment.loader(fixture);
+    const tabs = await loader.getHarness(WrTabsHarness);
+    const [one, two] = await tabs.getTabs();
+
+    await two.click();
+    expect((fixture.nativeElement as HTMLElement).querySelectorAll('[role="tabpanel"]')).toHaveLength(2);
+    expect(await one.hasPanel()).toBe(false);
+    expect(await two.hasPanel()).toBe(true);
+    expect(await two.getPanelText()).toContain('Panel two');
+    expect(await two.isPanelBound()).toBe(true);
+    await expect(one.getPanelText()).rejects.toThrow(/not rendered, or is hidden/);
+    expect(await tabs.getPanelText()).toContain('Panel two');
+    fixture.destroy();
+  });
+
+  it('reads a vertical strip and walks it with Up and Down', async () => {
+    const fixture = TestBed.createComponent(VerticalHost);
+    const tabs = await TestbedHarnessEnvironment.loader(fixture).getHarness(WrTabsHarness);
+
+    expect(await tabs.getOrientation()).toBe('vertical');
+
+    await tabs.focusTabStop();
+    await tabs.pressArrowDown();
+    expect(await tabs.getSelectedLabel()).toBe('Two');
+    expect(await tabs.getFocusedLabel()).toBe('Two');
+
+    await tabs.pressArrowUp();
+    await tabs.pressArrowUp();
+    expect(await tabs.getSelectedLabel()).toBe('Three');
+
+    // The other axis is not the strip's.
+    await tabs.pressArrowRight();
+    expect(await tabs.getSelectedLabel()).toBe('Three');
     fixture.destroy();
   });
 });

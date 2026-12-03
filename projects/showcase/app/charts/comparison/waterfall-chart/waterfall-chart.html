@@ -10,8 +10,7 @@
     title="Basic"
     description="A change floats from the running total. A total is a bar from zero. Up and down keep their status colours, a total takes the first palette colour. Each bar is rounded on the end it runs to, and a connector carries the running total to the next."
   >
-    <ngwr-doc-code [code]="snippets.basic" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.basic">
       <wr-waterfall-chart style="width: 100%" ariaLabel="Profit bridge" [steps]="bridge" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -20,8 +19,7 @@
     title="Value labels"
     description="`showValues` prints each figure past the end of its bar: a change with its sign, a total without. Off by default, since the scale, the tooltip and each step's name carry the figures. A figure too wide for its column is left out, never cut."
   >
-    <ngwr-doc-code [code]="snippets.values" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.values">
       <wr-waterfall-chart style="width: 100%" ariaLabel="Profit bridge" showValues [steps]="bridge" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -30,9 +28,12 @@
     title="Totals"
     description="A total shows the running total, and its `value` is checked rather than drawn: in dev mode, a value the steps above do not add up to warns. A total before every change opens the chart at its value."
   >
-    <ngwr-doc-code [code]="snippets.totals" language="angular-html" />
-    <ngwr-doc-code [code]="snippets.totalsTs" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.totals },
+        { label: 'TS', language: 'angular-ts', code: snippets.totalsTs },
+      ]"
+    >
       <wr-waterfall-chart style="width: 100%" ariaLabel="First half, by month" [steps]="months" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -41,8 +42,7 @@
     title="Below zero"
     description="The value axis always includes zero. A running total below it hangs under the zero line."
   >
-    <ngwr-doc-code [code]="snippets.negative" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.negative">
       <wr-waterfall-chart style="width: 100%" ariaLabel="Cash flow" showValues [steps]="cash" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -51,8 +51,7 @@
     title="Colours"
     description="`increaseColor`, `decreaseColor` and `totalColor` take any CSS colour. Success, danger and `--wr-chart-1` by default."
   >
-    <ngwr-doc-code [code]="snippets.colors" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.colors">
       <wr-waterfall-chart
         style="width: 100%"
         ariaLabel="Profit bridge"
@@ -66,9 +65,12 @@
     title="Number format"
     description="Numbers follow `LOCALE_ID`. `valueFormat` replaces it, and is told where each figure goes: `'label'` past a bar, `'tick'` on the axis, `'value'` in the tooltip, the names and the data table. So the drawing can go compact and the rest stay exact. Every figure arrives as its magnitude, and the chart writes the sign."
   >
-    <ngwr-doc-code [code]="snippets.format" language="angular-html" />
-    <ngwr-doc-code [code]="snippets.formatTs" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.format },
+        { label: 'TS', language: 'angular-ts', code: snippets.formatTs },
+      ]"
+    >
       <wr-waterfall-chart
         style="width: 100%"
         ariaLabel="Profit bridge"
@@ -83,8 +85,7 @@
     title="Grid, axis and connectors"
     description="`showGrid` draws the gridlines and `showAxis` the scale beside them; the zero line stays either way. `showConnectors` draws the line between two bars. Keep the figures or the connectors: with both off, only colour and the rounded end tell up from down."
   >
-    <ngwr-doc-code [code]="snippets.grid" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.grid">
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption">
@@ -122,8 +123,7 @@
     title="Empty, loading and error"
     description="With no step the chart keeps its frame and says so. `loading` and `error` put their message in place of the bars. Each message has a `*Label` input over the `chart.*` catalog keys."
   >
-    <ngwr-doc-code [code]="snippets.states" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.states">
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption">No data</p>
@@ -155,8 +155,7 @@
     title="Data table"
     description="`dataTable` renders every figure as a table only screen readers reach: a row per step, with its change and the running total. Nothing changes on screen."
   >
-    <ngwr-doc-code [code]="snippets.table" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.table">
       <wr-waterfall-chart style="width: 100%" ariaLabel="Profit bridge" dataTable [steps]="bridge" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>

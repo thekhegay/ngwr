@@ -76,6 +76,64 @@ repository.
 
 ---
 
+## v16 to v17
+
+**`ng update ngwr` runs `migration-v17`.** v17 drops the theme tokens that were a second name for
+something else, and `<wr-result>` takes `type` like the alert and the toast. Running it twice
+changes nothing.
+
+| Before                                           | After                         | Codemod                           |
+| ------------------------------------------------ | ----------------------------- | --------------------------------- |
+| `--wr-color-white`                               | `--wr-color-surface`          | Rewrites                          |
+| `--wr-color-text-muted`, `--wr-color-text-faint` | `--wr-color-on-surface-muted` | Rewrites reads, lists a value set |
+| `--wr-color-<intent>-soft-contrast`              | `--wr-color-<intent>-ink`     | Rewrites reads, lists a value set |
+
+It reads `.ts`, `.html`, `.scss`, `.sass` and `.css` files. A place that sets
+`--wr-color-text-muted`, `--wr-color-text-faint` or a `-soft-contrast` is listed, not renamed: the
+library never read those, so the value reached your own rules alone, and on the new name it would
+restyle every muted text or every intent ink. `-ink` is tuned per intent, so text that read
+`-soft-contrast` shifts a shade.
+
+| `<wr-result>`               | Before                    | After                      | Codemod     |
+| --------------------------- | ------------------------- | -------------------------- | ----------- |
+| Input                       | `status`                  | `type`                     | Rewrites    |
+| Static value                | `status="error"`          | `type="danger"`            | Rewrites    |
+| Value in a `[type]` binding | `'error'`                 | `'danger'`                 | Lists files |
+| Type                        | `WrResultStatus`          | `WrResultType`             | Rewrites    |
+| Class                       | `.wr-result--error`       | `.wr-result--danger`       | Rewrites    |
+| Hook                        | `--wr-result-error-color` | `--wr-result-danger-color` | Rewrites    |
+
+The input is renamed on `<wr-result>` alone, in templates and inline templates. `status` on
+`<wr-load-state>` and on a step is unchanged. A bound `[type]` that names `'error'` is listed; any
+other `'error'` typed as `WrResultType` stops the build.
+
+**The file upload prints sizes as `wrBytes` does.** `3.4 KB` reads `3.4 kB`, and the number and the
+unit follow `LOCALE_ID`. The catalog keys `fileUpload.size`, `fileUpload.unitByte`, `unitKb`,
+`unitMb`, `unitGb` and `unitTb` are gone: delete them from your catalogs. No codemod, since no key
+replaces them.
+
+**The colour picker's HEX field prints 6 digits at full opacity.** `value` is written as before. A
+spec that reads the field, `WrColorPickerHarness.getHex()` or the harness `color` filter expects
+`#3969e2`, not `#3969e2ff`. The `HEX` caption under the field is gone; the input is named by
+`aria-label`.
+
+### Looks different in v17
+
+No codemod here either, for the reason v10 gives. Check the pages.
+
+| What                                                             | Before                                                   | After                                                                 | To keep the old look                                                                                                                               |
+| ---------------------------------------------------------------- | -------------------------------------------------------- | --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Table cell padding                                               | 10px by 14px                                             | 12px by 16px, on the spacing scale                                    | `--wr-table-cell-padding-y`, `-x`                                                                                                                  |
+| Headings in `.wr-typeset`                                        | h1 extrabold, h3 to h6 semibold                          | All six bold                                                          | `--wr-typeset-headings-font-weight`, or your rule                                                                                                  |
+| A `<wr-icon>` in a field affix, a select trigger and an option   | The default icon size                                    | The icon scale by field size: `sm`, `md`, `lg`                        | `--wr-input-group-icon-size`, `--wr-select-icon-size`, `--wr-option-icon-size`                                                                     |
+| Text in a card, a collapse, sortable list rows and transfer rows | The page's size (16px); transfer rows 12px, 14px at `lg` | 14px. A card header stays 16px. Transfer rows 12, 14 and 16px by size | `--wr-card-font-size`, `--wr-collapse-font-size`, `--wr-collapse-header-font-size`, `--wr-sortable-list-font-size`, `--wr-transfer-item-font-size` |
+| `--wr-chart-track`                                               | A 60% wash of `--wr-border-base`                         | `--wr-color-fill-strong`                                              | Set `--wr-chart-track`                                                                                                                             |
+| The splitter divider                                             | A 4px bar under a bordered pill, primary on hover        | The handle `wrResizable` draws: an 8px strip, a hairline and a grip   | `--wr-splitter-divider-*` and `--wr-splitter-handle-*` size and colour it. `--wr-splitter-handle-border` is gone: the grip has no border           |
+| A `selectable` graph node under the pointer                      | Flat                                                     | The shadow a hoverable card lifts to                                  | `--wr-graph-node-hover-shadow: none`                                                                                                               |
+| Graph arrowheads                                                 | 6px long                                                 | 8px long                                                              | Nothing: the size is fixed                                                                                                                         |
+
+---
+
 ## v15 to v16
 
 **`ng update ngwr` runs `migration-v16`.** Every public function, constant and type that had no

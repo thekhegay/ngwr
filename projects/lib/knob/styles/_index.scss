@@ -3,10 +3,11 @@
 
 .wr-knob {
   --wr-knob-font-family: var(--wr-font-family-base);
+  --wr-knob-color: var(--wr-color-on-surface);
 
   display: inline-block;
   font-family: var(--wr-knob-font-family);
-  color: var(--wr-color-on-surface);
+  color: var(--wr-knob-color);
 
   &__surface {
     position: relative;
@@ -54,10 +55,11 @@
     --wr-knob-suffix-margin-inline-start: var(--wr-space-xs);
     --wr-knob-suffix-font-size: var(--wr-text-sm);
     --wr-knob-suffix-font-weight: var(--wr-font-weight-medium);
+    --wr-knob-suffix-color: var(--wr-color-on-surface-muted);
 
     margin-inline-start: var(--wr-knob-suffix-margin-inline-start);
     font-size: var(--wr-knob-suffix-font-size);
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-knob-suffix-color);
     font-weight: var(--wr-knob-suffix-font-weight);
   }
 

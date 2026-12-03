@@ -28,11 +28,11 @@
     min-width: 14rem;
     max-width: 22rem;
     padding: var(--wr-popconfirm-padding);
-    background: var(--wr-color-surface);
+    background: var(--wr-popconfirm-bg);
     border: 1px solid var(--wr-popconfirm-border);
-    border-radius: var(--wr-popconfirm-radius);
-    box-shadow: var(--wr-shadow-overlay);
-    color: var(--wr-color-on-surface);
+    @include theme.smooth-br(var(--wr-popconfirm-radius));
+    box-shadow: var(--wr-popconfirm-shadow);
+    color: var(--wr-popconfirm-color);
     font-family: var(--wr-popconfirm-font-family);
     animation: wr-overlay-in var(--wr-overlay-duration) var(--wr-overlay-ease);
     // rtl-ok: scale-in growth corner — `transform-origin` takes no logical keywords
@@ -44,11 +44,14 @@
   --wr-popconfirm-padding: var(--wr-space-lg);
   --wr-popconfirm-border: var(--wr-border-base);
   --wr-popconfirm-radius: var(--wr-border-radius-base);
+  --wr-popconfirm-shadow: var(--wr-shadow-overlay);
   --wr-popconfirm-font-family: var(--wr-font-family-base);
   --wr-popconfirm-message-margin-block-end: var(--wr-space-md);
   --wr-popconfirm-message-font-size: var(--wr-text-sm);
   --wr-popconfirm-message-line-height: var(--wr-text-sm-leading);
   --wr-popconfirm-actions-gap: var(--wr-space-sm);
+  --wr-popconfirm-bg: var(--wr-color-surface);
+  --wr-popconfirm-color: var(--wr-color-on-surface);
 
   &__message {
     margin: 0 0 var(--wr-popconfirm-message-margin-block-end);
@@ -71,6 +74,6 @@
 @include arrow.anchored-arrow(
   $pane: '.wr-popconfirm-overlay',
   $panel: '> .wr-popconfirm',
-  $background: var(--wr-color-surface),
+  $background: var(--wr-popconfirm-bg),
   $border: var(--wr-popconfirm-border)
 );

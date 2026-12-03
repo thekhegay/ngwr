@@ -253,7 +253,7 @@ export class WrFileUploadHarness extends ComponentHarness {
   }
 
   /**
-   * The file sizes in the rendered list, as SHOWN — `'4.9 KB'`, not `5000`.
+   * The file sizes in the rendered list, as SHOWN — `'4.9 kB'`, not `5000`.
    *
    * The component formats bytes for display and the byte count never reaches the
    * DOM, so this is the string a user reads. Assert the `File` itself if the exact

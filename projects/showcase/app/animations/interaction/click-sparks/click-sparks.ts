@@ -3,27 +3,13 @@ import { Component } from '@angular/core';
 import { WrClickSparks } from 'ngwr/animations/click-sparks';
 import { WrButton } from 'ngwr/button';
 
-import {
-  DocApiComponent,
-  DocCodeComponent,
-  DocPageComponent,
-  DocSectionComponent,
-  DocSnippetComponent,
-} from '#core/components';
+import { DocApiComponent, DocPageComponent, DocSectionComponent, DocSnippetComponent } from '#core/components';
 import { API } from '#core/generated/api';
 
 @Component({
   selector: 'ngwr-click-sparks-page',
   templateUrl: './click-sparks.html',
-  imports: [
-    WrClickSparks,
-    WrButton,
-    DocPageComponent,
-    DocSectionComponent,
-    DocSnippetComponent,
-    DocCodeComponent,
-    DocApiComponent,
-  ],
+  imports: [WrClickSparks, WrButton, DocPageComponent, DocSectionComponent, DocSnippetComponent, DocApiComponent],
 })
 export default class ClickSparksPageComponent {
   protected readonly snippets = {

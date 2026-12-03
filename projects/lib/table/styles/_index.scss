@@ -29,6 +29,10 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
 .wr-table {
   --wr-table-bg: var(--wr-color-surface);
   --wr-table-border: var(--wr-border-base);
+  // The outer frame alone; the lines between rows keep `--wr-table-border`.
+  // A table flush inside a card sets the width to 0.
+  --wr-table-frame-width: 1px;
+  --wr-table-frame-color: var(--wr-table-border);
   --wr-table-radius: var(--wr-border-radius-base);
   --wr-table-font-family: var(--wr-font-family-base);
   --wr-table-font-size: var(--wr-text-sm);
@@ -37,12 +41,12 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
   --wr-table-head-font-size: var(--wr-text-xs);
   --wr-table-head-font-weight: var(--wr-font-weight-semibold);
   --wr-table-row-hover: var(--wr-color-fill-subtle);
-  // The padding of a header, body and footer cell at density 1. Off the
-  // spacing scale: these are the lengths the table has always drawn, and each
-  // is multiplied by `--wr-density-y` / `-x` where it is read. `size="sm"`
-  // restates both (see `.wr-table--sm`).
-  --wr-table-cell-padding-y: 0.625rem;
-  --wr-table-cell-padding-x: 0.875rem;
+  // The padding of a header, body and footer cell at density 1, each multiplied
+  // by `--wr-density-y` / `-x` where it is read. On the spacing scale, so a cell
+  // lines up with the cards and fields around the table; the compact table is
+  // `size="sm"` (see `.wr-table--sm`).
+  --wr-table-cell-padding-y: var(--wr-space-md);
+  --wr-table-cell-padding-x: var(--wr-space-lg);
   // Head casing. The library renders column titles as the author wrote them —
   // forcing `uppercase` mutates their content, and a header written "ID" or
   // "created at" is the consumer's decision to make, not ours. Both halves stay
@@ -87,6 +91,7 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
   --wr-table-selection-bar-height: 2.5rem;
   --wr-table-selection-bar-inset: 2.75rem;
   --wr-table-selection-bar-font-weight: var(--wr-font-weight-medium);
+  --wr-table-loading-backdrop-filter: var(--wr-overlay-backdrop-filter);
   --wr-table-loading-bar-height: 0.125rem;
   --wr-table-loading-bar-color: var(--wr-color-primary);
   --wr-table-loading-bar-track: color-mix(in srgb, var(--wr-color-primary) 20%, transparent);
@@ -110,6 +115,19 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
   --wr-table-card-cell-padding-y: var(--wr-space-xs);
   --wr-table-card-cell-padding-x: var(--wr-space-lg);
   --wr-table-card-cell-gap: var(--wr-space-lg);
+  --wr-table-color: var(--wr-color-on-surface);
+  --wr-table-head-color: var(--wr-color-on-surface-muted);
+  --wr-table-tree-toggle-color: var(--wr-color-on-surface-muted);
+  --wr-table-tree-toggle-hover-bg: var(--wr-color-hover);
+  --wr-table-tree-toggle-hover-color: var(--wr-color-on-surface);
+  --wr-table-row-selected: var(--wr-color-primary-soft);
+  --wr-table-expand-btn-color: var(--wr-color-on-surface-muted);
+  --wr-table-expand-btn-hover-color: var(--wr-color-on-surface);
+  --wr-table-detail-bg: var(--wr-color-fill-subtle);
+  --wr-table-empty-color: var(--wr-color-on-surface-muted);
+  --wr-table-loading-bg: color-mix(in srgb, var(--wr-color-surface) 70%, transparent);
+  --wr-table-group-count-bg: var(--wr-color-fill-subtle);
+  --wr-table-group-count-color: var(--wr-color-on-surface-muted);
 
   display: block;
   position: relative;
@@ -121,11 +139,11 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
   // pinned cells regardless of the surrounding page z-index.
   isolation: isolate;
   width: 100%;
-  border: 1px solid var(--wr-table-border);
+  border: var(--wr-table-frame-width) solid var(--wr-table-frame-color);
   @include theme.smooth-br(var(--wr-table-radius));
   overflow: hidden;
   font-family: var(--wr-table-font-family);
-  color: var(--wr-color-on-surface);
+  color: var(--wr-table-color);
 
   // Opt-in (`responsive`): query the table's own width so each row collapses to
   // a labelled card when it's too narrow for columns. Already width:100%, so
@@ -158,7 +176,7 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
   &__th {
     position: relative;
     background: var(--wr-table-head-bg);
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-table-head-color);
     font-weight: var(--wr-table-head-font-weight);
     font-size: var(--wr-table-head-font-size);
     letter-spacing: var(--wr-table-head-letter-spacing);
@@ -197,6 +215,13 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
 
   &__table--layout-fixed &__th {
     white-space: normal;
+  }
+
+  // A title that cannot shrink adds its whole line to the header's min-content,
+  // so a long one would spill into the next column.
+  &__table--layout-fixed &__title {
+    flex: 0 1 auto;
+    min-width: 0;
   }
 
   // `truncate: 'tooltip'`. The cut happens where the column cannot grow: under
@@ -286,12 +311,12 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     background: transparent;
     border: 0;
     border-radius: var(--wr-table-tree-toggle-radius);
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-table-tree-toggle-color);
     cursor: pointer;
 
     &:hover {
-      background: var(--wr-color-hover);
-      color: var(--wr-color-on-surface);
+      background: var(--wr-table-tree-toggle-hover-bg);
+      color: var(--wr-table-tree-toggle-hover-color);
     }
 
     // A leaf keeps the slot so labels line up down a column, but is not a
@@ -303,8 +328,8 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
   }
 
   &__tree-icon {
-    width: 0.875rem;
-    height: 0.875rem;
+    width: var(--wr-icon-size-sm);
+    height: var(--wr-icon-size-sm);
     transition: transform var(--wr-transition-base);
   }
 
@@ -382,7 +407,7 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
 
   &__tr--selected,
   &__tr--selected:hover {
-    background: var(--wr-color-primary-soft);
+    background: var(--wr-table-row-selected);
   }
 
   // Pinned cells paint their own opaque background, so re-apply the selection
@@ -391,7 +416,7 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
   &__tr--selected &__td--pin-right,
   &__tr--selected:hover &__td--pin-left,
   &__tr--selected:hover &__td--pin-right {
-    background-image: linear-gradient(var(--wr-color-primary-soft), var(--wr-color-primary-soft));
+    background-image: linear-gradient(var(--wr-table-row-selected), var(--wr-table-row-selected));
   }
 
   // --- Row expansion --------------------------------------------------------
@@ -412,18 +437,18 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     background: transparent;
     border: 0;
     border-radius: var(--wr-table-expand-btn-radius);
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-table-expand-btn-color);
     cursor: pointer;
     transition: color var(--wr-transition-base);
 
     &:hover {
-      color: var(--wr-color-on-surface);
+      color: var(--wr-table-expand-btn-hover-color);
     }
   }
 
   &__expand-icon {
-    width: 1rem;
-    height: 1rem;
+    width: var(--wr-icon-size-md);
+    height: var(--wr-icon-size-md);
     transition: transform var(--wr-transition-base);
   }
 
@@ -438,7 +463,7 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
 
   &__detail-row > &__detail {
     padding: var(--wr-table-detail-padding);
-    background: var(--wr-color-fill-subtle);
+    background: var(--wr-table-detail-bg);
     border-bottom: 1px solid var(--wr-table-border);
   }
 
@@ -547,6 +572,63 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
   :where([dir='rtl']) &--overflow-end &__td--pin-edge-right {
     box-shadow: 0.375rem 0 0.375rem -0.25rem var(--wr-table-pin-shadow-ink);
     // rtl-ok: this IS the RTL sign for the rule above
+  }
+
+  // --- Grouped column headers ------------------------------------------------
+  // The row above the titles: a `<th>` over each group, a blank `<td>` over the
+  // columns with none. A blank draws no rule, so a group's rule brackets its
+  // own columns.
+  &__head-cell {
+    padding: calc(var(--wr-table-cell-padding-y) * var(--wr-density-y, 1))
+      calc(var(--wr-table-cell-padding-x) * var(--wr-density-x, 1));
+    background: var(--wr-table-head-bg);
+  }
+
+  &__head-cell--group {
+    overflow: hidden;
+    border-bottom: 1px solid var(--wr-table-border);
+    color: var(--wr-table-head-color);
+    font-weight: var(--wr-table-head-font-weight);
+    font-size: var(--wr-table-head-font-size);
+    letter-spacing: var(--wr-table-head-letter-spacing);
+    text-align: center;
+    text-overflow: ellipsis;
+    text-transform: var(--wr-table-head-transform);
+    white-space: nowrap;
+  }
+
+  &__head-cell--pin-left,
+  &__head-cell--pin-right {
+    position: sticky;
+    z-index: 2;
+    background-color: var(--wr-table-bg);
+    background-image: linear-gradient(var(--wr-table-head-bg), var(--wr-table-head-bg));
+  }
+
+  // The pinned edge shadow of the cells below, on the same host classes.
+  &__head-cell--pin-edge-left,
+  &__head-cell--pin-edge-right {
+    transition: box-shadow var(--wr-transition-base);
+  }
+
+  &--overflow-start &__head-cell--pin-edge-left {
+    // rtl-ok: `box-shadow` has no logical form; the RTL sign is set explicitly below
+    box-shadow: 0.375rem 0 0.375rem -0.25rem var(--wr-table-pin-shadow-ink);
+  }
+
+  &--overflow-end &__head-cell--pin-edge-right {
+    // rtl-ok: `box-shadow` has no logical form; the RTL sign is set explicitly below
+    box-shadow: -0.375rem 0 0.375rem -0.25rem var(--wr-table-pin-shadow-ink);
+  }
+
+  :where([dir='rtl']) &--overflow-start &__head-cell--pin-edge-left {
+    // rtl-ok: this IS the RTL sign for the rule above
+    box-shadow: -0.375rem 0 0.375rem -0.25rem var(--wr-table-pin-shadow-ink);
+  }
+
+  :where([dir='rtl']) &--overflow-end &__head-cell--pin-edge-right {
+    // rtl-ok: this IS the RTL sign for the rule above
+    box-shadow: 0.375rem 0 0.375rem -0.25rem var(--wr-table-pin-shadow-ink);
   }
 
   &__th-inner {
@@ -756,7 +838,16 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
 
   &__empty {
     text-align: center;
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-table-empty-color);
+    padding: 0;
+  }
+
+  // The cell spans every column, so in a table wider than its scroll box the
+  // label rides along at the inline start, at the scroll box's width the component sets.
+  &__empty-label {
+    position: sticky;
+    inset-inline-start: 0;
+    box-sizing: border-box;
     padding: var(--wr-table-empty-padding);
   }
 
@@ -870,8 +961,8 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     display: flex;
     align-items: center;
     justify-content: center;
-    background: color-mix(in srgb, var(--wr-color-surface) 70%, transparent);
-    backdrop-filter: blur(2px);
+    background: var(--wr-table-loading-bg);
+    backdrop-filter: var(--wr-table-loading-backdrop-filter);
     // Above the pinned sticky cells (th z-index 2), so loading veils them too.
     z-index: 3;
     // A positioned box over the whole table swallowed every click while leaving
@@ -966,8 +1057,8 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
 
   &__group-icon {
     flex: 0 0 auto;
-    width: 1rem;
-    height: 1rem;
+    width: var(--wr-icon-size-md);
+    height: var(--wr-icon-size-md);
     transition: transform var(--wr-transition-base);
     transform: rotate(90deg); // expanded — chevron points down
   }
@@ -1005,8 +1096,8 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     // against the plain surface (5.35:1) and the lightest one the library
     // paints (4.63:1) — on that composite it fell to 4.21:1, under AA. The same
     // double-tint trap the event-calendar header comment records.
-    background: var(--wr-color-fill-subtle);
-    color: var(--wr-color-on-surface-muted);
+    background: var(--wr-table-group-count-bg);
+    color: var(--wr-table-group-count-color);
     font-size: var(--wr-table-group-count-font-size);
     font-weight: var(--wr-table-group-count-font-weight);
     font-variant-numeric: tabular-nums;
@@ -1034,9 +1125,9 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
 }
 
 // --- Compact size -----------------------------------------------------------
-// `size="sm"` restates the padding hooks one notch tighter, on the spacing
-// scale. The density multipliers still apply on top, so a compact table inside
-// a `sm` density is tighter again. After the base block, which declares the
+// `size="sm"` restates the padding hooks two steps down the spacing scale. The
+// density multipliers still apply on top, so a compact table inside a `sm`
+// density is tighter again. After the base block, which declares the
 // group hook last. The attribute form covers the frame before the first update
 // pass (see `static-variant-selectors.spec.ts`).
 .wr-table--sm,
@@ -1086,6 +1177,41 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     z-index: 3;
   }
 
+  // The group row sticks at the top and the titles under it, at its measured height.
+  .wr-table__head-cell {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+
+  .wr-table__head-cell:not(.wr-table__head-cell--pin-left):not(.wr-table__head-cell--pin-right) {
+    background-color: var(--wr-table-bg);
+    background-image: linear-gradient(var(--wr-table-head-bg), var(--wr-table-head-bg));
+  }
+
+  .wr-table__head-cell--pin-left,
+  .wr-table__head-cell--pin-right {
+    z-index: 3;
+  }
+
+  .wr-table__head-groups + tr > th {
+    top: var(--wr-table-head-group-height, 0);
+  }
+
+  // A collapsed border is painted where the table laid it out, not with the
+  // sticky cell, so the scrolled body showed through it: the line rides in the cell.
+  .wr-table__head-cell--group {
+    border-bottom: 0;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset-inline: 0;
+      inset-block-end: 0;
+      border-block-end: 1px solid var(--wr-table-border);
+    }
+  }
+
   // Grand footer pinned to the viewport bottom; plain cells get the opaque base.
   tfoot .wr-table__foot-cell {
     position: sticky;
@@ -1114,7 +1240,8 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
 .wr-table--selection-bar {
   // The select-all cell stays in view beside the bar while the columns scroll
   // under it, opaque and above the bar.
-  .wr-table__th--select {
+  .wr-table__th--select,
+  .wr-table__head-cell--select {
     position: sticky;
     inset-inline-start: 0;
     z-index: 5;
@@ -1220,7 +1347,7 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
   .wr-table--responsive .wr-table__td::before {
     content: attr(data-label);
     flex: 0 0 auto;
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-table-head-color);
     font-size: var(--wr-table-head-font-size);
     font-weight: var(--wr-table-head-font-weight);
     // Route through the same tokens as `&__th` instead of re-hard-coding the
@@ -1315,6 +1442,9 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
 }
 
 .wr-table-sort {
+  --wr-table-sort-color: var(--wr-color-on-surface-muted);
+  --wr-table-sort-active-color: var(--wr-color-primary);
+
   display: inline-flex;
   // Unsorted is the flat line the template draws, at full strength in the muted
   // role — the same ink as the filter funnel beside it. It used to be the sort
@@ -1326,7 +1456,7 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
   // 4.78:1 in light (`#5f6c7d` on `#eff2f6`) and from 2.74:1 to 7.04:1 in dark
   // (`#9aa6b8` on `#131a2b`). An SVG stroke is invisible to axe, so re-measure
   // by hand if this ink or the header fill ever moves.
-  color: var(--wr-color-on-surface-muted);
+  color: var(--wr-table-sort-color);
   // Only the colour eases back to unsorted. A transition is taken from the
   // state being ENTERED, so leaving `--desc` for the base would otherwise spin
   // the flat line from 180deg to 0 — motion with no direction to report. The
@@ -1338,7 +1468,7 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
   // only says which column is the sorted one.
   &--asc,
   &--desc {
-    color: var(--wr-color-primary);
+    color: var(--wr-table-sort-active-color);
     transition:
       transform var(--wr-transition-base),
       color var(--wr-transition-base);
@@ -1353,13 +1483,18 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
   --wr-table-filter-trigger-gap: var(--wr-space-xs);
   --wr-table-filter-count-padding-x: var(--wr-space-xs);
   --wr-table-filter-count-radius: var(--wr-border-radius-pill);
+  --wr-table-filter-count-font-size: var(--wr-text-2xs);
   --wr-table-filter-count-font-weight: var(--wr-font-weight-semibold);
+  --wr-table-filter-color: var(--wr-color-on-surface-muted);
+  --wr-table-filter-active-color: var(--wr-color-primary);
+  --wr-table-filter-count-bg: var(--wr-color-primary);
+  --wr-table-filter-count-color: var(--wr-color-primary-contrast);
 
   display: inline-flex;
-  color: var(--wr-color-on-surface-muted);
+  color: var(--wr-table-filter-color);
 
   &--active {
-    color: var(--wr-color-primary);
+    color: var(--wr-table-filter-active-color);
   }
 
   &__trigger {
@@ -1395,9 +1530,9 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     min-width: 1rem;
     padding: 0 var(--wr-table-filter-count-padding-x);
     border-radius: var(--wr-table-filter-count-radius);
-    background: var(--wr-color-primary);
-    color: var(--wr-color-primary-contrast);
-    font-size: 0.625rem; // 10px — intentional micro-count badge, below --wr-text-xs
+    background: var(--wr-table-filter-count-bg);
+    color: var(--wr-table-filter-count-color);
+    font-size: var(--wr-table-filter-count-font-size);
     // The pill has no padding on the block axis, so its height IS its line box,
     // and leaving that at `normal` handed the box to whatever the page
     // inherited: 12px in an app with no reset, 20px under `ngwr/reset`, whose
@@ -1434,6 +1569,15 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     --wr-table-filter-reset-radius: var(--wr-border-radius-sm);
     --wr-table-filter-reset-font-size: var(--wr-text-sm);
     --wr-table-filter-panel-font-family: var(--wr-font-family-base);
+    --wr-table-filter-search-color: var(--wr-color-on-surface);
+    --wr-table-filter-search-placeholder: var(--wr-color-placeholder);
+    --wr-table-filter-item-color: var(--wr-color-on-surface);
+    --wr-table-filter-item-hover-bg: var(--wr-color-fill);
+    --wr-table-filter-check-on-bg: var(--wr-color-primary);
+    --wr-table-filter-check-on-color: var(--wr-color-primary-contrast);
+    --wr-table-filter-empty-color: var(--wr-color-on-surface-muted);
+    --wr-table-filter-reset-color: var(--wr-color-primary-ink);
+    --wr-table-filter-reset-hover-bg: var(--wr-color-primary-soft);
 
     display: flex;
     flex-direction: column;
@@ -1451,7 +1595,7 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     border: 1px solid var(--wr-table-filter-search-border);
     border-radius: var(--wr-table-filter-search-radius);
     background: transparent;
-    color: var(--wr-color-on-surface);
+    color: var(--wr-table-filter-search-color);
     font: inherit;
     font-size: var(--wr-table-filter-search-font-size);
 
@@ -1459,7 +1603,7 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     // is one grey for both themes, 4.60:1 on white and 4.08:1 on the dark
     // canvas, and it was the one placeholder in the catalog no token reached.
     &::placeholder {
-      color: var(--wr-color-placeholder);
+      color: var(--wr-table-filter-search-placeholder);
     }
   }
 
@@ -1479,14 +1623,14 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     border: 0;
     padding: var(--wr-table-filter-item-padding);
     border-radius: var(--wr-table-filter-item-radius);
-    color: var(--wr-color-on-surface);
+    color: var(--wr-table-filter-item-color);
     font: inherit;
     font-size: var(--wr-table-filter-item-font-size);
     text-align: start;
     cursor: pointer;
 
     &:hover {
-      background: var(--wr-color-fill);
+      background: var(--wr-table-filter-item-hover-bg);
     }
   }
 
@@ -1499,13 +1643,16 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     border-radius: var(--wr-table-filter-check-radius);
     border: 1px solid var(--wr-table-filter-check-border);
     color: transparent;
-    transition: var(--wr-transition-base);
+    transition:
+      background-color var(--wr-transition-base),
+      border-color var(--wr-transition-base),
+      color var(--wr-transition-base);
   }
 
   &__item--selected &__check {
-    background: var(--wr-color-primary);
-    border-color: var(--wr-color-primary);
-    color: var(--wr-color-primary-contrast);
+    background: var(--wr-table-filter-check-on-bg);
+    border-color: var(--wr-table-filter-check-on-bg);
+    color: var(--wr-table-filter-check-on-color);
   }
 
   &__title {
@@ -1514,7 +1661,7 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
 
   &__empty {
     padding: var(--wr-table-filter-empty-padding-y) var(--wr-table-filter-empty-padding-x);
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-table-filter-empty-color);
     font-size: var(--wr-table-filter-empty-font-size);
     text-align: center;
   }
@@ -1527,14 +1674,14 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     border-radius: var(--wr-table-filter-reset-radius);
     // A real "Reset" text button, so `-ink`. The sort / filter GLYPHS above keep
     // the bare intent: graphics are held to 3:1, which they clear.
-    color: var(--wr-color-primary-ink);
+    color: var(--wr-table-filter-reset-color);
     font: inherit;
     font-size: var(--wr-table-filter-reset-font-size);
     cursor: pointer;
     text-align: start;
 
     &:hover {
-      background: var(--wr-color-primary-soft);
+      background: var(--wr-table-filter-reset-hover-bg);
     }
   }
 }
@@ -1546,6 +1693,8 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
 // `wr-sortable-list`'s lift shadow, and scoping them without this would have
 // left the column preview with no chrome at all.
 .cdk-drag-preview.wr-table__th {
+  --wr-table-drag-preview-shadow: var(--wr-shadow-float);
+
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -1553,10 +1702,10 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
   // declared on `.wr-table`, which the preview has left, so they are passed with
   // the same defaults that block sets. `--wr-density-*` and `--wr-color-*` are
   // root-level and resolve as-is.
-  padding: calc(var(--wr-table-cell-padding-y, 0.625rem) * var(--wr-density-y, 1))
-    calc(var(--wr-table-cell-padding-x, 0.875rem) * var(--wr-density-x, 1));
+  padding: calc(var(--wr-table-cell-padding-y, var(--wr-space-md)) * var(--wr-density-y, 1))
+    calc(var(--wr-table-cell-padding-x, var(--wr-space-lg)) * var(--wr-density-x, 1));
   background: var(--wr-table-head-bg, var(--wr-color-fill));
-  color: var(--wr-color-on-surface-muted);
+  color: var(--wr-table-head-color, var(--wr-color-on-surface-muted));
   font-family: var(--wr-table-font-family, var(--wr-font-family-base));
   font-weight: var(--wr-table-head-font-weight, var(--wr-font-weight-semibold));
   font-size: var(--wr-table-head-font-size, var(--wr-text-xs));
@@ -1564,7 +1713,7 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
   text-transform: var(--wr-table-head-transform, none);
   white-space: nowrap;
   border-radius: var(--wr-border-radius-sm);
-  box-shadow: 0 8px 12px color-mix(in srgb, var(--wr-color-backdrop) 24%, transparent);
+  box-shadow: var(--wr-table-drag-preview-shadow);
   // The preview must track the cursor 1:1 — never animate its transform.
   transition: none;
 }

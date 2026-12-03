@@ -1,19 +1,27 @@
 <ngwr-doc-page
   title="Splitter"
   description="Two panes with a divider the user drags or moves with the arrow keys."
+  updated="17.0.0"
   [keywords]="['splitter', 'pane', 'wr-splitter']"
 >
+  <ngwr-doc-overview><ngwr-splitter-preview /></ngwr-doc-overview>
+
   <ngwr-doc-section
     title="Horizontal"
     description="Give the splitter a height; bind `[(position)]`, a percentage from 0 to 100."
   >
-    <ngwr-doc-code [code]="snippet" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippet">
       <wr-splitter
         [(position)]="horizontalPos"
-        style="height: 12rem; border: 1px solid var(--wr-border-base); border-radius: 0.5rem; overflow: hidden"
+        class="ngwr-demo-frame ngwr-demo-frame--outlined ngwr-demo-frame--clip"
+        style="height: 12rem"
       >
-        <div wrSplitterStart style="padding: 0.75rem; background: var(--wr-color-fill)">Files</div>
+        <div
+          wrSplitterStart
+          style="box-sizing: border-box; min-block-size: 100%; padding: 0.75rem; background: var(--wr-color-fill)"
+        >
+          Files
+        </div>
         <div wrSplitterEnd style="padding: 0.75rem">Editor</div>
       </wr-splitter>
     </ngwr-doc-snippet>
@@ -23,16 +31,51 @@
     title="Vertical"
     description="`wrSplitterStart` is the top pane; `position` is measured from the top."
   >
-    <ngwr-doc-code [code]="verticalSnippet" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="verticalSnippet">
       <wr-splitter
         [(position)]="verticalPos"
         orientation="vertical"
-        style="height: 16rem; border: 1px solid var(--wr-border-base); border-radius: 0.5rem; overflow: hidden"
+        class="ngwr-demo-frame ngwr-demo-frame--outlined ngwr-demo-frame--clip"
+        style="height: 16rem"
       >
         <div wrSplitterStart style="padding: 0.75rem">Preview</div>
-        <div wrSplitterEnd style="padding: 0.75rem; background: var(--wr-color-fill)">Logs</div>
+        <div
+          wrSplitterEnd
+          style="box-sizing: border-box; min-block-size: 100%; padding: 0.75rem; background: var(--wr-color-fill)"
+        >
+          Logs
+        </div>
       </wr-splitter>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Collapsible"
+    description="`collapsible` names the pane that shuts. Enter on the divider or a double-click toggles it; `[(collapsed)]` does the same from outside. The position comes back on reopen."
+  >
+    <ngwr-doc-snippet [code]="collapsibleSnippet">
+      <div style="display: flex; flex-direction: column; gap: 0.75rem; width: 100%">
+        <div>
+          <wr-btn size="sm" (click)="filesClosed.set(!filesClosed())">
+            {{ filesClosed() ? 'Show files' : 'Hide files' }}
+          </wr-btn>
+        </div>
+        <wr-splitter
+          [(position)]="collapsiblePos"
+          [(collapsed)]="filesClosed"
+          collapsible="start"
+          class="ngwr-demo-frame ngwr-demo-frame--outlined ngwr-demo-frame--clip"
+          style="height: 12rem"
+        >
+          <div
+            wrSplitterStart
+            style="box-sizing: border-box; min-block-size: 100%; padding: 0.75rem; background: var(--wr-color-fill)"
+          >
+            Files
+          </div>
+          <div wrSplitterEnd style="padding: 0.75rem">Editor</div>
+        </wr-splitter>
+      </div>
     </ngwr-doc-snippet>
   </ngwr-doc-section>
 

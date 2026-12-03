@@ -38,19 +38,16 @@
   --wr-btn-border: var(--wr-border-base);
   --wr-btn-radius: var(--wr-control-radius-md);
   --wr-btn-gap: var(--wr-space-sm);
+  --wr-btn-pressed-bg: var(--wr-color-fill-strong);
+  --wr-btn-pressed-border: var(--wr-btn-color);
+  --wr-btn-pressed-color: var(--wr-btn-color);
   --wr-btn-padding-y: var(--wr-control-padding-y-md);
-  // 16px. Buttons sit a touch WIDER than input and select, which is why this one
-  // reads the spacing scale while every other control dimension here reads the
-  // `--wr-control-*` contract. The conversion to tokens briefly took it onto
-  // `--wr-control-padding-x-*` (8 / 12 / 16), which deleted that offset and
-  // narrowed `sm` from 12px to 8px — straight into the WCAG 2.5.8 finding
-  // recorded at the size block below, where a packed row of `sm` buttons already
-  // fails the spacing exception and a narrower button fails it harder.
-  //
-  // The ramp was 12 / 14 / 18 and is now 12 / 16 / 24. `sm` is exact; the other
-  // two are the only assignment the five-step scale allows that keeps three
-  // distinct tiers, since 14 and 18 both sit nearest to 16 and taking that for
-  // either one collapses it into a neighbour.
+  // A button's horizontal padding is one step of the space scale wider than a
+  // field's `--wr-control-padding-x-*` at the same size: `md` / `lg` / `xl`
+  // (12 / 16 / 24px) against 8 / 12 / 16px. Every other control dimension here
+  // reads the `--wr-control-*` contract. On the contract's own padding `sm`
+  // narrows to 8px, and a packed row of `sm` buttons, which already fails the
+  // WCAG 2.5.8 spacing exception (see the size block below), fails it harder.
   --wr-btn-padding-x: var(--wr-space-lg);
   --wr-btn-font-family: var(--wr-font-family-base);
   --wr-btn-font-size: var(--wr-control-font-size-md);
@@ -58,7 +55,7 @@
   --wr-btn-line-height: var(--wr-control-line-height-md);
   // Literal: no global scale sizes an icon box — the 14 / 16 / 18 ramp is the
   // glyph's own geometry, so the hook is the only override point there is.
-  --wr-btn-icon-size: 1rem;
+  --wr-btn-icon-size: var(--wr-icon-size-md);
 
   color: var(--wr-btn-color);
   background: var(--wr-btn-bg);
@@ -183,7 +180,7 @@
     --wr-btn-padding-x: var(--wr-space-md);
     --wr-btn-font-size: var(--wr-control-font-size-sm);
     --wr-btn-line-height: var(--wr-control-line-height-sm);
-    --wr-btn-icon-size: 0.875rem; // 14px
+    --wr-btn-icon-size: var(--wr-icon-size-sm);
   }
 
   &--lg,
@@ -194,7 +191,7 @@
     --wr-btn-padding-x: var(--wr-space-xl);
     --wr-btn-font-size: var(--wr-control-font-size-lg);
     --wr-btn-line-height: var(--wr-control-line-height-lg);
-    --wr-btn-icon-size: 1.125rem; // 18px
+    --wr-btn-icon-size: var(--wr-icon-size-lg);
   }
 
   // Shape — `rounded` (default) inherits --wr-btn-radius from the base
@@ -284,6 +281,22 @@
     }
   }
 
+  // Toggle on. The inset ring thickens the border, so the state does not rest on
+  // colour alone. `forced-colors` drops the ring and replaces the fill, so there the
+  // button takes the selection pair instead: not an outline, which would collide
+  // with the focus ring, and not a border width, which would resize the button.
+  // The label colour is its own hook because hover and press re-point `--wr-btn-color`.
+  &--pressed {
+    color: var(--wr-btn-pressed-color);
+    background: var(--wr-btn-pressed-bg);
+    box-shadow: inset 0 0 0 1px var(--wr-btn-pressed-border);
+
+    @media (forced-colors: active) {
+      color: HighlightText;
+      background: Highlight;
+    }
+  }
+
   // Color variants
   @each $name in theme.$colors {
     &--#{$name},
@@ -291,6 +304,9 @@
       --wr-btn-color: var(--wr-color-#{$name}-contrast);
       --wr-btn-bg: var(--wr-color-#{$name});
       --wr-btn-border: var(--wr-color-#{$name});
+
+      --wr-btn-pressed-bg: var(--wr-color-#{$name}-darker);
+      --wr-btn-pressed-border: var(--wr-color-#{$name}-contrast);
 
       &:hover {
         --wr-btn-bg: var(--wr-color-#{$name}-dark);
@@ -304,6 +320,10 @@
 
       &.wr-btn--outlined,
       &:where([outlined]:not([outlined='false'])) {
+        --wr-btn-pressed-bg: color-mix(in srgb, var(--wr-color-#{$name}) 20%, transparent);
+        --wr-btn-pressed-border: var(--wr-color-#{$name}-ink);
+        --wr-btn-pressed-color: var(--wr-color-#{$name}-ink);
+
         // `-ink`, not the bare intent. The label is TEXT on whatever surface the
         // host gives the transparent button, and the bare token does not clear
         // AA there: `#3567ff` on the dark canvas measures 4.06:1, and in light
@@ -334,6 +354,8 @@
       &:where([ghost]:not([ghost='false'])) {
         --wr-btn-ghost-bg-hover: color-mix(in srgb, var(--wr-color-#{$name}) 12%, transparent);
         --wr-btn-ghost-bg-active: color-mix(in srgb, var(--wr-color-#{$name}) 20%, transparent);
+        --wr-btn-pressed-bg: color-mix(in srgb, var(--wr-color-#{$name}) 20%, transparent);
+        --wr-btn-pressed-border: var(--wr-color-#{$name}-ink);
         --wr-btn-color: var(--wr-color-#{$name}-ink);
         --wr-btn-bg: transparent;
         --wr-btn-border: transparent;
@@ -355,6 +377,8 @@
 }
 
 .wr-btn-group {
+  --wr-btn-group-divider: color-mix(in srgb, var(--wr-color-backdrop) 20%, transparent);
+
   display: inline-flex;
   vertical-align: middle;
 
@@ -392,10 +416,10 @@
       // rtl-ok: `box-shadow` offsets are physical by spec, with no logical form,
       // so the inline-end edge is spelled once per direction. `:dir()` reads the
       // element's own direction, so no ancestor selector is involved.
-      box-shadow: inset -1px 0 0 color-mix(in srgb, var(--wr-color-black) 20%, transparent);
+      box-shadow: inset -1px 0 0 var(--wr-btn-group-divider);
 
       &:dir(rtl) {
-        box-shadow: inset 1px 0 0 color-mix(in srgb, var(--wr-color-black) 20%, transparent);
+        box-shadow: inset 1px 0 0 var(--wr-btn-group-divider);
       }
 
       // After the `:dir(rtl)` rule, which it ties on specificity.

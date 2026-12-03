@@ -1,20 +1,19 @@
 <ngwr-doc-page
   title="Result"
+  updated="17.0.0"
   description="A full-size outcome screen, with ready-made 404, 403 and 500 pages."
   [keywords]="['result', 'empty', '404', '403', '500', 'wr-result']"
 >
-  <ngwr-doc-section
-    title="Statuses"
-    description="`status` is `success`, `warning`, `error`, `info` (default) or `empty`."
-  >
-    <ngwr-doc-code [code]="statuses" language="angular-html" />
-    <ngwr-doc-snippet code="">
+  <ngwr-doc-overview><ngwr-result-preview /></ngwr-doc-overview>
+
+  <ngwr-doc-section title="Types" description="`type` is `success`, `warning`, `danger`, `info` (default) or `empty`.">
+    <ngwr-doc-snippet [code]="types">
       <div class="result-grid">
-        <wr-result status="success" title="Submitted" />
-        <wr-result status="warning" title="Heads up" />
-        <wr-result status="error" title="Failed" />
-        <wr-result status="info" title="In review" />
-        <wr-result status="empty" title="No projects" />
+        <wr-result type="success" title="Submitted" />
+        <wr-result type="warning" title="Heads up" />
+        <wr-result type="danger" title="Failed" />
+        <wr-result type="info" title="In review" />
+        <wr-result type="empty" title="No projects" />
       </div>
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -23,9 +22,8 @@
     title="With an action"
     description="Mark a projected button with `wrResultExtra` to offer the next step."
   >
-    <ngwr-doc-code [code]="snippet" language="angular-html" />
-    <ngwr-doc-snippet code="">
-      <wr-result status="success" title="Submitted!" description="We'll be in touch.">
+    <ngwr-doc-snippet [code]="snippet">
+      <wr-result type="success" title="Submitted!" description="We'll be in touch.">
         <button type="button" wr-btn color="primary" wrResultExtra>Continue</button>
       </wr-result>
     </ngwr-doc-snippet>
@@ -35,8 +33,7 @@
     title="Presets"
     description="`<wr-result-404>`, `<wr-result-403>` and `<wr-result-500>` take `title` and `description` to replace their text."
   >
-    <ngwr-doc-code [code]="presets" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="presets">
       <div class="result-grid">
         <wr-result-404 />
         <wr-result-403 />

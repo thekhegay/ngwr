@@ -6,8 +6,7 @@
   [labels]="['Component']"
 >
   <ngwr-doc-section title="Basic">
-    <ngwr-doc-code [code]="snippets.basic" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.basic">
       <div style="width: 100%">
         <wr-bar-chart [data]="bars" style="width: 100%" />
       </div>
@@ -17,8 +16,7 @@
     title="Grouped"
     description="`series` with `categories` draws a bar per series in every category. Each series takes the next colour of the chart palette. Hover a bar or a legend row to dim the other series."
   >
-    <ngwr-doc-code [code]="snippets.grouped" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.grouped">
       <wr-bar-chart style="width: 100%" [categories]="quarters" [series]="regions" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -26,9 +24,12 @@
     title="Stacked"
     description="`stacked` piles the series, so the end of each pile is the total. Negative values stack down from zero. A 1px line parts the segments. Names, the tooltip and the table keep each series' own value."
   >
-    <ngwr-doc-code [code]="snippets.stacked" language="angular-html" />
-    <ngwr-doc-code [code]="snippets.stackedTs" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.stacked },
+        { label: 'TS', language: 'angular-ts', code: snippets.stackedTs },
+      ]"
+    >
       <wr-bar-chart style="width: 100%" [categories]="quarters" [series]="balance" stacked />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -36,8 +37,7 @@
     title="Horizontal"
     description='`orientation="horizontal"` lays the bars along a row, with the names in a gutter at the start. Under RTL the gutter is on the right. `height` is the least the plot takes: each row keeps room for a line of text, so a long list grows the chart instead of thinning the bars.'
   >
-    <ngwr-doc-code [code]="snippets.horizontal" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.horizontal">
       <div class="ngwr-demo-pair">
         <wr-bar-chart [data]="browsers" orientation="horizontal" [height]="180" />
         <wr-bar-chart [categories]="quarters" [series]="regions" orientation="horizontal" [height]="240" />
@@ -48,9 +48,12 @@
     title="Combo"
     description="`lines` draws lines over the bars, on the same axes. Each line has its own dash and marker, and joins the legend, the tooltip and the table. Beside `data`, a negative bar draws down from zero."
   >
-    <ngwr-doc-code [code]="snippets.combo" language="angular-html" />
-    <ngwr-doc-code [code]="snippets.comboTs" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.combo },
+        { label: 'TS', language: 'angular-ts', code: snippets.comboTs },
+      ]"
+    >
       <div class="ngwr-demo-pair">
         <wr-bar-chart [categories]="quarters" [series]="regions" [lines]="target" stacked />
         <wr-bar-chart [data]="week" [lines]="lastWeek" />
@@ -61,8 +64,7 @@
     title="Grid and axis"
     description="The value axis is snapped to round numbers and drawn as gridlines with a scale beside it. `showGrid` and `showAxis` turn each off. With both off the axis is fitted to the data, so the longest bar reaches the end of the plot."
   >
-    <ngwr-doc-code [code]="snippets.grid" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.grid">
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption">Grid and axis (default)</p>
@@ -91,8 +93,7 @@
     title="Value labels"
     description="`showValues` prints each value past the end of its bar: a pile's total with `stacked`. Off by default, since the axis already reads the values. Labels are compact from a thousand up; `valueFormat` writes every number."
   >
-    <ngwr-doc-code [code]="snippets.values" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.values">
       <div class="ngwr-demo-pair">
         <wr-bar-chart [data]="week" showValues />
         <wr-bar-chart [categories]="quarters" [series]="balance" stacked showValues />
@@ -103,8 +104,7 @@
     title="Legend position"
     description="`legendPosition` puts the legend at `bottom` (default), `top`, `start` or `end`, or leaves it out with `none`. A single series has no legend unless `showLegend` asks for one."
   >
-    <ngwr-doc-code [code]="snippets.legend" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.legend">
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption">
@@ -125,8 +125,7 @@
     title="Empty, loading and error"
     description="With no data the chart keeps its frame and says so. `loading` and `error` put their message in place of the bars. Each message has a `*Label` input over the `chart.*` catalog keys."
   >
-    <ngwr-doc-code [code]="snippets.states" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.states">
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption">No data</p>
@@ -151,9 +150,12 @@
     title="Toggle series"
     description="`toggleableLegend` makes each legend row a button. A hidden series leaves the bars, the scale, the tooltip and the table."
   >
-    <ngwr-doc-code [code]="snippets.toggle" language="angular-html" />
-    <ngwr-doc-code [code]="snippets.toggleTs" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.toggle },
+        { label: 'TS', language: 'angular-ts', code: snippets.toggleTs },
+      ]"
+    >
       <wr-bar-chart
         style="width: 100%"
         [categories]="quarters"
@@ -167,8 +169,7 @@
     title="Data table"
     description="`dataTable` adds a table only screen readers reach: a row per category, a column per series shown (or one for the bars, with `data`), then one per line shown. Nothing changes on screen."
   >
-    <ngwr-doc-code [code]="snippets.dataTable" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.dataTable">
       <wr-bar-chart
         style="width: 100%"
         [categories]="quarters"
@@ -179,8 +180,7 @@
     </ngwr-doc-snippet>
   </ngwr-doc-section>
   <ngwr-doc-section title="Tooltip" description='Set `[tooltip]="false"` to turn it off.'>
-    <ngwr-doc-code [code]="snippets.tooltip" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.tooltip">
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption">On (default)</p>
@@ -267,7 +267,7 @@
           </tr>
           <tr>
             <th scope="row"><code>--wr-chart-track</code></th>
-            <td><code>color-mix(in srgb, var(--wr-border-base) 60%, transparent)</code></td>
+            <td><code>var(--wr-color-fill-strong)</code></td>
             <td>The unfilled part of a gauge or a meter</td>
           </tr>
           <tr>

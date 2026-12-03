@@ -21,13 +21,14 @@
   --wr-command-palette-padding-top: 6rem;
   --wr-command-palette-padding-x: var(--wr-space-lg);
   --wr-command-palette-padding-bottom: var(--wr-space-lg);
+  --wr-command-palette-backdrop-filter: blur(4px);
   --wr-command-palette-font-family: var(--wr-font-family-base);
 
   // A `popover="manual"` host: the UA sheet shrinks it to its content, centres
   // it and paints a border, a background and a `Canvas` colour.
   position: fixed;
   inset: 0;
-  z-index: 1000;
+  z-index: var(--wr-z-overlay);
   box-sizing: border-box;
   width: 100%;
   height: 100%;
@@ -45,24 +46,29 @@
   font-family: var(--wr-command-palette-font-family);
 
   &__backdrop {
+    --wr-command-palette-backdrop-bg: var(--wr-color-overlay);
+
     position: absolute;
     inset: 0;
-    background: var(--wr-color-overlay);
-    backdrop-filter: blur(4px);
+    background: var(--wr-command-palette-backdrop-bg);
+    backdrop-filter: var(--wr-command-palette-backdrop-filter);
     pointer-events: auto;
     animation: wr-cmd-fade var(--wr-duration-base) var(--wr-ease-out);
   }
 
   &__panel {
     --wr-command-palette-panel-radius: var(--wr-border-radius-base);
+    --wr-command-palette-panel-bg: var(--wr-color-surface);
+    --wr-command-palette-panel-border: var(--wr-border-base);
+    --wr-command-palette-panel-shadow: var(--wr-shadow-modal);
 
     position: relative;
     width: 100%;
     max-width: 36rem;
-    background: var(--wr-color-surface);
-    border: 1px solid var(--wr-border-base);
+    background: var(--wr-command-palette-panel-bg);
+    border: 1px solid var(--wr-command-palette-panel-border);
     @include theme.smooth-br(var(--wr-command-palette-panel-radius));
-    box-shadow: var(--wr-shadow-modal);
+    box-shadow: var(--wr-command-palette-panel-shadow);
     overflow: hidden;
     pointer-events: auto;
     animation: wr-cmd-pop var(--wr-duration-base) var(--wr-ease-out);
@@ -72,13 +78,17 @@
     --wr-command-palette-search-gap: var(--wr-space-md);
     --wr-command-palette-search-padding: var(--wr-space-lg);
     --wr-command-palette-search-font-size: var(--wr-text-base);
+    --wr-command-palette-search-border: var(--wr-border-base);
+    --wr-command-palette-search-color: var(--wr-color-on-surface-muted);
+    --wr-command-palette-search-input-color: var(--wr-color-on-surface);
+    --wr-command-palette-search-placeholder: var(--wr-color-placeholder);
 
     display: flex;
     align-items: center;
     gap: var(--wr-command-palette-search-gap);
     padding: var(--wr-command-palette-search-padding);
-    border-bottom: 1px solid var(--wr-border-base);
-    color: var(--wr-color-on-surface-muted);
+    border-bottom: 1px solid var(--wr-command-palette-search-border);
+    color: var(--wr-command-palette-search-color);
 
     input {
       flex: 1 1 auto;
@@ -88,12 +98,12 @@
       border: 0;
       outline: 0;
       padding: 0;
-      color: var(--wr-color-on-surface);
+      color: var(--wr-command-palette-search-input-color);
       font-family: inherit;
       font-size: var(--wr-command-palette-search-font-size);
 
       &::placeholder {
-        color: var(--wr-color-placeholder);
+        color: var(--wr-command-palette-search-placeholder);
       }
     }
   }
@@ -105,11 +115,13 @@
     --wr-command-palette-hint-font-size: var(--wr-text-xs);
     --wr-command-palette-hint-font-weight: var(--wr-font-weight-medium);
     --wr-command-palette-hint-letter-spacing: var(--wr-tracking-wide);
+    --wr-command-palette-hint-border: var(--wr-border-base);
+    --wr-command-palette-hint-color: var(--wr-color-on-surface-muted);
 
     padding: var(--wr-command-palette-hint-padding-y) var(--wr-command-palette-hint-padding-x);
-    border: 1px solid var(--wr-border-base);
+    border: 1px solid var(--wr-command-palette-hint-border);
     border-radius: var(--wr-command-palette-hint-radius);
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-command-palette-hint-color);
     font-family: inherit;
     font-size: var(--wr-command-palette-hint-font-size);
     font-weight: var(--wr-command-palette-hint-font-weight);
@@ -128,14 +140,16 @@
     --wr-command-palette-footer-padding-y: var(--wr-space-sm);
     --wr-command-palette-footer-padding-x: var(--wr-space-lg);
     --wr-command-palette-footer-font-size: var(--wr-text-xs);
+    --wr-command-palette-footer-border: var(--wr-border-base);
+    --wr-command-palette-footer-color: var(--wr-color-on-surface-muted);
 
     display: flex;
     align-items: center;
     justify-content: flex-end;
     gap: var(--wr-command-palette-footer-gap);
     padding: var(--wr-command-palette-footer-padding-y) var(--wr-command-palette-footer-padding-x);
-    border-top: 1px solid var(--wr-border-base);
-    color: var(--wr-color-on-surface-muted);
+    border-top: 1px solid var(--wr-command-palette-footer-border);
+    color: var(--wr-command-palette-footer-color);
     font-size: var(--wr-command-palette-footer-font-size);
   }
 
@@ -159,15 +173,17 @@
 
   &__group-title {
     --wr-command-palette-group-title-padding-top: var(--wr-space-sm);
-    --wr-command-palette-group-title-padding-x: var(--wr-space-md);
+    // With the body's padding, titles and rows start on the search field's and the footer's line.
+    --wr-command-palette-group-title-padding-x: var(--wr-space-sm);
     --wr-command-palette-group-title-padding-bottom: var(--wr-space-xs);
     --wr-command-palette-group-title-font-size: var(--wr-text-xs);
     --wr-command-palette-group-title-font-weight: var(--wr-font-weight-semibold);
     --wr-command-palette-group-title-letter-spacing: var(--wr-tracking-wide);
+    --wr-command-palette-group-title-color: var(--wr-color-on-surface-muted);
 
     padding: var(--wr-command-palette-group-title-padding-top) var(--wr-command-palette-group-title-padding-x)
       var(--wr-command-palette-group-title-padding-bottom);
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-command-palette-group-title-color);
     font-size: var(--wr-command-palette-group-title-font-size);
     font-weight: var(--wr-command-palette-group-title-font-weight);
     text-transform: uppercase;
@@ -177,10 +193,15 @@
   &__option {
     --wr-command-palette-option-gap: var(--wr-space-md);
     --wr-command-palette-option-padding-y: var(--wr-space-sm);
-    --wr-command-palette-option-padding-x: var(--wr-space-md);
+    --wr-command-palette-option-padding-x: var(--wr-space-sm);
     --wr-command-palette-option-radius: var(--wr-border-radius-sm);
     --wr-command-palette-option-font-size: var(--wr-text-sm);
     --wr-command-palette-option-line-height: var(--wr-leading-tight);
+    --wr-command-palette-option-color: var(--wr-color-on-surface);
+    --wr-command-palette-option-active-bg: var(--wr-color-primary-soft);
+    --wr-command-palette-option-active-color: var(--wr-color-primary-ink);
+    --wr-command-palette-option-icon-color: var(--wr-color-on-surface-muted);
+    --wr-command-palette-option-icon-active-color: var(--wr-color-primary);
 
     display: flex;
     align-items: center;
@@ -188,7 +209,7 @@
     padding: var(--wr-command-palette-option-padding-y) var(--wr-command-palette-option-padding-x);
     border-radius: var(--wr-command-palette-option-radius);
     cursor: pointer;
-    color: var(--wr-color-on-surface);
+    color: var(--wr-command-palette-option-color);
     font-size: var(--wr-command-palette-option-font-size);
     line-height: var(--wr-command-palette-option-line-height);
     user-select: none;
@@ -203,34 +224,26 @@
     // arrows have reached is announced by `aria-activedescendant` and drawn by
     // nothing else.
     &--active {
-      background: var(--wr-color-primary-soft);
+      background: var(--wr-command-palette-option-active-bg);
       // Text on the `-soft` tint: `-ink`. Bare measured 4.17:1 light / 3.65:1 dark.
-      color: var(--wr-color-primary-ink);
+      color: var(--wr-command-palette-option-active-color);
 
-      &::before {
-        content: '';
-        position: absolute;
-        inset-block: 0;
-        inset-inline-start: 0;
-        width: 2px;
-        border-radius: inherit;
-        background: var(--wr-color-primary);
-      }
+      @include theme.cursor-bar;
     }
   }
 
   &__option-icon {
     flex: 0 0 auto;
-    width: 1rem;
-    height: 1rem;
-    color: var(--wr-color-on-surface-muted);
+    width: var(--wr-icon-size-md);
+    height: var(--wr-icon-size-md);
+    color: var(--wr-command-palette-option-icon-color);
     display: inline-flex;
     align-items: center;
     justify-content: center;
   }
 
   &__option--active &__option-icon {
-    color: var(--wr-color-primary);
+    color: var(--wr-command-palette-option-icon-active-color);
   }
 
   // The keycap is the one thing on the active row that does NOT want the tint under
@@ -242,7 +255,7 @@
   // back on the surface restores the pairing the muted role is calibrated for, and
   // keeps the chip reading as a keycap rather than as part of the highlight.
   &__option--active &__option-shortcut {
-    background: var(--wr-color-surface);
+    background: var(--wr-command-palette-option-shortcut-active-bg);
   }
 
   &__option-body {
@@ -262,9 +275,10 @@
   &__option-description {
     --wr-command-palette-option-description-margin-top: var(--wr-space-xs);
     --wr-command-palette-option-description-font-size: var(--wr-text-xs);
+    --wr-command-palette-option-description-color: var(--wr-color-on-surface-muted);
 
     margin-top: var(--wr-command-palette-option-description-margin-top);
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-command-palette-option-description-color);
     font-size: var(--wr-command-palette-option-description-font-size);
     overflow: hidden;
     text-overflow: ellipsis;
@@ -277,13 +291,17 @@
     --wr-command-palette-option-shortcut-radius: var(--wr-border-radius-sm);
     --wr-command-palette-option-shortcut-font-size: var(--wr-text-xs);
     --wr-command-palette-option-shortcut-font-weight: var(--wr-font-weight-medium);
+    --wr-command-palette-option-shortcut-active-bg: var(--wr-color-surface);
+    --wr-command-palette-option-shortcut-border: var(--wr-border-base);
+    --wr-command-palette-option-shortcut-bg: var(--wr-color-hover);
+    --wr-command-palette-option-shortcut-color: var(--wr-color-on-surface-muted);
 
     flex: 0 0 auto;
     padding: var(--wr-command-palette-option-shortcut-padding-y) var(--wr-command-palette-option-shortcut-padding-x);
-    border: 1px solid var(--wr-border-base);
+    border: 1px solid var(--wr-command-palette-option-shortcut-border);
     border-radius: var(--wr-command-palette-option-shortcut-radius);
-    background: var(--wr-color-hover);
-    color: var(--wr-color-on-surface-muted);
+    background: var(--wr-command-palette-option-shortcut-bg);
+    color: var(--wr-command-palette-option-shortcut-color);
     font-family: inherit;
     font-size: var(--wr-command-palette-option-shortcut-font-size);
     font-weight: var(--wr-command-palette-option-shortcut-font-weight);
@@ -293,10 +311,11 @@
     --wr-command-palette-empty-padding-y: var(--wr-space-xl);
     --wr-command-palette-empty-padding-x: var(--wr-space-lg);
     --wr-command-palette-empty-font-size: var(--wr-text-sm);
+    --wr-command-palette-empty-color: var(--wr-color-on-surface-muted);
 
     padding: var(--wr-command-palette-empty-padding-y) var(--wr-command-palette-empty-padding-x);
     text-align: center;
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-command-palette-empty-color);
     font-size: var(--wr-command-palette-empty-font-size);
   }
 }

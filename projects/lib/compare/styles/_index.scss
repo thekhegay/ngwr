@@ -2,6 +2,12 @@
 @include theme.loaded('compare');
 
 .wr-compare {
+  --wr-compare-divider-color: var(--wr-color-surface);
+  --wr-compare-handle-bg: var(--wr-color-surface);
+  --wr-compare-handle-color: var(--wr-color-on-surface);
+  --wr-compare-handle-shadow: var(--wr-shadow-sm);
+  --wr-compare-divider-edge: color-mix(in srgb, var(--wr-color-backdrop) 20%, transparent);
+
   display: block;
   position: relative;
   user-select: none;
@@ -82,12 +88,12 @@
 
   &__divider {
     position: absolute;
-    background: var(--wr-color-surface);
+    background: var(--wr-compare-divider-color);
     pointer-events: none;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--wr-color-black) 20%, transparent);
+    box-shadow: 0 0 0 1px var(--wr-compare-divider-edge);
   }
 
   &--horizontal &__divider {
@@ -114,10 +120,10 @@
     flex: 0 0 auto;
     width: 2rem;
     height: 2rem;
-    background: var(--wr-color-surface);
-    color: var(--wr-color-on-surface);
+    background: var(--wr-compare-handle-bg);
+    color: var(--wr-compare-handle-color);
     border-radius: 50%;
-    box-shadow: 0 2px 6px color-mix(in srgb, var(--wr-color-black) 25%, transparent);
+    box-shadow: var(--wr-compare-handle-shadow);
     pointer-events: none;
   }
 }

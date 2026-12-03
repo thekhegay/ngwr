@@ -6,10 +6,12 @@ import { WrFormField } from 'ngwr/form';
 import { WrKbd } from 'ngwr/keyboard';
 import { WrSwitch } from 'ngwr/switch';
 
+import CalendarPreview from './calendar.preview';
+
 import {
   DocApiComponent,
   type DocCodeFile,
-  DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -20,6 +22,8 @@ import { API } from '#core/generated/api';
   selector: 'ngwr-calendar-page',
   templateUrl: './calendar.html',
   imports: [
+    CalendarPreview,
+    DocOverviewComponent,
     FormField,
     WrCalendar,
     WrFormField,
@@ -28,12 +32,12 @@ import { API } from '#core/generated/api';
     DocPageComponent,
     DocSectionComponent,
     DocSnippetComponent,
-    DocCodeComponent,
     DocApiComponent,
   ],
 })
 export default class CalendarPageComponent {
   protected readonly single = signal<Date | null>(new Date());
+  protected readonly todayPick = signal<Date | null>(null);
   protected readonly range = signal<WrCalendarRange>([null, null]);
 
   protected readonly minDate = new Date(new Date().getFullYear(), 0, 1);
@@ -57,6 +61,8 @@ export default class CalendarPageComponent {
 
   protected readonly snippets = {
     single: `<wr-calendar [(date)]="picked" />`,
+
+    today: `<wr-calendar showToday [(date)]="picked" />`,
 
     range: `<wr-calendar mode="range" [(range)]="picked" />`,
 

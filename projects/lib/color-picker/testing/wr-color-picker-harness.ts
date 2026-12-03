@@ -81,15 +81,15 @@ async function percent(thumb: TestElement, side: keyof typeof THUMB_POS, surface
  * colour as a CSS background, and jsdom normalises that to `rgb(…)` — dropping the
  * alpha channel entirely, so `#ff880080` and `#ff8800ff` come back identical. A
  * `getColor()` reading it would answer one thing in a unit test and another in a
- * browser. {@link getHex} is the colour: the field holds the canonical 8-digit
- * string, alpha included, whatever `format` writes into `value`.
+ * browser. {@link getHex} is the colour: the field holds the hex string, with
+ * its alpha digits below full opacity, whatever `format` writes into `value`.
  *
  * @example
  * ```ts
  * const picker = await loader.getHarness(WrColorPickerHarness);
  *
  * await picker.setHex('#3969e2');
- * expect(await picker.getHex()).toBe('#3969e2ff');
+ * expect(await picker.getHex()).toBe('#3969e2');
  *
  * await picker.setTab('rgb');
  * expect(await picker.getRgb()).toEqual({ r: 57, g: 105, b: 226 });
@@ -135,8 +135,8 @@ export class WrColorPickerHarness extends ComponentHarness {
   }
 
   /**
-   * The canonical hex string, as the HEX field shows it — 8 digits while `alpha` is
-   * on, 6 while it is off.
+   * The hex string, as the HEX field shows it: 6 digits at full opacity or while
+   * `alpha` is off, 8 for a translucent colour.
    *
    * This is the picker's colour, and deliberately not the same thing as its `value`:
    * `format` decides whether `value` is written as hex, `rgb()` or `hsl()`, while the

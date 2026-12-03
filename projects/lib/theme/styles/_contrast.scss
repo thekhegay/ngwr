@@ -11,14 +11,12 @@
 // 1.4.11 bar where the role is a boundary (3:1)**. Those are the two numbers
 // the default palette deliberately does not meet, each for a recorded reason.
 //
-// THE DE-EMPHASIS TIER IS WHAT HIGH CONTRAST SPENDS. `--wr-color-text-faint`
-// and `--wr-color-text-muted` used to be the muted ink at 0.6 and 0.95 alpha,
-// and under this query both went to 1.0 and collapsed onto the deepened role. A
-// reader who asked for more contrast is asking for the tiers to close up. Since
-// v15 both already ARE `var(--wr-color-gray-5)` in the default theme, declared
-// on the same `:root` as the override below, so they follow the deepened base
-// with no line of their own — and so does `--wr-color-placeholder`, which is the
-// muted role, carried to 8.16:1 and 8.30:1.
+// THE DE-EMPHASIS TIER IS WHAT HIGH CONTRAST SPENDS. A reader who asked for
+// more contrast is asking for the tiers to close up. `--wr-color-on-surface-muted`
+// is `var(--wr-color-gray-5)`, declared on the same `:root` as the override
+// below, so it follows the deepened base with no line of its own — and so does
+// `--wr-color-placeholder`, which is the muted role, carried to 8.16:1 and
+// 8.30:1.
 //
 // ONE BLOCK, and both schemes are in it. Each override that differs between the
 // schemes is a `light-dark()`, resolved on the element that paints with it, so a
@@ -58,6 +56,10 @@
     // all of them was refused on how it looks. Under an explicit request for more
     // contrast that trade flips — the reader has said which side they want.
     --wr-color-gray-4: light-dark(#718cad, #566b9b);
+
+    // The hairline above overtakes the default `-strong`, which a field's hover
+    // reads, so the step moves up with it and the three strengths still ascend.
+    --wr-border-strong: light-dark(var(--wr-color-gray-500), var(--wr-color-gray-400));
 
     // The step behind the surface closes. On the light canvas an `-ink` at its
     // high-contrast share reads 6.41:1 to 6.97:1 on a `-soft` tint for three

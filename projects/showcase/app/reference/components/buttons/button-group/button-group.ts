@@ -2,9 +2,12 @@ import { Component } from '@angular/core';
 
 import { WrButton, WrButtonGroup } from 'ngwr/button';
 
+import ButtonGroupPreview from './button-group.preview';
+
 import {
   DocApiComponent,
   type DocApiRow,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -13,7 +16,16 @@ import {
 @Component({
   selector: 'ngwr-button-group-page',
   templateUrl: './button-group.html',
-  imports: [WrButton, WrButtonGroup, DocPageComponent, DocSectionComponent, DocSnippetComponent, DocApiComponent],
+  imports: [
+    ButtonGroupPreview,
+    DocOverviewComponent,
+    WrButton,
+    WrButtonGroup,
+    DocPageComponent,
+    DocSectionComponent,
+    DocSnippetComponent,
+    DocApiComponent,
+  ],
 })
 export default class ButtonGroupComponent {
   protected readonly snippets = {

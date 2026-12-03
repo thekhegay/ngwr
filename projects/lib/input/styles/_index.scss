@@ -18,6 +18,7 @@
   --wr-input-placeholder: var(--wr-color-placeholder);
   --wr-input-bg: var(--wr-color-surface);
   --wr-input-border: var(--wr-border-base);
+  --wr-input-border-hover: var(--wr-border-strong);
   // The theme has no border-width token.
   --wr-input-border-width: 1px;
   --wr-input-radius: var(--wr-control-radius-md);
@@ -40,7 +41,7 @@
   color: var(--wr-input-color);
   border: var(--wr-input-border-width) solid var(--wr-input-border);
   @include theme.smooth-br(var(--wr-input-radius));
-  box-shadow: 0 0 0 3px var(--wr-input-ring);
+  box-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-input-ring);
   outline: 0;
   margin: 0;
   padding: max(0px, calc(var(--wr-input-padding-y) * var(--wr-density-y, 1) - var(--_border-extra)))
@@ -52,22 +53,48 @@
     border-color var(--wr-transition-base),
     background var(--wr-transition-base);
 
+  // A native type sizes itself from its inner parts (`date` came out 2px taller
+  // than `text`, `search` 2px shorter), so the field states its own height.
+  &:where(:not(textarea)) {
+    box-sizing: border-box;
+    block-size: calc(
+      var(--wr-input-line-height) + 2 *
+        max(0px, calc(var(--wr-input-padding-y) * var(--wr-density-y, 1) - var(--_border-extra))) +
+        2 * var(--wr-input-border-width)
+    );
+  }
+
+  &::-webkit-datetime-edit,
+  &::-webkit-datetime-edit-fields-wrapper {
+    padding-block: 0;
+  }
+
+  &::-webkit-search-decoration {
+    display: none;
+  }
+
   &::placeholder {
     color: var(--wr-input-placeholder);
   }
 
-  &:focus {
-    --wr-input-border: var(--wr-color-primary);
-    --wr-input-ring: color-mix(in srgb, var(--wr-color-primary) 15%, transparent);
+  // Zero specificity past the class: an error state set through the hook wins.
+  &:where(:hover:not(:focus, :disabled, [readonly])) {
+    --wr-input-border: var(--wr-input-border-hover);
   }
 
-  &:disabled,
+  &:focus {
+    --wr-input-border: var(--wr-color-primary);
+    --wr-input-ring: var(--wr-focus-field-halo);
+  }
+
+  // Read-only keeps the full text colour: the value is still read and submitted.
   &[readonly] {
-    --wr-input-color: var(--wr-color-on-surface-muted);
-    --wr-input-bg: var(--wr-color-fill);
+    --wr-input-bg: var(--wr-color-fill-subtle);
   }
 
   &:disabled {
+    --wr-input-color: var(--wr-color-on-surface-muted);
+    --wr-input-bg: var(--wr-color-fill);
     cursor: not-allowed;
   }
 
@@ -109,11 +136,14 @@
   --wr-input-group-radius: var(--wr-control-radius-md);
   --wr-input-group-bg: var(--wr-color-surface);
   --wr-input-group-border: var(--wr-border-base);
+  --wr-input-group-border-hover: var(--wr-border-strong);
   --wr-input-group-ring: transparent;
   --wr-input-group-affix: var(--wr-color-on-surface-muted);
   --wr-input-group-padding-x: var(--wr-control-padding-x-md);
   // The inner gutter the field keeps away from an adjacent affix.
   --wr-input-group-affix-gap: var(--wr-space-xs);
+  // A `<wr-icon>` that is an affix or sits in one, on the icon scale by the field's size.
+  --wr-input-group-icon-size: var(--wr-icon-size-md);
   --wr-input-group-font-family: var(--wr-font-family-base);
   --wr-input-group-font-size: var(--wr-text-sm);
   --wr-input-group-font-weight: var(--wr-font-weight-medium);
@@ -121,6 +151,10 @@
   --wr-input-group-clear-radius: var(--wr-border-radius-pill);
   // The × is a bare `.wr-icon__svg` and the spinner a `sm` `wr-spinner`: both `1em`.
   --wr-input-group-clear-icon-size: var(--wr-control-font-size-md);
+  --wr-input-group-action-color: var(--wr-color-on-surface-muted);
+  --wr-input-group-clear-hover-bg: color-mix(in srgb, var(--wr-color-on-surface) 6%, transparent);
+  --wr-input-group-clear-hover-color: var(--wr-color-on-surface);
+  --wr-input-group-toggle-hover-color: var(--wr-color-primary);
 
   display: inline-flex;
   align-items: stretch;
@@ -128,14 +162,28 @@
   background: var(--wr-input-group-bg);
   border: 1px solid var(--wr-input-group-border);
   @include theme.smooth-br(var(--wr-input-group-radius));
-  box-shadow: 0 0 0 3px var(--wr-input-group-ring);
+  box-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-input-group-ring);
   transition:
     border-color var(--wr-transition-base),
     background var(--wr-transition-base);
 
+  &:where(:hover:not(:focus-within, :has(> .wr-input:disabled), :has(> .wr-input[readonly]))) {
+    --wr-input-group-border: var(--wr-input-group-border-hover);
+  }
+
   &:focus-within {
     --wr-input-group-border: var(--wr-color-primary);
-    --wr-input-group-ring: color-mix(in srgb, var(--wr-color-primary) 15%, transparent);
+    --wr-input-group-ring: var(--wr-focus-field-halo);
+  }
+
+  // An affix keeps the field's own side padding. `:where` holds these at the
+  // block's weight, so the pill below still widens a rounded group.
+  &:where(:has(> .wr-input--sm)) {
+    --wr-input-group-padding-x: var(--wr-control-padding-x-sm);
+  }
+
+  &:where(:has(> .wr-input--lg)) {
+    --wr-input-group-padding-x: var(--wr-control-padding-x-lg);
   }
 
   &--rounded,
@@ -150,6 +198,9 @@
     // The group draws the border, so the padding gives nothing back.
     --_border-extra: 0px;
 
+    // The group's `align-items: stretch` sets the height, so a taller affix
+    // still centres the text.
+    block-size: auto;
     border: 0;
     background: transparent;
     box-shadow: none;
@@ -160,20 +211,24 @@
     }
   }
 
-  // ...which is why the group has to carry the disabled fill on the input's
+  // ...which is why the group has to carry the state fills on the input's
   // behalf. `.wr-input:disabled` sets `--wr-input-bg: var(--wr-color-fill)`,
   // but the `background: transparent` above outranks it and the group keeps
-  // painting `--wr-color-surface` — so in a disabled form `<wr-date-picker>`
-  // and `<wr-input-number>` were the only fields still reading as editable
-  // beside a greyed `[wrInput]`, `<wr-textarea>` and `<wr-select>`.
-  // Readonly is deliberately NOT matched: `--disabled` is the only state
-  // `wr-textarea` / `wr-select` / `wr-cascader` fill for, and the bare
-  // `.wr-input[readonly]` fill is the outlier, not the contract.
+  // painting `--wr-color-surface`: in a disabled form `<wr-date-picker>` and
+  // `<wr-input-number>` would be the only fields still reading as editable
+  // beside a greyed `[wrInput]`, `<wr-textarea>` and `<wr-select>`. Read-only
+  // comes first, so a field that is both takes the disabled fill.
+  &:has(> .wr-input[readonly]) {
+    --wr-input-group-bg: var(--wr-color-fill-subtle);
+  }
+
   &:has(> .wr-input:disabled) {
     --wr-input-group-bg: var(--wr-color-fill);
   }
 
   &__affix {
+    --wr-icon-size: var(--wr-input-group-icon-size);
+
     display: inline-flex;
     align-items: center;
     color: var(--wr-input-group-affix);
@@ -222,10 +277,12 @@
 
   &:has(> .wr-input--sm) {
     --wr-input-group-clear-icon-size: var(--wr-control-font-size-sm);
+    --wr-input-group-icon-size: var(--wr-icon-size-sm);
   }
 
   &:has(> .wr-input--lg) {
     --wr-input-group-clear-icon-size: var(--wr-control-font-size-lg);
+    --wr-input-group-icon-size: var(--wr-icon-size-lg);
   }
 
   // The clear (×) and the spinner sit after the field and before any suffix.
@@ -235,7 +292,7 @@
   &__spinner {
     flex: 0 0 auto;
     align-self: center;
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-input-group-action-color);
     font-size: var(--wr-input-group-clear-icon-size);
     margin-inline-end: var(--wr-input-group-affix-gap);
 
@@ -263,8 +320,8 @@
       color 0.12s ease;
 
     &:hover {
-      background: color-mix(in srgb, var(--wr-color-on-surface) 6%, transparent);
-      color: var(--wr-color-on-surface);
+      background: var(--wr-input-group-clear-hover-bg);
+      color: var(--wr-input-group-clear-hover-color);
     }
   }
 
@@ -325,7 +382,7 @@
     font-size: inherit;
 
     &:hover:not(:disabled) {
-      color: var(--wr-color-primary);
+      color: var(--wr-input-group-toggle-hover-color);
     }
 
     &:disabled {

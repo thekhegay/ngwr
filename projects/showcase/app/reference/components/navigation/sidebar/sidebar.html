@@ -5,6 +5,8 @@
   [keywords]="['sidebar', 'navigation', 'nav', 'wr-sidebar']"
   [labels]="['Component']"
 >
+  <ngwr-doc-overview><ngwr-sidebar-preview /></ngwr-doc-overview>
+
   <ngwr-doc-section
     title="Basic usage"
     description="Pass `[entries]`: pages and groups. Every group above the current route opens."
@@ -68,7 +70,12 @@
     title="Neutral current row"
     description="`activeTone` set to `neutral` paints the current page grey and leaves the primary to the actions on the page. For any other colour, set the four hooks on `.wr-sidebar`."
   >
-    <ngwr-doc-snippet [code]="snippets.tone" language="angular-html">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.tone },
+        { label: 'SCSS', language: 'scss', code: snippets.toneHooks },
+      ]"
+    >
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption">Primary (default)</p>
@@ -84,7 +91,6 @@
         </div>
       </div>
     </ngwr-doc-snippet>
-    <ngwr-doc-code [code]="snippets.toneHooks" language="scss" />
   </ngwr-doc-section>
 
   <ngwr-doc-section title="API">

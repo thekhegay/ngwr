@@ -3,9 +3,11 @@ import { Component } from '@angular/core';
 import { WrButton } from 'ngwr/button';
 import { WrEmpty } from 'ngwr/empty';
 
+import EmptyPreview from './empty.preview';
+
 import {
   DocApiComponent,
-  DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -16,12 +18,13 @@ import { API } from '#core/generated/api';
   selector: 'ngwr-empty-page',
   templateUrl: './empty.html',
   imports: [
+    EmptyPreview,
+    DocOverviewComponent,
     WrEmpty,
     WrButton,
     DocPageComponent,
     DocSectionComponent,
     DocSnippetComponent,
-    DocCodeComponent,
     DocApiComponent,
   ],
 })

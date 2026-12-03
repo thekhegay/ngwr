@@ -65,8 +65,10 @@
 }
 
 .wr-context-menu {
+  --wr-context-menu-bg: var(--wr-color-surface);
   --wr-context-menu-border: var(--wr-border-base);
   --wr-context-menu-radius: var(--wr-border-radius-base);
+  --wr-context-menu-shadow: var(--wr-shadow-overlay);
 
   min-width: 10rem;
   // Solved, not picked: the item's focus ring sits 2px out and is 2px wide, so
@@ -74,13 +76,13 @@
   // item's `:focus-visible` comment below relies on. Rounding it to a spacing
   // step would spend that pixel.
   padding: 0.3125rem;
-  background: var(--wr-color-surface, #fff);
+  background: var(--wr-context-menu-bg);
   border: 1px solid var(--wr-context-menu-border);
   // Soft rounded corners — smooth-br opts into native `corner-shape:
   // squircle` where supported, and falls back to plain
   // border-radius elsewhere.
   @include theme.smooth-br(var(--wr-context-menu-radius));
-  box-shadow: var(--wr-shadow-overlay);
+  box-shadow: var(--wr-context-menu-shadow);
 }
 
 .wr-context-menu-item {
@@ -89,16 +91,24 @@
   --wr-context-menu-item-padding-x: var(--wr-space-md);
   --wr-context-menu-item-radius: var(--wr-border-radius-sm);
   --wr-context-menu-item-font-size: var(--wr-text-sm);
+  --wr-context-menu-item-line-height: var(--wr-text-sm-leading);
   --wr-context-menu-item-chevron-margin-inline-start: var(--wr-space-xs);
+  --wr-context-menu-item-color: var(--wr-color-on-surface);
+  --wr-context-menu-item-hover-bg: var(--wr-color-primary-soft);
+  --wr-context-menu-item-hover-color: var(--wr-color-primary-ink);
+  --wr-context-menu-item-disabled-color: var(--wr-color-on-surface-muted);
+  --wr-context-menu-item-chevron-color: var(--wr-color-on-surface-muted);
+  --wr-context-menu-item-chevron-hover-color: var(--wr-color-primary);
 
   display: flex;
   align-items: center;
   gap: var(--wr-context-menu-item-gap);
   width: 100%;
   padding: var(--wr-context-menu-item-padding-y) var(--wr-context-menu-item-padding-x);
-  @include theme.smooth-br(var(--wr-context-menu-item-radius));
-  color: var(--wr-color-on-surface);
+  border-radius: var(--wr-context-menu-item-radius);
+  color: var(--wr-context-menu-item-color);
   font-size: var(--wr-context-menu-item-font-size);
+  line-height: var(--wr-context-menu-item-line-height);
   cursor: pointer;
   user-select: none;
   transition:
@@ -107,9 +117,9 @@
 
   &:hover,
   &:focus-visible {
-    background: var(--wr-color-primary-soft);
+    background: var(--wr-context-menu-item-hover-bg);
     // The item label inherits this, so it is text on the `-soft` tint: `-ink`.
-    color: var(--wr-color-primary-ink);
+    color: var(--wr-context-menu-item-hover-color);
   }
 
   // Hover and focus paint the same tint, so the tint alone cannot say which row
@@ -124,7 +134,7 @@
   }
 
   &--disabled {
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-context-menu-item-disabled-color);
     opacity: var(--wr-disabled-opacity);
     pointer-events: none;
   }
@@ -133,7 +143,7 @@
     flex: 0 0 auto;
     // Menu rows are compact (small font-size + tight padding) — drop
     // the icon below the default 1.5rem so it doesn't dominate.
-    --wr-icon-size: 1rem;
+    --wr-icon-size: var(--wr-icon-size-md);
     color: currentColor;
   }
 
@@ -147,13 +157,13 @@
     flex: 0 0 auto;
     width: 0.8125rem;
     height: 0.8125rem;
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-context-menu-item-chevron-color);
     margin-inline-start: var(--wr-context-menu-item-chevron-margin-inline-start);
   }
 
   &--has-submenu:hover &__chevron,
   &--has-submenu:focus-visible &__chevron {
-    color: var(--wr-color-primary);
+    color: var(--wr-context-menu-item-chevron-hover-color);
   }
 
   // The submenu pane cascades toward the inline end, so under `dir="rtl"` it

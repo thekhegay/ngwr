@@ -9,8 +9,7 @@
     title="Push / pop"
     description="`push()` returns a handle; `pop()` on it restores what was underneath."
   >
-    <ngwr-doc-code [code]="snippets.push" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.push" language="angular-ts">
       <wr-btn (click)="pushMeta()">Push demo meta (auto-pops after 4s)</wr-btn>
       <small style="display: block; margin-top: 0.5rem; color: var(--wr-color-on-surface-muted)">
         Open devtools → Elements → &lt;head&gt; to watch tags update.
@@ -22,8 +21,7 @@
     title="Directive form"
     description="`[wrMeta]` pushes on init and pops on destroy, so nothing has to undo it."
   >
-    <ngwr-doc-code [code]="snippets.directive" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.directive">
       <div style="display: flex; flex-direction: column; gap: 0.625rem; align-items: flex-start">
         <wr-btn (click)="directiveMounted.set(!directiveMounted())">
           {{ directiveMounted() ? 'Unmount the block' : 'Mount a block with [wrMeta]' }}
@@ -32,10 +30,10 @@
         @if (directiveMounted()) {
           <div
             [wrMeta]="{ title: 'Pricing — pushed by [wrMeta]', description: 'Plans for every team.' }"
+            class="ngwr-demo-frame"
             style="
               padding: 0.75rem 1rem;
               border: 1px dashed var(--wr-border-base);
-              border-radius: 0.5rem;
               background: var(--wr-color-fill-subtle);
             "
           >
@@ -54,8 +52,7 @@
     title="Reactive title (i18n)"
     description="`bind()` re-applies whenever a signal its factory reads changes, such as the locale."
   >
-    <ngwr-doc-code [code]="snippets.reactive" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.reactive" language="angular-ts">
       <div style="display: flex; flex-wrap: wrap; gap: 0.625rem; align-items: center">
         <wr-btn (click)="toggleReactiveTitle()">
           {{ reactiveBound() ? 'Unbind title' : 'Bind title to i18n' }}

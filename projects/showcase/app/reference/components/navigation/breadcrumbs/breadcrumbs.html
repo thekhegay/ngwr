@@ -5,6 +5,8 @@
   [keywords]="['breadcrumbs', 'wr-breadcrumbs', 'navigation', 'a11y']"
   [labels]="['Component']"
 >
+  <ngwr-doc-overview><ngwr-breadcrumbs-preview /></ngwr-doc-overview>
+
   <ngwr-doc-section title="Playground" description="An item with no `routerLink` or `href` is the current page.">
     <ngwr-doc-playground [code]="snippet()" [controls]="controls">
       <wr-breadcrumbs [separator]="separator()" [ariaLabel]="ariaLabel()">
@@ -27,8 +29,7 @@
     title="Truncation"
     description="`truncate` keeps each item on one line and ends a long one in an ellipsis. A cut item shows its full text on hover, and a screen reader reads the whole name."
   >
-    <ngwr-doc-code [code]="truncateSnippet" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="truncateSnippet">
       <wr-breadcrumbs truncate style="--wr-breadcrumbs-item-max-width: 10rem">
         <wr-breadcrumbs-item routerLink="/">Workspace</wr-breadcrumbs-item>
         <wr-breadcrumbs-item routerLink="/reference/components">

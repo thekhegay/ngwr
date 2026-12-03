@@ -97,7 +97,7 @@ into `next` merges with nothing checked.
 the SHAPE of the break rather than its size: a codemod runs when the new form
 means what the old one meant in the same place — a name, a path — and is refused
 when repairing the break needs a value only the app knows.**
-`schematics/migrations/` holds **v7, v8, v9, v12, v13, v14, v15 and v16**, and every gap in
+`schematics/migrations/` holds **v7, v8, v9, v12, v13, v14, v15, v16 and v17**, and every gap in
 that sequence is a position rather than an oversight:
 
 - **v10 and v11 ship none, and must not.** v10's three breaks were all
@@ -206,6 +206,27 @@ that sequence is a position rather than an oversight:
   `isClosable()`, rewritten on a receiver declared with the harness
   (`getHarness(WrToastHarness)`, `getAllHarnesses()`, `harnessForFixture()`, a
   type) and REPORTED in a file that imports the harness where it is not.
+- **v17 ships `migration-v17`, three token renames and `<wr-result>`.** v17
+  dropped the tokens that were a second name for something else, and a second
+  name is a rename by definition: `--wr-color-white` to `--wr-color-surface`,
+  `--wr-color-text-muted` and `--wr-color-text-faint` to
+  `--wr-color-on-surface-muted`, `--wr-color-<intent>-soft-contrast` to
+  `--wr-color-<intent>-ink`. `--wr-color-white` moves where it is set too: the
+  surface role was `var(--wr-color-white)` and nothing else read it, so setting
+  it was setting the surface. The other two families move as READS and are
+  reported where they are set, with `migration-v15`'s list of declaring
+  positions: the library never read them, so the value reached the app's own
+  rules alone, and on the successor it would restyle every muted text or every
+  intent ink. v15 writes `--wr-color-white` for a `--wr-color-white-rgb` read,
+  and one `ng update` runs v15, v16 and v17 in order, so the spec holds that
+  chain. On `<wr-result>` alone it renames `status` to `type` (attribute and
+  binding, with the quote-safe tag pattern) and a static `status="error"` to
+  `type="danger"`, then `WrResultStatus`, the `wr-result--error` class and the
+  `--wr-result-error-color` hook. A bound expression that names `'error'` is
+  reported, not edited. It has nothing for the `fileUpload.unit*` and
+  `fileUpload.size` catalog keys, which have no successor, or for the visual
+  changes (table cell padding, typeset heading weights, affix icon sizes, the
+  chart track): MIGRATION.md carries those, as it does for v10 and v11.
 - **v14 ships `migration-v14`, split down the middle of the rule**, and that
   split is the thing to copy. It REWRITES the six renames — on `<wr-alert>`
   from `closeable` to `closable`, on `<wr-table>` from `totalItems` to `total`,

@@ -71,11 +71,11 @@ describe('theme canvas', { timeout: COMPILE_TIMEOUT }, () => {
   const schemes = ['light', 'dark'] as const;
 
   const canvas = sides(token(css, '--wr-color-canvas'));
-  const surface = sides(token(css, '--wr-color-white'));
+  const surface = sides(token(css, '--wr-color-surface'));
   const hex = (pair: { light: string; dark: string }, scheme: 'light' | 'dark'): string => resolve(css, pair[scheme]);
 
   it('is declared once for both schemes, on steps of the fixed scale', () => {
-    expect(token(css, '--wr-color-surface')).toBe('var(--wr-color-white)');
+    expect(surface).toEqual({ light: '#ffffff', dark: '#0b1120' });
     expect(canvas).toEqual({ light: 'var(--wr-color-gray-100)', dark: 'var(--wr-color-gray-950)' });
     for (const scheme of schemes) expect(hex(canvas, scheme)).toMatch(/^#[0-9a-f]{6}$/);
   });

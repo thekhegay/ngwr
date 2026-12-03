@@ -2,8 +2,10 @@
 @include theme.loaded('drawer');
 
 .wr-drawer-backdrop {
-  background: var(--wr-color-overlay);
-  backdrop-filter: blur(2px);
+  --wr-drawer-backdrop-filter: var(--wr-overlay-backdrop-filter);
+  --wr-drawer-backdrop-bg: var(--wr-color-overlay);
+  background: var(--wr-drawer-backdrop-bg);
+  backdrop-filter: var(--wr-drawer-backdrop-filter);
 }
 
 .wr-drawer-overlay {
@@ -16,11 +18,9 @@
 }
 
 // Horizontal drawers stretch full-height. The height moved off the CDK inline
-// style (which can't carry a fallback) so we can offer `dvh` with a `vh`
-// fallback here; the panel's `height: 100%` then fills it.
+// style so it can use `dvh`; the panel's `height: 100%` then fills it.
 .wr-drawer-overlay--left,
 .wr-drawer-overlay--right {
-  height: 100vh;
   height: 100dvh;
 }
 
@@ -29,7 +29,6 @@
 // `height: 100%` would otherwise win over the rule above.
 .wr-drawer-overlay--left.wr-drawer__panel,
 .wr-drawer-overlay--right.wr-drawer__panel {
-  height: 100vh;
   height: 100dvh;
 }
 // No title to sit beside, so the corner chrome needs its own room.
@@ -81,6 +80,9 @@
   --wr-drawer-shadow: var(--wr-shadow-modal);
   --wr-drawer-font-family: var(--wr-font-family-base);
   --wr-drawer-radius: var(--wr-border-radius-lg);
+  // The edge facing the page, which the shadow alone does not hold on a dark one.
+  --wr-drawer-panel-border: var(--wr-border-subtle);
+  --wr-drawer-color: var(--wr-color-on-surface);
 
   display: flex;
   flex-direction: column;
@@ -99,22 +101,28 @@
   width: 100%;
   height: 100%;
   background: var(--wr-drawer-bg);
-  color: var(--wr-color-on-surface);
+  color: var(--wr-drawer-color);
   box-shadow: var(--wr-drawer-shadow);
   font-family: var(--wr-drawer-font-family);
   overflow: hidden;
 
   &--left {
-    animation: wr-drawer-slide-left 0.22s ease-out;
+    animation: wr-drawer-slide-left var(--wr-duration-slow) var(--wr-overlay-ease);
+    // rtl-ok: physical `position`, the inner edge of a physically left-anchored panel
+    border-right: 1px solid var(--wr-drawer-panel-border);
   }
   &--right {
-    animation: wr-drawer-slide-right 0.22s ease-out;
+    animation: wr-drawer-slide-right var(--wr-duration-slow) var(--wr-overlay-ease);
+    // rtl-ok: physical `position`, the inner edge of a physically right-anchored panel
+    border-left: 1px solid var(--wr-drawer-panel-border);
   }
   &--top {
-    animation: wr-drawer-slide-top 0.22s ease-out;
+    animation: wr-drawer-slide-top var(--wr-duration-slow) var(--wr-overlay-ease);
+    border-bottom: 1px solid var(--wr-drawer-panel-border);
   }
   &--bottom {
-    animation: wr-drawer-slide-bottom 0.22s ease-out;
+    animation: wr-drawer-slide-bottom var(--wr-duration-slow) var(--wr-overlay-ease);
+    border-top: 1px solid var(--wr-drawer-panel-border);
   }
 
   // Rounded leading corners
@@ -181,10 +189,13 @@
     // two are a solved pair.
     --wr-drawer-title-line-height: var(--wr-text-base-leading);
     --wr-drawer-title-border: var(--wr-border-base);
+    --wr-drawer-title-color: var(--wr-color-on-surface);
+    // Clears the ×, whose inset and size are fixed, so not a spacing step.
+    --wr-drawer-title-close-gutter: 3rem;
 
     margin: 0;
     padding: var(--wr-drawer-title-padding-y) var(--wr-drawer-title-padding-x);
-    color: var(--wr-color-on-surface);
+    color: var(--wr-drawer-title-color);
     font-size: var(--wr-drawer-title-font-size);
     font-weight: var(--wr-drawer-title-font-weight);
     line-height: var(--wr-drawer-title-line-height);
@@ -207,6 +218,9 @@
     --wr-drawer-close-padding: var(--wr-space-xs);
     --wr-drawer-close-radius: var(--wr-border-radius-sm);
     --wr-drawer-close-font-size: var(--wr-text-base);
+    --wr-drawer-close-color: var(--wr-color-on-surface-muted);
+    --wr-drawer-close-hover-color: var(--wr-color-on-surface);
+    --wr-drawer-close-hover-bg: var(--wr-color-hover);
 
     position: absolute;
     // Centre on the title's first line: 1rem of padding, then a 1.5rem text box.
@@ -219,7 +233,7 @@
     background: transparent;
     border: 0;
     padding: var(--wr-drawer-close-padding);
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-drawer-close-color);
     cursor: pointer;
     border-radius: var(--wr-drawer-close-radius);
     transition:
@@ -236,8 +250,8 @@
     @include theme.touch-target($positioned: true);
 
     &:hover {
-      color: var(--wr-color-on-surface);
-      background: var(--wr-color-hover);
+      color: var(--wr-drawer-close-hover-color);
+      background: var(--wr-drawer-close-hover-bg);
     }
 
     &:focus-visible {
@@ -247,7 +261,7 @@
 
   // Reserve the gutter so a long heading wraps instead of running under the ×.
   &__panel--closable &__title {
-    padding-inline-end: 3rem;
+    padding-inline-end: var(--wr-drawer-title-close-gutter);
   }
 
   &__content {

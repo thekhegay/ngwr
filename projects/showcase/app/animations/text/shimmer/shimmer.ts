@@ -5,21 +5,12 @@ import { WrTag } from 'ngwr/badge';
 import { WrButton } from 'ngwr/button';
 import { WrTypography } from 'ngwr/typography';
 
-import { DocCodeComponent, DocPageComponent, DocSectionComponent, DocSnippetComponent } from '#core/components';
+import { DocPageComponent, DocSectionComponent, DocSnippetComponent } from '#core/components';
 
 @Component({
   selector: 'ngwr-shimmer-page',
   templateUrl: './shimmer.html',
-  imports: [
-    WrShimmer,
-    WrTag,
-    WrButton,
-    WrTypography,
-    DocPageComponent,
-    DocSectionComponent,
-    DocSnippetComponent,
-    DocCodeComponent,
-  ],
+  imports: [WrShimmer, WrTag, WrButton, WrTypography, DocPageComponent, DocSectionComponent, DocSnippetComponent],
 })
 export default class ShimmerPageComponent {
   protected readonly snippets = {

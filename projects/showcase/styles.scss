@@ -15,11 +15,12 @@
 @use 'styles/fonts';
 
 // The site's shared boxes: one table, one link card and icon chip, one home
-// section, one pair of captioned demos. Global because each is used across
+// section, one run of numbered steps, one pair of captioned demos. Global because each is used across
 // emulated components that cannot reach one another's styles.
 @use 'styles/table';
 @use 'styles/cards';
 @use 'styles/section';
+@use 'styles/steps';
 @use 'styles/demo';
 @use 'styles/print';
 
@@ -73,8 +74,8 @@ html {
 //
 // CDK's `BlockScrollStrategy` puts `position: fixed; top: -<scrollY>px` on
 // `<html>`, which takes the document scroller away — and `position: sticky`
-// has nothing left to stick to, so the header, the section column and the
-// mobile bar all drop to their static positions, which is `scrollY` pixels
+// has nothing left to stick to, so the header and the section column
+// both drop to their static positions, which is `scrollY` pixels
 // above the top of the screen. What a reader sees is the header gone and the
 // bottom edge of the sidebar poking into the top-left corner.
 //
@@ -113,12 +114,6 @@ html.cdk-global-scrollblock {
     position: fixed;
     inset-block-start: var(--ngwr-header-height, 4rem);
     inset-inline-start: 0;
-  }
-
-  .ngwr-layout__mobile-bar {
-    position: fixed;
-    inset-block-start: var(--ngwr-header-height, 4rem);
-    inset-inline: 0;
   }
 }
 

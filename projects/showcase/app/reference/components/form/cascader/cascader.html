@@ -5,12 +5,13 @@
   [keywords]="['cascader', 'wr-cascader', 'multi-level', 'select']"
   [labels]="['Component']"
 >
+  <ngwr-doc-overview><ngwr-cascader-preview /></ngwr-doc-overview>
+
   <ngwr-doc-section
     title="Basic"
     description="Picking a leaf commits the whole path to `[(value)]` or [any Angular form](/guides/forms)."
   >
-    <ngwr-doc-code [code]="snippets.basic" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.basic" language="angular-ts">
       <div style="display: flex; flex-direction: column; gap: 0.5rem; width: 100%; max-width: 30rem">
         <wr-cascader [options]="locations" [(value)]="picked" placeholder="Pick a location" />
         <span style="color: var(--wr-color-on-surface-muted); font-size: 0.875rem"> Value: {{ picked() | json }} </span>
@@ -19,8 +20,7 @@
   </ngwr-doc-section>
 
   <ngwr-doc-section title="changeOnSelect" description="Commit on every click, parent levels included.">
-    <ngwr-doc-code [code]="snippets.changeOnSelect" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.changeOnSelect">
       <div style="display: flex; flex-direction: column; gap: 0.5rem; width: 100%; max-width: 30rem">
         <wr-cascader [options]="locations" [(value)]="pickedAny" changeOnSelect placeholder="Pick any level" />
         <span style="color: var(--wr-color-on-surface-muted); font-size: 0.875rem">
@@ -91,8 +91,7 @@
   </ngwr-doc-section>
 
   <ngwr-doc-section title="Rounded" description="`rounded` gives the trigger pill corners. The panel keeps its shape.">
-    <ngwr-doc-code [code]="snippets.rounded" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.rounded">
       <wr-cascader rounded [options]="locations" [(value)]="roundedPick" placeholder="Pick a location" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -101,8 +100,7 @@
     title="Block"
     description="`block` fills the parent's width. Inside a `<wr-form-field>` it fills the field without it."
   >
-    <ngwr-doc-code [code]="snippets.block" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.block">
       <div style="width: 100%">
         <wr-cascader block [options]="locations" [(value)]="blockPick" placeholder="Pick a location" />
       </div>

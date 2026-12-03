@@ -189,6 +189,15 @@ export class WrCalendar implements FormValueControl<WrCalendarValue> {
     return this.adapter.createDate(zoned.getYear(now), zoned.getMonth(now), zoned.getDate(now));
   }
 
+  /**
+   * Shows a Today button under the grid: it picks today, if `min`, `max` and
+   * `dateFilter` allow it, and brings the day view to its month. Single mode and
+   * day granularity only; a range or a period view has no such pick.
+   *
+   * @default false
+   */
+  readonly showToday = input(false, { transform: coerceBooleanProperty });
+
   /** Currently displayed month (any date inside it). */
   protected readonly viewDate = signal(this.zoneToday());
 
@@ -275,6 +284,10 @@ export class WrCalendar implements FormValueControl<WrCalendarValue> {
   /** Accessible name of the forward arrow on the year view. Falls back to `calendar.nextYears`, then `'Next 12 years'`. */
   readonly nextYearsLabel = input<string | null>(null);
 
+  /** Label of the Today button, `showToday`. Falls back to `calendar.today`. */
+  readonly todayLabel = input<string | null>(null);
+
+  protected readonly resolvedTodayLabel = useI18nText(this.todayLabel, 'calendar.today', 'Today');
   private readonly resolvedPrevMonthLabel = useI18nText(this.prevMonthLabel, 'calendar.prevMonth', 'Previous month');
   private readonly resolvedNextMonthLabel = useI18nText(this.nextMonthLabel, 'calendar.nextMonth', 'Next month');
   protected readonly resolvedMonthListLabel = useI18nText(this.monthListLabel, 'calendar.monthList', 'Months');
@@ -392,6 +405,17 @@ export class WrCalendar implements FormValueControl<WrCalendarValue> {
    * the nominative month, which Russian and Finnish inflect inside a date.
    */
   protected dayLabel(date: Date): string {
+    return this.dayLabels().get(date.getTime()) ?? this.formatDayLabel(date);
+  }
+
+  /** The labels of the visible weeks, so a hover that moves the range preview formats none. */
+  private readonly dayLabels = computed(() => {
+    const labels = new Map<number, string>();
+    for (const week of this.weeks()) for (const day of week) labels.set(day.getTime(), this.formatDayLabel(day));
+    return labels;
+  });
+
+  private formatDayLabel(date: Date): string {
     return this.dayLabelText({
       weekday: this.longWeekdays()[(this.adapter.getDayOfWeek(date) - this.adapter.getFirstDayOfWeek() + 7) % 7],
       date: this.adapter.format(date, 'longDate'),
@@ -722,6 +746,24 @@ export class WrCalendar implements FormValueControl<WrCalendarValue> {
     return this.adapter.getDate(date);
   }
 
+  protected readonly todayVisible = computed(
+    () => this.showToday() && this.mode() === 'single' && this.granularity() === 'day'
+  );
+
+  // A method, not a computed: the day is read at each check, so a calendar left open
+  // past midnight acts on the real today. `isToday()` keeps the cached highlight.
+  protected todayDisabled(): boolean {
+    return this.readonly() || this.isDisabled(this.zoneToday());
+  }
+
+  protected goToday(): void {
+    if (this.todayDisabled()) return;
+    const today = this.zoneToday();
+    this.onCellClick(today);
+    this.viewDate.set(today);
+    this.setViewMode('day');
+  }
+
   protected isToday(date: Date): boolean {
     return this.adapter.isSameDay(date, this.today());
   }
@@ -1022,7 +1064,7 @@ export class WrCalendar implements FormValueControl<WrCalendarValue> {
     // than to a cell, because the calendar moves focus in an `afterNextRender`
     // and jsdom often has focus nowhere at all.
     const target = event.target as Element | null;
-    if (target !== this.host.nativeElement && target?.closest('.wr-calendar__header')) return;
+    if (target !== this.host.nativeElement && target?.closest('.wr-calendar__header, .wr-calendar__today')) return;
 
     // The month and year views are listboxes, and the arrows belong to them
     // while they are up — there is no day grid on screen to drive. Their chips
@@ -1103,7 +1145,7 @@ export class WrCalendar implements FormValueControl<WrCalendarValue> {
     // `--focused` class is still on the cell we just left, and this focuses
     // that one. The ring moved and real focus did not, permanently: a screen
     // reader kept announcing the previous day.
-    afterNextRender(() => this.focusActiveCell(), { injector: this.injector });
+    afterNextRender(() => this.focusActiveCell(true), { injector: this.injector });
   }
 
   /**
@@ -1163,7 +1205,7 @@ export class WrCalendar implements FormValueControl<WrCalendarValue> {
     // `afterNextRender`, not `queueMicrotask` — same trap as the grid: under
     // zoneless CD the microtask runs before the new `tabindex` is in the DOM, so
     // the focus call would land on the chip the ring just left.
-    afterNextRender(() => this.focusActiveChip(), { injector: this.injector });
+    afterNextRender(() => this.focusActiveChip(true), { injector: this.injector });
   }
 
   /** How many chips the current view renders, read rather than assumed. */
@@ -1224,10 +1266,12 @@ export class WrCalendar implements FormValueControl<WrCalendarValue> {
     return null;
   }
 
-  private focusActiveChip(): void {
+  private focusActiveChip(byKey = false): void {
     // By the tab stop, not by index: it is the same element the ring is on, and
     // asking for it this way cannot drift out of step with the template.
-    this.host.nativeElement.querySelector<HTMLElement>('.wr-calendar__chip[tabindex="0"]')?.focus();
+    this.host.nativeElement
+      .querySelector<HTMLElement>('.wr-calendar__chip[tabindex="0"]')
+      ?.focus(byKey ? { focusVisible: true } : undefined);
   }
 
   /**
@@ -1266,9 +1310,9 @@ export class WrCalendar implements FormValueControl<WrCalendarValue> {
     return null;
   }
 
-  private focusActiveCell(): void {
+  private focusActiveCell(byKey = false): void {
     const el = this.host.nativeElement.querySelector('.wr-calendar__day--focused');
-    (el as HTMLElement | null)?.focus();
+    (el as HTMLElement | null)?.focus(byKey ? { focusVisible: true } : undefined);
   }
 
   /** Used by the template's `track` expression. */

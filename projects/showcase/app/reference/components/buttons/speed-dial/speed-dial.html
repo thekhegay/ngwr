@@ -3,11 +3,12 @@
   description="A floating button that opens a set of related actions."
   [keywords]="['speed-dial', 'fab', 'wr-speed-dial']"
   [labels]="['Component']"
-  updated="16.9.0"
+  updated="17.0.0"
 >
+  <ngwr-doc-overview><ngwr-speed-dial-preview /></ngwr-doc-overview>
+
   <ngwr-doc-section title="Basic usage" description="`(pick)` emits the action the user clicks.">
-    <ngwr-doc-code [code]="snippets.basic" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.basic">
       <div class="ngwr-demo-arena ngwr-demo-arena--floor">
         <wr-speed-dial [actions]="actions" (pick)="onPick($event)" />
       </div>
@@ -23,8 +24,7 @@
     title="Direction"
     description="`direction` is `up` (default), `down`, `left` or `right`: point it away from the nearest edge."
   >
-    <ngwr-doc-code [code]="snippets.direction" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.direction">
       <div class="ngwr-dial-demo">
         <wr-segmented [options]="directionOptions" [(value)]="direction" size="sm" />
         <div [class]="`ngwr-dial-demo__stage ngwr-dial-demo__stage--${direction()}`">
@@ -38,8 +38,7 @@
     title="Close on outside click"
     description="`closeOnOutsideClick` closes an open dial on a pointer press elsewhere. Focus stays where the user clicked."
   >
-    <ngwr-doc-code [code]="snippets.outside" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.outside">
       <div class="ngwr-demo-arena ngwr-demo-arena--floor">
         <wr-speed-dial [actions]="actions" closeOnOutsideClick (pick)="onPick($event)" />
       </div>

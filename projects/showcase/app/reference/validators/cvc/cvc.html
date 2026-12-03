@@ -5,7 +5,7 @@
   [labels]="['Validator']"
 >
   <ngwr-doc-section title="Live demo — 3 digits (Visa / MC)">
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet>
       <div style="display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-start; min-width: 14rem">
         <input wrInput [formControl]="visa" placeholder="123" />
         <code>errors: {{ visa.errors | json }}</code>
@@ -14,7 +14,7 @@
   </ngwr-doc-section>
 
   <ngwr-doc-section title="Live demo — 4 digits (Amex)">
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet>
       <div style="display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-start; min-width: 14rem">
         <input wrInput [formControl]="amex" placeholder="1234" />
         <code>errors: {{ amex.errors | json }}</code>

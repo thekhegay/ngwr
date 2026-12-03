@@ -6,7 +6,7 @@
   [labels]="['Service']"
 >
   <ngwr-doc-section title="Locale switcher" description="Switch the locale to see the demos below update.">
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet>
       <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap">
         <p id="usage-locale-label" wrTypography tone="muted">Active locale:</p>
         <wr-segmented
@@ -21,8 +21,7 @@
   </ngwr-doc-section>
 
   <ngwr-doc-section title="Pipe">
-    <ngwr-doc-code [code]="snippets.pipe" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.pipe">
       <div style="display: flex; flex-direction: column; gap: 0.5rem">
         <p wrTypography variant="h3">{{ 'common.save' | wrT }}</p>
         <p wrTypography>{{ 'common.cancel' | wrT }}</p>
@@ -31,8 +30,7 @@
   </ngwr-doc-section>
 
   <ngwr-doc-section title="Directive" description="Replaces the element's text with the translation.">
-    <ngwr-doc-code [code]="snippets.directive" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.directive">
       <p wrTypography wrT="common.save"></p>
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -41,8 +39,7 @@
     title="A key that may be missing"
     description="A key built from a server value has no translation for every value. Pass a `fallback` to show the value itself."
   >
-    <ngwr-doc-code [code]="snippets.fallback" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.fallback">
       <div style="display: flex; gap: 0.5rem; flex-wrap: wrap">
         @for (action of actions; track action) {
           <wr-tag>{{ `common.${action}` | wrT: null : { fallback: action } }}</wr-tag>

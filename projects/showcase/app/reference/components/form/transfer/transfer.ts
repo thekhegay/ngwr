@@ -3,9 +3,12 @@ import { Component, signal } from '@angular/core';
 
 import { WrTransfer, type WrTransferItem, type WrTransferSize } from 'ngwr/transfer';
 
+import TransferPreview from './transfer.preview';
+
 import {
   DocApiComponent,
   DocCodeComponent,
+  DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -16,6 +19,8 @@ import { API } from '#core/generated/api';
   selector: 'ngwr-transfer-page',
   templateUrl: './transfer.html',
   imports: [
+    TransferPreview,
+    DocOverviewComponent,
     JsonPipe,
     WrTransfer,
     DocPageComponent,

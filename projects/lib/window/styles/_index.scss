@@ -55,6 +55,8 @@
   --wr-window-radius: var(--wr-border-radius-base);
   --wr-window-handle-size: 8px;
   --wr-window-handle-corner: 14px;
+  --wr-window-shadow: var(--wr-shadow-modal);
+  --wr-window-color: var(--wr-color-on-surface);
 
   // A finger needs more than a cursor: 16px edges and 24px corners, still all
   // outside the frame, so they cover nothing of the window's own.
@@ -74,9 +76,9 @@
   background: var(--wr-window-bg);
   border: 1px solid var(--wr-window-border);
   @include theme.smooth-br(var(--wr-window-radius));
-  box-shadow: var(--wr-shadow-modal);
+  box-shadow: var(--wr-window-shadow);
   font-family: var(--wr-window-font-family);
-  color: var(--wr-color-on-surface);
+  color: var(--wr-window-color);
   // The resize grips live entirely OUTSIDE the padding box (see `&__handle`),
   // and `overflow: hidden` clipped every pixel of them — including hit-testing,
   // which is why they only ever worked where they overlapped the window's own
@@ -270,6 +272,7 @@
     --wr-window-chrome-action-close-hover-color: var(--wr-color-danger-contrast);
     --wr-window-chrome-action-close-hover-bg: var(--wr-color-danger);
     --wr-window-chrome-action-close-active-bg: color-mix(in srgb, var(--wr-color-danger) 90%, transparent);
+    --wr-window-chrome-action-rim: var(--wr-border-strong);
 
     position: relative;
     flex: 0 0 auto;
@@ -547,7 +550,7 @@
 
       // libadwaita rims each circle when the reader asks for more contrast.
       @media (prefers-contrast: more) {
-        box-shadow: inset 0 0 0 1px var(--wr-border-strong);
+        box-shadow: inset 0 0 0 1px var(--wr-window-chrome-action-rim);
       }
     }
     .wr-window__chrome-action-glyph {
@@ -622,6 +625,12 @@
     overflow: auto;
     padding: var(--wr-window-body-padding);
     user-select: text;
+
+    // Last above an empty status bar, the body rounds the frame's bottom pair
+    // like the bar would, so a flush table or chat stays inside the curve.
+    &:has(+ .wr-window__status-bar:empty) {
+      @include _corner-pair(border-end-start-radius, border-end-end-radius, var(--wr-window-radius));
+    }
   }
 
   &--minimized &__body {
@@ -633,6 +642,8 @@
     --wr-window-status-bar-padding-y: var(--wr-space-xs);
     --wr-window-status-bar-padding-x: var(--wr-space-md);
     --wr-window-status-bar-font-size: var(--wr-text-xs);
+    --wr-window-status-bar-bg: var(--wr-color-fill);
+    --wr-window-status-bar-color: var(--wr-color-on-surface-muted);
 
     flex: 0 0 auto;
     display: flex;
@@ -640,10 +651,10 @@
     gap: var(--wr-window-status-bar-gap);
     padding: var(--wr-window-status-bar-padding-y) var(--wr-window-status-bar-padding-x);
     border-top: 1px solid var(--wr-window-border);
-    background: var(--wr-color-fill);
+    background: var(--wr-window-status-bar-bg);
     @include _corner-pair(border-end-start-radius, border-end-end-radius, var(--wr-window-radius));
     font-size: var(--wr-window-status-bar-font-size);
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-window-status-bar-color);
 
     &:empty {
       display: none;
@@ -766,12 +777,14 @@
 //                 times.
 .wr-window__snap-hint {
   --wr-window-snap-hint-radius: var(--wr-border-radius-base);
+  --wr-window-snap-hint-bg: color-mix(in srgb, var(--wr-color-primary) 18%, transparent);
+  --wr-window-snap-hint-border: var(--wr-color-primary);
 
   position: fixed;
   pointer-events: none;
   z-index: var(--wr-z-window, 1100);
-  background: color-mix(in srgb, var(--wr-color-primary) 18%, transparent);
-  border: 2px solid var(--wr-color-primary);
+  background: var(--wr-window-snap-hint-bg);
+  border: 2px solid var(--wr-window-snap-hint-border);
   border-radius: var(--wr-window-snap-hint-radius);
   transition:
     left 0.12s ease,
@@ -812,6 +825,8 @@
     --wr-window-taskbar-rail-padding: var(--wr-space-xs);
     --wr-window-taskbar-rail-border: var(--wr-border-base);
     --wr-window-taskbar-rail-radius: var(--wr-border-radius-base);
+    --wr-window-taskbar-rail-shadow: var(--wr-shadow-overlay);
+    --wr-window-taskbar-rail-bg: var(--wr-color-surface);
 
     display: flex;
     // One row, always. Each tab is as wide as its title, up to its max-width,
@@ -824,10 +839,10 @@
     max-inline-size: 100%;
     gap: var(--wr-window-taskbar-rail-gap);
     padding: var(--wr-window-taskbar-rail-padding);
-    background: var(--wr-color-surface);
+    background: var(--wr-window-taskbar-rail-bg);
     border: 1px solid var(--wr-window-taskbar-rail-border);
     @include theme.smooth-br(var(--wr-window-taskbar-rail-radius));
-    box-shadow: var(--wr-shadow-overlay);
+    box-shadow: var(--wr-window-taskbar-rail-shadow);
     pointer-events: auto;
   }
 
@@ -849,6 +864,8 @@
     // what fits from the same number. Give it a length: a percentage resolves
     // against the rail for a drawn tab and the host for a folded one.
     --wr-window-taskbar-tab-max-width: 12rem;
+    --wr-window-taskbar-tab-color: var(--wr-color-on-surface);
+    --wr-window-taskbar-tab-hover-bg: var(--wr-color-fill-strong);
 
     display: inline-flex;
     // As wide as the title, never wider than the cap. It shrinks only when one
@@ -862,13 +879,13 @@
     // which now carries its own padding to reach a 24px target.
     padding-inline: var(--wr-window-taskbar-tab-padding-inline-start) var(--wr-window-taskbar-tab-padding-inline-end);
     border-radius: var(--wr-window-taskbar-tab-radius);
-    color: var(--wr-color-on-surface);
+    color: var(--wr-window-taskbar-tab-color);
     font-size: var(--wr-window-taskbar-tab-font-size);
     line-height: var(--wr-window-taskbar-tab-line-height);
     transition: background var(--wr-transition-base);
 
     &:hover {
-      background: var(--wr-color-fill-strong);
+      background: var(--wr-window-taskbar-tab-hover-bg);
     }
 
     // `show="all"`: the active window's tab is filled, the way a desktop
@@ -984,6 +1001,9 @@
 
   &__tab-close {
     --wr-window-taskbar-tab-close-radius: var(--wr-border-radius-sm);
+    --wr-window-taskbar-tab-close-color: var(--wr-color-on-surface-muted);
+    --wr-window-taskbar-tab-close-hover-color: var(--wr-color-surface);
+    --wr-window-taskbar-tab-close-hover-bg: var(--wr-color-danger);
 
     appearance: none;
     border: 0;
@@ -999,12 +1019,12 @@
     align-items: center;
     justify-content: center;
     border-radius: var(--wr-window-taskbar-tab-close-radius);
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-window-taskbar-tab-close-color);
     cursor: pointer;
 
     &:hover {
-      color: var(--wr-color-surface);
-      background: var(--wr-color-danger);
+      color: var(--wr-window-taskbar-tab-close-hover-color);
+      background: var(--wr-window-taskbar-tab-close-hover-bg);
     }
 
     &:focus-visible {

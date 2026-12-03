@@ -30,13 +30,16 @@ import type { SidebarGroup } from '#types';
   templateUrl: './sidebar.html',
   styleUrl: './sidebar.scss',
   imports: [WrSidebar],
-  host: { '[class.ngwr-sidebar--touch]': 'touch()' },
+  host: {
+    '[class.ngwr-sidebar--touch]': 'touch()',
+    '[class.ngwr-sidebar--empty]': 'entries().length === 0',
+  },
 })
 export class Sidebar {
   /**
-   * 44px rows and a 44px split arrow, whatever the pointer. The layout sets it
-   * on the copy inside the mobile drawer, which the design draws at touch size;
-   * `<wr-sidebar>` on its own only grows under `pointer: coarse`.
+   * 44px rows and a 44px split arrow, whatever the pointer, and no scroll box of
+   * its own. The header sets it on the copy inside the phone menu, which scrolls
+   * as one list; `<wr-sidebar>` on its own only grows under `pointer: coarse`.
    */
   readonly touch = input(false, { transform: booleanAttribute });
 
@@ -66,20 +69,15 @@ export class Sidebar {
   protected readonly entries = computed(() => sidebarEntries(this.config()));
 
   /**
-   * Scroll this column so the current row is in view, when it is not already.
-   * Called by the layout once the drawer has opened: a drawer that opens on the
-   * top of a fifteen-group list leaves the reader hunting for where they are.
-   * A collapsed group that holds the current page stands in for it.
+   * Scroll the current row into view, when it is not already. Called by the
+   * header once the phone menu has opened: a menu that opens on the top of a
+   * fifteen-group list leaves the reader hunting for where they are. A collapsed
+   * group that holds the current page stands in for it.
    */
   revealCurrent(): void {
-    const box = this.host.nativeElement;
-    const row = box.querySelector<HTMLElement>('.wr-sidebar__row--active, .wr-sidebar__row--holds-active');
-    if (!row) return;
-
-    const outer = box.getBoundingClientRect();
-    const inner = row.getBoundingClientRect();
-    if (inner.top >= outer.top && inner.bottom <= outer.bottom) return;
-    box.scrollTop += inner.top - outer.top - (box.clientHeight - inner.height) / 2;
+    this.host.nativeElement
+      .querySelector('.wr-sidebar__row--active, .wr-sidebar__row--holds-active')
+      ?.scrollIntoView({ block: 'nearest' });
   }
 
   /** Walks `route.root → firstChild → …` and returns the deepest `data[key]` value. */

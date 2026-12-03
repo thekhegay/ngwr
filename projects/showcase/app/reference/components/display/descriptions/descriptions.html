@@ -4,12 +4,13 @@
   [keywords]="['descriptions', 'wr-descriptions']"
   updated="16.9.0"
 >
+  <ngwr-doc-overview><ngwr-descriptions-preview /></ngwr-doc-overview>
+
   <ngwr-doc-section
     title="Default"
     description="Each label sits above its value with no rules, which suits a card that has its own frame."
   >
-    <ngwr-doc-code [code]="plainSnippet" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="plainSnippet">
       <wr-descriptions title="Account">
         <wr-description-item label="Name">Ada Lovelace</wr-description-item>
         <wr-description-item label="Email">ada@example.com</wr-description-item>
@@ -22,8 +23,7 @@
     title="Inline + bordered"
     description="`inline` puts each label beside its value and `bordered` draws rules; each also works alone."
   >
-    <ngwr-doc-code [code]="snippet" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippet">
       <wr-descriptions title="Account" inline bordered>
         <wr-description-item label="Name">Ada Lovelace</wr-description-item>
         <wr-description-item label="Email">ada@example.com</wr-description-item>
@@ -36,8 +36,7 @@
     title="Columns"
     description="`columns` puts several items in a row, and an item's `span` takes more than one column. With `responsive`, a narrow list goes back to one column."
   >
-    <ngwr-doc-code [code]="columnsSnippet" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="columnsSnippet">
       <wr-descriptions title="Order" columns="3" responsive>
         <wr-description-item label="Order">#1042</wr-description-item>
         <wr-description-item label="Status">Paid</wr-description-item>
@@ -47,7 +46,7 @@
         <wr-description-item label="Note" span="3">Leave with the porter if nobody answers.</wr-description-item>
       </wr-descriptions>
     </ngwr-doc-snippet>
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet>
       <wr-descriptions title="Order" columns="3" bordered responsive>
         <wr-description-item label="Order">#1042</wr-description-item>
         <wr-description-item label="Status">Paid</wr-description-item>

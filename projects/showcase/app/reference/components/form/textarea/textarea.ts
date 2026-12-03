@@ -3,16 +3,33 @@ import { FormsModule } from '@angular/forms';
 
 import { WrTextarea } from 'ngwr/textarea';
 
-import { DocApiComponent, DocPageComponent, DocSectionComponent, DocSnippetComponent } from '#core/components';
+import TextareaPreview from './textarea.preview';
+
+import {
+  DocApiComponent,
+  DocOverviewComponent,
+  DocPageComponent,
+  DocSectionComponent,
+  DocSnippetComponent,
+} from '#core/components';
 import { API } from '#core/generated/api';
 
 @Component({
   selector: 'ngwr-textarea-page',
   templateUrl: './textarea.html',
-  imports: [FormsModule, WrTextarea, DocPageComponent, DocSectionComponent, DocSnippetComponent, DocApiComponent],
+  imports: [
+    TextareaPreview,
+    DocOverviewComponent,
+    FormsModule,
+    WrTextarea,
+    DocPageComponent,
+    DocSectionComponent,
+    DocSnippetComponent,
+    DocApiComponent,
+  ],
 })
 export default class TextareaComponent {
-  protected readonly text = signal('Hello world');
+  protected readonly text = signal('Call the supplier back before Friday.');
   protected readonly autoText = signal('Type to see autosize…');
   protected readonly clearText = signal('Clear me');
 

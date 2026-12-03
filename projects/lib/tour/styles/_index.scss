@@ -20,13 +20,14 @@
 // covered, so it stays readable and clickable.
 .wr-tour__spotlight {
   --wr-tour-spotlight-radius: var(--wr-border-radius-base);
+  --wr-tour-spotlight-backdrop: color-mix(in srgb, var(--wr-color-backdrop) 55%, transparent);
 
   position: fixed;
   // The service puts it in the top layer (`popover="manual"`) ahead of the card's
   // overlay, which joins it later and so paints over it, and over a dialog that
   // holds the target. No z-index reaches the top layer; this one is for a browser
-  // without it, where it sits below CDK's `.cdk-overlay-container` (1000).
-  z-index: 999;
+  // without it, where it sits one below CDK's `.cdk-overlay-container`.
+  z-index: calc(var(--wr-z-overlay) - 1);
   // A popover host comes from the UA sheet centred, bordered, padded and filled.
   inset: auto;
   margin: 0;
@@ -36,7 +37,7 @@
   background: none;
   pointer-events: none;
   border-radius: var(--wr-tour-spotlight-radius);
-  box-shadow: 0 0 0 9999px color-mix(in srgb, var(--wr-color-backdrop) 55%, transparent);
+  box-shadow: 0 0 0 9999px var(--wr-tour-spotlight-backdrop);
   transition:
     top var(--wr-transition-base),
     left var(--wr-transition-base),
@@ -64,21 +65,25 @@
   --wr-tour-popup-content-font-size: var(--wr-text-sm);
   --wr-tour-popup-content-line-height: var(--wr-leading-normal);
   --wr-tour-popup-actions-gap: var(--wr-space-sm);
+  --wr-tour-popup-shadow: var(--wr-shadow-overlay);
+  --wr-tour-popup-bg: var(--wr-color-surface);
+  --wr-tour-popup-color: var(--wr-color-on-surface);
+  --wr-tour-popup-progress-color: var(--wr-color-on-surface-muted);
 
   display: block;
   max-width: 20rem;
   padding: var(--wr-tour-popup-padding);
-  background: var(--wr-color-surface);
-  color: var(--wr-color-on-surface);
+  background: var(--wr-tour-popup-bg);
+  color: var(--wr-tour-popup-color);
   border: 1px solid var(--wr-tour-popup-border);
   @include theme.smooth-br(var(--wr-tour-popup-radius));
-  box-shadow: 0 12px 24px color-mix(in srgb, var(--wr-color-backdrop) 24%, transparent);
+  box-shadow: var(--wr-tour-popup-shadow);
   font-family: var(--wr-tour-popup-font-family);
 
   &__progress {
     margin: 0 0 var(--wr-tour-popup-progress-margin-bottom);
     font-size: var(--wr-tour-popup-progress-font-size);
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-tour-popup-progress-color);
     font-variant-numeric: tabular-nums;
   }
 

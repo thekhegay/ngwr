@@ -38,6 +38,7 @@ export {
   wrResolveCssColor,
   wrResolveCssColorChannels,
   wrTrapFocus,
+  wrIsTabStop,
   wrWatchColorScheme,
   wrCheckStyles,
   wrContentDispositionFileName,
@@ -47,11 +48,22 @@ export {
   wrNoteFocusReturn,
   wrFocusFirstInvalid,
   wrWatchDragCancel,
+  wrWatchContent,
+  wrSetAttribute,
 } from './dom';
 export type { WrWatchColorSchemeOptions, WrColorScheme, WrFocusFirstInvalidOptions } from './dom';
 
 // ID
 export { wrRandomId } from './id';
+
+// Intl
+export {
+  wrIntlDateTimeFormat,
+  wrIntlListFormat,
+  wrIntlNumberFormat,
+  wrIntlPluralRules,
+  wrIntlRelativeTimeFormat,
+} from './intl';
 
 // Fn
 export { wrNoop, wrDebounce, wrThrottle } from './fn';

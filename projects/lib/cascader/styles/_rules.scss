@@ -16,6 +16,7 @@
   --wr-cascader-color: var(--wr-color-on-surface);
   --wr-cascader-bg: var(--wr-color-surface);
   --wr-cascader-border: var(--wr-border-base);
+  --wr-cascader-border-hover: var(--wr-border-strong);
   --wr-cascader-radius: var(--wr-control-radius-md);
   --wr-cascader-padding-y: var(--wr-control-padding-y-md);
   --wr-cascader-padding-x: var(--wr-control-padding-x-md);
@@ -32,6 +33,12 @@
   // `min-width` on `.wr-cascader__trigger`, the override that did it before the
   // hook existed, no longer reaches the floor.
   --wr-cascader-min-width: 12rem;
+  --wr-cascader-border-focus: var(--wr-color-primary);
+  --wr-cascader-placeholder: var(--wr-color-placeholder);
+  --wr-cascader-chevron-color: var(--wr-color-on-surface-muted);
+  --wr-cascader-clear-color: var(--wr-color-on-surface-muted);
+  --wr-cascader-clear-hover-bg: color-mix(in srgb, var(--wr-color-on-surface) 6%, transparent);
+  --wr-cascader-clear-hover-color: var(--wr-color-on-surface);
 
   // One column that shrinks to whatever the layout gives it and, left to size
   // itself, grows to the widest thing in it — the trigger's path or the floor.
@@ -105,6 +112,12 @@
     --wr-cascader-padding-x: var(--wr-control-padding-x-lg);
   }
 
+  // `corner-shape` does not inherit: the reset sits on the element `smooth-br` ran on.
+  &--rounded &__trigger,
+  &:where([rounded]:not([rounded='false'])) &__trigger {
+    corner-shape: round;
+  }
+
   &__trigger {
     display: inline-flex;
     align-items: center;
@@ -118,7 +131,7 @@
     background: var(--wr-cascader-bg);
     color: var(--wr-cascader-color);
     border: 1px solid var(--wr-cascader-border);
-    border-radius: var(--wr-cascader-radius);
+    @include theme.smooth-br(var(--wr-cascader-radius));
     // Density-multiplied like select / input / textarea / button: the trigger
     // sources the same `--wr-control-padding-*` contract they do, so without
     // the multiplier it held its md height (30px) while its neighbours grew —
@@ -133,7 +146,7 @@
     transition: border-color var(--wr-transition-base);
 
     &:focus-visible {
-      border-color: var(--wr-color-primary);
+      border-color: var(--wr-cascader-border-focus);
       @include focus.focus-ring;
     }
 
@@ -156,15 +169,25 @@
     }
   }
 
+  &--readonly {
+    --wr-cascader-bg: var(--wr-color-fill-subtle);
+  }
+
   // A read-only trigger still takes focus and still shows its path, so it keeps
-  // the visual and only stops inviting the click that would open the panel.
+  // its text colour and only stops inviting the click that would open the panel.
   &--readonly &__trigger {
     cursor: default;
   }
 
+  // The host states sit in `:where()`, which keeps this under the (0,3,0) an
+  // invalid form field paints its error edge at.
+  :where(&:not(#{&}--disabled, #{&}--readonly, #{&}--open)) &__trigger:hover:where(:not(:focus-visible)) {
+    border-color: var(--wr-cascader-border-hover);
+  }
+
   &--open &__trigger {
-    border-color: var(--wr-color-primary);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--wr-color-primary) 15%, transparent);
+    border-color: var(--wr-cascader-border-focus);
+    box-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-focus-field-halo);
   }
 
   &__value,
@@ -183,12 +206,12 @@
   }
 
   &__placeholder {
-    color: var(--wr-color-placeholder);
+    color: var(--wr-cascader-placeholder);
   }
 
   &__chevron {
     flex: 0 0 auto;
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-cascader-chevron-color);
     transition: transform var(--wr-transition-base);
   }
 
@@ -211,15 +234,15 @@
     // the trigger again: a 24px box made sm / md / lg 28 / 36 / 42px with a value.
     margin-block: -1rem;
     border-radius: var(--wr-cascader-clear-radius);
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-cascader-clear-color);
     cursor: pointer;
     transition:
       background 0.12s ease,
       color 0.12s ease;
 
     &:hover {
-      background: color-mix(in srgb, var(--wr-color-on-surface) 6%, transparent);
-      color: var(--wr-color-on-surface);
+      background: var(--wr-cascader-clear-hover-bg);
+      color: var(--wr-cascader-clear-hover-color);
     }
 
     // The same 32px tap area the × has always had on touch, as a halo rather
@@ -243,6 +266,7 @@
   // Option sizing — mirrored from the trigger size (panel is portaled, so it
   // can't inherit the host size class). Default md.
   --wr-cascader-opt-font: var(--wr-control-font-size-md);
+  --wr-cascader-opt-line-height: var(--wr-control-line-height-md);
   --wr-cascader-opt-py: var(--wr-space-sm);
   --wr-cascader-opt-px: var(--wr-space-md);
   --wr-cascader-opt-gap: var(--wr-space-sm);
@@ -260,15 +284,24 @@
   --wr-cascader-col-border: var(--wr-border-base);
   --wr-cascader-panel-border: var(--wr-border-base);
   --wr-cascader-panel-radius: var(--wr-border-radius-base);
+  --wr-cascader-panel-shadow: var(--wr-shadow-overlay);
   --wr-cascader-panel-font-family: var(--wr-font-family-base);
+  --wr-cascader-panel-bg: var(--wr-color-surface);
+  --wr-cascader-opt-color: var(--wr-color-on-surface);
+  --wr-cascader-opt-hover-bg: var(--wr-color-hover);
+  --wr-cascader-opt-active-bg: var(--wr-color-primary-soft);
+  --wr-cascader-opt-active-color: var(--wr-color-primary-ink);
+  --wr-cascader-opt-disabled-color: var(--wr-color-on-surface-muted);
+  --wr-cascader-opt-arrow-color: var(--wr-color-on-surface-muted);
 
   display: flex;
-  background: var(--wr-color-surface);
+  background: var(--wr-cascader-panel-bg);
   border: 1px solid var(--wr-cascader-panel-border);
-  border-radius: var(--wr-cascader-panel-radius);
-  box-shadow: var(--wr-shadow-overlay);
+  @include theme.smooth-br(var(--wr-cascader-panel-radius));
+  box-shadow: var(--wr-cascader-panel-shadow);
   font-family: var(--wr-cascader-panel-font-family);
   font-size: var(--wr-cascader-opt-font);
+  line-height: var(--wr-cascader-opt-line-height);
   overflow: hidden;
 
   // The option padding's ramp was 6 / 8 / 10px and the nearest step to 6 is 8 —
@@ -277,11 +310,13 @@
   // 4 / 8 / 12, the same tie-break `--wr-input-otp-gap` makes.
   &--sm {
     --wr-cascader-opt-font: var(--wr-control-font-size-sm);
+    --wr-cascader-opt-line-height: var(--wr-control-line-height-sm);
     --wr-cascader-opt-py: var(--wr-space-xs);
   }
 
   &--lg {
     --wr-cascader-opt-font: var(--wr-control-font-size-lg);
+    --wr-cascader-opt-line-height: var(--wr-control-line-height-lg);
     --wr-cascader-opt-py: var(--wr-space-md);
   }
 
@@ -309,24 +344,24 @@
     gap: var(--wr-cascader-opt-gap);
     padding: var(--wr-cascader-opt-py) var(--wr-cascader-opt-px);
     border-radius: var(--wr-cascader-opt-radius);
-    color: var(--wr-color-on-surface);
+    color: var(--wr-cascader-opt-color);
     cursor: pointer;
     transition: background var(--wr-transition-short);
 
     &:hover {
-      background: var(--wr-color-hover);
+      background: var(--wr-cascader-opt-hover-bg);
     }
 
     &--active {
-      background: var(--wr-color-primary-soft);
+      background: var(--wr-cascader-opt-active-bg);
       // Text on the intent's own `-soft` tint, which is exactly what `-ink` is
       // calibrated against. Bare measured 4.17:1 light / 3.65:1 dark.
-      color: var(--wr-color-primary-ink);
+      color: var(--wr-cascader-opt-active-color);
       font-weight: var(--wr-cascader-opt-active-font-weight);
     }
 
     &--disabled {
-      color: var(--wr-color-on-surface-muted);
+      color: var(--wr-cascader-opt-disabled-color);
       cursor: not-allowed;
       opacity: var(--wr-disabled-opacity);
 
@@ -345,7 +380,7 @@
 
   .wr-cascader__opt-arrow {
     flex: 0 0 auto;
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-cascader-opt-arrow-color);
   }
 
   // The panel is a flex row, so its columns cascade toward the inline end —

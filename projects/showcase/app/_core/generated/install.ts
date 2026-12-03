@@ -32,8 +32,25 @@ export interface DocInstallEntry {
 
 export const INSTALL = {
   "": [
-      { path: "ngwr/drawer", symbols: ["WrDrawer"], declarables: ["WrDrawer"], styled: true },
+      { path: "ngwr/animations/blur-reveal", symbols: ["WrBlurReveal"], declarables: ["WrBlurReveal"], styled: true },
+      { path: "ngwr/animations/click-sparks", symbols: ["WrClickSparks"], declarables: ["WrClickSparks"], styled: true },
+      { path: "ngwr/animations/decode", symbols: ["WrDecode"], declarables: ["WrDecode"], styled: true },
+      { path: "ngwr/animations/flow-lines", symbols: ["WrFlowLines"], declarables: ["WrFlowLines"], styled: true },
+      { path: "ngwr/animations/glitch", symbols: ["WrGlitch"], declarables: ["WrGlitch"], styled: true },
+      { path: "ngwr/animations/glow-border", symbols: ["WrGlowBorder"], declarables: ["WrGlowBorder"], styled: true },
+      { path: "ngwr/animations/gradient-flow", symbols: ["WrGradientFlow"], declarables: ["WrGradientFlow"], styled: true },
+      { path: "ngwr/animations/marquee", symbols: ["WrMarquee"], declarables: ["WrMarquee"], styled: true },
+      { path: "ngwr/animations/reveal", symbols: ["WrReveal"], declarables: ["WrReveal"], styled: true },
+      { path: "ngwr/animations/rotate-reveal", symbols: ["WrRotateReveal"], declarables: ["WrRotateReveal"], styled: true },
+      { path: "ngwr/animations/shimmer", symbols: ["WrShimmer"], declarables: ["WrShimmer"], styled: true },
+      { path: "ngwr/animations/spotlight", symbols: ["WrSpotlight"], declarables: ["WrSpotlight"], styled: true },
+      { path: "ngwr/animations/tilt", symbols: ["WrTilt"], declarables: ["WrTilt"], styled: false },
+      { path: "ngwr/animations/typewriter", symbols: ["WrTypewriter"], declarables: ["WrTypewriter"], styled: true },
+      { path: "ngwr/badge", symbols: ["WrTag"], declarables: ["WrTag"], styled: true },
+      { path: "ngwr/button", symbols: ["WrButton"], declarables: ["WrButton"], styled: true },
+      { path: "ngwr/card", symbols: ["WrCard"], declarables: ["WrCard"], styled: true },
       { path: "ngwr/icon", symbols: ["WrIcon", "provideWrIcons", "wrLucideIcons"], declarables: ["WrIcon"], styled: true },
+      { path: "ngwr/typography", symbols: ["WrTypography"], declarables: ["WrTypography"], styled: true },
   ],
   "**": [
       { path: "ngwr/animations/click-sparks", symbols: ["WrClickSparks"], declarables: ["WrClickSparks"], styled: true },
@@ -352,7 +369,7 @@ export const INSTALL = {
       { path: "ngwr/segmented", symbols: ["WrSegmented"], declarables: ["WrSegmented"], styled: true },
   ],
   "reference/components/select": [
-      { path: "ngwr/select", symbols: ["WrOption", "WrOptionGroup", "WrOptionLeading", "WrSelect", "WrSelectLoadError"], declarables: ["WrOption", "WrOptionGroup", "WrOptionLeading", "WrSelect", "WrSelectLoadError"], styled: true },
+      { path: "ngwr/select", symbols: ["WrOption", "WrOptionGroup", "WrOptionLeading", "WrSelect", "WrSelectFooter", "WrSelectHeader", "WrSelectLoadError"], declarables: ["WrOption", "WrOptionGroup", "WrOptionLeading", "WrSelect", "WrSelectFooter", "WrSelectHeader", "WrSelectLoadError"], styled: true },
   ],
   "reference/components/sidebar": [
       { path: "ngwr/sidebar", symbols: ["WrSidebar"], declarables: ["WrSidebar"], styled: true },
@@ -370,7 +387,7 @@ export const INSTALL = {
       { path: "ngwr/speed-dial", symbols: ["WrSpeedDial"], declarables: ["WrSpeedDial"], styled: true },
   ],
   "reference/components/spinner": [
-      { path: "ngwr/spinner", symbols: ["WrSpinner"], declarables: ["WrSpinner"], styled: true },
+      { path: "ngwr/spinner", symbols: ["WrBusy", "WrSpinner"], declarables: ["WrBusy", "WrSpinner"], styled: true },
   ],
   "reference/components/splitter": [
       { path: "ngwr/splitter", symbols: ["WrSplitter"], declarables: ["WrSplitter"], styled: true },

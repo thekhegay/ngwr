@@ -124,3 +124,19 @@ describe('WrSkeleton under forced colors', () => {
     expect(rule(forced, '.wr-skeleton--lines')).toMatch(/background:\s*none/);
   });
 });
+
+describe('WrSkeleton last line', () => {
+  const css = compileSass("@use 'skeleton/styles';").replace(/\/\*[\s\S]*?\*\//g, '');
+
+  it('is 60% wide through its hook when there is more than one line', () => {
+    expect(css).toMatch(/\.wr-skeleton\s*\{[^}]*--wr-skeleton-last-line-width:\s*60%;/);
+    expect(css).toMatch(
+      /\.wr-skeleton__line:last-child:not\(:first-child\)\s*\{\s*width:\s*var\(--wr-skeleton-last-line-width\);/
+    );
+  });
+
+  it('leaves a single line full width', () => {
+    expect(css).toMatch(/\.wr-skeleton__line\s*\{[^}]*width:\s*100%;/);
+    expect(css).not.toMatch(/\.wr-skeleton__line:last-child\s*\{/);
+  });
+});

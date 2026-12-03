@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Theming"
-  updated="16.6.0"
+  updated="17.0.0"
   description="Load the theme, switch light and dark, and rebrand the palette."
   [keywords]="['theme', 'theming', 'dark mode', 'color-scheme', 'light-dark', 'palette', 'rebrand', 'css variables']"
   [labels]="['Core']"
@@ -16,7 +16,7 @@
     title="Light / dark / auto"
     description="The page follows the OS by default. `WrTheme` switches it and remembers the choice."
   >
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.darkMode" language="angular-ts">
       <div style="display: flex; flex-direction: column; gap: 0.75rem; align-items: flex-start">
         <wr-segmented
           aria-label="Theme mode"
@@ -29,7 +29,6 @@
         </p>
       </div>
     </ngwr-doc-snippet>
-    <ngwr-doc-code [code]="snippets.darkMode" language="angular-ts" />
     <p>
       The stylesheet declares <code>color-scheme: light dark</code>, so on a dark OS the browser paints native controls,
       scrollbars and form fields dark until the app picks a mode. An app that is light only says so at boot, and the
@@ -46,8 +45,9 @@
     title="One subtree in the other scheme"
     description="`color-scheme: dark` on any element puts its whole subtree in dark."
   >
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet>
       <div
+        class="ngwr-demo-frame"
         style="
           color-scheme: dark;
           display: flex;
@@ -55,7 +55,6 @@
           align-items: center;
           flex-wrap: wrap;
           padding: 1rem;
-          border-radius: 0.5rem;
           background: var(--wr-color-surface);
           color: var(--wr-color-on-surface);
         "

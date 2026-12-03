@@ -21,11 +21,15 @@
 
 .wr-sortable-list {
   --wr-sortable-list-gap: var(--wr-space-sm);
+  --wr-sortable-list-font-size: var(--wr-text-sm);
   --wr-sortable-list-placeholder-radius: var(--wr-border-radius-base);
   --wr-sortable-list-empty-min-height: calc(var(--wr-space-xl) * 2);
   --wr-sortable-list-empty-color: var(--wr-color-placeholder);
+  --wr-sortable-list-placeholder-bg: var(--wr-color-fill-strong);
+  --wr-sortable-list-placeholder-outline: color-mix(in srgb, var(--wr-color-on-surface) 25%, transparent);
 
   display: block;
+  font-size: var(--wr-sortable-list-font-size);
 
   &__list {
     display: flex;
@@ -38,6 +42,7 @@
 
   &__item {
     --wr-sortable-list-item-font-family: var(--wr-font-family-base);
+    --wr-sortable-list-item-grabbed-outline: var(--wr-color-primary);
 
     cursor: grab;
     user-select: none;
@@ -83,7 +88,7 @@
     // row, which the docs tell them to do. Written against `:focus-visible` for
     // the same specificity reason that killed the shadow.
     &--grabbed:focus-visible {
-      outline-color: var(--wr-color-primary);
+      outline-color: var(--wr-sortable-list-item-grabbed-outline);
     }
   }
 
@@ -123,18 +128,21 @@
 // Drag handle — restricts grab cursor to the handle (the row itself
 // stays interactive for clicks / inputs).
 .wr-drag-handle {
+  --wr-drag-handle-color: var(--wr-color-on-surface-muted);
+  --wr-drag-handle-hover-color: var(--wr-color-on-surface);
+
   cursor: grab;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: color-mix(in srgb, var(--wr-color-on-surface) 45%, transparent);
-  transition: color 0.15s ease;
+  color: var(--wr-drag-handle-color);
+  transition: color var(--wr-transition-base);
 
   // Coarse pointers: a 44px grab area around the grip glyph.
   @include theme.touch-target;
 
   &:hover {
-    color: var(--wr-color-on-surface);
+    color: var(--wr-drag-handle-hover-color);
   }
 
   &:active {
@@ -149,8 +157,12 @@
 // class, which can. Verified on a real drag: the preview lands in `<body>`
 // carrying `cdk-drag wr-sortable-list__item cdk-drag-preview`.
 .cdk-drag-preview.wr-sortable-list__item {
+  --wr-sortable-list-preview-color: var(--wr-color-on-surface);
+  --wr-sortable-list-preview-shadow-ambient: color-mix(in srgb, var(--wr-color-backdrop) 24%, transparent);
+  --wr-sortable-list-preview-shadow-key: color-mix(in srgb, var(--wr-color-backdrop) 16%, transparent);
+
   box-sizing: border-box;
-  color: var(--wr-color-on-surface);
+  color: var(--wr-sortable-list-preview-color);
   // The clone is reparented to `<body>`, so it carries the row's own class but
   // no ancestor of this component. The hook therefore resolves on the clone
   // ITSELF, from the `.wr-sortable-list__item` declaration it brought with it,
@@ -159,14 +171,16 @@
   // hook unconditionally, so an override on the host is shadowed in the live
   // list too, not only here.
   font-family: var(--wr-sortable-list-item-font-family, var(--wr-font-family-base));
+  // Outside the list the host's hook is out of reach, so the clone reads the default.
+  font-size: var(--wr-sortable-list-font-size, var(--wr-text-sm));
   // The preview must track the cursor 1:1 — never animate its transform.
   transition: none;
   // The lift-off shadow follows the row template's rendered shape
   // (drop-shadow, not box-shadow) so the preview box itself never shows
   // as a white slab around the card. Backdrop token stays black in dark
   // mode — `--wr-color-on-surface` would flip and glow instead.
-  filter: drop-shadow(0 8px 12px color-mix(in srgb, var(--wr-color-backdrop) 24%, transparent))
-    drop-shadow(0 2px 3px color-mix(in srgb, var(--wr-color-backdrop) 16%, transparent));
+  filter: drop-shadow(0 8px 12px var(--wr-sortable-list-preview-shadow-ambient))
+    drop-shadow(0 2px 3px var(--wr-sortable-list-preview-shadow-key));
   // CDK sets pointer-events to none on the preview; we keep visuals only.
 }
 
@@ -174,9 +188,9 @@
 .wr-sortable-list .cdk-drag-placeholder {
   opacity: 0.35;
   // Subtle dashed outline so users see where the item came from.
-  background: var(--wr-color-fill-strong);
+  background: var(--wr-sortable-list-placeholder-bg);
   border-radius: var(--wr-sortable-list-placeholder-radius);
-  outline: 1px dashed color-mix(in srgb, var(--wr-color-on-surface) 25%, transparent);
+  outline: 1px dashed var(--wr-sortable-list-placeholder-outline);
   outline-offset: -1px;
 }
 

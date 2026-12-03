@@ -1,10 +1,12 @@
 <ngwr-doc-page
   title="Toast"
-  updated="16.6.0"
+  updated="17.0.0"
   description="Short notifications that stack in a corner of the screen."
   [keywords]="['toast', 'notification', 'wr-toast']"
   [labels]="['Service', 'CDK Overlay']"
 >
+  <ngwr-doc-overview><ngwr-toast-preview /></ngwr-doc-overview>
+
   <ngwr-doc-section
     title="Global config"
     description="Set defaults once with `withToast()` in `provideWr()`. Fields you omit keep the library default."
@@ -13,9 +15,7 @@
   </ngwr-doc-section>
 
   <ngwr-doc-section title="Show a toast" description="`show()` opens a toast and returns a ref with `dismiss()`.">
-    <ngwr-doc-code [code]="snippets.show" language="angular-ts" />
-
-    <ngwr-doc-snippet code="toast.show(...)">
+    <ngwr-doc-snippet [code]="snippets.show" language="angular-ts">
       <div style="display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap; margin-bottom: 0.75rem">
         <wr-checkbox [(checked)]="showProgress">Show progress</wr-checkbox>
         <wr-checkbox [(checked)]="showCopy">Show copy button</wr-checkbox>
@@ -38,8 +38,7 @@
     title="Shorthands"
     description="`info()`, `success()`, `warning()` and `danger()` take the message first, then the other options. Each is `show()` with the type set."
   >
-    <ngwr-doc-code [code]="snippets.shorthands" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.shorthands" language="angular-ts">
       <div style="display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap">
         <wr-btn (click)="fireShorthand('info')">Info</wr-btn>
         <wr-btn color="success" (click)="fireShorthand('success')">Success</wr-btn>
@@ -53,16 +52,14 @@
     title="Title or message alone"
     description="Either part can stand on its own. A title-only toast passes an empty `message`."
   >
-    <ngwr-doc-code [code]="snippets.parts" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.parts" language="angular-ts">
       <wr-btn (click)="fireTitleOnly()">Title only</wr-btn>
       <wr-btn outlined (click)="fireMessageOnly()">Message only</wr-btn>
     </ngwr-doc-snippet>
   </ngwr-doc-section>
 
   <ngwr-doc-section title="Per-toast overrides" description="`show()` takes every field of the global config.">
-    <ngwr-doc-code [code]="snippets.overrides" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.overrides" language="angular-ts">
       <wr-btn (click)="fireCopy()">Show with copy button</wr-btn>
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -71,8 +68,7 @@
     title="Action"
     description="`action` adds a text button. Pressing it closes the toast and calls `run` once. You supply the label."
   >
-    <ngwr-doc-code [code]="snippets.action" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.action" language="angular-ts">
       <div style="display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap">
         @for (file of files(); track file) {
           <wr-btn outlined color="danger" (click)="removeFile(file)">Delete {{ file }}</wr-btn>
@@ -91,7 +87,7 @@
     title="Close all"
     description="“Close all” appears once `closeAllThreshold` toasts are open; in `stack` mode, when the stack is expanded."
   >
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet>
       <wr-btn (click)="fireStack()">Open 3 toasts</wr-btn>
       <wr-btn outlined (click)="dismissAll()">Dismiss all programmatically</wr-btn>
     </ngwr-doc-snippet>
@@ -101,17 +97,36 @@
     title="Persistent toast"
     description="`duration: 0` turns off auto-dismiss and hides the progress bar."
   >
-    <ngwr-doc-code [code]="snippets.persistent" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.persistent" language="angular-ts">
       <wr-btn color="warning" (click)="firePersistent()">Open persistent</wr-btn>
     </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Loading, update and promise"
+    description="A `loading` toast shows a spinner and stays. `update()` changes a toast in place and starts its countdown again."
+  >
+    <ngwr-doc-snippet [code]="snippets.update" language="angular-ts">
+      <div style="display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap">
+        <wr-btn (click)="fireUpdate()">Loading, then update</wr-btn>
+        <wr-btn color="success" (click)="firePromise(true)">Promise resolves</wr-btn>
+        <wr-btn color="danger" (click)="firePromise(false)">Promise rejects</wr-btn>
+      </div>
+    </ngwr-doc-snippet>
+    <ul>
+      <li>
+        <code>promise()</code> returns the promise you gave it: await the value and handle the rejection as usual.
+      </li>
+      <li><code>success</code> and <code>error</code> take a string, or a function of the value or the error.</li>
+      <li>Updating a toast that is already gone does nothing.</li>
+    </ul>
   </ngwr-doc-section>
 
   <ngwr-doc-section
     title="Layout mode"
     description="`stack` (default) piles toasts up and fans them out on hover; `list` shows a column. Set it with `withToast({ mode })` or `setMode()`."
   >
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet>
       <div style="display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap">
         <wr-segmented [options]="modeOptions" [value]="mode()" (valueChange)="$event && onModeChange($event)" />
         <wr-btn (click)="fireStack()">Open 3 toasts</wr-btn>
@@ -123,8 +138,7 @@
     title="Position"
     description="All toasts share one stack, so a per-call `position` moves the whole stack."
   >
-    <ngwr-doc-code [code]="snippets.position" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippets.position" language="angular-ts">
       <div style="display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap">
         <wr-segmented [options]="positionOptions" [value]="position()" (valueChange)="onPositionChange($event)" />
         <wr-btn (click)="firePosition()">Fire here</wr-btn>
@@ -136,9 +150,12 @@
     title="Outlets"
     description="`<wr-toast-outlet>` renders a stack inside the page, not in the top layer. `show({ outlet })` sends a toast to it by name."
   >
-    <ngwr-doc-code [code]="snippets.outlet" language="angular-html" />
-    <ngwr-doc-code [code]="snippets.outletShow" language="angular-ts" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.outlet },
+        { label: 'TS', language: 'angular-ts', code: snippets.outletShow },
+      ]"
+    >
       <div class="ngwr-demo-arena" style="position: relative">
         <wr-toast-outlet name="demo" position="top" [maxStack]="3" />
         <div style="display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap; margin-top: auto">
@@ -198,6 +215,10 @@
 
   <ngwr-doc-section title="Service API">
     <ngwr-doc-api [rows]="serviceApi" />
+  </ngwr-doc-section>
+
+  <ngwr-doc-section title="WrToastRef" description="What `show()` and the shorthands return.">
+    <ngwr-doc-api [rows]="refApi" />
   </ngwr-doc-section>
 
   <ngwr-doc-section

@@ -90,7 +90,7 @@
   }
 
   &__icon {
-    --wr-icon-size: 1rem;
+    --wr-icon-size: var(--wr-icon-size-md);
     flex: 0 0 auto;
   }
 

@@ -1,4 +1,5 @@
 @use '../../theme/styles' as theme;
+@use '../../spinner/styles' as spinner-styles; // WrSpinner
 @include theme.loaded('toast');
 
 // `info` mapped to `primary` before the `info` intent existed; alert has used
@@ -68,9 +69,9 @@ $toast-colors: (
       width: auto;
       max-width: calc(100% - 2rem);
       transition:
-        transform 240ms var(--wr-ease-out),
-        opacity 240ms ease,
-        box-shadow 240ms ease;
+        transform var(--wr-transition-long),
+        opacity var(--wr-transition-long),
+        box-shadow var(--wr-transition-long);
       transform-origin: center top;
       transform: translateY(calc(var(--wr-toast-i) * 8px)) scale(calc(1 - var(--wr-toast-i) * 0.05));
       opacity: calc(1 - var(--wr-toast-i) * 0.3);
@@ -107,7 +108,7 @@ $toast-colors: (
   }
 
   &--stack .wr-toast > * {
-    transition: opacity 240ms ease;
+    transition: opacity var(--wr-transition-long);
   }
 
   // Bottom-anchored hosts: stack grows UPWARD (newest at the bottom).
@@ -122,8 +123,8 @@ $toast-colors: (
 
   &--stack.wr-toast-host--expanded .wr-toast {
     transition:
-      transform 240ms var(--wr-ease-out),
-      opacity 240ms ease;
+      transform var(--wr-transition-long),
+      opacity var(--wr-transition-long);
   }
 
   &--top {
@@ -188,6 +189,7 @@ $toast-colors: (
   --wr-toast-padding-y: var(--wr-space-md);
   --wr-toast-padding-x: var(--wr-space-lg);
   --wr-toast-radius: var(--wr-border-radius-base);
+  --wr-toast-shadow: var(--wr-shadow-overlay);
   --wr-toast-font-family: var(--wr-font-family-base);
   --wr-toast-title-margin-bottom: var(--wr-space-xs);
   --wr-toast-title-font-size: var(--wr-text-sm);
@@ -209,6 +211,8 @@ $toast-colors: (
   --wr-toast-action-padding-x: var(--wr-space-sm);
   --wr-toast-action-font-size: var(--wr-text-sm);
   --wr-toast-action-font-weight: var(--wr-font-weight-medium);
+  --wr-toast-action-icon-color: var(--wr-color-on-surface-muted);
+  --wr-toast-action-icon-hover-color: var(--wr-color-on-surface);
 
   position: relative;
   display: flex;
@@ -221,9 +225,9 @@ $toast-colors: (
   touch-action: pan-y;
   border-inline-start: 3px solid var(--wr-toast-accent);
   @include theme.smooth-br(var(--wr-toast-radius));
-  box-shadow: var(--wr-shadow-overlay);
+  box-shadow: var(--wr-toast-shadow);
   font-family: var(--wr-toast-font-family);
-  animation: wr-toast-in 0.18s ease-out;
+  animation: wr-toast-in var(--wr-overlay-duration) var(--wr-overlay-ease);
   overflow: hidden;
 
   // The status glyph. Centred on the first line's box so it reads as part of
@@ -235,10 +239,16 @@ $toast-colors: (
   // still lines up. A unitless one does not; see the hooks above.
   &__icon {
     flex: 0 0 auto;
-    width: 1.125rem;
-    height: 1.125rem;
-    margin-block-start: calc((var(--wr-toast-title-line-height) - 1.125rem) / 2);
+    width: var(--wr-icon-size-lg);
+    height: var(--wr-icon-size-lg);
+    margin-block-start: calc((var(--wr-toast-title-line-height) - var(--wr-icon-size-lg)) / 2);
     color: var(--wr-toast-accent);
+
+    .wr-spinner {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
   }
 
   &__body {
@@ -289,7 +299,7 @@ $toast-colors: (
   // A toast with no title opens on its message, so that is the line the glyph
   // and the buttons centre on.
   &--untitled &__icon {
-    margin-block-start: calc((var(--wr-toast-message-line-height) - 1.125rem) / 2);
+    margin-block-start: calc((var(--wr-toast-message-line-height) - var(--wr-icon-size-lg)) / 2);
   }
 
   &--untitled &__actions {
@@ -313,7 +323,7 @@ $toast-colors: (
     background: transparent;
     border: 0;
     padding: var(--wr-toast-action-padding);
-    color: var(--wr-color-on-surface-muted);
+    color: var(--wr-toast-action-icon-color);
     cursor: pointer;
     border-radius: var(--wr-toast-action-radius);
     line-height: 0;
@@ -336,8 +346,8 @@ $toast-colors: (
     @include theme.touch-target;
 
     &:hover {
-      color: var(--wr-color-on-surface);
-      background: var(--wr-color-hover);
+      color: var(--wr-toast-action-icon-hover-color);
+      background: var(--wr-toast-action-hover-bg);
     }
 
     // The shared ring, as on the alert's, dialog's and drawer's ×. These two
@@ -453,6 +463,11 @@ $toast-colors: (
   --wr-toast-host-close-all-font-size: var(--wr-text-xs);
   --wr-toast-host-close-all-font-weight: var(--wr-font-weight-medium);
   --wr-toast-host-close-all-line-height: var(--wr-text-xs-leading);
+  --wr-toast-host-close-all-bg: var(--wr-color-surface);
+  --wr-toast-host-close-all-color: var(--wr-color-on-surface-muted);
+  --wr-toast-host-close-all-shadow: var(--wr-shadow-xs);
+  --wr-toast-host-close-all-hover-color: var(--wr-color-on-surface);
+  --wr-toast-host-close-all-hover-border: var(--wr-color-on-surface-muted);
 
   // Full bleed to match toast width so the cursor never leaves a hit
   // region between toasts and button (was a source of expand/collapse
@@ -460,26 +475,26 @@ $toast-colors: (
   align-self: stretch;
   pointer-events: auto;
   appearance: none;
-  background: var(--wr-color-surface);
+  background: var(--wr-toast-host-close-all-bg);
   border: 1px solid var(--wr-toast-host-close-all-border);
   @include theme.smooth-br(var(--wr-toast-host-close-all-radius));
   padding: var(--wr-toast-host-close-all-padding-y) var(--wr-toast-host-close-all-padding-x);
-  color: var(--wr-color-on-surface-muted);
+  color: var(--wr-toast-host-close-all-color);
   font-family: var(--wr-toast-host-close-all-font-family);
   font-size: var(--wr-toast-host-close-all-font-size);
   font-weight: var(--wr-toast-host-close-all-font-weight);
   line-height: var(--wr-toast-host-close-all-line-height);
   text-align: center;
   cursor: pointer;
-  box-shadow: var(--wr-shadow-xs);
+  box-shadow: var(--wr-toast-host-close-all-shadow);
   transition:
     color var(--wr-transition-base),
     background var(--wr-transition-base),
     border-color var(--wr-transition-base);
 
   &:hover {
-    color: var(--wr-color-on-surface);
-    border-color: var(--wr-color-on-surface-muted);
+    color: var(--wr-toast-host-close-all-hover-color);
+    border-color: var(--wr-toast-host-close-all-hover-border);
   }
 }
 

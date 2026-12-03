@@ -1105,3 +1105,15 @@ export const RELATED: Readonly<Record<string, readonly string[]>> = {
   'animations/spotlight': ['animations/tilt', 'reference/components/card', 'guides/tokens/colors'],
   'animations/tilt': ['animations/spotlight', 'reference/components/card', 'guides/tokens/motion'],
 };
+
+/** The most cards a See also grid shows: two full rows at three columns, three at two. */
+export const SEE_ALSO_MAX = 6;
+
+/**
+ * How many of `available` cards a See also grid shows: `SEE_ALSO_MAX` at most, and three rather than four, which
+ * would leave one card alone on the second row of three.
+ */
+export function seeAlsoCount(available: number): number {
+  const count = Math.min(Math.max(available, 0), SEE_ALSO_MAX);
+  return count === 4 ? 3 : count;
+}

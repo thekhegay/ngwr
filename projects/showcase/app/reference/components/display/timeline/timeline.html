@@ -4,9 +4,10 @@
   description="A list of events in order, vertical or horizontal."
   [keywords]="['timeline', 'wr-timeline']"
 >
+  <ngwr-doc-overview><ngwr-timeline-preview /></ngwr-doc-overview>
+
   <ngwr-doc-section title="Vertical">
-    <ngwr-doc-code [code]="snippet" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="snippet">
       <wr-timeline>
         <wr-timeline-item title="Created" time="2026-05-01">Initial commit.</wr-timeline-item>
         <wr-timeline-item title="Reviewed" time="2026-05-02" color="warning">Three changes requested.</wr-timeline-item>
@@ -18,8 +19,7 @@
   </ngwr-doc-section>
 
   <ngwr-doc-section title="Horizontal">
-    <ngwr-doc-code [code]="horizontalSnippet" language="angular-html" />
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="horizontalSnippet">
       <wr-timeline orientation="horizontal">
         <wr-timeline-item title="Plan" time="Q1">Scope agreed.</wr-timeline-item>
         <wr-timeline-item title="Build" time="Q2" color="warning">In progress.</wr-timeline-item>

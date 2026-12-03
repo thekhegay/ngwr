@@ -7,7 +7,6 @@ import { WrScroll, WrScrollFollow } from 'ngwr/scroll';
 import {
   DocApiComponent,
   type DocApiRow,
-  DocCodeComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
@@ -17,15 +16,7 @@ import {
   selector: 'ngwr-svc-scroll-page',
   templateUrl: './scroll.html',
   styleUrl: './scroll.scss',
-  imports: [
-    WrButton,
-    WrScrollFollow,
-    DocPageComponent,
-    DocSectionComponent,
-    DocSnippetComponent,
-    DocCodeComponent,
-    DocApiComponent,
-  ],
+  imports: [WrButton, WrScrollFollow, DocPageComponent, DocSectionComponent, DocSnippetComponent, DocApiComponent],
 })
 export default class ScrollServicePageComponent {
   private readonly scroll = inject(WrScroll);

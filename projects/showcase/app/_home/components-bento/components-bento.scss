@@ -1,5 +1,4 @@
-// Components bento — zardui-style 4-column grid of mini-UI tiles, each
-// linking to its component's docs page.
+// Components bento: a four-column grid of mini-UI tiles.
 
 // The section frame and the centred head are the global `.ngwr-section` rules
 // (`showcase/styles/_section.scss`), shared with every other home section.
@@ -20,11 +19,15 @@
   }
 
   // The grid itself
-  // CSS multi-column gives us masonry / Pinterest-style packing: each
-  // tile takes its natural content height and the next tile flows into
-  // the gap below. That's what makes zardui's bento read as "dense
-  // composition" rather than a rigid 3×4 grid where everything is the
-  // same height.
+  // Below 80rem this is CSS multi-column masonry: each tile takes its natural
+  // height and the next one flows in under it, and the column wrappers are
+  // `display: contents`, so the tiles pack as if the wrappers were not there.
+  //
+  // From 80rem the four wrappers are the columns. Masonry cannot end its
+  // columns level, so the tiles are dealt into four stacks of near-equal height
+  // in the template, the grid stretches the stacks to the tallest, and the last
+  // tile of each takes up the difference. Keep a tile whose body centres or
+  // spreads its content last in a column: it is the one that grows.
   &__grid {
     column-count: 1;
     column-gap: 1.25rem;
@@ -39,16 +42,26 @@
     }
 
     @media (min-width: 80rem) {
-      column-count: 4;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  &__col {
+    display: contents;
+
+    @media (min-width: 80rem) {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
     }
   }
 
   // Tile shell
-  // Each tile is a passive container for live components — clicks land on
+  // Each tile is a passive container for live components: clicks land on
   // the inner inputs / buttons / toggles, not the tile itself. Tiles take
-  // their natural height (no min-height); CSS-columns layout packs them
-  // into vertical streams. `break-inside: avoid` prevents the engine from
-  // slicing a tile across columns.
+  // their natural height (no min-height). `break-inside: avoid` prevents the
+  // multi-column engine from slicing a tile across columns.
   &__tile {
     --ngwr-cbento-bg: var(--wr-color-surface);
     --ngwr-cbento-border: var(--wr-border-base);
@@ -66,6 +79,29 @@
     box-shadow: var(--ngwr-cbento-shadow);
     overflow: hidden;
     break-inside: avoid;
+
+    @media (min-width: 80rem) {
+      &:last-child {
+        flex: 1 1 auto;
+      }
+    }
+
+    // One column is a phone: six tiles stand for the range, and the rest are
+    // out of the layout and the tab order.
+    @media (width < 48rem) {
+      &:not(.ngwr-cbento__tile--phone) {
+        display: none;
+      }
+    }
+  }
+
+  // The catalog link stands in for the tiles a phone hides.
+  &__more {
+    margin-top: 1.25rem;
+
+    @media (min-width: 48rem) {
+      display: none;
+    }
   }
 
   &__tile-head {

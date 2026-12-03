@@ -9,6 +9,10 @@
   --wr-toolbar-radius: var(--wr-border-radius-base);
   --wr-toolbar-font-family: var(--wr-font-family-base);
   --wr-toolbar-zone-gap: var(--wr-space-sm);
+  --wr-toolbar-bg: var(--wr-color-surface);
+  --wr-toolbar-shadow: var(--wr-shadow-xs);
+  --wr-toolbar-color: var(--wr-color-on-surface);
+  --wr-toolbar-zone-divider: var(--wr-border-base);
 
   display: flex;
   align-items: center;
@@ -22,12 +26,12 @@
   min-width: 0;
   min-height: 3rem;
   padding: var(--wr-toolbar-padding-y) var(--wr-toolbar-padding-x);
-  background: var(--wr-color-surface);
+  background: var(--wr-toolbar-bg);
   border: 1px solid var(--wr-toolbar-border);
   @include theme.smooth-br(var(--wr-toolbar-radius));
-  box-shadow: var(--wr-shadow-xs);
+  box-shadow: var(--wr-toolbar-shadow);
   font-family: var(--wr-toolbar-font-family);
-  color: var(--wr-color-on-surface);
+  color: var(--wr-toolbar-color);
 
   // Opt-in (`responsive`): query the toolbar's own width so the zones stack
   // when it's too narrow for a row. Already full-width, so containment is safe.
@@ -75,12 +79,12 @@
     &::before {
       content: '';
       position: absolute;
-      inset-inline-start: -0.5rem;
+      inset-inline-start: calc(var(--wr-toolbar-gap) / -2);
       top: 50%;
       transform: translateY(-50%);
       height: 1.25rem;
       width: 1px;
-      background: var(--wr-border-base);
+      background: var(--wr-toolbar-zone-divider);
     }
   }
 }

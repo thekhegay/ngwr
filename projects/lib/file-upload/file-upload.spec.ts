@@ -1,9 +1,10 @@
-import { Component, signal } from '@angular/core';
+import { Component, LOCALE_ID, signal } from '@angular/core';
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormField, disabled, form, readonly } from '@angular/forms/signals';
 
 import { provideWrI18n, provideWrI18nStaticLoader } from 'ngwr/i18n';
 import { wrRu } from 'ngwr/i18n/ru';
+import { wrFormatBytes } from 'ngwr/pipes';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { WrFileUpload } from './file-upload';
@@ -334,15 +335,10 @@ class SizeHost {
 }
 
 /**
- * The file size, which was English three times over.
- *
- * `['B','KB','MB','GB','TB']` was a module constant with no catalog key and no
- * input, and the number went through `toFixed()`, which writes an ASCII decimal
- * point whatever `LOCALE_ID` says. So a Russian page read "Нажмите, чтобы
- * выбрать" over `3.4 KB`: the drop-zone copy proved the catalog was working, and
- * the one string beside it could not use it.
+ * The size is the text `wrBytes` prints: `Intl` in `LOCALE_ID`, with no catalog
+ * key, so a list of files and a pipe on the same page agree.
  */
-describe('WrFileUpload — the size is localizable', () => {
+describe('WrFileUpload size text', () => {
   let fixture: ReturnType<typeof TestBed.createComponent<SizeHost>>;
 
   const sized = (bytes: number): File => {
@@ -368,52 +364,42 @@ describe('WrFileUpload — the size is localizable', () => {
 
   afterEach(() => fixture.destroy());
 
-  it('keeps the shipped English units and the en-US separator', async () => {
-    // 3500 / 1024 = 3.417…, one decimal below 100 — the same rounding as before.
+  it('prints the CLDR unit and the en-US separator by default', async () => {
     await mount([], 3500);
 
-    expect(sizeText()).toBe('3.4 KB');
+    expect(sizeText()).toBe('3.4 kB');
   });
 
-  it('takes the unit and the join from the catalog', async () => {
+  it('follows LOCALE_ID for the number and the unit', async () => {
+    await mount([{ provide: LOCALE_ID, useValue: 'ru-RU' }], 3500);
+
+    expect(sizeText()).toBe(wrFormatBytes(3500, 'ru-RU'));
+    expect(sizeText()).toContain('3,4');
+  });
+
+  it('ignores a catalog, which no longer owns the size', async () => {
     await mount(
       [provideWrI18n({ defaultLocale: 'ru', availableLocales: ['ru'] }), provideWrI18nStaticLoader({ ru: wrRu })],
       3500
     );
 
-    expect(sizeText()).toBe('3.4 КБ');
+    expect(sizeText()).toBe('3.4 kB');
   });
 
-  it('lets a catalog close the gap before the unit', async () => {
-    // `{{value}} {{unit}}` is a template, not a `join(' ')` — ja-JP writes no
-    // space between a number and its unit, and there was nowhere to say so.
-    await mount(
-      [
-        provideWrI18n({ defaultLocale: 'ja', availableLocales: ['ja'] }),
-        provideWrI18nStaticLoader({ ja: { fileUpload: { size: '{{value}}{{unit}}' } } }),
-      ],
-      3500
-    );
-
-    expect(sizeText()).toBe('3.4KB');
-  });
-
-  it('walks the unit table, and stops at the largest it has', async () => {
+  it('matches wrFormatBytes across the magnitudes', async () => {
     await mount([], 0);
     expect(sizeText()).toBe('0 B');
 
     for (const [bytes, expected] of [
       [900, '900 B'],
       [1024 ** 2 * 2.5, '2.5 MB'],
-      [1024 ** 3 * 150, '150 GB'],
-      // Past TB the index is clamped, so a petabyte reads as 1,024 TB rather
-      // than falling off the end of the table — grouped, because the number now
-      // goes through `Intl.NumberFormat` and `toFixed()` never grouped anything.
-      [1024 ** 5, '1,024 TB'],
+      [1024 ** 3 * 150, '150.0 GB'],
+      [1024 ** 5, '1.0 PB'],
     ] as const) {
       fixture.componentInstance.files.set([sized(bytes)]);
       fixture.detectChanges();
       expect(sizeText(), `${bytes} bytes`).toBe(expected);
+      expect(sizeText(), `${bytes} bytes`).toBe(wrFormatBytes(bytes, 'en-US'));
     }
   });
 });

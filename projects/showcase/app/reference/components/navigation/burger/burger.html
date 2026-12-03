@@ -4,18 +4,19 @@
   [keywords]="['burger', 'hamburger', 'menu-toggle', 'wr-burger']"
   [labels]="['Component']"
 >
+  <ngwr-doc-overview><ngwr-burger-preview /></ngwr-doc-overview>
+
   <ngwr-doc-section title="Basic usage" description="Bind `[(open)]`.">
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="basicSnippet">
       <wr-burger [(open)]="open" />
       <span style="margin-inline-start: 1rem; color: var(--wr-color-on-surface-muted); font-size: 0.875rem">
         open: {{ open() }}
       </span>
     </ngwr-doc-snippet>
-    <ngwr-doc-code [code]="basicSnippet" language="angular-html" />
   </ngwr-doc-section>
 
   <ngwr-doc-section title="With a drawer" description="Bind the same signal to `<wr-burger>` and `<wr-drawer>`.">
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="drawerSnippet">
       <wr-burger [(open)]="drawerOpen" />
       <wr-drawer [(open)]="drawerOpen" position="right" width="16rem">
         <div style="display: flex; flex-direction: column; gap: 0.25rem; padding: 1.25rem 1rem">
@@ -25,18 +26,16 @@
         </div>
       </wr-drawer>
     </ngwr-doc-snippet>
-    <ngwr-doc-code [code]="drawerSnippet" language="angular-html" />
   </ngwr-doc-section>
 
   <ngwr-doc-section title="Styling" description="Set the `--wr-burger-*` custom properties.">
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet [code]="stylingSnippet">
       <wr-burger [(open)]="open" style="--wr-burger-size: 3rem; --wr-burger-color-opened: var(--wr-color-danger)" />
     </ngwr-doc-snippet>
-    <ngwr-doc-code [code]="stylingSnippet" language="angular-html" />
   </ngwr-doc-section>
 
   <ngwr-doc-section title="Disabled">
-    <ngwr-doc-snippet code="">
+    <ngwr-doc-snippet>
       <wr-burger [(open)]="disabledOpen" disabled />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
