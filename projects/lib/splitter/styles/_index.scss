@@ -1,6 +1,9 @@
 @use '../../theme/styles' as theme;
 @include theme.loaded('splitter');
 
+// Takes the strip back to its line: half of what is left over, on each side.
+$overhang: calc((var(--wr-splitter-divider-line-size) - var(--wr-splitter-divider-size)) / 2);
+
 .wr-splitter {
   --wr-splitter-font-family: var(--wr-font-family-base);
   --wr-splitter-divider-size: var(--wr-space-sm);
@@ -52,10 +55,12 @@
     }
   }
 
-  // The strip is in the flow between the panes, with the line down its middle.
+  // The strip lies over the panes and takes only its line between them, so a
+  // pane's fill ends at the line.
   &__divider {
     flex: 0 0 auto;
     position: relative;
+    z-index: 1;
 
     @include theme.resize-handle(
       $grip: '.wr-splitter__handle',
@@ -69,6 +74,8 @@
   }
 
   &--horizontal &__divider {
+    margin-inline: $overhang;
+
     @include theme.resize-handle-axis(
       inline,
       '.wr-splitter__handle',
@@ -80,6 +87,8 @@
   }
 
   &--vertical &__divider {
+    margin-block: $overhang;
+
     @include theme.resize-handle-axis(
       block,
       '.wr-splitter__handle',
@@ -88,6 +97,23 @@
       var(--wr-splitter-handle-length),
       var(--wr-splitter-handle-thickness)
     );
+  }
+
+  // At an edge the whole strip stays inside the host, which may clip.
+  &--horizontal &__divider--at-start {
+    margin-inline-start: 0;
+  }
+
+  &--horizontal &__divider--at-end {
+    margin-inline-end: 0;
+  }
+
+  &--vertical &__divider--at-start {
+    margin-block-start: 0;
+  }
+
+  &--vertical &__divider--at-end {
+    margin-block-end: 0;
   }
 
   &__handle {

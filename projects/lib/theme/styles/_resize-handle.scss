@@ -39,6 +39,8 @@
 
   #{$grip} {
     flex: 0 0 auto;
+    // Over the line, which is positioned.
+    position: relative;
     background: $grip-color;
     border-radius: $grip-radius;
     transition: background-color var(--wr-transition-base);
