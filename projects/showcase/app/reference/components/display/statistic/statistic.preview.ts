@@ -12,6 +12,7 @@ import { WrStatistic } from 'ngwr/statistic';
   `,
   styles: `
     :host {
+      align-items: flex-start;
       gap: var(--wr-space-xl);
     }
   `,

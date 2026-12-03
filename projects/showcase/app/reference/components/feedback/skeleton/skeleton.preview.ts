@@ -6,15 +6,6 @@ import { WrSkeleton } from 'ngwr/skeleton';
   selector: 'ngwr-skeleton-preview',
   host: { class: 'ngwr-preview ngwr-preview--field' },
   imports: [WrSkeleton],
-  template: `
-    <wr-skeleton />
-    <wr-skeleton />
-    <wr-skeleton />
-  `,
-  styles: `
-    :host {
-      gap: var(--wr-space-sm);
-    }
-  `,
+  template: `<wr-skeleton [lines]="3" />`,
 })
 export default class SkeletonPreview {}
