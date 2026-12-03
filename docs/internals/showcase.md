@@ -52,6 +52,9 @@ Author it with the doc-page components from
 `<ngwr-doc-section>`, `<ngwr-doc-code>` (code blocks), `<ngwr-doc-snippet>` (live
 demo), and `<ngwr-doc-api>` (API table). A component isn't done without it.
 
+A text effect's preview also takes `ngwr-preview--text`, which centres its line and
+sets one size and colour for all of them.
+
 **A demo's code goes through its snippet, never in a separate block.** The demo
 comes first and its source sits folded under it, behind "Show code":
 `<ngwr-doc-snippet [code]="snippets.basic">` for one block (add `language` when
