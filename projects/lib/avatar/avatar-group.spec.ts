@@ -202,5 +202,29 @@ describe('WrAvatarGroup', () => {
         expect(css).toMatch(/\.wr-avatar-group > \.wr-avatar\[hidden\] \{\s*display: none;/);
       }
     );
+
+    it('fills a grouped avatar with the ring colour under its own tint', { timeout: COMPILE_TIMEOUT }, () => {
+      const css = compileSass("@use 'avatar/styles';");
+      const rule = /\.wr-avatar-group > \.wr-avatar \{([^}]*)\}/.exec(css)?.[1] ?? '';
+
+      expect(rule).toContain('background-color: var(--wr-avatar-group-ring-color)');
+      expect(rule).toContain('background-image: linear-gradient(var(--wr-avatar-bg), var(--wr-avatar-bg))');
+      expect(css).toMatch(
+        /@media \(forced-colors: active\) \{\s*\.wr-avatar-group > \.wr-avatar \{\s*background-image: none;/
+      );
+    });
+
+    it('covers less of an avatar with no image, ring included', { timeout: COMPILE_TIMEOUT }, () => {
+      const css = compileSass("@use 'avatar/styles';");
+      const selector =
+        '.wr-avatar-group > .wr-avatar:not([hidden], :has(> .wr-avatar__img)):has(~ .wr-avatar:not([hidden]))';
+      const rule = css.slice(css.indexOf(selector)).replace(/\s+/g, ' ');
+
+      expect(css).toContain(selector);
+      expect(css).toContain('--wr-avatar-group-fallback-overlap: 0.1');
+      expect(rule).toContain(
+        'margin-inline-end: calc(var(--wr-avatar-size) * (var(--wr-avatar-group-overlap) - var(--wr-avatar-group-fallback-overlap)) + var(--wr-avatar-group-ring-width))'
+      );
+    });
   });
 });
