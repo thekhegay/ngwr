@@ -10,7 +10,6 @@ import { WrDrawer, WrDrawerClose, WrDrawerContent, WrDrawerFooter, WrDrawerTitle
   template: `
     <!-- The open drawer as a picture: no dialog role, no heading. -->
     <div class="ngwr-demo-open ngwr-demo-stage" inert aria-hidden="true">
-      <p class="ngwr-demo-stage__under">Page</p>
       <div class="ngwr-demo-stage__backdrop wr-drawer-backdrop"></div>
       <div class="ngwr-demo-stage__panel ngwr-demo-stage__panel--bare">
         <div class="wr-drawer__panel wr-drawer__panel--left wr-drawer__panel--closable">
