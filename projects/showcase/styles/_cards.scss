@@ -99,7 +99,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  @media (width < 22.5rem) {
+  @include bp.media-down(md) {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -136,6 +136,12 @@
     border-bottom: 1px solid var(--wr-border-base);
     border-start-start-radius: inherit;
     border-start-end-radius: inherit;
+
+    // One card per row is wide enough to show a wide preview near full size,
+    // so the box grows with it: at 8.5rem the height would be what scales it.
+    @include bp.media-down(md) {
+      block-size: 11rem;
+    }
   }
 
   &__title {
