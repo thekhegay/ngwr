@@ -29,9 +29,10 @@ component page opens with it: `<ngwr-doc-overview><ngwr-x-preview
 /></ngwr-doc-overview>` as the first child of `<ngwr-doc-page>`, imported
 statically so it prerenders. It has an inline template, real ngwr components
 and real-looking data, and its host carries `ngwr-preview` (plus `--field`,
-`--panel`, `--fill`, `--stack` or `--backdrop`, see `styles/_demo.scss`). An
-animated background takes `--backdrop` and `fill: true` in its row, and covers
-the whole card box. A preview can render twice on one page and sits inert in a
+`--panel`, `--fill`, `--stack`, `--text` or `--backdrop`, see
+`styles/_demo.scss`). A text effect takes `--text`, which centres its line and
+sets its size and colour. An animated background takes `--backdrop` and
+`fill: true` in its row, and covers the whole card box. A preview can render twice on one page and sits inert in a
 card, so: no static ids, no timers, no overlay opened on load. An overlay
 component shows its trigger. A card loads its preview from `PREVIEWS` when it
 scrolls into view and destroys it when it leaves, lays it out at the `width`

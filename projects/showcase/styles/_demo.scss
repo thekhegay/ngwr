@@ -233,6 +233,22 @@ ngwr-doc-overview {
     inline-size: 100%;
   }
 
+  // A text effect: every sample reads centred, in one size and the page ink,
+  // whatever typography variant its line carries.
+  &--text {
+    text-align: center;
+    text-wrap: balance;
+
+    > .wr-typography {
+      --wr-typography-color: var(--wr-color-on-surface);
+
+      font-size: var(--wr-text-2xl);
+      font-weight: var(--wr-font-weight-bold);
+      line-height: var(--wr-text-2xl-leading);
+      letter-spacing: normal;
+    }
+  }
+
   // The whole card box: an animated background, which fills its positioned,
   // isolated parent. Its entry in `PREVIEWS` says `fill`.
   &--backdrop {
