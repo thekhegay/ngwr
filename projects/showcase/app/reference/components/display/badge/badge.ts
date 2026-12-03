@@ -159,7 +159,7 @@ export class BuildStatus {}`,
     {
       name: '[(selected)]',
       description:
-        'Toggle state. A boolean makes the tag a toggle button with `aria-pressed`. Unset is a plain tag. Since v16.10.',
+        'Toggle state. A boolean makes the tag a toggle button with `aria-pressed`. Unset is a plain tag. Since v17.',
       type: 'boolean | undefined',
       default: 'undefined',
     },
