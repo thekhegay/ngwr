@@ -4,7 +4,7 @@ import { WrGraph, type WrGraphEdge, type WrGraphNode } from 'ngwr/graph';
 
 @Component({
   selector: 'ngwr-graph-preview',
-  host: { class: 'ngwr-preview ngwr-preview--fill' },
+  host: { class: 'ngwr-preview' },
   imports: [WrGraph],
   template: `<wr-graph ariaLabel="Writing workflow overview" [nodes]="nodes" [edges]="edges" />`,
 })
