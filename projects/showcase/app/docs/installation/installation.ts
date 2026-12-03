@@ -37,6 +37,7 @@ export default class InstallationPageComponent {
 
   protected readonly compatibility: readonly CompatRow[] = [
     { ngwr: `${QUALITY.version.split('.')[0]}.x`, ...QUALITY.requires },
+    { ngwr: '16.x', angular: '^22.3', cdk: '^22.3', node: '22.22+, 24.15+, 26' },
     { ngwr: '15.x', angular: '^22.2', cdk: '^22.2', node: '22.22+, 24.15+, 26' },
     { ngwr: '14.x', angular: '22+', cdk: '22+', node: '22.22+, 24.15+, 26' },
     { ngwr: '7.x to 13.x', angular: '22+', cdk: '22+', node: '24.16+, 26' },
