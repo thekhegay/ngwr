@@ -12,7 +12,6 @@ import WindowDemoBodyComponent from './window-demo-body';
   template: `
     <!-- An open window as a picture, in the Windows chrome: no dialog role, no live region. -->
     <div class="ngwr-demo-open ngwr-demo-stage" inert aria-hidden="true">
-      <p class="ngwr-demo-stage__under">Desktop</p>
       <div
         class="ngwr-demo-stage__float wr-window wr-window--normal wr-window--os-windows wr-window--chrome-md wr-window--active"
       >
