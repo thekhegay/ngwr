@@ -10,6 +10,8 @@
 <!-- Roving focus + arrow keys for keyboard resizing. -->
 <div
   class="wr-splitter__divider"
+  [class.wr-splitter__divider--at-start]="shownPosition() <= 0"
+  [class.wr-splitter__divider--at-end]="shownPosition() >= 100"
   role="separator"
   [attr.aria-label]="resolvedDividerLabel()"
   [attr.aria-orientation]="orientation() === 'horizontal' ? 'vertical' : 'horizontal'"

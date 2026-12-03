@@ -7,6 +7,8 @@ import { Subject } from 'rxjs';
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
+import { COMPILE_TIMEOUT, compileSass } from '../spec-sass';
+
 import { WrSplitter } from './splitter';
 
 @Component({
@@ -577,5 +579,31 @@ describe('WrSplitter collapsible pane', () => {
 
     key('ArrowRight');
     expect(host.componentInstance.split()).toBe(31);
+  });
+});
+
+describe('WrSplitter divider strip', () => {
+  it('takes only its line between the panes', { timeout: COMPILE_TIMEOUT }, () => {
+    const css = compileSass("@use 'splitter/styles';").replace(/\s+/g, ' ');
+    const overhang = 'calc((var(--wr-splitter-divider-line-size) - var(--wr-splitter-divider-size)) / 2)';
+
+    expect(css).toContain(`.wr-splitter--horizontal .wr-splitter__divider { margin-inline: ${overhang};`);
+    expect(css).toContain(`.wr-splitter--vertical .wr-splitter__divider { margin-block: ${overhang};`);
+  });
+
+  it('stays whole inside the host at either edge', () => {
+    fixture = TestBed.createComponent(Host);
+    const edges = (): string[] => [...divider().classList].filter(name => name.includes('--at-'));
+
+    fixture.detectChanges();
+    expect(edges()).toEqual([]);
+
+    fixture.componentInstance.split.set(0);
+    fixture.detectChanges();
+    expect(edges()).toEqual(['wr-splitter__divider--at-start']);
+
+    fixture.componentInstance.split.set(100);
+    fixture.detectChanges();
+    expect(edges()).toEqual(['wr-splitter__divider--at-end']);
   });
 });
