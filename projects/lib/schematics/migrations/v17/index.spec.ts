@@ -228,6 +228,30 @@ describe('ng update ngwr to v17', () => {
       expect(read('/src/app/page.html')).toBe(before.replaceAll('[status]', '[type]'));
       expect(said(logs, "a bound `type` on <wr-result> that names `'error'` in 1 file(s)")).toBe(true);
       expect(said(logs, '/src/app/page.html:1, 5')).toBe(true);
+      expect(said(logs, 'a bound `status` on <wr-result> renamed to `type` in 1 file(s)')).toBe(true);
+      expect(said(logs, '/src/app/page.html:2')).toBe(true);
+    });
+
+    it('lists a renamed binding whose value it cannot see, once', () => {
+      const files = {
+        '/src/app/order.ts': `const STATUS = { placed: 'success', failed: 'error' } as const;
+
+@Component({
+  template: \`<wr-result
+    [status]="view.status"
+  />
+  <wr-result [status]="'success'" />\`,
+})
+export class Order {}
+`,
+      };
+      const first = run(files);
+      const second = run({ '/src/app/order.ts': first.read('/src/app/order.ts') });
+
+      expect(first.read('/src/app/order.ts')).toBe(files['/src/app/order.ts'].replaceAll('[status]', '[type]'));
+      expect(said(first.logs, 'a bound `status` on <wr-result> renamed to `type` in 1 file(s)')).toBe(true);
+      expect(said(first.logs, '/src/app/order.ts:5')).toBe(true);
+      expect(said(second.logs, 'a bound `status`')).toBe(false);
     });
 
     it('rewrites an inline template, the type and the class in a component file', () => {

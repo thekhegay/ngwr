@@ -37,7 +37,11 @@ import type { Rule, SchematicContext, Tree } from '@angular-devkit/schematics';
  *   the app's own rules alone; set on the successor it would restyle every
  *   muted text or every intent ink in the library;
  * - a bound `type` on `<wr-result>` whose expression holds `'error'`. An
- *   expression is the app's to edit, and the template type check names it too.
+ *   expression is the app's to edit, and the template type check names it too;
+ * - a bound `status` on `<wr-result>` it renames whose expression is neither a
+ *   string nor names `'error'`: the value may be `'error'` in a field, an
+ *   object or a type the template reads, out of reach of a template rule. Only
+ *   the run that renames it reports it.
  *
  * The declaring positions are `migration-v15`'s, and the rename and the report
  * share them, so a name the rename skips is always listed.
@@ -124,6 +128,12 @@ const BOUND_ERROR = new RegExp(
   'g'
 );
 
+/** A bound `status` on `<wr-result>`, its expression in group 2 or 3. */
+const BOUND_STATUS = new RegExp(String.raw`${RESULT_TAG}${IN_TAG}\s(\[status\]\s*=\s*(?:"([^"]*)"|'([^']*)'))`, 'g');
+
+/** An expression whose value is in sight: one string, or one that names `'error'` ({@link BOUND_ERROR}). */
+const VALUE_IN_SIGHT = /^\s*(["'])[^"']*\1\s*$|(["'])error\2/;
+
 const FAMILY = {
   tokens:
     'the colour tokens, from --wr-color-white to --wr-color-surface, from --wr-color-text-muted and ' +
@@ -155,6 +165,7 @@ function ngUpdateV17(): Rule {
   return (tree: Tree, context: SchematicContext) => {
     const declared: Hit[] = [];
     const bound: Hit[] = [];
+    const renamed: Hit[] = [];
     const families = new Set<string>();
     let rewritten = 0;
 
@@ -183,8 +194,9 @@ function ngUpdateV17(): Rule {
         rewritten += 1;
       }
 
-      const record = (into: Hit[], offsets: readonly number[]): void => {
-        if (offsets.length > 0) into.push({ path, lines: linesOf(after, offsets) });
+      // No rule adds or drops a line, so an offset in `before` lands on the same line as in `after`.
+      const record = (into: Hit[], offsets: readonly number[], text = after): void => {
+        if (offsets.length > 0) into.push({ path, lines: linesOf(text, offsets) });
       };
       record(
         declared,
@@ -194,6 +206,13 @@ function ngUpdateV17(): Rule {
         record(
           bound,
           [...after.matchAll(BOUND_ERROR)].map(match => match.index + match[0].length - match[1].length)
+        );
+        record(
+          renamed,
+          [...before.matchAll(BOUND_STATUS)]
+            .filter(match => !VALUE_IN_SIGHT.test(match[2] ?? match[3]))
+            .map(match => match.index + match[0].length - match[1].length),
+          before
         );
       }
     });
@@ -225,6 +244,12 @@ function ngUpdateV17(): Rule {
       'The value is `\'danger\'` now. A static `status="error"` was rewritten; an expression is yours to edit, and ' +
         'the template type check stops the build on it.',
       bound
+    );
+    warn(
+      'a bound `status` on <wr-result> renamed to `type`',
+      "Its expression was left as it is. Where the value can still be `'error'`, in a field, an object or a type " +
+        "the template reads, make it `'danger'`: the template type check stops the build on it.",
+      renamed
     );
 
     if (rewritten === 0 && reported === 0) {
