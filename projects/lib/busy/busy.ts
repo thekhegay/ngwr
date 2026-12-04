@@ -24,9 +24,8 @@ import {
 } from '@angular/core';
 
 import { useI18nText } from 'ngwr/i18n';
+import { WrSpinner } from 'ngwr/spinner';
 import { wrCheckStyles } from 'ngwr/utils';
-
-import { WrSpinner } from './spinner';
 
 /**
  * Busy overlay for a container: a veil with a spinner over the host while the
@@ -47,7 +46,7 @@ import { WrSpinner } from './spinner';
  * <form [wrBusy]="saving()">…</form>
  * ```
  *
- * @see https://ngwr.dev/reference/components/spinner
+ * @see https://ngwr.dev/reference/directives/busy
  */
 @Directive({
   selector: '[wrBusy]',
@@ -86,7 +85,7 @@ export class WrBusy {
   private inlinePosition: readonly [string, string] | null = null;
 
   constructor() {
-    if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('spinner');
+    if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('busy');
 
     afterRenderEffect(() => {
       const busy = this.wrBusy();

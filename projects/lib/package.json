@@ -234,6 +234,10 @@
     "./burger/testing": {
       "default": "./burger/testing/public-api.ts"
     },
+    "./busy": {
+      "sass": "./busy/styles/_index.scss",
+      "default": "./busy/public-api.ts"
+    },
     "./button": {
       "sass": "./button/styles/_index.scss",
       "default": "./button/public-api.ts"

@@ -267,6 +267,7 @@ export const ROUTES = {
       affix: { path: 'affix', title: 'wrAffix' },
       autofocus: { path: 'autofocus', title: 'wrAutofocus' },
       autosize: { path: 'autosize', title: 'wrAutosize' },
+      busy: { path: 'busy', title: 'wrBusy' },
       clickOutside: { path: 'click-outside', title: 'wrClickOutside' },
       copyToClipboard: {
         path: 'copy-to-clipboard',

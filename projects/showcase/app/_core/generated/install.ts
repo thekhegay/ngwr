@@ -387,7 +387,7 @@ export const INSTALL = {
       { path: "ngwr/speed-dial", symbols: ["WrSpeedDial"], declarables: ["WrSpeedDial"], styled: true },
   ],
   "reference/components/spinner": [
-      { path: "ngwr/spinner", symbols: ["WrBusy", "WrSpinner"], declarables: ["WrBusy", "WrSpinner"], styled: true },
+      { path: "ngwr/spinner", symbols: ["WrSpinner"], declarables: ["WrSpinner"], styled: true },
   ],
   "reference/components/splitter": [
       { path: "ngwr/splitter", symbols: ["WrSplitter"], declarables: ["WrSplitter"], styled: true },
@@ -442,6 +442,9 @@ export const INSTALL = {
   "reference/directives/autosize": [
       { path: "ngwr/directives", symbols: ["WrAutosize"], declarables: ["WrAutosize"], styled: false },
       { path: "ngwr/input", symbols: ["WrInput"], declarables: ["WrInput"], styled: true },
+  ],
+  "reference/directives/busy": [
+      { path: "ngwr/busy", symbols: ["WrBusy"], declarables: ["WrBusy"], styled: true },
   ],
   "reference/directives/click-outside": [
       { path: "ngwr/directives", symbols: ["WrClickOutside"], declarables: ["WrClickOutside"], styled: false },
