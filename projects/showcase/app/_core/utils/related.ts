@@ -728,6 +728,11 @@ export const RELATED: Readonly<Record<string, readonly string[]>> = {
     'reference/components/input',
     'reference/components/mention',
   ],
+  'reference/directives/busy': [
+    'reference/components/spinner',
+    'reference/components/load-state',
+    'reference/components/skeleton',
+  ],
   'reference/directives/click-outside': [
     'reference/components/popover',
     'reference/components/dropdown',

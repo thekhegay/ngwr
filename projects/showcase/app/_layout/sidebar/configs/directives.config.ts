@@ -8,6 +8,7 @@ export const DIRECTIVES_GROUP: SidebarGroup = {
     wrLink(ROUTES.reference, ROUTES.reference.directives, ROUTES.reference.directives.affix),
     wrLink(ROUTES.reference, ROUTES.reference.directives, ROUTES.reference.directives.autofocus),
     wrLink(ROUTES.reference, ROUTES.reference.directives, ROUTES.reference.directives.autosize),
+    wrLink(ROUTES.reference, ROUTES.reference.directives, ROUTES.reference.directives.busy),
     wrLink(ROUTES.reference, ROUTES.reference.directives, ROUTES.reference.directives.clickOutside),
     wrLink(ROUTES.reference, ROUTES.reference.directives, ROUTES.reference.directives.copyToClipboard),
     wrLink(ROUTES.reference, ROUTES.reference.directives, ROUTES.reference.directives.fitText),

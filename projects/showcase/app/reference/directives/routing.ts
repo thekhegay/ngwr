@@ -11,6 +11,7 @@ export default [
   { path: directives.affix.path, loadComponent: () => import('./affix/affix') },
   { path: directives.autofocus.path, loadComponent: () => import('./autofocus/autofocus') },
   { path: directives.autosize.path, loadComponent: () => import('./autosize/autosize') },
+  { path: directives.busy.path, loadComponent: () => import('./busy/busy') },
   { path: directives.clickOutside.path, loadComponent: () => import('./click-outside/click-outside') },
   { path: directives.copyToClipboard.path, loadComponent: () => import('./copy-to-clipboard/copy-to-clipboard') },
   { path: directives.fitText.path, loadComponent: () => import('./fit-text/fit-text') },
