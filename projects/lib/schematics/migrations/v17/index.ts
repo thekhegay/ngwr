@@ -128,8 +128,14 @@ const BOUND_ERROR = new RegExp(
   'g'
 );
 
-/** A bound `status` on `<wr-result>`, its expression in group 2 or 3. */
-const BOUND_STATUS = new RegExp(String.raw`${RESULT_TAG}${IN_TAG}\s(\[status\]\s*=\s*(?:"([^"]*)"|'([^']*)'))`, 'g');
+/**
+ * A bound `status` on `<wr-result>`, its expression in group 4 when quoted, escaped quotes of an inline
+ * template included, and in group 5 when not.
+ */
+const BOUND_STATUS = new RegExp(
+  String.raw`${RESULT_TAG}${IN_TAG}\s(\[status\]\s*=\s*(?:(\\?)(["'])((?:(?!\2\3)[\s\S])*)\2\3|([^\s"'>/]+)))`,
+  'g'
+);
 
 /** An expression whose value is in sight: one string, or one that names `'error'` ({@link BOUND_ERROR}). */
 const VALUE_IN_SIGHT = /^\s*(["'])[^"']*\1\s*$|(["'])error\2/;
@@ -210,7 +216,7 @@ function ngUpdateV17(): Rule {
         record(
           renamed,
           [...before.matchAll(BOUND_STATUS)]
-            .filter(match => !VALUE_IN_SIGHT.test(match[2] ?? match[3]))
+            .filter(match => !VALUE_IN_SIGHT.test((match[4] ?? match[5]).replaceAll(/\\(["'])/g, '$1')))
             .map(match => match.index + match[0].length - match[1].length),
           before
         );

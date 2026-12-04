@@ -254,6 +254,20 @@ export class Order {}
       expect(said(second.logs, 'a bound `status`')).toBe(false);
     });
 
+    it('lists a renamed binding in an escaped inline template and an unquoted one', () => {
+      const { logs } = run({
+        '/src/app/a.ts': `export const A = { template: "<wr-result [status]=\\"view.status\\" />" };
+export const B = { template: '<wr-result [status]="\\'success\\'" />' };
+`,
+        '/src/app/b.html': '<wr-result [status]=view.status />\n',
+      });
+
+      expect(said(logs, 'a bound `status` on <wr-result> renamed to `type` in 2 file(s)')).toBe(true);
+      expect(said(logs, '/src/app/a.ts:1')).toBe(true);
+      expect(said(logs, '/src/app/a.ts:1, 2')).toBe(false);
+      expect(said(logs, '/src/app/b.html:1')).toBe(true);
+    });
+
     it('rewrites an inline template, the type and the class in a component file', () => {
       const after = rewrite(
         `import { Component } from '@angular/core';
