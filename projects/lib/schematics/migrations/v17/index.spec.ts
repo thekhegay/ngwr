@@ -272,11 +272,12 @@ export const B = { template: '<wr-result [status]="\\'success\\'" />' };
       const { logs } = run({
         '/src/app/a.ts': `export const A = { template: '<wr-result [status]="\\'error\\'" />' };
 export const B = { template: "<wr-result [status]=\\"ok ? 'success' : 'error'\\" />" };
+export const C = { template: "<wr-result [status]='\\"error\\"' />" };
 `,
       });
 
       expect(said(logs, "a bound `type` on <wr-result> that names `'error'` in 1 file(s)")).toBe(true);
-      expect(said(logs, '/src/app/a.ts:1, 2')).toBe(true);
+      expect(said(logs, '/src/app/a.ts:1, 2, 3')).toBe(true);
       expect(said(logs, 'a bound `status`')).toBe(false);
     });
 

@@ -124,7 +124,7 @@ const RESULT_TYPE: Transform = { pattern: /\bWrResultStatus\b/g, replacement: 'W
 
 /** A bound `type` on `<wr-result>` whose expression still names the old value, escaped quotes included. */
 const BOUND_ERROR = new RegExp(
-  String.raw`${RESULT_TAG}${IN_TAG}\s(\[type\]\s*=\s*(?:\\?"[^"]*\\?'error\\?'[^"]*\\?"|'[^']*"error"[^']*'))`,
+  String.raw`${RESULT_TAG}${IN_TAG}\s(\[type\]\s*=\s*(?:\\?"[^"]*\\?'error\\?'[^"]*\\?"|\\?'[^']*\\?"error\\?"[^']*\\?'))`,
   'g'
 );
 
