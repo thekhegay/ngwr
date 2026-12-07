@@ -7,6 +7,7 @@ import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 
 import { WR_ANCHORED_FALLBACKS, WR_ANCHORED_POSITIONS } from 'ngwr/overlay';
+import { wrNoteFocusReturn, wrRestoreFocus } from 'ngwr/utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { WrDropdown } from './dropdown';
@@ -49,6 +50,22 @@ class Host {
 })
 class SelfClosingHost {
   closes = 0;
+}
+
+/** A handler that takes its own row out of the document before it returns. */
+@Component({
+  imports: [WrDropdown, WrDropdownMenu, WrDropdownItem],
+  template: `
+    <button type="button" [wrDropdown]="menu">Actions</button>
+    <wr-dropdown-menu #menu>
+      <wr-dropdown-item (click)="drop($event)">Dismiss</wr-dropdown-item>
+    </wr-dropdown-menu>
+  `,
+})
+class RowRemovingHost {
+  drop(event: Event): void {
+    (event.currentTarget as HTMLElement).remove();
+  }
 }
 
 /** The opt-in: the first item takes focus on open. */
@@ -277,6 +294,63 @@ describe('WrDropdown', () => {
 
     expect(menu()).toBeNull();
     expect(document.activeElement).toBe(elsewhere);
+    elsewhere.remove();
+  });
+
+  it('closes when the handler removed the row it was called on', async () => {
+    fixture.destroy();
+    const own = TestBed.createComponent(RowRemovingHost);
+    own.detectChanges();
+    (own.nativeElement as HTMLElement).querySelector('button')!.click();
+    own.detectChanges();
+
+    items()[0].click();
+    expect(items()).toHaveLength(0);
+    await Promise.resolve();
+    own.detectChanges();
+
+    expect(menu()).toBeNull();
+    own.destroy();
+  });
+
+  /** What a dialog does on close: hand focus to an element that has since gone. */
+  const restoreToGone = (): void => wrRestoreFocus(document.createElement('button'));
+
+  it('stands the trigger in for the gone item when an item closed the menu', async () => {
+    const before = document.body.appendChild(document.createElement('button'));
+    const elsewhere = document.body.appendChild(document.createElement('input'));
+    wrNoteFocusReturn(before);
+    click(trigger());
+    elsewhere.focus();
+
+    click(items()[0]);
+    await settle();
+    restoreToGone();
+
+    expect(document.activeElement).toBe(trigger());
+    before.remove();
+    elsewhere.remove();
+  });
+
+  it('leaves a pending focus return alone on any other close', () => {
+    const before = document.body.appendChild(document.createElement('button'));
+    const elsewhere = document.body.appendChild(document.createElement('input'));
+    wrNoteFocusReturn(before);
+
+    click(trigger());
+    elsewhere.focus();
+    document.body.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    fixture.detectChanges();
+    expect(menu()).toBeNull();
+
+    click(trigger());
+    elsewhere.focus();
+    key(elsewhere, 'Escape');
+    expect(menu()).toBeNull();
+
+    restoreToGone();
+    expect(document.activeElement).toBe(before);
+    before.remove();
     elsewhere.remove();
   });
 
