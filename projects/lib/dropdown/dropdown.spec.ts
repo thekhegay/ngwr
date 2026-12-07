@@ -249,9 +249,9 @@ describe('WrDropdown', () => {
     }
   });
 
-  /** An item closes the menu a microtask behind its click, so the consumer's handler runs first. */
+  /** An item closes the menu a task behind its click, so the consumer's handler runs first. */
   const settle = async (): Promise<void> => {
-    await Promise.resolve();
+    await new Promise<void>(resolve => setTimeout(resolve));
     fixture.detectChanges();
   };
 
@@ -306,10 +306,55 @@ describe('WrDropdown', () => {
 
     items()[0].click();
     expect(items()).toHaveLength(0);
-    await Promise.resolve();
+    await new Promise<void>(resolve => setTimeout(resolve));
     own.detectChanges();
 
     expect(menu()).toBeNull();
+    own.destroy();
+  });
+
+  it('stays open through a microtask checkpoint before the item handler, closed a task later', async () => {
+    click(trigger());
+    const item = items()[0];
+    let openAtHandler: string | null = null;
+    // A real click runs microtasks between listeners: stop after the pane's
+    // capture listener, let them run, then read what the item's handler would see.
+    item.closest('.wr-dropdown-overlay')!.addEventListener(
+      'click',
+      event => {
+        event.stopPropagation();
+        void Promise.resolve().then(() => {
+          fixture.detectChanges();
+          openAtHandler = trigger().getAttribute('aria-expanded');
+        });
+      },
+      true
+    );
+    item.click();
+    await Promise.resolve();
+    await Promise.resolve();
+
+    expect(openAtHandler).toBe('true');
+    await settle();
+    expect(trigger().getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('hands focus to the trigger when the handler removed the focused row', async () => {
+    const own = TestBed.createComponent(RowRemovingHost);
+    own.detectChanges();
+    const button = (own.nativeElement as HTMLElement).querySelector('button')!;
+    button.click();
+    own.detectChanges();
+
+    const row = items()[0];
+    row.focus();
+    row.click();
+    expect(document.activeElement).toBe(document.body);
+    await new Promise<void>(resolve => setTimeout(resolve));
+    own.detectChanges();
+
+    expect(menu()).toBeNull();
+    expect(document.activeElement).toBe(button);
     own.destroy();
   });
 
@@ -1836,7 +1881,7 @@ describe('WrDropdownItem checked state', () => {
 
   it('closes the menu like any item, and shows the new state when it reopens', async () => {
     items()[1].click();
-    await Promise.resolve();
+    await new Promise<void>(resolve => setTimeout(resolve));
     fixture.detectChanges();
     expect(document.querySelector('.wr-dropdown-menu')).toBeNull();
     expect(fixture.componentInstance.grid()).toBe(true);

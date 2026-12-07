@@ -230,6 +230,7 @@ export class WrDropdown {
 
   /** Whether an item's activation asked for the close under way. */
   private closedByItem = false;
+  private choiceHadFocus = false;
 
   /** The open root menu's type-ahead, for a letter typed on the trigger. */
   private typeInMenu: ((event: KeyboardEvent) => void) | null = null;
@@ -412,9 +413,10 @@ export class WrDropdown {
       parent: null,
       child: null,
       close: () => this.close(),
-      chosen: () => {
+      chosen: focusWasInside => {
         if (this.level !== level) return;
         this.closedByItem = true;
+        this.choiceHadFocus = focusWasInside;
         this.close();
       },
       pointerLeft: related => this.onMenusLeave(related),
@@ -470,6 +472,8 @@ export class WrDropdown {
     if (!this.overlayRef) return;
     const byItem = this.closedByItem;
     this.closedByItem = false;
+    const choiceHadFocus = this.choiceHadFocus;
+    this.choiceHadFocus = false;
     if (this.trigger() === 'hover') {
       this.overlayRef.overlayElement.removeEventListener('mouseleave', this.onOverlayMouseLeave);
     }
@@ -479,7 +483,10 @@ export class WrDropdown {
     // from wherever the user has since moved.
     // Submenus count, and are read before they close: each hands focus to its
     // own item on the way out.
-    const focusWasInside = this.inMenus(document.activeElement);
+    // An item's handler may have removed the focused row, which drops focus to
+    // `<body>` before this runs: that counts as inside, anywhere else it does not.
+    const active = document.activeElement;
+    const focusWasInside = this.inMenus(active) || (byItem && choiceHadFocus && (!active || active === document.body));
     if (this.level) {
       this.level.child?.close();
       wrDropdownReleaseLevel(this.level);
