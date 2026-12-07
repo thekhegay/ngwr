@@ -14,7 +14,7 @@
     [class.wr-segmented__option--selected]="isSelected(option)"
     [disabled]="disabled() || !!option.disabled"
     [attr.aria-pressed]="isSelected(option)"
-    [attr.aria-label]="option.label ? null : (option.ariaLabel ?? option.value)"
+    [attr.aria-label]="option.ariaLabel ?? (option.label ? null : option.value)"
     (click)="select(option)"
   >
     @if (option.icon) {
