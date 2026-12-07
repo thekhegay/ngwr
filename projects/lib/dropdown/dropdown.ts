@@ -228,6 +228,9 @@ export class WrDropdown {
   /** The root menu's link to the submenus open below it. */
   private level: WrDropdownLevel | null = null;
 
+  /** Whether an item's activation asked for the close under way. */
+  private closedByItem = false;
+
   /** The open root menu's type-ahead, for a letter typed on the trigger. */
   private typeInMenu: ((event: KeyboardEvent) => void) | null = null;
 
@@ -404,13 +407,19 @@ export class WrDropdown {
     const portal = new TemplatePortal(this.menu().contentTpl(), this.vcr);
     this.overlayRef.attach(portal);
 
-    this.level = {
+    const level: WrDropdownLevel = {
       pane,
       parent: null,
       child: null,
       close: () => this.close(),
+      chosen: () => {
+        if (this.level !== level) return;
+        this.closedByItem = true;
+        this.close();
+      },
       pointerLeft: related => this.onMenusLeave(related),
     };
+    this.level = level;
     this.typeInMenu = wrDropdownRegisterLevel(this.level, () => this.liveLocale?.());
 
     // Opening moves no focus unless `wrDropdownAutoFocus` asks: the trigger keeps it, and
@@ -459,6 +468,8 @@ export class WrDropdown {
    */
   private closeOverlay(notify = true): void {
     if (!this.overlayRef) return;
+    const byItem = this.closedByItem;
+    this.closedByItem = false;
     if (this.trigger() === 'hover') {
       this.overlayRef.overlayElement.removeEventListener('mouseleave', this.onOverlayMouseLeave);
     }
@@ -480,8 +491,9 @@ export class WrDropdown {
     if (notify) {
       if (focusWasInside) wrRestoreFocus(this.host.nativeElement, this.focusMonitor);
       // A dialog opened from an item has the focus by now, and gives it back to
-      // that item, which is gone: the trigger stands in for it.
-      else wrNoteFocusReturn(this.host.nativeElement);
+      // that item, which is gone: the trigger stands in for it. Only on an
+      // item's close: any other one would overwrite a return it does not own.
+      else if (byItem) wrNoteFocusReturn(this.host.nativeElement);
       this.closed.emit();
     }
   }
