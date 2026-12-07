@@ -834,6 +834,18 @@ describe('WrThreadLines', () => {
     expect(pending()).toBe(1);
   });
 
+  it('draws the still ribbon when a zero-speed host enters view, with no frame queued', async () => {
+    const fixture = await render();
+    fixture.componentInstance.speed.set(0);
+    layout(800, 300);
+    expect(gl.uniforms['uWave']).toBeUndefined();
+
+    inView();
+
+    expect(gl.uniforms['uWave']).toBeDefined();
+    expect(pending()).toBe(0);
+  });
+
   it('mirrors the ribbon under RTL', async () => {
     const dir = { valueSignal: signal<'ltr' | 'rtl'>('ltr'), value: 'ltr' };
     const fixture = await render([platform(stub()), { provide: Directionality, useValue: dir }]);

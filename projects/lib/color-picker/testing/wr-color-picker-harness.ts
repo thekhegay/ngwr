@@ -225,7 +225,7 @@ export class WrColorPickerHarness extends ComponentHarness {
     if (tab === 'hex') {
       throw new Error(
         'WrColorPickerHarness.getAlphaPercent(): the HEX tab has no alpha field — the alpha is the last two ' +
-          "digits of getHex() below full opacity (a fully opaque colour prints 6 digits). Call setTab('rgb') or setTab('hsl') to read it as a percent."
+          "digits of getHex() once the field has synced below full opacity (a fully opaque colour has 6 digits). Call setTab('rgb') or setTab('hsl') to read it as a percent."
       );
     }
     if (!(await this.hasAlpha())) return null;
@@ -239,7 +239,7 @@ export class WrColorPickerHarness extends ComponentHarness {
     if (tab === 'hex') {
       throw new Error(
         "WrColorPickerHarness.setAlphaPercent(): the HEX tab has no alpha field. Call setTab('rgb') first, " +
-          'or write an 8-digit hex through setHex() (6 digits is full opacity).'
+          'or write an 8-digit hex through setHex() on a picker with alpha enabled (6 digits is full opacity).'
       );
     }
     await this.writeChannel(tab, 'A%', value);

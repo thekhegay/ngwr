@@ -210,6 +210,7 @@ export class WrThreadLines {
       this.platform.prefersReducedMotion();
       this.mirrored();
       this.speed();
+      this.parting();
       untracked(() => this.sync());
     });
     effect(() => {
@@ -252,11 +253,13 @@ export class WrThreadLines {
       this.viewObserver = new IntersectionObserver(entries => {
         this.inView = entries[entries.length - 1]?.isIntersecting ?? false;
         this.sync();
+        if (!this.running && !this.platform.prefersReducedMotion()) this.still();
       });
       this.viewObserver.observe(host);
     } else {
       this.inView = true;
       this.sync();
+      if (!this.running && !this.platform.prefersReducedMotion()) this.still();
     }
 
     const canvas = this.canvasRef().nativeElement;

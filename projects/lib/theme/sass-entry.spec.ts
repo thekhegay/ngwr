@@ -351,6 +351,13 @@ describe('rebrand()', { timeout: COMPILE_TIMEOUT }, () => {
     expect(set.get('--wr-focus-field-halo')).toBe('color-mix(in srgb, var(--wr-focus-ring-color) 15%, transparent)');
   });
 
+  it('leaves the focus ring alone when the rebrand does not touch primary', () => {
+    const set = tokens('(success: #008800)');
+
+    expect(set.has('--wr-focus-ring-color')).toBe(false);
+    expect(set.has('--wr-focus-field-halo')).toBe(false);
+  });
+
   /**
    * `derived()` re-declares every `-ink` at its default share, and on `:root`
    * it lands after the theme's `@media (prefers-contrast: more)` block at the

@@ -170,6 +170,7 @@ export class WrRotateReveal {
         );
         this.observer.observe(this.host.nativeElement);
         this.listen();
+        this.hovered.set(this.host.nativeElement.parentElement?.matches(':focus-within') ?? false);
         this.ready.set(true);
       });
     });
@@ -185,6 +186,7 @@ export class WrRotateReveal {
         !this.platform.prefersReducedMotion() &&
         !this.hovered() &&
         !this.done() &&
+        this.words().length >= 2 &&
         this.outgoing() === null;
       untracked(() => (on ? this.arm() : this.clear()));
     });
@@ -290,7 +292,9 @@ export class WrRotateReveal {
   /** The next word takes the slot: the one on show starts leaving. The first word coming back ends the pass. */
   private swap(): void {
     const from = this.index();
-    const to = (from + 1) % this.words().length;
+    const length = this.words().length;
+    if (length < 2) return;
+    const to = (from + 1) % length;
     if (this.widths() === null) this.measure();
     this.outgoing.set(from);
     this.index.set(to);
