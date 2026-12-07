@@ -207,7 +207,7 @@ export class WrEventCalendar {
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
       let timer: ReturnType<typeof setTimeout>;
-      const arm = () => {
+      const arm = (): void => {
         const now = this.adapter.today();
         const next = this.adapter.addDays(
           this.adapter.createDate(this.adapter.getYear(now), this.adapter.getMonth(now), this.adapter.getDate(now)),
