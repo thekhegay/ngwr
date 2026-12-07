@@ -43,9 +43,8 @@ function listenForTypeahead(pane: HTMLElement, locale?: () => string | undefined
  * On the pane and in the capture phase, so the level is known before the
  * consumer's own `(click)` runs: a handler that removes the row it was called
  * on leaves nothing to find the menu by. Whether focus was in the menus is read
- * then too, for the same reason. The close itself waits a task: a browser runs
- * microtasks between the listeners of one real click, so a microtask would
- * close the menu before the handler. A disabled item and an item
+ * then too, for the same reason. The root defers the close itself, so that
+ * handler still runs against an open menu. A disabled item and an item
  * that opens a menu of its own close nothing. The listener goes with the pane.
  */
 function listenForChoice(level: WrDropdownLevel): void {
@@ -59,7 +58,7 @@ function listenForChoice(level: WrDropdownLevel): void {
       let root = level;
       while (root.parent) root = root.parent;
       const focusWasInside = wrDropdownLevelOf(root, document.activeElement) !== null;
-      setTimeout(() => root.chosen?.(focusWasInside));
+      root.chosen?.(focusWasInside);
     },
     true
   );

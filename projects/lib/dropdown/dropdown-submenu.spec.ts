@@ -93,6 +93,11 @@ describe('WrDropdownSubmenu', () => {
     vi.advanceTimersByTime(ms);
     fixture.detectChanges();
   };
+  /** The close after a choice waits a task, then resumes in a microtask. */
+  const settleChoice = async (): Promise<void> => {
+    await vi.advanceTimersByTimeAsync(0);
+    fixture.detectChanges();
+  };
 
   /** Open the root from the keyboard and walk in, so focus is on its first item. */
   const openRoot = async (): Promise<void> => {
@@ -364,7 +369,7 @@ describe('WrDropdownSubmenu', () => {
     item('A4').focus();
 
     click(item('A4'));
-    wait(0);
+    await settleChoice();
 
     expect(fixture.componentInstance.picked).toEqual(['a4']);
     expect(panes()).toHaveLength(0);
@@ -376,7 +381,7 @@ describe('WrDropdownSubmenu', () => {
     await openRoot();
     click(item('Export'));
     key(item('PDF'), 'Enter');
-    wait(0);
+    await settleChoice();
 
     expect(panes()).toHaveLength(3);
     expect(fixture.componentInstance.events).toEqual(['opened']);
@@ -388,7 +393,7 @@ describe('WrDropdownSubmenu', () => {
     key(item('Export'), 'ArrowRight');
 
     key(item('CSV'), 'Enter');
-    wait(0);
+    await settleChoice();
 
     expect(fixture.componentInstance.picked).toEqual(['csv']);
     expect(panes()).toHaveLength(0);
