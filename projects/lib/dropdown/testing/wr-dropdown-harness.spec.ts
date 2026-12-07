@@ -184,15 +184,13 @@ describe('WrDropdownHarness', () => {
     expect(await Promise.all(disabled.map(item => item.getText()))).toEqual(['Delete']);
   });
 
-  it('clicks an item by its label and leaves the menu open', async () => {
+  it('clicks an item by its label, which closes the menu', async () => {
     const dropdown = await loader.getHarness(WrDropdownHarness);
 
     await dropdown.clickItem({ text: 'Rename' });
 
     expect(fixture.componentInstance.picked).toEqual(['rename']);
-    // Picking does not close the menu: there is no close-on-select anywhere in the
-    // item or the menu, so a consumer who wants one calls close() themselves.
-    expect(await dropdown.isOpen()).toBe(true);
+    expect(await dropdown.isOpen()).toBe(false);
   });
 
   it('refuses to click a disabled item, either way in', async () => {
@@ -480,7 +478,7 @@ describe('WrDropdownHarness — submenus', () => {
     expect(await exportAs.isOpen()).toBe(true);
   });
 
-  it('closes every submenu on a leaf click and leaves the root menu open', async () => {
+  it('closes every submenu and the root menu on a leaf click', async () => {
     const file = await loader.getHarness(WrDropdownHarness);
     const exportAs = await file.openSubmenu('Export');
     const pdf = await exportAs.openSubmenu('PDF');
@@ -488,8 +486,7 @@ describe('WrDropdownHarness — submenus', () => {
     await pdf.clickItem({ text: 'A4' });
 
     expect(fixture.componentInstance.picked).toEqual(['a4']);
-    expect(await exportAs.isOpen()).toBe(false);
-    expect(await file.isOpen()).toBe(true);
+    expect(await file.isOpen()).toBe(false);
   });
 
   it('opens from the keyboard and closes one level with Escape', async () => {

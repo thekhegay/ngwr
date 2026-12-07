@@ -36,6 +36,20 @@ class Host {
   readonly picked: string[] = [];
 }
 
+/** A handler that closes the menu itself, as every consumer did before items closed it. */
+@Component({
+  imports: [WrDropdown, WrDropdownMenu, WrDropdownItem],
+  template: `
+    <button type="button" #d="wrDropdown" [wrDropdown]="menu" (closed)="closes = closes + 1">Actions</button>
+    <wr-dropdown-menu #menu>
+      <wr-dropdown-item (click)="d.close()">Copy</wr-dropdown-item>
+    </wr-dropdown-menu>
+  `,
+})
+class SelfClosingHost {
+  closes = 0;
+}
+
 /** The opt-in: the first item takes focus on open. */
 @Component({
   imports: [WrDropdown, WrDropdownMenu, WrDropdownItem],
@@ -217,17 +231,78 @@ describe('WrDropdown', () => {
     }
   });
 
-  it('activates an item from the keyboard as well as the pointer', () => {
+  /** An item closes the menu a microtask behind its click, so the consumer's handler runs first. */
+  const settle = async (): Promise<void> => {
+    await Promise.resolve();
+    fixture.detectChanges();
+  };
+
+  it('closes the menu when an item is clicked, once its handler has run', async () => {
     click(trigger());
+    items()[0].focus();
+
     click(items()[0]);
     expect(fixture.componentInstance.picked).toEqual(['copy']);
-
-    // Picking does NOT close the menu — there is no close-on-select anywhere in the
-    // item or the menu, so a consumer who wants one calls `close()` themselves.
     expect(menu()).not.toBeNull();
 
-    key(items()[2], 'Enter');
-    expect(fixture.componentInstance.picked).toEqual(['copy', 'rename']);
+    await settle();
+    expect(menu()).toBeNull();
+    expect(trigger().getAttribute('aria-expanded')).toBe('false');
+    expect(document.activeElement).toBe(trigger());
+  });
+
+  it('closes the menu on Enter and on Space the same way', async () => {
+    for (const name of ['Enter', ' ']) {
+      click(trigger());
+      items()[2].focus();
+
+      const event = key(items()[2], name);
+      expect(event.defaultPrevented).toBe(true);
+      await settle();
+
+      expect(menu()).toBeNull();
+      expect(document.activeElement).toBe(trigger());
+    }
+    expect(fixture.componentInstance.picked).toEqual(['rename', 'rename']);
+  });
+
+  it('leaves focus alone when it was not in the menu', async () => {
+    const elsewhere = document.body.appendChild(document.createElement('input'));
+    click(trigger());
+    elsewhere.focus();
+
+    click(items()[0]);
+    await settle();
+
+    expect(menu()).toBeNull();
+    expect(document.activeElement).toBe(elsewhere);
+    elsewhere.remove();
+  });
+
+  it('stays open when a disabled item is clicked', async () => {
+    click(trigger());
+    // jsdom loads no stylesheet, so the click a browser stops with
+    // `pointer-events: none` lands here: the item's own guard is what is held.
+    click(items()[1]);
+    await settle();
+
+    expect(menu()).not.toBeNull();
+  });
+
+  it('takes a close() of the handler itself, and reports one close', async () => {
+    fixture.destroy();
+    const own = TestBed.createComponent(SelfClosingHost);
+    own.detectChanges();
+    (own.nativeElement as HTMLElement).querySelector('button')!.click();
+    own.detectChanges();
+
+    items()[0].click();
+    await Promise.resolve();
+    own.detectChanges();
+
+    expect(menu()).toBeNull();
+    expect(own.componentInstance.closes).toBe(1);
+    own.destroy();
   });
 
   it('announces a disabled item and refuses to activate it by keyboard', () => {
@@ -598,7 +673,7 @@ describe('WrDropdown', () => {
    * open listener, so a click or Enter on it does nothing; once open, the menu
    * closes the way the others do.
    */
-  it('opens only through open() on a manual trigger, and still closes like the others', () => {
+  it('opens only through open() on a manual trigger, and still closes like the others', async () => {
     fixture.componentInstance.how.set('manual');
     fixture.detectChanges();
 
@@ -627,13 +702,12 @@ describe('WrDropdown', () => {
     fixture.detectChanges();
     expect(menu()).toBeNull();
 
-    // An item closes nothing on any trigger: the consumer's handler calls `close()`.
+    // An item closes the menu on every trigger.
     directive.open();
     fixture.detectChanges();
     click(items()[0]);
     expect(fixture.componentInstance.picked).toEqual(['copy']);
-    directive.close();
-    fixture.detectChanges();
+    await settle();
     expect(menu()).toBeNull();
   });
 
@@ -1601,7 +1675,7 @@ describe('WrDropdownItem checked state', () => {
     expect(list.classList.contains('wr-dropdown-item--checked')).toBe(true);
   });
 
-  it('follows the bound state, and a click leaves the menu open', () => {
+  it('follows the bound state', () => {
     const [, grid, , cards] = items();
     grid.click();
     cards.click();
@@ -1611,7 +1685,18 @@ describe('WrDropdownItem checked state', () => {
     expect(mark(grid)).not.toBeNull();
     expect(items()[2].getAttribute('aria-checked')).toBe('false');
     expect(cards.getAttribute('aria-checked')).toBe('true');
-    expect(document.querySelector('.wr-dropdown-menu')).not.toBeNull();
+  });
+
+  it('closes the menu like any item, and shows the new state when it reopens', async () => {
+    items()[1].click();
+    await Promise.resolve();
+    fixture.detectChanges();
+    expect(document.querySelector('.wr-dropdown-menu')).toBeNull();
+    expect(fixture.componentInstance.grid()).toBe(true);
+
+    (fixture.nativeElement as HTMLElement).querySelector('button')!.click();
+    fixture.detectChanges();
+    expect(items()[1].getAttribute('aria-checked')).toBe('true');
   });
 
   it('activates from the keyboard like any item', () => {

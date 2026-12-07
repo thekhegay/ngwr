@@ -9,7 +9,7 @@
 
   <ngwr-doc-section
     title="Basic usage"
-    description="Point `[wrDropdown]` at a `<wr-dropdown-menu>`. A click on an item does not close the menu; call `close()` on the trigger."
+    description="Point `[wrDropdown]` at a `<wr-dropdown-menu>`. Choosing an item closes the menu, after its `(click)` has run."
   >
     <ngwr-doc-snippet [code]="snippets.basic">
       <button type="button" wr-btn color="primary" [wrDropdown]="basicMenu">Actions</button>
@@ -121,7 +121,7 @@
 
   <ngwr-doc-section
     title="Checked items"
-    description="Bind `checked` to show a check mark and announce `menuitemcheckbox`; add `radio` for `menuitemradio` in a single-choice group. The item never flips itself: update the state in `(click)`. The menu stays open."
+    description="Bind `checked` to show a check mark and announce `menuitemcheckbox`; add `radio` for `menuitemradio` in a single-choice group. The item never flips itself: update the state in `(click)`. The menu closes as it does on any item."
   >
     <ngwr-doc-snippet [code]="snippets.checked">
       <button type="button" wr-btn [wrDropdown]="viewMenu">View</button>
@@ -135,23 +135,23 @@
 
   <ngwr-doc-section
     title="Submenus"
-    description="Put `[wrDropdownSubmenu]` on an item and point it at another `<wr-dropdown-menu>`. It opens beside the item on hover, click or the arrow key, and its own items can open further ones. Choosing an item in a submenu closes the submenus; the root menu still waits for `close()`."
+    description="Put `[wrDropdownSubmenu]` on an item and point it at another `<wr-dropdown-menu>`. It opens beside the item on hover, click or the arrow key, and its own items can open further ones. Choosing an item closes every level."
   >
     <ngwr-doc-snippet [code]="snippets.submenu">
-      <button type="button" wr-btn [wrDropdown]="fileMenu" #file="wrDropdown">File</button>
+      <button type="button" wr-btn [wrDropdown]="fileMenu">File</button>
       <wr-dropdown-menu #fileMenu>
-        <wr-dropdown-item (click)="file.close()">New</wr-dropdown-item>
+        <wr-dropdown-item>New</wr-dropdown-item>
         <wr-dropdown-item [wrDropdownSubmenu]="exportMenu">Export</wr-dropdown-item>
         <wr-dropdown-item [wrDropdownSubmenu]="shareMenu">Share</wr-dropdown-item>
       </wr-dropdown-menu>
       <wr-dropdown-menu #exportMenu>
-        <wr-dropdown-item (click)="file.close()">CSV</wr-dropdown-item>
-        <wr-dropdown-item (click)="file.close()">PDF</wr-dropdown-item>
-        <wr-dropdown-item (click)="file.close()">Excel</wr-dropdown-item>
+        <wr-dropdown-item>CSV</wr-dropdown-item>
+        <wr-dropdown-item>PDF</wr-dropdown-item>
+        <wr-dropdown-item>Excel</wr-dropdown-item>
       </wr-dropdown-menu>
       <wr-dropdown-menu #shareMenu>
-        <wr-dropdown-item (click)="file.close()">Link</wr-dropdown-item>
-        <wr-dropdown-item (click)="file.close()">Email</wr-dropdown-item>
+        <wr-dropdown-item>Link</wr-dropdown-item>
+        <wr-dropdown-item>Email</wr-dropdown-item>
       </wr-dropdown-menu>
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -171,12 +171,11 @@
           aria-label="More ways to save"
           position="bottom-end"
           [wrDropdown]="saveMenu"
-          #save="wrDropdown"
         ></button>
       </wr-btn-group>
       <wr-dropdown-menu #saveMenu>
-        <wr-dropdown-item (click)="save.close()">Save as draft</wr-dropdown-item>
-        <wr-dropdown-item (click)="save.close()">Save and close</wr-dropdown-item>
+        <wr-dropdown-item>Save as draft</wr-dropdown-item>
+        <wr-dropdown-item>Save and close</wr-dropdown-item>
       </wr-dropdown-menu>
     </ngwr-doc-snippet>
   </ngwr-doc-section>

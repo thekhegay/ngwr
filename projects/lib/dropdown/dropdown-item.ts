@@ -11,6 +11,8 @@ import { Component, ElementRef, ViewEncapsulation, computed, inject, input } fro
 import { WrIcon, type WrIconName } from 'ngwr/icon';
 import { wrCheckStyles } from 'ngwr/utils';
 
+import { wrDropdownLevelAround } from './dropdown-chain';
+
 /**
  * Single row inside a `<wr-dropdown-menu>`.
  *
@@ -22,10 +24,14 @@ import { wrCheckStyles } from 'ngwr/utils';
  * <wr-dropdown-item radio [checked]="view() === 'list'" (click)="view.set('list')">List</wr-dropdown-item>
  * ```
  *
+ * Activating an item (a click, Enter or Space) closes the menu and every
+ * submenu, after your `(click)` handler has run. A disabled item and an item
+ * that opens a submenu close nothing.
+ *
  * Set `checked` to `true` or `false` and the row reserves a check column and
  * announces itself as `menuitemcheckbox` (or `menuitemradio` with `radio`),
  * with `aria-checked`. The item never flips the state: bind `(click)` and
- * update what `checked` reads. A click still leaves the menu open.
+ * update what `checked` reads. A checkable item closes the menu like any other.
  */
 @Component({
   selector: 'wr-dropdown-item',
@@ -38,6 +44,7 @@ import { wrCheckStyles } from 'ngwr/utils';
     '[attr.tabindex]': '-1',
     '[attr.aria-checked]': 'checked() === null ? null : checked()',
     '[attr.aria-disabled]': 'disabled() ? true : null',
+    '(click)': 'onClick()',
     '(keydown.enter)': 'activate($event)',
     '(keydown.space)': 'activate($event)',
   },
@@ -81,6 +88,21 @@ export class WrDropdownItem {
   });
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+
+  /**
+   * @internal Choosing a leaf closes the whole chain, from the root menu down.
+   * Deferred, so the consumer's own `(click)` on the host runs first whatever
+   * the listener order. An item that opens a menu of its own closes nothing.
+   */
+  protected onClick(): void {
+    const el = this.host.nativeElement;
+    if (this.disabled() || el.matches('.wr-dropdown-submenu-trigger, .wr-dropdown-trigger')) return;
+    queueMicrotask(() => {
+      let level = wrDropdownLevelAround(el);
+      while (level?.parent) level = level.parent;
+      level?.close();
+    });
+  }
 
   /** @internal Keyboard activation — fires the same click consumers bind to. */
   protected activate(event: Event): void {
