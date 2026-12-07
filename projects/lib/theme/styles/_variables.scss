@@ -141,17 +141,15 @@
   // `overflow: hidden` container) keeps the halo outside, where its own clipping
   // hides it.
   //
-  // `-color` and `-halo` read `--wr-color-primary`, which is a `light-dark()`,
-  // so they follow the scheme with no second declaration. The halo is a mix
-  // toward `transparent`, the 25% tint it always was.
+  // `-color`, `-halo` and the field halo are composed from `--wr-color-primary`,
+  // so they are declared in `derived()` (`_colors.scss`) and follow a rebranded
+  // subtree. `primary` is a `light-dark()`, so they follow the scheme too. The
+  // halo is a mix toward `transparent`, the 25% tint it always was.
   --wr-focus-ring-width: 2px;
   --wr-focus-ring-offset: 2px;
-  --wr-focus-ring-color: var(--wr-color-primary);
-  --wr-focus-ring-halo: color-mix(in srgb, var(--wr-color-primary) 25%, transparent);
 
   // A text field marks focus with its border colour and this halo, not with the
   // outline. `forced-colors` drops the halo, and `_focus.scss` answers it there.
-  --wr-focus-field-halo: color-mix(in srgb, var(--wr-focus-ring-color) 15%, transparent);
   --wr-focus-field-halo-width: 3px;
 
   // Scrollbar: the thumb alone, no track. `-size` is the box the browser

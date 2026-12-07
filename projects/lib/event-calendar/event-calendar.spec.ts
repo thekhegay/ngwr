@@ -1110,6 +1110,40 @@ describe('WrEventCalendar time grid on DST days', () => {
     });
   });
 
+  describe('row labels on a spring-forward today', () => {
+    afterEach(() => vi.useRealTimers());
+
+    it('labels the 02:00 row as 2, not as the hour the day skips to', () => {
+      vi.useFakeTimers({ toFake: ['Date'] });
+      vi.setSystemTime(new Date(Date.UTC(2026, 2, 29, 10, 0)));
+      mount([], new Date(Date.UTC(2026, 2, 29, 10, 0)));
+
+      const labels = [...root().querySelectorAll('[role="rowheader"].wr-event-calendar__gutter')].map(el =>
+        el.textContent!.trim()
+      );
+      expect(labels.filter(label => /^0?2:00 AM/.test(label))).toHaveLength(1);
+      expect(labels.filter(label => /^0?3:00 AM/.test(label))).toHaveLength(1);
+    });
+  });
+
+  describe('today across midnight', () => {
+    afterEach(() => vi.useRealTimers());
+
+    it('moves the today mark to the next day at midnight', () => {
+      vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout'] });
+      vi.setSystemTime(new Date(2026, 5, 10, 23, 59, 30));
+      mount([], new Date(2026, 5, 10, 12, 0));
+      const today = (): string => root().querySelector('.wr-event-calendar__colhead--today')?.textContent ?? '';
+      const before = today();
+
+      vi.advanceTimersByTime(60_000);
+      fixture.detectChanges();
+
+      expect(before).toContain('10');
+      expect(today()).toBe('');
+    });
+  });
+
   describe('on the fall-back day', () => {
     // 25 hours long: the last hour is 23:00 to 24:00 Berlin time, which ends 24 hours and 60 minutes after midnight.
     const lateEvent: WrCalendarEvent = {

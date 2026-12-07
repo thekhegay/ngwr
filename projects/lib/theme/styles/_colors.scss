@@ -305,6 +305,11 @@ $ink-mix-more: (
   // so the hover strength stays consistent everywhere.
   --wr-color-hover: var(--wr-color-gray-2);
 
+  // Focus ring and field halo follow the primary of the element they sit on.
+  --wr-focus-ring-color: var(--wr-color-primary);
+  --wr-focus-ring-halo: color-mix(in srgb, var(--wr-color-primary) 25%, transparent);
+  --wr-focus-field-halo: color-mix(in srgb, var(--wr-focus-ring-color) 15%, transparent);
+
   // Border strengths — three OPAQUE steps, ascending, and the names say which
   // is which.
   //

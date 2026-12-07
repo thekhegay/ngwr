@@ -140,7 +140,7 @@ export class WrBadge {
 
   protected readonly text = computed(() => {
     const count = this.count();
-    if (count === null || this.dot()) return null;
+    if (count === null || !Number.isFinite(count) || this.dot()) return null;
     const max = this.max();
     const format = wrIntlNumberFormat(this.locale);
     return count > max ? `${format.format(max)}+` : format.format(count);
@@ -165,7 +165,7 @@ export class WrBadge {
     }
     if (this.dot()) {
       parts.push('wr-badge--dot');
-    } else if (this.count() !== null) {
+    } else if (this.count() !== null && Number.isFinite(this.count())) {
       parts.push('wr-badge--count');
       if (this.count() === 0 && !this.showZero()) parts.push('wr-badge--hidden');
     }

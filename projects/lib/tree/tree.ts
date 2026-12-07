@@ -933,7 +933,7 @@ export class WrTree<TId = string> implements FormValueControl<unknown> {
     const from = this.sticky() ? Math.max(0, top + this.listPadPx() - lead) : top;
     let next = cur;
     if (from < cur) next = from;
-    else if (top + h > cur + vp) next = top + h - vp;
+    else if (top + h + this.listPadPx() > cur + vp) next = top + h + this.listPadPx() - vp;
     if (next !== cur) {
       this.scrollTop.set(next);
       this.listElement?.scrollTo({ top: next });

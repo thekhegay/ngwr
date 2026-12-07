@@ -547,6 +547,22 @@ describe('WrSplitter collapsible pane', () => {
     expect(host.componentInstance.collapsed()).toBe(true);
   });
 
+  it('keeps the position through the jitter of a double-click, and drags past it', () => {
+    const divider = sep();
+    divider.setPointerCapture = () => undefined;
+    divider.releasePointerCapture = () => undefined;
+    const down = new MouseEvent('pointerdown', { bubbles: true, cancelable: true, button: 0, clientX: 100 });
+    Object.defineProperty(down, 'isPrimary', { value: true });
+    divider.dispatchEvent(down);
+    divider.dispatchEvent(new MouseEvent('pointermove', { bubbles: true, clientX: 101 }));
+    host.detectChanges();
+    expect(host.componentInstance.split()).toBe(30);
+
+    divider.dispatchEvent(new MouseEvent('pointermove', { bubbles: true, clientX: 150 }));
+    host.detectChanges();
+    expect(host.componentInstance.split()).not.toBe(30);
+  });
+
   it('does not toggle a disabled splitter from the divider', () => {
     host.componentInstance.disabled.set(true);
     host.detectChanges();
