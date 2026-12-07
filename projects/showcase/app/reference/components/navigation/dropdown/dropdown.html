@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Dropdown"
-  updated="16.7.0"
+  updated="17.1.0"
   description="A menu that opens from any trigger."
   [keywords]="['dropdown', 'menu', 'wr-dropdown', 'overlay']"
   [labels]="['Directive', 'Components', 'CDK Overlay']"
@@ -114,6 +114,21 @@
       <wr-dropdown-menu #disabledMenu>
         <wr-dropdown-item icon="copy-outline">Copy</wr-dropdown-item>
         <wr-dropdown-item icon="cog" disabled>Disabled item</wr-dropdown-item>
+        <wr-dropdown-item icon="trash">Delete</wr-dropdown-item>
+      </wr-dropdown-menu>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Dividers"
+    description="Put `<wr-dropdown-divider />` between items to group them. The arrows skip it. Since v17.1."
+  >
+    <ngwr-doc-snippet [code]="snippets.divider">
+      <button type="button" wr-btn [wrDropdown]="dividerMenu">Actions</button>
+      <wr-dropdown-menu #dividerMenu>
+        <wr-dropdown-item icon="copy-outline">Copy</wr-dropdown-item>
+        <wr-dropdown-item icon="download">Download</wr-dropdown-item>
+        <wr-dropdown-divider />
         <wr-dropdown-item icon="trash">Delete</wr-dropdown-item>
       </wr-dropdown-menu>
     </ngwr-doc-snippet>

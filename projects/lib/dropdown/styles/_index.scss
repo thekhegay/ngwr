@@ -228,6 +228,18 @@ $arrow-gap: 0.5rem;
   }
 }
 
+// Horizontal separator between groups of items.
+.wr-dropdown-divider {
+  --wr-dropdown-divider-margin-y: var(--wr-space-xs);
+  --wr-dropdown-divider-bg: var(--wr-border-base);
+
+  display: block;
+  flex: none;
+  height: 1px;
+  margin: var(--wr-dropdown-divider-margin-y) 0;
+  background: var(--wr-dropdown-divider-bg);
+}
+
 // An item that opens a submenu. The chevron is two borders of a rotated box:
 // decorative, so it is generated content and never reaches the item's name.
 .wr-dropdown-submenu-trigger {

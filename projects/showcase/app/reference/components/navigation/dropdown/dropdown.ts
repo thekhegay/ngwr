@@ -2,7 +2,7 @@ import { Component, signal } from '@angular/core';
 
 import { ChevronDown, Copy, Download, ExternalLink, Settings, Trash2 } from 'lucide';
 import { WrButton, WrButtonGroup } from 'ngwr/button';
-import { WrDropdown, WrDropdownItem, WrDropdownMenu, WrDropdownSubmenu } from 'ngwr/dropdown';
+import { WrDropdown, WrDropdownDivider, WrDropdownItem, WrDropdownMenu, WrDropdownSubmenu } from 'ngwr/dropdown';
 import { wrLucideIcons, provideWrIcons } from 'ngwr/icon';
 
 import DropdownPreview from './dropdown.preview';
@@ -28,6 +28,7 @@ import { API } from '#core/generated/api';
     WrDropdown,
     WrDropdownMenu,
     WrDropdownItem,
+    WrDropdownDivider,
     WrDropdownSubmenu,
     DocPageComponent,
     DocSectionComponent,
@@ -70,6 +71,12 @@ export default class DropdownComponent {
 <button wr-btn type="button" [wrDropdown]="menu" [arrow]="false">Without arrow</button>`,
     hover: `<button wr-btn type="button" [wrDropdown]="menu" trigger="hover">Hover me</button>`,
     disabled: `<wr-dropdown-item icon="cog" disabled>Disabled item</wr-dropdown-item>`,
+    divider: `<wr-dropdown-menu #menu>
+  <wr-dropdown-item icon="copy-outline" (click)="copy()">Copy</wr-dropdown-item>
+  <wr-dropdown-item icon="download" (click)="download()">Download</wr-dropdown-item>
+  <wr-dropdown-divider />
+  <wr-dropdown-item icon="trash" (click)="remove()">Delete</wr-dropdown-item>
+</wr-dropdown-menu>`,
     disabledTrigger: `<button wr-btn type="button" [wrDropdown]="menu" [wrDropdownDisabled]="!canEdit()">Actions</button>`,
     manual: `<!-- One menu for every row: the click records the row, then opens -->
 @for (row of rows; track row.id) {
