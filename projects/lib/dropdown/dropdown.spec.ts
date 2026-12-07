@@ -1819,7 +1819,7 @@ describe('WrDropdownDivider', () => {
 
   it('closes nothing when clicked', async () => {
     divider().click();
-    await Promise.resolve();
+    await new Promise(resolve => setTimeout(resolve));
     fixture.detectChanges();
 
     expect(document.querySelector('.wr-dropdown-menu')).not.toBeNull();

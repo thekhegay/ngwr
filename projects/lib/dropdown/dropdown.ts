@@ -15,6 +15,7 @@ import {
   Directive,
   ElementRef,
   Injector,
+  PendingTasks,
   ViewContainerRef,
   effect,
   inject,
@@ -174,6 +175,7 @@ export class WrDropdown {
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly focusMonitor = inject(FocusMonitor);
+  private readonly pendingTasks = inject(PendingTasks);
   private readonly overlay = inject(WR_OVERLAY);
   /**
    * The reading direction the open menu has to keep up with.
@@ -413,12 +415,17 @@ export class WrDropdown {
       parent: null,
       child: null,
       close: () => this.close(),
-      chosen: focusWasInside => {
-        if (this.level !== level) return;
-        this.closedByItem = true;
-        this.choiceHadFocus = focusWasInside;
-        this.close();
-      },
+      // A task, not a microtask: a browser runs microtasks between the listeners
+      // of one real click, and the item's own `(click)` must still see an open
+      // menu. Tracked, so `whenStable` in a test waits for the close.
+      chosen: focusWasInside =>
+        void this.pendingTasks.run(async () => {
+          await new Promise(resolve => setTimeout(resolve));
+          if (this.level !== level) return;
+          this.closedByItem = true;
+          this.choiceHadFocus = focusWasInside;
+          this.close();
+        }),
       pointerLeft: related => this.onMenusLeave(related),
     };
     this.level = level;
