@@ -297,6 +297,7 @@ describe('the surfaces that draw it', () => {
       'Load State',
       'Editor',
       'Resizable',
+      'wrBusy',
       'wrFitText',
       'wrInView',
       'wrDuration',

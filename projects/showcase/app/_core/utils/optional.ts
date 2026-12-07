@@ -16,6 +16,7 @@ const OPTIONAL_ROUTES: readonly string[] = [
   'reference/directives/affix',
   'reference/directives/autofocus',
   'reference/directives/autosize',
+  'reference/directives/busy',
   'reference/directives/click-outside',
   'reference/directives/copy-to-clipboard',
   'reference/directives/fit-text',
