@@ -364,8 +364,7 @@ describe('WrDropdownSubmenu', () => {
     item('A4').focus();
 
     click(item('A4'));
-    await Promise.resolve();
-    fixture.detectChanges();
+    wait(0);
 
     expect(fixture.componentInstance.picked).toEqual(['a4']);
     expect(panes()).toHaveLength(0);
@@ -377,8 +376,7 @@ describe('WrDropdownSubmenu', () => {
     await openRoot();
     click(item('Export'));
     key(item('PDF'), 'Enter');
-    await Promise.resolve();
-    fixture.detectChanges();
+    wait(0);
 
     expect(panes()).toHaveLength(3);
     expect(fixture.componentInstance.events).toEqual(['opened']);
@@ -390,8 +388,7 @@ describe('WrDropdownSubmenu', () => {
     key(item('Export'), 'ArrowRight');
 
     key(item('CSV'), 'Enter');
-    await Promise.resolve();
-    fixture.detectChanges();
+    wait(0);
 
     expect(fixture.componentInstance.picked).toEqual(['csv']);
     expect(panes()).toHaveLength(0);
