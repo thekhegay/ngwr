@@ -208,6 +208,8 @@ export class WrEventCalendar {
     if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('event-calendar');
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
+      // The first render may have read today just before a midnight that has passed since.
+      this.midnight.update(n => n + 1);
       let timer: ReturnType<typeof setTimeout> | undefined;
       // Read tracked: a display zone that changes moves the next midnight too.
       effect(
