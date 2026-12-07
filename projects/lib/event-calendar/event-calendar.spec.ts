@@ -1210,3 +1210,31 @@ describe('WrEventCalendar with a display time zone', () => {
     expect(slot.end.getTime()).toBe(Date.UTC(2026, 0, 14, 1, 30));
   });
 });
+
+describe('WrEventCalendar with a display zone that changes at runtime', () => {
+  afterEach(() => vi.useRealTimers());
+
+  it('marks today in the new zone right away', () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(Date.UTC(2026, 5, 10, 12, 0)));
+    const zone = signal('UTC');
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({ providers: [provideWr(withDates({ timeZone: () => zone() }))] });
+    const fixture = TestBed.createComponent(DstHost);
+    // 11 June in both zones.
+    fixture.componentInstance.date.set(new Date(Date.UTC(2026, 5, 11, 3, 0)));
+    fixture.detectChanges();
+    const today = (): string =>
+      (fixture.nativeElement as HTMLElement).querySelector('.wr-event-calendar__colhead--today')?.textContent ?? '';
+
+    // 23:00 UTC on 10 June is already 08:00 on 11 June in Tokyo.
+    vi.setSystemTime(new Date(Date.UTC(2026, 5, 10, 23, 0)));
+    const before = today();
+    zone.set('Asia/Tokyo');
+    fixture.detectChanges();
+
+    expect(before).toBe('');
+    expect(today()).toContain('11');
+    fixture.destroy();
+  });
+});

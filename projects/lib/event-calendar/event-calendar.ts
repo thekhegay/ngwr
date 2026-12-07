@@ -19,11 +19,13 @@ import {
   afterNextRender,
   computed,
   contentChild,
+  effect,
   inject,
   input,
   model,
   output,
   signal,
+  untracked,
 } from '@angular/core';
 
 import { WrButton, WrButtonGroup } from 'ngwr/button';
@@ -206,29 +208,32 @@ export class WrEventCalendar {
     if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('event-calendar');
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
-      let timer: ReturnType<typeof setTimeout>;
-      const arm = (): void => {
-        // From today's start, not from now: a day added to a late hour can land in a DST gap.
-        const now = this.adapter.today();
-        const start = this.adapter.createDate(
-          this.adapter.getYear(now),
-          this.adapter.getMonth(now),
-          this.adapter.getDate(now)
-        );
-        const tomorrow = this.adapter.addDays(start, 1);
-        const next = this.adapter.createDate(
-          this.adapter.getYear(tomorrow),
-          this.adapter.getMonth(tomorrow),
-          this.adapter.getDate(tomorrow)
-        );
-        const wait = Math.min(Math.max(next.getTime() - Date.now(), 1000), MAX_TIMEOUT);
-        timer = setTimeout(() => {
-          this.today.set(this.adapter.today());
-          arm();
-        }, wait);
-      };
-      this.today.set(this.adapter.today());
-      arm();
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      // Read tracked: a display zone that changes moves the next midnight too.
+      effect(
+        () => {
+          this.midnight();
+          const now = this.adapter.today();
+          // From today's start, not from now: a day added to a late hour can land in a DST gap.
+          const start = this.adapter.createDate(
+            this.adapter.getYear(now),
+            this.adapter.getMonth(now),
+            this.adapter.getDate(now)
+          );
+          const tomorrow = this.adapter.addDays(start, 1);
+          const next = this.adapter.createDate(
+            this.adapter.getYear(tomorrow),
+            this.adapter.getMonth(tomorrow),
+            this.adapter.getDate(tomorrow)
+          );
+          untracked(() => {
+            clearTimeout(timer);
+            const wait = Math.min(Math.max(next.getTime() - Date.now(), 1000), MAX_TIMEOUT);
+            timer = setTimeout(() => this.midnight.update(n => n + 1), wait);
+          });
+        },
+        { injector: this.injector }
+      );
       destroyRef.onDestroy(() => clearTimeout(timer));
     });
   }
@@ -277,8 +282,13 @@ export class WrEventCalendar {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly injector = inject(Injector);
 
-  /** The adapter's today, moved on at each midnight so a calendar left open does not keep marking yesterday. */
-  private readonly today = signal(this.adapter.today());
+  /** Bumped at each midnight, so a calendar left open does not keep marking yesterday. */
+  private readonly midnight = signal(0);
+  /** The adapter's today; a computed that reads it also runs again at each midnight. */
+  private today(): Date {
+    this.midnight();
+    return this.adapter.today();
+  }
   private readonly dir = inject(Directionality, { optional: true });
   private readonly chipTpl = contentChild(WrCalendarEventTemplate);
 
@@ -582,8 +592,7 @@ export class WrEventCalendar {
   }
 
   protected goToday(): void {
-    this.today.set(this.adapter.today());
-    this.date.set(this.today());
+    this.date.set(this.adapter.today());
   }
 
   protected setView(view: WrCalendarView): void {
