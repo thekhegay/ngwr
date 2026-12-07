@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2455 hook(s) across 121 page(s). A property is here only when the
+ * 2457 hook(s) across 121 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 80 declaration(s) are one component setting
@@ -1451,6 +1451,8 @@ export const CSS_VARS = {
     vars: [
       { name: "--wr-dropdown-bg", default: "var(--wr-color-surface)", scope: ".wr-dropdown-menu" },
       { name: "--wr-dropdown-border", default: "var(--wr-border-base)", scope: ".wr-dropdown-menu" },
+      { name: "--wr-dropdown-divider-bg", default: "var(--wr-border-base)", scope: ".wr-dropdown-divider" },
+      { name: "--wr-dropdown-divider-margin-y", default: "var(--wr-space-xs)", scope: ".wr-dropdown-divider" },
       { name: "--wr-dropdown-font-family", default: "var(--wr-font-family-base)", scope: ".wr-dropdown-menu" },
       { name: "--wr-dropdown-item-bg-hover", default: "var(--wr-color-hover)", scope: ".wr-dropdown-item" },
       { name: "--wr-dropdown-item-check-color", default: "var(--wr-dropdown-item-color)", scope: ".wr-dropdown-item" },

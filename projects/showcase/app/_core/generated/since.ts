@@ -153,7 +153,7 @@ export const UPDATED = {
   "reference/components/descriptions": "16.9.0",
   "reference/components/dialog": "16.6.0",
   "reference/components/drawer": "17.0.0",
-  "reference/components/dropdown": "16.7.0",
+  "reference/components/dropdown": "17.1.0",
   "reference/components/editor": "15.0.0",
   "reference/components/event-calendar": "16.3.0",
   "reference/components/file-upload": "17.0.0",

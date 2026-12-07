@@ -10,6 +10,7 @@ import { WR_ANCHORED_FALLBACKS, WR_ANCHORED_POSITIONS } from 'ngwr/overlay';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { WrDropdown } from './dropdown';
+import { WrDropdownDivider } from './dropdown-divider';
 import { WrDropdownItem } from './dropdown-item';
 import { WrDropdownMenu } from './dropdown-menu';
 import { type WrDropdownPosition, type WrDropdownTrigger, wrDropdownPositions } from './types';
@@ -1633,6 +1634,78 @@ class CheckedHost {
   readonly grid = signal(false);
   readonly view = signal<'list' | 'cards'>('list');
 }
+
+@Component({
+  imports: [WrDropdown, WrDropdownMenu, WrDropdownItem, WrDropdownDivider],
+  template: `
+    <button type="button" [wrDropdown]="menu">Actions</button>
+    <wr-dropdown-menu #menu>
+      <wr-dropdown-item>Copy</wr-dropdown-item>
+      <wr-dropdown-divider />
+      <wr-dropdown-item>Delete</wr-dropdown-item>
+    </wr-dropdown-menu>
+  `,
+})
+class DividerHost {}
+
+describe('WrDropdownDivider', () => {
+  let fixture: ReturnType<typeof TestBed.createComponent<DividerHost>>;
+
+  const trigger = (): HTMLButtonElement => (fixture.nativeElement as HTMLElement).querySelector('button')!;
+  const items = (): HTMLElement[] => [...document.querySelectorAll<HTMLElement>('.wr-dropdown-item')];
+  const divider = (): HTMLElement => document.querySelector<HTMLElement>('wr-dropdown-divider')!;
+  const key = (el: EventTarget, name: string): void => {
+    el.dispatchEvent(new KeyboardEvent('keydown', { key: name, bubbles: true, cancelable: true }));
+    fixture.detectChanges();
+  };
+
+  beforeEach(() => {
+    TestBed.resetTestingModule();
+    fixture = TestBed.createComponent(DividerHost);
+    fixture.detectChanges();
+    trigger().click();
+    fixture.detectChanges();
+  });
+
+  afterEach(() => fixture.destroy());
+
+  it('renders a horizontal separator between the items, in the menu', () => {
+    expect(divider().parentElement!.classList).toContain('wr-dropdown-menu');
+    expect(divider().classList).toContain('wr-dropdown-divider');
+    expect(divider().getAttribute('role')).toBe('separator');
+    expect(divider().getAttribute('aria-orientation')).toBe('horizontal');
+    expect(divider().hasAttribute('tabindex')).toBe(false);
+    expect(divider().previousElementSibling).toBe(items()[0]);
+  });
+
+  it('is skipped by the arrows, which wrap over the items only', () => {
+    key(trigger(), 'ArrowDown');
+    expect(document.activeElement).toBe(items()[0]);
+
+    key(items()[0], 'ArrowDown');
+    expect(document.activeElement).toBe(items()[1]);
+
+    key(items()[1], 'ArrowDown');
+    expect(document.activeElement).toBe(items()[0]);
+
+    key(items()[0], 'End');
+    expect(document.activeElement).toBe(items()[1]);
+  });
+
+  it('is skipped by the type-ahead', () => {
+    key(trigger(), 'ArrowDown');
+    key(items()[0], 'd');
+    expect(document.activeElement).toBe(items()[1]);
+  });
+
+  it('closes nothing when clicked', async () => {
+    divider().click();
+    await Promise.resolve();
+    fixture.detectChanges();
+
+    expect(document.querySelector('.wr-dropdown-menu')).not.toBeNull();
+  });
+});
 
 describe('WrDropdownItem checked state', () => {
   let fixture: ReturnType<typeof TestBed.createComponent<CheckedHost>>;
