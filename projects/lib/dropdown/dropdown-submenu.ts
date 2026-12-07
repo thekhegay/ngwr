@@ -195,7 +195,6 @@ export class WrDropdownSubmenu {
     const pane = ref.overlayElement;
     pane.addEventListener('mouseenter', this.clearTimers);
     pane.addEventListener('mouseleave', this.onPaneLeave);
-    pane.addEventListener('click', this.onPaneClick);
 
     // Listening is also what keeps a click INSIDE this pane from reading as a
     // click outside the menus under it: the registry stops at the first pane
@@ -226,7 +225,6 @@ export class WrDropdownSubmenu {
     const pane = ref.overlayElement;
     pane.removeEventListener('mouseenter', this.clearTimers);
     pane.removeEventListener('mouseleave', this.onPaneLeave);
-    pane.removeEventListener('click', this.onPaneClick);
     this.outside?.unsubscribe();
     this.outside = null;
 
@@ -259,15 +257,5 @@ export class WrDropdownSubmenu {
     let root = level;
     while (root.parent) root = root.parent;
     root.pointerLeft?.(related);
-  };
-
-  /** Choosing a leaf closes every submenu, up to the root menu's own item. */
-  private readonly onPaneClick = (event: MouseEvent): void => {
-    const item = event.target instanceof Element ? event.target.closest('.wr-dropdown-item') : null;
-    if (!item || item.matches('.wr-dropdown-item--disabled, .wr-dropdown-submenu-trigger')) return;
-
-    let top = this.level;
-    while (top?.parent?.parent) top = top.parent;
-    top?.close();
   };
 }

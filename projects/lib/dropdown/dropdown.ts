@@ -31,7 +31,14 @@ import {
   WrOutsideClick,
   wrFollowDirection,
 } from 'ngwr/overlay';
-import { WR_LIVE_LOCALE, wrToClassList, wrCheckStyles, type WrClassInput, wrRestoreFocus } from 'ngwr/utils';
+import {
+  WR_LIVE_LOCALE,
+  wrToClassList,
+  wrCheckStyles,
+  type WrClassInput,
+  wrNoteFocusReturn,
+  wrRestoreFocus,
+} from 'ngwr/utils';
 
 import {
   type WrDropdownLevel,
@@ -60,6 +67,9 @@ const isSidePlacement = (name: WrDropdownPosition): boolean => name.startsWith('
  *   <wr-dropdown-item icon="trash" (click)="remove()">Delete</wr-dropdown-item>
  * </wr-dropdown-menu>
  * ```
+ *
+ * Activating an item closes the menu, submenus included, and focus that was in
+ * the menu goes back to the trigger, as it does on Escape.
  *
  * @see https://ngwr.dev/reference/components/dropdown
  */
@@ -469,6 +479,9 @@ export class WrDropdown {
     this.overlayRef = null;
     if (notify) {
       if (focusWasInside) wrRestoreFocus(this.host.nativeElement, this.focusMonitor);
+      // A dialog opened from an item has the focus by now, and gives it back to
+      // that item, which is gone: the trigger stands in for it.
+      else wrNoteFocusReturn(this.host.nativeElement);
       this.closed.emit();
     }
   }
