@@ -98,6 +98,18 @@ describe('WrSegmented', () => {
     expect(picked()).toBe('day');
   });
 
+  it('names a segment by its ariaLabel, with or without a label', () => {
+    fixture.componentInstance.options.set([
+      { value: '1', label: '1', ariaLabel: 'Floor 1' },
+      { value: '2', label: '2' },
+      { value: 'list', icon: 'list', ariaLabel: 'List view' },
+      { value: 'grid', icon: 'grid' },
+    ]);
+    fixture.detectChanges();
+
+    expect(segments().map(s => s.getAttribute('aria-label'))).toEqual(['Floor 1', null, 'List view', 'grid']);
+  });
+
   it('hides the sliding thumb from assistive tech', () => {
     // It is a decoration that tracks the selection; announced, it would be a
     // stray unlabelled element inside the group.

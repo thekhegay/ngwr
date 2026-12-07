@@ -19,9 +19,10 @@ export interface WrSegmentedOption<T = unknown> {
   readonly icon?: WrIconName;
 
   /**
-   * Accessible name for an icon-only option. Without a `label` the button has
-   * no text at all, so assistive tech announced nothing; when this is omitted
-   * the option's `value` is used as a last resort.
+   * Accessible name of the option, read instead of its `label`: a short label
+   * ("1") can carry a longer name ("Floor 1"). Keep the label's text in it, so
+   * voice control still finds the button by what it shows. An icon-only option
+   * needs one: without it the option's `value` is used as a last resort.
    */
   readonly ariaLabel?: string;
   readonly disabled?: boolean;
