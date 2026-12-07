@@ -5,7 +5,7 @@
  * found in the LICENSE file at https://github.com/thekhegay/ngwr/blob/main/LICENSE
  */
 
-import { Component, DestroyRef, ElementRef, ViewEncapsulation, inject, input, viewChild } from '@angular/core';
+import { Component, DestroyRef, ElementRef, ViewEncapsulation, effect, inject, input, viewChild } from '@angular/core';
 
 import { wrClamp, wrNumAttr, wrResolveCssColorChannels, wrCheckStyles } from 'ngwr/utils';
 
@@ -156,6 +156,10 @@ export class WrDotGrid {
 
   constructor() {
     if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('animations/dot-grid');
+    effect(() => {
+      this.spacing();
+      this.backdrop.relayout();
+    });
     inject(DestroyRef).onDestroy(() => {
       this.pointerTarget?.removeEventListener('pointermove', this.onPointerMove);
       this.pointerTarget?.removeEventListener('pointerleave', this.onPointerLeave);

@@ -47,13 +47,15 @@ import {
 @Component({
   imports: [WrThreadLines],
   template: `<section class="wrap">
-    <wr-thread-lines [count]="count()" [parting]="parting()" />
+    <wr-thread-lines [count]="count()" [parting]="parting()" [amplitude]="amplitude()" [speed]="speed()" />
     <p>Opt-in</p>
   </section>`,
 })
 class Host {
   readonly count = signal(72);
   readonly parting = signal(1);
+  readonly amplitude = signal(16);
+  readonly speed = signal(1);
 }
 
 /**
@@ -804,6 +806,32 @@ describe('WrThreadLines', () => {
     tick(72);
     expect(pending()).toBe(0);
     expect(gl.uniforms['uPointer'][2]).toBe(0);
+  });
+
+  it('repaints the still frame when the amplitude changes under reduced motion', async () => {
+    const fixture = await render([platform(stub(true))]);
+    layout(800, 300);
+    inView();
+    expect(gl.uniforms['uWave'][0]).toBe(16);
+
+    fixture.componentInstance.amplitude.set(40);
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(gl.uniforms['uWave'][0]).toBe(40);
+  });
+
+  it('rests the loop when the speed is none, and wakes it for the pointer', async () => {
+    const fixture = await render();
+    fixture.componentInstance.speed.set(0);
+    layout(800, 300);
+    inView();
+    tick(40);
+    tick(80);
+    expect(pending()).toBe(0);
+
+    move(wrap(fixture), 400, 150);
+    expect(pending()).toBe(1);
   });
 
   it('mirrors the ribbon under RTL', async () => {

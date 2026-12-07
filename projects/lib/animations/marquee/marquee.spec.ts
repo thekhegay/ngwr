@@ -167,6 +167,23 @@ describe('WrMarquee', () => {
     TestBed.resetTestingModule();
   });
 
+  it('renders items that share a url, once each, without a duplicate-key warning', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const error = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const fixture = await render();
+    fixture.componentInstance.items.set([
+      { title: 'One', url: '#' },
+      { title: 'Two', url: '#' },
+      { title: 'Three', url: '#' },
+    ]);
+    fixture.detectChanges();
+
+    const el = target(fixture);
+    expect(all(query(el, TRACK), 'li').map(li => li.textContent?.trim())).toEqual(['One', 'Two', 'Three']);
+    const messages = [...warn.mock.calls, ...error.mock.calls].map(call => String(call[0]));
+    expect(messages.some(message => message.includes('NG0955'))).toBe(false);
+  });
+
   it('holds the list twice, the second copy presentational, and reads it once as a list of links', async () => {
     const fixture = await render();
     const el = target(fixture);

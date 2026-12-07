@@ -5,7 +5,7 @@
  * found in the LICENSE file at https://github.com/thekhegay/ngwr/blob/main/LICENSE
  */
 
-import { Component, DestroyRef, ElementRef, ViewEncapsulation, inject, input, viewChild } from '@angular/core';
+import { Component, DestroyRef, ElementRef, ViewEncapsulation, effect, inject, input, viewChild } from '@angular/core';
 
 import { wrNumAttr, wrResolveCssColorChannels, wrCheckStyles } from 'ngwr/utils';
 
@@ -93,6 +93,10 @@ export class WrRippleGrid {
 
   constructor() {
     if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('animations/ripple-grid');
+    effect(() => {
+      this.spacing();
+      this.backdrop.relayout();
+    });
     inject(DestroyRef).onDestroy(() => {
       this.clickTarget?.removeEventListener('click', this.onClick);
       this.clickTarget = null;

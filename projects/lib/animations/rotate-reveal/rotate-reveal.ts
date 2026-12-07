@@ -136,7 +136,9 @@ export class WrRotateReveal {
   private readonly hovered = signal(false);
   /** One pass is over and `loop` is off: the first word stays. */
   private readonly done = signal(false);
-  /** `afterNextRender` ran in a browser that can play: the cycle may run. */
+  /** `afterNextRender` ran in a browser that can play. */
+  private readonly playable = signal(false);
+  /** The list has two words or more and is being watched: the cycle may run. */
   private readonly ready = signal(false);
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
@@ -154,14 +156,22 @@ export class WrRotateReveal {
 
     afterNextRender(() => {
       if (this.platform.prefersReducedMotion() || typeof IntersectionObserver === 'undefined') return;
-      if (this.words().length < 2) return;
-      this.observer = new IntersectionObserver(
-        entries => this.intersecting.set(entries[entries.length - 1]?.isIntersecting ?? false),
-        { threshold: VIEW_THRESHOLD }
-      );
-      this.observer.observe(this.host.nativeElement);
-      this.listen();
-      this.ready.set(true);
+      this.playable.set(true);
+    });
+
+    // A list of one word has nothing to rotate to: the watching starts once there are two.
+    effect(() => {
+      if (!this.playable() || this.words().length < 2) return;
+      untracked(() => {
+        if (this.observer) return;
+        this.observer = new IntersectionObserver(
+          entries => this.intersecting.set(entries[entries.length - 1]?.isIntersecting ?? false),
+          { threshold: VIEW_THRESHOLD }
+        );
+        this.observer.observe(this.host.nativeElement);
+        this.listen();
+        this.ready.set(true);
+      });
     });
 
     // One place decides whether the hold counts: in view, page visible, not
@@ -177,6 +187,17 @@ export class WrRotateReveal {
         !this.done() &&
         this.outgoing() === null;
       untracked(() => (on ? this.arm() : this.clear()));
+    });
+
+    // A list swapped after the first render: keep the index on a word and measure the new ones.
+    effect(() => {
+      const length = this.words().length;
+      untracked(() => {
+        if (this.index() >= length) this.index.set(0);
+        const outgoing = this.outgoing();
+        if (outgoing !== null && outgoing >= length) this.outgoing.set(null);
+        if (this.ready()) this.measure();
+      });
     });
 
     inject(DestroyRef).onDestroy(() => {

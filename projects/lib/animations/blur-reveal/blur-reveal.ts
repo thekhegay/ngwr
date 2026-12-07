@@ -6,7 +6,17 @@
  */
 
 import { isPlatformBrowser } from '@angular/common';
-import { DestroyRef, Directive, ElementRef, PLATFORM_ID, afterNextRender, inject, input } from '@angular/core';
+import {
+  DestroyRef,
+  Directive,
+  ElementRef,
+  PLATFORM_ID,
+  afterNextRender,
+  effect,
+  inject,
+  input,
+  untracked,
+} from '@angular/core';
 
 import { WrPlatform } from 'ngwr/platform';
 import { wrNumAttr, wrCheckStyles } from 'ngwr/utils';
@@ -82,6 +92,11 @@ export class WrBlurReveal {
         { threshold: VIEW_THRESHOLD }
       );
       this.observer.observe(this.host.nativeElement);
+    });
+
+    // Reduced motion at any moment ends a play at once and puts the text back.
+    effect(() => {
+      if (this.platform.prefersReducedMotion()) untracked(() => this.restore());
     });
 
     inject(DestroyRef).onDestroy(() => {
