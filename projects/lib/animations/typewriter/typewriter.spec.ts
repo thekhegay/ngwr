@@ -185,6 +185,24 @@ describe('WrTypewriter', () => {
     });
   });
 
+  it('shows a line that exists when the list shrinks past the one on show', async () => {
+    const fixture = await render(undefined, host => {
+      host.lines.set([FIRST, SECOND, 'Third.']);
+      host.loop.set(true);
+      host.trigger.set('load');
+    });
+    const el = target(fixture);
+    view(fixture, true);
+    tick(fixture, typing(FIRST) + TYPEWRITER_HOLD + deleting(FIRST) + TYPEWRITER_BREATH);
+    tick(fixture, typing(SECOND) + TYPEWRITER_HOLD + deleting(SECOND) + TYPEWRITER_BREATH);
+    expect(text(el, TYPED) + text(el, REST)).toBe('Third.');
+
+    fixture.componentInstance.lines.set([FIRST, SECOND]);
+    fixture.detectChanges();
+
+    expect(text(el, TYPED) + text(el, REST)).toBe(SECOND);
+  });
+
   it('shows the first line whole in a hidden box, with no caret, and every line once for a screen reader', async () => {
     const fixture = await render(undefined, host => host.lines.set([FIRST, SECOND]));
     const el = target(fixture);

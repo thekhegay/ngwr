@@ -467,6 +467,45 @@ describe('WrRotateReveal', () => {
     expect(slot(el).style.width).toBe(`${'tree-shakable'.length * PX_PER_LETTER * 2}px`);
   });
 
+  it('measures the words of a list swapped in later', async () => {
+    const fixture = await render();
+    const el = target(fixture);
+
+    fixture.componentInstance.words.set(['a much longer word', 'short']);
+    fixture.detectChanges();
+
+    expect(slot(el).style.width).toBe(`${'a much longer word'.length * PX_PER_LETTER}px`);
+  });
+
+  it('stays on a word when the list shrinks past the one on show', async () => {
+    const fixture = await render(undefined, host => host.loop.set(true));
+    const el = target(fixture);
+    view(fixture, true);
+    next(fixture, el);
+    next(fixture, el);
+    expect(slot(el).textContent).toBe('RTL-ready');
+
+    fixture.componentInstance.words.set(['one', 'two']);
+    fixture.detectChanges();
+
+    expect(slot(el).textContent).toBe('one');
+  });
+
+  it('starts rotating when a list of one word grows', async () => {
+    const fixture = await render(undefined, host => host.words.set(['only']));
+    const el = target(fixture);
+    expect(StubIntersectionObserver.instances).toHaveLength(0);
+
+    fixture.componentInstance.words.set(['only', 'two']);
+    fixture.detectChanges();
+    expect(StubIntersectionObserver.instances).toHaveLength(1);
+    view(fixture, true);
+    tick(fixture, ROTATE_REVEAL_HOLD);
+
+    expect(swapping(el)).toBe(true);
+    expect(texts(el, IN)).toEqual([...'two']);
+  });
+
   it('stops observing, drops its listeners and its timer on destroy', async () => {
     const fixture = await render();
     const el = target(fixture);

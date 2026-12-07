@@ -6,7 +6,7 @@
 <div class="wr-marquee__viewport" (focusin)="onTrackFocusIn($event)" (focusout)="onTrackFocusOut($event)">
   <div class="wr-marquee__belt" [style.--wr-marquee-shift]="shift()" [style.--wr-marquee-duration]="duration()">
     <ul class="wr-marquee__track" [attr.aria-label]="label()">
-      @for (item of items(); track item.url) {
+      @for (item of items(); track $index) {
         <li class="wr-marquee__item">
           <ng-container *ngTemplateOutlet="itemTemplate() ?? plainItem; context: { $implicit: item }" />
         </li>
@@ -18,7 +18,7 @@
     -->
     @if (looping()) {
       <ul class="wr-marquee__track wr-marquee__track--copy" aria-hidden="true" inert>
-        @for (item of items(); track item.url) {
+        @for (item of items(); track $index) {
           <li class="wr-marquee__item">
             <ng-container *ngTemplateOutlet="itemTemplate() ?? plainItem; context: { $implicit: item }" />
           </li>

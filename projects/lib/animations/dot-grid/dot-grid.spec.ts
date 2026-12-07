@@ -16,11 +16,13 @@ import {
 @Component({
   imports: [WrDotGrid],
   template: `<section class="wrap">
-    <wr-dot-grid />
+    <wr-dot-grid [spacing]="spacing()" />
     <p>Components</p>
   </section>`,
 })
-class Host {}
+class Host {
+  readonly spacing = signal(26);
+}
 
 interface FakeContext {
   readonly setTransform: ReturnType<typeof vi.fn>;
@@ -322,6 +324,19 @@ describe('WrDotGrid', () => {
     // All at rest: one path, one fill.
     expect(ctx.fill).toHaveBeenCalledTimes(1);
     expect(raf).not.toHaveBeenCalled();
+  });
+
+  it('lays the grid out again when the spacing changes', async () => {
+    const fixture = await render();
+    layout(260, 130);
+    inView();
+    ctx.arc.mockClear();
+
+    fixture.componentInstance.spacing.set(52);
+    fixture.detectChanges();
+
+    const { cols, rows } = dotGridLayout(260, 130, 52);
+    expect(dots()).toBe(cols * rows);
   });
 
   it('folds a burst of size changes into one layout on the next frame', async () => {

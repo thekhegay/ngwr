@@ -133,16 +133,25 @@ export class WrDestruct {
 
     // One place decides what the loop does: reduced motion clears, a hidden
     // page pauses, otherwise a frame is asked for and the tick decides when
-    // to idle. `shift` is read so a new peak reaches a run in flight.
+    // to idle.
     effect(() => {
       const hot = this.hot();
       const visible = this.platform.pageVisible();
       const reduced = this.platform.prefersReducedMotion();
-      this.shift();
       untracked(() => {
         if (reduced) this.clear();
         else if (!visible) this.pause();
         else if (hot || this.intensity > 0) this.start();
+      });
+    });
+
+    // A new `shift` reaches a run in flight and a filter at rest alike.
+    effect(() => {
+      this.shift();
+      untracked(() => {
+        if (!this.svg || this.intensity === 0) return;
+        this.measure();
+        this.paint();
       });
     });
 
