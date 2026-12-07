@@ -208,10 +208,11 @@ export class WrEventCalendar {
     afterNextRender(() => {
       let timer: ReturnType<typeof setTimeout>;
       const arm = (): void => {
-        const now = this.adapter.today();
-        const next = this.adapter.addDays(
-          this.adapter.createDate(this.adapter.getYear(now), this.adapter.getMonth(now), this.adapter.getDate(now)),
-          1
+        const tomorrow = this.adapter.addDays(this.adapter.today(), 1);
+        const next = this.adapter.createDate(
+          this.adapter.getYear(tomorrow),
+          this.adapter.getMonth(tomorrow),
+          this.adapter.getDate(tomorrow)
         );
         const wait = Math.min(Math.max(next.getTime() - Date.now(), 1000), MAX_TIMEOUT);
         timer = setTimeout(() => {
@@ -219,6 +220,7 @@ export class WrEventCalendar {
           arm();
         }, wait);
       };
+      this.today.set(this.adapter.today());
       arm();
       destroyRef.onDestroy(() => clearTimeout(timer));
     });
@@ -573,7 +575,8 @@ export class WrEventCalendar {
   }
 
   protected goToday(): void {
-    this.date.set(this.adapter.today());
+    this.today.set(this.adapter.today());
+    this.date.set(this.today());
   }
 
   protected setView(view: WrCalendarView): void {

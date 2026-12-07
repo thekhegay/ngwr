@@ -149,7 +149,7 @@ describe('WrBadge count, dot and anchor', () => {
     expect(badge().textContent).toBe('9+');
   });
 
-  it('draws nothing and hides itself for a count that is not a number', () => {
+  it('draws no count for a count that is not a number', () => {
     set(host => host.count.set(NaN));
 
     expect(badge().textContent).toBe('');

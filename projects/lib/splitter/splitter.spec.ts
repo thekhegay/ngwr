@@ -548,6 +548,17 @@ describe('WrSplitter collapsible pane', () => {
   });
 
   it('keeps the position through the jitter of a double-click, and drags past it', () => {
+    el('wr-splitter').getBoundingClientRect = (): DOMRect => ({
+      left: 0,
+      right: 200,
+      width: 200,
+      top: 0,
+      bottom: 100,
+      height: 100,
+      x: 0,
+      y: 0,
+      toJSON: () => ({}),
+    });
     const divider = sep();
     divider.setPointerCapture = () => undefined;
     divider.releasePointerCapture = () => undefined;
@@ -556,11 +567,13 @@ describe('WrSplitter collapsible pane', () => {
     divider.dispatchEvent(down);
     divider.dispatchEvent(new MouseEvent('pointermove', { bubbles: true, clientX: 101 }));
     host.detectChanges();
-    expect(host.componentInstance.split()).toBe(30);
+    expect(divider.getAttribute('aria-valuenow')).toBe('30');
+    expect(start().style.flexBasis).toBe('30%');
 
     divider.dispatchEvent(new MouseEvent('pointermove', { bubbles: true, clientX: 150 }));
     host.detectChanges();
-    expect(host.componentInstance.split()).not.toBe(30);
+    expect(divider.getAttribute('aria-valuenow')).toBe('75');
+    expect(start().style.flexBasis).toBe('75%');
   });
 
   it('does not toggle a disabled splitter from the divider', () => {
