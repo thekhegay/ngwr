@@ -1119,7 +1119,7 @@ describe('WrEventCalendar time grid on DST days', () => {
       mount([], new Date(Date.UTC(2026, 2, 29, 10, 0)));
 
       const labels = [...root().querySelectorAll('[role="rowheader"].wr-event-calendar__gutter')].map(el =>
-        el.textContent!.trim()
+        el.textContent.trim()
       );
       expect(labels.filter(label => /^0?2:00 AM/.test(label))).toHaveLength(1);
       expect(labels.filter(label => /^0?3:00 AM/.test(label))).toHaveLength(1);
