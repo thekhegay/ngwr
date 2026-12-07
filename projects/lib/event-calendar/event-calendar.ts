@@ -208,7 +208,14 @@ export class WrEventCalendar {
     afterNextRender(() => {
       let timer: ReturnType<typeof setTimeout>;
       const arm = (): void => {
-        const tomorrow = this.adapter.addDays(this.adapter.today(), 1);
+        // From today's start, not from now: a day added to a late hour can land in a DST gap.
+        const now = this.adapter.today();
+        const start = this.adapter.createDate(
+          this.adapter.getYear(now),
+          this.adapter.getMonth(now),
+          this.adapter.getDate(now)
+        );
+        const tomorrow = this.adapter.addDays(start, 1);
         const next = this.adapter.createDate(
           this.adapter.getYear(tomorrow),
           this.adapter.getMonth(tomorrow),
