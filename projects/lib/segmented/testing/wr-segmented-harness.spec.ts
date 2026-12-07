@@ -64,6 +64,19 @@ class IconHost {
   readonly picked = signal<string | null>('list');
 }
 
+/** A short visible label under a longer announced name. */
+@Component({
+  imports: [WrSegmented],
+  template: `<wr-segmented aria-label="Floor" [options]="options" [(value)]="picked" />`,
+})
+class NamedHost {
+  readonly options: readonly WrSegmentedOption<number>[] = [
+    { value: 1, label: '1', ariaLabel: 'Floor 1' },
+    { value: 2, label: '2' },
+  ];
+  readonly picked = signal<number | null>(null);
+}
+
 /** Two controls on one page — the shape that catches one answering for the other. */
 @Component({
   imports: [WrSegmented],
@@ -427,6 +440,22 @@ describe('WrSegmentedHarness — icons, and the names they fall back to', () => 
     // is the template's last-resort fallback, not an addressing scheme — an object
     // value would read `[object Object]`.
     expect(await map.getLabel()).toBe('map');
+  });
+
+  it('reads an ariaLabel over the visible label, and selects by it', async () => {
+    const named = TestBed.createComponent(NamedHost);
+    named.detectChanges();
+    const segmented = await TestbedHarnessEnvironment.loader(named).getHarness(WrSegmentedHarness);
+    const [first, second] = await segmented.getOptions();
+
+    expect(await first.getText()).toBe('1');
+    expect(await first.getAccessibleName()).toBe('Floor 1');
+    expect(await second.getAccessibleName()).toBe('2');
+    expect(await segmented.getOptionLabels()).toEqual(['Floor 1', '2']);
+
+    await segmented.select({ label: 'Floor 1' });
+    expect(named.componentInstance.picked()).toBe(1);
+    named.destroy();
   });
 
   it('reads which icon each segment renders', async () => {
