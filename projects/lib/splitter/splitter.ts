@@ -14,6 +14,9 @@ import { wrClamp, wrRound, wrCheckStyles } from 'ngwr/utils';
 
 import { wrBeginSeparatorDrag, wrEndSeparatorDrag, wrSeparatorKeyMove } from './internal';
 
+/** Pixels a collapsible divider must travel before a press becomes a drag. */
+const DRAG_THRESHOLD = 4;
+
 /**
  * Resizable two-pane splitter. Project two pieces of content via
  * `[wrSplitterStart]` and `[wrSplitterEnd]`; the user drags the divider
@@ -98,6 +101,7 @@ export class WrSplitter {
   // supply it — and a bare `TestBed` does not either.
   private readonly dir = inject(Directionality, { optional: true });
   private dragging = false;
+  private dragOrigin: { x: number; y: number } | null = null;
 
   constructor() {
     if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('splitter');
@@ -140,12 +144,18 @@ export class WrSplitter {
   protected onPointerDown(event: PointerEvent): void {
     if (this.disabled()) return;
     this.dragging = wrBeginSeparatorDrag(event);
+    // A collapsible divider also takes a double-click: the jitter of one must not move it.
+    this.dragOrigin = this.dragging && this.collapsible() !== null ? { x: event.clientX, y: event.clientY } : null;
   }
 
   protected onPointerMove(event: PointerEvent): void {
     // A collapsed divider stays put: the jitter of a double-click would
     // otherwise overwrite the position the reopen restores.
     if (!this.dragging || this.collapsedSide() !== null) return;
+    if (this.dragOrigin) {
+      if (Math.hypot(event.clientX - this.dragOrigin.x, event.clientY - this.dragOrigin.y) < DRAG_THRESHOLD) return;
+      this.dragOrigin = null;
+    }
     const rect = this.host.nativeElement.getBoundingClientRect();
     const raw =
       this.orientation() === 'horizontal'

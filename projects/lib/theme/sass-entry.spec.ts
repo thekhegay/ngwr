@@ -343,6 +343,14 @@ describe('rebrand()', { timeout: COMPILE_TIMEOUT }, () => {
     );
   });
 
+  it('re-emits the focus ring and field halo so they follow the rebranded primary', () => {
+    const set = tokens('(primary: #be123c)');
+
+    expect(set.get('--wr-focus-ring-color')).toBe('var(--wr-color-primary)');
+    expect(set.get('--wr-focus-ring-halo')).toBe('color-mix(in srgb, var(--wr-color-primary) 25%, transparent)');
+    expect(set.get('--wr-focus-field-halo')).toBe('color-mix(in srgb, var(--wr-focus-ring-color) 15%, transparent)');
+  });
+
   /**
    * `derived()` re-declares every `-ink` at its default share, and on `:root`
    * it lands after the theme's `@media (prefers-contrast: more)` block at the
