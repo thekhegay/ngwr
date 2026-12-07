@@ -133,7 +133,8 @@ export class WrRotateReveal {
   protected readonly width = computed(() => this.widths()?.[this.index()] ?? null);
 
   private readonly intersecting = signal(false);
-  private readonly hovered = signal(false);
+  private readonly pointerIn = signal(false);
+  private readonly focusIn = signal(false);
   /** One pass is over and `loop` is off: the first word stays. */
   private readonly done = signal(false);
   /** `afterNextRender` ran in a browser that can play. */
@@ -170,7 +171,6 @@ export class WrRotateReveal {
         );
         this.observer.observe(this.host.nativeElement);
         this.listen();
-        this.hovered.set(this.host.nativeElement.parentElement?.matches(':focus-within') ?? false);
         this.ready.set(true);
       });
     });
@@ -184,7 +184,8 @@ export class WrRotateReveal {
         this.intersecting() &&
         this.platform.pageVisible() &&
         !this.platform.prefersReducedMotion() &&
-        !this.hovered() &&
+        !this.pointerIn() &&
+        !this.focusIn() &&
         !this.done() &&
         this.words().length >= 2 &&
         this.outgoing() === null;
@@ -195,7 +196,14 @@ export class WrRotateReveal {
     effect(() => {
       const length = this.words().length;
       untracked(() => {
-        if (this.index() >= length) this.index.set(0);
+        if (this.index() >= length) {
+          this.index.set(0);
+          // The hold under way was for the word that went: the first one gets a whole hold.
+          if (this.timer !== null) {
+            this.clear();
+            this.arm();
+          }
+        }
         const outgoing = this.outgoing();
         if (outgoing !== null && outgoing >= length) this.outgoing.set(null);
         if (this.ready()) this.measure();
@@ -235,10 +243,13 @@ export class WrRotateReveal {
     const sentence = host.parentElement ?? host;
     this.listeners = new AbortController();
     const options = { signal: this.listeners.signal, passive: true };
-    sentence.addEventListener('pointerenter', () => this.hovered.set(true), options);
-    sentence.addEventListener('pointerleave', () => this.hovered.set(false), options);
-    sentence.addEventListener('focusin', () => this.hovered.set(true), options);
-    sentence.addEventListener('focusout', () => this.hovered.set(false), options);
+    sentence.addEventListener('pointerenter', () => this.pointerIn.set(true), options);
+    sentence.addEventListener('pointerleave', () => this.pointerIn.set(false), options);
+    sentence.addEventListener('focusin', () => this.focusIn.set(true), options);
+    sentence.addEventListener('focusout', () => this.focusIn.set(false), options);
+    // Listening starts late when the list grows to two words: the pointer or focus may already be in.
+    this.pointerIn.set(sentence.matches(':hover'));
+    this.focusIn.set(sentence.matches(':focus-within'));
     const view = this.doc.defaultView;
     view?.addEventListener('resize', () => this.measure(), options);
     const fonts = this.doc.fonts;
