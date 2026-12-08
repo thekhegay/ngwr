@@ -258,6 +258,14 @@ export class WrTypewriter {
       untracked(() => (on ? this.run() : this.clear()));
     });
 
+    // A shorter list swapped in: stay on a line that exists.
+    effect(() => {
+      const last = Math.max(0, this.lines().length - 1);
+      untracked(() => {
+        if (this.index() > last) this.index.set(last);
+      });
+    });
+
     inject(DestroyRef).onDestroy(() => {
       this.armer?.disconnect();
       this.armer = null;

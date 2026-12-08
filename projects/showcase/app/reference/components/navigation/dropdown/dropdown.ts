@@ -2,7 +2,7 @@ import { Component, signal } from '@angular/core';
 
 import { ChevronDown, Copy, Download, ExternalLink, Settings, Trash2 } from 'lucide';
 import { WrButton, WrButtonGroup } from 'ngwr/button';
-import { WrDropdown, WrDropdownItem, WrDropdownMenu, WrDropdownSubmenu } from 'ngwr/dropdown';
+import { WrDropdown, WrDropdownDivider, WrDropdownItem, WrDropdownMenu, WrDropdownSubmenu } from 'ngwr/dropdown';
 import { wrLucideIcons, provideWrIcons } from 'ngwr/icon';
 
 import DropdownPreview from './dropdown.preview';
@@ -28,6 +28,7 @@ import { API } from '#core/generated/api';
     WrDropdown,
     WrDropdownMenu,
     WrDropdownItem,
+    WrDropdownDivider,
     WrDropdownSubmenu,
     DocPageComponent,
     DocSectionComponent,
@@ -56,13 +57,12 @@ export default class DropdownComponent {
   protected readonly view = signal<'list' | 'cards'>('list');
 
   protected readonly snippets = {
-    basic: `<!-- Items do not close the menu: d.close() does. -->
-<button wr-btn type="button" [wrDropdown]="menu" #d="wrDropdown">Actions</button>
+    basic: `<button wr-btn type="button" [wrDropdown]="menu">Actions</button>
 
 <wr-dropdown-menu #menu>
-  <wr-dropdown-item icon="copy-outline" (click)="copy(); d.close()">Copy</wr-dropdown-item>
-  <wr-dropdown-item icon="download" (click)="download(); d.close()">Download</wr-dropdown-item>
-  <wr-dropdown-item icon="trash" (click)="remove(); d.close()">Delete</wr-dropdown-item>
+  <wr-dropdown-item icon="copy-outline" (click)="copy()">Copy</wr-dropdown-item>
+  <wr-dropdown-item icon="download" (click)="download()">Download</wr-dropdown-item>
+  <wr-dropdown-item icon="trash" (click)="remove()">Delete</wr-dropdown-item>
 </wr-dropdown-menu>`,
     positions: `<button wr-btn type="button" [wrDropdown]="menu" position="top-start">Top start</button>`,
     arrow: `<!-- On by default -->
@@ -71,6 +71,12 @@ export default class DropdownComponent {
 <button wr-btn type="button" [wrDropdown]="menu" [arrow]="false">Without arrow</button>`,
     hover: `<button wr-btn type="button" [wrDropdown]="menu" trigger="hover">Hover me</button>`,
     disabled: `<wr-dropdown-item icon="cog" disabled>Disabled item</wr-dropdown-item>`,
+    divider: `<wr-dropdown-menu #menu>
+  <wr-dropdown-item icon="copy-outline" (click)="copy()">Copy</wr-dropdown-item>
+  <wr-dropdown-item icon="download" (click)="download()">Download</wr-dropdown-item>
+  <wr-dropdown-divider />
+  <wr-dropdown-item icon="trash" (click)="remove()">Delete</wr-dropdown-item>
+</wr-dropdown-menu>`,
     disabledTrigger: `<button wr-btn type="button" [wrDropdown]="menu" [wrDropdownDisabled]="!canEdit()">Actions</button>`,
     manual: `<!-- One menu for every row: the click records the row, then opens -->
 @for (row of rows; track row.id) {
@@ -89,23 +95,23 @@ export default class DropdownComponent {
   <wr-dropdown-item radio [checked]="view() === 'list'" (click)="view.set('list')">List</wr-dropdown-item>
   <wr-dropdown-item radio [checked]="view() === 'cards'" (click)="view.set('cards')">Cards</wr-dropdown-item>
 </wr-dropdown-menu>`,
-    submenu: `<button wr-btn type="button" [wrDropdown]="fileMenu" #file="wrDropdown">File</button>
+    submenu: `<button wr-btn type="button" [wrDropdown]="fileMenu">File</button>
 
 <wr-dropdown-menu #fileMenu>
-  <wr-dropdown-item (click)="create(); file.close()">New</wr-dropdown-item>
+  <wr-dropdown-item (click)="create()">New</wr-dropdown-item>
   <wr-dropdown-item [wrDropdownSubmenu]="exportMenu">Export</wr-dropdown-item>
   <wr-dropdown-item [wrDropdownSubmenu]="shareMenu">Share</wr-dropdown-item>
 </wr-dropdown-menu>
 
 <wr-dropdown-menu #exportMenu>
-  <wr-dropdown-item (click)="export('csv'); file.close()">CSV</wr-dropdown-item>
-  <wr-dropdown-item (click)="export('pdf'); file.close()">PDF</wr-dropdown-item>
-  <wr-dropdown-item (click)="export('xlsx'); file.close()">Excel</wr-dropdown-item>
+  <wr-dropdown-item (click)="export('csv')">CSV</wr-dropdown-item>
+  <wr-dropdown-item (click)="export('pdf')">PDF</wr-dropdown-item>
+  <wr-dropdown-item (click)="export('xlsx')">Excel</wr-dropdown-item>
 </wr-dropdown-menu>
 
 <wr-dropdown-menu #shareMenu>
-  <wr-dropdown-item (click)="share('link'); file.close()">Link</wr-dropdown-item>
-  <wr-dropdown-item (click)="share('email'); file.close()">Email</wr-dropdown-item>
+  <wr-dropdown-item (click)="share('link')">Link</wr-dropdown-item>
+  <wr-dropdown-item (click)="share('email')">Email</wr-dropdown-item>
 </wr-dropdown-menu>`,
     split: `<wr-btn-group>
   <button wr-btn type="button" color="primary" (click)="save()">Save</button>
@@ -117,13 +123,12 @@ export default class DropdownComponent {
     aria-label="More ways to save"
     position="bottom-end"
     [wrDropdown]="saveMenu"
-    #more="wrDropdown"
   ></button>
 </wr-btn-group>
 
 <wr-dropdown-menu #saveMenu>
-  <wr-dropdown-item (click)="saveDraft(); more.close()">Save as draft</wr-dropdown-item>
-  <wr-dropdown-item (click)="saveAndClose(); more.close()">Save and close</wr-dropdown-item>
+  <wr-dropdown-item (click)="saveDraft()">Save as draft</wr-dropdown-item>
+  <wr-dropdown-item (click)="saveAndClose()">Save and close</wr-dropdown-item>
 </wr-dropdown-menu>`,
     triggerId: `<!-- The menu gets aria-labelledby="row-actions" -->
 <button wr-btn type="button" id="row-actions" [wrDropdown]="menu">Actions</button>

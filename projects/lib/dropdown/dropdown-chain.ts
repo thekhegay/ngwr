@@ -38,6 +38,33 @@ function listenForTypeahead(pane: HTMLElement, locale?: () => string | undefined
 }
 
 /**
+ * Choosing a leaf item closes the whole chain, from the root menu down.
+ *
+ * On the pane and in the capture phase, so the level is known before the
+ * consumer's own `(click)` runs: a handler that removes the row it was called
+ * on leaves nothing to find the menu by. Whether focus was in the menus is read
+ * then too, for the same reason. The root defers the close itself, so that
+ * handler still runs against an open menu. A disabled item and an item
+ * that opens a menu of its own close nothing. The listener goes with the pane.
+ */
+function listenForChoice(level: WrDropdownLevel): void {
+  level.pane.addEventListener(
+    'click',
+    event => {
+      const item = event.target instanceof Element ? event.target.closest('.wr-dropdown-item') : null;
+      if (!item || item.matches('.wr-dropdown-item--disabled, .wr-dropdown-submenu-trigger, .wr-dropdown-trigger')) {
+        return;
+      }
+      let root = level;
+      while (root.parent) root = root.parent;
+      const focusWasInside = wrDropdownLevelOf(root, document.activeElement) !== null;
+      root.chosen?.(focusWasInside);
+    },
+    true
+  );
+}
+
+/**
  * One open menu of a dropdown: the root, or a submenu hanging off an item.
  *
  * Every level is its own overlay pane, a sibling of the others in the overlay
@@ -54,6 +81,8 @@ export interface WrDropdownLevel {
   child: WrDropdownLevel | null;
   /** Close this level and every level below it. */
   close(): void;
+  /** Root only: an item of the chain was chosen, so the whole chain closes. */
+  chosen?(focusWasInside: boolean): void;
   /** Root only: the pointer left a pane below for `related`. */
   pointerLeft?(related: EventTarget | null): void;
 }
@@ -70,6 +99,7 @@ export function wrDropdownRegisterLevel(
 ): (event: KeyboardEvent) => void {
   levels.set(level.pane, level);
   if (level.parent) level.parent.child = level;
+  listenForChoice(level);
   return listenForTypeahead(level.pane, locale);
 }
 

@@ -95,14 +95,14 @@ export class ScheduleComponent {
   label?: string;
   icon?: WrIconName;
   disabled?: boolean;
-  /** Accessible name for an icon-only segment, which has no text to read. */
+  /** Accessible name, read instead of the label. An icon-only segment needs one. */
   ariaLabel?: string;
 }`;
 
   protected readonly typeRows: readonly DocApiRow[] = [
     {
       name: 'ariaLabel',
-      description: 'Accessible name for an icon-only option. Falls back to `value`.',
+      description: 'Accessible name, read instead of `label`. An icon-only option falls back to `value`.',
       type: 'string',
       default: '—',
     },

@@ -24,12 +24,14 @@ import {
 @Component({
   imports: [WrRippleGrid],
   template: `<main class="wrap">
-    <wr-ripple-grid />
+    <wr-ripple-grid [spacing]="spacing()" />
     <p>Not found</p>
     <button type="button">Go home</button>
   </main>`,
 })
-class Host {}
+class Host {
+  readonly spacing = signal(32);
+}
 
 interface FakeContext {
   lineWidth: number;
@@ -291,6 +293,19 @@ describe('WrRippleGrid', () => {
     expect(el.textContent).toBe('');
     expect(el.querySelector('[tabindex], a, button')).toBeNull();
     expect(el.nextElementSibling?.textContent).toBe('Not found');
+  });
+
+  it('lays the lines out again when the spacing changes', async () => {
+    const fixture = await render();
+    layout(320, 160);
+    inView();
+    ctx.moveTo.mockClear();
+
+    fixture.componentInstance.spacing.set(64);
+    fixture.detectChanges();
+
+    const { xs, ys } = rippleGridLayout(320, 160, 64);
+    expect(ctx.moveTo).toHaveBeenCalledTimes(xs.length + ys.length);
   });
 
   it('draws the flat grid once, as straight lines, and does not start the loop', async () => {

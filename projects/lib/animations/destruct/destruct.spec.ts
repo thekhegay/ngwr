@@ -9,11 +9,12 @@ import { DESTRUCT_SHIFT, DESTRUCT_STEP, WrDestruct } from './destruct';
 @Component({
   imports: [WrDestruct],
   template: `<a href="#"
-    ><i class="mark"></i><span wrDestruct>{{ word() }}</span></a
+    ><i class="mark"></i><span wrDestruct [shift]="shift()">{{ word() }}</span></a
   >`,
 })
 class Host {
   readonly word = signal('ngwr');
+  readonly shift = signal(DESTRUCT_SHIFT);
 }
 
 @Component({
@@ -366,6 +367,22 @@ describe('WrDestruct', () => {
     expect(frames.pending).toBe(0);
     expect(wearing(el)).toBe(false);
     expect(scale(fixture)).toBe(0);
+  });
+
+  it('applies a new shift to a run in flight', async () => {
+    const fixture = await render(Host);
+    const link = (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('a')!;
+
+    enter(link, fixture);
+    frames.at(0);
+    const up = run(fixture, 60);
+    expect(up.scales[up.scales.length - 1]).toBe(PEAK);
+
+    fixture.componentInstance.shift.set(DESTRUCT_SHIFT * 2);
+    fixture.detectChanges();
+    const more = run(fixture, 5, up.now);
+
+    expect(more.scales[more.scales.length - 1]).toBe(PEAK * 2);
   });
 
   it('mounts nothing under reduced motion', async () => {

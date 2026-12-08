@@ -568,6 +568,14 @@ $ink-mix-more: (
 
   @include derived;
 
+  // The ring is composed from `primary`, so only a rebrand of `primary` redeclares it:
+  // any other rebrand leaves a consumer's own `:root` override of the ring to inherit.
+  @if map.has-key($colors, primary) {
+    --wr-focus-ring-color: var(--wr-color-primary);
+    --wr-focus-ring-halo: color-mix(in srgb, var(--wr-color-primary) 25%, transparent);
+    --wr-focus-field-halo: color-mix(in srgb, var(--wr-focus-ring-color) 15%, transparent);
+  }
+
   // After `derived()` and never before it: Sass emits a nested `@media` where it
   // sits, so the declarations it carries win only if they come later.
   @media (prefers-contrast: more) {

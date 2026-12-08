@@ -223,8 +223,7 @@ export class WrDropdownHarness extends ContentContainerComponentHarness {
   /**
    * Open the menu if it is closed, then click the first item matching the filters.
    *
-   * Picking does NOT close the menu — there is no close-on-select in the item or
-   * the menu, so a consumer who wants one calls `close()` themselves.
+   * Picking closes the menu, submenus included, unless the item opens a submenu.
    */
   async clickItem(filters: WrDropdownItemHarnessFilters): Promise<void> {
     await this.open();
@@ -321,8 +320,8 @@ export class WrDropdownHarness extends ContentContainerComponentHarness {
  * reads a menu reads the submenu, scoped the same way, by the id the item
  * publishes. Two things differ. `hoverTrigger()` opens nothing by itself: the
  * item waits out its `showDelay`, which is the spec's own fake timer to
- * advance. And clicking a leaf item closes every submenu, so `clickItem()`
- * leaves this one closed, while the root menu stays open as it always has.
+ * advance. And clicking a leaf item closes every level, the root menu included,
+ * so `clickItem()` leaves this one closed.
  *
  * Which side the submenu opened on is not readable: jsdom has no layout.
  *

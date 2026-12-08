@@ -22,10 +22,14 @@ import { wrCheckStyles } from 'ngwr/utils';
  * <wr-dropdown-item radio [checked]="view() === 'list'" (click)="view.set('list')">List</wr-dropdown-item>
  * ```
  *
+ * Activating an item (a click, Enter or Space) closes the menu and every
+ * submenu, after your `(click)` handler has run. A disabled item and an item
+ * that opens a submenu close nothing.
+ *
  * Set `checked` to `true` or `false` and the row reserves a check column and
  * announces itself as `menuitemcheckbox` (or `menuitemradio` with `radio`),
  * with `aria-checked`. The item never flips the state: bind `(click)` and
- * update what `checked` reads. A click still leaves the menu open.
+ * update what `checked` reads. A checkable item closes the menu like any other.
  */
 @Component({
   selector: 'wr-dropdown-item',

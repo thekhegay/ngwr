@@ -110,6 +110,13 @@ class Backdrop implements WrCanvasBackdrop {
     this.sync();
   }
 
+  relayout(): void {
+    if (!this.ctx || this.width <= 0 || this.height <= 0) return;
+    this.scene.layout(this.width, this.height);
+    this.draw();
+    this.sync();
+  }
+
   sync(): void {
     const platform = this.platform;
     if (!platform) return;
@@ -252,6 +259,8 @@ export interface WrCanvasBackdrop {
   readonly running: boolean;
   /** Starts or stops the loop after the scene changed: the gates, then `scene.active()`. */
   sync(): void;
+  /** Lays the scene out again at the current size, after an input it reads changed, and repaints. */
+  relayout(): void;
   /** Paints the scene once, outside the loop. */
   draw(): void;
 }

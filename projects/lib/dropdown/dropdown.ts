@@ -15,6 +15,7 @@ import {
   Directive,
   ElementRef,
   Injector,
+  PendingTasks,
   ViewContainerRef,
   effect,
   inject,
@@ -31,7 +32,14 @@ import {
   WrOutsideClick,
   wrFollowDirection,
 } from 'ngwr/overlay';
-import { WR_LIVE_LOCALE, wrToClassList, wrCheckStyles, type WrClassInput, wrRestoreFocus } from 'ngwr/utils';
+import {
+  WR_LIVE_LOCALE,
+  wrToClassList,
+  wrCheckStyles,
+  type WrClassInput,
+  wrNoteFocusReturn,
+  wrRestoreFocus,
+} from 'ngwr/utils';
 
 import {
   type WrDropdownLevel,
@@ -60,6 +68,9 @@ const isSidePlacement = (name: WrDropdownPosition): boolean => name.startsWith('
  *   <wr-dropdown-item icon="trash" (click)="remove()">Delete</wr-dropdown-item>
  * </wr-dropdown-menu>
  * ```
+ *
+ * Activating an item closes the menu, submenus included, and focus that was in
+ * the menu goes back to the trigger, as it does on Escape.
  *
  * @see https://ngwr.dev/reference/components/dropdown
  */
@@ -164,6 +175,7 @@ export class WrDropdown {
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly focusMonitor = inject(FocusMonitor);
+  private readonly pendingTasks = inject(PendingTasks);
   private readonly overlay = inject(WR_OVERLAY);
   /**
    * The reading direction the open menu has to keep up with.
@@ -217,6 +229,10 @@ export class WrDropdown {
 
   /** The root menu's link to the submenus open below it. */
   private level: WrDropdownLevel | null = null;
+
+  /** Whether an item's activation asked for the close under way. */
+  private closedByItem = false;
+  private choiceHadFocus = false;
 
   /** The open root menu's type-ahead, for a letter typed on the trigger. */
   private typeInMenu: ((event: KeyboardEvent) => void) | null = null;
@@ -394,13 +410,25 @@ export class WrDropdown {
     const portal = new TemplatePortal(this.menu().contentTpl(), this.vcr);
     this.overlayRef.attach(portal);
 
-    this.level = {
+    const level: WrDropdownLevel = {
       pane,
       parent: null,
       child: null,
       close: () => this.close(),
+      // A task, not a microtask: a browser runs microtasks between the listeners
+      // of one real click, and the item's own `(click)` must still see an open
+      // menu. Tracked, so `whenStable` in a test waits for the close.
+      chosen: focusWasInside =>
+        void this.pendingTasks.run(async () => {
+          await new Promise(resolve => setTimeout(resolve));
+          if (this.level !== level) return;
+          this.closedByItem = true;
+          this.choiceHadFocus = focusWasInside;
+          this.close();
+        }),
       pointerLeft: related => this.onMenusLeave(related),
     };
+    this.level = level;
     this.typeInMenu = wrDropdownRegisterLevel(this.level, () => this.liveLocale?.());
 
     // Opening moves no focus unless `wrDropdownAutoFocus` asks: the trigger keeps it, and
@@ -449,6 +477,10 @@ export class WrDropdown {
    */
   private closeOverlay(notify = true): void {
     if (!this.overlayRef) return;
+    const byItem = this.closedByItem;
+    this.closedByItem = false;
+    const choiceHadFocus = this.choiceHadFocus;
+    this.choiceHadFocus = false;
     if (this.trigger() === 'hover') {
       this.overlayRef.overlayElement.removeEventListener('mouseleave', this.onOverlayMouseLeave);
     }
@@ -458,7 +490,10 @@ export class WrDropdown {
     // from wherever the user has since moved.
     // Submenus count, and are read before they close: each hands focus to its
     // own item on the way out.
-    const focusWasInside = this.inMenus(document.activeElement);
+    // An item's handler may have removed the focused row, which drops focus to
+    // `<body>` before this runs: that counts as inside, anywhere else it does not.
+    const active = document.activeElement;
+    const focusWasInside = this.inMenus(active) || (byItem && choiceHadFocus && (!active || active === document.body));
     if (this.level) {
       this.level.child?.close();
       wrDropdownReleaseLevel(this.level);
@@ -469,6 +504,10 @@ export class WrDropdown {
     this.overlayRef = null;
     if (notify) {
       if (focusWasInside) wrRestoreFocus(this.host.nativeElement, this.focusMonitor);
+      // A dialog opened from an item has the focus by now, and gives it back to
+      // that item, which is gone: the trigger stands in for it. Only on an
+      // item's close: any other one would overwrite a return it does not own.
+      else if (byItem) wrNoteFocusReturn(this.host.nativeElement);
       this.closed.emit();
     }
   }

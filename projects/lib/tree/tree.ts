@@ -856,7 +856,7 @@ export class WrTree<TId = string> implements FormValueControl<unknown> {
       const over = this.overscan();
       // Clamp `first` so a transient effRowH shrink (auto-measure landing below the
       // fallback within one frame) can't push it past the list and slice to empty.
-      const first = Math.min(Math.floor(this.scrollTop() / h), total - 1);
+      const first = Math.min(Math.floor(Math.max(0, this.scrollTop() - this.listPadPx()) / h), total - 1);
       // `+ 1` covers the partial row at the viewport's bottom edge even at overscan 0.
       const count = Math.ceil(vp / h) + 1;
       const start = Math.max(0, first - over);
@@ -933,7 +933,7 @@ export class WrTree<TId = string> implements FormValueControl<unknown> {
     const from = this.sticky() ? Math.max(0, top + this.listPadPx() - lead) : top;
     let next = cur;
     if (from < cur) next = from;
-    else if (top + h > cur + vp) next = top + h - vp;
+    else if (top + h + this.listPadPx() > cur + vp) next = top + h + this.listPadPx() - vp;
     if (next !== cur) {
       this.scrollTop.set(next);
       this.listElement?.scrollTo({ top: next });

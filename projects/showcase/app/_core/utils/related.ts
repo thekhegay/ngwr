@@ -89,7 +89,14 @@ export const RELATED: Readonly<Record<string, readonly string[]>> = {
     'reference/services/storage',
     'reference/services/meta',
   ],
-  'docs/installation': ['docs/configuration', 'guides/theming', 'icons/overview', 'guides/csp', 'docs/migration'],
+  'docs/installation': [
+    'docs/configuration',
+    'guides/theming',
+    'icons/overview',
+    'guides/csp',
+    'guides/ssr',
+    'docs/migration',
+  ],
   'docs/introduction': ['docs/installation', 'docs/configuration', 'guides/theming', 'docs/migration'],
   'docs/mcp-server': ['docs/skills', 'docs/installation'],
   'docs/migration': ['docs/configuration', 'guides/theming', 'guides/tokens/colors', 'docs/installation'],
@@ -720,6 +727,11 @@ export const RELATED: Readonly<Record<string, readonly string[]>> = {
     'reference/components/textarea',
     'reference/components/input',
     'reference/components/mention',
+  ],
+  'reference/directives/busy': [
+    'reference/components/spinner',
+    'reference/components/load-state',
+    'reference/components/skeleton',
   ],
   'reference/directives/click-outside': [
     'reference/components/popover',

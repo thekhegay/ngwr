@@ -14,7 +14,7 @@
  * entry means the class is not exported from any `public-api.ts` — fix it
  * there, not here. The scan is `scripts/lib/build-selector-map.ts`.
  *
- * 213 of 228 declarations are mapped: 0 carry no selector and
+ * 214 of 229 declarations are mapped: 0 carry no selector and
  * 15 are internal classes no entry point publishes. A deliberate subset,
  * not a lossy one — the generator throws rather than skipping what it cannot read.
  */
@@ -86,6 +86,7 @@ export const SELECTORS = {
     "wr-donut-chart": { symbol: "WrDonutChart", path: "ngwr/charts/donut-chart" },
     "wr-dot-grid": { symbol: "WrDotGrid", path: "ngwr/animations/dot-grid" },
     "wr-drawer": { symbol: "WrDrawer", path: "ngwr/drawer" },
+    "wr-dropdown-divider": { symbol: "WrDropdownDivider", path: "ngwr/dropdown" },
     "wr-dropdown-item": { symbol: "WrDropdownItem", path: "ngwr/dropdown" },
     "wr-dropdown-menu": { symbol: "WrDropdownMenu", path: "ngwr/dropdown" },
     "wr-editor": { symbol: "WrEditor", path: "ngwr/editor" },
@@ -192,7 +193,7 @@ export const SELECTORS = {
     "wrAutofocus": { symbol: "WrAutofocus", path: "ngwr/directives" },
     "wrAutosize": { symbol: "WrAutosize", path: "ngwr/directives" },
     "wrBlurReveal": { symbol: "WrBlurReveal", path: "ngwr/animations/blur-reveal" },
-    "wrBusy": { symbol: "WrBusy", path: "ngwr/spinner" },
+    "wrBusy": { symbol: "WrBusy", path: "ngwr/busy" },
     "wrCalendarEvent": { symbol: "WrCalendarEventTemplate", path: "ngwr/event-calendar" },
     "wrClickOutside": { symbol: "WrClickOutside", path: "ngwr/directives" },
     "wrClickSparks": { symbol: "WrClickSparks", path: "ngwr/animations/click-sparks" },
@@ -295,6 +296,7 @@ export const STYLE_ENTRY_POINTS: readonly string[] = [
   "ngwr/badge",
   "ngwr/breadcrumbs",
   "ngwr/burger",
+  "ngwr/busy",
   "ngwr/button",
   "ngwr/calendar",
   "ngwr/card",

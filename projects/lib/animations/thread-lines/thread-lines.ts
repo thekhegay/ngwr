@@ -209,12 +209,17 @@ export class WrThreadLines {
       this.platform.pageVisible();
       this.platform.prefersReducedMotion();
       this.mirrored();
+      this.speed();
+      this.parting();
       untracked(() => this.sync());
     });
     effect(() => {
       this.count();
       this.fray();
       this.angle();
+      this.amplitude();
+      this.thickness();
+      this.parting();
       untracked(() => this.still());
     });
     wrWatchColorScheme(() => {
@@ -248,11 +253,13 @@ export class WrThreadLines {
       this.viewObserver = new IntersectionObserver(entries => {
         this.inView = entries[entries.length - 1]?.isIntersecting ?? false;
         this.sync();
+        if (!this.running && !this.platform.prefersReducedMotion()) this.still();
       });
       this.viewObserver.observe(host);
     } else {
       this.inView = true;
       this.sync();
+      if (!this.running && !this.platform.prefersReducedMotion()) this.still();
     }
 
     const canvas = this.canvasRef().nativeElement;
@@ -379,6 +386,7 @@ export class WrThreadLines {
     const rect = this.canvasRef().nativeElement.getBoundingClientRect();
     this.pointerX = event.clientX - rect.left;
     this.pointerY = event.clientY - rect.top;
+    if (!this.running && !this.platform.prefersReducedMotion()) this.sync();
   };
 
   private readonly onPointerLeave = (): void => {
@@ -397,7 +405,7 @@ export class WrThreadLines {
   private sync(): void {
     const reduced = this.platform.prefersReducedMotion();
     const allowed = this.mounted && this.width > 0 && this.inView && this.platform.pageVisible();
-    const run = allowed && !reduced;
+    const run = allowed && !reduced && (untracked(this.speed) > 0 || this.parted());
     if (run !== this.running) {
       this.running = run;
       if (run) {
@@ -443,6 +451,11 @@ export class WrThreadLines {
     this.lastFrame = now;
     this.advance(dt);
     this.draw();
+    // Nothing left to move: the loop rests until the pointer, a resize or a retheme.
+    if (untracked(this.speed) <= 0 && !this.parted()) {
+      this.running = false;
+      return;
+    }
     if (this.running) this.rafId = requestAnimationFrame(this.frameLoop);
   };
 

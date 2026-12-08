@@ -353,6 +353,24 @@ describe('WrDecode', () => {
     expect(slots(el)[0]).not.toBe(built[0]);
   });
 
+  it('puts the text back when motion is reduced while it plays', async () => {
+    const reduced = signal(false);
+    const fixture = await render(Host, [
+      { provide: WrPlatform, useValue: { prefersReducedMotion: reduced, pageVisible: signal(true) } },
+    ]);
+    const el = target(fixture);
+    const before = Array.from(el.childNodes);
+    play();
+    expect(el.classList.contains('wr-decode--run')).toBe(true);
+
+    reduced.set(true);
+    fixture.detectChanges();
+
+    expect(el.classList.contains('wr-decode--run')).toBe(false);
+    expect(Array.from(el.childNodes)).toEqual(before);
+    expect(frames.pending).toBe(0);
+  });
+
   it('leaves the DOM alone under reduced motion', async () => {
     const fixture = await render(Host, [platform(true)]);
     const el = target(fixture);

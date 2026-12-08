@@ -258,6 +258,23 @@ describe('WrBlurReveal', () => {
     expect(el.classList.contains('wr-blur-reveal--run')).toBe(false);
   });
 
+  it('puts the text back when motion is reduced while it plays', async () => {
+    const reduced = signal(false);
+    const fixture = await render(Host, [
+      { provide: WrPlatform, useValue: { prefersReducedMotion: reduced, pageVisible: signal(true) } },
+    ]);
+    const el = target(fixture);
+    const before = Array.from(el.childNodes);
+    enterView();
+    expect(el.classList.contains('wr-blur-reveal--run')).toBe(true);
+
+    reduced.set(true);
+    fixture.detectChanges();
+
+    expect(el.classList.contains('wr-blur-reveal--run')).toBe(false);
+    expect(Array.from(el.childNodes)).toEqual(before);
+  });
+
   it('leaves the DOM alone under reduced motion', async () => {
     const fixture = await render(Host, [platform(true)]);
     const el = target(fixture);

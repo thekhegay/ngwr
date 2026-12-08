@@ -93,6 +93,11 @@ describe('WrDropdownSubmenu', () => {
     vi.advanceTimersByTime(ms);
     fixture.detectChanges();
   };
+  /** The close after a choice waits a task, then resumes in a microtask. */
+  const settleChoice = async (): Promise<void> => {
+    await vi.advanceTimersByTimeAsync(0);
+    fixture.detectChanges();
+  };
 
   /** Open the root from the keyboard and walk in, so focus is on its first item. */
   const openRoot = async (): Promise<void> => {
@@ -357,18 +362,28 @@ describe('WrDropdownSubmenu', () => {
     expect(document.activeElement).toBe(item('Export'));
   });
 
-  it('closes every submenu when a leaf is chosen, and leaves the root menu to its own rule', async () => {
+  it('closes every level when a leaf is chosen, and hands focus back to the trigger', async () => {
     await openRoot();
     click(item('Export'));
     click(item('PDF'));
     item('A4').focus();
 
     click(item('A4'));
+    await settleChoice();
 
     expect(fixture.componentInstance.picked).toEqual(['a4']);
-    expect(panes()).toHaveLength(1);
-    expect(document.activeElement).toBe(item('Export'));
-    // The root menu has no close-on-select: it stays until `close()`.
+    expect(panes()).toHaveLength(0);
+    expect(document.activeElement).toBe(trigger());
+    expect(fixture.componentInstance.events).toEqual(['opened', 'closed']);
+  });
+
+  it('closes nothing when the item chosen opens a submenu', async () => {
+    await openRoot();
+    click(item('Export'));
+    key(item('PDF'), 'Enter');
+    await settleChoice();
+
+    expect(panes()).toHaveLength(3);
     expect(fixture.componentInstance.events).toEqual(['opened']);
   });
 
@@ -378,10 +393,11 @@ describe('WrDropdownSubmenu', () => {
     key(item('Export'), 'ArrowRight');
 
     key(item('CSV'), 'Enter');
+    await settleChoice();
 
     expect(fixture.componentInstance.picked).toEqual(['csv']);
-    expect(panes()).toHaveLength(1);
-    expect(document.activeElement).toBe(item('Export'));
+    expect(panes()).toHaveLength(0);
+    expect(document.activeElement).toBe(trigger());
   });
 
   it('closes with the root menu, which reports itself once', async () => {

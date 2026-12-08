@@ -1,8 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 
-import { WrButton } from 'ngwr/button';
-import { WrInput } from 'ngwr/input';
-import { WrBusy, WrSpinner } from 'ngwr/spinner';
+import { WrSpinner } from 'ngwr/spinner';
 
 import SpinnerPreview from './spinner.preview';
 
@@ -22,9 +20,6 @@ import { API } from '#core/generated/api';
     SpinnerPreview,
     DocOverviewComponent,
     WrSpinner,
-    WrBusy,
-    WrButton,
-    WrInput,
     DocPageComponent,
     DocSectionComponent,
     DocSnippetComponent,
@@ -32,13 +27,7 @@ import { API } from '#core/generated/api';
   ],
 })
 export default class SpinnerComponent {
-  protected readonly busy = signal(false);
-
   protected readonly snippets = {
-    busy: `<form [wrBusy]="busy()" wrBusyLabel="Saving">
-  <input wrInput placeholder="Name" aria-label="Name" />
-  <wr-btn (click)="save()">Save</wr-btn>
-</form>`,
     basic: `<wr-spinner />`,
     sizes: `<wr-spinner size="sm" />
 <wr-spinner size="md" />
@@ -49,10 +38,4 @@ export default class SpinnerComponent {
   };
 
   protected readonly api = API.WrSpinner;
-  protected readonly busyApi = API.WrBusy;
-
-  protected save(): void {
-    this.busy.set(true);
-    setTimeout(() => this.busy.set(false), 2000);
-  }
 }

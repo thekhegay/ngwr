@@ -133,10 +133,13 @@ export class WrRotateReveal {
   protected readonly width = computed(() => this.widths()?.[this.index()] ?? null);
 
   private readonly intersecting = signal(false);
-  private readonly hovered = signal(false);
+  private readonly pointerIn = signal(false);
+  private readonly focusIn = signal(false);
   /** One pass is over and `loop` is off: the first word stays. */
   private readonly done = signal(false);
-  /** `afterNextRender` ran in a browser that can play: the cycle may run. */
+  /** `afterNextRender` ran in a browser that can play. */
+  private readonly playable = signal(false);
+  /** The list has two words or more and is being watched: the cycle may run. */
   private readonly ready = signal(false);
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
@@ -154,14 +157,22 @@ export class WrRotateReveal {
 
     afterNextRender(() => {
       if (this.platform.prefersReducedMotion() || typeof IntersectionObserver === 'undefined') return;
-      if (this.words().length < 2) return;
-      this.observer = new IntersectionObserver(
-        entries => this.intersecting.set(entries[entries.length - 1]?.isIntersecting ?? false),
-        { threshold: VIEW_THRESHOLD }
-      );
-      this.observer.observe(this.host.nativeElement);
-      this.listen();
-      this.ready.set(true);
+      this.playable.set(true);
+    });
+
+    // A list of one word has nothing to rotate to: the watching starts once there are two.
+    effect(() => {
+      if (!this.playable() || this.words().length < 2) return;
+      untracked(() => {
+        if (this.observer) return;
+        this.observer = new IntersectionObserver(
+          entries => this.intersecting.set(entries[entries.length - 1]?.isIntersecting ?? false),
+          { threshold: VIEW_THRESHOLD }
+        );
+        this.observer.observe(this.host.nativeElement);
+        this.listen();
+        this.ready.set(true);
+      });
     });
 
     // One place decides whether the hold counts: in view, page visible, not
@@ -173,10 +184,30 @@ export class WrRotateReveal {
         this.intersecting() &&
         this.platform.pageVisible() &&
         !this.platform.prefersReducedMotion() &&
-        !this.hovered() &&
+        !this.pointerIn() &&
+        !this.focusIn() &&
         !this.done() &&
+        this.words().length >= 2 &&
         this.outgoing() === null;
       untracked(() => (on ? this.arm() : this.clear()));
+    });
+
+    // A list swapped after the first render: keep the index on a word and measure the new ones.
+    effect(() => {
+      const length = this.words().length;
+      untracked(() => {
+        if (this.index() >= length) {
+          this.index.set(0);
+          // The hold under way was for the word that went: the first one gets a whole hold.
+          if (this.timer !== null) {
+            this.clear();
+            this.arm();
+          }
+        }
+        const outgoing = this.outgoing();
+        if (outgoing !== null && outgoing >= length) this.outgoing.set(null);
+        if (this.ready()) this.measure();
+      });
     });
 
     inject(DestroyRef).onDestroy(() => {
@@ -212,10 +243,13 @@ export class WrRotateReveal {
     const sentence = host.parentElement ?? host;
     this.listeners = new AbortController();
     const options = { signal: this.listeners.signal, passive: true };
-    sentence.addEventListener('pointerenter', () => this.hovered.set(true), options);
-    sentence.addEventListener('pointerleave', () => this.hovered.set(false), options);
-    sentence.addEventListener('focusin', () => this.hovered.set(true), options);
-    sentence.addEventListener('focusout', () => this.hovered.set(false), options);
+    sentence.addEventListener('pointerenter', () => this.pointerIn.set(true), options);
+    sentence.addEventListener('pointerleave', () => this.pointerIn.set(false), options);
+    sentence.addEventListener('focusin', () => this.focusIn.set(true), options);
+    sentence.addEventListener('focusout', () => this.focusIn.set(false), options);
+    // Listening starts late when the list grows to two words: the pointer or focus may already be in.
+    this.pointerIn.set(sentence.matches(':hover'));
+    this.focusIn.set(sentence.matches(':focus-within'));
     const view = this.doc.defaultView;
     view?.addEventListener('resize', () => this.measure(), options);
     const fonts = this.doc.fonts;
@@ -269,7 +303,9 @@ export class WrRotateReveal {
   /** The next word takes the slot: the one on show starts leaving. The first word coming back ends the pass. */
   private swap(): void {
     const from = this.index();
-    const to = (from + 1) % this.words().length;
+    const length = this.words().length;
+    if (length < 2) return;
+    const to = (from + 1) % length;
     if (this.widths() === null) this.measure();
     this.outgoing.set(from);
     this.index.set(to);

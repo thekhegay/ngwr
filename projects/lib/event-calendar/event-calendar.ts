@@ -12,17 +12,20 @@ import type { TemplateRef } from '@angular/core';
 import {
   Component,
   DOCUMENT,
+  DestroyRef,
   ElementRef,
   Injector,
   ViewEncapsulation,
   afterNextRender,
   computed,
   contentChild,
+  effect,
   inject,
   input,
   model,
   output,
   signal,
+  untracked,
 } from '@angular/core';
 
 import { WrButton, WrButtonGroup } from 'ngwr/button';
@@ -45,6 +48,9 @@ import type {
  */
 
 const MINUTES_PER_DAY = 24 * 60;
+
+/** Longest delay `setTimeout` accepts. */
+const MAX_TIMEOUT = 2 ** 31 - 1;
 const DAYS_PER_WEEK = 7;
 const MONTH_ROWS = 6;
 
@@ -200,6 +206,38 @@ interface DragState {
 export class WrEventCalendar {
   constructor() {
     if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('event-calendar');
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      // The first render may have read today just before a midnight that has passed since.
+      this.midnight.update(n => n + 1);
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      // Read tracked: a display zone that changes moves the next midnight too.
+      effect(
+        () => {
+          this.midnight();
+          const now = this.adapter.today();
+          // From today's start, not from now: a day added to a late hour can land in a DST gap.
+          const start = this.adapter.createDate(
+            this.adapter.getYear(now),
+            this.adapter.getMonth(now),
+            this.adapter.getDate(now)
+          );
+          const tomorrow = this.adapter.addDays(start, 1);
+          const next = this.adapter.createDate(
+            this.adapter.getYear(tomorrow),
+            this.adapter.getMonth(tomorrow),
+            this.adapter.getDate(tomorrow)
+          );
+          untracked(() => {
+            clearTimeout(timer);
+            const wait = Math.min(Math.max(next.getTime() - Date.now(), 1000), MAX_TIMEOUT);
+            timer = setTimeout(() => this.midnight.update(n => n + 1), wait);
+          });
+        },
+        { injector: this.injector }
+      );
+      destroyRef.onDestroy(() => clearTimeout(timer));
+    });
   }
 
   /** Everything to render. Never mutated — see `eventChange`. */
@@ -245,6 +283,14 @@ export class WrEventCalendar {
   private readonly document = inject(DOCUMENT);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly injector = inject(Injector);
+
+  /** Bumped at each midnight, so a calendar left open does not keep marking yesterday. */
+  private readonly midnight = signal(0);
+  /** The adapter's today; a computed that reads it also runs again at each midnight. */
+  private today(): Date {
+    this.midnight();
+    return this.adapter.today();
+  }
   private readonly dir = inject(Directionality, { optional: true });
   private readonly chipTpl = contentChild(WrCalendarEventTemplate);
 
@@ -437,7 +483,7 @@ export class WrEventCalendar {
           day: String(this.adapter.getDate(date)),
           label: this.adapter.format(date, 'longDate'),
           inMonth: this.adapter.getMonth(date) === month,
-          isToday: this.adapter.isSameDay(date, this.adapter.today()),
+          isToday: this.adapter.isSameDay(date, this.today()),
           bands: bands[col],
           hidden: hidden[col],
         })),
@@ -460,7 +506,7 @@ export class WrEventCalendar {
       weekday: weekdays[(this.adapter.getDayOfWeek(date) - first + DAYS_PER_WEEK) % DAYS_PER_WEEK],
       day: String(this.adapter.getDate(date)),
       label: this.adapter.format(date, 'longDate'),
-      isToday: this.adapter.isSameDay(date, this.adapter.today()),
+      isToday: this.adapter.isSameDay(date, this.today()),
     }));
   });
 
@@ -1064,7 +1110,8 @@ export class WrEventCalendar {
   }
 
   private clock(minutes: number): string {
-    const date = this.adapter.setTime(this.adapter.today(), Math.floor(minutes / 60), minutes % 60, 0);
+    // A fixed mid-winter day: today may be a DST gap day, where 02:00 does not exist.
+    const date = this.adapter.setTime(this.adapter.createDate(2024, 0, 15), Math.floor(minutes / 60), minutes % 60, 0);
     return this.adapter.format(date, 'time');
   }
 

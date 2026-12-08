@@ -135,7 +135,7 @@ it('builds up a multi selection', async () => {
   expect(await menu.getFocusedItemText()).toBe('Rename');
 
   await menu.clickItem({ text: 'Rename' });
-  expect(await menu.isOpen()).toBe(true);   // picking does not close the menu
+  expect(await menu.isOpen()).toBe(false);   // picking closes the menu
 });`,
 
     datePicker: `// Pin the locale your assertions are written in.
@@ -1054,7 +1054,7 @@ export class MyWidgetHarness extends ComponentHarness {
     },
     {
       name: 'clickItem(filters)',
-      description: 'Opens if needed, then clicks the first match. The menu stays open.',
+      description: 'Opens if needed, then clicks the first match, which closes the menu.',
       type: 'Promise<void>',
     },
     {

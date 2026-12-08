@@ -98,6 +98,18 @@ describe('WrSegmented', () => {
     expect(picked()).toBe('day');
   });
 
+  it('names a segment by its ariaLabel, with or without a label', () => {
+    fixture.componentInstance.options.set([
+      { value: '1', label: '1', ariaLabel: 'Floor 1' },
+      { value: '2', label: '2' },
+      { value: 'list', icon: 'list', ariaLabel: 'List view' },
+      { value: 'grid', icon: 'grid' },
+    ]);
+    fixture.detectChanges();
+
+    expect(segments().map(s => s.getAttribute('aria-label'))).toEqual(['Floor 1', null, 'List view', 'grid']);
+  });
+
   it('hides the sliding thumb from assistive tech', () => {
     // It is a decoration that tracks the selection; announced, it would be a
     // stray unlabelled element inside the group.
@@ -254,6 +266,22 @@ class FieldHost {
   });
 }
 
+/** A field whose first segment carries a name of its own. */
+@Component({
+  imports: [WrFormField, WrSegmented],
+  template: `
+    <wr-form-field label="Range">
+      <wr-segmented [options]="options" />
+    </wr-form-field>
+  `,
+})
+class NamedFieldHost {
+  readonly options: readonly WrSegmentedOption<number>[] = [
+    { value: 1, label: '1', ariaLabel: 'Floor 1' },
+    { value: 2, label: '2' },
+  ];
+}
+
 @Component({
   imports: [FormField, WrSegmented],
   template: `<wr-segmented [options]="options" [formField]="schedule.range" />`,
@@ -365,6 +393,24 @@ describe('WrSegmented as a signal-forms control', () => {
 
     expect(root().querySelector(`#${CSS.escape(label.htmlFor)}`)).toBe(segments()[0]);
     expect(segments()[1].hasAttribute('id')).toBe(false);
+  });
+
+  it('names the group by the field label, whatever names the first segment', () => {
+    // The label's `for` lands on the first segment, but the field's name belongs
+    // to the group: it is announced on entering the strip, and a segment with an
+    // `aria-label` of its own, which outranks a `<label for>`, takes nothing away.
+    const named = TestBed.createComponent(NamedFieldHost);
+    named.detectChanges();
+    const el = named.nativeElement as HTMLElement;
+    const label = el.querySelector<HTMLLabelElement>('label')!;
+    const group = el.querySelector<HTMLElement>('wr-segmented')!;
+
+    expect(label.id).not.toBe('');
+    expect(group.getAttribute('role')).toBe('group');
+    expect(group.getAttribute('aria-labelledby')).toBe(label.id);
+    expect(label.textContent.trim()).toBe('Range');
+    expect(el.querySelector('.wr-segmented__option')!.getAttribute('aria-label')).toBe('Floor 1');
+    named.destroy();
   });
 
   it('stamps no id on a strip standing on its own', () => {

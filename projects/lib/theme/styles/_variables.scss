@@ -142,8 +142,9 @@
   // hides it.
   //
   // `-color` and `-halo` read `--wr-color-primary`, which is a `light-dark()`,
-  // so they follow the scheme with no second declaration. The halo is a mix
-  // toward `transparent`, the 25% tint it always was.
+  // so they follow the scheme with no second declaration. A rebrand of `primary`
+  // declares them again (`_colors.scss`), so a rebranded subtree gets its own
+  // ring. The halo is a mix toward `transparent`, the 25% tint it always was.
   --wr-focus-ring-width: 2px;
   --wr-focus-ring-offset: 2px;
   --wr-focus-ring-color: var(--wr-color-primary);

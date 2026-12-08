@@ -76,19 +76,18 @@ export class WrSegmentedOptionHarness extends ComponentHarness {
    * The name a screen reader announces for this segment, or `null` when nothing
    * names it.
    *
-   * The component's own fallback chain, read back off the page: a labelled segment
-   * is named by its text and carries no `aria-label`; an icon-only one is named by
-   * `aria-label`, which the template fills from the option's `ariaLabel` or — as a
-   * last resort — from its stringified `value`.
+   * The component's own fallback chain, read back off the page: `aria-label`
+   * wins, which the template fills from the option's `ariaLabel`, with or without
+   * a label; a labelled segment with none is named by its text; an icon-only one
+   * falls back, as a last resort, to its stringified `value`.
    *
    * `null` is a finding, not a detail: an icon-only segment whose option supplied
    * neither an `ariaLabel` nor a stringifiable value is announced as a bare unnamed
    * button.
    */
   async getAccessibleName(): Promise<string | null> {
-    const text = await this.getText();
-    if (text !== null) return text;
-    return (await this.host()).getAttribute('aria-label');
+    const ariaLabel = await (await this.host()).getAttribute('aria-label');
+    return ariaLabel?.trim() ? ariaLabel : this.getText();
   }
 
   /**

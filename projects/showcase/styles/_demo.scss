@@ -139,6 +139,10 @@
 // context and clips; the panel is pinned to three of its edges and sized on the
 // fourth. `__under` is what the panel covers, `__body` carries the panel's
 // padding so the panel itself can go down to zero.
+// A side panel's width at rest: a share of a narrow stage, so what it covers
+// still shows on a phone.
+$stage-panel-width: min(16rem, 60%);
+
 .ngwr-demo-stage {
   position: relative;
   width: 100%;
@@ -155,6 +159,7 @@
     height: 100%;
     margin: 0;
     padding: var(--wr-space-lg);
+    padding-inline-start: calc(#{$stage-panel-width} + var(--wr-space-lg));
     color: var(--wr-color-on-surface-muted);
   }
 
@@ -162,7 +167,7 @@
     position: absolute;
     inset-block: 0;
     inset-inline-start: 0;
-    width: 16rem;
+    width: $stage-panel-width;
     overflow: hidden;
     background: var(--wr-color-surface);
     box-shadow: var(--wr-shadow-float);
@@ -176,6 +181,7 @@
 
     // Holds a library panel that paints its own box (a drawer).
     &--bare {
+      width: 16rem;
       overflow: visible;
       background: none;
       box-shadow: none;
