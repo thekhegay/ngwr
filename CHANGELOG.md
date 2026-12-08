@@ -1,5 +1,38 @@
 # Changelog
 
+## [17.1.0](https://github.com/thekhegay/ngwr/compare/v17.0.0...v17.1.0) (2026-12-08)
+
+### Features
+
+* **dropdown:** divider item ([ba7d022](https://github.com/thekhegay/ngwr/commit/ba7d02246f7f6313d277143645809a416dfc1620))
+
+### Bug Fixes
+
+* address review on animations, tree, splitter, badge, theme ([8e48995](https://github.com/thekhegay/ngwr/commit/8e4899531159df20b75336e0804b346b1b21c78f))
+* **animations:** re-read inputs changed after start ([0c77640](https://github.com/thekhegay/ngwr/commit/0c77640bb6908309d93a34fcac39d1fe3074d76b))
+* **busy:** own entry point, so spinner no longer pulls cdk a11y ([6d745f8](https://github.com/thekhegay/ngwr/commit/6d745f86e2cd2a8a2a4f8d1bd1a047ae7534889b))
+* **dropdown:** a removed row still closes, focus return only on item close ([c3ae721](https://github.com/thekhegay/ngwr/commit/c3ae721d9ba5b720f9172f97fe577ba3076b6018))
+* **dropdown:** an activated item closes the menu ([1ee5d64](https://github.com/thekhegay/ngwr/commit/1ee5d647bd087aed16fc9ff4c67fe9542f4469d2))
+* **dropdown:** close after the click dispatch, restore focus on a removed row ([d3b734b](https://github.com/thekhegay/ngwr/commit/d3b734b21c85df59823af45722d1955b76789dbf))
+* **dropdown:** track the deferred close so whenstable waits for it ([8684855](https://github.com/thekhegay/ngwr/commit/86848553e54f477e72ae25cb781871303209bb66))
+* **editor:** prosemirror-view peer floor at 1.44 ([91fbb99](https://github.com/thekhegay/ngwr/commit/91fbb99f06e5f9f48c3723476d4b02bdbc79502d))
+* **event-calendar:** lint on the midnight timer and its spec ([1c33793](https://github.com/thekhegay/ngwr/commit/1c33793d86fe802150d4750fa739b47f1372b99c))
+* **event-calendar:** refresh today once the timer starts ([4ee4f94](https://github.com/thekhegay/ngwr/commit/4ee4f94f17254f33769605cb8f159341acf7625e))
+* **event-calendar:** today follows a display zone change ([58d17b8](https://github.com/thekhegay/ngwr/commit/58d17b8f979e7cc73950984167c86a321a445e82))
+* hold state and midnight timer follow-ups from review ([55b87c7](https://github.com/thekhegay/ngwr/commit/55b87c712e8f1ba980a5eb23c1d797c339231f53))
+* **schematics:** escaped quotes in both bound error forms ([fb864c4](https://github.com/thekhegay/ngwr/commit/fb864c41563a71821483c409979bc93d5a694f40))
+* **schematics:** list an escaped error binding on wr-result ([d3def1f](https://github.com/thekhegay/ngwr/commit/d3def1f9b6c9365cf84a26ebbd8891dedad0f8ac))
+* **schematics:** list escaped and unquoted result bindings too ([650db93](https://github.com/thekhegay/ngwr/commit/650db930988d8a4fd7ae27bbaf0fccb6bb2f78c3))
+* **schematics:** migration-v17 lists a renamed result binding it cannot read ([6e1504a](https://github.com/thekhegay/ngwr/commit/6e1504ad3bf578d066f12b02a48d4acfaad6e730))
+* **segmented:** an option's aria label names it even with a label ([869ebd6](https://github.com/thekhegay/ngwr/commit/869ebd628790cbab31d12273e12d4f2bfce771cd))
+* **segmented:** harness reads an option's aria label before its text ([f8fd9ed](https://github.com/thekhegay/ngwr/commit/f8fd9ed3e6cc119a3e087cc4dfd805ace43b0a36))
+* tree scroll padding, splitter double click, calendar day and badge edge cases ([5fba4dd](https://github.com/thekhegay/ngwr/commit/5fba4ddffe846e5c6b4c145a2356aab15d51a2b0))
+
+### Showcase
+
+* busy page is optional like every directive ([99ba1d3](https://github.com/thekhegay/ngwr/commit/99ba1d36b62eafa000b51705f7f15a64b46f067d))
+* resizable and graph previews fit a phone, six installation links ([f4d3996](https://github.com/thekhegay/ngwr/commit/f4d3996307d3ce92a48084855b3dc45bbb6788c8))
+
 ## [17.0.0](https://github.com/thekhegay/ngwr/compare/v16.9.1...v17.0.0) (2026-12-03)
 
 ### ⚠ BREAKING CHANGES
