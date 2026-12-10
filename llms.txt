@@ -43,7 +43,7 @@ Or add it manually (pnpm / npm / yarn):
 pnpm add ngwr @angular/cdk
 ```
 
-Requires Angular 22.2 or a later 22.x: the `@angular/*` peers are `^22.2.0` (`@angular/cdk`,
+Requires Angular 22.3 or a later 22.x: the `@angular/*` peers are `^22.3.0` (`@angular/cdk`,
 `@angular/common`, `@angular/core`, `@angular/forms`,
 `@angular/platform-browser`), plus `rxjs ^7`. A newer Angular major joins the
 range in a release once CI has run the suite on it. Optional: `@angular/router`,
@@ -488,12 +488,12 @@ https://ngwr.dev/reference/utils/wr-typeahead
   Bind `[formField]="form.x"`, use the two-way model standalone (`[(value)]`, or
   `[(checked)]` on checkbox/switch), or classic `[(ngModel)]` / reactive forms
   via Angular's bridge. **That bridge is not an accessor and does not behave like
-  one**, and the differences are silent: template validator attributes
-  (`required`, `minlength`, `pattern`, …) on an ngwr control are never applied,
-  so validators belong on the `FormControl`; `updateOn: 'blur'` / `'submit'` do
-  not apply to an ngwr control while a native `<input>` in the same group still
-  honours them; a `{ emitEvent: false }` write moves the model and leaves the
-  control showing the old value; `<wr-select>` compares object values by `===`
+  one**: template validator attributes (`required`, `minlength`, `maxlength`,
+  `pattern`, `email`) reach the `FormControl`, and `updateOn` and
+  `{ emitEvent: false }` behave as on an `<input>` (Angular 22.3+, ngwr's floor).
+  Two silent differences stay: `min` / `max` attributes never match an ngwr
+  control, and `required` on `wr-checkbox` counts `false` as a value, so a box
+  that must be checked needs `Validators.requiredTrue`; `<wr-select>` compares object values by `===`
   with no `compareWith`. What the bridge carries, what it drops, and what a form
   does about each: https://ngwr.dev/guides/forms
   ngwr ships no validation copy. For an error no `<wr-form-error key>` claims,

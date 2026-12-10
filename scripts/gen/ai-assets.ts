@@ -95,8 +95,12 @@ const ROOT = '';
  * and `<wr-window>` — the latter one line above its own "There is no declarative
  * `<wr-window>` component".
  */
-const selectorsOf = (entry: string, exported: ReadonlySet<string>): string[] => {
+const selectorsOf = (
+  entry: string,
+  exported: ReadonlySet<string>
+): { readonly selectors: string[]; readonly classes: string[] } => {
   const out = new Set<string>();
+  const classes = new Set<string>();
   for (const file of entryFiles(entry, { sort: 'paths' })) {
     for (const declared of decoratedClasses(file)) {
       if (declared.kind === 'Pipe' || !exported.has(declared.klass)) continue;
@@ -104,11 +108,14 @@ const selectorsOf = (entry: string, exported: ReadonlySet<string>): string[] => 
       // declaration but two things a consumer can write.
       for (const part of (declared.selector ?? '').split(',')) {
         const selector = part.trim();
-        if (selector) out.add(selector);
+        if (selector) {
+          out.add(selector);
+          classes.add(declared.klass);
+        }
       }
     }
   }
-  return [...out];
+  return { selectors: [...out], classes: [...classes] };
 };
 
 /**
@@ -149,6 +156,8 @@ function headlineExport(entry: string, exports: readonly PublicExport[]): string
  *
  * - `form` has no `WrForm`, so the first `Wr` value won: `WrFormItem`, while the
  *   docs and every example present the entry point as `<wr-form-field>`.
+ * - `loading-bar` has the service `WrLoadingBar` named after it, but `<wr-loading-bar>`
+ *   is `WrLoadingBarComponent`, the one an `imports: []` takes.
  * - `overlay` has no `WrOverlay`, so it offered `WrOutsideClick`, one of the
  *   helpers `llms.txt` tells an agent not to build on. `WR_OVERLAY` and
  *   `WR_OVERLAY_CONTAINER` are marked `@internal`, so neither may be offered
@@ -157,6 +166,7 @@ function headlineExport(entry: string, exports: readonly PublicExport[]): string
  */
 const HEADLINES: Readonly<Record<string, string>> = {
   form: 'WrFormField',
+  'loading-bar': 'WrLoadingBarComponent',
   overlay: 'WrOverlayContainer',
 };
 
@@ -246,6 +256,8 @@ interface Entry {
   readonly selectors: readonly string[];
   readonly exports: readonly string[];
   readonly headline: string | undefined;
+  /** The symbols of the import line: the headline, plus the classes its selectors sit on when the headline is not one of them. */
+  readonly imports: string;
   readonly description: string;
   /** Search words from the page's `[keywords]`, the ones the name and selectors already say left out. */
   readonly keywords: readonly string[];
@@ -262,13 +274,17 @@ function collect(): Entry[] {
     // Types cannot carry a decorator, and a selector is only real if the class
     // behind it can be imported as a value. The root is not walked at all: its
     // folder is the whole library, `schematics/` and `mcp/` included.
-    const selectors = name ? selectorsOf(name, new Set(exports.filter(e => !e.isType).map(e => e.name))) : [];
+    const { selectors, classes } = name
+      ? selectorsOf(name, new Set(exports.filter(e => !e.isType).map(e => e.name)))
+      : { selectors: [], classes: [] };
+    const headline = headlineExport(name, exports);
     return {
       name,
       path,
       selectors,
       exports: exports.map(e => e.name),
-      headline: headlineExport(name, exports),
+      headline,
+      imports: [headline ?? '…', ...(headline && !classes.includes(headline) ? classes : [])].join(', '),
       description: description || UNPAGED[path] || '',
       keywords: name ? keywordsOf(name, selectors) : [],
     };
@@ -296,7 +312,7 @@ function render(entries: readonly Entry[]): string {
 
   for (const entry of entries) {
     full += `\n## ${entry.path}\n`;
-    full += `- import: \`import { ${entry.headline ?? '…'} } from '${entry.path}'\`\n`;
+    full += `- import: \`import { ${entry.imports} } from '${entry.path}'\`\n`;
     if (entry.selectors.length) full += `- selector: ${entry.selectors.map(s => `\`${s}\``).join(', ')}\n`;
     if (entry.exports.length) full += `- exports: ${entry.exports.join(', ')}\n`;
     if (entry.keywords.length) full += `- keywords: ${entry.keywords.join(', ')}\n`;
