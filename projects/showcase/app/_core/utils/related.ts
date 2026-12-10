@@ -291,6 +291,12 @@ export const RELATED: Readonly<Record<string, readonly string[]>> = {
     'guides/mobile',
   ],
   'reference/components/badge': ['guides/tokens/colors', 'reference/components/alert', 'reference/components/avatar'],
+  'reference/components/bottom-nav': [
+    'reference/components/sidebar',
+    'reference/components/drawer',
+    'reference/components/tabs',
+    'guides/mobile',
+  ],
   'reference/components/breadcrumbs': ['reference/components/page-header', 'reference/components/sidebar'],
   'reference/components/burger': [
     'reference/components/sidebar',

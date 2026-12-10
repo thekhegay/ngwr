@@ -510,6 +510,11 @@ export const wrDe: WrI18nCatalog = {
     am: 'AM',
     pm: 'PM',
   },
+  bottomNav: {
+    label: 'Hauptnavigation',
+    more: 'Mehr',
+    containsCurrent: 'enthält die aktuelle Seite',
+  },
   sidebar: {
     label: 'Seitenleiste',
     containsCurrent: 'enthält die aktuelle Seite',

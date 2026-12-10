@@ -13,10 +13,10 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2457 hook(s) across 121 page(s). A property is here only when the
+ * 2483 hook(s) across 122 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
- * declares it also owns it: 80 declaration(s) are one component setting
+ * declares it also owns it: 83 declaration(s) are one component setting
  * another's hook (`--wr-icon-size` inside its own `<wr-icon>`) and belong on
  * the owner's page, not on the setter's. A row marked `host` is one the
  * component writes on its own host, from an input or from its state, and never
@@ -813,6 +813,37 @@ export const CSS_VARS = {
       { name: "--wr-tag-selected-bg", default: "var(--wr-color-fill-strong)", scope: ".wr-tag", overrides: 3 },
       { name: "--wr-tag-selected-border", default: "var(--wr-tag-color)", scope: ".wr-tag", overrides: 3 },
       { name: "--wr-tag-selected-color", default: "var(--wr-tag-color)", scope: ".wr-tag" },
+    ],
+  },
+  "reference/components/bottom-nav": {
+    subpath: "ngwr/bottom-nav",
+    vars: [
+      { name: "--wr-bottom-nav-bg", default: "var(--wr-color-surface)", scope: ".wr-bottom-nav" },
+      { name: "--wr-bottom-nav-border", default: "var(--wr-border-base)", scope: ".wr-bottom-nav" },
+      { name: "--wr-bottom-nav-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-bottom-nav" },
+      { name: "--wr-bottom-nav-current-bg", default: "var(--wr-color-primary-soft)", scope: ".wr-bottom-nav" },
+      { name: "--wr-bottom-nav-current-color", default: "var(--wr-color-primary-ink)", scope: ".wr-bottom-nav" },
+      { name: "--wr-bottom-nav-font-family", default: "var(--wr-font-family-base)", scope: ".wr-bottom-nav" },
+      { name: "--wr-bottom-nav-font-size", default: "var(--wr-text-xs)", scope: ".wr-bottom-nav" },
+      { name: "--wr-bottom-nav-font-weight", default: "var(--wr-font-weight-medium)", scope: ".wr-bottom-nav" },
+      { name: "--wr-bottom-nav-gap", default: "0.125rem", scope: ".wr-bottom-nav" },
+      { name: "--wr-bottom-nav-height", default: "3.5rem", scope: ".wr-bottom-nav" },
+      { name: "--wr-bottom-nav-hover-color", default: "var(--wr-color-on-surface)", scope: ".wr-bottom-nav" },
+      { name: "--wr-bottom-nav-icon-size", default: "var(--wr-icon-size-lg)", scope: ".wr-bottom-nav" },
+      { name: "--wr-bottom-nav-line-height", default: "var(--wr-text-xs-leading)", scope: ".wr-bottom-nav" },
+      { name: "--wr-bottom-nav-pill-height", default: "1.75rem", scope: ".wr-bottom-nav" },
+      { name: "--wr-bottom-nav-pill-radius", default: "var(--wr-border-radius-pill)", scope: ".wr-bottom-nav" },
+      { name: "--wr-bottom-nav-pill-width", default: "3.25rem", scope: ".wr-bottom-nav" },
+      { name: "--wr-bottom-nav-row-color", default: "var(--wr-color-on-surface)", scope: ".wr-bottom-nav__sheet" },
+      { name: "--wr-bottom-nav-row-font-size", default: "var(--wr-text-base)", scope: ".wr-bottom-nav__sheet" },
+      { name: "--wr-bottom-nav-row-gap", default: "var(--wr-space-md)", scope: ".wr-bottom-nav__sheet" },
+      { name: "--wr-bottom-nav-row-height", default: "2.75rem", scope: ".wr-bottom-nav__sheet" },
+      { name: "--wr-bottom-nav-row-hover-bg", default: "var(--wr-color-hover)", scope: ".wr-bottom-nav__sheet" },
+      { name: "--wr-bottom-nav-row-icon-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-bottom-nav__sheet" },
+      { name: "--wr-bottom-nav-row-padding-x", default: "var(--wr-space-sm)", scope: ".wr-bottom-nav__sheet" },
+      { name: "--wr-bottom-nav-row-radius", default: "var(--wr-border-radius-sm)", scope: ".wr-bottom-nav__sheet" },
+      { name: "--wr-bottom-nav-safe-area", default: "env(safe-area-inset-bottom, 0px)", scope: ".wr-bottom-nav" },
+      { name: "--wr-bottom-nav-z-index", default: "var(--wr-z-float)", scope: ".wr-bottom-nav" },
     ],
   },
   "reference/components/breadcrumbs": {

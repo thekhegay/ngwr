@@ -513,6 +513,11 @@ export const wrUk: WrI18nCatalog = {
     am: 'ДП',
     pm: 'ПП',
   },
+  bottomNav: {
+    label: 'Основна навігація',
+    more: 'Ще',
+    containsCurrent: 'містить поточну сторінку',
+  },
   sidebar: {
     label: 'Бічна панель',
     containsCurrent: 'містить поточну сторінку',

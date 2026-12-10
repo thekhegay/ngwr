@@ -8,6 +8,7 @@ const components = ROUTES.reference.components;
 export const NAVIGATION_ROUTES = [
   { path: components.anchor.path, loadComponent: () => import('./anchor/anchor') },
   { path: components.backTop.path, loadComponent: () => import('./back-top/back-top') },
+  { path: components.bottomNav.path, loadComponent: () => import('./bottom-nav/bottom-nav') },
   { path: components.breadcrumbs.path, loadComponent: () => import('./breadcrumbs/breadcrumbs') },
   { path: components.burger.path, loadComponent: () => import('./burger/burger') },
   { path: components.dropdown.path, loadComponent: () => import('./dropdown/dropdown') },

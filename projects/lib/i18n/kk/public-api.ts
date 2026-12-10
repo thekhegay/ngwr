@@ -502,6 +502,11 @@ export const wrKk: WrI18nCatalog = {
     am: 'ТД',
     pm: 'ТК',
   },
+  bottomNav: {
+    label: 'Негізгі навигация',
+    more: 'Тағы',
+    containsCurrent: 'ағымдағы бетті қамтиды',
+  },
   sidebar: {
     label: 'Бүйір панелі',
     containsCurrent: 'ағымдағы бетті қамтиды',

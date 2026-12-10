@@ -492,6 +492,11 @@ export const wrCs: WrI18nCatalog = {
     am: 'dop.',
     pm: 'odp.',
   },
+  bottomNav: {
+    label: 'Hlavní navigace',
+    more: 'Více',
+    containsCurrent: 'obsahuje aktuální stránku',
+  },
   sidebar: {
     label: 'Postranní panel',
     containsCurrent: 'obsahuje aktuální stránku',

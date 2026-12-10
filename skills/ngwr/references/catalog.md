@@ -36,6 +36,9 @@ root barrel for components: the root `ngwr` exports only `provideWr()`.
 | `ngwr/avatar` | `import { WrAvatar } from 'ngwr/avatar'` | `wr-avatar-group` `wr-avatar` |
 | `ngwr/back-top` | `import { WrBackTop } from 'ngwr/back-top'` | `wr-back-top` |
 | `ngwr/badge` | `import { WrBadge } from 'ngwr/badge'` | `wr-badge` `wr-tag` |
+| `ngwr/bottom-nav` | `import { WrBottomNav } from 'ngwr/bottom-nav'` | `[wrBottomNavMore]` `wr-bottom-nav` |
+| `ngwr/bottom-nav/router` | `import { WrBottomNavRouting } from 'ngwr/bottom-nav/router'` | `[wrBottomNavRouting]` |
+| `ngwr/bottom-nav/testing` | `import { WrBottomNavHarness } from 'ngwr/bottom-nav/testing'` | — |
 | `ngwr/breadcrumbs` | `import { WrBreadcrumbs } from 'ngwr/breadcrumbs'` | `wr-breadcrumbs-item` `wr-breadcrumbs` |
 | `ngwr/breadcrumbs/testing` | `import { WrBreadcrumbsHarness } from 'ngwr/breadcrumbs/testing'` | — |
 | `ngwr/burger` | `import { WrBurger } from 'ngwr/burger'` | `wr-burger` |

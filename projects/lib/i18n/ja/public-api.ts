@@ -496,6 +496,11 @@ export const wrJa: WrI18nCatalog = {
     am: '午前',
     pm: '午後',
   },
+  bottomNav: {
+    label: 'メインナビゲーション',
+    more: 'その他',
+    containsCurrent: '現在のページを含む',
+  },
   sidebar: {
     label: 'サイドバー',
     containsCurrent: '現在のページを含む',
