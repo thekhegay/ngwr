@@ -402,6 +402,8 @@ export const WrValidators = {
     if (options.endOfDay && typeof max === 'string' && DAY.test(max.trim()) && !Number.isNaN(maxMs)) {
       const end = new Date(maxMs);
       end.setDate(end.getDate() + 1);
+      // A midnight a DST jump skips parses as 01:00; the next day starts at 00:00.
+      end.setHours(0, 0, 0, 0);
       maxMs = end.getTime() - 1;
     }
     return (control: AbstractControl): ValidationErrors | null => {
