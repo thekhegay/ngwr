@@ -266,7 +266,8 @@ one component folder. Reach for them instead of hand-rolling:
   while its predicate is `true`. It sits under the dialog, not in
   `ngwr/utils/router`, so a `wrQueryParam` user does not depend on the dialog
   and the dialog does not import the router. It ships no copy: the caller
-  passes the title and labels. Two entry points
+  passes the title, and the button labels fall back to the `common.ok` and
+  `common.cancel` catalog keys. Two entry points
   still import `@angular/router` directly: `ngwr/sidebar` injects `Router` and
   `ngwr/breadcrumbs` uses `RouterLink`. With the nested ones (`ngwr/table/router`
   included) they are the only importers, which is why `@angular/router` is an
