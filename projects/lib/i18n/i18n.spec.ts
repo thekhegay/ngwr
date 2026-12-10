@@ -51,9 +51,16 @@ describe('wrInterpolate', () => {
     expect(wrInterpolate('Value {{x}}', { x: cycle })).toBe('Value ');
   });
 
-  it('prints a long array that repeats itself, or one whose item throws, as empty and fast', () => {
-    const cycle: unknown[] = Array.from({ length: 4000 }, (_, i) => i);
-    for (let i = 0; i < 4000; i++) cycle.push(cycle);
+  it('prints a long array that repeats itself, or one whose item throws, as empty in one pass', () => {
+    let serialized = 0;
+    const item = {
+      toJSON: () => {
+        serialized++;
+        return 1;
+      },
+    };
+    const cycle: unknown[] = Array.from({ length: 1000 }, () => item);
+    for (let i = 0; i < 1000; i++) cycle.push(cycle);
     const throwing: unknown[] = ['a'];
     Object.defineProperty(throwing, 1, {
       get: () => {
@@ -61,11 +68,10 @@ describe('wrInterpolate', () => {
       },
       enumerable: true,
     });
-    const started = performance.now();
 
     expect(wrInterpolate('{{x}}', { x: cycle })).toBe('');
+    expect(serialized).toBeLessThanOrEqual(2000);
     expect(wrInterpolate('{{x}}', { x: throwing })).toBe('');
-    expect(performance.now() - started).toBeLessThan(500);
   });
 
   it('returns the template untouched when there are no params at all', () => {
