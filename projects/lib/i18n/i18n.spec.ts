@@ -45,6 +45,12 @@ describe('wrInterpolate', () => {
     expect(wrInterpolate('{{x}}', { x: ['a', 'b', 3] })).toBe('a, b, 3');
   });
 
+  it('prints an array that holds itself as empty instead of overflowing the stack', () => {
+    const cycle: unknown[] = [];
+    cycle.push(cycle);
+    expect(wrInterpolate('Value {{x}}', { x: cycle })).toBe('Value ');
+  });
+
   it('returns the template untouched when there are no params at all', () => {
     // Not the same as `{}`: a template with no params must survive verbatim so
     // a literal `{{x}}` in copy is not silently blanked.
