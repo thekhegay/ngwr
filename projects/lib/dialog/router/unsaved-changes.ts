@@ -29,8 +29,8 @@ import type { WrUnsavedChanges, WrUnsavedChangesQuestion } from './types';
  *   the guard's injection context.
  * - **One question at a time.** A second navigation while the dialog is open
  *   gets the answer of the first.
- * - **A component without the member leaves freely**, so one guard can sit on
- *   a parent route whose children do not all hold a form.
+ * - **A component without the member leaves freely.** The guard sees its own
+ *   route's component only, never a child's: put it on each editor route.
  * - **The router only.** Closing the tab or reloading is the browser's:
  *   see {@link wrWarnBeforeUnload}.
  * - **On the server** nothing can answer, so a page with unsaved changes stays.
