@@ -193,18 +193,18 @@ describe('row tones', () => {
     const row = declarations(`.wr-table__tr.wr-table__tr--${tone}`);
     expect(row).toContain(tint);
     expect(row).not.toMatch(/background(-color)?:/);
-    for (const pin of PINS) expect(declarations(`.wr-table__tr--${tone} .${pin}`)).toContain(tint);
+    for (const pin of PINS) expect(declarations(`.wr-table__tr--${tone} > .${pin}`)).toContain(tint);
   });
 
   // A pinned cell is opaque, so it repeats the state under the tint itself.
   it.each(TONES)('keeps the selection and the hover under the %s tint on a pinned cell', tone => {
     const tint = layer(`--wr-table-row-${tone}`);
     for (const pin of PINS) {
-      expect(declarations(`.wr-table__tr--${tone}.wr-table__tr--selected .${pin}`)).toContain(
+      expect(declarations(`.wr-table__tr--${tone}.wr-table__tr--selected > .${pin}`)).toContain(
         `background-image: ${tint}, ${layer('--wr-table-row-selected')}`
       );
       for (const state of ['link', 'clickable']) {
-        expect(declarations(`.wr-table__tr--${tone}.wr-table__tr--${state}:hover .${pin}`)).toContain(
+        expect(declarations(`.wr-table__tr--${tone}.wr-table__tr--${state}:hover > .${pin}`)).toContain(
           `background-image: ${tint}, ${layer('--wr-table-row-hover')}`
         );
       }
@@ -213,7 +213,7 @@ describe('row tones', () => {
 
   it.each(TONES)('draws the %s tint once when the row is a card', tone => {
     for (const pin of PINS) {
-      expect(declarations(`.wr-table--responsive .wr-table__tr.wr-table__tr--${tone} .${pin}`)).toContain(
+      expect(declarations(`.wr-table--responsive .wr-table__tr.wr-table__tr--${tone} > .${pin}`)).toContain(
         'background-image: none'
       );
     }
