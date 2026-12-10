@@ -111,6 +111,16 @@ describe('WrFormField — where its copy comes from', () => {
     expect(shown('name')).toEqual(['At least 5 characters.']);
   });
 
+  it('ignores a custom missingHandler for a key the catalog lacks', async () => {
+    const missingHandler = vi.fn((key: string) => `[${key}]`);
+    await mount([provideWrI18n({ defaultLocale: 'en', availableLocales: ['en'], missingHandler })]);
+    vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    fail('name', { required: true });
+
+    expect(shown('name')).toEqual([]);
+    expect(missingHandler).not.toHaveBeenCalled();
+  });
+
   it('prefers the payload’s own message to the catalog', async () => {
     await mount(CATALOG);
     fail('name', { required: { message: 'Name, please.' } });

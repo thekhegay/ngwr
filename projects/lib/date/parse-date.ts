@@ -41,9 +41,20 @@ function fromWallClock(match: RegExpExecArray, options: WrParseDateOptions): Dat
 const SPACE_SEPARATED =
   /^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2})(?::(\d{2})(?:\.(\d+))?)?(?:(Z)|([+-]\d{2})(?::?(\d{2}))?)?$/i;
 
+const LEADING_DAY = /^(\d{4})-(\d{2})-(\d{2})(?![\d])/;
+
+/** Whether the `YYYY-MM-DD` a text starts with is a calendar day; an engine may carry 30 February over. */
+function hasRealDay(text: string): boolean {
+  const lead = LEADING_DAY.exec(text);
+  if (lead === null) return true;
+  const [year, month, day] = [Number(lead[1]), Number(lead[2]), Number(lead[3])];
+  const read = new Date(wrUtcTime(year, month - 1, day));
+  return read.getUTCMonth() === month - 1 && read.getUTCDate() === day;
+}
+
 function fromString(value: string, options: WrParseDateOptions): Date | null {
   const text = String(value).trim();
-  if (text === '') return null;
+  if (text === '' || !hasRealDay(text)) return null;
   if (options.zonelessIn === 'display' || options.zonelessIn === 'utc') {
     const zoneless = ZONELESS.exec(text);
     if (zoneless !== null) return fromWallClock(zoneless, options);

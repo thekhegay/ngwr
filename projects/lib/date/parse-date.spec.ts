@@ -205,6 +205,14 @@ describe('wrParseDate', () => {
       }
     });
 
+    it('refuses a day no calendar has, in every form', () => {
+      expect(wrParseDate('2026-02-30')).toBeNull();
+      expect(wrParseDate('2026-02-30T10:00:00')).toBeNull();
+      expect(wrParseDate('2026-02-30 10:00:00')).toBeNull();
+      expect(wrParseDate('2026-02-29')).toBeNull();
+      expect(wrParseDate('2028-02-29')?.getDate()).toBe(29);
+    });
+
     it('refuses a time no calendar has', () => {
       for (const zonelessIn of ['display', 'utc'] as const) {
         expect(wrParseDate('2026-02-30 10:00:00', { zonelessIn, timeZone: '+05:00' })).toBeNull();

@@ -266,7 +266,6 @@ export class WrDrawerManager {
    * gate could not see it.
    */
   private closeLabel(): string {
-    const resolved = this.i18n.t('drawer.close');
-    return resolved === 'drawer.close' ? 'Close drawer' : resolved;
+    return this.i18n.t('drawer.close', undefined, { fallback: '' }) || 'Close drawer';
   }
 }

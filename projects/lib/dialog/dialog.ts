@@ -364,7 +364,7 @@ export class WrDialog {
    * every dialog it ever opened.
    */
   private closeLabel(): string {
-    const resolved = this.i18n?.t('dialog.close');
-    return !resolved || resolved === 'dialog.close' ? 'Close dialog' : resolved;
+    const resolved = this.i18n?.t('dialog.close', undefined, { fallback: '' });
+    return resolved === undefined || resolved === '' ? 'Close dialog' : resolved;
   }
 }

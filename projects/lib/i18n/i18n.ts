@@ -21,7 +21,7 @@ function cacheKey(locale: string, scope: string | null): string {
 }
 
 /**
- * A locale and the language under it: `'ru-RU'` gives `['ru-RU', 'ru']`.
+ * A locale and every prefix under it, longest first: `'zh-Hant-TW'` gives `['zh-Hant-TW', 'zh-Hant', 'zh']`.
  *
  * Every lookup and every load walks this, so a catalog registered as `ru`
  * answers an app running `ru-RU`. Without it the two spellings are unrelated
@@ -33,8 +33,11 @@ function cacheKey(locale: string, scope: string | null): string {
  * @internal
  */
 function localeChain(locale: string): readonly string[] {
-  const dash = locale.indexOf('-');
-  return dash > 0 ? [locale, locale.slice(0, dash)] : [locale];
+  const chain = [locale];
+  for (let dash = locale.lastIndexOf('-'); dash > 0; dash = locale.lastIndexOf('-', dash - 1)) {
+    chain.push(locale.slice(0, dash));
+  }
+  return chain;
 }
 
 /** Walk a dotted path through a catalog tree. Returns string | null. @internal */
@@ -48,6 +51,30 @@ function walk(cat: WrI18nCatalog | null, key: string): string | null {
   return typeof node === 'string' ? node : null;
 }
 
+/** A param as text: a `Date` as the short local date, an array joined, anything else as JSON. */
+function interpolateValue(v: unknown, locale: string | undefined): string {
+  if (v === undefined || v === null) return '';
+  if (typeof v === 'string') return v;
+  if (typeof v === 'number' || typeof v === 'boolean') return String(v);
+  if (v instanceof Date) return shortDate(v, locale);
+  if (Array.isArray(v)) return v.map(item => interpolateValue(item, locale)).join(', ');
+  try {
+    return JSON.stringify(v);
+  } catch {
+    return '';
+  }
+}
+
+function shortDate(date: Date, locale: string | undefined): string {
+  if (Number.isNaN(date.getTime())) return '';
+  try {
+    return new Intl.DateTimeFormat(locale, { dateStyle: 'short' }).format(date);
+  } catch {
+    const pad = (n: number, length = 2): string => String(n).padStart(length, '0');
+    return `${pad(date.getFullYear(), 4)}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+  }
+}
+
 /**
  * `{{name}}` interpolation. Missing params resolve to `''`. Exported so
  * helpers in `util.ts` can interpolate the fallback template when no
@@ -55,18 +82,12 @@ function walk(cat: WrI18nCatalog | null, key: string): string | null {
  *
  * @internal
  */
-export function wrInterpolate(template: string, params: WrI18nParams | undefined): string {
+export function wrInterpolate(template: string, params: WrI18nParams | undefined, locale?: string): string {
   if (!params) return template;
   return template.replace(/\{\{\s*([\w.-]+)\s*\}\}/g, (_match, name: string) => {
     const v = params[name];
     if (v === undefined || v === null) return '';
-    if (typeof v === 'string') return v;
-    if (typeof v === 'number' || typeof v === 'boolean') return String(v);
-    try {
-      return JSON.stringify(v);
-    } catch {
-      return '';
-    }
+    return interpolateValue(v, locale);
   });
 }
 
@@ -254,7 +275,7 @@ export class WrI18n {
       if (!this.chainHandled(chain, scope ?? null)) void this.loadChain(lc, scope ?? null, true);
       return options?.fallback ?? this.config.missingHandler(key, lc);
     }
-    return wrInterpolate(hit, params);
+    return wrInterpolate(hit, params, lc);
   }
 
   /** Reactive translate — re-evaluates on locale or catalog updates. */

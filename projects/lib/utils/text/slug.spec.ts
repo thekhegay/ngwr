@@ -87,6 +87,15 @@ describe('wrSlug', () => {
     expect(wrSlug('Data & charts', { separator: '___', maxLength: 6 })).toBe('data');
   });
 
+  it('keeps a zero-width joiner inside a word and drops one at an edge', () => {
+    expect(wrSlug('می\u200Cخواهم')).toBe('می\u200Cخواهم');
+    expect(wrSlug('\u200Cab\u200D cd')).toBe('ab-cd');
+  });
+
+  it('writes a Turkish dotted capital I as a plain i', () => {
+    expect(wrSlug('İstanbul')).toBe('istanbul');
+  });
+
   it('cuts a first word longer than the limit between graphemes', () => {
     expect(wrSlug('Internationalization guide', { maxLength: 5 })).toBe('inter');
     // `x` with an acute has no composed form: one grapheme of two code units, never half of it.
