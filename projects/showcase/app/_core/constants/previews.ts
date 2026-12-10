@@ -224,6 +224,10 @@ export const PREVIEWS: Readonly<Record<string, DocPreview>> = {
   '/reference/components/back-top': {
     load: () => import('../../reference/components/navigation/back-top/back-top.preview'),
   },
+  '/reference/components/bottom-nav': {
+    load: () => import('../../reference/components/navigation/bottom-nav/bottom-nav.preview'),
+    width: 360,
+  },
   '/reference/components/breadcrumbs': {
     load: () => import('../../reference/components/navigation/breadcrumbs/breadcrumbs.preview'),
     width: 360,

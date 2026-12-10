@@ -140,6 +140,17 @@ export const API = {
     { name: "stagger", description: "Gap between the start of one piece and the next, in ms. Unset, the mode decides: 70 for words, 28 for letters. Either way the whole reveal spreads over 1.2 s at most, so for a long text the gap shrinks until the last piece starts by then.", type: "number | null", default: "null" },
     { name: "delay", description: "Pause between the host entering the viewport and the first piece, in ms.", type: "number", default: "0" },
   ],
+  // <wr-bottom-nav>
+  WrBottomNav: [
+    { name: "items", description: "The destinations on the bar, in order. Three to five fit a phone, the More item included.", type: "readonly WrBottomNavItem[]", default: "[]" },
+    { name: "moreItems", description: "The destinations behind the More item, as rows of its sheet.", type: "readonly WrBottomNavItem[]", default: "[]" },
+    { name: "moreOpen", description: "Whether the More sheet is open. Two-way bindable.", type: "boolean", default: "false" },
+    { name: "moreCurrent", description: "Paint the More item as holding the current page, for a page that is linked from projected `[wrBottomNavMore]` content. A current entry of `moreItems` does it without this.", type: "boolean", default: "false" },
+    { name: "fixed", description: "Pin the bar to the bottom of the viewport.", type: "boolean", default: "false" },
+    { name: "ariaLabel", description: "Accessible name of the navigation landmark. Falls back to `bottomNav.label`, then `'Main navigation'`.", type: "string | null", default: "null" },
+    { name: "moreLabel", description: "Text of the More item and title of its sheet. Falls back to `bottomNav.more`, then `'More'`.", type: "string | null", default: "null" },
+    { name: "(itemClick)", description: "Emits the item a tap, a click or the keyboard activated, on the bar or in the sheet.", type: "WrBottomNavItem" },
+  ],
   // <wr-boxplot-chart>
   WrBoxplotChart: [
     { name: "groups", description: "One entry per box, in reading order: each with its raw `values` or a `stats` summary worked out elsewhere. A group with neither, or with nothing finite to summarise, keeps its slot and its name and draws no box.", type: "readonly WrBoxplotGroup[]", default: "[]" },

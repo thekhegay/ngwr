@@ -510,6 +510,11 @@ export const wrHe: WrI18nCatalog = {
     am: 'לפנה״צ',
     pm: 'אחה״צ',
   },
+  bottomNav: {
+    label: 'ניווט ראשי',
+    more: 'עוד',
+    containsCurrent: 'מכיל את הדף הנוכחי',
+  },
   sidebar: {
     label: 'סרגל צד',
     containsCurrent: 'מכיל את הדף הנוכחי',

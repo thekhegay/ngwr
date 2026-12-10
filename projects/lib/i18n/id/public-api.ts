@@ -492,6 +492,11 @@ export const wrId: WrI18nCatalog = {
     am: 'AM',
     pm: 'PM',
   },
+  bottomNav: {
+    label: 'Navigasi utama',
+    more: 'Lainnya',
+    containsCurrent: 'berisi halaman saat ini',
+  },
   sidebar: {
     label: 'Bilah sisi',
     containsCurrent: 'berisi halaman saat ini',

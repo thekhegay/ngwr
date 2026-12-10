@@ -252,7 +252,8 @@ one component folder. Reach for them instead of hand-rolling:
   simply never moves for navigation — nothing throws, and this project's own
   site shipped a permanently-empty bar for the length of a release by missing
   exactly that. When you add a component that would inject `Router`, split it
-  the same way rather than paying the dependency for everyone. A third nested
+  the same way rather than paying the dependency for everyone (`ngwr/table/router`
+  and `ngwr/bottom-nav/router` did; the bar throws like the tab strip). A third nested
   entry point, `ngwr/utils/router`, holds `wrQueryParam`: a writable signal
   linked to one query parameter, batching every write of a task into one
   navigation through a root `@Service()`. Two entry points

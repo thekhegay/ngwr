@@ -517,6 +517,11 @@ export const wrTr: WrI18nCatalog = {
     am: 'ÖÖ',
     pm: 'ÖS',
   },
+  bottomNav: {
+    label: 'Ana gezinme',
+    more: 'Daha fazla',
+    containsCurrent: 'geçerli sayfayı içerir',
+  },
   sidebar: {
     label: 'Kenar çubuğu',
     containsCurrent: 'geçerli sayfayı içerir',

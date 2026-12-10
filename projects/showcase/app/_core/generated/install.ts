@@ -198,6 +198,9 @@ export const INSTALL = {
   "reference/components/badge": [
       { path: "ngwr/badge", symbols: ["WrBadge", "WrTag"], declarables: ["WrBadge", "WrTag"], styled: true },
   ],
+  "reference/components/bottom-nav": [
+      { path: "ngwr/bottom-nav", symbols: ["WrBottomNav", "WrBottomNavMore"], declarables: ["WrBottomNav", "WrBottomNavMore"], styled: true },
+  ],
   "reference/components/breadcrumbs": [
       { path: "ngwr/breadcrumbs", symbols: ["WrBreadcrumbs", "WrBreadcrumbsItem"], declarables: ["WrBreadcrumbs", "WrBreadcrumbsItem"], styled: true },
   ],

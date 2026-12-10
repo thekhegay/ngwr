@@ -757,6 +757,18 @@ it('walks focus without moving the selection', async () => {
   expect(await nav.getCurrentTitles()).toEqual(['Billing']);
 });`,
 
+    bottomNav: `it('opens Settings from the More sheet', async () => {
+  const nav = await loader.getHarness(WrBottomNavHarness);
+
+  expect(await (await nav.getCurrentItem())?.getTitle()).toBe('Home');
+
+  // The sheet renders in the overlay container: the harness reads it from there.
+  await nav.openMore();
+  await (await nav.getMoreItems({ title: 'Settings' }))[0].click();
+
+  expect(await nav.isMoreOpen()).toBe(false);
+});`,
+
     resizable: `it('widens the side panel', async () => {
   const panel = await loader.getHarness(WrResizableHarness.with({ label: 'Resize' }));
 
@@ -2866,6 +2878,24 @@ export class MyWidgetHarness extends ComponentHarness {
     {
       name: 'Row: getTitle() / getSubtitle() / getBadge() / getCount() / getLevel() / isCurrent() / isDisabled() / isGroup() / click() / focus() / isFocused()',
       description: '`WrSidebarItemHarness`. `click()` throws on a disabled row.',
+      type: 'Promise<…>',
+    },
+  ];
+
+  protected readonly bottomNavApi: readonly DocApiRow[] = [
+    {
+      name: 'getItems(filters?) / getCurrentItem() / getLabel()',
+      description: '`WrBottomNavHarness`. The items on the bar, without More. Filters: `title`, `current`.',
+      type: 'Promise<…>',
+    },
+    {
+      name: 'hasMore() / isMoreOpen() / isMoreCurrent() / openMore() / getMoreItems(filters?)',
+      description: 'The More item and the rows of its open sheet. `openMore()` throws with no More item.',
+      type: 'Promise<…>',
+    },
+    {
+      name: 'Item: getTitle() / getCount() / getCountLabel() / isCurrent() / getHref() / click()',
+      description: '`WrBottomNavItemHarness`. An item on the bar or a row of the sheet.',
       type: 'Promise<…>',
     },
   ];

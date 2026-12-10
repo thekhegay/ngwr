@@ -496,6 +496,11 @@ export const wrPt: WrI18nCatalog = {
     am: 'AM',
     pm: 'PM',
   },
+  bottomNav: {
+    label: 'Navegação principal',
+    more: 'Mais',
+    containsCurrent: 'contém a página atual',
+  },
   sidebar: {
     label: 'Barra lateral',
     containsCurrent: 'contém a página atual',

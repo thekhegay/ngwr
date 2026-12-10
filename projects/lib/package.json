@@ -220,6 +220,16 @@
       "sass": "./badge/styles/_index.scss",
       "default": "./badge/public-api.ts"
     },
+    "./bottom-nav": {
+      "sass": "./bottom-nav/styles/_index.scss",
+      "default": "./bottom-nav/public-api.ts"
+    },
+    "./bottom-nav/router": {
+      "default": "./bottom-nav/router/public-api.ts"
+    },
+    "./bottom-nav/testing": {
+      "default": "./bottom-nav/testing/public-api.ts"
+    },
     "./breadcrumbs": {
       "sass": "./breadcrumbs/styles/_index.scss",
       "default": "./breadcrumbs/public-api.ts"
