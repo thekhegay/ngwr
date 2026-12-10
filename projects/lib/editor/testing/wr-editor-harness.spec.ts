@@ -51,7 +51,7 @@ const link = (href: string): WrEditorMarkJson => ({ type: 'link', attrs: { href,
       />
     </wr-form-field>
     <wr-editor ariaLabel="Summary" [(value)]="summary" [toolbar]="summaryTools" />
-    <wr-editor ariaLabel="Notes" [toolbar]="false" [value]="notes" />
+    <wr-editor ariaLabel="Notes" [bordered]="false" [toolbar]="false" [value]="notes" />
   `,
 })
 class Host {
@@ -220,6 +220,14 @@ describe('WrEditorHarness', () => {
 
       await expect(editor.pressKey('x')).rejects.toThrow(/would be typed, not pressed/);
       expect(fixture.componentInstance.body()).toEqual(doc(para(text('Hello'))));
+    });
+  });
+
+  describe('the flat look', () => {
+    it('tells a flat editor from a framed one', async () => {
+      const notes = await loader.getHarness(WrEditorHarness.with({ label: 'Notes' }));
+
+      expect([await notes.isFlat(), await (await body()).isFlat()]).toEqual([true, false]);
     });
   });
 

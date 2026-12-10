@@ -742,6 +742,7 @@ export const API = {
     { name: "placeholder", description: "Hint shown while the document is empty, and exposed as `aria-placeholder`.", type: "string", default: "''" },
     { name: "ariaLabel", description: "Accessible name of the text — of the surface, or of the document a read-only editor draws in its place. Falls back to the surrounding `<wr-form-field>`'s label, then to `editor.label`.", type: "string | null", default: "null" },
     { name: "toolbar", description: "The toolbar's tools, in order, with `'|'` between groups; `false` hides it.", type: "readonly WrEditorTool[] | false", default: "WR_EDITOR_TOOLBAR" },
+    { name: "bordered", description: "Draws the frame, the background, the text padding and the minimum height. Turn it off to show a document as page text: the host carries `wr-editor--flat`, and the focus ring stays.", type: "boolean", default: "true" },
   ],
   // <wr-empty>
   WrEmpty: [

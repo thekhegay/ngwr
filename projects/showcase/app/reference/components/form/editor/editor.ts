@@ -152,6 +152,8 @@ readonly tools: readonly WrEditorTool[] = WR_EDITOR_TOOLBAR.filter(
 <wr-editor ariaLabel="Published notes" readonly [toolbar]="false" [value]="notes" />
 
 <wr-editor ariaLabel="Locked notes" disabled [value]="notes" />`,
+    flat: `<!-- A stored document as page text. -->
+<wr-editor ariaLabel="Meeting notes" readonly [bordered]="false" [toolbar]="false" [value]="notes" />`,
     defer: `@defer (on viewport) {
   <wr-editor [formField]="form.body" />
 } @placeholder {
