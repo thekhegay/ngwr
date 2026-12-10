@@ -807,7 +807,7 @@ export const API = {
     { name: "(rejected)", description: "Emitted when files are rejected for type / size / count reasons.", type: "readonly WrFileUploadRejection[]" },
     { name: "(storedRemove)", description: "Emitted with the descriptor when the remove button of a stored row is pressed.", type: "WrStoredFile" },
     { name: "(retry)", description: "Emitted with the file when the retry button of a failed row is pressed.", type: "File" },
-    { name: "(touch)", description: "Emitted on commit and when focus leaves the drop zone, so a bound field can mark itself touched.", type: "void" },
+    { name: "(touch)", description: "Emitted on commit and when focus leaves the component, so a bound field can mark itself touched.", type: "void" },
   ],
   // <[wrFitText]>
   WrFitText: [
