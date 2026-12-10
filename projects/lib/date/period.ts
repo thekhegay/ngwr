@@ -12,6 +12,12 @@ function lastOfMonth<TDate>(adapter: WrDateAdapter<TDate>, first: TDate): TDate 
   return adapter.createDate(adapter.getYear(first), adapter.getMonth(first), adapter.getDaysInMonth(first));
 }
 
+/** The adapter's days-in-week-1 rule, or the ISO `4` when it answers outside `1` to `7`. */
+function minimalDays<TDate>(adapter: WrDateAdapter<TDate>): number {
+  const days = adapter.getMinimalDaysInFirstWeek();
+  return Number.isInteger(days) && days >= 1 && days <= 7 ? days : 4;
+}
+
 /**
  * The first day of the week, month, quarter or year `date` is in, at the
  * adapter's start of day.
@@ -73,17 +79,20 @@ export function wrPeriodEnd<TDate>(adapter: WrDateAdapter<TDate>, date: TDate, p
  * days of the new year. With Monday as the first day of the week that is the
  * ISO 8601 week; with another first day the same rule runs on that week.
  *
+ * The four comes from the adapter's `getMinimalDaysInFirstWeek()`: an adapter
+ * that answers `1` makes the week holding 1 January week 1, as US calendars do.
+ *
  * @example
  * ```ts
  * wrWeekOfYear(adapter, new Date(2026, 2, 18)); // { week: 12, year: 2026 }
  * ```
  */
 export function wrWeekOfYear<TDate>(adapter: WrDateAdapter<TDate>, date: TDate): WrWeekOfYear {
-  // The fourth day of a week decides its year: four days or more lie there.
-  const middle = adapter.addDays(wrPeriodStart(adapter, date, 'week'), 3);
-  const year = adapter.getYear(middle);
-  let dayOfYear = adapter.getDate(middle);
-  for (let month = 0; month < adapter.getMonth(middle); month++) {
+  // The day that decides a week's year: with four days needed, the fourth.
+  const pivot = adapter.addDays(wrPeriodStart(adapter, date, 'week'), 7 - minimalDays(adapter));
+  const year = adapter.getYear(pivot);
+  let dayOfYear = adapter.getDate(pivot);
+  for (let month = 0; month < adapter.getMonth(pivot); month++) {
     dayOfYear += adapter.getDaysInMonth(adapter.createDate(year, month, 1));
   }
   return { week: Math.floor((dayOfYear - 1) / 7) + 1, year };
@@ -100,7 +109,7 @@ export function wrWeekOfYear<TDate>(adapter: WrDateAdapter<TDate>, date: TDate):
  */
 export function wrWeekStart<TDate>(adapter: WrDateAdapter<TDate>, year: number, week: number): TDate | null {
   if (!Number.isInteger(week) || week < 1 || week > 53) return null;
-  const first = wrPeriodStart(adapter, adapter.createDate(year, 0, 4), 'week');
+  const first = wrPeriodStart(adapter, adapter.createDate(year, 0, minimalDays(adapter)), 'week');
   const start = adapter.addDays(first, (week - 1) * 7);
   const found = wrWeekOfYear(adapter, start);
   return found.week === week && found.year === year ? start : null;

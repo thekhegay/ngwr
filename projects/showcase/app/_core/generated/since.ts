@@ -149,7 +149,7 @@ export const UPDATED = {
   "reference/components/command-palette": "15.0.0",
   "reference/components/comment": "17.0.0",
   "reference/components/context-menu": "16.5.0",
-  "reference/components/date-picker": "17.0.0",
+  "reference/components/date-picker": "17.2.0",
   "reference/components/date-stamp": "16.9.0",
   "reference/components/descriptions": "16.9.0",
   "reference/components/dialog": "16.6.0",
@@ -244,4 +244,5 @@ export const UPDATED = {
   "reference/utils/wr-throttle": "16.0.0",
   "reference/utils/wr-to-class-list": "16.0.0",
   "reference/utils/wr-trap-focus": "16.0.0",
+  "reference/validators/max-date": "17.2.0",
 } satisfies Record<string, string>;

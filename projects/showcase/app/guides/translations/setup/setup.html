@@ -54,6 +54,11 @@
       </table>
     </div>
     <p>A region falls back to its language: <code>pt-BR</code> uses <code>pt</code>.</p>
+    <p>
+      It never reaches another region, so <code>zh-HK</code> and <code>zh-Hant</code> stop at <code>zh</code>. Register
+      the catalog under each tag the app uses:
+    </p>
+    <ngwr-doc-code [code]="snippets.alias" language="angular-ts" />
   </ngwr-doc-section>
 
   <ngwr-doc-section title="Gotchas">
@@ -80,7 +85,7 @@
           </tr>
           <tr>
             <th scope="row"><code>zh-HK</code> and <code>zh-Hant</code> show Simplified Chinese</th>
-            <td>Map them to <code>zh-TW</code></td>
+            <td>Register <code>wrZhTw</code> under both tags, see Shipped catalogs</td>
           </tr>
           <tr>
             <th scope="row"><code>use('de')</code> does nothing</th>
