@@ -918,7 +918,11 @@ export class MyWidgetHarness extends ComponentHarness {
       description: 'Chips in multi and tag modes, without the `+N more` chip.',
       type: 'Promise<string[]> | Promise<void>',
     },
-    { name: 'clear()', description: 'Clicks the clear control.', type: 'Promise<void>' },
+    {
+      name: 'clear()',
+      description: 'Clicks the clear control; throws when the select has none.',
+      type: 'Promise<void>',
+    },
     {
       name: 'hasSelectAll() / toggleSelectAll() / isAllSelected() / getSelectAllState()',
       description:
@@ -937,8 +941,14 @@ export class MyWidgetHarness extends ComponentHarness {
       type: 'Promise<string | null> | Promise<void>',
     },
     {
-      name: 'isMultiple() / isDisabled() / focus()',
-      description: 'Mode and state.',
+      name: 'isMultiple() / isDisabled() / isReadonly() / isRequired() / isInvalid()',
+      description:
+        'Mode and state. `isInvalid()` and `isRequired()` read `aria-invalid` and `aria-required` off the control.',
+      type: 'Promise<boolean>',
+    },
+    {
+      name: 'focus() / blur() / isFocused()',
+      description: 'On the trigger, or the text input in search and tag modes.',
       type: 'Promise<boolean> | Promise<void>',
     },
     {
@@ -962,9 +972,19 @@ export class MyWidgetHarness extends ComponentHarness {
     },
     { name: 'getHarness(…)', description: 'Finds a harness inside this dialog only.', type: 'Promise<T>' },
     {
-      name: 'getRole() / isModal()',
+      name: 'isOpen()',
+      description: 'Whether the pane is attached, for a harness you already hold.',
+      type: 'Promise<boolean>',
+    },
+    {
+      name: 'getRole() / isModal() / isLabelledByTitle()',
       description: 'Read from the overlay element.',
       type: 'Promise<string | null> | Promise<boolean>',
+    },
+    {
+      name: 'hasBackdrop() / clickBackdrop()',
+      description: "This dialog's backdrop; `closeOnBackdropClick: false` survives the click.",
+      type: 'Promise<boolean> | Promise<void>',
     },
     {
       name: 'isClosable() / getCloseLabel() / close()',

@@ -107,12 +107,23 @@ export class WrToastHarness extends ComponentHarness {
 
   /** Click the dismiss button. Throws on a toast shown `closable: false`. */
   async dismiss(): Promise<void> {
-    await (await this.locatorFor('.wr-toast__action--close')()).click();
+    const button = await this.locatorForOptional('.wr-toast__action--close')();
+    if (!button) {
+      throw new Error(
+        'WrToastHarness.dismiss(): this toast has no dismiss button — it was shown with `closable` off. ' +
+          'Let it auto-dismiss or close it through the WrToast service.'
+      );
+    }
+    await button.click();
   }
 
   /** Click the copy button. Throws unless the toast was shown `showCopy: true`. */
   async copy(): Promise<void> {
-    await (await this.locatorFor('.wr-toast__action--copy')()).click();
+    const button = await this.locatorForOptional('.wr-toast__action--copy')();
+    if (!button) {
+      throw new Error('WrToastHarness.copy(): this toast has no copy button — show it with `showCopy: true`.');
+    }
+    await button.click();
   }
 
   /** The action button's text, or `null` for a toast shown without an `action`. */
@@ -123,7 +134,11 @@ export class WrToastHarness extends ComponentHarness {
 
   /** Click the action button. Throws on a toast shown without an `action`. */
   async runAction(): Promise<void> {
-    await (await this.locatorFor('.wr-toast__action--run')()).click();
+    const button = await this.locatorForOptional('.wr-toast__action--run')();
+    if (!button) {
+      throw new Error('WrToastHarness.runAction(): this toast has no action button — show it with an `action`.');
+    }
+    await button.click();
   }
 
   /** Whether the auto-dismiss progress bar is showing. */

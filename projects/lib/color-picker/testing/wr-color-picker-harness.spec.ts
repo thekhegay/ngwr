@@ -180,6 +180,17 @@ describe('WrColorPickerHarness', () => {
     expect(fixture.componentInstance.touched).toBe(1);
   });
 
+  it('sees focus enter the HEX field when typed into, and leave on blur', async () => {
+    const harness = await picker();
+    expect(await harness.isHexFocused()).toBe(false);
+
+    await harness.setHex('#3969e2');
+    expect(await harness.isHexFocused()).toBe(true);
+
+    await harness.blurHex();
+    expect(await harness.isHexFocused()).toBe(false);
+  });
+
   it('moves the thumbs with the colour, from percentages rather than a measured box', async () => {
     const harness = await picker();
 
