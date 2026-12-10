@@ -58,6 +58,37 @@ export class WrSelectHarness extends ComponentHarness {
     return (await this.host()).hasClass('wr-select--disabled');
   }
 
+  /** Whether the select shows its value but refuses a change (`readonly`). A disabled select reads `false`: disabled wins. */
+  async isReadonly(): Promise<boolean> {
+    return (await this.host()).hasClass('wr-select--readonly');
+  }
+
+  /**
+   * Whether the select is marked invalid.
+   *
+   * `<wr-form-field>` and a Signal Forms field set `aria-invalid` on the focusable
+   * control, so this answers what a screen reader is told rather than what the
+   * model thinks.
+   */
+  async isInvalid(): Promise<boolean> {
+    return (await (await this.control()).getAttribute('aria-invalid')) === 'true';
+  }
+
+  /** Whether the select is marked `aria-required`, which a required form field or control sets. */
+  async isRequired(): Promise<boolean> {
+    return (await (await this.control()).getAttribute('aria-required')) === 'true';
+  }
+
+  /** Whether keyboard focus is on the select's trigger or text input. */
+  async isFocused(): Promise<boolean> {
+    return (await this.control()).isFocused();
+  }
+
+  /** Take focus off the select. This is what marks a control touched. */
+  async blur(): Promise<void> {
+    return (await this.control()).blur();
+  }
+
   /** Whether the select takes more than one value (multi or tag mode). */
   async isMultiple(): Promise<boolean> {
     return (await this.host()).hasClass('wr-select--multi');
@@ -201,7 +232,14 @@ export class WrSelectHarness extends ComponentHarness {
 
   /** Click the clear (×) control. It only exists on a `clearable` select with a selection. */
   async clear(): Promise<void> {
-    await (await this.locatorFor('.wr-select__clear')()).click();
+    const button = await this.locatorForOptional('.wr-select__clear')();
+    if (!button) {
+      throw new Error(
+        'WrSelectHarness.clear(): this select has no clear control — it needs `clearable` on, a selection, ' +
+          'and to be neither disabled nor readonly.'
+      );
+    }
+    await button.click();
   }
 
   /** Remove one chip by its label. */
@@ -259,8 +297,12 @@ export class WrSelectHarness extends ComponentHarness {
 
   /** Move keyboard focus to the select. */
   async focus(): Promise<void> {
-    const input = await this.searchInput();
-    return (input ?? (await this.locatorFor('.wr-select__trigger')())).focus();
+    return (await this.control()).focus();
+  }
+
+  /** The focusable element: the text input of a search or tag select, the trigger button otherwise. */
+  private async control(): Promise<TestElement> {
+    return (await this.searchInput()) ?? this.locatorFor('.wr-select__trigger')();
   }
 
   private async selectAllRow(method: string): Promise<TestElement> {

@@ -146,6 +146,84 @@ describe('WrDialogHarness', () => {
     expect(await rootLoader.getHarnessOrNull(WrDialogHarness)).toBeNull();
   });
 
+  it('narrows by content', async () => {
+    fixture.componentInstance.dialog.open(Confirm);
+    fixture.componentInstance.dialog.open(Other);
+    await fixture.whenStable();
+
+    const other = await rootLoader.getHarness(WrDialogHarness.with({ content: /new name/ }));
+
+    expect(await other.getTitleText()).toBe('Rename');
+    expect(await rootLoader.getHarnessOrNull(WrDialogHarness.with({ content: 'nope' }))).toBeNull();
+  });
+
+  it('reports a held harness open, then closed', async () => {
+    const ref = fixture.componentInstance.dialog.open(Confirm);
+    await fixture.whenStable();
+
+    const dialog = await rootLoader.getHarness(WrDialogHarness);
+    expect(await dialog.isOpen()).toBe(true);
+
+    ref.close();
+    await fixture.whenStable();
+
+    expect(await dialog.isOpen()).toBe(false);
+  });
+
+  it('takes its accessible name from its own title', async () => {
+    fixture.componentInstance.dialog.open(Confirm);
+    await fixture.whenStable();
+
+    expect(await (await rootLoader.getHarness(WrDialogHarness)).isLabelledByTitle()).toBe(true);
+  });
+
+  it('dismisses itself when its own backdrop is clicked', async () => {
+    fixture.componentInstance.dialog.open(Confirm);
+    await fixture.whenStable();
+
+    const dialog = await rootLoader.getHarness(WrDialogHarness);
+    expect(await dialog.hasBackdrop()).toBe(true);
+
+    await dialog.clickBackdrop();
+    await fixture.whenStable();
+
+    expect(await dialog.isOpen()).toBe(false);
+  });
+
+  it('survives a backdrop click when opened closeOnBackdropClick: false', async () => {
+    fixture.componentInstance.dialog.open(Confirm, { closeOnBackdropClick: false });
+    await fixture.whenStable();
+
+    const dialog = await rootLoader.getHarness(WrDialogHarness);
+    await dialog.clickBackdrop();
+    await fixture.whenStable();
+
+    expect(await dialog.isOpen()).toBe(true);
+  });
+
+  it('clicks the backdrop of its own dialog when two are stacked', async () => {
+    fixture.componentInstance.dialog.open(Confirm, { closeOnBackdropClick: false });
+    fixture.componentInstance.dialog.open(Other);
+    await fixture.whenStable();
+
+    const first = await rootLoader.getHarness(WrDialogHarness.with({ title: 'Delete item' }));
+    const second = await rootLoader.getHarness(WrDialogHarness.with({ title: 'Rename' }));
+    await second.clickBackdrop();
+    await fixture.whenStable();
+
+    expect(await second.isOpen()).toBe(false);
+    expect(await first.isOpen()).toBe(true);
+  });
+
+  it('refuses to close a dialog opened closable: false', async () => {
+    fixture.componentInstance.dialog.open(Confirm, { closable: false });
+    await fixture.whenStable();
+
+    const dialog = await rootLoader.getHarness(WrDialogHarness);
+
+    await expect(dialog.close()).rejects.toThrow(/`closable` off/);
+  });
+
   it('sees focus land inside the dialog', async () => {
     fixture.componentInstance.dialog.open(Confirm);
     await fixture.whenStable();

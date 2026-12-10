@@ -1,7 +1,9 @@
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { FormField, form, readonly, required } from '@angular/forms/signals';
 
+import { WrFormField } from 'ngwr/form';
 import { WrOption, WrOptionLeading, WrSelect } from 'ngwr/select';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
@@ -93,6 +95,25 @@ class ArrayHost {
 })
 class LeadingHost {
   readonly ids = signal<unknown>([]);
+}
+
+@Component({
+  imports: [FormField, WrFormField, WrSelect, WrOption],
+  template: `
+    <wr-form-field label="Country" required>
+      <wr-select [formField]="profile.country">
+        <wr-option value="kz">Kazakhstan</wr-option>
+      </wr-select>
+    </wr-form-field>
+  `,
+})
+class FieldHost {
+  readonly locked = signal(false);
+  private readonly model = signal({ country: '' });
+  readonly profile = form(this.model, path => {
+    required(path.country, { message: 'Choose a country.' });
+    readonly(path.country, () => this.locked());
+  });
 }
 
 /**
@@ -431,5 +452,55 @@ describe('WrSelectHarness — options with a leading visual', () => {
     const [ada, grace] = await select.getOptions();
     expect(await ada.hasLeading()).toBe(true);
     expect(await grace.hasLeading()).toBe(false);
+  });
+});
+
+describe('WrSelectHarness — state', () => {
+  beforeEach(() => TestBed.resetTestingModule());
+
+  it('reads required, invalid, readonly and focus off a select in a form field', async () => {
+    const fixture = TestBed.createComponent(FieldHost);
+    fixture.detectChanges();
+    const select = await TestbedHarnessEnvironment.loader(fixture).getHarness(WrSelectHarness);
+
+    expect(await select.isRequired()).toBe(true);
+    expect(await select.isInvalid()).toBe(false);
+    expect(await select.isReadonly()).toBe(false);
+    expect(await select.isFocused()).toBe(false);
+
+    await select.focus();
+    expect(await select.isFocused()).toBe(true);
+
+    await select.blur();
+    expect(await select.isFocused()).toBe(false);
+    expect(await select.isInvalid()).toBe(true);
+
+    fixture.componentInstance.locked.set(true);
+    expect(await select.isReadonly()).toBe(true);
+    fixture.destroy();
+  });
+
+  it('reads none of those off a bare select, in a text-input mode too', async () => {
+    const fixture = TestBed.createComponent(SearchHost);
+    fixture.detectChanges();
+    const select = await TestbedHarnessEnvironment.loader(fixture).getHarness(WrSelectHarness);
+
+    expect(await select.isRequired()).toBe(false);
+    expect(await select.isInvalid()).toBe(false);
+
+    await select.focus();
+    expect(await select.isFocused()).toBe(true);
+    await select.blur();
+    expect(await select.isFocused()).toBe(false);
+    fixture.destroy();
+  });
+
+  it('refuses to clear a select with no clear control', async () => {
+    const fixture = TestBed.createComponent(Host);
+    fixture.detectChanges();
+    const select = await TestbedHarnessEnvironment.loader(fixture).getHarness(WrSelectHarness);
+
+    await expect(select.clear()).rejects.toThrow(/clearable/);
+    fixture.destroy();
   });
 });

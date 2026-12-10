@@ -195,6 +195,17 @@ describe('WrToastHarness', () => {
     await expect(toast.dismiss()).rejects.toThrow();
   });
 
+  it('says why a toast cannot be dismissed, copied or run', async () => {
+    fixture.componentInstance.toast.show({ message: 'Plain', closable: false, duration: 0 });
+    await fixture.whenStable();
+
+    const toast = await rootLoader.getHarness(WrToastHarness);
+
+    await expect(toast.dismiss()).rejects.toThrow(/`closable` off/);
+    await expect(toast.copy()).rejects.toThrow(/showCopy: true/);
+    await expect(toast.runAction()).rejects.toThrow(/with an `action`/);
+  });
+
   it('sees the auto-dismiss progress bar only when there is a duration to show', async () => {
     fixture.componentInstance.toast.show({ message: 'Timed', showProgress: true, duration: 4000 });
     fixture.componentInstance.toast.show({ message: 'Sticky', showProgress: true, duration: 0 });

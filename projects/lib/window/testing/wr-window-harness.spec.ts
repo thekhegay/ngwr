@@ -131,6 +131,25 @@ describe('WrWindowHarness', () => {
     expect(await win.getAnnouncement()).toBe('Window moved to 110, 100');
   });
 
+  it('resizes from the keyboard and announces the new size', async () => {
+    const win = await open({ x: 100, y: 100, width: 320, height: 240 });
+
+    await win.startKeyboardResize();
+    expect(await win.getKeyboardMode()).toBe('resize');
+    await win.host().then(h => h.sendKeys(TestKey.RIGHT_ARROW, TestKey.ENTER));
+
+    expect(await win.getKeyboardMode()).toBeNull();
+    expect((await win.getBox()).width).toBe(330);
+    expect(await win.getAnnouncement()).toBe('Window resized to 330 by 240');
+  });
+
+  it('reads the chrome size it was opened with', async () => {
+    expect(await (await open({ chromeSize: 'sm' })).getChromeSize()).toBe('sm');
+    fixture.componentInstance.windows.closeAll();
+    await fixture.whenStable();
+    expect(await (await open()).getChromeSize()).toBe('md');
+  });
+
   it('presents itself as a dialog named by its own title', async () => {
     const win = await open();
 

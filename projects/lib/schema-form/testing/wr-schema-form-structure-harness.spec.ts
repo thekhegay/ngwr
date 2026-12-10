@@ -106,6 +106,17 @@ describe('WrSchemaFormHarness sections and repeating groups', () => {
     expect((await loader.getAllHarnesses(WrSchemaFormSectionHarness.with({ title: /^Own/ }))).length).toBe(1);
   });
 
+  it('lists every section and every repeating group, in order', async () => {
+    const sections = await schemaForm.getSections();
+    expect(await Promise.all(sections.map(section => section.getTitle()))).toEqual(['Ownership']);
+    expect(await schemaForm.getSections({ title: 'Billing' })).toEqual([]);
+
+    // Nested groups are drawn too: the ones a flat class query would miscount.
+    const arrays = await schemaForm.getArrays();
+    expect(await Promise.all(arrays.map(array => array.getLabel()))).toEqual(['Contacts', 'Phones']);
+    expect(await schemaForm.getArrays({ label: /^Pho/ })).toHaveLength(1);
+  });
+
   it('refuses a title no section carries, and names the ones drawn', async () => {
     await expect(schemaForm.getSection('Billing')).rejects.toThrow(
       /no section is titled Billing. This form draws: Ownership/

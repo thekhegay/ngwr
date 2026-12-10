@@ -255,7 +255,14 @@ export class WrCommandPaletteHarness extends ComponentHarness {
   /** Dismiss the palette by clicking outside the panel, on the backdrop. */
   async clickBackdrop(): Promise<void> {
     await this.requireOpen('clickBackdrop');
-    await (await this.locatorFor('.wr-command-palette__backdrop')()).click();
+    const backdrop = await this.locatorForOptional('.wr-command-palette__backdrop')();
+    if (!backdrop) {
+      throw new Error(
+        'WrCommandPaletteHarness.clickBackdrop(): the open palette rendered no backdrop, so there is nothing to click. ' +
+          'Close it with close() or Escape instead.'
+      );
+    }
+    await backdrop.click();
   }
 
   /**

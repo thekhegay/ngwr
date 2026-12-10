@@ -14,4 +14,9 @@ export interface WrDialogHarnessFilters extends BaseHarnessFilters {
    * RegExp is tested. A dialog with no title never matches.
    */
   readonly title?: string | RegExp;
+  /**
+   * Match the `[wrDialogContent]` text. A dialog whose content is not wrapped in
+   * that directive never matches.
+   */
+  readonly content?: string | RegExp;
 }
