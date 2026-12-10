@@ -154,6 +154,16 @@ describe('WrToastHarness', () => {
     expect(await rootLoader.getHarnessOrNull(WrToastHarness)).toBeNull();
   });
 
+  it('closes under the name the other harnesses use', async () => {
+    fixture.componentInstance.toast.show({ message: 'Saved', duration: 0 });
+    await fixture.whenStable();
+
+    await (await rootLoader.getHarness(WrToastHarness)).close();
+    await fixture.whenStable();
+
+    expect(await rootLoader.getHarnessOrNull(WrToastHarness)).toBeNull();
+  });
+
   it('reads the action label and presses it', async () => {
     let undone = 0;
     fixture.componentInstance.toast.show({

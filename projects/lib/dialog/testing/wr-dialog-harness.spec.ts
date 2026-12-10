@@ -65,6 +65,7 @@ describe('WrDialogHarness', () => {
     const dialog = await rootLoader.getHarness(WrDialogHarness);
 
     expect(await dialog.getTitleText()).toBe('Delete item');
+    expect(await dialog.getTitle()).toBe('Delete item');
     expect(await dialog.getContentText()).toBe('This cannot be undone.');
   });
 

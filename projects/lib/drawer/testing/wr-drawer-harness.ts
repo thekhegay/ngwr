@@ -84,6 +84,11 @@ export class WrDrawerHarness extends ContentContainerComponentHarness {
     return title ? title.text() : null;
   }
 
+  /** The same as {@link getTitleText}, which this calls, under the name the other harnesses use. */
+  async getTitle(): Promise<string | null> {
+    return this.getTitleText();
+  }
+
   /** The `[wrDrawerContent]` text, or `null` when the body is not wrapped in it. */
   async getContentText(): Promise<string | null> {
     const content = await this.locatorForOptional('.wr-drawer__content')();

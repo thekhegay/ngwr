@@ -89,7 +89,7 @@ it('confirms before deleting', async () => {
   await (await loader.getHarness(WrButtonHarness.with({ text: 'Delete' }))).click();
 
   const dialog = await rootLoader.getHarness(WrDialogHarness);
-  expect(await dialog.getTitleText()).toBe('Delete item');
+  expect(await dialog.getTitle()).toBe('Delete item');
 
   // Searches inside this dialog only.
   await (await dialog.getHarness(WrButtonHarness.with({ text: 'Confirm' }))).click();
@@ -187,7 +187,7 @@ it('sets a time and steps it', async () => {
     drawer: `it('closes the drawer', async () => {
   const drawer = await rootLoader.getHarness(WrDrawerHarness);
 
-  expect(await drawer.getTitleText()).toBe('Filters');
+  expect(await drawer.getTitle()).toBe('Filters');
   expect(await drawer.getPosition()).toBe('end');
   expect(await drawer.isLabelledByTitle()).toBe(true);
 
@@ -747,6 +747,57 @@ it('walks focus without moving the selection', async () => {
   expect(await alert.isDismissed()).toBe(true);
 });`,
 
+    empty: `it('offers a way out of an empty search', async () => {
+  const empty = await loader.getHarness(WrEmptyHarness);
+  expect(await empty.getTitle()).toBe('No results');
+  expect(await empty.getActionLabels()).toEqual(['Reset filters']);
+
+  await empty.clickAction('Reset filters');
+});`,
+
+    result: `it('confirms the order', async () => {
+  const result = await loader.getHarness(WrResultHarness.with({ type: 'success' }));
+  expect(await result.getTitle()).toBe('Order placed');
+
+  await result.clickAction('View order');
+});`,
+
+    statistic: `it('shows revenue and its trend', async () => {
+  // The host binds [animate]="false": a counting value reads mid-way.
+  const revenue = await loader.getHarness(WrStatisticHarness.with({ label: 'Revenue' }));
+
+  expect(await revenue.getValueText()).toBe('9,512');
+  expect(await revenue.getDeltaDirection()).toBe('up');
+});`,
+
+    tag: `it('drops a topic', async () => {
+  const topic = await loader.getHarness(WrTagHarness.with({ text: 'Angular' }));
+  expect(await topic.getColor()).toBe('primary');
+
+  await topic.remove();
+  expect(await loader.getAllHarnesses(WrTagHarness.with({ text: 'Angular' }))).toEqual([]);
+});`,
+
+    list: `it('moves to the Sent folder', async () => {
+  const folders = await loader.getHarness(WrListHarness.with({ label: 'Folder' }));
+  expect(await folders.getItemTexts()).toEqual(['Inbox', 'Sent', 'Spam']);
+
+  await folders.select('Sent');
+  expect(await folders.getSelection()).toEqual(['Sent']);
+});`,
+
+    backTop: `it('goes back to the top', async () => {
+  const toTop = vi.spyOn(TestBed.inject(WrScroll), 'toTop');
+  Object.defineProperty(window, 'scrollY', { value: 800, configurable: true });
+  window.dispatchEvent(new Event('scroll'));
+
+  const backTop = await loader.getHarness(WrBackTopHarness);
+  expect(await backTop.isVisible()).toBe(true);
+
+  await backTop.click();
+  expect(toTop).toHaveBeenCalled();
+});`,
+
     sidebar: `it('opens Billing from the nav', async () => {
   const nav = await loader.getHarness(WrSidebarHarness);
 
@@ -978,8 +1029,8 @@ export class MyWidgetHarness extends ComponentHarness {
 
   protected readonly dialogApi: readonly DocApiRow[] = [
     {
-      name: 'getTitleText() / getContentText()',
-      description: 'The title and content text, or `null`.',
+      name: 'getTitle() / getContentText()',
+      description: 'The title and content text, or `null`. `getTitleText()` is the same call.',
       type: 'Promise<string | null>',
     },
     { name: 'getHarness(…)', description: 'Finds a harness inside this dialog only.', type: 'Promise<T>' },
@@ -1039,8 +1090,8 @@ export class MyWidgetHarness extends ComponentHarness {
       type: 'Promise<string | null>',
     },
     {
-      name: 'isClosable() / dismiss()',
-      description: '`dismiss()` throws when shown with `closable: false`.',
+      name: 'isClosable() / close()',
+      description: '`close()` throws when shown with `closable: false`. `dismiss()` is the same call.',
       type: 'Promise<boolean> | Promise<void>',
     },
     {
@@ -1249,8 +1300,8 @@ export class MyWidgetHarness extends ComponentHarness {
       type: 'Promise<void>',
     },
     {
-      name: 'getContentText() / getDescriptionText()',
-      description: "The panel text, and a tooltip's `aria-describedby` text.",
+      name: 'getContentText() / getDescription()',
+      description: "The panel text, and a tooltip's `aria-describedby` text. `getDescriptionText()` is the same call.",
       type: 'Promise<string> | Promise<string | null>',
     },
     { name: 'getRole() / getLabel() / isModal()', description: '`tooltip` or `dialog`.', type: 'Promise<…>' },
@@ -1260,8 +1311,8 @@ export class MyWidgetHarness extends ComponentHarness {
   protected readonly drawerApi: readonly DocApiRow[] = [
     { name: 'isOpen()', description: 'Whether the pane is attached.', type: 'Promise<boolean>' },
     {
-      name: 'getTitleText() / getContentText()',
-      description: 'Title and content text.',
+      name: 'getTitle() / getContentText()',
+      description: 'Title and content text. `getTitleText()` is the same call.',
       type: 'Promise<string | null>',
     },
     {
@@ -1783,6 +1834,11 @@ export class MyWidgetHarness extends ComponentHarness {
       type: 'Promise<WrTableHeaderCellHarness[]> | Promise<string[]>',
     },
     {
+      name: 'getColumnGroups()',
+      description: 'The grouped header row: each `group` label and the columns it spans. Empty without groups.',
+      type: 'Promise<{ label: string; span: number }[]>',
+    },
+    {
       name: 'sortByColumn(title) / getSortDirection(title)',
       description:
         "One sort step. The table does not reorder `items`; your app does. `getSortDirection()` reads `aria-sort`: only the primary column announces a direction, and every other sortable column, a secondary key included, answers `'none'`.",
@@ -2165,8 +2221,8 @@ export class MyWidgetHarness extends ComponentHarness {
       type: 'Promise<…>',
     },
     {
-      name: 'getRole() / isModal() / getLabel() / getDescriptionText()',
-      description: 'A non-modal dialog; the question is its description.',
+      name: 'getRole() / isModal() / getLabel() / getDescription()',
+      description: 'A non-modal dialog; the question is its description. `getDescriptionText()` is the same call.',
       type: 'Promise<…>',
     },
     {
@@ -2445,7 +2501,11 @@ export class MyWidgetHarness extends ComponentHarness {
       description: 'The arrow walk and the two commit keys.',
       type: 'Promise<…>',
     },
-    { name: 'dismiss() / blur() / isOpen()', description: 'Escape closes without picking.', type: 'Promise<…>' },
+    {
+      name: 'close() / blur() / isOpen()',
+      description: 'Escape closes without picking. `dismiss()` is the same call.',
+      type: 'Promise<…>',
+    },
     {
       name: 'getAutocomplete() / getPopupRole() / getListboxRole() / getListboxLabel() / getStatusMessage()',
       description: 'Combobox ARIA while the panel is open.',
@@ -2655,9 +2715,9 @@ export class MyWidgetHarness extends ComponentHarness {
       type: 'Promise<…>',
     },
     {
-      name: 'getSelectedOption() / isInvalid() / getDescriptionText() / blur()',
+      name: 'getSelectedOption() / isInvalid() / getDescription() / blur()',
       description:
-        'The pressed segment, and what a form field hands the control: `aria-invalid` and the text `aria-describedby` points at. `blur()` marks a bound field touched.',
+        'The pressed segment, and what a form field hands the control: `aria-invalid` and the text `aria-describedby` points at. `getDescriptionText()` is the same call. `blur()` marks a bound field touched.',
       type: 'Promise<…>',
     },
     {
@@ -2846,6 +2906,105 @@ export class MyWidgetHarness extends ComponentHarness {
       name: 'isClosable() / getCloseLabel() / close() / isDismissed()',
       description: '`close()` throws without a close button.',
       type: 'Promise<…>',
+    },
+  ];
+
+  protected readonly emptyApi: readonly DocApiRow[] = [
+    {
+      name: 'getTitle() / getDescription() / hasIcon()',
+      description:
+        '`WrEmptyHarness`. With no `title` the headline is the catalog default, `No data`. `getDescription()` is `null` when nothing is projected. Filter: `title`.',
+      type: 'Promise<string> | Promise<string | null> | Promise<boolean>',
+    },
+    {
+      name: 'getActionLabels() / clickAction(text)',
+      description: 'The buttons and links in `[wrEmptyActions]`. `clickAction()` throws when no action has that text.',
+      type: 'Promise<string[]> | Promise<void>',
+    },
+  ];
+
+  protected readonly resultApi: readonly DocApiRow[] = [
+    {
+      name: 'getType() / getTitle() / getDescription()',
+      description:
+        '`WrResultHarness`. Also finds the 404, 403 and 500 presets. Title and description are `null` when absent. Filters: `title`, `type`.',
+      type: 'Promise<WrResultType> | Promise<string | null>',
+    },
+    {
+      name: 'getActionLabels() / clickAction(text)',
+      description: 'The buttons and links projected with `wrResultExtra`.',
+      type: 'Promise<string[]> | Promise<void>',
+    },
+  ];
+
+  protected readonly statisticApi: readonly DocApiRow[] = [
+    {
+      name: 'getLabel() / getValueText() / getPrefix() / getSuffix()',
+      description:
+        '`WrStatisticHarness`. The figure as drawn, without prefix and suffix. A numeric value counts up: bind `[animate]="false"` to read it. Filter: `label`.',
+      type: 'Promise<string | null> | Promise<string>',
+    },
+    {
+      name: 'getDeltaDirection() / getDeltaText()',
+      description: "`'up'`, `'down'` or `'flat'`, and the delta as drawn. Both `null` with no delta.",
+      type: "Promise<'up' | 'down' | 'flat' | null> | Promise<string | null>",
+    },
+  ];
+
+  protected readonly tagApi: readonly DocApiRow[] = [
+    {
+      name: 'getText() / getColor()',
+      description:
+        '`WrTagHarness`. The label without icon, spinner or remove button, and the colour or `null`. Filters: `text`, `closable`, `selected`.',
+      type: 'Promise<string> | Promise<WrColor | null>',
+    },
+    {
+      name: 'isClosable() / getRemoveLabel() / remove()',
+      description: '`remove()` clicks the remove button and throws without one. The host drops the tag.',
+      type: 'Promise<boolean> | Promise<string | null> | Promise<void>',
+    },
+    {
+      name: 'isLoading() / isSelected()',
+      description: 'The spinner, and `aria-pressed` of a toggle tag. A plain tag is not selected.',
+      type: 'Promise<boolean>',
+    },
+  ];
+
+  protected readonly listApi: readonly DocApiRow[] = [
+    {
+      name: 'getItems(filters?) / getItemTexts() / getLabel()',
+      description: '`WrListHarness`. Rows in DOM order, nested lists included. Filters: `label`, `selectable`.',
+      type: 'Promise<WrListItemHarness[]> | Promise<string[]> | Promise<string | null>',
+    },
+    {
+      name: 'select(text) / deselect(text) / isSelected(text) / getSelection()',
+      description:
+        'Picks a row by keyboard: focus, then Enter. Throws when the row does not end up selected. `getSelection()` is the selected rows as text.',
+      type: 'Promise<void> | Promise<boolean> | Promise<string[]>',
+    },
+    {
+      name: 'isSelectable() / isMultiple() / isDisabled() / isReadonly() / isInvalid() / blur()',
+      description: 'The listbox state, read off the inner `<ul>`. `blur()` marks a bound field touched.',
+      type: 'Promise<boolean> | Promise<void>',
+    },
+    {
+      name: 'Item: getText() / isOption() / isSelected() / isDisabled() / select() / deselect() / focus() / blur() / isFocused()',
+      description: '`WrListItemHarness`. Filters: `text`, `selected`, `disabled`.',
+      type: 'Promise<…>',
+    },
+  ];
+
+  protected readonly backTopApi: readonly DocApiRow[] = [
+    {
+      name: 'isVisible() / getLabel()',
+      description:
+        '`WrBackTopHarness`. Shown and not `inert`. Set `window.scrollY` and dispatch `scroll` to show it. Filter: `visible`.',
+      type: 'Promise<boolean> | Promise<string | null>',
+    },
+    {
+      name: 'click()',
+      description: 'Throws while the button is hidden. Spy on `WrScroll.toTop` to see the request.',
+      type: 'Promise<void>',
     },
   ];
 

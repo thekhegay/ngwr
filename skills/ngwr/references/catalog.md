@@ -35,7 +35,9 @@ root barrel for components: the root `ngwr` exports only `provideWr()`.
 | `ngwr/animations/typewriter` | `import { WrTypewriter } from 'ngwr/animations/typewriter'` | `wr-typewriter` |
 | `ngwr/avatar` | `import { WrAvatar } from 'ngwr/avatar'` | `wr-avatar-group` `wr-avatar` |
 | `ngwr/back-top` | `import { WrBackTop } from 'ngwr/back-top'` | `wr-back-top` |
+| `ngwr/back-top/testing` | `import { WrBackTopHarness } from 'ngwr/back-top/testing'` | — |
 | `ngwr/badge` | `import { WrBadge } from 'ngwr/badge'` | `wr-badge` `wr-tag` |
+| `ngwr/badge/testing` | `import { WrTagHarness } from 'ngwr/badge/testing'` | — |
 | `ngwr/bottom-nav` | `import { WrBottomNav } from 'ngwr/bottom-nav'` | `[wrBottomNavMore]` `wr-bottom-nav` |
 | `ngwr/bottom-nav/router` | `import { WrBottomNavRouting } from 'ngwr/bottom-nav/router'` | `[wrBottomNavRouting]` |
 | `ngwr/bottom-nav/testing` | `import { WrBottomNavHarness } from 'ngwr/bottom-nav/testing'` | — |
@@ -124,6 +126,7 @@ root barrel for components: the root `ngwr` exports only `provideWr()`.
 | `ngwr/editor` | `import { WrEditor } from 'ngwr/editor'` | `wr-editor` |
 | `ngwr/editor/testing` | `import { WrEditorHarness } from 'ngwr/editor/testing'` | — |
 | `ngwr/empty` | `import { WrEmpty } from 'ngwr/empty'` | `wr-empty` |
+| `ngwr/empty/testing` | `import { WrEmptyHarness } from 'ngwr/empty/testing'` | — |
 | `ngwr/event-calendar` | `import { WrEventCalendar } from 'ngwr/event-calendar'` | `ng-template[wrCalendarEvent]` `wr-event-calendar` |
 | `ngwr/event-calendar/testing` | `import { WrEventCalendarChipHarness } from 'ngwr/event-calendar/testing'` | — |
 | `ngwr/file-upload` | `import { WrFileUpload } from 'ngwr/file-upload'` | `wr-file-upload` |
@@ -173,6 +176,7 @@ root barrel for components: the root `ngwr` exports only `provideWr()`.
 | `ngwr/lightbox` | `import { WrLightbox } from 'ngwr/lightbox'` | `wr-lightbox` |
 | `ngwr/lightbox/testing` | `import { WrLightboxHarness } from 'ngwr/lightbox/testing'` | — |
 | `ngwr/list` | `import { WrList } from 'ngwr/list'` | `wr-list-item` `wr-list` |
+| `ngwr/list/testing` | `import { WrListHarness } from 'ngwr/list/testing'` | — |
 | `ngwr/load-state` | `import { WrLoadState } from 'ngwr/load-state'` | `ng-template[wrLoadStateContent]` `ng-template[wrLoadStateLoading]` `ng-template[wrLoadStateError]` `ng-template[wrLoadStateEmpty]` `wr-load-state` |
 | `ngwr/load-state/testing` | `import { WrLoadStateHarness } from 'ngwr/load-state/testing'` | — |
 | `ngwr/loading-bar` | `import { WrLoadingBarComponent } from 'ngwr/loading-bar'` | `wr-loading-bar` |
@@ -201,6 +205,7 @@ root barrel for components: the root `ngwr` exports only `provideWr()`.
 | `ngwr/resizable` | `import { WrResizable } from 'ngwr/resizable'` | `[wrResizable]` |
 | `ngwr/resizable/testing` | `import { WrResizableHarness } from 'ngwr/resizable/testing'` | — |
 | `ngwr/result` | `import { WrResult } from 'ngwr/result'` | `wr-result-404` `wr-result-403` `wr-result-500` `wr-result` |
+| `ngwr/result/testing` | `import { WrResultHarness } from 'ngwr/result/testing'` | — |
 | `ngwr/schema-form` | `import { WrSchemaForm } from 'ngwr/schema-form'` | `wr-schema-form` |
 | `ngwr/schema-form/testing` | `import { WrSchemaFormArrayHarness } from 'ngwr/schema-form/testing'` | — |
 | `ngwr/scroll` | `import { WrScroll, WrScrollFollow } from 'ngwr/scroll'` | `[wrScrollFollow]` |
@@ -221,6 +226,7 @@ root barrel for components: the root `ngwr` exports only `provideWr()`.
 | `ngwr/splitter` | `import { WrSplitter } from 'ngwr/splitter'` | `wr-splitter` |
 | `ngwr/splitter/testing` | `import { WrSplitterHarness } from 'ngwr/splitter/testing'` | — |
 | `ngwr/statistic` | `import { WrStatistic } from 'ngwr/statistic'` | `wr-statistic-countdown` `wr-statistic-group` `wr-statistic` |
+| `ngwr/statistic/testing` | `import { WrStatisticHarness } from 'ngwr/statistic/testing'` | — |
 | `ngwr/stepper` | `import { WrStepper } from 'ngwr/stepper'` | `wr-step` `wr-stepper` |
 | `ngwr/stepper/testing` | `import { WrStepHarness } from 'ngwr/stepper/testing'` | — |
 | `ngwr/storage` | `import { WrStorage } from 'ngwr/storage'` | — |

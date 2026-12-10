@@ -135,6 +135,7 @@ describe('WrDrawerHarness — <wr-drawer>', () => {
 
     expect(await drawer.isOpen()).toBe(true);
     expect(await drawer.getTitleText()).toBe('Filters');
+    expect(await drawer.getTitle()).toBe('Filters');
     expect(await drawer.getContentText()).toBe('Two of nine selected.');
   });
 
@@ -158,6 +159,7 @@ describe('WrDrawerHarness — <wr-drawer>', () => {
     await fixture.whenStable();
 
     expect(await drawer.getTitleText()).toBeNull();
+    expect(await drawer.getTitle()).toBeNull();
     expect(await drawer.isLabelledByTitle()).toBe(false);
   });
 

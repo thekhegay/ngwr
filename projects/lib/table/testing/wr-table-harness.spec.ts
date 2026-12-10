@@ -934,3 +934,43 @@ describe('WrTableHarness — row links', () => {
     fixture.destroy();
   });
 });
+
+@Component({
+  imports: [WrTable],
+  template: `<wr-table rowKey="id" [columns]="columns" [items]="rows" rowSelection="multiple" />`,
+})
+class GroupedHeaderHost {
+  readonly columns: WrTableColumns = {
+    name: { title: 'Name' },
+    q1: { title: 'Q1', group: 'Sales' },
+    q2: { title: 'Q2', group: 'Sales' },
+    rent: { title: 'Rent', group: 'Costs' },
+  };
+  readonly rows = [{ id: 1, name: 'Ada', q1: 1, q2: 2, rent: 3 }];
+}
+
+describe('WrTableHarness grouped headers', () => {
+  it('reads each group and its span, and leaves the blank cells out', async () => {
+    TestBed.resetTestingModule();
+    const fixture = TestBed.createComponent(GroupedHeaderHost);
+    fixture.detectChanges();
+    const table = await TestbedHarnessEnvironment.loader(fixture).getHarness(WrTableHarness);
+
+    expect(await table.getColumnGroups()).toEqual([
+      { label: 'Sales', span: 2 },
+      { label: 'Costs', span: 1 },
+    ]);
+    expect(await table.getHeaderTexts()).toEqual(['Name', 'Q1', 'Q2', 'Rent']);
+    fixture.destroy();
+  });
+
+  it('answers empty for a table with no grouped column', async () => {
+    TestBed.resetTestingModule();
+    const fixture = TestBed.createComponent(LinkHost);
+    fixture.detectChanges();
+    const table = await TestbedHarnessEnvironment.loader(fixture).getHarness(WrTableHarness);
+
+    expect(await table.getColumnGroups()).toEqual([]);
+    fixture.destroy();
+  });
+});
