@@ -57,8 +57,15 @@ function interpolateValue(v: unknown, locale: string | undefined, nested = false
   if (typeof v === 'string') return v;
   if (typeof v === 'number' || typeof v === 'boolean') return String(v);
   if (v instanceof Date) return shortDate(v, locale);
-  // One level only: a nested array goes through JSON, whose catch also stops a cycle.
-  if (Array.isArray(v) && !nested) return v.map(item => interpolateValue(item, locale, true)).join(', ');
+  if (Array.isArray(v) && !nested) {
+    try {
+      // One pass that throws on a cycle or a throwing getter, before any item is printed.
+      JSON.stringify(v);
+      return v.map(item => interpolateValue(item, locale, true)).join(', ');
+    } catch {
+      return '';
+    }
+  }
   try {
     return JSON.stringify(v);
   } catch {

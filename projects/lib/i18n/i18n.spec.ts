@@ -51,6 +51,23 @@ describe('wrInterpolate', () => {
     expect(wrInterpolate('Value {{x}}', { x: cycle })).toBe('Value ');
   });
 
+  it('prints a long array that repeats itself, or one whose item throws, as empty and fast', () => {
+    const cycle: unknown[] = Array.from({ length: 4000 }, (_, i) => i);
+    for (let i = 0; i < 4000; i++) cycle.push(cycle);
+    const throwing: unknown[] = ['a'];
+    Object.defineProperty(throwing, 1, {
+      get: () => {
+        throw new Error('nope');
+      },
+      enumerable: true,
+    });
+    const started = performance.now();
+
+    expect(wrInterpolate('{{x}}', { x: cycle })).toBe('');
+    expect(wrInterpolate('{{x}}', { x: throwing })).toBe('');
+    expect(performance.now() - started).toBeLessThan(500);
+  });
+
   it('returns the template untouched when there are no params at all', () => {
     // Not the same as `{}`: a template with no params must survive verbatim so
     // a literal `{{x}}` in copy is not silently blanked.
