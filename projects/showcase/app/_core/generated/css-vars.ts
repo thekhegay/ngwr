@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2484 hook(s) across 122 page(s). A property is here only when the
+ * 2488 hook(s) across 122 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 83 declaration(s) are one component setting
@@ -2642,8 +2642,12 @@ export const CSS_VARS = {
       { name: "--wr-table-pin-shadow-ink", default: "light-dark(rgb(0 0 0 / 18%), rgb(0 0 0 / 45%))", scope: ".wr-table" },
       { name: "--wr-table-radius", default: "var(--wr-border-radius-base)", scope: ".wr-table" },
       { name: "--wr-table-resize-handle-bg", default: "var(--wr-border-base)", scope: ".wr-table" },
+      { name: "--wr-table-row-danger", default: "var(--wr-color-danger-soft)", scope: ".wr-table" },
       { name: "--wr-table-row-hover", default: "var(--wr-color-fill-subtle)", scope: ".wr-table" },
+      { name: "--wr-table-row-info", default: "var(--wr-color-info-soft)", scope: ".wr-table" },
       { name: "--wr-table-row-selected", default: "var(--wr-color-primary-soft)", scope: ".wr-table" },
+      { name: "--wr-table-row-success", default: "var(--wr-color-success-soft)", scope: ".wr-table" },
+      { name: "--wr-table-row-warning", default: "var(--wr-color-warning-soft)", scope: ".wr-table" },
       { name: "--wr-table-scroll-height", default: "30rem", scope: ".wr-table" },
       { name: "--wr-table-scroll-min-height", default: "16rem", scope: ".wr-table" },
       { name: "--wr-table-selection-bar-bg", default: "var(--wr-table-head-bg)", scope: ".wr-table" },
