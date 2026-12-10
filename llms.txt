@@ -187,7 +187,8 @@ one element at a time; a step whose target is missing is skipped, not floated.
 - `ng g ngwr:use WrFoo --path src/app/x.ts` — adds the import + splices `WrFoo` into that
   component's `@Component` imports.
 - `ng g ngwr:provider <name>` — splices a provider into the app's providers:
-  `provideWrIcons()`, `provideWrI18n()` or `provideWrLoadingBarRouter()`, or a
+  `provideWrIcons()`, `provideWrI18n()` with the English base catalog and a
+  static loader, or `provideWrLoadingBarRouter()`, or a
   feature inside `provideWr()`: `withToast()`, `withDensity()`, `withStorage()`
   or `withTheme()`. Density also needs `@use 'ngwr/density'` in your styles.
 - `ng g ngwr:icon-set` — scaffolds a tree-shaken icon barrel.

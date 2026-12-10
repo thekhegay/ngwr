@@ -26,7 +26,7 @@
           },
           {
             "value": "i18n",
-            "label": "i18n — Transloco-class translation core"
+            "label": "i18n — provideWrI18n() with ngwr's English base catalog and a static loader for your keys"
           },
           {
             "value": "density",
