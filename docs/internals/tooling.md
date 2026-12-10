@@ -36,7 +36,12 @@ The lib ships an `ng` schematics suite — source in `projects/lib/schematics/`
 - `ng g ngwr:provider <name>` — splices a provider into the app config:
   `density`, `toast`, `storage` and `theme` as features INSIDE the array's
   `provideWr(...)` (added, with its import from `ngwr`, when there is none),
-  `icons`, `i18n` and `loading-bar-router` as calls of their own. `density`
+  `icons`, `i18n` and `loading-bar-router` as calls of their own. `i18n` is
+  the three calls `mcp/providers.ts` names, `provideWrI18n()`,
+  `provideWrI18nBaseCatalogs({ en: wrEn })` and an empty
+  `provideWrI18nStaticLoader({ en: {} })`; over an array that already calls
+  `provideWrI18n` it writes nothing and prints the calls that are missing,
+  since the locale is in that call's arguments. `density`
   also writes `@use 'ngwr/density'` into the global stylesheet, after the
   theme, since the feature does nothing without that sheet. `withMeta()` and
   `withDates()` are not offered: each carries a value only the app knows.
@@ -109,7 +114,8 @@ The lib ships an `ng` schematics suite — source in `projects/lib/schematics/`
   **v17 the colour tokens that were a second name (`--wr-color-white`,
   `-text-muted`, `-text-faint`, `-soft-contrast`) and `<wr-result>`'s `status`
   to `type` with its type, class and hook, plus a report for a removed token
-  that is set and for a bound `'error'`**,
+  that is set, for a bound `'error'`, for the removed `fileUpload.unit*` and
+  `fileUpload.size` catalog keys and for `--wr-splitter-handle-border`**,
   plus **v13, which reports every host-`id` selector on `<wr-checkbox>` /
   `<wr-radio>` / `<wr-switch>` and rewrites nothing** — all
   registered in `schematics/migrations.json`. There is deliberately no

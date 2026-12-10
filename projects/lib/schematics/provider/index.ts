@@ -34,6 +34,23 @@ interface ProviderSpec {
    * selects live in `ngwr/density`'s sheet, which no component sheet loads.
    */
   readonly stylesheet?: string;
+  /**
+   * Calls of the same entry point the provider does nothing useful without,
+   * each a provider of its own in the same array. Written with `call` when the
+   * array has none of it; listed, and nothing written, when `call` is already
+   * there, since its arguments say which of them fit and only the app knows.
+   */
+  readonly companions?: readonly Companion[];
+  /** Said once after the companions are written or listed. */
+  readonly note?: string;
+}
+
+interface Companion {
+  readonly factory: string;
+  readonly call: string;
+  readonly extras?: readonly (readonly [string, string])[];
+  /** What in the array already does this call's job under another name. */
+  readonly covered?: RegExp;
 }
 
 /** The root entry point's single call that carries every feature. */
@@ -48,7 +65,9 @@ const PROVIDE_WR = 'provideWr';
 // `provideWr()` features, `withTheme()` is offered bare, which is what makes a
 // stored scheme land at boot; `withMeta()` and `withDates()` are not, since each
 // exists to carry a value only the app knows — `<head>` defaults, a locale or an
-// adapter.
+// adapter. The i18n setup is the three calls `mcp/providers.ts` names: a bare
+// `provideWrI18n()` compiles and translates nothing, since ngwr registers no
+// catalog of its own and a loader serves only what it is given.
 const PROVIDERS: Record<ProviderName, ProviderSpec> = {
   icons: {
     // `ngwr/icon` ships no icons — there are no bare icon exports. The glyphs
@@ -64,7 +83,27 @@ const PROVIDERS: Record<ProviderName, ProviderSpec> = {
   },
   // `withToast` takes a required config object, so the call cannot be bare.
   toast: { subpath: 'ngwr/toast', factory: 'withToast', call: 'withToast({})', feature: true },
-  i18n: { subpath: 'ngwr/i18n', factory: 'provideWrI18n', call: 'provideWrI18n()' },
+  i18n: {
+    subpath: 'ngwr/i18n',
+    factory: 'provideWrI18n',
+    call: 'provideWrI18n()',
+    companions: [
+      {
+        factory: 'provideWrI18nBaseCatalogs',
+        call: 'provideWrI18nBaseCatalogs({ en: wrEn })',
+        extras: [['wrEn', 'ngwr/i18n/en']],
+      },
+      {
+        factory: 'provideWrI18nStaticLoader',
+        call: 'provideWrI18nStaticLoader({ en: {} })',
+        covered: /\bprovideWrI18nHttpLoader\s*\(|\bWR_I18N_LOADER\b|\bprovideWrI18n\s*\(\s*\{[^)]*\bloader\b/,
+      },
+    ],
+    note:
+      "Your own keys go in the loader, per locale; ngwr's catalogs go in provideWrI18nBaseCatalogs(), one per " +
+      'locale you ship (wrRu from ngwr/i18n/ru, and so on). Never spread an ngwr catalog into yours: a spread ' +
+      'is shallow and drops one side of every namespace both define.',
+  },
   density: {
     subpath: 'ngwr/density',
     factory: 'withDensity',
@@ -122,6 +161,17 @@ async function spliceProvider(
     return;
   }
 
+  const missing = missingCompanions(original, spec);
+  if (spliced.source === original && missing.length > 0) {
+    context.logger.warn(
+      `ngwr:provider: ${filePath} already has ${spec.factory}, and its arguments say what fits beside it, so ` +
+        'nothing was written. A working setup also needs, in the same providers array:'
+    );
+    for (const line of companionLines(spec, missing)) context.logger.warn(`  ${line}`);
+    if (spec.note) context.logger.info(spec.note);
+    return;
+  }
+
   let next = spliced.source;
 
   // `provideWr` first, so a fresh pair lands in the order a reader expects:
@@ -134,6 +184,12 @@ async function spliceProvider(
   for (const [symbols, subpath] of spec.extras ?? []) {
     next = ensureImport(next, symbols, subpath);
   }
+  for (const companion of missing) {
+    next = ensureProviderCall(next, companion.call)?.source ?? next;
+    for (const [symbols, subpath] of [[companion.factory, spec.subpath], ...(companion.extras ?? [])]) {
+      next = ensureImport(next, symbols, subpath);
+    }
+  }
 
   if (next === original) {
     context.logger.info(`ngwr:provider: ${filePath} already has ${spec.factory} — no changes.`);
@@ -143,6 +199,32 @@ async function spliceProvider(
   tree.overwrite(filePath, next);
   const where = spliced.into ? `${spliced.into} in ${filePath}` : filePath;
   context.logger.info(`✓ Added ${spliced.added} to ${where}.`);
+  for (const companion of missing) context.logger.info(`✓ Added ${companion.call} to ${filePath}.`);
+  if (missing.length > 0 && spec.note) context.logger.info(spec.note);
+}
+
+/** The companions the providers array of `source` neither calls nor covers. */
+function missingCompanions(source: string, spec: ProviderSpec): readonly Companion[] {
+  const array = findProvidersArray(source);
+  if (!array || !spec.companions) return [];
+
+  const body = source.slice(array.start, array.end);
+  return spec.companions.filter(companion => !calls(body, companion.call) && !companion.covered?.test(body));
+}
+
+/** The calls to paste, then the imports they need, one line per module. */
+function companionLines(spec: ProviderSpec, companions: readonly Companion[]): string[] {
+  const bySubpath = new Map<string, string[]>();
+  for (const { factory, extras } of companions) {
+    for (const [symbols, subpath] of [[factory, spec.subpath], ...(extras ?? [])]) {
+      bySubpath.set(subpath, [...(bySubpath.get(subpath) ?? []), symbols]);
+    }
+  }
+
+  return [
+    ...companions.map(companion => `${companion.call},`),
+    ...[...bySubpath].map(([subpath, symbols]) => `import { ${symbols.join(', ')} } from '${subpath}';`),
+  ];
 }
 
 /**
@@ -417,10 +499,12 @@ function printSnippet(spec: ProviderSpec): string {
   // printing a second import of `ngwr/icon` — the shape `ensureImport` writes.
   const bySubpath = new Map<string, string[]>();
   if (spec.feature) bySubpath.set('ngwr', [PROVIDE_WR]);
-  bySubpath.set(spec.subpath, [spec.factory]);
-  for (const [symbols, subpath] of spec.extras ?? []) {
+  bySubpath.set(spec.subpath, [spec.factory, ...(spec.companions ?? []).map(companion => companion.factory)]);
+  const extras = [...(spec.extras ?? []), ...(spec.companions ?? []).flatMap(companion => companion.extras ?? [])];
+  for (const [symbols, subpath] of extras) {
     bySubpath.set(subpath, [...(bySubpath.get(subpath) ?? []), symbols]);
   }
+  const call = [spec.call, ...(spec.companions ?? []).map(companion => companion.call)].join(', ');
   const imports = [...bySubpath]
     .map(([subpath, symbols]) => `  import { ${symbols.join(', ')} } from '${subpath}';`)
     .join('\n');
@@ -431,9 +515,9 @@ ngwr:provider — copy this into your app config (src/app/app.config.ts in an \`
 ${imports}
 
   export const appConfig: ApplicationConfig = {
-    providers: [/* …, */ ${spec.feature ? `${PROVIDE_WR}(${spec.call})` : spec.call}],
+    providers: [/* …, */ ${spec.feature ? `${PROVIDE_WR}(${spec.call})` : call}],
   };
-${spec.feature ? `\n  Already calling ${PROVIDE_WR}()? Add ${spec.call} inside it instead.\n` : ''}`;
+${spec.note ? `\n  ${spec.note}\n` : ''}${spec.feature ? `\n  Already calling ${PROVIDE_WR}()? Add ${spec.call} inside it instead.\n` : ''}`;
 }
 
 export default provider;

@@ -113,7 +113,9 @@ describe('ng g ngwr:provider', () => {
     });
 
     const config = tree.readText('/src/app/app.config.ts');
-    expect(config).toContain("import { provideWrI18n } from 'ngwr/i18n';");
+    expect(config).toContain(
+      "import { provideWrI18n, provideWrI18nBaseCatalogs, provideWrI18nStaticLoader } from 'ngwr/i18n';"
+    );
     expect(config).toContain('provideRouter(routes), provideWrI18n()');
     // The entry file is not the one that owns the array, so it must come out of
     // this untouched — an import there compiles and does nothing.
@@ -228,7 +230,8 @@ export const appConfig = {
     });
 
     expect(tree.readText('/src/app/app.config.ts')).toContain(
-      'providers: [importProvidersFrom([LegacyModule]), provideRouter(routes), provideWrI18n()]'
+      'providers: [importProvidersFrom([LegacyModule]), provideRouter(routes), provideWrI18n(), ' +
+        'provideWrI18nBaseCatalogs({ en: wrEn }), provideWrI18nStaticLoader({ en: {} })]'
     );
   });
 
@@ -277,6 +280,93 @@ platformBrowserDynamic().bootstrapModule(AppModule);
 
     expect(tree.readText('/src/app/app.config.ts')).toBe(patched);
     expect(logs).toContain('ngwr:provider: src/app/app.config.ts already has provideWrI18n — no changes.');
+  });
+});
+
+/**
+ * A bare `provideWrI18n()` compiles and translates nothing: ngwr registers no
+ * catalog of its own, and a loader serves only what it is given. The working
+ * setup is the three calls `mcp/providers.ts` names, so the schematic writes
+ * those, or says which are missing where the call is already the app's own.
+ */
+describe('ng g ngwr:provider i18n: the whole setup', () => {
+  const app = { '/src/main.ts': SPLIT_MAIN, '/src/app/app.config.ts': APP_CONFIG };
+
+  it('writes the base catalog and the loader beside provideWrI18n(), with their imports', async () => {
+    const { tree, logs } = await run(workspace(app), { name: 'i18n' });
+
+    const config = tree.readText('/src/app/app.config.ts');
+    expect(config).toContain(
+      'provideRouter(routes), provideWrI18n(), provideWrI18nBaseCatalogs({ en: wrEn }), ' +
+        'provideWrI18nStaticLoader({ en: {} })]'
+    );
+    expect(config).toContain("import { wrEn } from 'ngwr/i18n/en';");
+    expect(config.match(/from 'ngwr\/i18n'/g)).toHaveLength(1);
+    expect(logs).toContain('✓ Added provideWrI18nBaseCatalogs({ en: wrEn }) to src/app/app.config.ts.');
+    expect(logs).toContain('✓ Added provideWrI18nStaticLoader({ en: {} }) to src/app/app.config.ts.');
+  });
+
+  it('writes the same calls the MCP provider table names', async () => {
+    const { REQUIRED_PROVIDERS } = await import('../../mcp/providers');
+    const rule = REQUIRED_PROVIDERS.find(entry => entry.test.test('WrTPipe'))?.provider ?? '';
+    const named = [...rule.slice(0, rule.indexOf('//')).matchAll(/\b(provideWr\w+)\s*\(/g)].map(match => match[1]);
+    const paths = [...rule.slice(rule.indexOf('//')).matchAll(/'([^']+)'/g)].map(match => match[1]);
+
+    const { tree } = await run(workspace(app), { name: 'i18n' });
+    const config = tree.readText('/src/app/app.config.ts');
+
+    expect(named).toHaveLength(3);
+    for (const factory of named) expect(config).toContain(`${factory}(`);
+    for (const path of paths) expect(config).toContain(`from '${path}'`);
+  });
+
+  it('keeps a loader the array already has', async () => {
+    const config = APP_CONFIG.replace(
+      'provideRouter(routes)]',
+      "provideRouter(routes), provideWrI18nHttpLoader({ path: '/i18n/{locale}.json' })]"
+    );
+    const { tree } = await run(workspace({ ...app, '/src/app/app.config.ts': config }), { name: 'i18n' });
+
+    const patched = tree.readText('/src/app/app.config.ts');
+    expect(patched).toContain('provideWrI18n(), provideWrI18nBaseCatalogs({ en: wrEn })]');
+    expect(patched).not.toContain('provideWrI18nStaticLoader');
+  });
+
+  it('writes nothing over a configured provideWrI18n(), and prints the calls that are missing', async () => {
+    const config = APP_CONFIG.replace(
+      'provideRouter(routes)]',
+      "provideRouter(routes), provideWrI18n({ defaultLocale: 'ru' })]"
+    );
+    const { tree, logs } = await run(workspace({ ...app, '/src/app/app.config.ts': config }), { name: 'i18n' });
+
+    expect(tree.readText('/src/app/app.config.ts')).toBe(config);
+    expect(logs.some(line => line.startsWith('✓ Added'))).toBe(false);
+    expect(logs).toContain('  provideWrI18nBaseCatalogs({ en: wrEn }),');
+    expect(logs).toContain('  provideWrI18nStaticLoader({ en: {} }),');
+    expect(logs).toContain("  import { provideWrI18nBaseCatalogs, provideWrI18nStaticLoader } from 'ngwr/i18n';");
+    expect(logs).toContain("  import { wrEn } from 'ngwr/i18n/en';");
+  });
+
+  it('prints only the base catalog when provideWrI18n() carries its own loader', async () => {
+    const config = APP_CONFIG.replace('provideRouter(routes)]', 'provideRouter(routes), provideWrI18n({ loader })]');
+    const { logs } = await run(workspace({ ...app, '/src/app/app.config.ts': config }), { name: 'i18n' });
+
+    expect(logs).toContain('  provideWrI18nBaseCatalogs({ en: wrEn }),');
+    expect(logs.join('\n')).not.toContain('provideWrI18nStaticLoader({ en: {} })');
+  });
+
+  it('prints all three calls and both imports when it cannot patch', async () => {
+    const { logs } = await run(workspace({ '/src/main.ts': 'export {};\n' }), { name: 'i18n' });
+
+    const snippet = logs.join('\n');
+    expect(snippet).toContain(
+      "import { provideWrI18n, provideWrI18nBaseCatalogs, provideWrI18nStaticLoader } from 'ngwr/i18n';"
+    );
+    expect(snippet).toContain("import { wrEn } from 'ngwr/i18n/en';");
+    expect(snippet).toContain(
+      'providers: [/* …, */ provideWrI18n(), provideWrI18nBaseCatalogs({ en: wrEn }), ' +
+        'provideWrI18nStaticLoader({ en: {} })]'
+    );
   });
 });
 
