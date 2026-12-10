@@ -18,8 +18,8 @@ describe('editor flat look', () => {
       expect(flat).toContain('--wr-editor-bg: transparent');
       expect(flat).toContain('--wr-editor-border: transparent');
       expect(flat).toContain('--wr-editor-min-height: 0');
-      expect(flat).toContain('--wr-editor-padding-y: 0');
-      expect(flat).toContain('--wr-editor-padding-x: 0');
+      expect(flat).toContain('--wr-editor-padding-y: 0px');
+      expect(flat).toContain('--wr-editor-padding-x: 0px');
       // Hooks only: a property set here could not be tuned back.
       expect(flat).not.toMatch(/[;{]\s*(border|background|padding|min-block-size)\s*:/);
     },
