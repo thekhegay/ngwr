@@ -1020,6 +1020,21 @@ describe('WrSidebar', () => {
       expect(isOpen('Second')).toBe(true);
     });
 
+    it('does not re-open a group closed by hand when the entries only change order', async () => {
+      const first = { title: 'First', children: [{ title: 'Input', url: ['/input'] }] };
+      const second = { title: 'Second', children: [{ title: 'Input', url: ['/input'] }] };
+      await show([first, second]);
+      await navigate('/input');
+      toggleFor('First').click();
+      fixture.detectChanges();
+      expect(isOpen('First')).toBe(false);
+
+      await show([second, first]);
+
+      expect(isOpen('First')).toBe(false);
+      expect(isOpen('Second')).toBe(true);
+    });
+
     it('collapses by path under autoCollapse, with a query on both pages', async () => {
       fixture.componentInstance.autoCollapse.set(true);
       await show([
