@@ -50,8 +50,8 @@ export class WrListHarness extends ComponentHarness {
 
   /**
    * The list's accessible name: its `aria-label`, or the text `aria-labelledby`
-   * points at, which is how a `<wr-form-field>` names a listbox. `null` for a
-   * list with neither.
+   * points at, which is how a `<wr-form-field>` names a listbox, without the
+   * `aria-hidden` required star. `null` for a list with neither.
    */
   async getLabel(): Promise<string | null> {
     const items = await this.items();
@@ -65,7 +65,7 @@ export class WrListHarness extends ComponentHarness {
     const texts: string[] = [];
     for (const id of labelledBy.split(/\s+/).filter(Boolean)) {
       const target = await root.locatorForOptional(`#${CSS.escape(id)}`)();
-      if (target) texts.push(await target.text());
+      if (target) texts.push(await target.text({ exclude: '[aria-hidden="true"]' }));
     }
     return texts.join(' ') || null;
   }
