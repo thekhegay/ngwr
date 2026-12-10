@@ -7,8 +7,12 @@
 
 import { graphemes } from './graphemes';
 
-/** A run of anything that is not a letter, a combining mark or a digit. */
-const SEPARATORS = /[^\p{L}\p{M}\p{N}]+/u;
+/**
+ * A run of anything that is not a letter, a combining mark or a digit. A zero-width
+ * (non-)joiner inside a word is part of its spelling, so only one at an edge separates.
+ */
+const SEPARATORS =
+  /[^\p{L}\p{M}\p{N}\u200C\u200D]+|(?<![\p{L}\p{M}\u200C\u200D])[\u200C\u200D]+|[\u200C\u200D]+(?![\p{L}\p{M}\u200C\u200D])/u;
 
 /** Marks alone, such as the variation selector of an emoji, are no word. */
 const WORD = /[\p{L}\p{N}]/u;
@@ -80,6 +84,8 @@ export function wrSlug(text: string | null | undefined, options: WrSlugOptions =
   const words = String(text)
     .normalize('NFKC')
     .toLowerCase()
+    // Turkish `İ` lower-cases to `i` plus a combining dot; the dot is no part of the slug.
+    .replaceAll('i\u0307', 'i')
     .split(SEPARATORS)
     .filter(word => WORD.test(word));
 

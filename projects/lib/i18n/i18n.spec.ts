@@ -35,6 +35,16 @@ describe('wrInterpolate', () => {
     expect(wrInterpolate('a{{x}}b', { x: undefined })).toBe('ab');
   });
 
+  it('prints a Date as a local short date, never quoted UTC JSON', () => {
+    const date = new Date(2026, 0, 1);
+    expect(wrInterpolate('Not before {{min}}', { min: date }, 'en-US')).toBe('Not before 1/1/26');
+    expect(wrInterpolate('{{min}}', { min: new Date(NaN) })).toBe('');
+  });
+
+  it('joins an array with a comma and leaves its strings unquoted', () => {
+    expect(wrInterpolate('{{x}}', { x: ['a', 'b', 3] })).toBe('a, b, 3');
+  });
+
   it('returns the template untouched when there are no params at all', () => {
     // Not the same as `{}`: a template with no params must survive verbatim so
     // a literal `{{x}}` in copy is not silently blanked.
@@ -286,6 +296,11 @@ describe('WrI18n locale chain', () => {
   it('falls back from the region to the language', async () => {
     const i18n = await mount('ru-RU', { ru: { greeting: 'Привет' } });
     expect(i18n.t('greeting')).toBe('Привет');
+  });
+
+  it('walks a script subtag before the language', async () => {
+    const i18n = await mount('zh-Hant-TW', { 'zh-Hant': { greeting: '你好' }, zh: { greeting: '你好吗' } });
+    expect(i18n.t('greeting')).toBe('你好');
   });
 
   it('prefers the region catalog over the language one', async () => {

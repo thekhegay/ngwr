@@ -416,6 +416,20 @@ describe('WrDialog', () => {
     expect(dismiss()!.getAttribute('aria-label')).toBe('Close dialog');
   });
 
+  it('keeps the English name and skips a custom missingHandler', async () => {
+    const missingHandler = vi.fn((key: string) => `[${key}]`);
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [provideWrI18n({ defaultLocale: 'en', availableLocales: ['en'], missingHandler })],
+    });
+    TestBed.inject(WrDialog).open(Confirm);
+    TestBed.tick();
+    await Promise.resolve();
+
+    expect(dismiss()!.getAttribute('aria-label')).toBe('Close dialog');
+    expect(missingHandler).not.toHaveBeenCalledWith('dialog.close', expect.anything());
+  });
+
   it('lets a registered catalog win over the English fallback', async () => {
     TestBed.resetTestingModule();
     TestBed.configureTestingModule({

@@ -249,7 +249,9 @@ export const WrValidators = {
     return (control: AbstractControl): ValidationErrors | null => {
       const target = control.parent?.get(targetName);
       if (!target) return null;
-      return control.value === target.value ? null : { match: { target: targetName } };
+      const a = (control.value as unknown) ?? '';
+      const b = (target.value as unknown) ?? '';
+      return a === b ? null : { match: { target: targetName } };
     };
   },
 

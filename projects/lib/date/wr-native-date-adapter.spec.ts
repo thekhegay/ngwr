@@ -98,9 +98,30 @@ describe('WrNativeDateAdapter', () => {
 
     it('adds years, and clamps 29 February', () => {
       expect(iso(adapter.addYears(at(2025, 7, 11), 3))).toBe('2028-08-11');
-      // `setFullYear` on 29 Feb of a non-leap year rolls into 1 March, which is the native
-      // behaviour this adapter inherits — pinned so a change is a decision.
-      expect(iso(adapter.addYears(at(2024, 1, 29), 1))).toBe('2025-03-01');
+      expect(iso(adapter.addYears(at(2024, 1, 29), 1))).toBe('2025-02-28');
+      expect(iso(adapter.addYears(at(2024, 1, 29), 4))).toBe('2028-02-29');
+      expect(iso(adapter.addYears(at(2024, 1, 29), -1))).toBe('2023-02-28');
+    });
+
+    it('reads a two-digit year in the window from 80 years back to 19 ahead', () => {
+      const year = new Date().getFullYear();
+      const yy = (y: number): string => String(y % 100).padStart(2, '0');
+      expect(adapter.parse(`15.03.${yy(year + 19)}`, 'dd.MM.yy')?.getFullYear()).toBe(year + 19);
+      expect(adapter.parse(`15.03.${yy(year + 20)}`, 'dd.MM.yy')?.getFullYear()).toBe(year - 80);
+      expect(adapter.parse(`15.03.${yy(year - 80)}`, 'dd.MM.yy')?.getFullYear()).toBe(year - 80);
+      expect(adapter.parse(`15.03.${yy(year - 81)}`, 'dd.MM.yy')?.getFullYear()).toBe(year + 19);
+      const born = at(1985, 2, 15);
+      expect(adapter.parse(adapter.format(born, 'dd.MM.yy'), 'dd.MM.yy')?.getFullYear()).toBe(1985);
+    });
+
+    it('reads a two-digit year the same through a named format', () => {
+      const text = adapter.format(at(1985, 2, 15), 'shortDate');
+      expect(text).toMatch(/85/);
+      expect(adapter.parse(text, 'shortDate')?.getFullYear()).toBe(1985);
+    });
+
+    it('answers an Invalid Date with an empty string for a named format', () => {
+      expect(adapter.format(new Date(NaN), 'shortDate')).toBe('');
     });
 
     it('sets the time and clears the milliseconds', () => {

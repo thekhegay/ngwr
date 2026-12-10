@@ -110,6 +110,6 @@ export function useI18nFormatter(key: string, fallback: string): (params?: WrI18
   }
   return (params?: WrI18nParams) => {
     const v = i18n.t(key, params, { fallback: MISS });
-    return v === MISS ? wrInterpolate(fallback, params) : v;
+    return v === MISS ? wrInterpolate(fallback, params, i18n.locale()) : v;
   };
 }

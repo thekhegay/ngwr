@@ -267,6 +267,15 @@ describe('WrValidators.match', () => {
     expect(half.get('confirm')?.errors).toEqual({ match: { target: 'password' } });
   });
 
+  it('reads null, undefined and an empty string as one empty value', () => {
+    const form = new FormGroup({
+      password: new FormControl<string | null>(null),
+      confirm: new FormControl<string | null>('', [WrValidators.match('password')]),
+    });
+    form.get('confirm')?.updateValueAndValidity();
+    expect(form.get('confirm')?.errors).toBeNull();
+  });
+
   it('passes when there is no such sibling — a missing target is not the user’s error', () => {
     const detached = new FormControl('x', WrValidators.match('nope'));
     expect(detached.errors).toBeNull();
