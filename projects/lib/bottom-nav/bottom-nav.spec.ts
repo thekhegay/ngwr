@@ -292,6 +292,31 @@ describe('WrBottomNav', () => {
       expect(sheet()!.querySelector('.wr-bottom-nav__sheet-list')).toBeNull();
       expect(sheet()!.querySelector('.extra')!.textContent.trim()).toBe('Signed in as Ada');
     });
+
+    it('points aria-controls at the open sheet', async () => {
+      expect(more()!.hasAttribute('aria-controls')).toBe(false);
+
+      more()!.click();
+      await settle();
+
+      expect(document.getElementById(more()!.getAttribute('aria-controls')!)).toBe(sheet());
+    });
+
+    it('closes the model when the last More content goes, so the next does not open at once', async () => {
+      more()!.click();
+      await settle();
+
+      fixture.componentInstance.moreItems.set([]);
+      await settle();
+
+      expect(fixture.componentInstance.moreOpen()).toBe(false);
+
+      fixture.componentInstance.moreItems.set(MORE);
+      await settle();
+
+      expect(more()!.getAttribute('aria-expanded')).toBe('false');
+      expect(sheet()).toBeNull();
+    });
   });
 
   it('reads its built-in strings from the i18n catalog', async () => {

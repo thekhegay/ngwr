@@ -15,8 +15,8 @@ import { WrBottomNavItemHarness } from './wr-bottom-nav-item-harness';
  * the rows of its sheet.
  *
  * The sheet is a `<wr-drawer>`, so it renders in the overlay container and not
- * under the bar. {@link getMoreItems} reads the whole document for it: with two
- * bars on one page, open one sheet at a time.
+ * under the bar. {@link getMoreItems} finds it by the id the More item publishes
+ * in `aria-controls`.
  *
  * @example
  * ```ts
@@ -81,9 +81,9 @@ export class WrBottomNavHarness extends ComponentHarness {
 
   /** The rows of the open More sheet, in order. Empty while the sheet is closed. */
   async getMoreItems(filters: WrBottomNavItemHarnessFilters = {}): Promise<WrBottomNavItemHarness[]> {
-    if (!(await this.isMoreOpen())) return [];
-    return this.documentRootLocatorFactory().locatorForAll(
-      WrBottomNavItemHarness.with({ ...filters, ancestor: '.wr-bottom-nav__sheet' })
-    )();
+    const id = await (await this.more())?.getAttribute('aria-controls');
+    if (!id) return [];
+    const sheet = await this.documentRootLocatorFactory().harnessLoaderForOptional(`#${id}`);
+    return sheet ? sheet.getAllHarnesses(WrBottomNavItemHarness.with(filters)) : [];
   }
 }
