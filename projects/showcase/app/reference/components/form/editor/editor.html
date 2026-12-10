@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Editor"
-  updated="15.0.0"
+  updated="17.2.0"
   description="Rich-text editor whose value is the document as a JSON tree."
   [keywords]="['editor', 'wr-editor', 'rich text', 'wysiwyg', 'prosemirror', 'json']"
   [labels]="['Component', 'Signal Forms', 'SSR-safe']"
@@ -72,6 +72,21 @@
       </div>
     </ngwr-doc-snippet>
     <p>Bound to a signal, <code>readonly</code> mounts the editor the first time it turns false.</p>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Flat"
+    description='`[bordered]="false"` drops the frame, the background, the padding and the minimum height, so a stored document reads as page text.'
+  >
+    <ngwr-doc-snippet [code]="snippets.flat" language="angular-html">
+      <div class="editor-demo">
+        <wr-editor ariaLabel="Meeting notes" readonly [bordered]="false" [toolbar]="false" [value]="agenda()" />
+      </div>
+    </ngwr-doc-snippet>
+    <p>
+      It works without <code>readonly</code> too, and the focus ring stays. Tune it through the same hooks on
+      <code>.wr-editor--flat</code>.
+    </p>
   </ngwr-doc-section>
 
   <ngwr-doc-section title="Keyboard" description="The toolbar is one tab stop; the arrow keys move between its tools.">
