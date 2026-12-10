@@ -71,6 +71,10 @@ bootstrapApplication(AppComponent, {
     provideWrI18nHttpLoader({ path: '/assets/i18n/{locale}.json' }),
   ],
 });`,
+    alias: `import { wrZhTw } from 'ngwr/i18n/zh-TW';
+
+provideWrI18n({ defaultLocale: 'zh-TW', availableLocales: ['zh-TW', 'zh-HK', 'zh-Hant'] }),
+provideWrI18nBaseCatalogs({ 'zh-TW': wrZhTw, 'zh-HK': wrZhTw, 'zh-Hant': wrZhTw }),`,
     missing: `provideWrI18n({
   defaultLocale: 'en',
   availableLocales: ['en', 'ru'],

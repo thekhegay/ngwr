@@ -388,6 +388,30 @@ describe('WrValidators.minDate / maxDate', () => {
     }
   });
 
+  it('reads a date-only max as the whole day under endOfDay', () => {
+    const exact = WrValidators.maxDate('2026-12-31');
+    const wholeDay = WrValidators.maxDate('2026-12-31', { endOfDay: true });
+    const refused = { maxDate: { max: '2026-12-31' } };
+
+    expect(exact(control(new Date(2026, 11, 31, 14, 30)))).toEqual(refused);
+    expect(wholeDay(control(new Date(2026, 11, 31, 14, 30)))).toBeNull();
+    expect(wholeDay(control('2026-12-31T23:59:59.999'))).toBeNull();
+    expect(wholeDay(control('2026-12-31'))).toBeNull();
+    expect(wholeDay(control(new Date(2027, 0, 1)))).toEqual(refused);
+    expect(wholeDay(control('2027-01-01'))).toEqual(refused);
+  });
+
+  it('keeps a max with a time exact under endOfDay', () => {
+    const late = { maxDate: { max: '2026-12-31T10:00' } };
+    expect(WrValidators.maxDate('2026-12-31T10:00', { endOfDay: true })(control('2026-12-31T14:30'))).toEqual(late);
+    expect(WrValidators.maxDate('2026-12-31T10:00', { endOfDay: true })(control('2026-12-31T10:00'))).toBeNull();
+
+    const midnight = new Date(2026, 11, 31);
+    expect(WrValidators.maxDate(midnight, { endOfDay: true })(control(new Date(2026, 11, 31, 14, 30)))).toEqual({
+      maxDate: { max: midnight },
+    });
+  });
+
   it('treats an unparsable value as out of bounds', () => {
     expect(min(control('not a date'))).toEqual({ minDate: { min: '2026-01-01' } });
   });

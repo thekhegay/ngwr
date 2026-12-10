@@ -9,6 +9,7 @@ import { of, throwError } from 'rxjs';
 
 import { wrEn } from 'ngwr/i18n/en';
 import { wrRu } from 'ngwr/i18n/ru';
+import { wrZhTw } from 'ngwr/i18n/zh-TW';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { WrI18n, wrInterpolate } from './i18n';
@@ -359,6 +360,26 @@ describe('WrI18n locale chain', () => {
     const i18n = TestBed.inject(WrI18n);
     await settle();
     expect(i18n.t('select.noResults')).toBe('Ничего не найдено');
+  });
+
+  it('serves a catalog registered under a second tag, the alias the guide documents', async () => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideWrI18n({ defaultLocale: 'zh-TW', availableLocales: ['zh-TW', 'zh-HK', 'zh-Hant', 'zh-Hant-MO'] }),
+        provideWrI18nBaseCatalogs({ 'zh-TW': wrZhTw, 'zh-HK': wrZhTw, 'zh-Hant': wrZhTw }),
+      ],
+    });
+    const i18n = TestBed.inject(WrI18n);
+    await settle();
+    const traditional = i18n.t('select.noResults');
+    expect(traditional).not.toBe('select.noResults');
+
+    for (const tag of ['zh-HK', 'zh-Hant', 'zh-Hant-MO']) {
+      i18n.use(tag);
+      await settle();
+      expect(i18n.locale(), tag).toBe(tag);
+      expect(i18n.t('select.noResults'), tag).toBe(traditional);
+    }
   });
 });
 

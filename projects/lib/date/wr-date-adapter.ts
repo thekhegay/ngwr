@@ -441,6 +441,28 @@ export abstract class WrDateAdapter<TDate = Date> {
   /** `0` Sunday, `1` Monday — locale-dependent. */
   abstract getFirstDayOfWeek(): number;
 
+  /**
+   * How many days of the new year a week needs to be its week 1, `1` to `7`,
+   * for `wrWeekOfYear`, `wrWeekStart` and the date picker's `week` mode. `4` is
+   * the ISO rule, the week holding 4 January, in every locale. Override it to
+   * count another way: `1` makes the week holding 1 January week 1, as US
+   * calendars do, and `7` the first full week.
+   *
+   * @example
+   * ```ts
+   * class UsWeeksAdapter extends WrNativeDateAdapter {
+   *   override getMinimalDaysInFirstWeek(): number {
+   *     return 1;
+   *   }
+   * }
+   *
+   * provideWr(withDates({ adapter: UsWeeksAdapter }));
+   * ```
+   */
+  getMinimalDaysInFirstWeek(): number {
+    return 4;
+  }
+
   /** Names ordered from `getFirstDayOfWeek()` onwards. Length 7. */
   abstract getDayOfWeekNames(style: 'narrow' | 'short' | 'long'): readonly string[];
 
