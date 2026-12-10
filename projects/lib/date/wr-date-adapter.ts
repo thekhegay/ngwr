@@ -219,6 +219,16 @@ function wrExpandTwoDigitYear(n: number): number {
   return year;
 }
 
+/** A calendar date moved by `amount` months, the day clamped to the target month (31 January to 28 February). */
+function shiftMonth(year: number, month: number, day: number, amount: number): [number, number, number] {
+  const total = year * 12 + month + amount;
+  const y = Math.floor(total / 12);
+  const m = total - y * 12;
+  const last = new Date(0);
+  last.setUTCFullYear(y, m + 1, 0);
+  return [y, m, Math.min(day, last.getUTCDate())];
+}
+
 /** The text a quoted run stands for: `''` alone is one quote, and so is `''` inside a run. */
 function unquote(quoted: string): string {
   return quoted === '' ? "'" : quoted.replaceAll("''", "'");
@@ -605,18 +615,13 @@ export class WrNativeDateAdapter extends WrDateAdapter<Date> {
   addMonths(date: Date, amount: number): Date {
     const wall = this.wall(date);
     if (wall) {
-      const day = wall.getUTCDate();
-      wall.setUTCDate(1);
-      wall.setUTCMonth(wall.getUTCMonth() + amount);
-      wall.setUTCDate(Math.min(day, new Date(wall.getUTCFullYear(), wall.getUTCMonth() + 1, 0).getDate()));
+      wall.setUTCFullYear(...shiftMonth(wall.getUTCFullYear(), wall.getUTCMonth(), wall.getUTCDate(), amount));
       return this.instant(wall);
     }
+    // Year, month and day in one call: a step through day 1 can land on a midnight that
+    // daylight saving skips, and the hour moves.
     const d = this.clone(date);
-    const desiredDay = d.getDate();
-    d.setDate(1);
-    d.setMonth(d.getMonth() + amount);
-    // Clamp day to the new month's length (Jan 31 + 1 month → Feb 28/29).
-    d.setDate(Math.min(desiredDay, this.getDaysInMonth(d)));
+    d.setFullYear(...shiftMonth(d.getFullYear(), d.getMonth(), d.getDate(), amount));
     return d;
   }
 

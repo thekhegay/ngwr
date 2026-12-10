@@ -92,8 +92,20 @@ describe('wrSlug', () => {
     expect(wrSlug('\u200Cab\u200D cd')).toBe('ab-cd');
   });
 
-  it('writes a Turkish dotted capital I as a plain i', () => {
+  it('keeps a joiner between a letter and a digit, and none at the end of a cut word', () => {
+    expect(wrSlug('a\u200C1')).toBe('a\u200C1');
+    expect(wrSlug('می\u200Cخواهم', { maxLength: 3 })).toBe('می');
+  });
+
+  it('splits a long run of joiners in linear time', () => {
+    const started = performance.now();
+    expect(wrSlug(`a${'\u200D'.repeat(20_000)}b`)).toBe(`a${'\u200D'.repeat(20_000)}b`);
+    expect(performance.now() - started).toBeLessThan(500);
+  });
+
+  it('writes a Turkish dotted capital I as a plain i, and keeps a dot already on a small i', () => {
     expect(wrSlug('İstanbul')).toBe('istanbul');
+    expect(wrSlug('i\u0307x')).toBe('i\u0307x');
   });
 
   it('cuts a first word longer than the limit between graphemes', () => {

@@ -52,12 +52,13 @@ function walk(cat: WrI18nCatalog | null, key: string): string | null {
 }
 
 /** A param as text: a `Date` as the short local date, an array joined, anything else as JSON. */
-function interpolateValue(v: unknown, locale: string | undefined): string {
+function interpolateValue(v: unknown, locale: string | undefined, nested = false): string {
   if (v === undefined || v === null) return '';
   if (typeof v === 'string') return v;
   if (typeof v === 'number' || typeof v === 'boolean') return String(v);
   if (v instanceof Date) return shortDate(v, locale);
-  if (Array.isArray(v)) return v.map(item => interpolateValue(item, locale)).join(', ');
+  // One level only: a nested array goes through JSON, whose catch also stops a cycle.
+  if (Array.isArray(v) && !nested) return v.map(item => interpolateValue(item, locale, true)).join(', ');
   try {
     return JSON.stringify(v);
   } catch {
