@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Sidebar"
-  updated="16.7.0"
+  updated="17.2.0"
   description="Navigation drawn from data: pages and groups, three levels deep."
   [keywords]="['sidebar', 'navigation', 'nav', 'wr-sidebar']"
   [labels]="['Component']"
@@ -34,6 +34,13 @@
     description="Pages match by URL prefix, so give `['/']` `activeOptions: { exact: true }`, or it is the current page everywhere."
   >
     <ngwr-doc-code [code]="snippets.activeOptions" language="angular-ts" />
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Keep the query"
+    description="`queryParamsHandling: 'preserve'` carries the URL's query to the next page; `'merge'` adds the row's own `queryParams` to it. A group with a `url` takes the same fields. The current page ignores the query."
+  >
+    <ngwr-doc-code [code]="snippets.query" language="angular-ts" />
   </ngwr-doc-section>
 
   <ngwr-doc-section

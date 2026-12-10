@@ -181,7 +181,7 @@ export const UPDATED = {
   "reference/components/schema-form": "17.0.0",
   "reference/components/segmented": "16.6.0",
   "reference/components/select": "17.0.0",
-  "reference/components/sidebar": "16.7.0",
+  "reference/components/sidebar": "17.2.0",
   "reference/components/skeleton": "15.6.0",
   "reference/components/slider": "16.3.0",
   "reference/components/sortable-list": "17.0.0",

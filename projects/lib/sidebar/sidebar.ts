@@ -26,6 +26,8 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import {
   ActivatedRoute,
   type IsActiveMatchOptions,
+  type Params,
+  type QueryParamsHandling,
   NavigationEnd,
   Router,
   RouterLink,
@@ -87,10 +89,10 @@ const MAX_LEVEL = 3;
  */
 const KEY_SEPARATOR = '\u001f';
 
-/** `{ exact: true }`, spelled the way `RouterLinkActive` spells it. */
+/** `{ exact: true }`: the exact path. The query is not part of the page, so it is ignored. */
 const EXACT_MATCH: IsActiveMatchOptions = {
   paths: 'exact',
-  queryParams: 'exact',
+  queryParams: 'ignored',
   matrixParams: 'ignored',
   fragment: 'ignored',
 };
@@ -98,7 +100,7 @@ const EXACT_MATCH: IsActiveMatchOptions = {
 /** `{ exact: false }`, the router's default and this component's. */
 const SUBSET_MATCH: IsActiveMatchOptions = {
   paths: 'subset',
-  queryParams: 'subset',
+  queryParams: 'ignored',
   matrixParams: 'ignored',
   fragment: 'ignored',
 };
@@ -107,12 +109,12 @@ const SUBSET_MATCH: IsActiveMatchOptions = {
  * A group's own link: the exact path, since the children own the paths below it.
  * A prefix match would mark the group AND its current child as the current page.
  */
-const GROUP_MATCH: Partial<IsActiveMatchOptions> = { paths: 'exact', queryParams: 'subset' };
+const GROUP_MATCH: Partial<IsActiveMatchOptions> = { paths: 'exact', queryParams: 'ignored' };
 
 function matchOptions(options: WrSidebarActiveOptions | undefined): Partial<IsActiveMatchOptions> {
   if (!options) return SUBSET_MATCH;
   if ('exact' in options) return options.exact ? EXACT_MATCH : SUBSET_MATCH;
-  return options;
+  return { ...SUBSET_MATCH, ...options };
 }
 
 /** A string that says something, or `null`: an empty title part draws nothing. */
@@ -125,6 +127,23 @@ function linkOf(entry: WrSidebarEntry): readonly (string | number)[] | null {
   if (isGroup(entry)) return entry.url?.length ? entry.url : null;
   if (isAction(entry)) return null;
   return !entry.disabled && entry.url.length ? entry.url : null;
+}
+
+function queryOf(entry: WrSidebarEntry): Params | undefined {
+  return isAction(entry) ? undefined : entry.queryParams;
+}
+
+function handlingOf(entry: WrSidebarEntry): QueryParamsHandling | undefined {
+  return isAction(entry) ? undefined : entry.queryParamsHandling;
+}
+
+function fragmentOf(entry: WrSidebarEntry): string | undefined {
+  return isAction(entry) ? undefined : entry.fragment;
+}
+
+/** The URL up to its query and fragment: what the auto-expand latch compares. */
+function pathOf(url: string): string {
+  return url.split(/[?#]/, 1)[0];
 }
 
 /**
@@ -165,6 +184,9 @@ interface SidebarNode {
   readonly countTail: string;
   /** Where the row links to. `null` is plain text for a page, a whole-row toggle for a group. */
   readonly url: readonly (string | number)[] | null;
+  readonly queryParams: Params | undefined;
+  readonly queryParamsHandling: QueryParamsHandling | undefined;
+  readonly fragment: string | undefined;
   /** What an action row runs. `null` on every other row, and on a disabled action. */
   readonly action: (() => void) | null;
   /** An action's chord as `wr-kbd` takes it and as `aria-keyshortcuts` spells it. */
@@ -341,7 +363,12 @@ export class WrSidebar {
         const key = parent ? `${parent}${KEY_SEPARATOR}${entry.title}` : entry.title;
         const url = linkOf(entry);
         if (url) {
-          const tree = this.router.createUrlTree([...url], { relativeTo: this.route });
+          const tree = this.router.createUrlTree([...url], {
+            relativeTo: this.route,
+            queryParams: queryOf(entry),
+            queryParamsHandling: handlingOf(entry),
+            fragment: fragmentOf(entry),
+          });
           // An action has no link, so it never gets here; the check is for the type.
           const options = isGroup(entry) || isAction(entry) ? GROUP_MATCH : matchOptions(entry.activeOptions);
           if (containsTree(current, tree, options)) out.add(key);
@@ -410,6 +437,9 @@ export class WrSidebar {
           badgeTail: badge && (count !== null || holdsActive) ? sep : '',
           countTail: count !== null && holdsActive ? sep : '',
           url,
+          queryParams: queryOf(entry),
+          queryParamsHandling: handlingOf(entry),
+          fragment: fragmentOf(entry),
           action,
           shortcut,
           keyShortcuts: shortcut === null ? null : ariaKeyShortcuts(shortcut),
@@ -465,7 +495,9 @@ export class WrSidebar {
     effect(() => {
       if (!this.autoExpand()) return;
       const url = this.currentUrl();
-      if (url === this.lastAutoUrl) return;
+      // The path, not the URL: a query that changes on the same page must not
+      // re-open a group the user closed by hand.
+      if (pathOf(url) === this.lastAutoUrl) return;
       const keys = this.groupsAbove(url, this.entries());
       const collapse = this.autoCollapse();
       untracked(() => {
@@ -476,7 +508,7 @@ export class WrSidebar {
         // the tab order. A URL no group holds CLEARS the latch instead, or the
         // way back to a page whose group was closed by hand (Back, an in-page
         // link) found the latch still set and left that group closed.
-        this.lastAutoUrl = keys.length === 0 ? null : url;
+        this.lastAutoUrl = keys.length === 0 ? null : pathOf(url);
 
         const opened = this.opened();
         const next = new Set(opened);
