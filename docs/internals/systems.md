@@ -259,10 +259,18 @@ one component folder. Reach for them instead of hand-rolling:
   and `ngwr/bottom-nav/router` did; the bar throws like the tab strip). A third nested
   entry point, `ngwr/utils/router`, holds `wrQueryParam`: a writable signal
   linked to one query parameter, batching every write of a task into one
-  navigation through a root `@Service()`. Two entry points
+  navigation through a root `@Service()`. A fourth, `ngwr/dialog/router`, holds
+  `wrUnsavedChangesGuard()`, a `canDeactivate` guard that asks through
+  `WrDialog.confirm()` when the routed component's `wrHasUnsavedChanges()` is
+  `true`, and `wrWarnBeforeUnload()`, which holds a `beforeunload` listener only
+  while its predicate is `true`. It sits under the dialog, not in
+  `ngwr/utils/router`, so a `wrQueryParam` user does not depend on the dialog
+  and the dialog does not import the router. It ships no copy: the caller
+  passes the title and labels. Two entry points
   still import `@angular/router` directly: `ngwr/sidebar` injects `Router` and
-  `ngwr/breadcrumbs` uses `RouterLink`. With the three nested ones they are the
-  only importers, which is why `@angular/router` is an OPTIONAL peer.
+  `ngwr/breadcrumbs` uses `RouterLink`. With the nested ones (`ngwr/table/router`
+  included) they are the only importers, which is why `@angular/router` is an
+  OPTIONAL peer.
 - **Shared code — don't reinvent these.** `ngwr/utils` (`coercion` incl.
   `wrNumAttr` for input transforms; plus `dom`, `guards`, `id`, `keyboard`,
   `css-size`, `css-value`, `fn`, `math` incl. `wrDecimal` and its `Add` /

@@ -504,6 +504,9 @@
       "sass": "./dialog/styles/_index.scss",
       "default": "./dialog/public-api.ts"
     },
+    "./dialog/router": {
+      "default": "./dialog/router/public-api.ts"
+    },
     "./dialog/testing": {
       "default": "./dialog/testing/public-api.ts"
     },

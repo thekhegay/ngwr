@@ -239,6 +239,8 @@ const UNPAGED: Readonly<Record<string, string>> = {
     '`NGWR_VERSION`, the installed ngwr version as a string, and `NGWR_VERSION_TOKEN`, which provides it.',
   'ngwr/loading-bar/router':
     '`provideWrLoadingBarRouter()` makes `<wr-loading-bar>` follow router navigation. Opt-in, so an app that does not route never bundles `@angular/router`. Without it the bar never moves on navigation, and nothing warns.',
+  'ngwr/dialog/router':
+    "`wrUnsavedChangesGuard(question)`, a `canDeactivate` guard that asks through `WrDialog.confirm()` before the router leaves a page whose component returns `true` from `wrHasUnsavedChanges()`; the title and labels are the caller's. `wrWarnBeforeUnload(unsaved)` arms the browser's `beforeunload` prompt while there is something to lose.",
   'ngwr/tabs/router':
     '`WrTabsRouting`, the `wrTabsRouting` attribute on `<wr-tabs>` that lets a `<wr-tab routerLink>` follow the active route. A tab with a `routerLink` and no adapter throws.',
   'ngwr/bottom-nav/router':

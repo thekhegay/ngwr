@@ -1,8 +1,19 @@
 <ngwr-doc-page
   title="Dialog"
-  updated="16.6.0"
+  updated="17.2.0"
   description="Open any component as a modal dialog and await its result."
-  [keywords]="['dialog', 'modal', 'wr-dialog', 'overlay', 'portal']"
+  [keywords]="[
+    'dialog',
+    'modal',
+    'wr-dialog',
+    'overlay',
+    'portal',
+    'unsaved changes',
+    'canDeactivate',
+    'route guard',
+    'beforeunload',
+    'wrUnsavedChangesGuard',
+  ]"
   [labels]="['Service', 'Directives', 'CDK Dialog']"
 >
   <ngwr-doc-overview><ngwr-dialog-preview /></ngwr-doc-overview>
@@ -200,6 +211,67 @@
     description="A dialog outlives the component that opened it. It closes on navigation; anything else is yours to close."
   >
     <ngwr-doc-code [code]="snippets.lifetime" language="angular-ts" />
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Unsaved changes guard"
+    description="`wrUnsavedChangesGuard()` from `ngwr/dialog/router` is a `canDeactivate` guard: it asks through `confirm()` before the router leaves a page that says it has unsaved changes. The page implements `wrHasUnsavedChanges()`, and the copy is yours."
+  >
+    <ngwr-doc-snippet [code]="snippets.unsaved" language="typescript">
+      <wr-btn color="primary" (click)="edited.set(true)">Make a change</wr-btn>
+      <wr-btn (click)="edited.set(false)">Save</wr-btn>
+      <span style="color: var(--wr-color-on-surface-muted); font-size: 0.875rem; align-self: center">
+        Unsaved changes: {{ edited() ? 'yes' : 'no' }}. Make a change, then follow a link in the sidebar or press Back.
+      </span>
+    </ngwr-doc-snippet>
+
+    <div class="ngwr-table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">When</th>
+            <th scope="col">What happens</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Nothing is unsaved</th>
+            <td>The navigation goes through, nothing opens.</td>
+          </tr>
+          <tr>
+            <th scope="row">Confirm button</th>
+            <td>The router leaves.</td>
+          </tr>
+          <tr>
+            <th scope="row">Cancel, Escape, backdrop</th>
+            <td>The page stays as it was, with what was typed.</td>
+          </tr>
+          <tr>
+            <th scope="row">A second navigation under the open question</th>
+            <td>No second dialog: it gets the same answer.</td>
+          </tr>
+          <tr>
+            <th scope="row">The component has no <code>wrHasUnsavedChanges</code></th>
+            <td>It leaves freely, so one guard can sit on a parent route.</td>
+          </tr>
+          <tr>
+            <th scope="row">The tab is closed or reloaded</th>
+            <td>
+              Not the router's. <code>wrWarnBeforeUnload()</code> makes the browser ask, in its own words, and listens
+              only while there is something to lose.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      Pass a function instead of the options to read translations when the question is asked. It runs in the guard's
+      injection context. The button labels fall back to the <code>common.ok</code> and
+      <code>common.cancel</code> catalog keys.
+    </p>
+    <ngwr-doc-code [code]="snippets.unsavedTranslated" language="typescript" />
+    <ngwr-doc-api [rows]="unsavedApi" />
   </ngwr-doc-section>
 
   <ngwr-doc-section
