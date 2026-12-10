@@ -106,7 +106,7 @@ describe('WrFileUpload', () => {
   });
 
   it('is touched when focus leaves the zone, with nothing chosen', () => {
-    zone().dispatchEvent(new FocusEvent('blur'));
+    zone().dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
 
     expect(fixture.componentInstance.touched).toBe(1);
     expect(picked()).toBeNull();
@@ -242,6 +242,22 @@ describe('WrFileUpload', () => {
       fixture.detectChanges();
       await fixture.whenStable();
     };
+
+    it('is touched by a removal, and when focus leaves from a remove button, not when it moves inside', async () => {
+      fixture.componentInstance.multiple.set(true);
+      fixture.detectChanges();
+      choose(file('a.png'), file('b.png'));
+      fixture.componentInstance.touched = 0;
+
+      await remove(0);
+      expect(fixture.componentInstance.touched).toBe(1);
+
+      removes()[0].dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: zone() }));
+      expect(fixture.componentInstance.touched).toBe(1);
+
+      removes()[0].dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: document.body }));
+      expect(fixture.componentInstance.touched).toBe(2);
+    });
 
     it('moves focus to the zone when the only file goes, rather than dropping it on <body>', async () => {
       choose(file('only.png'));
