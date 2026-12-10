@@ -19,7 +19,7 @@ A pnpm + Angular CLI monorepo with three projects:
   `@internal` (see Shared code below) — the twenty-two
   `ngwr/i18n/<locale>`, the opt-in router adapters
   `ngwr/loading-bar/router` and `ngwr/tabs/router` that v14 added,
-  `ngwr/table/router` and `ngwr/bottom-nav/router`, and the CDK
+  `ngwr/table/router`, `ngwr/bottom-nav/router` and `ngwr/dialog/router`, and the CDK
   test harnesses (`testingEntryPoints` in the same file), which cover the form
   controls (`button`, `input`, `textarea`,
   `checkbox`, `switch`, `radio`, `select`, `input-number`, `input-otp`, `slider`,
