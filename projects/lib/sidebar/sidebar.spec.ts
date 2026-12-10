@@ -1009,6 +1009,17 @@ describe('WrSidebar', () => {
       expect(isOpen('Form')).toBe(false);
     });
 
+    it('opens the new group when new entries move the page under it and only the query changes', async () => {
+      await show([{ title: 'First', children: [{ title: 'Input', url: ['/input'] }] }]);
+      await navigate('/input?scope=a');
+      expect(isOpen('First')).toBe(true);
+
+      await show([{ title: 'Second', children: [{ title: 'Input', url: ['/input'] }] }]);
+      await navigate('/input?scope=b');
+
+      expect(isOpen('Second')).toBe(true);
+    });
+
     it('collapses by path under autoCollapse, with a query on both pages', async () => {
       fixture.componentInstance.autoCollapse.set(true);
       await show([

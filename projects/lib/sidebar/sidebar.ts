@@ -457,11 +457,11 @@ export class WrSidebar {
   });
 
   /**
-   * Last URL resolved to a set of groups, so a group the user collapsed is not
-   * re-opened on the same route. A URL no group holds clears it rather than
-   * being recorded: see the effect below.
+   * Last path resolved to a set of groups, with those groups, so a group the
+   * user collapsed is not re-opened on the same route. A URL no group holds
+   * clears it rather than being recorded: see the effect below.
    */
-  private lastAutoUrl: string | null = null;
+  private lastAuto: string | null = null;
 
   /** Groups the last navigation opened, which `autoCollapse` may close again. */
   private autoOpened = new Set<string>();
@@ -495,10 +495,12 @@ export class WrSidebar {
     effect(() => {
       if (!this.autoExpand()) return;
       const url = this.currentUrl();
-      // The path, not the URL: a query that changes on the same page must not
-      // re-open a group the user closed by hand.
-      if (pathOf(url) === this.lastAutoUrl) return;
       const keys = this.groupsAbove(url, this.entries());
+      // The path, not the URL: a query that changes on the same page must not
+      // re-open a group the user closed by hand. The groups too: new entries
+      // that move the page under another group still open that one.
+      const latch = [pathOf(url), ...keys].join('\n');
+      if (latch === this.lastAuto) return;
       const collapse = this.autoCollapse();
       untracked(() => {
         // Latch AFTER the lookup, never before it. `entries` often arrives from
@@ -508,7 +510,7 @@ export class WrSidebar {
         // the tab order. A URL no group holds CLEARS the latch instead, or the
         // way back to a page whose group was closed by hand (Back, an in-page
         // link) found the latch still set and left that group closed.
-        this.lastAutoUrl = keys.length === 0 ? null : pathOf(url);
+        this.lastAuto = keys.length === 0 ? null : latch;
 
         const opened = this.opened();
         const next = new Set(opened);
