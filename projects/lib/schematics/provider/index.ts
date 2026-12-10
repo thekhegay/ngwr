@@ -49,8 +49,8 @@ interface Companion {
   readonly factory: string;
   readonly call: string;
   readonly extras?: readonly (readonly [string, string])[];
-  /** What in the array already does this call's job under another name. */
-  readonly covered?: RegExp;
+  /** Whether the array, as {@link codeOnly} gives it, already does this call's job under another name. */
+  readonly covered?: (code: string) => boolean;
 }
 
 /** The root entry point's single call that carries every feature. */
@@ -96,7 +96,9 @@ const PROVIDERS: Record<ProviderName, ProviderSpec> = {
       {
         factory: 'provideWrI18nStaticLoader',
         call: 'provideWrI18nStaticLoader({ en: {} })',
-        covered: /\bprovideWrI18nHttpLoader\s*\(|\bWR_I18N_LOADER\b|\bprovideWrI18n\s*\(\s*\{[^)]*\bloader\b/,
+        covered: code =>
+          /\bprovideWrI18nHttpLoader\s*\(|\bWR_I18N_LOADER\b/.test(code) ||
+          /\bloader\b/.test(argsOf(code, 'provideWrI18n')),
       },
     ],
     note:
@@ -208,8 +210,8 @@ function missingCompanions(source: string, spec: ProviderSpec): readonly Compani
   const array = findProvidersArray(source);
   if (!array || !spec.companions) return [];
 
-  const body = source.slice(array.start, array.end);
-  return spec.companions.filter(companion => !calls(body, companion.call) && !companion.covered?.test(body));
+  const body = codeOnly(source).slice(array.start, array.end);
+  return spec.companions.filter(companion => !calls(body, companion.call) && !companion.covered?.(body));
 }
 
 /** The calls to paste, then the imports they need, one line per module. */
@@ -391,7 +393,8 @@ function ensureFeature(source: string, feature: string): Splice | null {
   if (!array) return null;
 
   const body = source.slice(array.start, array.end);
-  const at = new RegExp(`\\b${PROVIDE_WR}\\s*\\(`).exec(body);
+  const code = codeOnly(source);
+  const at = new RegExp(`\\b${PROVIDE_WR}\\s*\\(`).exec(code.slice(array.start, array.end));
   if (!at) {
     const call = `${PROVIDE_WR}(${feature})`;
     return { source: replaceRange(source, array.start, array.end, appendItem(body, call)), added: call };
@@ -399,7 +402,7 @@ function ensureFeature(source: string, feature: string): Splice | null {
 
   const inside = { added: feature, into: `${PROVIDE_WR}()` };
   const open = array.start + at.index + at[0].length - 1;
-  const close = closingIndex(source, open);
+  const close = closingIndex(code, open);
   // An unbalanced call is not one to edit; the caller prints the snippet.
   if (close === -1) return null;
 
@@ -414,9 +417,18 @@ function replaceRange(source: string, start: number, end: number, text: string):
   return `${source.slice(0, start)}${text}${source.slice(end)}`;
 }
 
-/** Whether `list` already calls what `call` calls. */
+/** Whether `list` already calls what `call` calls, a comment or a string aside. */
 function calls(list: string, call: string): boolean {
-  return new RegExp(`\\b${escapeRegExp(call.split('(')[0])}\\s*\\(`).test(list);
+  return new RegExp(`\\b${escapeRegExp(call.split('(')[0])}\\s*\\(`).test(codeOnly(list));
+}
+
+/** The inside of the parentheses of the first call to `factory` in `code`, or `''` when there is none. */
+function argsOf(code: string, factory: string): string {
+  const at = new RegExp(`\\b${escapeRegExp(factory)}\\s*\\(`).exec(code);
+  if (!at) return '';
+  const open = at.index + at[0].length - 1;
+  const close = closingIndex(code, open);
+  return close === -1 ? '' : code.slice(open + 1, close);
 }
 
 /**
@@ -428,37 +440,33 @@ function calls(list: string, call: string): boolean {
  * array, and the call was spliced in there.
  */
 function findProvidersArray(source: string): { readonly start: number; readonly end: number } | null {
-  const match = PROVIDERS_OPEN.exec(source);
+  const code = codeOnly(source);
+  const match = PROVIDERS_OPEN.exec(code);
   if (!match) return null;
 
   const start = match.index + match[0].length;
-  const end = closingIndex(source, start - 1);
+  const end = closingIndex(code, start - 1);
   return end === -1 ? null : { start, end };
 }
 
+/** A comment or a string literal, closed or running to the end. */
+const NOT_CODE = /\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$)|(["'`])(?:\\[\s\S]|(?!\1)[^\\])*(?:\1|$)/g;
+
 /**
- * The index of the bracket closing the one at `open`, or -1 when it never
- * closes. String literals and comments are skipped; a `${…}` inside a template
- * literal and a regular-expression literal are not, which no providers array
- * `ng new` writes contains.
+ * `source` with every comment and string literal blanked to spaces, newlines kept, so a search finds code
+ * alone and an index in it is the same index in `source`. A `${…}` inside a template literal and a
+ * regular-expression literal are not told apart, which no providers array `ng new` writes contains.
  */
-function closingIndex(source: string, open: number): number {
+function codeOnly(source: string): string {
+  return source.replace(NOT_CODE, text => text.replace(/[^\n]/g, ' '));
+}
+
+/** The index of the bracket closing the one at `open` in `code` ({@link codeOnly}), or -1 when it never closes. */
+function closingIndex(code: string, open: number): number {
   let depth = 0;
-  for (let i = open; i < source.length; i++) {
-    const char = source[i];
-    if (char === '"' || char === "'" || char === '`') {
-      // Past the closing quote, stepping over every escaped character.
-      for (i++; i < source.length && source[i] !== char; i++) {
-        if (source[i] === '\\') i++;
-      }
-    } else if (char === '/' && source[i + 1] === '/') {
-      i = source.indexOf('\n', i);
-      if (i === -1) return -1;
-    } else if (char === '/' && source[i + 1] === '*') {
-      i = source.indexOf('*/', i + 2);
-      if (i === -1) return -1;
-      i++;
-    } else if (char === '(' || char === '[' || char === '{') {
+  for (let i = open; i < code.length; i++) {
+    const char = code[i];
+    if (char === '(' || char === '[' || char === '{') {
       depth++;
     } else if (char === ')' || char === ']' || char === '}') {
       depth--;

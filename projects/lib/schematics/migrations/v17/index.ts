@@ -6,6 +6,7 @@
  */
 
 import type { Rule, SchematicContext, Tree } from '@angular-devkit/schematics';
+import * as ts from 'typescript';
 
 /**
  * v16 to v17 migration. v17 dropped the theme tokens that were a second name
@@ -148,55 +149,40 @@ const SPLITTER_BORDER = /(?<![\w-])--wr-splitter-handle-border(?![\w-])/g;
 
 const UPLOAD_KEY = String.raw`(?:size|unit(?:Byte|Kb|Mb|Gb|Tb))`;
 
-/** A quoted key path, which is how `wrT` and `WrI18n.t()` take one. */
-const UPLOAD_READ = new RegExp(String.raw`(?<=['"\x60])fileUpload\.${UPLOAD_KEY}(?=['"\x60])`, 'g');
+/** A quoted key path, which is how `wrT` and `WrI18n.t()` take one, escaped quotes of an inline template included. */
+const UPLOAD_READ = new RegExp(String.raw`(?<=['"\x60])fileUpload\.${UPLOAD_KEY}(?=\\?['"\x60])`, 'g');
 
-const UPLOAD_BLOCK = /(?<![\w$.])['"]?fileUpload['"]?\s*:\s*\{/g;
-
-const UPLOAD_ENTRY = new RegExp(String.raw`(?:(['"])${UPLOAD_KEY}\1|${UPLOAD_KEY})\s*:`, 'y');
+const UPLOAD_ENTRY = new RegExp(String.raw`^${UPLOAD_KEY}$`);
 
 /**
- * Where a removed key sits as a direct key of a `fileUpload` object. Direct only: `size` is too common a
- * word to report one level further down.
+ * Where a removed key sits as a direct key of a `fileUpload` object, in TypeScript or JSON. Direct only:
+ * `size` is too common a word to report one level further down. Parsed, so a comment or a string that
+ * looks like one is not one.
  */
-function uploadKeys(text: string): number[] {
+function uploadKeys(path: string, text: string): number[] {
+  if (!text.includes('fileUpload')) return [];
+  const source = path.toLowerCase().endsWith('.json')
+    ? ts.parseJsonText(path, text)
+    : ts.createSourceFile(path, text, ts.ScriptTarget.Latest, true);
   const offsets: number[] = [];
-  for (const block of text.matchAll(UPLOAD_BLOCK)) {
-    let depth = 0;
-    for (let i = block.index + block[0].length - 1; i < text.length; i++) {
-      const char = text[i];
-      if (char === '{' || char === '[' || char === '(') {
-        depth += 1;
-      } else if (char === '}' || char === ']' || char === ')') {
-        depth -= 1;
-        if (depth === 0) break;
-      } else if (char === '/' && text[i + 1] === '/') {
-        i = text.indexOf('\n', i);
-        if (i === -1) break;
-      } else if (char === '/' && text[i + 1] === '*') {
-        i = text.indexOf('*/', i + 2);
-        if (i === -1) break;
-        i += 1;
-      } else if (depth === 1 && /[\w$'"]/.test(char) && !/[\w$.'"\\-]/.test(text[i - 1])) {
-        UPLOAD_ENTRY.lastIndex = i;
-        if (UPLOAD_ENTRY.test(text)) offsets.push(i);
-        // A key or a string value: either way its inside is not a key.
-        if (char === '"' || char === "'") i = endOfString(text, i);
-      } else if (char === '"' || char === "'" || char === '`') {
-        i = endOfString(text, i);
+  const keyOf = (name: ts.Node | undefined): string =>
+    name && (ts.isIdentifier(name) || ts.isStringLiteral(name)) ? name.text : '';
+  const walk = (node: ts.Node): void => {
+    if (ts.isPropertyAssignment(node) && keyOf(node.name) === 'fileUpload') {
+      let value = node.initializer;
+      while (ts.isAsExpression(value) || ts.isSatisfiesExpression(value) || ts.isParenthesizedExpression(value)) {
+        value = value.expression;
+      }
+      if (ts.isObjectLiteralExpression(value)) {
+        for (const member of value.properties) {
+          if (UPLOAD_ENTRY.test(keyOf(member.name))) offsets.push(member.getStart(source));
+        }
       }
     }
-  }
+    ts.forEachChild(node, walk);
+  };
+  walk(source);
   return offsets;
-}
-
-/** The index of the quote closing the one at `open`, or of the last character when it never closes. */
-function endOfString(text: string, open: number): number {
-  let i = open + 1;
-  for (; i < text.length && text[i] !== text[open]; i++) {
-    if (text[i] === '\\') i += 1;
-  }
-  return i;
 }
 
 const FAMILY = {
@@ -243,7 +229,7 @@ function ngUpdateV17(): Rule {
       // A catalog served over HTTP is a JSON file, read for the report alone.
       if (lower.endsWith('.json')) {
         const text = tree.readText(path);
-        const offsets = uploadKeys(text);
+        const offsets = uploadKeys(path, text);
         if (offsets.length > 0) upload.push({ path, lines: linesOf(text, offsets) });
         return;
       }
@@ -282,7 +268,7 @@ function ngUpdateV17(): Rule {
       );
       if (markup) {
         record(upload, [
-          ...(code ? uploadKeys(after) : []),
+          ...(code ? uploadKeys(path, after) : []),
           ...[...after.matchAll(UPLOAD_READ)].map(match => match.index),
         ]);
         record(
