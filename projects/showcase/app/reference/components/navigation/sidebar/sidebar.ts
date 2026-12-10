@@ -163,6 +163,11 @@ export default class SidebarPage {
     barHook: `.wr-sidebar {
   --wr-sidebar-row-active-bar-width: 3px;
 }`,
+    barEntries: `protected readonly entries: WrSidebarEntry[] = [
+  { title: 'Sidebar', icon: 'layers', url: ['/sidebar'] },
+  { title: 'Tabs', icon: 'book', url: ['/tabs'] },
+  { title: 'Breadcrumbs', icon: 'archive', url: ['/breadcrumbs'] },
+];`,
     template: `<wr-sidebar [entries]="entries" />`,
     rows: `protected readonly entries: WrSidebarEntry[] = [
   { title: 'Introduction', icon: 'book', url: ['/intro'] },
