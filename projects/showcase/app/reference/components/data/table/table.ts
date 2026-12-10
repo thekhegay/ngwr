@@ -437,7 +437,8 @@ export default class TablePageComponent {
     {
       label: 'TS',
       language: 'angular-ts',
-      code: `import { WrTable, type WrTableColumns, type WrTableRowClass } from 'ngwr/table';
+      code: `import { signal } from '@angular/core';
+import { WrTable, type WrTableColumns, type WrTableRowClass } from 'ngwr/table';
 
 const TONES: Record<string, string> = {
   Overdue: 'wr-table__tr--danger',
@@ -449,9 +450,18 @@ const TONES: Record<string, string> = {
 readonly columns: WrTableColumns = {
   id: { title: 'Invoice', pin: 'left' },
   customer: { title: 'Customer' },
-  // …more columns…
   status: { title: 'Status' },
 };
+
+readonly rows = [
+  { id: 'A-1042', customer: 'Northwind', status: 'Overdue' },
+  { id: 'A-1043', customer: 'Lumen', status: 'Due soon' },
+  { id: 'A-1044', customer: 'Harbor', status: 'Paid' },
+  { id: 'A-1045', customer: 'Quill', status: 'In review' },
+  { id: 'A-1046', customer: 'Fjord', status: 'Open' },
+];
+
+readonly selected = signal<readonly unknown[]>(['A-1043']);
 
 readonly rowTone: WrTableRowClass = row => TONES[row['status'] as string] ?? null;`,
     },
