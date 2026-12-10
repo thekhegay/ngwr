@@ -5,6 +5,9 @@
  * found in the LICENSE file at https://github.com/thekhegay/ngwr/blob/main/LICENSE
  */
 
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
 import { lastValueFrom } from 'rxjs';
 
 import { HostTree, type SchematicContext, callRule } from '@angular-devkit/schematics';
@@ -297,5 +300,17 @@ describe('ng-add — the density sheet', () => {
 
     const message = logs.find(line => line.includes('ngwr installed.'))!;
     expect(message).not.toContain('ngwr/density');
+  });
+});
+
+describe('ng-add - the peers it writes', () => {
+  it('writes the cdk range the package itself declares as its peer', async () => {
+    const manifest = JSON.parse(readFileSync(join(process.cwd(), 'projects/lib/package.json'), 'utf8')) as {
+      peerDependencies: Record<string, string>;
+    };
+    const { read } = await run({ 'package.json': '{}' }, { styles: 'none' });
+    const written = JSON.parse(read('package.json')) as { dependencies: Record<string, string> };
+
+    expect(written.dependencies['@angular/cdk']).toBe(manifest.peerDependencies['@angular/cdk']);
   });
 });

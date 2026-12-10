@@ -34,7 +34,7 @@ interface SkillEntry {
   /** `ngwr/select`, or `ngwr` for the root entry point. */
   readonly path: string;
   readonly selectors: readonly string[];
-  readonly headline: string | undefined;
+  readonly imports: string;
   readonly description: string;
 }
 
@@ -295,9 +295,8 @@ function catalogMd(entries: readonly SkillEntry[]): string {
   ];
 
   for (const entry of entries) {
-    const symbol = entry.headline ?? '…';
     const selectors = entry.selectors.length > 0 ? entry.selectors.map(s => `\`${s}\``).join(' ') : '—';
-    lines.push(`| \`${entry.path}\` | \`import { ${symbol} } from '${entry.path}'\` | ${selectors} |`);
+    lines.push(`| \`${entry.path}\` | \`import { ${entry.imports} } from '${entry.path}'\` | ${selectors} |`);
   }
 
   lines.push(
