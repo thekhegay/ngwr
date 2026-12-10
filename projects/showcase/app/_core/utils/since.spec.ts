@@ -92,23 +92,23 @@ describe('the docs "new" rule', () => {
 
 describe('the docs "updated" mark', () => {
   it('reads it out of the generated map', () => {
-    expect(updatedOf('reference/components/editor')).toBe('15.0.0');
+    expect(updatedOf('guides/csp')).toBe('15.0.0');
     expect(updatedOf('reference/components/divider')).toBeNull();
   });
 
   // `updated` rides the same expiring rule as `since`, and the first release of a
   // major counts like any other: `updated="15.0.0"` stands until v16.
   it('marks an update for its whole major and drops it when the next one ships', () => {
-    expect(linkMark('/reference/components/editor', '15.0.0')).toBe('updated');
-    expect(linkMark('/reference/components/editor', '15.0.0-rc.1')).toBe('updated');
-    expect(linkMark('/reference/components/editor', '15.2.0')).toBe('updated');
-    expect(linkMark('/reference/components/editor', '16.0.0')).toBeNull();
+    expect(linkMark('/guides/csp', '15.0.0')).toBe('updated');
+    expect(linkMark('/guides/csp', '15.0.0-rc.1')).toBe('updated');
+    expect(linkMark('/guides/csp', '15.2.0')).toBe('updated');
+    expect(linkMark('/guides/csp', '16.0.0')).toBeNull();
   });
 
   it('gives a page one mark, and "new" wins over "updated"', () => {
-    // The editor declares since 14.9.0 and updated 15.0.0.
-    expect(linkMark('/reference/components/editor', '14.9.0')).toBe('new');
-    expect(linkMark('/reference/components/editor', '15.0.0')).toBe('updated');
+    // `wrToClassList` declares since 14.11.0 and updated 16.0.0.
+    expect(linkMark('/reference/utils/wr-to-class-list', '14.11.0')).toBe('new');
+    expect(linkMark('/reference/utils/wr-to-class-list', '16.0.0')).toBe('updated');
     expect(linkMark('/reference/components/divider', '15.0.0')).toBeNull();
     expect(linkMark(undefined, '15.0.0')).toBeNull();
   });
@@ -176,10 +176,10 @@ describe('the major the marks are judged against', () => {
   it('steps every mark of the live map back once the next major is declared', () => {
     const ahead = markVersion('15.2.0', ['15.0.0', '16.0.0']);
 
-    // The editor was updated in 15.0, the MCP server page in 15.1.
-    expect(linkMark('/reference/components/editor', '15.2.0')).toBe('updated');
+    // The CSP guide was updated in 15.0, the MCP server page in 15.1.
+    expect(linkMark('/guides/csp', '15.2.0')).toBe('updated');
     expect(linkMark('/docs/mcp-server', '15.2.0')).toBe('updated');
-    expect(linkMark('/reference/components/editor', ahead)).toBeNull();
+    expect(linkMark('/guides/csp', ahead)).toBeNull();
     expect(linkMark('/docs/mcp-server', ahead)).toBeNull();
   });
 });
