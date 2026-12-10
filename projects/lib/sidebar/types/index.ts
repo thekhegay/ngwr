@@ -96,8 +96,8 @@ export interface WrSidebarGroup extends WrSidebarRow {
   /**
    * What happens to the URL's current query on click, passed to
    * `[queryParamsHandling]`: `'preserve'` keeps it, `'merge'` adds `queryParams`
-   * to it. Neither changes the current-page state, which ignores the query unless
-   * `activeOptions` asks for it.
+   * to it. Neither changes the current-page state: a group's link ignores the
+   * query.
    */
   readonly queryParamsHandling?: QueryParamsHandling;
   /** Fragment of the group's own link, passed to `[fragment]`. */
