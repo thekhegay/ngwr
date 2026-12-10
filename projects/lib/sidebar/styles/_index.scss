@@ -250,16 +250,15 @@
         background: var(--wr-sidebar-row-active-badge-bg);
       }
 
-      // Inherits the row's corners on its own side, so it stays inside the tint.
+      // The row's own box with its start border alone: a border follows the box's
+      // corners, so the bar stays inside the tint at any width.
       &::before {
         content: '';
         position: absolute;
-        inset-block: 0;
-        inset-inline-start: 0;
-        inline-size: var(--wr-sidebar-row-active-bar-width);
-        border-start-start-radius: inherit;
-        border-end-start-radius: inherit;
-        background: var(--wr-sidebar-row-active-indicator);
+        inset: 0;
+        border-inline-start: var(--wr-sidebar-row-active-bar-width) solid var(--wr-sidebar-row-active-indicator);
+        border-radius: inherit;
+        pointer-events: none;
       }
     }
 
