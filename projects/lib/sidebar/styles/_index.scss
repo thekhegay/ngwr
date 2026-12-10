@@ -56,6 +56,9 @@
   --wr-sidebar-row-active-color: var(--wr-color-primary-ink);
   --wr-sidebar-row-active-icon: var(--wr-color-primary);
   --wr-sidebar-row-active-indicator: var(--wr-color-primary);
+  // The same mark on a level-1 row, at its start edge: off at 0, a bar at a
+  // width. For a flat menu, which has no guide to carry one.
+  --wr-sidebar-row-active-bar-width: 0;
   // Quieter than the muted text and still 3:1 on the surface and on the hover
   // fill, in both schemes: 3.6:1 and 3.3:1 in light, 4.3:1 and 4.0:1 in dark.
   --wr-sidebar-chevron: color-mix(in srgb, var(--wr-color-on-surface-muted) 70%, transparent);
@@ -245,6 +248,18 @@
       .wr-sidebar__badge,
       .wr-sidebar__count {
         background: var(--wr-sidebar-row-active-badge-bg);
+      }
+
+      // Inherits the row's corners on its own side, so it stays inside the tint.
+      &::before {
+        content: '';
+        position: absolute;
+        inset-block: 0;
+        inset-inline-start: 0;
+        inline-size: var(--wr-sidebar-row-active-bar-width);
+        border-start-start-radius: inherit;
+        border-end-start-radius: inherit;
+        background: var(--wr-sidebar-row-active-indicator);
       }
     }
 

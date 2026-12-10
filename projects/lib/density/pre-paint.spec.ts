@@ -5,7 +5,7 @@ import { TestBed } from '@angular/core/testing';
 
 import { provideWr } from 'ngwr';
 import { WrStorage, withStorage } from 'ngwr/storage';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { WrDensity } from './density';
 import type { WrDensityValue } from './density-config';
@@ -119,6 +119,51 @@ describe('wrDensityPrePaintScript', () => {
       for (const density of ['sm', 'md', 'lg', 'touch'] satisfies WrDensityValue[]) {
         localStorage.setItem('wr-density', JSON.stringify({ v: density }));
         expect(run(wrDensityPrePaintScript({ defaultDensity: density === 'md' ? 'sm' : 'md' }))).toBe(density);
+      }
+    });
+  });
+
+  describe("defaultDensity: 'auto'", () => {
+    afterEach(() => {
+      vi.unstubAllGlobals();
+      TestBed.resetTestingModule();
+    });
+
+    const stubPointer = (coarse: boolean): void => {
+      vi.stubGlobal('matchMedia', (query: string) => ({ matches: coarse && query === '(pointer: coarse)' }));
+    };
+
+    it('writes touch on a coarse pointer and md on a fine one', () => {
+      stubPointer(true);
+      expect(run(wrDensityPrePaintScript({ defaultDensity: 'auto' }))).toBe('touch');
+
+      stubPointer(false);
+      expect(run(wrDensityPrePaintScript({ defaultDensity: 'auto' }))).toBe('md');
+    });
+
+    it('writes md where there is no matchMedia', () => {
+      vi.stubGlobal('matchMedia', undefined);
+
+      expect(run(wrDensityPrePaintScript({ defaultDensity: 'auto' }))).toBe('md');
+    });
+
+    it('yields to a stored choice', () => {
+      stubPointer(true);
+      localStorage.setItem('wr-density', JSON.stringify({ v: 'lg' }));
+
+      expect(run(wrDensityPrePaintScript({ defaultDensity: 'auto' }))).toBe('lg');
+    });
+
+    it('agrees with WrDensity on either pointer', () => {
+      for (const coarse of [true, false]) {
+        stubPointer(coarse);
+        TestBed.resetTestingModule();
+        TestBed.configureTestingModule({ providers: [provideWr(withDensity({ defaultDensity: 'auto' }))] });
+        TestBed.tick();
+
+        const fromService = html().getAttribute('data-wr-density');
+        expect(fromService).toBe(coarse ? 'touch' : 'md');
+        expect(run(wrDensityPrePaintScript({ defaultDensity: 'auto' }))).toBe(fromService);
       }
     });
   });

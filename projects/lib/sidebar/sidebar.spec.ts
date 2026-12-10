@@ -1285,6 +1285,17 @@ describe('WrSidebar stylesheet', { timeout: COMPILE_TIMEOUT }, () => {
     expect(rule(css(), '.wr-sidebar__dot')).toContain('background: var(--wr-sidebar-row-active-indicator);');
   });
 
+  it('draws the indicator on a level-1 row as wide as its hook, which is 0 until set', () => {
+    const bar = rule(css(), '.wr-sidebar__row--active.wr-sidebar__row--level-1::before');
+
+    expect(rule(css(), '.wr-sidebar')).toContain('--wr-sidebar-row-active-bar-width: 0;');
+    expect(bar).toContain('inline-size: var(--wr-sidebar-row-active-bar-width);');
+    expect(bar).toContain('inset-inline-start: 0;');
+    expect(bar).toContain('background: var(--wr-sidebar-row-active-indicator);');
+    // Logical only, so the bar sits at the start edge under RTL too.
+    expect(bar).not.toMatch(/\b(left|right|width)\s*:/);
+  });
+
   it('turns all four neutral under the modifier, and under the static attribute without specificity', () => {
     const neutral = rule(css(), '.wr-sidebar--active-neutral');
 

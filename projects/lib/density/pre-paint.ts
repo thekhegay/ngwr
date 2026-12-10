@@ -5,7 +5,7 @@
  * found in the LICENSE file at https://github.com/thekhegay/ngwr/blob/main/LICENSE
  */
 
-import { DEFAULT_WR_DENSITY_CONFIG, type WrDensityValue } from './density-config';
+import { AUTO_DENSITY_QUERY, DEFAULT_WR_DENSITY_CONFIG, type WrDensityValue } from './density-config';
 
 /**
  * Every density the script accepts, written as a record so that a value added to
@@ -25,10 +25,11 @@ export interface WrDensityPrePaintOptions {
   readonly storageKey?: string | null;
   /**
    * What to apply when nothing is persisted — `defaultDensity` in
-   * `withDensity()`.
+   * `withDensity()`. `'auto'` makes the script ask `(pointer: coarse)` itself,
+   * so a phone is painted at `touch` from the first frame.
    * @default 'md'
    */
-  readonly defaultDensity?: WrDensityValue;
+  readonly defaultDensity?: WrDensityValue | 'auto';
   /**
    * The attribute written on `<html>` — `attribute` in `withDensity()`.
    * @default 'data-wr-density'
@@ -97,7 +98,10 @@ export function wrDensityPrePaintScript(options: WrDensityPrePaintOptions = {}):
 
   // Every interpolated value goes through JSON.stringify rather than into a
   // quoted literal, for the reason `wrThemePrePaintScript()` gives.
-  const d = JSON.stringify(defaultDensity);
+  const d =
+    defaultDensity === 'auto'
+      ? `(window.matchMedia&&window.matchMedia(${JSON.stringify(AUTO_DENSITY_QUERY)}).matches?"touch":"md")`
+      : JSON.stringify(defaultDensity);
   const a = JSON.stringify(attribute);
 
   // Reading the envelope mirrors `WrStorage.get`, fall-throughs included: an

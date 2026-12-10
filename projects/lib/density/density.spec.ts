@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 
 import { provideWr } from 'ngwr';
 import { wrCreateMemoryStorage, withStorage } from 'ngwr/storage';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { WrDensity } from './density';
 import type { WrDensityConfig } from './density-config';
@@ -35,6 +35,51 @@ describe('WrDensity', () => {
     engine = wrCreateMemoryStorage();
     TestBed.resetTestingModule();
     document.documentElement.removeAttribute('data-wr-density');
+  });
+
+  afterEach(() => vi.unstubAllGlobals());
+
+  /** A `matchMedia` that answers `(pointer: coarse)` and nothing else. */
+  const stubPointer = (coarse: boolean): void => {
+    vi.stubGlobal('matchMedia', (query: string) => ({ matches: coarse && query === '(pointer: coarse)' }));
+  };
+
+  describe("defaultDensity: 'auto'", () => {
+    it('is touch on a coarse pointer', () => {
+      stubPointer(true);
+      const density = setup({ defaultDensity: 'auto' });
+
+      expect([density.current(), attr()]).toEqual(['touch', 'touch']);
+    });
+
+    it('is md on a fine pointer', () => {
+      stubPointer(false);
+      setup({ defaultDensity: 'auto' });
+
+      expect(attr()).toBe('md');
+    });
+
+    it('is md where there is no matchMedia, as on a server', () => {
+      vi.stubGlobal('matchMedia', undefined);
+      setup({ defaultDensity: 'auto' });
+
+      expect(attr()).toBe('md');
+    });
+
+    it('yields to a stored choice', () => {
+      stubPointer(true);
+      engine.setItem('wr-density', JSON.stringify({ v: 'sm' }));
+      setup({ defaultDensity: 'auto' });
+
+      expect(attr()).toBe('sm');
+    });
+
+    it('stores nothing, so the device is asked again next visit', () => {
+      stubPointer(true);
+      setup({ defaultDensity: 'auto' });
+
+      expect(engine.length).toBe(0);
+    });
   });
 
   it('publishes the default onto <html>', () => {

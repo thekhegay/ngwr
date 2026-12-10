@@ -78,6 +78,11 @@ bootstrapApplication(AppComponent, {
   ],
 });`,
 
+    auto: `provideWr(withDensity({ defaultDensity: 'auto' }));
+
+// In <head>, so a phone is not painted at md first:
+wrDensityPrePaintScript({ defaultDensity: 'auto' });`,
+
     service: `const density = inject(WrDensity);
 
 density.set('lg');   // 'sm' | 'md' | 'lg' | 'touch'

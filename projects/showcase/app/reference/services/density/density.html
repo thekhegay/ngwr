@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="WrDensity"
-  updated="15.0.0"
+  updated="17.2.0"
   description="Switch control spacing between `sm`, `md`, `lg` and `touch`."
   [keywords]="['density', 'sm', 'md', 'lg', 'touch', 'spacing', 'wr-density', 'service']"
   [labels]="['Service']"
@@ -70,7 +70,7 @@
 
   <ngwr-doc-section
     title="Configure"
-    description="Add `withDensity()` to the app's own `provideWr()`; in a route's providers it is ignored."
+    description="Add `withDensity()` to the app's own `provideWr()`; in a route's providers it is ignored. `defaultDensity: 'auto'` is `touch` on a coarse pointer and `md` otherwise, read once at boot."
   >
     <ngwr-doc-code [code]="snippets.provider" language="angular-ts" />
   </ngwr-doc-section>

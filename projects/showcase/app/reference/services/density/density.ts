@@ -68,7 +68,10 @@ providers: [provideWr(withDensity({ defaultDensity: 'sm' }))],`,
     prePaintCustom: `import { wrDensityPrePaintScript } from 'ngwr/density';
 
 // Pass the values you gave withDensity() and withStorage():
-wrDensityPrePaintScript({ defaultDensity: 'sm', storageKey: 'app-density', storagePrefix: 'myapp:' });`,
+wrDensityPrePaintScript({ defaultDensity: 'sm', storageKey: 'app-density', storagePrefix: 'myapp:' });
+
+// With 'auto' the script asks (pointer: coarse) itself:
+wrDensityPrePaintScript({ defaultDensity: 'auto' });`,
     tokens: `[data-wr-density='sm'] {
   --wr-density-y: 0.5;
   --wr-density-x: 0.8;
