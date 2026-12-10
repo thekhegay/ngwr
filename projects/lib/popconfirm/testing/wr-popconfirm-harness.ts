@@ -307,6 +307,11 @@ export class WrPopconfirmHarness extends ContentContainerComponentHarness {
     return described ? described.text() : null;
   }
 
+  /** The same as {@link getDescriptionText}, which this calls, under the name the other harnesses use. */
+  async getDescription(): Promise<string | null> {
+    return this.getDescriptionText();
+  }
+
   /**
    * Which side of the trigger the panel is anchored to, and how it is aligned.
    *

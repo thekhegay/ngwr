@@ -117,6 +117,11 @@ export class WrToastHarness extends ComponentHarness {
     await button.click();
   }
 
+  /** The same as {@link dismiss}, which this calls, under the name the other harnesses use. */
+  async close(): Promise<void> {
+    return this.dismiss();
+  }
+
   /** Click the copy button. Throws unless the toast was shown `showCopy: true`. */
   async copy(): Promise<void> {
     const button = await this.locatorForOptional('.wr-toast__action--copy')();

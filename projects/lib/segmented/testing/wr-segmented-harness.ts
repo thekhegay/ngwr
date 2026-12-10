@@ -334,6 +334,11 @@ export class WrSegmentedHarness extends ComponentHarness {
     return texts.join(' ');
   }
 
+  /** The same as {@link getDescriptionText}, which this calls, under the name the other harnesses use. */
+  async getDescription(): Promise<string | null> {
+    return this.getDescriptionText();
+  }
+
   /**
    * Take focus off the strip entirely — what marks a bound field touched, and the
    * only thing that does.

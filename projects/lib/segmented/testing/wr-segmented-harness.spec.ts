@@ -588,6 +588,7 @@ describe('WrSegmentedHarness — inside a form field', () => {
 
     expect(await segmented.isInvalid()).toBe(false);
     expect(await segmented.getDescriptionText()).toBeNull();
+    expect(await segmented.getDescription()).toBeNull();
   });
 
   it('marks the bound field touched when focus leaves the strip', async () => {
@@ -611,6 +612,7 @@ describe('WrSegmentedHarness — inside a form field', () => {
     expect(await segmented.isInvalid()).toBe(true);
     expect(await segmented.getDescriptionText()).not.toBe('');
     expect(await segmented.getDescriptionText()).not.toBeNull();
+    expect(await segmented.getDescription()).toBe(await segmented.getDescriptionText());
   });
 
   it('writes the picked segment into the field', async () => {

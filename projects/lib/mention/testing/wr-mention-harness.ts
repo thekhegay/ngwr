@@ -352,6 +352,11 @@ export class WrMentionHarness extends ComponentHarness {
     return (await this.host()).sendKeys(TestKey.ESCAPE);
   }
 
+  /** The same as {@link dismiss}, which this calls, under the name the other harnesses use. */
+  async close(): Promise<void> {
+    return this.dismiss();
+  }
+
   /**
    * Blur the field and wait for the panel to go.
    *

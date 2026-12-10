@@ -363,6 +363,11 @@ export class WrPopoverHarness extends ContentContainerComponentHarness {
     return described ? described.text() : null;
   }
 
+  /** The same as {@link getDescriptionText}, which this calls, under the name the other harnesses use. */
+  async getDescription(): Promise<string | null> {
+    return this.getDescriptionText();
+  }
+
   /**
    * Harnesses for the consumer's own components are resolved inside THIS
    * instance's panel.

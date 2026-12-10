@@ -124,6 +124,24 @@ export class WrTableHarness extends ComponentHarness {
   }
 
   /**
+   * The cells of the grouped header row, in render order: each group's label
+   * and how many columns it spans, from its `colspan`.
+   *
+   * Empty when no column declares a `group`. The blank cells over ungrouped
+   * columns and over the selection and expand columns are not groups and are
+   * not here, so the spans add up to the grouped columns only.
+   */
+  async getColumnGroups(): Promise<{ label: string; span: number }[]> {
+    const cells = await this.locatorForAll('.wr-table__head-groups th.wr-table__head-cell--group')();
+    return Promise.all(
+      cells.map(async cell => ({
+        label: wrTableHarnessText(await cell.text()),
+        span: Number((await cell.getAttribute('colspan')) ?? 1),
+      }))
+    );
+  }
+
+  /**
    * The direction a column announces via `aria-sort`, or `null` when it does not
    * sort. Only the primary key of a multi-column sort announces one; see
    * {@link getSortIndicator} for the rest.

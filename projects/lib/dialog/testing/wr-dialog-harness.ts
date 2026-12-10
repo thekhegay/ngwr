@@ -67,6 +67,11 @@ export class WrDialogHarness extends ContentContainerComponentHarness {
     return title ? title.text() : null;
   }
 
+  /** The same as {@link getTitleText}, which this calls, under the name the other harnesses use. */
+  async getTitle(): Promise<string | null> {
+    return this.getTitleText();
+  }
+
   /** The `[wrDialogContent]` text, or `null` when the dialog projects no content region. */
   async getContentText(): Promise<string | null> {
     const content = await this.locatorForOptional('.wr-dialog__content')();
