@@ -393,6 +393,30 @@ export const cls = ['wr-load-state--error', 'wr-step--error', 'MyWrResultStatus'
       expect(read('/public/i18n/en.json')).toBe(json);
     });
 
+    it('lists a key past a nested template literal, and an escaped quoted read in an inline template', () => {
+      const catalog = [
+        'export const en = {',
+        '  fileUpload: {',
+        // eslint-disable-next-line no-template-curly-in-string -- the source under test IS a template literal
+        '    browse: `Choose ${String(`}`)}`,',
+        "    size: '{{value}}',",
+        '  },',
+        '};',
+        '',
+      ].join('\n');
+      const component = "@Component({ template: '<p>{{ \\'fileUpload.size\\' | wrT }}</p>' })\nexport class A {}\n";
+      const { logs } = run({ '/src/i18n/en.ts': catalog, '/src/app/a.ts': component });
+
+      expect(logs).toContain('  /src/i18n/en.ts:4');
+      expect(logs).toContain('  /src/app/a.ts:1');
+    });
+
+    it('leaves a fileUpload object in a comment', () => {
+      const { logs } = run({ '/src/app/a.ts': "// fileUpload: { size: 'old' }\nexport const a = 1;\n" });
+
+      expect(said(logs, 'nothing to do')).toBe(true);
+    });
+
     it('leaves a size that is not a file upload key', () => {
       const { logs } = run({
         '/src/app/a.ts': [

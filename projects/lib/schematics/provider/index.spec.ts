@@ -355,6 +355,29 @@ describe('ng g ngwr:provider i18n: the whole setup', () => {
     expect(logs.join('\n')).not.toContain('provideWrI18nStaticLoader({ en: {} })');
   });
 
+  it('sees the loader past a call in the same options object', async () => {
+    const config = APP_CONFIG.replace(
+      'provideRouter(routes)]',
+      'provideRouter(routes), provideWrI18n({ defaultLocale: getLocale(), loader })]'
+    );
+    const { logs } = await run(workspace({ ...app, '/src/app/app.config.ts': config }), { name: 'i18n' });
+
+    expect(logs).toContain('  provideWrI18nBaseCatalogs({ en: wrEn }),');
+    expect(logs.join('\n')).not.toContain('provideWrI18nStaticLoader({ en: {} })');
+  });
+
+  it('takes a call in a comment for no call', async () => {
+    const config = APP_CONFIG.replace(
+      'provideRouter(routes)]',
+      'provideRouter(routes), /* provideWrI18nBaseCatalogs({ en: wrEn }) */]'
+    );
+    const { tree } = await run(workspace({ ...app, '/src/app/app.config.ts': config }), { name: 'i18n' });
+
+    const patched = tree.readText('/src/app/app.config.ts');
+    expect(patched.match(/provideWrI18nBaseCatalogs\(/g)).toHaveLength(2);
+    expect(patched).toContain("import { wrEn } from 'ngwr/i18n/en';");
+  });
+
   it('prints all three calls and both imports when it cannot patch', async () => {
     const { logs } = await run(workspace({ '/src/main.ts': 'export {};\n' }), { name: 'i18n' });
 
