@@ -32,6 +32,19 @@ class Host {
   readonly clicked: string[] = [];
 }
 
+@Component({
+  imports: [WrBottomNav],
+  template: `
+    <wr-bottom-nav ariaLabel="Shop" [items]="items" [moreItems]="shop" />
+    <wr-bottom-nav ariaLabel="Admin" [items]="items" [moreItems]="admin" />
+  `,
+})
+class TwoBars {
+  readonly items = ITEMS;
+  readonly shop: readonly WrBottomNavItem[] = [{ title: 'Settings', href: '#shop-settings' }];
+  readonly admin: readonly WrBottomNavItem[] = [{ title: 'Settings', href: '#admin-settings' }];
+}
+
 describe('WrBottomNavHarness', () => {
   let fixture: ReturnType<typeof TestBed.createComponent<Host>>;
   let nav: WrBottomNavHarness;
@@ -115,6 +128,22 @@ describe('WrBottomNavHarness', () => {
     expect(await nav.hasMore()).toBe(false);
     expect(await nav.isMoreCurrent()).toBe(false);
     await expect(nav.openMore()).rejects.toThrow(/no More item/);
+  });
+
+  it('reads the rows of its own sheet while another bar has one open, within the ancestor it is given', async () => {
+    const two = TestBed.createComponent(TwoBars);
+    two.detectChanges();
+    const loader = TestbedHarnessEnvironment.loader(two);
+    const shop = await loader.getHarness(WrBottomNavHarness.with({ label: 'Shop' }));
+    const admin = await loader.getHarness(WrBottomNavHarness.with({ label: 'Admin' }));
+    await shop.openMore();
+    await admin.openMore();
+
+    const rows = await admin.getMoreItems({ title: 'Settings' });
+    expect(await Promise.all(rows.map(row => row.getHref()))).toEqual(['#admin-settings']);
+    expect(await shop.getMoreItems({ ancestor: '.missing' })).toEqual([]);
+    expect(await shop.getMoreItems({ ancestor: '.wr-bottom-nav__sheet-list' })).toHaveLength(1);
+    two.destroy();
   });
 
   it('matches a row of the sheet through the item harness from the document root', async () => {

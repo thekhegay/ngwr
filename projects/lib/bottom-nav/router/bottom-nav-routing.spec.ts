@@ -158,10 +158,17 @@ describe('WrBottomNavRouting', () => {
     await create('/');
 
     const event = new MouseEvent('click', { bubbles: true, cancelable: true, button: 0, metaKey: true });
-    // jsdom would try to follow the link: this spec only reads whether the adapter claimed the click.
-    item('Orders').addEventListener('click', e => e.preventDefault(), { once: true });
+    // Added after the bar's own listener, so it runs after it: it reads whether the adapter claimed the
+    // click, then claims it, since jsdom would try to follow the link.
     const claimed: boolean[] = [];
-    item('Orders').addEventListener('click', e => claimed.push(e.defaultPrevented), { capture: true, once: true });
+    item('Orders').addEventListener(
+      'click',
+      e => {
+        claimed.push(e.defaultPrevented);
+        e.preventDefault();
+      },
+      { once: true }
+    );
     item('Orders').dispatchEvent(event);
     await settle();
 

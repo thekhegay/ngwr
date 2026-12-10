@@ -34,6 +34,7 @@
         aria-haspopup="dialog"
         [class.wr-bottom-nav__item--current]="moreHoldsCurrent()"
         [attr.aria-expanded]="moreOpen()"
+        [attr.aria-controls]="moreOpen() ? sheetId : null"
         (click)="moreOpen.set(true)"
       >
         <span class="wr-bottom-nav__icon">
@@ -66,7 +67,7 @@
 @if (hasMore()) {
   <wr-drawer position="bottom" height="fit-content" maxHeight="85dvh" rounded safeArea [(open)]="moreOpen">
     <h2 wrDrawerTitle>{{ resolvedMoreLabel() }}</h2>
-    <div wrDrawerContent class="wr-bottom-nav__sheet">
+    <div wrDrawerContent class="wr-bottom-nav__sheet" [id]="sheetId">
       @if (sheet().length > 0) {
         <ul class="wr-bottom-nav__sheet-list">
           @for (node of sheet(); track $index) {

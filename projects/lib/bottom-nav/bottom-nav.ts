@@ -13,6 +13,7 @@ import {
   ViewEncapsulation,
   computed,
   contentChild,
+  effect,
   inject,
   input,
   model,
@@ -23,7 +24,7 @@ import { WrBadge } from 'ngwr/badge';
 import { WrDrawer, WrDrawerContent, WrDrawerTitle } from 'ngwr/drawer';
 import { useI18nText, wrReadI18nText } from 'ngwr/i18n';
 import { WrIcon } from 'ngwr/icon';
-import { wrCheckStyles } from 'ngwr/utils';
+import { wrCheckStyles, wrRandomId } from 'ngwr/utils';
 
 import { WR_BOTTOM_NAV_ROUTING } from './tokens';
 import type { WrBottomNavItem } from './types';
@@ -161,8 +162,20 @@ export class WrBottomNav {
 
   protected readonly moreHoldsCurrent = computed(() => this.moreCurrent() || this.sheet().some(node => node.current));
 
+  /** The sheet's id, which the More item publishes in `aria-controls` while the sheet is open. */
+  protected readonly sheetId = wrRandomId('wr-bottom-nav-sheet');
+
   constructor() {
     if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('bottom-nav');
+
+    // Removing the last More content destroys the drawer, and a destroyed drawer
+    // never writes `open` back: without this the next More content opens at once.
+    let had = false;
+    effect(() => {
+      const has = this.hasMore();
+      if (had && !has) this.moreOpen.set(false);
+      had = has;
+    });
   }
 
   protected activate(node: BottomNavNode, event: MouseEvent, fromSheet: boolean): void {
