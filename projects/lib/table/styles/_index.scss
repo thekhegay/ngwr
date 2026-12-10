@@ -812,21 +812,21 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
   // layers on. A pinned cell is opaque and repeats the layers itself.
   @each $tone, $tint in $row-tones {
     &__tr#{&}__tr--#{$tone},
-    &__tr--#{$tone} &__td--pin-left,
-    &__tr--#{$tone} &__td--pin-right {
+    &__tr--#{$tone} > &__td--pin-left,
+    &__tr--#{$tone} > &__td--pin-right {
       background-image: linear-gradient($tint, $tint);
     }
 
-    &__tr--#{$tone}#{&}__tr--selected &__td--pin-left,
-    &__tr--#{$tone}#{&}__tr--selected &__td--pin-right {
+    &__tr--#{$tone}#{&}__tr--selected > &__td--pin-left,
+    &__tr--#{$tone}#{&}__tr--selected > &__td--pin-right {
       background-image:
         linear-gradient($tint, $tint), linear-gradient(var(--wr-table-row-selected), var(--wr-table-row-selected));
     }
 
-    &__tr--#{$tone}#{&}__tr--link:hover &__td--pin-left,
-    &__tr--#{$tone}#{&}__tr--link:hover &__td--pin-right,
-    &__tr--#{$tone}#{&}__tr--clickable:hover &__td--pin-left,
-    &__tr--#{$tone}#{&}__tr--clickable:hover &__td--pin-right {
+    &__tr--#{$tone}#{&}__tr--link:hover > &__td--pin-left,
+    &__tr--#{$tone}#{&}__tr--link:hover > &__td--pin-right,
+    &__tr--#{$tone}#{&}__tr--clickable:hover > &__td--pin-left,
+    &__tr--#{$tone}#{&}__tr--clickable:hover > &__td--pin-right {
       background-image:
         linear-gradient($tint, $tint), linear-gradient(var(--wr-table-row-hover), var(--wr-table-row-hover));
     }
@@ -1412,8 +1412,8 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
   // The pair above loses to a toned row's cell rules, and the card already wears
   // the row's own layer.
   @each $tone, $tint in $row-tones {
-    .wr-table--responsive .wr-table__tr.wr-table__tr--#{$tone} .wr-table__td--pin-left,
-    .wr-table--responsive .wr-table__tr.wr-table__tr--#{$tone} .wr-table__td--pin-right {
+    .wr-table--responsive .wr-table__tr.wr-table__tr--#{$tone} > .wr-table__td--pin-left,
+    .wr-table--responsive .wr-table__tr.wr-table__tr--#{$tone} > .wr-table__td--pin-right {
       background-image: none;
     }
   }
