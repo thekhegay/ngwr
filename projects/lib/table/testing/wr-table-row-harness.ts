@@ -91,6 +91,18 @@ export class WrTableRowHarness extends ContentContainerComponentHarness {
     return (await this.host()).hasClass('wr-table__tr--selected');
   }
 
+  /**
+   * The row's tone, from the `wr-table__tr--<tone>` class `rowClass` gave it, or
+   * `null` for a row with none.
+   */
+  async getTone(): Promise<'danger' | 'warning' | 'success' | 'info' | null> {
+    const host = await this.host();
+    for (const tone of ['danger', 'warning', 'success', 'info'] as const) {
+      if (await host.hasClass(`wr-table__tr--${tone}`)) return tone;
+    }
+    return null;
+  }
+
   /** Whether the row offers a selection checkbox at all. */
   async isSelectable(): Promise<boolean> {
     return (await this.selectBox()) !== null;

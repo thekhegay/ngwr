@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Table"
-  updated="17.0.0"
+  updated="17.2.0"
   description="Rows of data with sorting, filtering, paging and custom cells."
   [keywords]="['table', 'wr-table', 'wrSortRows', 'wrReadField', 'sort']"
   [labels]="['Component', 'Directive']"
@@ -238,6 +238,33 @@
         cell with a tooltip keeps the pointer for its tooltip, so a middle click there does not open the row, and with
         every column pinned the link covers the first cell only.
       </li>
+    </ul>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Row tones"
+    description="Return `wr-table__tr--danger`, `--warning`, `--success` or `--info` from `rowClass` and the row is tinted, pinned cells included."
+  >
+    <ngwr-doc-snippet [files]="toneFiles">
+      <div style="width: 34rem; max-width: 100%">
+        <wr-table
+          rowSelection="multiple"
+          rowKey="id"
+          [(selection)]="toneSelected"
+          [columns]="toneColumns"
+          [items]="toneRows"
+          [rowClass]="rowTone"
+        />
+      </div>
+    </ngwr-doc-snippet>
+    <ul>
+      <li>
+        Each tint is a hook, <code>--wr-table-row-danger</code> and its three siblings, defaulting to the
+        <code>-soft</code> role. Text keeps its colour.
+      </li>
+      <li>The tint lies over the row, so the hover fill and the selection show through it. Keep it translucent.</li>
+      <li>Colour is not the only cue a reader gets: keep the status in a cell, as here.</li>
+      <li>Other classes can ride along: <code>'overdue wr-table__tr--danger'</code>.</li>
     </ul>
   </ngwr-doc-section>
 

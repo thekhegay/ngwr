@@ -974,3 +974,29 @@ describe('WrTableHarness grouped headers', () => {
     fixture.destroy();
   });
 });
+
+@Component({
+  imports: [WrTable],
+  template: `<wr-table rowKey="id" [columns]="columns" [items]="items" [rowClass]="tone" />`,
+})
+class ToneHost {
+  readonly columns = COLUMNS;
+  readonly items = ROWS;
+  readonly tone = (row: Record<string, unknown>): string | null =>
+    row['id'] === 1 ? 'overdue wr-table__tr--danger' : row['id'] === 2 ? 'overdue' : null;
+}
+
+describe('WrTableHarness — row tones', () => {
+  it('reads the tone class of a row, and null for a row with none', async () => {
+    TestBed.resetTestingModule();
+    const fixture = TestBed.createComponent(ToneHost);
+    fixture.detectChanges();
+    const table = await TestbedHarnessEnvironment.loader(fixture).getHarness(WrTableHarness);
+    const [ada, linus, grace] = await table.getRows();
+
+    expect(await ada.getTone()).toBe('danger');
+    expect(await linus.getTone()).toBeNull();
+    expect(await grace.getTone()).toBeNull();
+    fixture.destroy();
+  });
+});

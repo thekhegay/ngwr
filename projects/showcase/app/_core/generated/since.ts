@@ -190,7 +190,7 @@ export const UPDATED = {
   "reference/components/splitter": "17.0.0",
   "reference/components/stepper": "16.9.0",
   "reference/components/switch": "15.0.0",
-  "reference/components/table": "17.0.0",
+  "reference/components/table": "17.2.0",
   "reference/components/tabs": "17.0.0",
   "reference/components/textarea": "16.3.0",
   "reference/components/timeline": "15.0.0",

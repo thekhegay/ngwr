@@ -1908,6 +1908,11 @@ export class MyWidgetHarness extends ComponentHarness {
       type: 'Promise<…>',
     },
     {
+      name: 'Row: getTone()',
+      description: 'The tone class `rowClass` gave the row. Since v17.2.',
+      type: "Promise<'danger' | 'warning' | 'success' | 'info' | null>",
+    },
+    {
       name: 'Row: getLevel() / getPosInSet() / getSetSize() / getRowIndex()',
       description: 'Tree position, per sibling group.',
       type: 'Promise<number | null>',
