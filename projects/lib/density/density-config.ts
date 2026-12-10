@@ -15,6 +15,9 @@ export const DEFAULT_WR_DENSITY_CONFIG: WrDensityConfig = {
   attribute: 'data-wr-density',
 };
 
+/** What `defaultDensity: 'auto'` asks, in the service and in the pre-paint script alike. */
+export const AUTO_DENSITY_QUERY = '(pointer: coarse)';
+
 export const WR_DENSITY_CONFIG = new InjectionToken<WrDensityConfig>('WR_DENSITY_CONFIG', {
   factory: (): WrDensityConfig => DEFAULT_WR_DENSITY_CONFIG,
 });

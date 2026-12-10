@@ -225,7 +225,8 @@ interface SidebarNode {
  * The current page is painted through four hooks, `--wr-sidebar-row-active-bg`,
  * `-color`, `-icon` and `-indicator` (the bar on the guide and the dot on a
  * collapsed group), primary by default. `activeTone="neutral"` sets all four to
- * the neutral roles.
+ * the neutral roles. `--wr-sidebar-row-active-bar-width` (`0`) draws that bar
+ * at the start edge of a level-1 row too, for a flat menu.
  *
  * Two slots take any content: `[wrSidebarHeader]` above the rows (a workspace
  * switcher, a search field) and `[wrSidebarFooter]` below them (the signed-in

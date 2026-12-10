@@ -126,6 +126,13 @@ export default class SidebarPage {
     },
   ];
 
+  /** A flat menu: no nested list, so no guide for the bar to sit on. */
+  protected readonly barEntries: readonly WrSidebarEntry[] = [
+    { title: 'Sidebar', icon: 'layers', url: ['/reference/components', 'sidebar'] },
+    { title: 'Tabs', icon: 'book', url: ['/reference/components', 'tabs'] },
+    { title: 'Breadcrumbs', icon: 'archive', url: ['/reference/components', 'breadcrumbs'] },
+  ];
+
   protected readonly actionFiles: readonly DocCodeFile[] = [
     { label: 'HTML', language: 'angular-html', code: `<wr-sidebar [entries]="entries" />` },
     {
@@ -152,6 +159,9 @@ export default class SidebarPage {
   --wr-sidebar-row-active-color: var(--wr-color-success-ink); // text
   --wr-sidebar-row-active-icon: var(--wr-color-success); // icon
   --wr-sidebar-row-active-indicator: var(--wr-color-success); // nested bar, group dot
+}`,
+    barHook: `.wr-sidebar {
+  --wr-sidebar-row-active-bar-width: 3px;
 }`,
     template: `<wr-sidebar [entries]="entries" />`,
     rows: `protected readonly entries: WrSidebarEntry[] = [

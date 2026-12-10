@@ -100,6 +100,22 @@
     </ngwr-doc-snippet>
   </ngwr-doc-section>
 
+  <ngwr-doc-section
+    title="Bar on a flat menu"
+    description="`--wr-sidebar-row-active-bar-width` draws the nested bar at the start edge of a level-1 row. It is `0` by default."
+  >
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.template },
+        { label: 'SCSS', language: 'scss', code: snippets.barHook },
+      ]"
+    >
+      <div class="demo-sidebar">
+        <wr-sidebar ariaLabel="Active bar demo" style="--wr-sidebar-row-active-bar-width: 3px" [entries]="barEntries" />
+      </div>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
   <ngwr-doc-section title="API">
     <ngwr-doc-api [rows]="api" />
   </ngwr-doc-section>

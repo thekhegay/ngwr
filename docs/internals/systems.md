@@ -133,7 +133,10 @@ one component folder. Reach for them instead of hand-rolling:
 - **Density** (`ngwr/density`) — `provideWr(withDensity())`, the `[wrDensity]`
   directive, `WrDensity` service; values sm / md / lg / touch
   drive the `--wr-density-*` multipliers. The feature also creates `WrDensity`
-  at boot, which is what writes `[data-wr-density]` on `<html>`.
+  at boot, which is what writes `[data-wr-density]` on `<html>`. `defaultDensity:
+'auto'` is `touch` under `(pointer: coarse)` and `md` otherwise, resolved once
+  at boot (nothing in the service listens to a media query) and `md` on a server;
+  `wrDensityPrePaintScript({ defaultDensity: 'auto' })` asks the same query.
 - **Breakpoints** (SCSS) — the mixin API via `@use 'ngwr/breakpoints'`
   (`media-up` / `media-down`). v15 removed the TypeScript service with
   `ngwr/media`: nothing in the library read it, and an app wanting a breakpoint
