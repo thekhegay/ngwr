@@ -180,6 +180,12 @@ export default class SidebarPage {
   { title: 'Home', url: ['/'], activeOptions: { exact: true } },
   { title: 'Orders', url: ['/orders'] }, // stays active on /orders/42
 ];`,
+    query: `protected readonly entries: WrSidebarEntry[] = [
+  // on /orders?shift=2 a click goes to /reports?shift=2
+  { title: 'Reports', url: ['/reports'], queryParamsHandling: 'preserve' },
+  // on /orders?shift=2 a click goes to /archive?shift=2&view=wide
+  { title: 'Archive', url: ['/archive'], queryParams: { view: 'wide' }, queryParamsHandling: 'merge' },
+];`,
   };
 
   protected readonly api: readonly DocApiRow[] = [
@@ -245,13 +251,15 @@ export default class SidebarPage {
     },
     {
       name: 'WrSidebarItem',
-      description: '`WrSidebarRow` plus `{ url, disabled?, activeOptions? }`: a page.',
+      description:
+        '`WrSidebarRow` plus `{ url, queryParams?, queryParamsHandling?, fragment?, disabled?, activeOptions? }`: a page.',
       type: 'interface',
       default: '—',
     },
     {
       name: 'WrSidebarGroup',
-      description: '`WrSidebarRow` plus `{ children, url?, defaultOpen? }`: a group, and a page too with `url`.',
+      description:
+        '`WrSidebarRow` plus `{ children, url?, queryParams?, queryParamsHandling?, fragment?, defaultOpen? }`: a group, and a page too with `url`.',
       type: 'interface',
       default: '—',
     },

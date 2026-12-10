@@ -890,6 +890,139 @@ describe('WrSidebar', () => {
       expect(isOpen('Controls')).toBe(true);
     });
   });
+
+  describe('query params and fragment', () => {
+    const LINKS: readonly WrSidebarEntry[] = [
+      { title: 'Home', url: ['/'], activeOptions: { exact: true }, queryParamsHandling: 'preserve' },
+      { title: 'Tab', url: ['/tab'], queryParamsHandling: 'preserve' },
+      { title: 'Merged', url: ['/table'], queryParams: { view: 'wide' }, queryParamsHandling: 'merge' },
+      { title: 'Own', url: ['/editor'], queryParams: { mode: 'edit' }, fragment: 'top' },
+      {
+        title: 'Data',
+        url: ['/tabs'],
+        queryParamsHandling: 'preserve',
+        children: [{ title: 'Second', url: ['/tabs/second'], queryParamsHandling: 'preserve' }],
+      },
+    ];
+
+    beforeEach(async () => show(LINKS));
+
+    const click = async (title: string): Promise<void> => {
+      rowFor(title).click();
+      await settle();
+    };
+
+    it('keeps the current query on click with preserve', async () => {
+      await navigate('/input?shift=2&date=1');
+      await click('Tab');
+
+      expect(router.url).toBe('/tab?shift=2&date=1');
+    });
+
+    it('adds its own query to the current one with merge', async () => {
+      await navigate('/input?shift=2');
+      await click('Merged');
+
+      expect(router.url).toBe('/table?shift=2&view=wide');
+    });
+
+    it('sets its own query and fragment, and the href shows them', async () => {
+      await navigate('/input?shift=2');
+
+      expect(rowFor('Own').getAttribute('href')).toBe('/editor?mode=edit#top');
+      await click('Own');
+
+      expect(router.url).toBe('/editor?mode=edit#top');
+    });
+
+    it('gives a group with a url the same fields', async () => {
+      await navigate('/input?shift=2');
+      await click('Data');
+
+      expect(router.url).toBe('/tabs?shift=2');
+    });
+
+    it('drops the query on click without the fields, as before', async () => {
+      await show([{ title: 'Tab', url: ['/tab'] }]);
+      await navigate('/input?shift=2');
+      await click('Tab');
+
+      expect(router.url).toBe('/tab');
+    });
+
+    it('keeps a row current with and without a query in the URL', async () => {
+      await navigate('/tab');
+      expect(isCurrent('Tab')).toBe(true);
+
+      await navigate('/tab?shift=2&date=1');
+      expect(isCurrent('Tab')).toBe(true);
+      expect(rowFor('Tab').classList).toContain('wr-sidebar__row--active');
+      expect(isCurrent('Merged')).toBe(false);
+    });
+
+    it('keeps an exact row current under a query', async () => {
+      await show([{ title: 'Home', url: ['/'], activeOptions: { exact: true } }]);
+      await navigate('/?shift=2');
+
+      expect(isCurrent('Home')).toBe(true);
+    });
+
+    it('keeps a group link current under a query, and its child apart', async () => {
+      await navigate('/tabs?shift=2');
+      expect(isCurrent('Data')).toBe(true);
+      expect(isCurrent('Second')).toBe(false);
+
+      await navigate('/tabs/second?shift=2');
+      expect(isCurrent('Data')).toBe(false);
+      expect(isCurrent('Second')).toBe(true);
+    });
+
+    it('lets activeOptions opt in to matching the query', async () => {
+      await show([
+        { title: 'Tab', url: ['/tab'], queryParams: { shift: '2' }, activeOptions: { queryParams: 'subset' } },
+      ]);
+
+      await navigate('/tab?shift=2');
+      expect(isCurrent('Tab')).toBe(true);
+
+      await navigate('/tab?shift=3');
+      expect(isCurrent('Tab')).toBe(false);
+    });
+
+    it('opens the group above the current page when the URL has a query', async () => {
+      await show(NESTED);
+      await navigate('/input?shift=2');
+
+      expect(isOpen('Components')).toBe(true);
+      expect(isOpen('Form')).toBe(true);
+    });
+
+    it('does not re-open a group closed by hand when only the query changes', async () => {
+      await show(NESTED);
+      await navigate('/input?shift=2');
+      toggleFor('Form').click();
+      fixture.detectChanges();
+      expect(isOpen('Form')).toBe(false);
+
+      await navigate('/input?shift=3');
+
+      expect(isOpen('Form')).toBe(false);
+    });
+
+    it('collapses by path under autoCollapse, with a query on both pages', async () => {
+      fixture.componentInstance.autoCollapse.set(true);
+      await show([
+        { title: 'Data', children: [{ title: 'Table', url: ['/table'] }] },
+        { title: 'Controls', children: [{ title: 'Input', url: ['/input'] }] },
+      ]);
+      await navigate('/table?shift=2');
+      expect(isOpen('Data')).toBe(true);
+
+      await navigate('/input?shift=2');
+      expect(isOpen('Controls')).toBe(true);
+      expect(isOpen('Data')).toBe(false);
+    });
+  });
 });
 
 describe('WrSidebar under a localized catalog', () => {

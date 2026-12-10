@@ -28,6 +28,9 @@
             <a
               [class]="node.rowClass"
               [routerLink]="node.url"
+              [queryParams]="node.queryParams"
+              [queryParamsHandling]="node.queryParamsHandling"
+              [fragment]="node.fragment"
               [attr.aria-current]="node.active ? 'page' : null"
               [attr.aria-describedby]="node.subtitleId"
             >
@@ -67,6 +70,9 @@
         <a
           [class]="node.rowClass"
           [routerLink]="node.url"
+          [queryParams]="node.queryParams"
+          [queryParamsHandling]="node.queryParamsHandling"
+          [fragment]="node.fragment"
           [attr.aria-current]="node.active ? 'page' : null"
           [attr.aria-describedby]="node.subtitleId"
         >
