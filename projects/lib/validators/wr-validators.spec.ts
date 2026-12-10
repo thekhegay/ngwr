@@ -401,6 +401,19 @@ describe('WrValidators.minDate / maxDate', () => {
     expect(wholeDay(control('2027-01-01'))).toEqual(refused);
   });
 
+  it("ends the whole day at the next midnight when DST skips the bound day's own", () => {
+    const zone = process.env['TZ'];
+    process.env['TZ'] = 'America/Santiago';
+    try {
+      const wholeDay = WrValidators.maxDate('2026-09-06', { endOfDay: true });
+      expect(wholeDay(control(new Date(new Date(2026, 8, 7).getTime() - 1)))).toBeNull();
+      expect(wholeDay(control(new Date(2026, 8, 7, 0, 30)))).toEqual({ maxDate: { max: '2026-09-06' } });
+    } finally {
+      if (zone === undefined) delete process.env['TZ'];
+      else process.env['TZ'] = zone;
+    }
+  });
+
   it('keeps a max with a time exact under endOfDay', () => {
     const late = { maxDate: { max: '2026-12-31T10:00' } };
     expect(WrValidators.maxDate('2026-12-31T10:00', { endOfDay: true })(control('2026-12-31T14:30'))).toEqual(late);
