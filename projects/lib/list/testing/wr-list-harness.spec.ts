@@ -168,7 +168,7 @@ describe('WrListHarness', () => {
 @Component({
   imports: [FormField, WrFormField, WrList, WrListItem],
   template: `
-    <wr-form-field label="Folder">
+    <wr-form-field label="Folder" required>
       <wr-list selection="single" [formField]="mail.folder">
         <wr-list-item value="inbox">Inbox</wr-list-item>
         <wr-list-item value="sent">Sent</wr-list-item>
@@ -197,8 +197,8 @@ describe('WrListHarness inside a form field', () => {
 
   afterEach(() => fixture.destroy());
 
-  it('takes its name from the field label', async () => {
-    expect(await (await loader.getHarness(WrListHarness)).getLabel()).toBe('Folder');
+  it('takes its name from the field label, without the required star', async () => {
+    expect(await (await loader.getHarness(WrListHarness.with({ label: 'Folder' }))).getLabel()).toBe('Folder');
   });
 
   it('is invalid once the field is touched, and valid once a row is picked', async () => {
