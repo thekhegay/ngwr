@@ -497,9 +497,10 @@ export class WrSidebar {
       const url = this.currentUrl();
       const keys = this.groupsAbove(url, this.entries());
       // The path, not the URL: a query that changes on the same page must not
-      // re-open a group the user closed by hand. The groups too: new entries
-      // that move the page under another group still open that one.
-      const latch = [pathOf(url), ...keys].join('\n');
+      // re-open a group the user closed by hand. The groups too, in any order:
+      // new entries that move the page under another group still open that one,
+      // and entries that only change order do not re-open one.
+      const latch = [pathOf(url), ...[...keys].sort()].join('\n');
       if (latch === this.lastAuto) return;
       const collapse = this.autoCollapse();
       untracked(() => {
