@@ -93,8 +93,9 @@
     --wr-editor-bg: transparent;
     --wr-editor-border: transparent;
     --wr-editor-min-height: 0;
-    --wr-editor-padding-y: 0;
-    --wr-editor-padding-x: 0;
+    // Lengths, not a bare 0: the padding multiplies them in calc(), where 0 stays a number.
+    --wr-editor-padding-y: 0px;
+    --wr-editor-padding-x: 0px;
   }
 
   &--focused {
