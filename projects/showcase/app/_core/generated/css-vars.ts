@@ -1477,8 +1477,8 @@ export const CSS_VARS = {
   "reference/components/editor": {
     subpath: "ngwr/editor",
     vars: [
-      { name: "--wr-editor-bg", default: "var(--wr-color-surface)", scope: ".wr-editor", overrides: 1 },
-      { name: "--wr-editor-border", default: "var(--wr-border-base)", scope: ".wr-editor", overrides: 1 },
+      { name: "--wr-editor-bg", default: "var(--wr-color-surface)", scope: ".wr-editor", overrides: 3 },
+      { name: "--wr-editor-border", default: "var(--wr-border-base)", scope: ".wr-editor", overrides: 2 },
       { name: "--wr-editor-color", default: "var(--wr-color-on-surface)", scope: ".wr-editor", overrides: 1 },
       { name: "--wr-editor-content-blockquote-border", default: "var(--wr-border-base)", scope: ".wr-editor" },
       { name: "--wr-editor-content-blockquote-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-editor" },
@@ -1516,9 +1516,9 @@ export const CSS_VARS = {
       { name: "--wr-editor-link-label-font-size", default: "var(--wr-text-sm)", scope: ".wr-editor-link" },
       { name: "--wr-editor-link-label-font-weight", default: "var(--wr-font-weight-medium)", scope: ".wr-editor-link" },
       { name: "--wr-editor-max-height", default: "none", scope: ".wr-editor" },
-      { name: "--wr-editor-min-height", default: "8rem", scope: ".wr-editor" },
-      { name: "--wr-editor-padding-x", default: "var(--wr-control-padding-x-md)", scope: ".wr-editor" },
-      { name: "--wr-editor-padding-y", default: "var(--wr-space-sm)", scope: ".wr-editor" },
+      { name: "--wr-editor-min-height", default: "8rem", scope: ".wr-editor", overrides: 1 },
+      { name: "--wr-editor-padding-x", default: "var(--wr-control-padding-x-md)", scope: ".wr-editor", overrides: 1 },
+      { name: "--wr-editor-padding-y", default: "var(--wr-space-sm)", scope: ".wr-editor", overrides: 1 },
       { name: "--wr-editor-placeholder", default: "var(--wr-color-placeholder)", scope: ".wr-editor" },
       { name: "--wr-editor-radius", default: "var(--wr-control-radius-md)", scope: ".wr-editor" },
       { name: "--wr-editor-ring", default: "transparent", scope: ".wr-editor", overrides: 1 },
