@@ -13,6 +13,7 @@ import { WaitingDialogComponent } from './waiting-dialog';
 import {
   DocApiComponent,
   type DocApiRow,
+  type DocCodeFile,
   DocCodeComponent,
   DocOverviewComponent,
   DocPageComponent,
@@ -167,33 +168,6 @@ provideWr(withDialog({ tabTitle: true }));
 provideWr(withDialog({ tabTitle: true }), withMeta({ titleSeparator: ' · ' }));`,
     toastsBelow: `this.dialog.open(EditComponent, { toasts: 'below' });
 this.dialog.confirm({ title: 'Discard changes?', toasts: 'below' });`,
-    unsaved: `import { type WrUnsavedChanges, wrUnsavedChangesGuard, wrWarnBeforeUnload } from 'ngwr/dialog/router';
-
-// The route.
-{
-  path: 'orders/:id',
-  component: OrderEditor,
-  canDeactivate: [
-    wrUnsavedChangesGuard({
-      title: 'Leave without saving?',
-      message: 'The change you made on this page will be lost.',
-      confirmLabel: 'Leave',
-      cancelLabel: 'Stay',
-    }),
-  ],
-}
-
-// The page.
-@Component({...})
-export class OrderEditor implements WrUnsavedChanges {
-  protected readonly order = form(signal<Order>(EMPTY_ORDER));
-  readonly wrHasUnsavedChanges = computed(() => this.order().dirty());
-
-  constructor() {
-    // Optional: closing or reloading the tab asks too.
-    wrWarnBeforeUnload(this.wrHasUnsavedChanges);
-  }
-}`,
     unsavedTranslated: `canDeactivate: [
   wrUnsavedChangesGuard(() => {
     const t = inject(Translations);
@@ -232,6 +206,56 @@ const result = await ref.awaitClose(); // 'uploaded', or undefined when dismisse
       description: 'App-wide defaults, as a feature of `provideWr()`. Takes `tabTitle`, `autoFocus` and `size`.',
       type: '(WrDialogDefaults) => WrFeature',
       default: '-',
+    },
+  ];
+
+  protected readonly unsavedFiles: readonly DocCodeFile[] = [
+    {
+      label: 'HTML',
+      language: 'angular-html',
+      code: `<wr-btn color="primary" (click)="edited.set(true)">Make a change</wr-btn>
+<wr-btn (click)="edited.set(false)">Save</wr-btn>
+<span>Unsaved changes: {{ edited() ? 'yes' : 'no' }}</span>`,
+    },
+    {
+      label: 'TS',
+      language: 'angular-ts',
+      code: `import { Component, signal } from '@angular/core';
+import type { Routes } from '@angular/router';
+
+import { WrButton } from 'ngwr/button';
+import { type WrUnsavedChanges, wrUnsavedChangesGuard, wrWarnBeforeUnload } from 'ngwr/dialog/router';
+
+@Component({
+  selector: 'app-editor',
+  templateUrl: './editor.html',
+  imports: [WrButton],
+})
+export class Editor implements WrUnsavedChanges {
+  protected readonly edited = signal(false);
+  // With a form: computed(() => this.order().dirty())
+  readonly wrHasUnsavedChanges = this.edited.asReadonly();
+
+  constructor() {
+    // Optional: closing or reloading the tab asks too.
+    wrWarnBeforeUnload(this.wrHasUnsavedChanges);
+  }
+}
+
+export const routes: Routes = [
+  {
+    path: 'edit',
+    component: Editor,
+    canDeactivate: [
+      wrUnsavedChangesGuard({
+        title: 'Leave without saving?',
+        message: 'The change you made on this page will be lost.',
+        confirmLabel: 'Leave',
+        cancelLabel: 'Stay',
+      }),
+    ],
+  },
+];`,
     },
   ];
 

@@ -5,6 +5,7 @@
  * found in the LICENSE file at https://github.com/thekhegay/ngwr/blob/main/LICENSE
  */
 
+import { Location } from '@angular/common';
 import { Component, PLATFORM_ID, computed, inject, provideZonelessChangeDetection, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router, type Routes, provideRouter } from '@angular/router';
@@ -140,6 +141,27 @@ describe('wrUnsavedChangesGuard', () => {
     expect(await first).toBe(false);
     expect(await second).toBe(true);
     expect(router.url).toBe('/list');
+  });
+
+  it('keeps the question open on Back, and its answer decides the Back', async () => {
+    const { harness, router } = await setup();
+    await harness.navigateByUrl('/other');
+    const editor = await harness.navigateByUrl('/edit', Editor);
+    editor.draft.set('typed');
+    // What bootstrapping does in an app: the router follows Back.
+    router.setUpLocationChangeListener();
+
+    void router.navigateByUrl('/list');
+    await settle();
+    const asked = dialogs()[0];
+    TestBed.inject(Location).back();
+    await settle();
+
+    // The same question, never closed and asked again.
+    expect([...dialogs()]).toEqual([asked]);
+    answer('confirm');
+    await settle();
+    expect(router.url).toBe('/other');
   });
 
   it('asks again on the next leave after a stay', async () => {
