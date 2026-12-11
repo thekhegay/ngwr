@@ -48,6 +48,16 @@ export interface WrToastOptions {
    * `position` is ignored: the outlet's own input places the stack.
    */
   readonly outlet?: string;
+  /**
+   * Names what the toast is about, so a repeat does not stack. While a toast
+   * with the same `key` is in the same stack (the global one, or the same
+   * `outlet`), `show()` adds nothing: it replaces the options of that toast as
+   * `update()` would, starts its countdown again and returns its handle. What
+   * the repeat leaves out goes back to its default. The key is free again once
+   * the toast is gone. With `duration: 0` the toast stays until the user closes
+   * it, so nothing repeats before that.
+   */
+  readonly key?: string;
   /** Override the progress bar visibility for this toast only. */
   readonly showProgress?: boolean;
   /** Override the copy button visibility for this toast only. */
@@ -65,9 +75,9 @@ export interface WrToastOptions {
 
 /**
  * What {@link WrToastRef.update} can change on a live toast: everything but the
- * stack it sits in.
+ * stack it sits in and its `key`.
  */
-export type WrToastUpdate = Partial<Omit<WrToastOptions, 'outlet' | 'position'>>;
+export type WrToastUpdate = Partial<Omit<WrToastOptions, 'key' | 'outlet' | 'position'>>;
 
 /** The three messages of {@link WrToast.promise}. */
 export interface WrToastPromiseMessages<T> {
