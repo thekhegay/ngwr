@@ -41,7 +41,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
-      contents: read
+      contents: write # uploads the snapshot to the release
     environment:
       name: production
       url: https://ngwr.dev/${{ inputs.path }}/
@@ -135,3 +135,22 @@ jobs:
           REMOTE_HOST: ${{ secrets.SSH_REMOTE_HOST }}
           REMOTE_USER: ${{ secrets.SSH_REMOTE_USER }}
           TARGET: '/var/www/ngwr-showcase/${{ inputs.path }}/'
+
+      # The next production deploy picks the tarball up and serves it from Cloudflare Pages.
+      - name: Attach the snapshot to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ARCHIVED_TAG: ${{ inputs.tag }}
+          ARCHIVED_PATH: ${{ inputs.path }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$ARCHIVED_PATH" =~ ^v[0-9]+$ ]]; then
+            echo "::error::$ARCHIVED_PATH is not vN, and the deploy reads only docs-vN.tar.gz."
+            exit 1
+          fi
+          tarball="$RUNNER_TEMP/docs-$ARCHIVED_PATH.tar.gz"
+          mkdir "$RUNNER_TEMP/snapshot"
+          mv dist/showcase "$RUNNER_TEMP/snapshot/$ARCHIVED_PATH"
+          tar -czf "$tarball" -C "$RUNNER_TEMP/snapshot" "$ARCHIVED_PATH"
+          gh release upload "$ARCHIVED_TAG" "$tarball" --clobber

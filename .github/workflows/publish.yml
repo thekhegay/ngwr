@@ -193,7 +193,7 @@ jobs:
     needs: find-superseded-major
     if: needs.find-superseded-major.outputs.tag != ''
     permissions:
-      contents: read
+      contents: write # the archive is uploaded to the superseded release
     uses: $/.github/workflows/archive-docs.yml
     with:
       tag: ${{ needs.find-superseded-major.outputs.tag }}
