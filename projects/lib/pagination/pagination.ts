@@ -6,7 +6,7 @@
  */
 
 import { coerceBooleanProperty } from '@angular/cdk/coercion';
-import { Component, LOCALE_ID, ViewEncapsulation, computed, effect, inject, input, model } from '@angular/core';
+import { Component, LOCALE_ID, ViewEncapsulation, computed, effect, inject, input, model, output } from '@angular/core';
 
 import { WrButton } from 'ngwr/button';
 import { useI18nFormatter, useI18nText } from 'ngwr/i18n';
@@ -58,6 +58,28 @@ export class WrPagination {
 
   /** Items per page. Two-way bindable. */
   readonly pageSize = model<number>(10);
+
+  /**
+   * Leave `page` and `pageSize` to the app. A user action emits `pageRequest`
+   * or `pageSizeRequest` with the value asked for and writes nothing: the pager
+   * keeps showing the bound values until the app binds new ones. For direct
+   * bindings to server state.
+   *
+   * @default false
+   */
+  readonly controlled = input(false, { transform: coerceBooleanProperty });
+
+  /**
+   * The page the user asked for. Emitted only while `controlled`, in place of
+   * the write to `page`.
+   */
+  readonly pageRequest = output<number>();
+
+  /**
+   * The page size the user asked for. Emitted only while `controlled`, in place
+   * of the write to `pageSize`.
+   */
+  readonly pageSizeRequest = output<number>();
 
   /** Total item count across all pages. */
   readonly total = input(0, { transform: wrNumAttr(0) });
@@ -290,7 +312,8 @@ export class WrPagination {
   protected goTo(page: number | typeof ELLIPSIS): void {
     if (typeof page !== 'number') return;
     if (this.disabled() || page < 1 || page > this.totalPages() || page === this.page()) return;
-    this.page.set(page);
+    if (this.controlled()) this.pageRequest.emit(page);
+    else this.page.set(page);
   }
 
   protected commitJump(field: HTMLInputElement): void {
@@ -380,6 +403,7 @@ export class WrPagination {
     // longer exists and is corrected only when the answer lands. That is an
     // accepted cost of refusing to write back from transient state, not
     // something the guard covers.
-    this.pageSize.set(next);
+    if (this.controlled()) this.pageSizeRequest.emit(next);
+    else this.pageSize.set(next);
   }
 }
