@@ -7,7 +7,16 @@
 
 import { type ConfigurableFocusTrap, FocusMonitor } from '@angular/cdk/a11y';
 import type { OverlayRef } from '@angular/cdk/overlay';
-import { type ComponentRef, type EffectRef, type Injector, type Signal, effect, untracked } from '@angular/core';
+import {
+  type ComponentRef,
+  type EffectRef,
+  type Injector,
+  type Signal,
+  computed,
+  effect,
+  signal,
+  untracked,
+} from '@angular/core';
 
 import { ReplaySubject } from 'rxjs';
 
@@ -62,7 +71,18 @@ export class WrDialogRef<C, R = unknown> {
   /** @internal */
   previouslyFocused: HTMLElement | null = null;
 
+  /** @internal The built-in dismiss button, which `keepOpenWhile()` disables. */
+  closeButton: HTMLButtonElement | null = null;
+
   private readonly watchers: EffectRef[] = [];
+
+  private readonly holds = signal<readonly Signal<boolean>[]>([]);
+
+  /**
+   * @internal Whether a `keepOpenWhile()` source reads `true`. The one state
+   * every dismissal reads: `dismiss()`, the dismiss button and `[wrDialogClose]`.
+   */
+  readonly held = computed(() => this.holds().some(source => source()));
 
   private readonly focusMonitor: FocusMonitor | null;
 
@@ -94,6 +114,7 @@ export class WrDialogRef<C, R = unknown> {
     if (this.isClosed) return;
     this.isClosed = true;
     for (const watcher of this.watchers.splice(0)) watcher.destroy();
+    this.holds.set([]);
     this.closed.next(result);
     this.closed.complete();
     // Content that closes itself while constructing gets here with
@@ -105,6 +126,14 @@ export class WrDialogRef<C, R = unknown> {
       return;
     }
     this.teardown();
+  }
+
+  /**
+   * @internal What the user's own dismissals call: Escape, the backdrop, the
+   * dismiss button and `[wrDialogClose]`. Does nothing while the dialog is held.
+   */
+  dismiss(result?: R): void {
+    if (!untracked(this.held)) this.close(result);
   }
 
   private teardown(): void {
@@ -149,6 +178,57 @@ export class WrDialogRef<C, R = unknown> {
       effect(
         () => {
           if (source()) untracked(() => this.close(result));
+        },
+        { injector: this.injector }
+      )
+    );
+  }
+
+  /**
+   * Keep the dialog open while `source` reads `true`: Escape, a backdrop click,
+   * the dismiss button and every `[wrDialogClose]` inside do nothing, so an
+   * answer that arrives late still has a dialog to show its error in. The
+   * dismiss button stays in place and is `disabled` meanwhile, and a
+   * `[wrDialogClose]` host is marked `aria-disabled`. All of them work again
+   * once `source` reads `false`.
+   *
+   * Your own `close()` and `closeWhen()` still close a held dialog, and so does
+   * a navigation under `closeOnNavigation`, which is unchanged. Each call adds
+   * a source, and the dialog is held while any of them is `true`. Like
+   * `closeWhen()`, it needs no injection context, and a closed dialog ignores
+   * the call.
+   *
+   * @example
+   * ```ts
+   * export class EditDirectoryDialog {
+   *   private readonly ref = inject(WrDialogRef);
+   *   protected readonly saving = signal(false);
+   *
+   *   constructor() {
+   *     this.ref.keepOpenWhile(this.saving);
+   *   }
+   * }
+   * ```
+   */
+  keepOpenWhile(source: Signal<boolean>): void {
+    if (this.isClosed) return;
+    if (!this.injector) {
+      throw new Error('WrDialogRef: keepOpenWhile() needs a ref opened by WrDialog, which carries the injector');
+    }
+    const first = untracked(this.holds).length === 0;
+    this.holds.update(sources => [...sources, source]);
+    if (!first) return;
+    // One watcher for the button, however many sources: it has no template to
+    // bind `disabled` in. Null on the server and under `closable: false`.
+    this.watchers.push(
+      effect(
+        () => {
+          const held = this.held();
+          const button = this.closeButton;
+          if (!button) return;
+          // A button disabled while focused drops focus on `<body>`.
+          if (held && button.ownerDocument.activeElement === button) button.parentElement?.focus();
+          button.disabled = held;
         },
         { injector: this.injector }
       )
