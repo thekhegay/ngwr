@@ -4,7 +4,7 @@ import { TestBed } from '@angular/core/testing';
 
 import { wrEn } from 'ngwr/i18n/en';
 import { wrRu } from 'ngwr/i18n/ru';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { wrHttpErrorText, wrHttpStatus } from './http-error';
 import { WrI18n } from './i18n';
@@ -121,6 +121,82 @@ describe('wrHttpErrorText', () => {
     const injector = setup();
     const options = { injector, serverMessage: true, overrides: { 409: 'This name is taken.' } };
     expect(wrHttpErrorText(failed(409, { message: 'Login taken' }), options)).toBe('This name is taken.');
+  });
+
+  it('shows what a serverMessage function returns', () => {
+    const injector = setup();
+    const serverMessage = vi.fn((e: unknown) => {
+      const response = e as HttpErrorResponse;
+      const body = response.error as { code?: unknown; message?: unknown } | null;
+      const trusted = response.status >= 400 && response.status < 500 && typeof body?.code === 'string';
+      return trusted && typeof body?.message === 'string' ? body.message : null;
+    });
+    const options = { injector, serverMessage };
+    const error = failed(409, { code: 'vehicle_assigned', message: 'This vehicle is already assigned' });
+
+    expect(wrHttpErrorText(error, options)).toBe('This vehicle is already assigned');
+    expect(serverMessage).toHaveBeenCalledExactlyOnceWith(error);
+    // The shapes `true` would have shown as is.
+    expect(wrHttpErrorText(failed(404, { message: 'no rows found' }), options)).toBe(
+      'Not found. It may have been deleted.'
+    );
+    expect(wrHttpErrorText(failed(502, 'dial tcp clickhouse:9000'), options)).toBe(
+      'The server failed. Try again later. Error code: 502.'
+    );
+    expect(wrHttpErrorText(failed(500, { code: 'db', message: 'pq: duplicate key value' }), options)).toBe(
+      'The server failed. Try again later. Error code: 500.'
+    );
+  });
+
+  it('returns the text of a serverMessage function as is', () => {
+    const injector = setup();
+    expect(wrHttpErrorText(failed(400, null), { injector, serverMessage: () => ' <b>Bad date order</b> ' })).toBe(
+      ' <b>Bad date order</b> '
+    );
+  });
+
+  it.each([null, undefined, '', '  \n'])('keeps the status sentence when a serverMessage function returns %j', said => {
+    const injector = setup();
+    const body = { message: 'Login taken' };
+    expect(wrHttpErrorText(failed(409, body), { injector, serverMessage: () => said })).toBe(
+      'This conflicts with existing data. Refresh the page and try again.'
+    );
+  });
+
+  it('calls a serverMessage function for any error with a status, the network failure included', () => {
+    const injector = setup();
+    const serverMessage = vi.fn(() => 'Said');
+    expect(wrHttpErrorText(failed(0), { injector, serverMessage })).toBe('Said');
+    expect(wrHttpErrorText({ status: 302 }, { injector, serverMessage })).toBe('Said');
+    expect(serverMessage).toHaveBeenCalledTimes(2);
+  });
+
+  it('does not call a serverMessage function for what is not an HTTP error', () => {
+    const injector = setup();
+    const serverMessage = vi.fn(() => 'Said');
+    const unknown = 'Something went wrong. Try again later.';
+    expect(wrHttpErrorText(new Error('boom'), { injector, serverMessage })).toBe(unknown);
+    expect(wrHttpErrorText(null, { injector, serverMessage })).toBe(unknown);
+    expect(wrHttpErrorText({ error: { message: 'Login taken' } }, { injector, serverMessage })).toBe(unknown);
+    expect(wrHttpErrorText({ status: '409' }, { injector, serverMessage })).toBe(unknown);
+    expect(serverMessage).not.toHaveBeenCalled();
+  });
+
+  it('puts an override above a serverMessage function, and does not call it', () => {
+    const injector = setup();
+    const serverMessage = vi.fn(() => 'Said');
+    const options = { injector, serverMessage, overrides: { 409: 'This name is taken.' } };
+    expect(wrHttpErrorText(failed(409, { message: 'Login taken' }), options)).toBe('This name is taken.');
+    expect(serverMessage).not.toHaveBeenCalled();
+    expect(wrHttpErrorText(failed(404), options)).toBe('Said');
+  });
+
+  it('lets what a serverMessage function throws through', () => {
+    const injector = setup();
+    const serverMessage = (): string => {
+      throw new Error('bad body');
+    };
+    expect(() => wrHttpErrorText(failed(409), { injector, serverMessage })).toThrow('bad body');
   });
 
   it('follows the active language', () => {

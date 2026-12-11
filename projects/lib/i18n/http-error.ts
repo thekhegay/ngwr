@@ -49,17 +49,45 @@ function serverMessage(error: unknown): string | null {
 /** A screen's own sentence for one status: the text, or a function of the error. */
 export type WrHttpErrorOverride = string | ((error: unknown) => string);
 
+/**
+ * The app's own reading of a failed response: the sentence to show, or nothing
+ * (`null`, `undefined`, a blank string) to keep the per-status sentence.
+ */
+export type WrHttpErrorServerMessage = (error: unknown) => string | null | undefined;
+
 /** Options of {@link wrHttpErrorText}. */
 export interface WrHttpErrorTextOptions {
   /** The screen's own sentence per status, `0` being a network failure. Wins over everything else. */
   readonly overrides?: Readonly<Partial<Record<number, WrHttpErrorOverride>>>;
   /**
-   * Prefer the sentence the server put in the body: `error.error.message`, or
-   * a body that is a plain string. For an API that writes its errors for the
-   * person at the screen.
+   * Prefer the sentence the server put in the body.
+   *
+   * With `true`, a body that is a plain string, or its `message` field, is
+   * shown as is, whatever the status and the language. Only for an API that
+   * writes every error for the person at the screen.
+   *
+   * A function decides instead: which statuses, which body shape, which field.
+   * It gets the error of any request that has a status and returns the text.
+   * `null`, `undefined` or a blank string keeps the per-status sentence. What
+   * it throws is not caught.
+   *
+   * @example
+   * ```ts
+   * // Trust only a `{ code, message }` body on a 4xx.
+   * wrHttpErrorText(error, {
+   *   injector,
+   *   serverMessage: e => {
+   *     const response = e as HttpErrorResponse;
+   *     const body = response.error as { code?: unknown; message?: unknown } | null;
+   *     const trusted = response.status >= 400 && response.status < 500 && typeof body?.code === 'string';
+   *     return trusted && typeof body?.message === 'string' ? body.message : null;
+   *   },
+   * });
+   * ```
+   *
    * @default false
    */
-  readonly serverMessage?: boolean;
+  readonly serverMessage?: boolean | WrHttpErrorServerMessage;
   /** Where to read `WrI18n` from when the call is outside an injection context, such as a `catch`. */
   readonly injector?: Injector;
 }
@@ -86,7 +114,9 @@ export function wrHttpStatus(error: unknown): number | null {
  * A sentence for a failed request, in the active language. Highest first:
  *
  * 1. `overrides[status]`, the screen's own wording.
- * 2. With `serverMessage`, the sentence in the response body.
+ * 2. With `serverMessage: true`, the sentence in the response body, as is.
+ *    With a `serverMessage` function, the text it returns, unless that is
+ *    `null`, `undefined` or blank.
  * 3. The catalog: `httpError.<status>`, then `httpError.4xx` / `httpError.5xx`
  *    (both take `{{status}}`), `httpError.network` for status `0`, and
  *    `httpError.unknown` for the rest. An app's own catalog wins over ngwr's,
@@ -116,9 +146,15 @@ export function wrHttpErrorText(error: unknown, options: WrHttpErrorTextOptions 
   const override = status === null ? undefined : options.overrides?.[status];
   if (override !== undefined) return typeof override === 'function' ? override(error) : override;
 
-  if (options.serverMessage && status !== null) {
-    const said = serverMessage(error);
-    if (said !== null) return said;
+  const { serverMessage: pick } = options;
+  if (pick && status !== null) {
+    if (typeof pick !== 'function') {
+      const said = serverMessage(error);
+      if (said !== null) return said;
+    } else {
+      const said = pick(error);
+      if (typeof said === 'string' && said.trim() !== '') return said;
+    }
   }
 
   const i18n = options.injector ? options.injector.get(WrI18n, null) : inject(WrI18n, { optional: true });

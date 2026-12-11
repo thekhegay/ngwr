@@ -48,6 +48,25 @@ provideWrI18nStaticLoader({
 // an API that writes its errors for the reader
 wrHttpErrorText(error, { injector, serverMessage: true });`;
 
+  protected readonly serverMessageSnippet = `import type { HttpErrorResponse } from '@angular/common/http';
+
+// Trust only a { code, message } body on a 4xx.
+function trustedMessage(e: unknown): string | null {
+  const response = e as HttpErrorResponse;
+  const body = response.error as { code?: unknown; message?: unknown } | null;
+  const trusted = response.status >= 400 && response.status < 500 && typeof body?.code === 'string';
+  return trusted && typeof body?.message === 'string' ? body.message : null;
+}
+
+wrHttpErrorText(error, { injector, serverMessage: trustedMessage });
+
+// 409 { code: 'vehicle_assigned', message: 'This vehicle is already assigned' }
+//   'This vehicle is already assigned'
+// 404 { message: 'no rows found' }
+//   'Not found. It may have been deleted.'
+// 502 'dial tcp clickhouse:9000 ...'
+//   'The server failed. Try again later. Error code: 502.'`;
+
   protected readonly api: readonly DocApiRow[] = [
     {
       name: 'wrHttpStatus(error)',
@@ -70,8 +89,9 @@ wrHttpErrorText(error, { injector, serverMessage: true });`;
     },
     {
       name: 'options.serverMessage',
-      description: 'Prefer the sentence in the response body: `error.error.message`, or a string body.',
-      type: 'boolean',
+      description:
+        'Prefer the sentence in the response body. `true` shows `error.error.message` or a string body as is. A function returns the text, or nothing to keep the sentence for the status.',
+      type: 'boolean | ((error: unknown) => string | null | undefined)',
       default: 'false',
     },
     {

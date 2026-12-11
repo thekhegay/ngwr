@@ -227,6 +227,7 @@ export const UPDATED = {
   "reference/utils/wr-get-focusable-elements": "16.0.0",
   "reference/utils/wr-get-root-font-size": "16.0.0",
   "reference/utils/wr-has-modifier": "16.0.0",
+  "reference/utils/wr-http-error-text": "17.2.0",
   "reference/utils/wr-initials": "16.0.0",
   "reference/utils/wr-is-composing": "16.0.0",
   "reference/utils/wr-is-defined": "16.0.0",
