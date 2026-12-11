@@ -9,7 +9,7 @@ import { type Rule, type SchematicContext, SchematicsException, type Tree } from
 import { getWorkspace } from '@schematics/angular/utility/workspace';
 import * as ts from 'typescript';
 
-import { propertyKey } from '../utility/ast';
+import { propertyKey, unwrap } from '../utility/ast';
 import { NOT_SASS_ADVICE, addStyleUse, globalStylesheet, isSass } from '../utility/global-styles';
 
 import type { ProviderName, Schema } from './schema';
@@ -51,8 +51,8 @@ interface Companion {
   readonly factory: string;
   readonly call: string;
   readonly extras?: readonly (readonly [string, string])[];
-  /** Whether the providers array already does this call's job under another name. */
-  readonly covered?: (file: ts.SourceFile, array: ts.ArrayLiteralExpression) => boolean;
+  /** Whether the file already does this call's job under another name. */
+  readonly covered?: (file: ts.SourceFile) => boolean;
 }
 
 /** The root entry point's single call that carries every feature. */
@@ -98,10 +98,12 @@ const PROVIDERS: Record<ProviderName, ProviderSpec> = {
       {
         factory: 'provideWrI18nStaticLoader',
         call: 'provideWrI18nStaticLoader({ en: {} })',
-        covered: (file, array) =>
-          !!findCall(file, array, 'provideWrI18nHttpLoader') ||
-          mentions(file, array, 'WR_I18N_LOADER') ||
-          hasOption(findCall(file, array, 'provideWrI18n'), 'loader'),
+        // The whole file: a loader declared as a constant and listed in the array still counts, and an
+        // empty static loader after it would replace it.
+        covered: file =>
+          !!findCall(file, file, 'provideWrI18nHttpLoader') ||
+          mentions(file, file, 'WR_I18N_LOADER') ||
+          hasOption(findCall(file, file, 'provideWrI18n'), 'loader'),
       },
     ],
     note:
@@ -208,14 +210,14 @@ async function spliceProvider(
   if (missing.length > 0 && spec.note) context.logger.info(spec.note);
 }
 
-/** The companions the providers array of `source` neither calls nor covers. */
+/** The companions `source` neither calls nor covers, anywhere in the file, when it has a providers array. */
 function missingCompanions(source: string, spec: ProviderSpec): readonly Companion[] {
   const file = parse(source);
   const array = findProvidersArray(file);
   if (!array || !spec.companions) return [];
 
   return spec.companions.filter(
-    companion => !findCall(file, array, factoryOf(companion.call)) && !companion.covered?.(file, array)
+    companion => !findCall(file, file, factoryOf(companion.call)) && !companion.covered?.(file)
   );
 }
 
@@ -488,7 +490,7 @@ function mentions(file: ts.SourceFile, node: ts.Node, name: string): boolean {
 
 /** Whether the options object `call` takes first sets `key`. */
 function hasOption(call: ts.CallExpression | undefined, key: string): boolean {
-  const options = call?.arguments[0];
+  const options = call?.arguments[0] && unwrap(call.arguments[0]);
   return (
     !!options &&
     ts.isObjectLiteralExpression(options) &&

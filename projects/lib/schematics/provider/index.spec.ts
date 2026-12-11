@@ -405,6 +405,24 @@ describe('ng g ngwr:provider i18n: the whole setup', () => {
     }
   });
 
+  it('sees a loader declared outside the array, and options in parentheses', async () => {
+    const constant =
+      `import { WR_I18N_LOADER } from 'ngwr/i18n';\nconst loader = { provide: WR_I18N_LOADER, useValue: custom };\n${APP_CONFIG}`.replace(
+        'provideRouter(routes)]',
+        'provideRouter(routes), loader]'
+      );
+    const wrapped = APP_CONFIG.replace(
+      'provideRouter(routes)]',
+      'provideRouter(routes), provideWrI18n(({ loader: custom } as WrI18nConfig))]'
+    );
+
+    const { tree } = await run(workspace({ ...app, '/src/app/app.config.ts': constant }), { name: 'i18n' });
+    expect(tree.readText('/src/app/app.config.ts')).not.toContain('provideWrI18nStaticLoader');
+
+    const { logs } = await run(workspace({ ...app, '/src/app/app.config.ts': wrapped }), { name: 'i18n' });
+    expect(logs.join('\n')).not.toContain('provideWrI18nStaticLoader');
+  });
+
   it('takes a call in a comment for no call', async () => {
     const config = APP_CONFIG.replace(
       'provideRouter(routes)]',
