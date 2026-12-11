@@ -423,6 +423,16 @@ describe('ng g ngwr:provider i18n: the whole setup', () => {
     expect(logs.join('\n')).not.toContain('provideWrI18nStaticLoader');
   });
 
+  it('takes a constant the array does not name for no call', async () => {
+    const config = `const catalogs = provideWrI18nBaseCatalogs({ en: wrEn });\n${APP_CONFIG}`.replace(
+      'provideRouter(routes)]',
+      'provideRouter(routes), provideWrI18n(), provideWrI18nStaticLoader({ en: {} })]'
+    );
+    const { logs } = await run(workspace({ ...app, '/src/app/app.config.ts': config }), { name: 'i18n' });
+
+    expect(logs.join('\n')).toContain('provideWrI18nBaseCatalogs({ en: wrEn }),');
+  });
+
   it('takes a call in a comment for no call', async () => {
     const config = APP_CONFIG.replace(
       'provideRouter(routes)]',

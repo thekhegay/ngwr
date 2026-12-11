@@ -51,8 +51,8 @@ interface Companion {
   readonly factory: string;
   readonly call: string;
   readonly extras?: readonly (readonly [string, string])[];
-  /** Whether the file already does this call's job under another name. */
-  readonly covered?: (file: ts.SourceFile) => boolean;
+  /** Whether `node`, the array or a constant it names, already does this call's job under another name. */
+  readonly covered?: (file: ts.SourceFile, node: ts.Node) => boolean;
 }
 
 /** The root entry point's single call that carries every feature. */
@@ -98,12 +98,10 @@ const PROVIDERS: Record<ProviderName, ProviderSpec> = {
       {
         factory: 'provideWrI18nStaticLoader',
         call: 'provideWrI18nStaticLoader({ en: {} })',
-        // The whole file: a loader declared as a constant and listed in the array still counts, and an
-        // empty static loader after it would replace it.
-        covered: file =>
-          !!findCall(file, file, 'provideWrI18nHttpLoader') ||
-          mentions(file, file, 'WR_I18N_LOADER') ||
-          hasOption(findCall(file, file, 'provideWrI18n'), 'loader'),
+        covered: (file, node) =>
+          !!findCall(file, node, 'provideWrI18nHttpLoader') ||
+          mentions(file, node, 'WR_I18N_LOADER') ||
+          hasOption(findCall(file, node, 'provideWrI18n'), 'loader'),
       },
     ],
     note:
@@ -210,15 +208,45 @@ async function spliceProvider(
   if (missing.length > 0 && spec.note) context.logger.info(spec.note);
 }
 
-/** The companions `source` neither calls nor covers, anywhere in the file, when it has a providers array. */
+/**
+ * The companions the providers array of `source` neither calls nor covers. A constant of the same file the
+ * array names counts as part of it: an empty static loader after a custom one would replace it.
+ */
 function missingCompanions(source: string, spec: ProviderSpec): readonly Companion[] {
   const file = parse(source);
   const array = findProvidersArray(file);
   if (!array || !spec.companions) return [];
 
+  const reached = registered(file, array);
   return spec.companions.filter(
-    companion => !findCall(file, file, factoryOf(companion.call)) && !companion.covered?.(file)
+    companion =>
+      !reached.some(node => !!findCall(file, node, factoryOf(companion.call)) || !!companion.covered?.(file, node))
   );
+}
+
+/** `array`, and the initializers of the constants of `file` it names, followed through the constants they name. */
+function registered(file: ts.SourceFile, array: ts.ArrayLiteralExpression): readonly ts.Node[] {
+  const declarations = new Map<string, ts.Expression>();
+  const collect = (node: ts.Node): void => {
+    if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.initializer) {
+      declarations.set(node.name.text, node.initializer);
+    }
+    ts.forEachChild(node, collect);
+  };
+  collect(file);
+
+  const reached: ts.Node[] = [];
+  const follow = (node: ts.Node): void => {
+    reached.push(node);
+    const visit = (child: ts.Node): void => {
+      const initializer = ts.isIdentifier(child) ? declarations.get(child.text) : undefined;
+      if (initializer && !reached.includes(initializer)) follow(initializer);
+      ts.forEachChild(child, visit);
+    };
+    visit(node);
+  };
+  follow(array);
+  return reached;
 }
 
 /** The calls to paste, then the imports they need, one line per module. */
