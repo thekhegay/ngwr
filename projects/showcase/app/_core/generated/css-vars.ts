@@ -13,10 +13,10 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2488 hook(s) across 122 page(s). A property is here only when the
+ * 2490 hook(s) across 122 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
- * declares it also owns it: 83 declaration(s) are one component setting
+ * declares it also owns it: 84 declaration(s) are one component setting
  * another's hook (`--wr-icon-size` inside its own `<wr-icon>`) and belong on
  * the owner's page, not on the setter's. A row marked `host` is one the
  * component writes on its own host, from an input or from its state, and never
@@ -2534,6 +2534,8 @@ export const CSS_VARS = {
       { name: "--wr-switch-font-size", default: "var(--wr-text-sm)", scope: ".wr-switch", overrides: 2 },
       { name: "--wr-switch-label-gap", default: "var(--wr-space-sm)", scope: ".wr-switch" },
       { name: "--wr-switch-line-height", default: "var(--wr-control-line-height-md)", scope: ".wr-switch", overrides: 2 },
+      { name: "--wr-switch-spinner", default: "var(--wr-color-primary)", scope: ".wr-switch" },
+      { name: "--wr-switch-spinner-size", default: "calc(var(--wr-switch-thumb-size) - 0.25rem)", scope: ".wr-switch" },
       { name: "--wr-switch-thumb", default: "var(--wr-color-surface)", scope: ".wr-switch" },
       { name: "--wr-switch-thumb-shadow", default: "var(--wr-shadow-xs)", scope: ".wr-switch" },
       { name: "--wr-switch-thumb-size", default: "0.875rem", scope: ".wr-switch", overrides: 2 },
