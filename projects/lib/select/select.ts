@@ -733,6 +733,24 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
    */
   readonly value = model<V | readonly V[] | null>(null);
 
+  /**
+   * Leave `value` to the app. Every user edit (an option pick, a multi toggle,
+   * a chip remove, clear, a new tag, select all, a free-text commit) emits
+   * `valueRequest` with the value asked for and writes nothing: the select keeps
+   * showing `value` until the app binds a new one. For a direct `[value]`
+   * binding to a server value, not for a form field: with `[formField]` the form
+   * owns the value.
+   *
+   * @default false
+   */
+  readonly controlled = input(false, { transform: coerceBooleanProperty });
+
+  /**
+   * The value the user asked for, in the shape `value` holds. Emitted only while
+   * `controlled`, in place of the write to `value`.
+   */
+  readonly valueRequest = output<V | readonly V[] | null>();
+
   /** Emitted on blur / commit so a bound field can mark itself touched. */
   readonly touch = output<void>();
 
@@ -1460,7 +1478,7 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
       next = current.filter(value => !offered.has(value));
       if (next.length === current.length) return;
     }
-    this.value.set(next as readonly V[]);
+    this.commitValue(next as readonly V[]);
     this.touch.emit();
   }
 
@@ -1680,7 +1698,7 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
     const q = this.searchQuery().trim();
     if (!q) return;
     // The query is the value here, so `V` is a string under `freeText`.
-    this.value.set(q as V);
+    this.commitValue(q as V);
     this.openState.set(false);
   }
 
@@ -2023,6 +2041,15 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
     if (this.retryOffered()) this.retryLoad();
   }
 
+  /**
+   * The one place a user edit reaches `value`. Controlled, it asks instead of
+   * writing. `select-controlled.spec.ts` holds that no other line writes the model.
+   */
+  private commitValue(next: V | readonly V[] | null): void {
+    if (this.controlled()) this.valueRequest.emit(next);
+    else this.value.set(next);
+  }
+
   selectOption(value: unknown): void {
     // The panel cannot open while read-only, but `selectOption` is reachable
     // from `WrSelectContext` — a projected `<wr-option>` calls it directly — so
@@ -2039,12 +2066,12 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
         if (cap > 0 && current.length >= cap) return;
         next = [...current, value];
       }
-      this.value.set(next as readonly V[]);
+      this.commitValue(next as readonly V[]);
       this.touch.emit();
       // Keep the panel open in multi mode so the user can keep picking.
       return;
     }
-    this.value.set(value as V);
+    this.commitValue(value as V);
     this.touch.emit();
     // A committed choice replaces the query, focus or no focus: the field goes
     // back to showing the selected label. The close-effect below deliberately
@@ -2110,7 +2137,7 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
     if (this.isDisabled() || this.isReadonly() || !this.hasChips()) return;
     const current = this.asArray(this.value());
     if (index < 0 || index >= current.length) return;
-    this.value.set([...current.slice(0, index), ...current.slice(index + 1)] as readonly V[]);
+    this.commitValue([...current.slice(0, index), ...current.slice(index + 1)] as readonly V[]);
     this.touch.emit();
   }
 
@@ -2119,11 +2146,11 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
     event.stopPropagation();
     if (this.isDisabled() || this.isReadonly()) return;
     if (this.hasChips()) {
-      this.value.set([]);
+      this.commitValue([]);
       // `isSearchTrigger()`, not `isSearch()` — a searchable single renders the
       // same × and would otherwise fall through to the no-op below.
     } else if (this.isSearchTrigger()) {
-      this.value.set(null);
+      this.commitValue(null);
       this.searchQuery.set('');
     } else {
       return;
@@ -2215,7 +2242,7 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
     if (validator && !validator(value, existing)) return;
 
     const next: readonly unknown[] = [...existing, value];
-    this.value.set(next as readonly V[]);
+    this.commitValue(next as readonly V[]);
     this.touch.emit();
   }
 
