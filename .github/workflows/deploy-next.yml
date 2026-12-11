@@ -95,7 +95,8 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    permissions: {}
+    permissions:
+      contents: read
     environment:
       name: next
       url: https://next.ngwr.dev
@@ -114,3 +115,33 @@ jobs:
           REMOTE_HOST: ${{ secrets.SSH_REMOTE_HOST }}
           REMOTE_USER: ${{ secrets.SSH_REMOTE_USER }}
           TARGET: '/var/www/ngwr-next/'
+
+      # The same build for Cloudflare Pages, at ngwr-next.pages.dev. One file in
+      # its own directory: the script imports only Node built-ins, and with no
+      # package.json in the workspace Wrangler installs alone.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: next
+          path: repo
+          sparse-checkout: scripts/build/pages.ts
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26
+
+      - run: node repo/scripts/build/pages.ts --site=next dist/showcase dist/pages
+
+      # The project is created on the first run; after that the create fails
+      # with "already exists", the one failure let through.
+      - uses: cloudflare/wrangler-action@9acf94ace14e7dc412b076f2c5c20b8ce93c79cd # v3.15.0
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: 4.173.1
+          packageManager: npm
+          preCommands: >-
+            out=$(npx --no-install wrangler pages project create ngwr-next --production-branch=next 2>&1);
+            code=$?; echo "$out"; [ "$code" -eq 0 ] || echo "$out" | grep -q 'already exists'
+          command: pages deploy dist/pages --project-name=ngwr-next --branch=next
