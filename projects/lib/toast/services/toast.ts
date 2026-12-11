@@ -19,6 +19,18 @@ import { WR_TOAST_CONFIG } from '../tokens';
 import type { WrToastOptions, WrToastPosition, WrToastPromiseMessages, WrToastUpdate } from '../types';
 
 /**
+ * The patch that turns the toast showing `from` into `to`: an option `to`
+ * leaves out is set to `undefined`, which reads as its default.
+ */
+function replaceToast(from: WrToastOptions, to: WrToastOptions): WrToastUpdate {
+  const patch: Record<string, unknown> = {};
+  for (const name of Object.keys(from)) patch[name] = undefined;
+  Object.assign(patch, to);
+  for (const name of ['key', 'outlet', 'position']) delete patch[name];
+  return patch;
+}
+
+/**
  * Opens toast notifications in a single shared overlay, or in the page
  * through a `<wr-toast-outlet>` when `show()` names one.
  *
@@ -27,7 +39,8 @@ import type { WrToastOptions, WrToastPosition, WrToastPromiseMessages, WrToastUp
  * `show()` call accepts per-toast overrides via {@link WrToastOptions}.
  * `info()`, `success()`, `warning()`, `danger()` and `loading()` are `show()`
  * with the type set and the message first. `promise()` shows a `loading` toast
- * and turns it into the outcome.
+ * and turns it into the outcome. A `key` makes a repeat update the toast on
+ * screen instead of stacking.
  *
  * @example
  * ```ts
@@ -39,6 +52,7 @@ import type { WrToastOptions, WrToastPosition, WrToastPromiseMessages, WrToastUp
  * toast.show({ message: 'Item deleted', action: { label: 'Undo', run: () => restore() } });
  * toast.show({ type: 'danger', message: 'Door forced', outlet: 'alarms' });
  * toast.success('Profile updated.', { title: 'Saved' });
+ * toast.danger('No connection', { key: 'offline' });
  *
  * const ref = toast.loading('Saving');
  * ref.update({ type: 'success', message: 'Saved' });
@@ -77,8 +91,21 @@ export class WrToast {
   );
   private readonly outlets = inject(WrToastChannels);
 
-  /** Open a toast. Returns a handle you can `update()` in place or `dismiss()` early. */
+  /**
+   * Open a toast. Returns a handle you can `update()` in place or `dismiss()` early.
+   * With a `key` already in the stack, updates that toast and returns its handle.
+   */
   show(options: WrToastOptions): WrToastRef {
+    const shown = this.keyed(options);
+    if (shown) {
+      if (options.outlet == null) {
+        if (options.position) this.setPosition(options.position);
+        this.raiseHost();
+      }
+      shown.update(replaceToast(shown.options, options));
+      return shown;
+    }
+
     const id = this.nextId++;
     const ref = new WrToastRef(
       id,
@@ -90,7 +117,7 @@ export class WrToast {
     if (options.outlet != null) {
       const channel = this.outlets.get(options.outlet);
       const resolvedDuration = resolveToastDuration(options, channel.duration);
-      channel.add({ ...options, id, resolvedDuration, remaining: resolvedDuration });
+      channel.add({ ...options, id, ref, resolvedDuration, remaining: resolvedDuration });
       return ref;
     }
 
@@ -111,7 +138,7 @@ export class WrToast {
     // only if something joined the top layer since. See `raiseHost`.
     this.raiseHost();
 
-    const entry: WrToastEntry = { ...options, id, resolvedDuration, remaining: resolvedDuration };
+    const entry: WrToastEntry = { ...options, id, ref, resolvedDuration, remaining: resolvedDuration };
     this.global.add(entry);
     this.pushToHost();
 
@@ -171,6 +198,13 @@ export class WrToast {
         this.errorHandler.handleError(thrown);
       });
     return promise;
+  }
+
+  /** The handle of the toast already in the stack under the `key` of these options. */
+  private keyed(options: WrToastOptions): WrToastRef | undefined {
+    if (options.key == null) return undefined;
+    const channel = options.outlet != null ? this.outlets.get(options.outlet) : this.global;
+    return channel.keyed(options.key)?.ref;
   }
 
   private update(id: number, patch: WrToastUpdate): boolean {
