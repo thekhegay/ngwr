@@ -12,10 +12,16 @@ import { WrSwitchHarness } from './wr-switch-harness';
   template: `
     <wr-switch [(checked)]="dark">Dark mode</wr-switch>
     <wr-switch [disabled]="true">Beta features</wr-switch>
+    <wr-switch [loading]="saving()" [(checked)]="sync">Sync</wr-switch>
+    <wr-switch controlled [checked]="served()" (checkedRequest)="requests.push($event)">Served</wr-switch>
   `,
 })
 class Host {
   readonly dark = signal(false);
+  readonly saving = signal(true);
+  readonly sync = signal(false);
+  readonly served = signal(false);
+  readonly requests: boolean[] = [];
 }
 
 describe('WrSwitchHarness', () => {
@@ -35,7 +41,7 @@ describe('WrSwitchHarness', () => {
   it('finds the switches and reads their labels', async () => {
     const all = await loader.getAllHarnesses(WrSwitchHarness);
 
-    expect(await Promise.all(all.map(s => s.getLabel()))).toEqual(['Dark mode', 'Beta features']);
+    expect(await Promise.all(all.map(s => s.getLabel()))).toEqual(['Dark mode', 'Beta features', 'Sync', 'Served']);
   });
 
   it('turns on and off, writing back to the host', async () => {
@@ -71,5 +77,33 @@ describe('WrSwitchHarness', () => {
 
     const on = await loader.getAllHarnesses(WrSwitchHarness.with({ on: true }));
     expect(await Promise.all(on.map(s => s.getLabel()))).toEqual(['Dark mode']);
+  });
+
+  it('reports a busy switch, narrows by it, and cannot move it', async () => {
+    const sync = await loader.getHarness(WrSwitchHarness.with({ label: 'Sync' }));
+    expect(await sync.isLoading()).toBe(true);
+    expect(await sync.isDisabled()).toBe(false);
+
+    const busy = await loader.getAllHarnesses(WrSwitchHarness.with({ loading: true }));
+    expect(await Promise.all(busy.map(s => s.getLabel()))).toEqual(['Sync']);
+
+    await sync.turnOn();
+    expect(await sync.isOn()).toBe(false);
+
+    fixture.componentInstance.saving.set(false);
+    expect(await sync.isLoading()).toBe(false);
+    await sync.turnOn();
+    expect(await sync.isOn()).toBe(true);
+  });
+
+  it('leaves a controlled switch where the app holds it', async () => {
+    const served = await loader.getHarness(WrSwitchHarness.with({ label: 'Served' }));
+
+    await served.turnOn();
+    expect(fixture.componentInstance.requests).toEqual([true]);
+    expect(await served.isOn()).toBe(false);
+
+    fixture.componentInstance.served.set(true);
+    expect(await served.isOn()).toBe(true);
   });
 });

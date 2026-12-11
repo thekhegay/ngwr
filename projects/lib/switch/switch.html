@@ -10,6 +10,7 @@
     [checked]="checked()"
     [disabled]="disabled()"
     [attr.aria-readonly]="readonly() || null"
+    [attr.aria-busy]="loading() ? 'true' : null"
     [attr.aria-invalid]="fieldAria.ariaInvalid()"
     [attr.aria-required]="fieldAria.ariaRequired()"
     [attr.aria-describedby]="fieldAria.describedBy()"
@@ -19,7 +20,11 @@
   />
 
   <span class="wr-switch__track" aria-hidden="true">
-    <span class="wr-switch__thumb"></span>
+    <span class="wr-switch__thumb">
+      @if (loading()) {
+        <wr-spinner class="wr-switch__spinner" />
+      }
+    </span>
   </span>
 
   <span #text class="wr-switch__text">
