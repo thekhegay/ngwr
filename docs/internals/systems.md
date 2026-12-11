@@ -119,7 +119,9 @@ one component folder. Reach for them instead of hand-rolling:
   `wrHttpStatus(error)`: a sentence for a failed request from the `httpError`
   namespace, `httpError.<status>` first, then `4xx` / `5xx`, `network` for
   status 0 and `unknown`. Both duck-type the error and import nothing from
-  `@angular/common/http`. It is called from a `catch`, so it takes an
+  `@angular/common/http`. `serverMessage` is `true` for the body as is, or the
+  app's function of the error (17.2), whose blank answer keeps the status
+  sentence and whose throw is not caught. It is called from a `catch`, so it takes an
   `injector` option, as `wrFocusFirstInvalid` does, and reads `WrI18n` as
   optional: its English floor repeats the `en` catalog, and `http-error.spec.ts`
   holds the two equal.
