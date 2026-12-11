@@ -1,6 +1,7 @@
 <ngwr-doc-page
   title="Load State"
   since="15.6.0"
+  updated="17.2.0"
   description="One wrapper for a screen that loads: the skeleton, the failure with a retry, the empty slot or the content."
   [keywords]="['load state', 'loading', 'skeleton', 'error', 'retry', 'empty', 'resource', 'wr-load-state']"
   [labels]="['Component']"
@@ -49,6 +50,31 @@
           <ng-template wrLoadStateContent>
             <wr-list bordered dividers>
               <wr-list-item>Loaded.</wr-list-item>
+            </wr-list>
+          </ng-template>
+        </wr-load-state>
+      </div>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Reason"
+    description="The default failure says why under its title when the error carries an HTTP status: the `wrHttpErrorText` sentence, in the active language. `errorReason` takes `false` for no line, a string for your own text, or a function of the error."
+  >
+    <ngwr-doc-snippet [files]="reasonFiles">
+      <div style="width: 100%; display: flex; flex-direction: column; gap: 1rem">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem">
+          <wr-btn size="sm" outlined color="danger" [disabled]="invoices.isLoading()" (click)="fail()">
+            Reload and fail with 404
+          </wr-btn>
+          <wr-segmented [options]="reasonOptions" [(value)]="reasonMode" />
+        </div>
+        <wr-load-state [resource]="invoices" [errorReason]="reason()">
+          <ng-template wrLoadStateContent [wrLoadStateContentOf]="invoices" let-rows>
+            <wr-list bordered dividers>
+              @for (invoice of rows; track invoice.id) {
+                <wr-list-item>{{ invoice.id }}</wr-list-item>
+              }
             </wr-list>
           </ng-template>
         </wr-load-state>
@@ -118,7 +144,7 @@
           </tr>
           <tr>
             <th scope="row"><code>error</code></th>
-            <td>The failure. Its title is announced once, politely.</td>
+            <td>The failure. Its title and reason are announced once, politely.</td>
           </tr>
           <tr>
             <th scope="row"><code>resolved</code>, <code>local</code></th>

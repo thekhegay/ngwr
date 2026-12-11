@@ -170,6 +170,7 @@ export const UPDATED = {
   "reference/components/layout": "16.6.0",
   "reference/components/lightbox": "16.5.0",
   "reference/components/list": "17.0.0",
+  "reference/components/load-state": "17.2.0",
   "reference/components/mention": "15.6.0",
   "reference/components/page-header": "16.6.0",
   "reference/components/pagination": "17.2.0",

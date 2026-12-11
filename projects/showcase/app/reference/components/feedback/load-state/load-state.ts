@@ -1,4 +1,5 @@
-import { Component, resource, signal, untracked } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
+import { Component, computed, resource, signal, untracked } from '@angular/core';
 
 import { WrAlert } from 'ngwr/alert';
 import { WrButton } from 'ngwr/button';
@@ -9,6 +10,7 @@ import {
   WrLoadStateContent,
   WrLoadStateEmpty,
   WrLoadStateError,
+  type WrLoadStateErrorReason,
   WrLoadStateLoading,
   type WrLoadStateStatus,
 } from 'ngwr/load-state';
@@ -20,6 +22,7 @@ import LoadStatePreview from './load-state.preview';
 import {
   DocApiComponent,
   type DocApiRow,
+  type DocCodeFile,
   DocCodeComponent,
   DocOverviewComponent,
   DocPageComponent,
@@ -35,6 +38,9 @@ interface Order {
 
 /** What the fake loader answers next: rows, nothing, or a failure. */
 type Outcome = 'rows' | 'empty' | 'fail';
+
+/** What the reason demo binds to `errorReason`. */
+type ReasonMode = 'default' | 'text' | 'off';
 
 const ORDERS: readonly Order[] = [
   { id: '#1042', total: '$128.00' },
@@ -102,6 +108,110 @@ export default class LoadStatePageComponent {
     await wait(900);
     this[target].set('ready');
   }
+
+  /** Set by the button, cleared by the load it fails: the retry then succeeds. */
+  private readonly failNext = signal(false);
+
+  protected readonly invoices = resource<readonly Order[], unknown>({
+    loader: async () => {
+      await wait(900);
+      if (untracked(this.failNext)) {
+        this.failNext.set(false);
+        // What HttpClient rejects with, and it is not an Error subclass.
+        // eslint-disable-next-line @typescript-eslint/only-throw-error
+        throw new HttpErrorResponse({ status: 404, statusText: 'Not Found' });
+      }
+      return ORDERS;
+    },
+  });
+
+  protected fail(): void {
+    this.failNext.set(true);
+    this.invoices.reload();
+  }
+
+  protected readonly reasonMode = signal<ReasonMode>('default');
+  protected readonly reasonOptions: readonly WrSegmentedOption<ReasonMode>[] = [
+    { value: 'default', label: 'default' },
+    { value: 'text', label: 'text' },
+    { value: 'off', label: 'off' },
+  ];
+  protected readonly reason = computed<WrLoadStateErrorReason>(() => {
+    const mode = this.reasonMode();
+    if (mode === 'text') return 'The invoices service is down.';
+    return mode === 'default';
+  });
+
+  protected readonly reasonFiles: readonly DocCodeFile[] = [
+    {
+      label: 'HTML',
+      language: 'angular-html',
+      code: `<wr-btn size="sm" outlined color="danger" [disabled]="invoices.isLoading()" (click)="fail()">
+  Reload and fail with 404
+</wr-btn>
+<wr-segmented [options]="reasonOptions" [(value)]="reasonMode" />
+
+<wr-load-state [resource]="invoices" [errorReason]="reason()">
+  <ng-template wrLoadStateContent [wrLoadStateContentOf]="invoices" let-rows>
+    <wr-list bordered dividers>
+      @for (invoice of rows; track invoice.id) {
+        <wr-list-item>{{ invoice.id }}</wr-list-item>
+      }
+    </wr-list>
+  </ng-template>
+</wr-load-state>`,
+    },
+    {
+      label: 'TS',
+      language: 'angular-ts',
+      code: `import { HttpErrorResponse } from '@angular/common/http';
+import { Component, computed, resource, signal, untracked } from '@angular/core';
+
+import { WrButton } from 'ngwr/button';
+import { WrList, WrListItem } from 'ngwr/list';
+import { WrLoadState, WrLoadStateContent, type WrLoadStateErrorReason } from 'ngwr/load-state';
+import { WrSegmented, type WrSegmentedOption } from 'ngwr/segmented';
+
+type ReasonMode = 'default' | 'text' | 'off';
+
+@Component({
+  selector: 'app-invoices',
+  templateUrl: './invoices.html',
+  imports: [WrButton, WrList, WrListItem, WrLoadState, WrLoadStateContent, WrSegmented],
+})
+export class Invoices {
+  private readonly failNext = signal(false);
+
+  protected readonly invoices = resource<readonly Invoice[], unknown>({
+    loader: async () => {
+      await wait(900);
+      if (untracked(this.failNext)) {
+        this.failNext.set(false);
+        throw new HttpErrorResponse({ status: 404, statusText: 'Not Found' });
+      }
+      return INVOICES;
+    },
+  });
+
+  protected fail(): void {
+    this.failNext.set(true);
+    this.invoices.reload();
+  }
+
+  protected readonly reasonMode = signal<ReasonMode>('default');
+  protected readonly reasonOptions: readonly WrSegmentedOption<ReasonMode>[] = [
+    { value: 'default', label: 'default' },
+    { value: 'text', label: 'text' },
+    { value: 'off', label: 'off' },
+  ];
+  protected readonly reason = computed<WrLoadStateErrorReason>(() => {
+    const mode = this.reasonMode();
+    if (mode === 'text') return 'The invoices service is down.';
+    return mode === 'default';
+  });
+}`,
+    },
+  ];
 
   protected readonly snippets = {
     resource: `import { httpResource } from '@angular/common/http';
