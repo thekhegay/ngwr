@@ -62,9 +62,8 @@ written when the release PR is cut, so a feat or fix merged into main
 afterwards would ship in the tag with no line anywhere, and the job refuses
 until the Release PR workflow is run again with the same bump.
 
-**The deploy also publishes ngwr.dev to Cloudflare Pages** (project `ngwr`),
-after the rsync. A Pages deployment replaces the whole site, so `deploy.yml`
-unpacks every `docs-vN.tar.gz` release asset into the build as `/vN/` first, and
+**The deploy publishes ngwr.dev to Cloudflare Pages** (project `ngwr`). A Pages
+deployment replaces the whole site, so `deploy.yml` unpacks every `docs-vN.tar.gz` release asset into the build as `/vN/` first, and
 `scripts/build/pages.ts --site=prod` writes the cache headers and the redirects
 of the withdrawn `/v7` to `/v14`. `archive-docs.yml` uploads that tarball to the
 superseded release, so after a major let the archive job finish before you
