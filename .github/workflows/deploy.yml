@@ -51,7 +51,8 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    permissions: {}
+    permissions:
+      contents: read
     environment:
       name: production
       url: https://ngwr.dev
@@ -62,13 +63,78 @@ jobs:
           name: showcase
           path: dist/showcase
 
-      - uses: easingthemes/ssh-deploy@35647dbb6c84e9f4c4ff546acffbfe40e5650576 # v6.0.3
+      # One file in its own directory: the script imports only Node built-ins,
+      # and with no package.json in the workspace Wrangler installs alone.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          SCRIPT_BEFORE: ls
-          # The exclude keeps --delete away from the archived /vN/ docs.
-          ARGS: '-rlgoDzvc -i --delete --exclude=/v[0-9]*'
-          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
-          SOURCE: 'dist/showcase/'
-          REMOTE_HOST: ${{ secrets.SSH_REMOTE_HOST }}
-          REMOTE_USER: ${{ secrets.SSH_REMOTE_USER }}
-          TARGET: '/var/www/ngwr-showcase/'
+          persist-credentials: false
+          path: repo
+          sparse-checkout: scripts/build/pages.ts
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26
+          package-manager-cache: false
+
+      # A Pages deployment replaces the whole site, so it carries the archived
+      # majors too: every docs-vN.tar.gz release asset, unpacked as /vN/.
+      - name: Add the archived majors
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          # The newest asset of each major wins, so a major archived twice still deploys.
+          gh api --paginate "repos/$GH_REPO/releases" --jq '.[] | {tag: .tag_name, asset: .assets[]}
+            | select(.asset.name | test("^docs-v[0-9]+\\.tar\\.gz$"))
+            | "\(.asset.updated_at) \(.tag) \(.asset.name)"' \
+            | sort -r | awk '!seen[$3]++ { print $2, $3 }' > "$RUNNER_TEMP/archives.txt"
+          if [[ ! -s "$RUNNER_TEMP/archives.txt" ]]; then
+            echo "::error::No docs-vN.tar.gz release asset found; the deploy would drop every archive."
+            exit 1
+          fi
+
+          while read -r tag name; do
+            dir="${name#docs-}"
+            dir="${dir%.tar.gz}"
+            tarball="$RUNNER_TEMP/archives/$tag/$name"
+            gh release download "$tag" --pattern "$name" --dir "$RUNNER_TEMP/archives/$tag"
+
+            members=$(tar -tzf "$tarball")
+            if grep -qvE "^$dir(/|\$)" <<< "$members" || grep -qE '(^|/)\.\.(/|$)' <<< "$members"; then
+              echo "::error::$name of $tag has a member outside $dir/."
+              exit 1
+            fi
+            types=$(tar -tvzf "$tarball" | cut -c1 | sort -u | tr -d '\n')
+            if [[ "$types" =~ [^-d] ]]; then
+              echo "::error::$name of $tag has a member that is neither a file nor a directory."
+              exit 1
+            fi
+            if [[ -e "dist/showcase/$dir" ]]; then
+              echo "::error::$name of $tag would overwrite dist/showcase/$dir."
+              exit 1
+            fi
+
+            tar -xzf "$tarball" -C dist/showcase --no-same-owner
+            if [[ ! -f "dist/showcase/$dir/index.html" ]]; then
+              echo "::error::$name of $tag has no $dir/index.html."
+              exit 1
+            fi
+            echo "Added /$dir/ from $tag"
+          done < "$RUNNER_TEMP/archives.txt"
+
+      - run: node repo/scripts/build/pages.ts --site=prod dist/showcase dist/pages
+
+      # The project is created on the first run; after that the create fails
+      # with "already exists", the one failure let through.
+      - uses: cloudflare/wrangler-action@9acf94ace14e7dc412b076f2c5c20b8ce93c79cd # v3.15.0
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: 4.173.1
+          packageManager: npm
+          preCommands: >-
+            out=$(npx --no-install wrangler pages project create ngwr --production-branch=main 2>&1);
+            code=$?; echo "$out"; [ "$code" -eq 0 ] || echo "$out" | grep -q 'already exists'
+          command: pages deploy dist/pages --project-name=ngwr --branch=main

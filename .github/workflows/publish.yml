@@ -193,12 +193,8 @@ jobs:
     needs: find-superseded-major
     if: needs.find-superseded-major.outputs.tag != ''
     permissions:
-      contents: read
+      contents: write # the archive is uploaded to the superseded release
     uses: $/.github/workflows/archive-docs.yml
     with:
       tag: ${{ needs.find-superseded-major.outputs.tag }}
       path: ${{ needs.find-superseded-major.outputs.path }}
-    secrets:
-      SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
-      SSH_REMOTE_HOST: ${{ secrets.SSH_REMOTE_HOST }}
-      SSH_REMOTE_USER: ${{ secrets.SSH_REMOTE_USER }}
