@@ -215,6 +215,13 @@
   }
 }
 
+// A `[wrDialogClose]` host while the dialog is held by `keepOpenWhile()`.
+.wr-dialog-close--disabled {
+  cursor: default;
+  pointer-events: none;
+  opacity: var(--wr-disabled-opacity);
+}
+
 .wr-dialog {
   &__title {
     margin: 0;
@@ -266,6 +273,13 @@
 
     &:focus-visible {
       @include theme.focus-ring;
+    }
+
+    // Held by `keepOpenWhile()`.
+    &:disabled {
+      cursor: default;
+      pointer-events: none;
+      opacity: var(--wr-disabled-opacity);
     }
   }
 

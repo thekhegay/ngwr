@@ -5,7 +5,7 @@
  * found in the LICENSE file at https://github.com/thekhegay/ngwr/blob/main/LICENSE
  */
 
-import { Directive, inject, input } from '@angular/core';
+import { Directive, computed, inject, input } from '@angular/core';
 
 import { wrCheckStyles } from 'ngwr/utils';
 
@@ -15,7 +15,9 @@ import { WR_DIALOG_REF } from '../tokens';
 /**
  * Closes the dialog when the host element is clicked.
  *
- * Optionally passes a `[wrDialogClose]` value as the close result.
+ * Optionally passes a `[wrDialogClose]` value as the close result. While the
+ * dialog is held by `WrDialogRef.keepOpenWhile()` a click does nothing and the
+ * host is marked `aria-disabled`.
  *
  * @example
  * ```html
@@ -25,7 +27,11 @@ import { WR_DIALOG_REF } from '../tokens';
  */
 @Directive({
   selector: '[wrDialogClose]',
-  host: { '(click)': 'onClick()' },
+  host: {
+    '[class.wr-dialog-close--disabled]': 'held()',
+    '[attr.aria-disabled]': 'held() ? "true" : null',
+    '(click)': 'onClick()',
+  },
 })
 export class WrDialogClose<R = unknown> {
   constructor() {
@@ -45,7 +51,11 @@ export class WrDialogClose<R = unknown> {
 
   private readonly ref = inject<WrDialogRef<unknown, R>>(WR_DIALOG_REF, { optional: true });
 
+  // `aria-disabled`, never `disabled`: the host may be a link or `<wr-btn>`,
+  // and a native button's `disabled` belongs to the app's own binding.
+  protected readonly held = computed(() => this.ref?.held() ?? false);
+
   protected onClick(): void {
-    this.ref?.close(this.result());
+    this.ref?.dismiss(this.result());
   }
 }

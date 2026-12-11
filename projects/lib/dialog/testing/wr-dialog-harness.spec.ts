@@ -1,5 +1,5 @@
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import { WrButton } from 'ngwr/button';
@@ -281,6 +281,34 @@ describe('WrDialogHarness', () => {
     fixture.componentInstance.dialog.open(Confirm);
     await fixture.whenStable();
     expect(await (await rootLoader.getHarness(WrDialogHarness)).getIntent()).toBeNull();
+  });
+
+  it('reports a dialog held by keepOpenWhile() and survives every dismissal meanwhile', async () => {
+    const saving = signal(true);
+    fixture.componentInstance.dialog.open(Confirm).keepOpenWhile(saving);
+    await fixture.whenStable();
+
+    const dialog = await rootLoader.getHarness(WrDialogHarness);
+
+    expect(await dialog.isCloseDisabled()).toBe(true);
+    await dialog.sendEscape();
+    await dialog.clickBackdrop();
+    await dialog.close();
+    expect(await dialog.isOpen()).toBe(true);
+
+    saving.set(false);
+    await fixture.whenStable();
+
+    expect(await dialog.isCloseDisabled()).toBe(false);
+    await dialog.close();
+    expect(await dialog.isOpen()).toBe(false);
+  });
+
+  it('reports no disabled dismiss button on a dialog without one', async () => {
+    fixture.componentInstance.dialog.open(Confirm, { closable: false }).keepOpenWhile(signal(true));
+    await fixture.whenStable();
+
+    expect(await (await rootLoader.getHarness(WrDialogHarness)).isCloseDisabled()).toBe(false);
   });
 
   it('refuses to answer a dialog opened with open()', async () => {

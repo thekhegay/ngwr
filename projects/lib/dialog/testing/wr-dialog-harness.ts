@@ -99,6 +99,16 @@ export class WrDialogHarness extends ContentContainerComponentHarness {
     return (await this.locatorForOptional('.wr-dialog__close')()) !== null;
   }
 
+  /**
+   * Whether the dialog is held open by `WrDialogRef.keepOpenWhile()`, read off
+   * the dismiss button, which is disabled meanwhile. `false` on a dialog opened
+   * with `closable` off, which has no button to read.
+   */
+  async isCloseDisabled(): Promise<boolean> {
+    const close = await this.locatorForOptional('.wr-dialog__close')();
+    return close !== null && (await close.getProperty<boolean>('disabled'));
+  }
+
   /** The dismiss button's accessible name — the string a screen reader reads out. */
   async getCloseLabel(): Promise<string | null> {
     const close = await this.locatorForOptional('.wr-dialog__close')();
