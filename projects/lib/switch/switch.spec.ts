@@ -381,3 +381,204 @@ describe('WrSwitch content observer', () => {
     expect(observers).toHaveLength(1);
   });
 });
+
+/**
+ * A controlled switch asks and never writes: the app binds a server value one
+ * way, and a failed request must leave the switch where the server is. Angular
+ * does not push an unchanged binding again, so the component has to put the
+ * native box back itself.
+ */
+describe('WrSwitch controlled', () => {
+  @Component({
+    imports: [WrSwitch],
+    template: `
+      <wr-switch
+        [controlled]="controlled()"
+        [checked]="on()"
+        (checkedChange)="changes.push($event)"
+        (checkedRequest)="requests.push($event)"
+        (touch)="touched.set(touched() + 1)"
+      >
+        Enabled
+      </wr-switch>
+    `,
+  })
+  class ControlledHost {
+    readonly controlled = signal(true);
+    readonly on = signal(false);
+    readonly touched = signal(0);
+    readonly changes: boolean[] = [];
+    readonly requests: boolean[] = [];
+  }
+
+  let fixture: ReturnType<typeof TestBed.createComponent<ControlledHost>>;
+
+  const root = (): HTMLElement => fixture.nativeElement as HTMLElement;
+  const input = (): HTMLInputElement => root().querySelector<HTMLInputElement>('input.wr-switch__input')!;
+  const host = (): HTMLElement => root().querySelector<HTMLElement>('wr-switch')!;
+  const click = (): void => {
+    input().click();
+    fixture.detectChanges();
+  };
+
+  beforeEach(() => {
+    TestBed.resetTestingModule();
+    fixture = TestBed.createComponent(ControlledHost);
+    fixture.detectChanges();
+  });
+
+  afterEach(() => fixture.destroy());
+
+  it('emits the requested state and stays where the model is', () => {
+    click();
+
+    expect(fixture.componentInstance.requests).toEqual([true]);
+    expect(fixture.componentInstance.changes).toEqual([]);
+    expect(input().checked).toBe(false);
+    expect(host().className).not.toContain('wr-switch--checked');
+  });
+
+  it('asks for the same state again while the app has not answered', () => {
+    click();
+    click();
+
+    expect(fixture.componentInstance.requests).toEqual([true, true]);
+    expect(input().checked).toBe(false);
+  });
+
+  it('follows the app once it writes the model, and then asks for the opposite', () => {
+    click();
+    fixture.componentInstance.on.set(true);
+    fixture.detectChanges();
+
+    expect(input().checked).toBe(true);
+    expect(host().className).toContain('wr-switch--checked');
+
+    click();
+    expect(fixture.componentInstance.requests).toEqual([true, false]);
+    expect(input().checked).toBe(true);
+  });
+
+  it('still emits touch on blur', () => {
+    input().dispatchEvent(new FocusEvent('blur'));
+
+    expect(fixture.componentInstance.touched()).toBe(1);
+  });
+
+  it('writes the model and emits no request when not controlled', () => {
+    fixture.componentInstance.controlled.set(false);
+    fixture.detectChanges();
+
+    click();
+
+    expect(fixture.componentInstance.changes).toEqual([true]);
+    expect(fixture.componentInstance.requests).toEqual([]);
+    expect(input().checked).toBe(true);
+  });
+});
+
+/**
+ * Busy is not disabled. A disabled input drops focus to `<body>` in the middle
+ * of the request the user just started, so a loading switch keeps its tab stop
+ * and refuses the toggle instead.
+ */
+describe('WrSwitch loading', () => {
+  @Component({
+    imports: [WrSwitch],
+    template: `
+      <wr-switch
+        [loading]="loading()"
+        [controlled]="controlled()"
+        [(checked)]="on"
+        (checkedRequest)="requests.push($event)"
+      >
+        Enabled
+      </wr-switch>
+    `,
+  })
+  class LoadingHost {
+    readonly loading = signal(true);
+    readonly controlled = signal(false);
+    readonly on = signal(false);
+    readonly requests: boolean[] = [];
+  }
+
+  let fixture: ReturnType<typeof TestBed.createComponent<LoadingHost>>;
+
+  const root = (): HTMLElement => fixture.nativeElement as HTMLElement;
+  const input = (): HTMLInputElement => root().querySelector<HTMLInputElement>('input.wr-switch__input')!;
+  const host = (): HTMLElement => root().querySelector<HTMLElement>('wr-switch')!;
+
+  beforeEach(() => {
+    TestBed.resetTestingModule();
+    fixture = TestBed.createComponent(LoadingHost);
+    document.body.appendChild(fixture.nativeElement as HTMLElement);
+    fixture.detectChanges();
+  });
+
+  afterEach(() => fixture.destroy());
+
+  it('says it is busy and draws a spinner in the thumb', () => {
+    expect(input().getAttribute('aria-busy')).toBe('true');
+    expect(host().className).toContain('wr-switch--loading');
+    expect(root().querySelector('.wr-switch__thumb > wr-spinner.wr-switch__spinner')).not.toBeNull();
+    // The track is `aria-hidden`, so the spinner's own status region is never announced.
+    expect(root().querySelector('.wr-switch__track')!.getAttribute('aria-hidden')).toBe('true');
+  });
+
+  it('ignores a click', () => {
+    input().click();
+    fixture.detectChanges();
+
+    expect([input().checked, fixture.componentInstance.on()]).toEqual([false, false]);
+  });
+
+  it('ignores Space, which reaches a checkbox as a click whose default is cancelled', () => {
+    // jsdom does not turn a key into an activation, so this drives the click the
+    // browser synthesises for Space and reads that it was cancelled.
+    const event = new MouseEvent('click', { bubbles: true, cancelable: true });
+    input().dispatchEvent(event);
+    fixture.detectChanges();
+
+    expect(event.defaultPrevented).toBe(true);
+    expect([input().checked, fixture.componentInstance.on()]).toEqual([false, false]);
+  });
+
+  it('puts the box back after a change event nothing could cancel', () => {
+    input().checked = true;
+    input().dispatchEvent(new Event('change', { bubbles: true }));
+    fixture.detectChanges();
+
+    expect([input().checked, fixture.componentInstance.on()]).toEqual([false, false]);
+  });
+
+  it('asks for nothing while controlled', () => {
+    fixture.componentInstance.controlled.set(true);
+    fixture.detectChanges();
+
+    input().click();
+
+    expect(fixture.componentInstance.requests).toEqual([]);
+  });
+
+  it('stays focusable and is not disabled', () => {
+    expect(input().disabled).toBe(false);
+    expect(input().getAttribute('aria-disabled')).toBeNull();
+
+    input().focus();
+    expect(document.activeElement).toBe(input());
+  });
+
+  it('toggles again once loading ends, with no spinner and no busy state', () => {
+    fixture.componentInstance.loading.set(false);
+    fixture.detectChanges();
+
+    expect(input().hasAttribute('aria-busy')).toBe(false);
+    expect(root().querySelector('wr-spinner')).toBeNull();
+    expect(host().className).not.toContain('wr-switch--loading');
+
+    input().click();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.on()).toBe(true);
+  });
+});

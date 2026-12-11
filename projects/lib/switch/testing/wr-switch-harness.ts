@@ -35,7 +35,8 @@ export class WrSwitchHarness extends ComponentHarness {
     return new HarnessPredicate(WrSwitchHarness, options)
       .addOption('label', options.label, (harness, label) => HarnessPredicate.stringMatches(harness.getLabel(), label))
       .addOption('on', options.on, async (harness, on) => (await harness.isOn()) === on)
-      .addOption('disabled', options.disabled, async (harness, disabled) => (await harness.isDisabled()) === disabled);
+      .addOption('disabled', options.disabled, async (harness, disabled) => (await harness.isDisabled()) === disabled)
+      .addOption('loading', options.loading, async (harness, loading) => (await harness.isLoading()) === loading);
   }
 
   private readonly input = this.locatorFor('input.wr-switch__input');
@@ -52,6 +53,14 @@ export class WrSwitchHarness extends ComponentHarness {
 
   async isDisabled(): Promise<boolean> {
     return (await this.input()).getProperty<boolean>('disabled');
+  }
+
+  /**
+   * Whether the switch is busy (`loading`). It is still focusable and not
+   * disabled, and {@link toggle} does not move it.
+   */
+  async isLoading(): Promise<boolean> {
+    return (await (await this.input()).getAttribute('aria-busy')) === 'true';
   }
 
   /** What a screen reader is told this control is — `switch`, not `checkbox`. */
