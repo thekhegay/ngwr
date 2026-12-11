@@ -148,10 +148,10 @@ describe('wrHttpErrorText', () => {
     );
   });
 
-  it('returns the text of a serverMessage function as is', () => {
+  it('returns the text of a serverMessage function trimmed, and no HTML check on it', () => {
     const injector = setup();
     expect(wrHttpErrorText(failed(400, null), { injector, serverMessage: () => ' <b>Bad date order</b> ' })).toBe(
-      ' <b>Bad date order</b> '
+      '<b>Bad date order</b>'
     );
   });
 

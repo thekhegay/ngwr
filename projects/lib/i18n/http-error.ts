@@ -67,7 +67,8 @@ export interface WrHttpErrorTextOptions {
    * writes every error for the person at the screen.
    *
    * A function decides instead: which statuses, which body shape, which field.
-   * It gets the error of any request that has a status and returns the text.
+   * It gets the error of any request that has a status and returns the text,
+   * trimmed.
    * `null`, `undefined` or a blank string keeps the per-status sentence. What
    * it throws is not caught.
    *
@@ -148,13 +149,8 @@ export function wrHttpErrorText(error: unknown, options: WrHttpErrorTextOptions 
 
   const { serverMessage: pick } = options;
   if (pick && status !== null) {
-    if (typeof pick !== 'function') {
-      const said = serverMessage(error);
-      if (said !== null) return said;
-    } else {
-      const said = pick(error);
-      if (typeof said === 'string' && said.trim() !== '') return said;
-    }
+    const said = typeof pick === 'function' ? pick(error)?.trim() : serverMessage(error);
+    if (said) return said;
   }
 
   const i18n = options.injector ? options.injector.get(WrI18n, null) : inject(WrI18n, { optional: true });
