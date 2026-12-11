@@ -217,7 +217,7 @@
     title="Unsaved changes guard"
     description="`wrUnsavedChangesGuard()` from `ngwr/dialog/router` is a `canDeactivate` guard: it asks through `confirm()` before the router leaves a page that says it has unsaved changes. The page implements `wrHasUnsavedChanges()`, and the copy is yours."
   >
-    <ngwr-doc-snippet [code]="snippets.unsaved" language="typescript">
+    <ngwr-doc-snippet [files]="unsavedFiles">
       <wr-btn color="primary" (click)="edited.set(true)">Make a change</wr-btn>
       <wr-btn (click)="edited.set(false)">Save</wr-btn>
       <span style="color: var(--wr-color-on-surface-muted); font-size: 0.875rem; align-self: center">
@@ -247,8 +247,8 @@
             <td>The page stays as it was, with what was typed.</td>
           </tr>
           <tr>
-            <th scope="row">A second navigation under the open question</th>
-            <td>No second dialog: it gets the same answer.</td>
+            <th scope="row">A second navigation under the open question, Back included</th>
+            <td>No second dialog, and the question stays open: its answer decides both.</td>
           </tr>
           <tr>
             <th scope="row">The component has no <code>wrHasUnsavedChanges</code></th>

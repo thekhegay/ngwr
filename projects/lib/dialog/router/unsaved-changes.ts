@@ -27,8 +27,9 @@ import type { WrUnsavedChanges, WrUnsavedChangesQuestion } from './types';
  *   labels fall back to the `common.ok` and `common.cancel` catalog keys.
  *   Pass a function to read translations at the moment of asking: it runs in
  *   the guard's injection context.
- * - **One question at a time.** A second navigation while the dialog is open
- *   gets the answer of the first.
+ * - **One question at a time.** A second navigation while the dialog is open,
+ *   Back included, gets the answer of the first: the question stays open,
+ *   whatever `closeOnNavigation` says.
  * - **A component without the member leaves freely.** The guard sees its own
  *   route's component only, never a child's: put it on each editor route.
  * - **The router only.** Closing the tab or reloading is the browser's:
@@ -52,8 +53,10 @@ export function wrUnsavedChangesGuard(question: WrUnsavedChangesQuestion): CanDe
   let asking: Promise<boolean> | null = null;
   return (component: Partial<WrUnsavedChanges> | null) => {
     if (!component?.wrHasUnsavedChanges?.()) return true;
+    // Back moves the URL before the guard can answer, so the question must not
+    // close on navigation: its answer decides that Back.
     asking ??= inject(WrDialog)
-      .confirm(typeof question === 'function' ? question() : question)
+      .confirm({ ...(typeof question === 'function' ? question() : question), closeOnNavigation: false })
       .finally(() => (asking = null));
     return asking;
   };
