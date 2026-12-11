@@ -1789,6 +1789,30 @@ describe('WrDialogRef.keepOpenWhile', () => {
     expect(panel()).toBeNull();
   });
 
+  it("leaves an app-disabled button's own aria-disabled alone, held or not", async () => {
+    const saving = signal(false);
+    @Component({
+      imports: [WrButton, WrDialogClose],
+      template: `<a wr-btn class="inner" disabled wrDialogClose>Cancel</a>`,
+    })
+    class Saving {
+      constructor() {
+        inject(WrDialogRef).keepOpenWhile(saving);
+      }
+    }
+    fixture.componentInstance.dialog.open(Saving);
+    await settle();
+    const inner = (): HTMLElement => panel()!.querySelector<HTMLElement>('.inner')!;
+
+    expect(inner().getAttribute('aria-disabled')).toBe('true');
+    saving.set(true);
+    await settle();
+    expect(inner().getAttribute('aria-disabled')).toBe('true');
+    saving.set(false);
+    await settle();
+    expect(inner().getAttribute('aria-disabled')).toBe('true');
+  });
+
   it('holds a dialog with no dismiss button', async () => {
     const ref = await open({ closable: false });
     ref.keepOpenWhile(signal(true));

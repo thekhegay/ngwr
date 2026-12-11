@@ -5,7 +5,7 @@
  * found in the LICENSE file at https://github.com/thekhegay/ngwr/blob/main/LICENSE
  */
 
-import { Directive, computed, inject, input } from '@angular/core';
+import { Directive, ElementRef, Renderer2, computed, effect, inject, input } from '@angular/core';
 
 import { wrCheckStyles } from 'ngwr/utils';
 
@@ -29,13 +29,28 @@ import { WR_DIALOG_REF } from '../tokens';
   selector: '[wrDialogClose]',
   host: {
     '[class.wr-dialog-close--disabled]': 'held()',
-    '[attr.aria-disabled]': 'held() ? "true" : null',
     '(click)': 'onClick()',
   },
 })
 export class WrDialogClose<R = unknown> {
   constructor() {
     if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('dialog');
+
+    // Written only while held and put back after, never bound: a host binding
+    // would also write `null` at rest, over the `aria-disabled` a `<a wr-btn>`
+    // sets for itself.
+    const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+    const renderer = inject(Renderer2);
+    effect(onCleanup => {
+      if (!this.held()) return;
+      const before = host.getAttribute('aria-disabled');
+      renderer.setAttribute(host, 'aria-disabled', 'true');
+      onCleanup(() =>
+        before === null
+          ? renderer.removeAttribute(host, 'aria-disabled')
+          : renderer.setAttribute(host, 'aria-disabled', before)
+      );
+    });
   }
 
   /**
