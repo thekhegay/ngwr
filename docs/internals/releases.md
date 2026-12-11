@@ -67,8 +67,8 @@ after the rsync. A Pages deployment replaces the whole site, so `deploy.yml`
 unpacks every `docs-vN.tar.gz` release asset into the build as `/vN/` first, and
 `scripts/build/pages.ts --site=prod` writes the cache headers and the redirects
 of the withdrawn `/v7` to `/v14`. `archive-docs.yml` uploads that tarball to the
-superseded release, so after a major approve the archive before the deploy, or
-run the deploy again.
+superseded release, so after a major let the archive job finish before you
+approve the deploy, or run the deploy again. The newest tarball of a major wins.
 
 **The next release lives on the `next` branch, and it is a minor as often as
 a major.** Its release candidates are cut by running the same workflow there

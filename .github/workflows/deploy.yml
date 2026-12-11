@@ -97,8 +97,11 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          gh api --paginate "repos/$GH_REPO/releases" --jq '.[] | .tag_name as $tag | .assets[]
-            | select(.name | test("^docs-v[0-9]+\\.tar\\.gz$")) | "\($tag) \(.name)"' > "$RUNNER_TEMP/archives.txt"
+          # The newest asset of each major wins, so a major archived twice still deploys.
+          gh api --paginate "repos/$GH_REPO/releases" --jq '.[] | {tag: .tag_name, asset: .assets[]}
+            | select(.asset.name | test("^docs-v[0-9]+\\.tar\\.gz$"))
+            | "\(.asset.updated_at) \(.tag) \(.asset.name)"' \
+            | sort -r | awk '!seen[$3]++ { print $2, $3 }' > "$RUNNER_TEMP/archives.txt"
           if [[ ! -s "$RUNNER_TEMP/archives.txt" ]]; then
             echo "::error::No docs-vN.tar.gz release asset found; the deploy would drop every archive."
             exit 1
