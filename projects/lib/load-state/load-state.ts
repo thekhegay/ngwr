@@ -8,11 +8,13 @@
 import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
+  Injector,
   type Resource,
   ViewEncapsulation,
   type WritableResource,
   computed,
   contentChild,
+  inject,
   input,
   linkedSignal,
   output,
@@ -20,13 +22,18 @@ import {
 
 import { WrButton } from 'ngwr/button';
 import { WrEmpty } from 'ngwr/empty';
-import { useI18nText } from 'ngwr/i18n';
+import { useI18nText, wrHttpErrorText, wrHttpStatus } from 'ngwr/i18n';
 import { WrResult } from 'ngwr/result';
 import { WrSkeleton } from 'ngwr/skeleton';
 import { wrNumAttr, type WrSafeAny, wrCheckStyles } from 'ngwr/utils';
 
 import { WrLoadStateContent, WrLoadStateEmpty, WrLoadStateError, WrLoadStateLoading } from './load-state-templates';
-import type { WrLoadStateContentContext, WrLoadStateErrorContext, WrLoadStateStatus } from './types';
+import type {
+  WrLoadStateContentContext,
+  WrLoadStateErrorContext,
+  WrLoadStateErrorReason,
+  WrLoadStateStatus,
+} from './types';
 
 /** The default `isEmpty`: nothing, or a list with nothing in it. */
 const isEmptyValue = (value: unknown): boolean => value == null || (Array.isArray(value) && value.length === 0);
@@ -40,7 +47,9 @@ const isEmptyValue = (value: unknown): boolean => value == null || (Array.isArra
  * The content and any custom part are templates, so nothing of the content is
  * created before it is ready. The defaults are `<wr-skeleton [lines]>`,
  * `<wr-result type="danger">` with a retry button, and `<wr-empty>`, so the
- * minimal use is the resource and a content template.
+ * minimal use is the resource and a content template. The default failure
+ * says why under its title when the resource failed with an HTTP status:
+ * see `errorReason`.
  *
  * What each resource status draws:
  *
@@ -53,7 +62,8 @@ const isEmptyValue = (value: unknown): boolean => value == null || (Array.isArra
  * | `idle`                | the content or the empty slot by `isEmpty`: nothing was asked for, so nothing loads |
  *
  * Accessibility: the host carries `aria-busy` while a load is in flight, the
- * failure's title is announced once through a polite live region, nothing is
+ * failure's title, and the reason the default failure shows under it, are
+ * announced once through a polite live region, nothing is
  * announced for a reload that keeps the content, and focus is never moved.
  *
  * @example
@@ -120,6 +130,18 @@ export class WrLoadState<T = WrSafeAny> {
   /** The failure's title. Falls back to `loadState.failed`, then `'Could not load'`. */
   readonly errorLabel = input<string | null>(null);
 
+  /**
+   * The line under the default failure's title. `true` shows the
+   * `wrHttpErrorText` sentence when `resource.error()` carries an HTTP status,
+   * and nothing for any other error. `false` shows no line. A string is the
+   * line. A function gets the error and returns the line: blank, `null` or
+   * `undefined` for none. Driven by `status` there is no error, so only a
+   * string shows. A `wrLoadStateError` template ignores it.
+   *
+   * @default true
+   */
+  readonly errorReason = input<WrLoadStateErrorReason>(true);
+
   /** The retry button's label. Falls back to `loadState.retry`, then `'Try again'`. */
   readonly retryLabel = input<string | null>(null);
 
@@ -134,6 +156,8 @@ export class WrLoadState<T = WrSafeAny> {
 
   protected readonly resolvedErrorLabel = useI18nText(this.errorLabel, 'loadState.failed', 'Could not load');
   protected readonly resolvedRetryLabel = useI18nText(this.retryLabel, 'loadState.retry', 'Try again');
+
+  private readonly injector = inject(Injector);
 
   protected readonly contentTpl = contentChild<WrLoadStateContent<T>>(WrLoadStateContent);
   protected readonly loadingTpl = contentChild(WrLoadStateLoading);
@@ -183,8 +207,23 @@ export class WrLoadState<T = WrSafeAny> {
     };
   });
 
+  private readonly error = computed<unknown>(() => this.resource()?.error());
+
+  /** The default failure's reason line, `''` for none. */
+  protected readonly reason = computed<string>(() => {
+    const reason = this.errorReason();
+    if (reason === false) return '';
+    if (typeof reason === 'string') return reason.trim();
+    const error = this.error();
+    if (error == null) return '';
+    if (reason === true) {
+      return wrHttpStatus(error) === null ? '' : wrHttpErrorText(error, { injector: this.injector }).trim();
+    }
+    return reason(error)?.trim() ?? '';
+  });
+
   protected readonly errorContext = computed<WrLoadStateErrorContext>(() => ({
-    $implicit: this.resource()?.error(),
+    $implicit: this.error(),
     retry: () => this.onRetry(),
     retrying: this.retrying(),
   }));
