@@ -28,6 +28,7 @@ import { WR_DIALOG_REF } from '../tokens';
 @Directive({
   selector: '[wrDialogClose]',
   host: {
+    class: 'wr-dialog-close',
     '[class.wr-dialog-close--disabled]': 'held()',
     '(click)': 'onClick()',
   },
