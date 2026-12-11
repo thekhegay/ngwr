@@ -89,6 +89,25 @@ export default class SelectComponent {
     this.reactiveForm.markAllAsTouched();
   }
 
+  /** Controlled demo: a fake 700 ms request that fails every other time. */
+  protected readonly servedStatus = signal<string | null>('open');
+  protected readonly statusState = signal('');
+  private statusAttempts = 0;
+  private statusTimer: ReturnType<typeof setTimeout> | null = null;
+
+  protected saveStatus(next: unknown): void {
+    if (this.statusTimer) clearTimeout(this.statusTimer);
+    this.statusState.set('Saving…');
+    this.statusTimer = setTimeout(() => {
+      if (++this.statusAttempts % 2 === 0) {
+        this.statusState.set('The request failed.');
+        return;
+      }
+      this.servedStatus.set(next as string | null);
+      this.statusState.set('');
+    }, 700);
+  }
+
   protected readonly owners = signal<readonly string[]>(['Ada', 'Grace', 'Linus']);
   protected readonly owner = signal<string | null>(null);
 
@@ -99,6 +118,21 @@ export default class SelectComponent {
   }
 
   protected readonly snippets = {
+    controlledHtml: `<wr-select controlled [value]="ticket().status" (valueRequest)="save($event)">
+  <wr-option value="open">Open</wr-option>
+  <wr-option value="review">In review</wr-option>
+  <wr-option value="closed">Closed</wr-option>
+</wr-select>`,
+    controlledTs: `private readonly http = inject(HttpClient);
+
+readonly ticket = signal<Ticket>({ id: 7, status: 'open' });
+
+save(status: unknown): void {
+  this.http
+    .patch<Ticket>('/api/tickets/7', { status })
+    // On an error nothing is written, so the select is still on the server's value.
+    .subscribe(saved => this.ticket.set(saved));
+}`,
     slots: `<wr-select #team placeholder="Pick an owner" [(value)]="owner">
   <div wrSelectHeader>People in this project</div>
   @for (name of owners(); track name) {
@@ -435,6 +469,7 @@ categoryId.setValue(2);`,
     // of a destroyed page.
     inject(DestroyRef).onDestroy(() => {
       if (this.serverTimer) clearTimeout(this.serverTimer);
+      if (this.statusTimer) clearTimeout(this.statusTimer);
     });
   }
 
@@ -475,6 +510,12 @@ categoryId.setValue(2);`,
     {
       name: '(valueChange)',
       description: 'The `[(value)]` half. Bound automatically by `[formField]` / `[(ngModel)]`.',
+      type: 'V | readonly V[] | null',
+      default: '—',
+    },
+    {
+      name: '(valueRequest)',
+      description: 'The value the user asked for. Emitted only with `controlled`, in place of the write to `value`.',
       type: 'V | readonly V[] | null',
       default: '—',
     },

@@ -476,6 +476,17 @@ describe('WrMentionHarness — two fields on one page', () => {
     expect(await fruit.getActiveOptionId()).not.toBe(await veg.getActiveOptionId());
   });
 
+  it('closes under the name the other harnesses use', async () => {
+    const [fruit] = await loader.getAllHarnesses(WrMentionHarness);
+    await fruit.setValue('hey @a');
+    expect(await fruit.isOpen()).toBe(true);
+
+    await fruit.close();
+
+    expect(await fruit.isOpen()).toBe(false);
+    expect(await fruit.getValue()).toBe('hey @a');
+  });
+
   it('closing one leaves the other suggesting', async () => {
     const [fruit, veg] = await loader.getAllHarnesses(WrMentionHarness);
     await fruit.setValue('hey @a');

@@ -416,6 +416,20 @@ describe('WrDialog', () => {
     expect(dismiss()!.getAttribute('aria-label')).toBe('Close dialog');
   });
 
+  it('keeps the English name and skips a custom missingHandler', async () => {
+    const missingHandler = vi.fn((key: string) => `[${key}]`);
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [provideWrI18n({ defaultLocale: 'en', availableLocales: ['en'], missingHandler })],
+    });
+    TestBed.inject(WrDialog).open(Confirm);
+    TestBed.tick();
+    await Promise.resolve();
+
+    expect(dismiss()!.getAttribute('aria-label')).toBe('Close dialog');
+    expect(missingHandler).not.toHaveBeenCalledWith('dialog.close', expect.anything());
+  });
+
   it('lets a registered catalog win over the English fallback', async () => {
     TestBed.resetTestingModule();
     TestBed.configureTestingModule({
@@ -1568,6 +1582,266 @@ describe('WrDialogRef.closeWhen', () => {
     const ref = new WrDialogRef<unknown, unknown>({} as never);
 
     expect(() => ref.closeWhen(signal(true))).toThrow(/opened by WrDialog/);
+  });
+});
+
+describe('WrDialogRef.keepOpenWhile', () => {
+  let fixture: ReturnType<typeof TestBed.createComponent<Host>>;
+
+  const panel = (): HTMLElement | null => document.querySelector<HTMLElement>('.wr-dialog-panel');
+  const backdrop = (): HTMLElement => document.querySelector<HTMLElement>('.wr-dialog-backdrop')!;
+  const dismiss = (): HTMLButtonElement => document.querySelector<HTMLButtonElement>('.wr-dialog__close')!;
+  const cancel = (): HTMLButtonElement => panel()!.querySelector<HTMLButtonElement>('.wr-dialog__footer button')!;
+  const escape = (): KeyboardEvent => {
+    const event = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true });
+    panel()!.dispatchEvent(event);
+    return event;
+  };
+
+  const settle = async (): Promise<void> => {
+    fixture.detectChanges();
+    await fixture.whenStable();
+  };
+
+  const open = async (options: WrDialogOptions<ConfirmData> = {}): Promise<WrDialogRef<Confirm, boolean>> => {
+    const ref = fixture.componentInstance.dialog.open<Confirm, boolean, ConfirmData>(Confirm, options);
+    await settle();
+    return ref;
+  };
+
+  /** Each way the user dismisses a dialog, so every one is held and released by the same test. */
+  const dismissals: readonly (readonly [string, () => void])[] = [
+    ['Escape', () => void escape()],
+    ['a backdrop click', () => backdrop().click()],
+    ['the dismiss button', () => dismiss().click()],
+    ['[wrDialogClose]', () => cancel().click()],
+  ];
+
+  beforeEach(() => {
+    TestBed.resetTestingModule();
+    fixture = TestBed.createComponent(Host);
+    fixture.detectChanges();
+  });
+
+  afterEach(() => {
+    fixture.destroy();
+  });
+
+  for (const [name, act] of dismissals) {
+    it(`ignores ${name} while the source is true and closes on it once released`, async () => {
+      const saving = signal(true);
+      const ref = await open();
+      ref.keepOpenWhile(saving);
+      await settle();
+
+      act();
+      await settle();
+      expect(panel()).toBeTruthy();
+
+      saving.set(false);
+      await settle();
+      act();
+      await settle();
+      expect(panel()).toBeNull();
+    });
+  }
+
+  it('holds from the moment the source turns true, before the next render', async () => {
+    const saving = signal(false);
+    const ref = await open();
+    ref.keepOpenWhile(saving);
+    await settle();
+
+    saving.set(true);
+    backdrop().click();
+    dismiss().click();
+
+    expect(panel()).toBeTruthy();
+    // Still the dialog's key: nothing under it gets to act on the Escape.
+    expect(escape().defaultPrevented).toBe(true);
+    expect(panel()).toBeTruthy();
+  });
+
+  it('disables the dismiss button while held and enables it after', async () => {
+    const saving = signal(false);
+    const ref = await open();
+    ref.keepOpenWhile(saving);
+    await settle();
+    expect(dismiss().disabled).toBe(false);
+
+    saving.set(true);
+    await settle();
+    expect(dismiss().disabled).toBe(true);
+    expect(panel()!.contains(dismiss())).toBe(true);
+
+    saving.set(false);
+    await settle();
+    expect(dismiss().disabled).toBe(false);
+  });
+
+  it('moves focus to the panel when the dismiss button is disabled under it', async () => {
+    const saving = signal(false);
+    const ref = await open();
+    ref.keepOpenWhile(saving);
+    dismiss().focus();
+
+    saving.set(true);
+    await settle();
+
+    expect(document.activeElement).toBe(panel());
+  });
+
+  it('marks a [wrDialogClose] host aria-disabled while held, and never sets disabled on it', async () => {
+    const saving = signal(true);
+    const ref = await open();
+    ref.keepOpenWhile(saving);
+    await settle();
+
+    expect(cancel().getAttribute('aria-disabled')).toBe('true');
+    expect(cancel().classList.contains('wr-dialog-close--disabled')).toBe(true);
+    expect(cancel().disabled).toBe(false);
+
+    saving.set(false);
+    await settle();
+
+    expect(cancel().hasAttribute('aria-disabled')).toBe(false);
+    expect(cancel().classList.contains('wr-dialog-close--disabled')).toBe(false);
+  });
+
+  it('still closes on the app’s own close() while held', async () => {
+    const ref = await open();
+    ref.keepOpenWhile(signal(true));
+    await settle();
+
+    ref.close(true);
+
+    expect(panel()).toBeNull();
+    await expect(ref.awaitClose()).resolves.toBe(true);
+  });
+
+  it('still closes on closeWhen() while held', async () => {
+    const done = signal(false);
+    const ref = await open();
+    ref.keepOpenWhile(signal(true));
+    ref.closeWhen(done, true);
+    await settle();
+
+    done.set(true);
+    await settle();
+
+    expect(panel()).toBeNull();
+  });
+
+  it('still closes on navigation while held', async () => {
+    const ref = await open();
+    ref.keepOpenWhile(signal(true));
+    await settle();
+
+    TestBed.inject(Location).go('/elsewhere');
+    await settle();
+
+    expect(panel()).toBeNull();
+  });
+
+  it('is held while any of several sources is true', async () => {
+    const saving = signal(true);
+    const uploading = signal(true);
+    const ref = await open();
+    ref.keepOpenWhile(saving);
+    ref.keepOpenWhile(uploading);
+    await settle();
+
+    saving.set(false);
+    await settle();
+    escape();
+    expect(panel()).toBeTruthy();
+    expect(dismiss().disabled).toBe(true);
+
+    uploading.set(false);
+    await settle();
+    expect(dismiss().disabled).toBe(false);
+    escape();
+    expect(panel()).toBeNull();
+  });
+
+  it('holds a dialog whose content calls it while constructing', async () => {
+    const saving = signal(true);
+    @Component({
+      imports: [WrDialogClose],
+      template: `<button type="button" class="inner" wrDialogClose>Cancel</button>`,
+    })
+    class Saving {
+      constructor() {
+        inject(WrDialogRef).keepOpenWhile(saving);
+      }
+    }
+    fixture.componentInstance.dialog.open(Saving);
+    await settle();
+
+    expect(dismiss().disabled).toBe(true);
+    panel()!.querySelector<HTMLButtonElement>('.inner')!.click();
+    escape();
+    expect(panel()).toBeTruthy();
+
+    saving.set(false);
+    await settle();
+    escape();
+    expect(panel()).toBeNull();
+  });
+
+  it("leaves an app-disabled button's own aria-disabled alone, held or not", async () => {
+    const saving = signal(false);
+    @Component({
+      imports: [WrButton, WrDialogClose],
+      template: `<a wr-btn class="inner" disabled wrDialogClose>Cancel</a>`,
+    })
+    class Saving {
+      constructor() {
+        inject(WrDialogRef).keepOpenWhile(saving);
+      }
+    }
+    fixture.componentInstance.dialog.open(Saving);
+    await settle();
+    const inner = (): HTMLElement => panel()!.querySelector<HTMLElement>('.inner')!;
+
+    expect(inner().getAttribute('aria-disabled')).toBe('true');
+    saving.set(true);
+    await settle();
+    expect(inner().getAttribute('aria-disabled')).toBe('true');
+    saving.set(false);
+    await settle();
+    expect(inner().getAttribute('aria-disabled')).toBe('true');
+  });
+
+  it('holds a dialog with no dismiss button', async () => {
+    const ref = await open({ closable: false });
+    ref.keepOpenWhile(signal(true));
+    await settle();
+
+    escape();
+    backdrop().click();
+
+    expect(panel()).toBeTruthy();
+  });
+
+  it('leaves a dialog that never calls it as it was', async () => {
+    await open();
+
+    expect(dismiss().disabled).toBe(false);
+    expect(cancel().hasAttribute('aria-disabled')).toBe(false);
+    escape();
+
+    expect(panel()).toBeNull();
+  });
+
+  it('ignores the call on a closed dialog, and refuses a ref with no injector', async () => {
+    const ref = await open();
+    ref.close();
+
+    expect(() => ref.keepOpenWhile(signal(true))).not.toThrow();
+    expect(() => new WrDialogRef<unknown, unknown>({} as never).keepOpenWhile(signal(true))).toThrow(
+      /opened by WrDialog/
+    );
   });
 });
 

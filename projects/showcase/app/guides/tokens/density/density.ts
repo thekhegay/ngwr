@@ -78,6 +78,14 @@ bootstrapApplication(AppComponent, {
   ],
 });`,
 
+    auto: `provideWr(withDensity({ defaultDensity: 'auto' }));
+
+// The source of a blocking script for <head>, so a phone is not painted at md first:
+const html = template.replace(
+  '<!--density-->',
+  \`<script>\${wrDensityPrePaintScript({ defaultDensity: 'auto' })}</script>\`,
+);`,
+
     service: `const density = inject(WrDensity);
 
 density.set('lg');   // 'sm' | 'md' | 'lg' | 'touch'

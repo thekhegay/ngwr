@@ -225,6 +225,21 @@ describe('WrEventCalendarHarness', () => {
     expect(fixture.componentInstance.events()[0].start.getDate()).toBe(14);
   });
 
+  it('tells which edge of a week-spanning event is cut off', async () => {
+    fixture.componentInstance.events.set([
+      { id: 'trip', title: 'Trip', start: AT(17, 9), end: AT(20, 18), allDay: true },
+    ]);
+    await fixture.whenStable();
+
+    const harness = await calendar();
+    const [first, last] = await harness.getChips({ title: 'Trip' });
+
+    expect(await first.continuesBefore()).toBe(false);
+    expect(await first.continuesAfter()).toBe(true);
+    expect(await last.continuesBefore()).toBe(true);
+    expect(await last.continuesAfter()).toBe(false);
+  });
+
   it('resizes with Alt and Shift, moving the end alone', async () => {
     const harness = await calendar();
     const [offsite] = await harness.getChips({ title: 'Offsite' });

@@ -421,8 +421,8 @@ export class WrFormField implements WrFormFieldContext, AfterContentChecked {
     // switch and when a loader-backed catalog lands; a miss returns the key itself.
     // ngwr's own catalogs carry no `validation` namespace, so only the app answers.
     const { key, error } = normalizeError(rawKey, rawError);
-    const translated = this.i18n?.t(`validation.${key}`, toParams(error));
-    return translated && translated !== `validation.${key}` ? translated : null;
+    const translated = this.i18n?.t(`validation.${key}`, toParams(error), { fallback: '' });
+    return translated === undefined || translated === '' ? null : translated;
   }
 
   /**

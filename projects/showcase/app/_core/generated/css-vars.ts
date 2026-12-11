@@ -13,10 +13,10 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2457 hook(s) across 121 page(s). A property is here only when the
+ * 2490 hook(s) across 122 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
- * declares it also owns it: 80 declaration(s) are one component setting
+ * declares it also owns it: 84 declaration(s) are one component setting
  * another's hook (`--wr-icon-size` inside its own `<wr-icon>`) and belong on
  * the owner's page, not on the setter's. A row marked `host` is one the
  * component writes on its own host, from an input or from its state, and never
@@ -815,6 +815,37 @@ export const CSS_VARS = {
       { name: "--wr-tag-selected-color", default: "var(--wr-tag-color)", scope: ".wr-tag" },
     ],
   },
+  "reference/components/bottom-nav": {
+    subpath: "ngwr/bottom-nav",
+    vars: [
+      { name: "--wr-bottom-nav-bg", default: "var(--wr-color-surface)", scope: ".wr-bottom-nav" },
+      { name: "--wr-bottom-nav-border", default: "var(--wr-border-base)", scope: ".wr-bottom-nav" },
+      { name: "--wr-bottom-nav-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-bottom-nav" },
+      { name: "--wr-bottom-nav-current-bg", default: "var(--wr-color-primary-soft)", scope: ".wr-bottom-nav" },
+      { name: "--wr-bottom-nav-current-color", default: "var(--wr-color-primary-ink)", scope: ".wr-bottom-nav" },
+      { name: "--wr-bottom-nav-font-family", default: "var(--wr-font-family-base)", scope: ".wr-bottom-nav" },
+      { name: "--wr-bottom-nav-font-size", default: "var(--wr-text-xs)", scope: ".wr-bottom-nav" },
+      { name: "--wr-bottom-nav-font-weight", default: "var(--wr-font-weight-medium)", scope: ".wr-bottom-nav" },
+      { name: "--wr-bottom-nav-gap", default: "0.125rem", scope: ".wr-bottom-nav" },
+      { name: "--wr-bottom-nav-height", default: "3.5rem", scope: ".wr-bottom-nav" },
+      { name: "--wr-bottom-nav-hover-color", default: "var(--wr-color-on-surface)", scope: ".wr-bottom-nav" },
+      { name: "--wr-bottom-nav-icon-size", default: "var(--wr-icon-size-lg)", scope: ".wr-bottom-nav" },
+      { name: "--wr-bottom-nav-line-height", default: "var(--wr-text-xs-leading)", scope: ".wr-bottom-nav" },
+      { name: "--wr-bottom-nav-pill-height", default: "1.75rem", scope: ".wr-bottom-nav" },
+      { name: "--wr-bottom-nav-pill-radius", default: "var(--wr-border-radius-pill)", scope: ".wr-bottom-nav" },
+      { name: "--wr-bottom-nav-pill-width", default: "3.25rem", scope: ".wr-bottom-nav" },
+      { name: "--wr-bottom-nav-row-color", default: "var(--wr-color-on-surface)", scope: ".wr-bottom-nav__sheet" },
+      { name: "--wr-bottom-nav-row-font-size", default: "var(--wr-text-base)", scope: ".wr-bottom-nav__sheet" },
+      { name: "--wr-bottom-nav-row-gap", default: "var(--wr-space-md)", scope: ".wr-bottom-nav__sheet" },
+      { name: "--wr-bottom-nav-row-height", default: "2.75rem", scope: ".wr-bottom-nav__sheet" },
+      { name: "--wr-bottom-nav-row-hover-bg", default: "var(--wr-color-hover)", scope: ".wr-bottom-nav__sheet" },
+      { name: "--wr-bottom-nav-row-icon-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-bottom-nav__sheet" },
+      { name: "--wr-bottom-nav-row-padding-x", default: "var(--wr-space-sm)", scope: ".wr-bottom-nav__sheet" },
+      { name: "--wr-bottom-nav-row-radius", default: "var(--wr-border-radius-sm)", scope: ".wr-bottom-nav__sheet" },
+      { name: "--wr-bottom-nav-safe-area", default: "env(safe-area-inset-bottom, 0px)", scope: ".wr-bottom-nav" },
+      { name: "--wr-bottom-nav-z-index", default: "var(--wr-z-float)", scope: ".wr-bottom-nav" },
+    ],
+  },
   "reference/components/breadcrumbs": {
     subpath: "ngwr/breadcrumbs",
     vars: [
@@ -1477,8 +1508,8 @@ export const CSS_VARS = {
   "reference/components/editor": {
     subpath: "ngwr/editor",
     vars: [
-      { name: "--wr-editor-bg", default: "var(--wr-color-surface)", scope: ".wr-editor", overrides: 1 },
-      { name: "--wr-editor-border", default: "var(--wr-border-base)", scope: ".wr-editor", overrides: 1 },
+      { name: "--wr-editor-bg", default: "var(--wr-color-surface)", scope: ".wr-editor", overrides: 3 },
+      { name: "--wr-editor-border", default: "var(--wr-border-base)", scope: ".wr-editor", overrides: 2 },
       { name: "--wr-editor-color", default: "var(--wr-color-on-surface)", scope: ".wr-editor", overrides: 1 },
       { name: "--wr-editor-content-blockquote-border", default: "var(--wr-border-base)", scope: ".wr-editor" },
       { name: "--wr-editor-content-blockquote-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-editor" },
@@ -1516,9 +1547,9 @@ export const CSS_VARS = {
       { name: "--wr-editor-link-label-font-size", default: "var(--wr-text-sm)", scope: ".wr-editor-link" },
       { name: "--wr-editor-link-label-font-weight", default: "var(--wr-font-weight-medium)", scope: ".wr-editor-link" },
       { name: "--wr-editor-max-height", default: "none", scope: ".wr-editor" },
-      { name: "--wr-editor-min-height", default: "8rem", scope: ".wr-editor" },
-      { name: "--wr-editor-padding-x", default: "var(--wr-control-padding-x-md)", scope: ".wr-editor" },
-      { name: "--wr-editor-padding-y", default: "var(--wr-space-sm)", scope: ".wr-editor" },
+      { name: "--wr-editor-min-height", default: "8rem", scope: ".wr-editor", overrides: 1 },
+      { name: "--wr-editor-padding-x", default: "var(--wr-control-padding-x-md)", scope: ".wr-editor", overrides: 1 },
+      { name: "--wr-editor-padding-y", default: "var(--wr-space-sm)", scope: ".wr-editor", overrides: 1 },
       { name: "--wr-editor-placeholder", default: "var(--wr-color-placeholder)", scope: ".wr-editor" },
       { name: "--wr-editor-radius", default: "var(--wr-control-radius-md)", scope: ".wr-editor" },
       { name: "--wr-editor-ring", default: "transparent", scope: ".wr-editor", overrides: 1 },
@@ -2308,6 +2339,7 @@ export const CSS_VARS = {
       { name: "--wr-sidebar-meta-gap", default: "0.375rem", scope: ".wr-sidebar" },
       { name: "--wr-sidebar-padding", default: "var(--wr-space-sm)", scope: ".wr-sidebar" },
       { name: "--wr-sidebar-row-active-badge-bg", default: "var(--wr-color-surface)", scope: ".wr-sidebar" },
+      { name: "--wr-sidebar-row-active-bar-width", default: "0", scope: ".wr-sidebar" },
       { name: "--wr-sidebar-row-active-bg", default: "var(--wr-color-primary-soft)", scope: ".wr-sidebar", overrides: 1 },
       { name: "--wr-sidebar-row-active-color", default: "var(--wr-color-primary-ink)", scope: ".wr-sidebar", overrides: 1 },
       { name: "--wr-sidebar-row-active-icon", default: "var(--wr-color-primary)", scope: ".wr-sidebar", overrides: 1 },
@@ -2502,6 +2534,8 @@ export const CSS_VARS = {
       { name: "--wr-switch-font-size", default: "var(--wr-text-sm)", scope: ".wr-switch", overrides: 2 },
       { name: "--wr-switch-label-gap", default: "var(--wr-space-sm)", scope: ".wr-switch" },
       { name: "--wr-switch-line-height", default: "var(--wr-control-line-height-md)", scope: ".wr-switch", overrides: 2 },
+      { name: "--wr-switch-spinner", default: "var(--wr-color-primary)", scope: ".wr-switch" },
+      { name: "--wr-switch-spinner-size", default: "calc(var(--wr-switch-thumb-size) - 0.25rem)", scope: ".wr-switch" },
       { name: "--wr-switch-thumb", default: "var(--wr-color-surface)", scope: ".wr-switch" },
       { name: "--wr-switch-thumb-shadow", default: "var(--wr-shadow-xs)", scope: ".wr-switch" },
       { name: "--wr-switch-thumb-size", default: "0.875rem", scope: ".wr-switch", overrides: 2 },
@@ -2610,8 +2644,12 @@ export const CSS_VARS = {
       { name: "--wr-table-pin-shadow-ink", default: "light-dark(rgb(0 0 0 / 18%), rgb(0 0 0 / 45%))", scope: ".wr-table" },
       { name: "--wr-table-radius", default: "var(--wr-border-radius-base)", scope: ".wr-table" },
       { name: "--wr-table-resize-handle-bg", default: "var(--wr-border-base)", scope: ".wr-table" },
+      { name: "--wr-table-row-danger", default: "var(--wr-color-danger-soft)", scope: ".wr-table" },
       { name: "--wr-table-row-hover", default: "var(--wr-color-fill-subtle)", scope: ".wr-table" },
+      { name: "--wr-table-row-info", default: "var(--wr-color-info-soft)", scope: ".wr-table" },
       { name: "--wr-table-row-selected", default: "var(--wr-color-primary-soft)", scope: ".wr-table" },
+      { name: "--wr-table-row-success", default: "var(--wr-color-success-soft)", scope: ".wr-table" },
+      { name: "--wr-table-row-warning", default: "var(--wr-color-warning-soft)", scope: ".wr-table" },
       { name: "--wr-table-scroll-height", default: "30rem", scope: ".wr-table" },
       { name: "--wr-table-scroll-min-height", default: "16rem", scope: ".wr-table" },
       { name: "--wr-table-selection-bar-bg", default: "var(--wr-table-head-bg)", scope: ".wr-table" },

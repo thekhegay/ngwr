@@ -203,6 +203,7 @@ describe('WrPopoverHarness', () => {
     await details.open();
 
     expect(await details.getDescriptionText()).toBeNull();
+    expect(await details.getDescription()).toBeNull();
   });
 
   it('shows a tooltip on hover and wires it up as the trigger description', async () => {
@@ -217,6 +218,7 @@ describe('WrPopoverHarness', () => {
     // Resolving `aria-describedby` the way a screen reader would: the trigger
     // points at the pane, and the pane is the one element carrying the role.
     expect(await save.getDescriptionText()).toBe('Save changes');
+    expect(await save.getDescription()).toBe('Save changes');
     expect(await save.getPosition()).toBe('right');
     // A tooltip has no name of its own; it IS the description.
     expect(await save.getLabel()).toBeNull();

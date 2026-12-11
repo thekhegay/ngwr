@@ -375,4 +375,219 @@ describe('WrToast update, loading and promise', () => {
       expect(items()[0].querySelector('.wr-toast__title')?.textContent?.trim()).toBe('Profile');
     });
   });
+
+  describe('a key', () => {
+    const inOutlet = (root: HTMLElement): (string | undefined)[] =>
+      [...root.querySelectorAll<HTMLElement>('.wr-toast')].map(t =>
+        t.querySelector('.wr-toast__message')?.textContent?.trim()
+      );
+
+    it('updates the toast on screen instead of adding one', () => {
+      toast.show({ message: 'first', duration: 0 });
+      toast.danger('No connection (1)', { key: 'offline' });
+      toast.show({ message: 'last', duration: 0 });
+      tick();
+      const before = items()[1];
+
+      toast.show({ type: 'warning', title: 'Offline', message: 'No connection (2)', key: 'offline' });
+      tick();
+
+      expect(messages()).toEqual(['first', 'No connection (2)', 'last']);
+      expect(items()[1]).toBe(before);
+      expect(types()[1]).toBe('wr-toast--warning');
+      expect(before.querySelector('.wr-toast__title')?.textContent?.trim()).toBe('Offline');
+    });
+
+    it('takes the key through every shortcut', () => {
+      toast.info('a', { key: 'k' });
+      toast.success('b', { key: 'k' });
+      toast.warning('c', { key: 'k' });
+      toast.loading('d', { key: 'k' });
+      toast.danger('e', { key: 'k' });
+      tick();
+
+      expect(messages()).toEqual(['e']);
+      expect(types()).toEqual(['wr-toast--danger']);
+    });
+
+    it('puts back the default of an option the repeat leaves out', () => {
+      const run = vi.fn();
+      toast.show({
+        type: 'danger',
+        title: 'Offline',
+        message: 'No connection',
+        key: 'offline',
+        closable: false,
+        action: { label: 'Retry', run },
+      });
+      tick();
+
+      toast.show({ message: 'Still offline', key: 'offline' });
+      tick();
+
+      const [item] = items();
+      expect(types()).toEqual(['wr-toast--info']);
+      expect(item.querySelector('.wr-toast__title')).toBeNull();
+      expect(item.querySelector('.wr-toast__action--run')).toBeNull();
+      expect(item.querySelector('.wr-toast__action--close')).not.toBeNull();
+    });
+
+    it('starts the countdown again from the full duration', () => {
+      toast.danger('No connection (1)', { key: 'offline' });
+      tick();
+      vi.advanceTimersByTime(3000);
+
+      toast.danger('No connection (2)', { key: 'offline' });
+      tick();
+      expect(items()).toHaveLength(1);
+      vi.advanceTimersByTime(3999);
+      tick();
+      expect(messages()).toEqual(['No connection (2)']);
+
+      vi.advanceTimersByTime(1);
+      tick();
+      expect(items()).toHaveLength(0);
+    });
+
+    it('announces a repeat as update() does: the same live region, with the role of the new type', () => {
+      toast.info('Reconnecting', { key: 'offline' });
+      tick();
+      const [item] = items();
+      const bar = item.querySelector('.wr-toast__progress');
+
+      toast.danger('No connection', { key: 'offline' });
+      tick();
+
+      expect(items()).toEqual([item]);
+      expect(item.getAttribute('role')).toBe('alert');
+      expect(item.getAttribute('aria-live')).toBe('assertive');
+      expect(item.querySelector('.wr-toast__progress')).not.toBe(bar);
+    });
+
+    it('returns the handle of the toast on screen', () => {
+      const first = toast.danger('No connection (1)', { key: 'offline' });
+      const second = toast.danger('No connection (2)', { key: 'offline' });
+      tick();
+
+      expect(second).toBe(first);
+      expect(second.options.message).toBe('No connection (2)');
+
+      second.update({ message: 'Back online', type: 'success' });
+      tick();
+      expect(messages()).toEqual(['Back online']);
+
+      second.dismiss();
+      tick();
+      expect(items()).toHaveLength(0);
+    });
+
+    it('adds a fresh toast once the keyed one was dismissed', () => {
+      const first = toast.danger('No connection (1)', { key: 'offline' });
+      tick();
+      first.dismiss();
+      tick();
+
+      const second = toast.danger('No connection (2)', { key: 'offline' });
+      tick();
+
+      expect(messages()).toEqual(['No connection (2)']);
+      expect(second.id).not.toBe(first.id);
+    });
+
+    it('frees the key when the user closes the toast, when it expires and on dismissAll()', () => {
+      toast.danger('closed', { key: 'offline', duration: 0 });
+      tick();
+      items()[0].querySelector<HTMLButtonElement>('.wr-toast__action--close')!.click();
+      vi.runAllTimers();
+      tick();
+      expect(items()).toHaveLength(0);
+
+      toast.danger('expired', { key: 'offline' });
+      tick();
+      expect(messages()).toEqual(['expired']);
+      vi.advanceTimersByTime(4000);
+      tick();
+      expect(items()).toHaveLength(0);
+
+      toast.danger('cleared', { key: 'offline', duration: 0 });
+      toast.dismissAll();
+      tick();
+
+      toast.danger('fresh', { key: 'offline', duration: 0 });
+      toast.show({ message: 'other', duration: 0 });
+      tick();
+      expect(messages()).toEqual(['fresh', 'other']);
+    });
+
+    it('stacks different keys, and toasts with no key, as before', () => {
+      toast.danger('clock', { key: 'clock' });
+      toast.danger('diagram', { key: 'diagram' });
+      toast.danger('plain');
+      toast.danger('plain');
+      toast.danger('clock again', { key: 'clock' });
+      tick();
+
+      expect(messages()).toEqual(['clock again', 'diagram', 'plain', 'plain']);
+    });
+
+    it('keeps a sticky toast until it is closed: repeats only update it', () => {
+      toast.danger('No connection (1)', { key: 'offline', duration: 0 });
+      tick();
+      vi.advanceTimersByTime(60_000);
+      toast.danger('No connection (2)', { key: 'offline', duration: 0 });
+      tick();
+      vi.advanceTimersByTime(60_000);
+      tick();
+
+      expect(messages()).toEqual(['No connection (2)']);
+      expect(items()[0].querySelector('.wr-toast__progress')).toBeNull();
+    });
+
+    it('updates a keyed toast still waiting behind maxStack, which keeps its turn', () => {
+      for (let i = 1; i <= 5; i++) toast.show({ message: `${i}`, duration: 0 });
+      toast.danger('waiting', { key: 'offline', duration: 0 });
+      toast.show({ message: 'after', duration: 0 });
+      toast.danger('updated', { key: 'offline', duration: 0 });
+      tick();
+      expect(messages()).toEqual(['1', '2', '3', '4', '5']);
+
+      toast.dismiss(1);
+      toast.dismiss(2);
+      tick();
+
+      expect(messages()).toEqual(['3', '4', '5', 'updated', 'after']);
+    });
+
+    it('scopes a key to its stack: the global one and each outlet keep their own', () => {
+      const fixture = TestBed.createComponent(OutletHost);
+      fixture.detectChanges();
+      const root = fixture.nativeElement as HTMLElement;
+
+      const global = toast.danger('global (1)', { key: 'offline', duration: 0 });
+      const alarm = toast.danger('alarm (1)', { key: 'offline', outlet: 'alarms', duration: 0 });
+      toast.danger('global (2)', { key: 'offline', duration: 0 });
+      toast.danger('alarm (2)', { key: 'offline', outlet: 'alarms', duration: 0 });
+      tick();
+
+      expect(alarm).not.toBe(global);
+      expect(inOutlet(root)).toEqual(['alarm (2)']);
+      expect(messages()).toEqual(expect.arrayContaining(['global (2)', 'alarm (2)']));
+      expect(items()).toHaveLength(2);
+      fixture.destroy();
+    });
+
+    it('frees the key of a toast an outlet dropped past maxStack', () => {
+      const fixture = TestBed.createComponent(OutletHost);
+      fixture.detectChanges();
+      const root = fixture.nativeElement as HTMLElement;
+
+      toast.danger('keyed', { key: 'offline', outlet: 'alarms', duration: 0 });
+      for (let i = 1; i <= 5; i++) toast.show({ message: `${i}`, outlet: 'alarms', duration: 0 });
+      toast.danger('keyed again', { key: 'offline', outlet: 'alarms', duration: 0 });
+      tick();
+
+      expect(inOutlet(root)).toEqual(['2', '3', '4', '5', 'keyed again']);
+      fixture.destroy();
+    });
+  });
 });

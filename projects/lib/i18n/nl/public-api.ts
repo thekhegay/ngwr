@@ -506,6 +506,11 @@ export const wrNl: WrI18nCatalog = {
     am: 'a.m.',
     pm: 'p.m.',
   },
+  bottomNav: {
+    label: 'Hoofdnavigatie',
+    more: 'Meer',
+    containsCurrent: 'bevat de huidige pagina',
+  },
   sidebar: {
     label: 'Zijbalk',
     containsCurrent: 'bevat de huidige pagina',

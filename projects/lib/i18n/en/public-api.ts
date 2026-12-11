@@ -614,6 +614,11 @@ export const wrEn: WrI18nCatalog = {
     am: 'AM',
     pm: 'PM',
   },
+  bottomNav: {
+    label: 'Main navigation',
+    more: 'More',
+    containsCurrent: 'contains the current page',
+  },
   sidebar: {
     label: 'Sidebar',
     containsCurrent: 'contains the current page',

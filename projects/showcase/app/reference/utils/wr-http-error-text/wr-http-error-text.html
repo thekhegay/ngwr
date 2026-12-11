@@ -1,6 +1,7 @@
 <ngwr-doc-page
   title="wrHttpErrorText"
   since="16.6.0"
+  updated="17.2.0"
   description="A sentence for a failed request, in the active language. `wrHttpStatus` reads the status alone."
   [keywords]="[
     'wrHttpErrorText',
@@ -40,8 +41,9 @@
           <tr>
             <th scope="row">The response body</th>
             <td>
-              Only with <code>serverMessage: true</code>: <code>error.error.message</code>, or a body that is a plain
-              string. An empty one, or an HTML page from a proxy, is skipped.
+              Only with <code>serverMessage</code>. With <code>true</code>: <code>error.error.message</code>, or a body
+              that is a plain string. An empty one, or an HTML page from a proxy, is skipped. With a function: the text
+              it returns, unless that is empty.
             </td>
           </tr>
           <tr>
@@ -75,6 +77,18 @@
     description="For one screen, use `overrides`. For the whole app, put the key in your own catalog: it wins over ngwr's."
   >
     <ngwr-doc-code [code]="catalogSnippet" language="typescript" />
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Pick the server message"
+    description="With `serverMessage: true` a string body or a `message` field is shown as is, whatever the status and the language. Pass a function to decide which bodies to trust."
+  >
+    <ngwr-doc-code [code]="serverMessageSnippet" language="typescript" />
+
+    <p>
+      The function runs for any error that has a status. Return <code>null</code>, <code>undefined</code> or a blank
+      string to keep the sentence for the status. An error it throws is not caught.
+    </p>
   </ngwr-doc-section>
 
   <ngwr-doc-section title="API">

@@ -6,6 +6,9 @@
  */
 
 import type { Rule, SchematicContext, Tree } from '@angular-devkit/schematics';
+import * as ts from 'typescript';
+
+import { propertyKey, unwrap } from '../../utility/ast';
 
 /**
  * v16 to v17 migration. v17 dropped the theme tokens that were a second name
@@ -41,7 +44,11 @@ import type { Rule, SchematicContext, Tree } from '@angular-devkit/schematics';
  * - a bound `status` on `<wr-result>` it renames whose expression is neither a
  *   string nor names `'error'`: the value may be `'error'` in a field, an
  *   object or a type the template reads, out of reach of a template rule. Only
- *   the run that renames it reports it.
+ *   the run that renames it reports it;
+ * - the catalog keys `fileUpload.size` and `fileUpload.unit*`, as a key of a
+ *   `fileUpload` object in TypeScript or JSON and as a quoted `wrT` read. No
+ *   key replaces them, so there is nothing to rename them to;
+ * - `--wr-splitter-handle-border`, set or read: the grip has no border now.
  *
  * The declaring positions are `migration-v15`'s, and the rename and the report
  * share them, so a name the rename skips is always listed.
@@ -140,6 +147,41 @@ const BOUND_STATUS = new RegExp(
 /** An expression whose value is in sight: one string, or one that names `'error'` ({@link BOUND_ERROR}). */
 const VALUE_IN_SIGHT = /^\s*(["'])[^"']*\1\s*$|(["'])error\2/;
 
+const SPLITTER_BORDER = /(?<![\w-])--wr-splitter-handle-border(?![\w-])/g;
+
+const UPLOAD_KEY = String.raw`(?:size|unit(?:Byte|Kb|Mb|Gb|Tb))`;
+
+/** A quoted key path, which is how `wrT` and `WrI18n.t()` take one, escaped quotes of an inline template included. */
+const UPLOAD_READ = new RegExp(String.raw`(?<=['"\x60])fileUpload\.${UPLOAD_KEY}(?=\\?['"\x60])`, 'g');
+
+const UPLOAD_ENTRY = new RegExp(String.raw`^${UPLOAD_KEY}$`);
+
+/**
+ * Where a removed key sits as a direct key of a `fileUpload` object, in TypeScript or JSON. Direct only:
+ * `size` is too common a word to report one level further down. Parsed, so a comment or a string that
+ * looks like one is not one.
+ */
+function uploadKeys(path: string, text: string): number[] {
+  if (!text.includes('fileUpload')) return [];
+  const source = path.toLowerCase().endsWith('.json')
+    ? ts.parseJsonText(path, text)
+    : ts.createSourceFile(path, text, ts.ScriptTarget.Latest, true);
+  const offsets: number[] = [];
+  const walk = (node: ts.Node): void => {
+    if (ts.isPropertyAssignment(node) && propertyKey(node.name) === 'fileUpload') {
+      const value = unwrap(node.initializer);
+      if (ts.isObjectLiteralExpression(value)) {
+        for (const member of value.properties) {
+          if (UPLOAD_ENTRY.test(propertyKey(member.name))) offsets.push(member.getStart(source));
+        }
+      }
+    }
+    ts.forEachChild(node, walk);
+  };
+  walk(source);
+  return offsets;
+}
+
 const FAMILY = {
   tokens:
     'the colour tokens, from --wr-color-white to --wr-color-surface, from --wr-color-text-muted and ' +
@@ -172,6 +214,8 @@ function ngUpdateV17(): Rule {
     const declared: Hit[] = [];
     const bound: Hit[] = [];
     const renamed: Hit[] = [];
+    const upload: Hit[] = [];
+    const splitter: Hit[] = [];
     const families = new Set<string>();
     let rewritten = 0;
 
@@ -179,6 +223,13 @@ function ngUpdateV17(): Rule {
       const lower = path.toLowerCase();
       const code = lower.endsWith('.ts');
       const markup = code || lower.endsWith('.html');
+      // A catalog served over HTTP is a JSON file, read for the report alone.
+      if (lower.endsWith('.json')) {
+        const text = tree.readText(path);
+        const offsets = uploadKeys(path, text);
+        if (offsets.length > 0) upload.push({ path, lines: linesOf(text, offsets) });
+        return;
+      }
       if (!markup && !/\.(?:scss|sass|css)$/.test(lower)) return;
 
       const before = tree.readText(path);
@@ -208,7 +259,15 @@ function ngUpdateV17(): Rule {
         declared,
         [...after.matchAll(DROPPED_DECLARATION)].map(match => match.index)
       );
+      record(
+        splitter,
+        [...after.matchAll(SPLITTER_BORDER)].map(match => match.index)
+      );
       if (markup) {
+        record(upload, [
+          ...(code ? uploadKeys(path, after) : []),
+          ...[...after.matchAll(UPLOAD_READ)].map(match => match.index),
+        ]);
         record(
           bound,
           [...after.matchAll(BOUND_ERROR)].map(match => match.index + match[0].length - match[1].length)
@@ -256,6 +315,20 @@ function ngUpdateV17(): Rule {
       "Its expression was left as it is. Where the value can still be `'error'`, in a field, an object or a type " +
         "the template reads, make it `'danger'`: the template type check stops the build on it.",
       renamed
+    );
+    warn(
+      'a removed file upload catalog key',
+      '`fileUpload.size`, `fileUpload.unitByte`, `unitKb`, `unitMb`, `unitGb` and `unitTb` are gone: the file ' +
+        'upload prints sizes as `wrBytes` does, and nothing reads them. Delete them from your catalogs; no key ' +
+        'replaces them. A `fileUpload` object that is not an ngwr catalog is listed too: leave that one.',
+      upload
+    );
+    warn(
+      '`--wr-splitter-handle-border`',
+      'The hook is gone: the splitter draws the handle `wrResizable` draws, and its grip has no border, so this ' +
+        'reaches nothing now. Delete it; `--wr-splitter-divider-*` and the other `--wr-splitter-handle-*` hooks ' +
+        'size and colour the handle.',
+      splitter
     );
 
     if (rewritten === 0 && reported === 0) {

@@ -138,6 +138,19 @@ const user = await this.toast.promise(this.save(), {
   error: 'Not saved',
 });`,
 
+    repeats: `<wr-btn color="danger" (click)="failKeyed()">Fail again</wr-btn>
+<wr-btn color="danger" outlined (click)="fail()">Fail again</wr-btn>`,
+
+    repeatsTs: `private failures = 0;
+
+protected failKeyed(): void {
+  this.toast.danger(\`No connection (\${++this.failures})\`, { key: 'offline' });
+}
+
+protected fail(): void {
+  this.toast.danger(\`No connection (\${++this.failures})\`);
+}`,
+
     position: `this.toast.setPosition('bottom-end');`,
 
     outlet: `<div class="map" style="position: relative">
@@ -160,7 +173,8 @@ ref.dismiss();`,
   protected readonly serviceApi: readonly DocApiRow[] = [
     {
       name: 'show(options)',
-      description: 'Opens a toast and returns a handle (`update()`, `dismiss()`).',
+      description:
+        'Opens a toast and returns a handle (`update()`, `dismiss()`). With a `key` already in the stack, updates that toast.',
       type: '(WrToastOptions) => WrToastRef',
       default: '—',
     },
@@ -228,7 +242,7 @@ ref.dismiss();`,
     {
       name: 'update(patch)',
       description:
-        'Changes the toast in place and starts its countdown again. Takes every option but `outlet` and `position`.',
+        'Changes the toast in place and starts its countdown again. Takes every option but `key`, `outlet` and `position`.',
       type: '(WrToastUpdate) => void',
     },
     { name: 'dismiss()', description: 'Removes the toast.', type: '() => void' },
@@ -264,6 +278,12 @@ ref.dismiss();`,
     {
       name: 'outlet',
       description: 'Name of the `<wr-toast-outlet>` that renders the toast. Omitted: the global stack.',
+      type: 'string',
+    },
+    {
+      name: 'key',
+      description:
+        'Names what the toast is about. While a toast with this key is in the same stack, `show()` updates it and adds none.',
       type: 'string',
     },
     {
@@ -382,6 +402,16 @@ ref.dismiss();`,
       success: file => `${file} uploaded`,
       error: error => `Not uploaded: ${(error as Error).message}`,
     });
+  }
+
+  private failures = 0;
+
+  protected failKeyed(): void {
+    this.toast.danger(`No connection (${++this.failures})`, { key: 'offline' });
+  }
+
+  protected fail(): void {
+    this.toast.danger(`No connection (${++this.failures})`);
   }
 
   protected firePersistent(): void {

@@ -486,6 +486,11 @@ export const wrZh: WrI18nCatalog = {
     am: '上午',
     pm: '下午',
   },
+  bottomNav: {
+    label: '主导航',
+    more: '更多',
+    containsCurrent: '包含当前页面',
+  },
   sidebar: {
     label: '侧边栏',
     containsCurrent: '包含当前页面',

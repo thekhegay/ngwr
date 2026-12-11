@@ -154,6 +154,16 @@ describe('WrToastHarness', () => {
     expect(await rootLoader.getHarnessOrNull(WrToastHarness)).toBeNull();
   });
 
+  it('closes under the name the other harnesses use', async () => {
+    fixture.componentInstance.toast.show({ message: 'Saved', duration: 0 });
+    await fixture.whenStable();
+
+    await (await rootLoader.getHarness(WrToastHarness)).close();
+    await fixture.whenStable();
+
+    expect(await rootLoader.getHarnessOrNull(WrToastHarness)).toBeNull();
+  });
+
   it('reads the action label and presses it', async () => {
     let undone = 0;
     fixture.componentInstance.toast.show({
@@ -193,6 +203,17 @@ describe('WrToastHarness', () => {
     expect(await toast.isClosable()).toBe(false);
     expect(await toast.hasCopyAction()).toBe(false);
     await expect(toast.dismiss()).rejects.toThrow();
+  });
+
+  it('says why a toast cannot be dismissed, copied or run', async () => {
+    fixture.componentInstance.toast.show({ message: 'Plain', closable: false, duration: 0 });
+    await fixture.whenStable();
+
+    const toast = await rootLoader.getHarness(WrToastHarness);
+
+    await expect(toast.dismiss()).rejects.toThrow(/`closable` off/);
+    await expect(toast.copy()).rejects.toThrow(/showCopy: true/);
+    await expect(toast.runAction()).rejects.toThrow(/with an `action`/);
   });
 
   it('sees the auto-dismiss progress bar only when there is a duration to show', async () => {

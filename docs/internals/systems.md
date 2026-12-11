@@ -119,7 +119,9 @@ one component folder. Reach for them instead of hand-rolling:
   `wrHttpStatus(error)`: a sentence for a failed request from the `httpError`
   namespace, `httpError.<status>` first, then `4xx` / `5xx`, `network` for
   status 0 and `unknown`. Both duck-type the error and import nothing from
-  `@angular/common/http`. It is called from a `catch`, so it takes an
+  `@angular/common/http`. `serverMessage` is `true` for the body as is, or the
+  app's function of the error (17.2), whose blank answer keeps the status
+  sentence and whose throw is not caught. It is called from a `catch`, so it takes an
   `injector` option, as `wrFocusFirstInvalid` does, and reads `WrI18n` as
   optional: its English floor repeats the `en` catalog, and `http-error.spec.ts`
   holds the two equal.
@@ -133,7 +135,10 @@ one component folder. Reach for them instead of hand-rolling:
 - **Density** (`ngwr/density`) — `provideWr(withDensity())`, the `[wrDensity]`
   directive, `WrDensity` service; values sm / md / lg / touch
   drive the `--wr-density-*` multipliers. The feature also creates `WrDensity`
-  at boot, which is what writes `[data-wr-density]` on `<html>`.
+  at boot, which is what writes `[data-wr-density]` on `<html>`. `defaultDensity:
+'auto'` is `touch` under `(pointer: coarse)` and `md` otherwise, resolved once
+  at boot (nothing in the service listens to a media query) and `md` on a server;
+  `wrDensityPrePaintScript({ defaultDensity: 'auto' })` asks the same query.
 - **Breakpoints** (SCSS) — the mixin API via `@use 'ngwr/breakpoints'`
   (`media-up` / `media-down`). v15 removed the TypeScript service with
   `ngwr/media`: nothing in the library read it, and an app wanting a breakpoint
@@ -252,13 +257,23 @@ one component folder. Reach for them instead of hand-rolling:
   simply never moves for navigation — nothing throws, and this project's own
   site shipped a permanently-empty bar for the length of a release by missing
   exactly that. When you add a component that would inject `Router`, split it
-  the same way rather than paying the dependency for everyone. A third nested
+  the same way rather than paying the dependency for everyone (`ngwr/table/router`
+  and `ngwr/bottom-nav/router` did; the bar throws like the tab strip). A third nested
   entry point, `ngwr/utils/router`, holds `wrQueryParam`: a writable signal
   linked to one query parameter, batching every write of a task into one
-  navigation through a root `@Service()`. Two entry points
+  navigation through a root `@Service()`. A fourth, `ngwr/dialog/router`, holds
+  `wrUnsavedChangesGuard()`, a `canDeactivate` guard that asks through
+  `WrDialog.confirm()` when the routed component's `wrHasUnsavedChanges()` is
+  `true`, and `wrWarnBeforeUnload()`, which holds a `beforeunload` listener only
+  while its predicate is `true`. It sits under the dialog, not in
+  `ngwr/utils/router`, so a `wrQueryParam` user does not depend on the dialog
+  and the dialog does not import the router. It ships no copy: the caller
+  passes the title, and the button labels fall back to the `common.ok` and
+  `common.cancel` catalog keys. Two entry points
   still import `@angular/router` directly: `ngwr/sidebar` injects `Router` and
-  `ngwr/breadcrumbs` uses `RouterLink`. With the three nested ones they are the
-  only importers, which is why `@angular/router` is an OPTIONAL peer.
+  `ngwr/breadcrumbs` uses `RouterLink`. With the nested ones (`ngwr/table/router`
+  included) they are the only importers, which is why `@angular/router` is an
+  OPTIONAL peer.
 - **Shared code — don't reinvent these.** `ngwr/utils` (`coercion` incl.
   `wrNumAttr` for input transforms; plus `dom`, `guards`, `id`, `keyboard`,
   `css-size`, `css-value`, `fn`, `math` incl. `wrDecimal` and its `Add` /

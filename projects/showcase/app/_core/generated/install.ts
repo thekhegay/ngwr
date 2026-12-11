@@ -198,6 +198,9 @@ export const INSTALL = {
   "reference/components/badge": [
       { path: "ngwr/badge", symbols: ["WrBadge", "WrTag"], declarables: ["WrBadge", "WrTag"], styled: true },
   ],
+  "reference/components/bottom-nav": [
+      { path: "ngwr/bottom-nav", symbols: ["WrBottomNav", "WrBottomNavMore"], declarables: ["WrBottomNav", "WrBottomNavMore"], styled: true },
+  ],
   "reference/components/breadcrumbs": [
       { path: "ngwr/breadcrumbs", symbols: ["WrBreadcrumbs", "WrBreadcrumbsItem"], declarables: ["WrBreadcrumbs", "WrBreadcrumbsItem"], styled: true },
   ],
@@ -259,7 +262,7 @@ export const INSTALL = {
       { path: "ngwr/descriptions", symbols: ["WrDescriptionItem", "WrDescriptions"], declarables: ["WrDescriptionItem", "WrDescriptions"], styled: true },
   ],
   "reference/components/dialog": [
-      { path: "ngwr/dialog", symbols: ["WR_DIALOG_DATA", "WrDialog", "WrDialogClose", "WrDialogContent", "WrDialogFooter", "WrDialogTitle"], declarables: ["WrDialogClose", "WrDialogContent", "WrDialogFooter", "WrDialogTitle"], styled: true },
+      { path: "ngwr/dialog", symbols: ["WR_DIALOG_DATA", "WrDialog", "WrDialogClose", "WrDialogContent", "WrDialogFooter", "WrDialogRef", "WrDialogTitle"], declarables: ["WrDialogClose", "WrDialogContent", "WrDialogFooter", "WrDialogTitle"], styled: true },
   ],
   "reference/components/divider": [
       { path: "ngwr/divider", symbols: ["WrDivider"], declarables: ["WrDivider"], styled: true },

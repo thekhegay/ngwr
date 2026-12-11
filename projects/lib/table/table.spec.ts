@@ -1628,6 +1628,16 @@ describe('WrTable class hooks', () => {
     expect(bo.className).toBe('wr-table__tr');
   });
 
+  it('puts a tone class on the row beside the BEM one, and on no cell', () => {
+    fixture.componentInstance.rowClass.set(row => ((row['amount'] as number) < 0 ? 'wr-table__tr--danger' : null));
+    fixture.detectChanges();
+
+    const [ann, bo] = rows();
+    expect(ann.className).toBe('wr-table__tr wr-table__tr--danger');
+    expect(ann.querySelector('[class*="--danger"]')).toBeNull();
+    expect(bo.className).toBe('wr-table__tr');
+  });
+
   it('drops the class again when the predicate stops answering for a row', () => {
     const flag = signal(true);
     fixture.componentInstance.rowClass.set(row => (flag() && (row['amount'] as number) < 0 ? 'bg-red-50' : null));

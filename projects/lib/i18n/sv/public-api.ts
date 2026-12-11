@@ -491,6 +491,11 @@ export const wrSv: WrI18nCatalog = {
     am: 'fm',
     pm: 'em',
   },
+  bottomNav: {
+    label: 'Huvudnavigering',
+    more: 'Mer',
+    containsCurrent: 'innehåller den aktuella sidan',
+  },
   sidebar: {
     label: 'Sidopanel',
     containsCurrent: 'innehåller den aktuella sidan',

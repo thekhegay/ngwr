@@ -7,12 +7,15 @@
 
 import { Service, inject, signal } from '@angular/core';
 
+import type { WrToastRef } from './toast-ref';
 import { WR_TOAST_CONFIG } from './tokens';
 import type { WrToastOptions, WrToastUpdate } from './types';
 
 /** A toast in a channel, with the bookkeeping its countdown needs. */
 export type WrToastEntry = WrToastOptions & {
   readonly id: number;
+  /** The handle `show()` returned, which a repeat of the toast's `key` returns again. */
+  readonly ref?: WrToastRef;
   /** Auto-dismiss duration in ms after merging with the config. */
   readonly resolvedDuration: number;
   timer?: ReturnType<typeof setTimeout>;
@@ -69,6 +72,14 @@ export class WrToastChannel {
 
   find(id: number): WrToastEntry | undefined {
     return this.toasts().find(t => t.id === id);
+  }
+
+  /**
+   * The toast shown with this `key`, visible or queued. Read off the entries
+   * themselves, so a key is free the moment its toast leaves, by any path.
+   */
+  keyed(key: string): WrToastEntry | undefined {
+    return this.toasts().find(t => t.key === key) ?? this.queue.find(t => t.key === key);
   }
 
   add(entry: WrToastEntry): void {

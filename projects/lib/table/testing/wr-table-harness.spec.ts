@@ -934,3 +934,69 @@ describe('WrTableHarness — row links', () => {
     fixture.destroy();
   });
 });
+
+@Component({
+  imports: [WrTable],
+  template: `<wr-table rowKey="id" [columns]="columns" [items]="rows" rowSelection="multiple" />`,
+})
+class GroupedHeaderHost {
+  readonly columns: WrTableColumns = {
+    name: { title: 'Name' },
+    q1: { title: 'Q1', group: 'Sales' },
+    q2: { title: 'Q2', group: 'Sales' },
+    rent: { title: 'Rent', group: 'Costs' },
+  };
+  readonly rows = [{ id: 1, name: 'Ada', q1: 1, q2: 2, rent: 3 }];
+}
+
+describe('WrTableHarness grouped headers', () => {
+  it('reads each group and its span, and leaves the blank cells out', async () => {
+    TestBed.resetTestingModule();
+    const fixture = TestBed.createComponent(GroupedHeaderHost);
+    fixture.detectChanges();
+    const table = await TestbedHarnessEnvironment.loader(fixture).getHarness(WrTableHarness);
+
+    expect(await table.getColumnGroups()).toEqual([
+      { label: 'Sales', span: 2 },
+      { label: 'Costs', span: 1 },
+    ]);
+    expect(await table.getHeaderTexts()).toEqual(['Name', 'Q1', 'Q2', 'Rent']);
+    fixture.destroy();
+  });
+
+  it('answers empty for a table with no grouped column', async () => {
+    TestBed.resetTestingModule();
+    const fixture = TestBed.createComponent(LinkHost);
+    fixture.detectChanges();
+    const table = await TestbedHarnessEnvironment.loader(fixture).getHarness(WrTableHarness);
+
+    expect(await table.getColumnGroups()).toEqual([]);
+    fixture.destroy();
+  });
+});
+
+@Component({
+  imports: [WrTable],
+  template: `<wr-table rowKey="id" [columns]="columns" [items]="items" [rowClass]="tone" />`,
+})
+class ToneHost {
+  readonly columns = COLUMNS;
+  readonly items = ROWS;
+  readonly tone = (row: Record<string, unknown>): string | null =>
+    row['id'] === 1 ? 'overdue wr-table__tr--danger' : row['id'] === 2 ? 'overdue' : null;
+}
+
+describe('WrTableHarness — row tones', () => {
+  it('reads the tone class of a row, and null for a row with none', async () => {
+    TestBed.resetTestingModule();
+    const fixture = TestBed.createComponent(ToneHost);
+    fixture.detectChanges();
+    const table = await TestbedHarnessEnvironment.loader(fixture).getHarness(WrTableHarness);
+    const [ada, linus, grace] = await table.getRows();
+
+    expect(await ada.getTone()).toBe('danger');
+    expect(await linus.getTone()).toBeNull();
+    expect(await grace.getTone()).toBeNull();
+    fixture.destroy();
+  });
+});

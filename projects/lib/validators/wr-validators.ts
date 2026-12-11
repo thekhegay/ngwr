@@ -69,6 +69,9 @@ function mod97(iban: string): number {
   return remainder;
 }
 
+/** A full date-only string, the one bound `maxDate`'s `endOfDay` widens. */
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
+
 /**
  * A bound or a value as milliseconds, read as `wrParseDate` reads it. A date-only
  * string (`'2026-01-01'`) is that day's LOCAL midnight, so `minDate('2026-01-01')`
@@ -249,7 +252,9 @@ export const WrValidators = {
     return (control: AbstractControl): ValidationErrors | null => {
       const target = control.parent?.get(targetName);
       if (!target) return null;
-      return control.value === target.value ? null : { match: { target: targetName } };
+      const a = (control.value as unknown) ?? '';
+      const b = (target.value as unknown) ?? '';
+      return a === b ? null : { match: { target: targetName } };
     };
   },
 
@@ -385,9 +390,22 @@ export const WrValidators = {
    * Value (Date | parseable) must be ≤ `max`. A date-only string (`'2026-12-31'`),
    * as the bound or the value, is that day's LOCAL midnight, and a backend's
    * `'2026-12-31 14:30:00'` is read as its `T` form.
+   *
+   * So a date-only bound refuses its own day once the value carries a time.
+   * `{ endOfDay: true }` reads a `YYYY-MM-DD` bound as the whole day, for a datetime
+   * field: `maxDate('2026-12-31', { endOfDay: true })` accepts 31 December
+   * 14:30 and refuses 1 January. A bound with a time, a `Date` or a number
+   * stays exact.
    */
-  maxDate: (max: Date | string | number): ValidatorFn => {
-    const maxMs = toMs(max);
+  maxDate: (max: Date | string | number, options: { readonly endOfDay?: boolean } = {}): ValidatorFn => {
+    let maxMs = toMs(max);
+    if (options.endOfDay && typeof max === 'string' && DAY.test(max.trim()) && !Number.isNaN(maxMs)) {
+      const end = new Date(maxMs);
+      end.setDate(end.getDate() + 1);
+      // A midnight a DST jump skips parses as 01:00; the next day starts at 00:00.
+      end.setHours(0, 0, 0, 0);
+      maxMs = end.getTime() - 1;
+    }
     return (control: AbstractControl): ValidationErrors | null => {
       const v: unknown = control.value;
       if (v == null || v === '') return null;

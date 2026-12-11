@@ -126,6 +126,13 @@ export default class SidebarPage {
     },
   ];
 
+  /** A flat menu: no nested list, so no guide for the bar to sit on. */
+  protected readonly barEntries: readonly WrSidebarEntry[] = [
+    { title: 'Sidebar', icon: 'layers', url: ['/reference/components', 'sidebar'] },
+    { title: 'Tabs', icon: 'book', url: ['/reference/components', 'tabs'] },
+    { title: 'Breadcrumbs', icon: 'archive', url: ['/reference/components', 'breadcrumbs'] },
+  ];
+
   protected readonly actionFiles: readonly DocCodeFile[] = [
     { label: 'HTML', language: 'angular-html', code: `<wr-sidebar [entries]="entries" />` },
     {
@@ -153,6 +160,14 @@ export default class SidebarPage {
   --wr-sidebar-row-active-icon: var(--wr-color-success); // icon
   --wr-sidebar-row-active-indicator: var(--wr-color-success); // nested bar, group dot
 }`,
+    barHook: `.wr-sidebar {
+  --wr-sidebar-row-active-bar-width: 3px;
+}`,
+    barEntries: `protected readonly entries: WrSidebarEntry[] = [
+  { title: 'Sidebar', icon: 'layers', url: ['/sidebar'] },
+  { title: 'Tabs', icon: 'book', url: ['/tabs'] },
+  { title: 'Breadcrumbs', icon: 'archive', url: ['/breadcrumbs'] },
+];`,
     template: `<wr-sidebar [entries]="entries" />`,
     rows: `protected readonly entries: WrSidebarEntry[] = [
   { title: 'Introduction', icon: 'book', url: ['/intro'] },
@@ -179,6 +194,12 @@ export default class SidebarPage {
   // Without exact, '/' matches every URL
   { title: 'Home', url: ['/'], activeOptions: { exact: true } },
   { title: 'Orders', url: ['/orders'] }, // stays active on /orders/42
+];`,
+    query: `protected readonly entries: WrSidebarEntry[] = [
+  // on /orders?shift=2 a click goes to /reports?shift=2
+  { title: 'Reports', url: ['/reports'], queryParamsHandling: 'preserve' },
+  // on /orders?shift=2 a click goes to /archive?shift=2&view=wide
+  { title: 'Archive', url: ['/archive'], queryParams: { view: 'wide' }, queryParamsHandling: 'merge' },
 ];`,
   };
 
@@ -245,13 +266,15 @@ export default class SidebarPage {
     },
     {
       name: 'WrSidebarItem',
-      description: '`WrSidebarRow` plus `{ url, disabled?, activeOptions? }`: a page.',
+      description:
+        '`WrSidebarRow` plus `{ url, queryParams?, queryParamsHandling?, fragment?, disabled?, activeOptions? }`: a page.',
       type: 'interface',
       default: '—',
     },
     {
       name: 'WrSidebarGroup',
-      description: '`WrSidebarRow` plus `{ children, url?, defaultOpen? }`: a group, and a page too with `url`.',
+      description:
+        '`WrSidebarRow` plus `{ children, url?, queryParams?, queryParamsHandling?, fragment?, defaultOpen? }`: a group, and a page too with `url`.',
       type: 'interface',
       default: '—',
     },

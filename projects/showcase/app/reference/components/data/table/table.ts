@@ -23,6 +23,7 @@ import {
   type WrTableEditable,
   type WrTableFilterChange,
   type WrTableLoadingMode,
+  type WrTableRowClass,
   type WrTableSortState,
   type WrTableState,
   wrSortRows,
@@ -34,6 +35,7 @@ import TablePreview from './table.preview';
 import {
   DocApiComponent,
   type DocApiRow,
+  type DocCodeFile,
   DocCodeComponent,
   DocOverviewComponent,
   DocPageComponent,
@@ -41,6 +43,13 @@ import {
   DocSnippetComponent,
 } from '#core/components';
 import { API } from '#core/generated/api';
+
+const TONES: Record<string, string> = {
+  Overdue: 'wr-table__tr--danger',
+  'Due soon': 'wr-table__tr--warning',
+  Paid: 'wr-table__tr--success',
+  'In review': 'wr-table__tr--info',
+};
 
 interface Row extends Record<string, unknown> {
   name: string;
@@ -394,6 +403,77 @@ export default class TablePageComponent {
     email: { title: 'Email', resizable: true, width: 240 },
     role: { title: 'Role', resizable: true },
   };
+
+  protected readonly toneRows: readonly Record<string, unknown>[] = [
+    { id: 'A-1042', customer: 'Northwind', city: 'Rotterdam', due: '2026-11-28', amount: 1840, status: 'Overdue' },
+    { id: 'A-1043', customer: 'Lumen', city: 'Almaty', due: '2026-12-12', amount: 420, status: 'Due soon' },
+    { id: 'A-1044', customer: 'Harbor', city: 'Lisbon', due: '2026-12-02', amount: 960, status: 'Paid' },
+    { id: 'A-1045', customer: 'Quill', city: 'Toronto', due: '2026-12-20', amount: 75, status: 'In review' },
+    { id: 'A-1046', customer: 'Fjord', city: 'Bergen', due: '2027-01-15', amount: 3100, status: 'Open' },
+  ];
+  protected readonly toneColumns: WrTableColumns = {
+    id: { title: 'Invoice', pin: 'left' },
+    customer: { title: 'Customer' },
+    city: { title: 'City' },
+    due: { title: 'Due' },
+    amount: { title: 'Amount', align: 'end' },
+    status: { title: 'Status' },
+  };
+  protected readonly toneSelected = signal<readonly unknown[]>(['A-1043']);
+  protected readonly rowTone: WrTableRowClass = row => TONES[row['status'] as string] ?? null;
+  protected readonly toneFiles: readonly DocCodeFile[] = [
+    {
+      label: 'HTML',
+      language: 'angular-html',
+      code: `<wr-table
+  rowSelection="multiple"
+  rowKey="id"
+  [(selection)]="selected"
+  [columns]="columns"
+  [items]="rows"
+  [rowClass]="rowTone"
+/>`,
+    },
+    {
+      label: 'TS',
+      language: 'angular-ts',
+      code: `import { signal } from '@angular/core';
+import { WrTable, type WrTableColumns, type WrTableRowClass } from 'ngwr/table';
+
+const TONES: Record<string, string> = {
+  Overdue: 'wr-table__tr--danger',
+  'Due soon': 'wr-table__tr--warning',
+  Paid: 'wr-table__tr--success',
+  'In review': 'wr-table__tr--info',
+};
+
+readonly columns: WrTableColumns = {
+  id: { title: 'Invoice', pin: 'left' },
+  customer: { title: 'Customer' },
+  status: { title: 'Status' },
+};
+
+readonly rows = [
+  { id: 'A-1042', customer: 'Northwind', status: 'Overdue' },
+  { id: 'A-1043', customer: 'Lumen', status: 'Due soon' },
+  { id: 'A-1044', customer: 'Harbor', status: 'Paid' },
+  { id: 'A-1045', customer: 'Quill', status: 'In review' },
+  { id: 'A-1046', customer: 'Fjord', status: 'Open' },
+];
+
+readonly selected = signal<readonly unknown[]>(['A-1043']);
+
+readonly rowTone: WrTableRowClass = row => TONES[row['status'] as string] ?? null;`,
+    },
+    {
+      label: 'SCSS',
+      language: 'scss',
+      code: `// Optional: a tint of your own.
+.wr-table {
+  --wr-table-row-warning: color-mix(in srgb, var(--wr-color-warning) 20%, transparent);
+}`,
+    },
+  ];
 
   protected readonly selected = signal<readonly unknown[]>([]);
   protected readonly selectedAcross = signal<readonly unknown[]>([]);

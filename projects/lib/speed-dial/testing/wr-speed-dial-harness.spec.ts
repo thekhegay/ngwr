@@ -143,6 +143,15 @@ describe('WrSpeedDialHarness', () => {
     expect(fixture.componentInstance.picked).toEqual(['share']);
   });
 
+  it('moves focus onto the trigger', async () => {
+    const harness = await dial();
+    expect(await harness.isTriggerFocused()).toBe(false);
+
+    await harness.focusTrigger();
+
+    expect(await harness.isTriggerFocused()).toBe(true);
+  });
+
   it('opens on its own when asked to pick from a closed dial', async () => {
     const harness = await dial();
     expect(await harness.isOpen()).toBe(false);

@@ -1,0 +1,132 @@
+<!-- A list, not a <nav>: the host already IS the navigation landmark. -->
+<ul class="wr-bottom-nav__list">
+  @for (node of bar(); track $index) {
+    <li class="wr-bottom-nav__cell">
+      @if (node.href !== null) {
+        <a
+          class="wr-bottom-nav__item"
+          [class.wr-bottom-nav__item--current]="node.current"
+          [attr.href]="node.href"
+          [attr.aria-current]="node.current ? 'page' : null"
+          (click)="activate(node, $event, false)"
+        >
+          <ng-container [ngTemplateOutlet]="tab" [ngTemplateOutletContext]="{ $implicit: node }" />
+        </a>
+      } @else {
+        <button
+          type="button"
+          class="wr-bottom-nav__item"
+          [class.wr-bottom-nav__item--current]="node.current"
+          [attr.aria-current]="node.current ? 'page' : null"
+          (click)="activate(node, $event, false)"
+        >
+          <ng-container [ngTemplateOutlet]="tab" [ngTemplateOutletContext]="{ $implicit: node }" />
+        </button>
+      }
+    </li>
+  }
+  @if (hasMore()) {
+    <li class="wr-bottom-nav__cell">
+      <!-- Never `aria-current`: More is not a page. The modifier paints it and the hidden text says why. -->
+      <button
+        type="button"
+        class="wr-bottom-nav__item wr-bottom-nav__item--more"
+        aria-haspopup="dialog"
+        [class.wr-bottom-nav__item--current]="moreHoldsCurrent()"
+        [attr.aria-expanded]="moreOpen()"
+        [attr.aria-controls]="moreOpen() ? sheetId : null"
+        (click)="moreOpen.set(true)"
+      >
+        <span class="wr-bottom-nav__icon">
+          <!-- Inline chrome, not user-customisable. -->
+          <svg
+            class="wr-bottom-nav__ellipsis"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="1" />
+            <circle cx="19" cy="12" r="1" />
+            <circle cx="5" cy="12" r="1" />
+          </svg>
+        </span>
+        <span class="wr-bottom-nav__label">{{ resolvedMoreLabel() }}</span>
+        @if (moreHoldsCurrent()) {
+          <span class="wr-bottom-nav__sr">{{ containsCurrentLabel() }}</span>
+        }
+      </button>
+    </li>
+  }
+</ul>
+
+@if (hasMore()) {
+  <wr-drawer position="bottom" height="fit-content" maxHeight="85dvh" rounded safeArea [(open)]="moreOpen">
+    <h2 wrDrawerTitle>{{ resolvedMoreLabel() }}</h2>
+    <div wrDrawerContent class="wr-bottom-nav__sheet" [id]="sheetId">
+      @if (sheet().length > 0) {
+        <ul class="wr-bottom-nav__sheet-list">
+          @for (node of sheet(); track $index) {
+            <li>
+              @if (node.href !== null) {
+                <a
+                  class="wr-bottom-nav__row"
+                  [class.wr-bottom-nav__row--current]="node.current"
+                  [attr.href]="node.href"
+                  [attr.aria-current]="node.current ? 'page' : null"
+                  (click)="activate(node, $event, true)"
+                >
+                  <ng-container [ngTemplateOutlet]="row" [ngTemplateOutletContext]="{ $implicit: node }" />
+                </a>
+              } @else {
+                <button
+                  type="button"
+                  class="wr-bottom-nav__row"
+                  [class.wr-bottom-nav__row--current]="node.current"
+                  [attr.aria-current]="node.current ? 'page' : null"
+                  (click)="activate(node, $event, true)"
+                >
+                  <ng-container [ngTemplateOutlet]="row" [ngTemplateOutletContext]="{ $implicit: node }" />
+                </button>
+              }
+            </li>
+          }
+        </ul>
+      }
+      <ng-content select="[wrBottomNavMore]" />
+    </div>
+  </wr-drawer>
+}
+
+<!-- The badge is a picture: the name is the title, then what the count counts. -->
+<ng-template #tab let-value>
+  @let node = asNode(value);
+  <span class="wr-bottom-nav__icon wr-badge-anchor">
+    @if (node.icon) {
+      <wr-icon [name]="node.icon" />
+    }
+    @if (node.count !== null) {
+      <wr-badge anchor color="danger" size="sm" shape="pill" aria-hidden="true" [count]="node.count" />
+    }
+  </span>
+  <span class="wr-bottom-nav__label">{{ node.title }}</span>
+  @if (node.countText) {
+    <span class="wr-bottom-nav__sr">{{ node.countText }}</span>
+  }
+</ng-template>
+
+<ng-template #row let-value>
+  @let node = asNode(value);
+  @if (node.icon) {
+    <wr-icon class="wr-bottom-nav__row-icon" [name]="node.icon" />
+  }
+  <span class="wr-bottom-nav__row-title">{{ node.title }}</span>
+  @if (node.count !== null) {
+    <wr-badge color="danger" size="sm" shape="pill" aria-hidden="true" [count]="node.count" />
+    <span class="wr-bottom-nav__sr">{{ node.countText }}</span>
+  }
+</ng-template>

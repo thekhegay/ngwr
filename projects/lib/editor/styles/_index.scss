@@ -86,6 +86,18 @@
     border-color var(--wr-transition-base),
     background var(--wr-transition-base);
 
+  // Flat: the document as page text. Before `--focused`, which still paints the
+  // border and the halo. The hooks are set on the modifier, so a consumer
+  // overrides them on `.wr-editor--flat`.
+  &--flat {
+    --wr-editor-bg: transparent;
+    --wr-editor-border: transparent;
+    --wr-editor-min-height: 0;
+    // Lengths, not a bare 0: the padding multiplies them in calc(), where 0 stays a number.
+    --wr-editor-padding-y: 0px;
+    --wr-editor-padding-x: 0px;
+  }
+
   &--focused {
     --wr-editor-border: var(--wr-color-primary);
     --wr-editor-ring: var(--wr-focus-field-halo);
@@ -99,6 +111,10 @@
     --wr-editor-color: var(--wr-color-on-surface-muted);
     --wr-editor-bg: var(--wr-color-fill);
     cursor: not-allowed;
+  }
+
+  &--flat#{&}--disabled {
+    --wr-editor-bg: transparent;
   }
 
   // ---------------------------------------------------------------------------
@@ -116,6 +132,11 @@
     // The frame's corners, which the toolbar would otherwise square off.
     border-start-start-radius: inherit;
     border-start-end-radius: inherit;
+  }
+
+  // The text has no padding of its own to stand off the toolbar's rule.
+  &--flat &__toolbar {
+    margin-block-end: var(--wr-space-sm);
   }
 
   &__separator {
@@ -226,6 +247,11 @@
       @include theme.focus-ring;
       outline-offset: -2px;
     }
+  }
+
+  // No frame to paint over, and no padding between an inset ring and the text.
+  &--flat &__preview--static:focus-visible {
+    outline-offset: var(--wr-focus-ring-offset);
   }
 
   &--disabled &__surface,

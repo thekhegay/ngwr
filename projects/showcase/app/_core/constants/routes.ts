@@ -176,6 +176,7 @@ export const ROUTES = {
       avatar: { path: 'avatar', title: 'Avatar' },
       backTop: { path: 'back-top', title: 'Back to Top' },
       badge: { path: 'badge', title: 'Badge' },
+      bottomNav: { path: 'bottom-nav', title: 'Bottom Nav' },
       breadcrumbs: { path: 'breadcrumbs', title: 'Breadcrumbs' },
       burger: { path: 'burger', title: 'Burger' },
       button: { path: 'button', title: 'Button' },

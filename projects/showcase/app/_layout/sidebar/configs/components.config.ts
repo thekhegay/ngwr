@@ -112,6 +112,7 @@ export const COMPONENT_GROUPS: readonly SidebarGroup[] = [
     children: [
       wrLink(ROUTES.reference, ROUTES.reference.components, ROUTES.reference.components.anchor),
       wrLink(ROUTES.reference, ROUTES.reference.components, ROUTES.reference.components.backTop),
+      wrLink(ROUTES.reference, ROUTES.reference.components, ROUTES.reference.components.bottomNav),
       wrLink(ROUTES.reference, ROUTES.reference.components, ROUTES.reference.components.breadcrumbs),
       wrLink(ROUTES.reference, ROUTES.reference.components, ROUTES.reference.components.burger),
       wrLink(ROUTES.reference, ROUTES.reference.components, ROUTES.reference.components.dropdown),

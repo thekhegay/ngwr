@@ -35,7 +35,12 @@ root barrel for components: the root `ngwr` exports only `provideWr()`.
 | `ngwr/animations/typewriter` | `import { WrTypewriter } from 'ngwr/animations/typewriter'` | `wr-typewriter` |
 | `ngwr/avatar` | `import { WrAvatar } from 'ngwr/avatar'` | `wr-avatar-group` `wr-avatar` |
 | `ngwr/back-top` | `import { WrBackTop } from 'ngwr/back-top'` | `wr-back-top` |
+| `ngwr/back-top/testing` | `import { WrBackTopHarness } from 'ngwr/back-top/testing'` | — |
 | `ngwr/badge` | `import { WrBadge } from 'ngwr/badge'` | `wr-badge` `wr-tag` |
+| `ngwr/badge/testing` | `import { WrTagHarness } from 'ngwr/badge/testing'` | — |
+| `ngwr/bottom-nav` | `import { WrBottomNav } from 'ngwr/bottom-nav'` | `[wrBottomNavMore]` `wr-bottom-nav` |
+| `ngwr/bottom-nav/router` | `import { WrBottomNavRouting } from 'ngwr/bottom-nav/router'` | `[wrBottomNavRouting]` |
+| `ngwr/bottom-nav/testing` | `import { WrBottomNavHarness } from 'ngwr/bottom-nav/testing'` | — |
 | `ngwr/breadcrumbs` | `import { WrBreadcrumbs } from 'ngwr/breadcrumbs'` | `wr-breadcrumbs-item` `wr-breadcrumbs` |
 | `ngwr/breadcrumbs/testing` | `import { WrBreadcrumbsHarness } from 'ngwr/breadcrumbs/testing'` | — |
 | `ngwr/burger` | `import { WrBurger } from 'ngwr/burger'` | `wr-burger` |
@@ -108,9 +113,10 @@ root barrel for components: the root `ngwr` exports only `provideWr()`.
 | `ngwr/date-picker/testing` | `import { WrDatePickerDayHarness } from 'ngwr/date-picker/testing'` | — |
 | `ngwr/date-stamp` | `import { WrDateStamp } from 'ngwr/date-stamp'` | `wr-date-stamp` |
 | `ngwr/date-stamp/testing` | `import { WrDateStampHarness } from 'ngwr/date-stamp/testing'` | — |
-| `ngwr/density` | `import { WrDensity } from 'ngwr/density'` | `[wrDensity]` |
+| `ngwr/density` | `import { WrDensity, WrDensityDirective } from 'ngwr/density'` | `[wrDensity]` |
 | `ngwr/descriptions` | `import { WrDescriptions } from 'ngwr/descriptions'` | `wr-description-item` `wr-descriptions` |
-| `ngwr/dialog` | `import { WrDialog } from 'ngwr/dialog'` | `[wrDialogClose]` `[wrDialogContent]` `[wrDialogFooter]` `[wrDialogTitle]` |
+| `ngwr/dialog` | `import { WrDialog, WrDialogClose, WrDialogContent, WrDialogFooter, WrDialogTitle } from 'ngwr/dialog'` | `[wrDialogClose]` `[wrDialogContent]` `[wrDialogFooter]` `[wrDialogTitle]` |
+| `ngwr/dialog/router` | `import { wrUnsavedChangesGuard } from 'ngwr/dialog/router'` | — |
 | `ngwr/dialog/testing` | `import { WrDialogHarness } from 'ngwr/dialog/testing'` | — |
 | `ngwr/directives` | `import { WrAutofocus } from 'ngwr/directives'` | `[wrAutofocus]` `textarea[wrAutosize]` `[wrClickOutside]` `[wrCopyToClipboard]` `[wrFitText]` `[wrInView]` |
 | `ngwr/divider` | `import { WrDivider } from 'ngwr/divider'` | `wr-divider` |
@@ -121,6 +127,7 @@ root barrel for components: the root `ngwr` exports only `provideWr()`.
 | `ngwr/editor` | `import { WrEditor } from 'ngwr/editor'` | `wr-editor` |
 | `ngwr/editor/testing` | `import { WrEditorHarness } from 'ngwr/editor/testing'` | — |
 | `ngwr/empty` | `import { WrEmpty } from 'ngwr/empty'` | `wr-empty` |
+| `ngwr/empty/testing` | `import { WrEmptyHarness } from 'ngwr/empty/testing'` | — |
 | `ngwr/event-calendar` | `import { WrEventCalendar } from 'ngwr/event-calendar'` | `ng-template[wrCalendarEvent]` `wr-event-calendar` |
 | `ngwr/event-calendar/testing` | `import { WrEventCalendarChipHarness } from 'ngwr/event-calendar/testing'` | — |
 | `ngwr/file-upload` | `import { WrFileUpload } from 'ngwr/file-upload'` | `wr-file-upload` |
@@ -129,8 +136,8 @@ root barrel for components: the root `ngwr` exports only `provideWr()`.
 | `ngwr/form/testing` | `import { WrFormFieldHarness } from 'ngwr/form/testing'` | — |
 | `ngwr/graph` | `import { WrGraph } from 'ngwr/graph'` | `ng-template[wrGraphNode]` `wr-graph` |
 | `ngwr/graph/testing` | `import { WrGraphHarness } from 'ngwr/graph/testing'` | — |
-| `ngwr/hotkey` | `import { WrHotkey } from 'ngwr/hotkey'` | `[wrHotkey]` |
-| `ngwr/i18n` | `import { WrI18n } from 'ngwr/i18n'` | `[wrT]` |
+| `ngwr/hotkey` | `import { WrHotkey, WrHotkeyBinding } from 'ngwr/hotkey'` | `[wrHotkey]` |
+| `ngwr/i18n` | `import { WrI18n, WrTDirective } from 'ngwr/i18n'` | `[wrT]` |
 | `ngwr/i18n/ar` | `import { wrAr } from 'ngwr/i18n/ar'` | — |
 | `ngwr/i18n/cs` | `import { wrCs } from 'ngwr/i18n/cs'` | — |
 | `ngwr/i18n/de` | `import { wrDe } from 'ngwr/i18n/de'` | — |
@@ -170,13 +177,14 @@ root barrel for components: the root `ngwr` exports only `provideWr()`.
 | `ngwr/lightbox` | `import { WrLightbox } from 'ngwr/lightbox'` | `wr-lightbox` |
 | `ngwr/lightbox/testing` | `import { WrLightboxHarness } from 'ngwr/lightbox/testing'` | — |
 | `ngwr/list` | `import { WrList } from 'ngwr/list'` | `wr-list-item` `wr-list` |
+| `ngwr/list/testing` | `import { WrListHarness } from 'ngwr/list/testing'` | — |
 | `ngwr/load-state` | `import { WrLoadState } from 'ngwr/load-state'` | `ng-template[wrLoadStateContent]` `ng-template[wrLoadStateLoading]` `ng-template[wrLoadStateError]` `ng-template[wrLoadStateEmpty]` `wr-load-state` |
 | `ngwr/load-state/testing` | `import { WrLoadStateHarness } from 'ngwr/load-state/testing'` | — |
-| `ngwr/loading-bar` | `import { WrLoadingBar } from 'ngwr/loading-bar'` | `wr-loading-bar` |
+| `ngwr/loading-bar` | `import { WrLoadingBarComponent } from 'ngwr/loading-bar'` | `wr-loading-bar` |
 | `ngwr/loading-bar/router` | `import { provideWrLoadingBarRouter } from 'ngwr/loading-bar/router'` | — |
 | `ngwr/mention` | `import { WrMention } from 'ngwr/mention'` | `wr-mention-panel` `[wrMention]` |
 | `ngwr/mention/testing` | `import { WrMentionHarness } from 'ngwr/mention/testing'` | — |
-| `ngwr/meta` | `import { WrMeta } from 'ngwr/meta'` | `[wrMeta]` |
+| `ngwr/meta` | `import { WrMeta, WrMetaBinding } from 'ngwr/meta'` | `[wrMeta]` |
 | `ngwr/overlay` | `import { WrOverlayContainer } from 'ngwr/overlay'` | — |
 | `ngwr/page-header` | `import { WrPageHeader } from 'ngwr/page-header'` | `wr-page-header` |
 | `ngwr/pagination` | `import { WrPagination } from 'ngwr/pagination'` | `wr-pagination` |
@@ -198,9 +206,10 @@ root barrel for components: the root `ngwr` exports only `provideWr()`.
 | `ngwr/resizable` | `import { WrResizable } from 'ngwr/resizable'` | `[wrResizable]` |
 | `ngwr/resizable/testing` | `import { WrResizableHarness } from 'ngwr/resizable/testing'` | — |
 | `ngwr/result` | `import { WrResult } from 'ngwr/result'` | `wr-result-404` `wr-result-403` `wr-result-500` `wr-result` |
+| `ngwr/result/testing` | `import { WrResultHarness } from 'ngwr/result/testing'` | — |
 | `ngwr/schema-form` | `import { WrSchemaForm } from 'ngwr/schema-form'` | `wr-schema-form` |
 | `ngwr/schema-form/testing` | `import { WrSchemaFormArrayHarness } from 'ngwr/schema-form/testing'` | — |
-| `ngwr/scroll` | `import { WrScroll } from 'ngwr/scroll'` | `[wrScrollFollow]` |
+| `ngwr/scroll` | `import { WrScroll, WrScrollFollow } from 'ngwr/scroll'` | `[wrScrollFollow]` |
 | `ngwr/segmented` | `import { WrSegmented } from 'ngwr/segmented'` | `wr-segmented` |
 | `ngwr/segmented/testing` | `import { WrSegmentedHarness } from 'ngwr/segmented/testing'` | — |
 | `ngwr/select` | `import { WrSelect } from 'ngwr/select'` | `ng-template[wrSelectLoadError]` `wr-option-group` `ng-template[wrOptionLeading]` `wr-option` `[wrSelectHeader]` `[wrSelectFooter]` `wr-select` |
@@ -218,6 +227,7 @@ root barrel for components: the root `ngwr` exports only `provideWr()`.
 | `ngwr/splitter` | `import { WrSplitter } from 'ngwr/splitter'` | `wr-splitter` |
 | `ngwr/splitter/testing` | `import { WrSplitterHarness } from 'ngwr/splitter/testing'` | — |
 | `ngwr/statistic` | `import { WrStatistic } from 'ngwr/statistic'` | `wr-statistic-countdown` `wr-statistic-group` `wr-statistic` |
+| `ngwr/statistic/testing` | `import { WrStatisticHarness } from 'ngwr/statistic/testing'` | — |
 | `ngwr/stepper` | `import { WrStepper } from 'ngwr/stepper'` | `wr-step` `wr-stepper` |
 | `ngwr/stepper/testing` | `import { WrStepHarness } from 'ngwr/stepper/testing'` | — |
 | `ngwr/storage` | `import { WrStorage } from 'ngwr/storage'` | — |
@@ -233,10 +243,10 @@ root barrel for components: the root `ngwr` exports only `provideWr()`.
 | `ngwr/textarea/testing` | `import { WrTextareaHarness } from 'ngwr/textarea/testing'` | — |
 | `ngwr/theme` | `import { WrTheme } from 'ngwr/theme'` | — |
 | `ngwr/timeline` | `import { WrTimeline } from 'ngwr/timeline'` | `wr-timeline-item` `wr-timeline` |
-| `ngwr/toast` | `import { WrToast } from 'ngwr/toast'` | `wr-toast-outlet` |
+| `ngwr/toast` | `import { WrToast, WrToastOutlet } from 'ngwr/toast'` | `wr-toast-outlet` |
 | `ngwr/toast/testing` | `import { WrToastHarness } from 'ngwr/toast/testing'` | — |
 | `ngwr/toolbar` | `import { WrToolbar } from 'ngwr/toolbar'` | `wr-toolbar` |
-| `ngwr/tour` | `import { WrTour } from 'ngwr/tour'` | `wr-tour-popup` |
+| `ngwr/tour` | `import { WrTour, WrTourPopup } from 'ngwr/tour'` | `wr-tour-popup` |
 | `ngwr/tour/testing` | `import { WrTourHarness } from 'ngwr/tour/testing'` | — |
 | `ngwr/transfer` | `import { WrTransfer } from 'ngwr/transfer'` | `wr-transfer` |
 | `ngwr/transfer/testing` | `import { WrTransferHarness } from 'ngwr/transfer/testing'` | — |
@@ -248,7 +258,7 @@ root barrel for components: the root `ngwr` exports only `provideWr()`.
 | `ngwr/validators` | `import { WrValidators } from 'ngwr/validators'` | — |
 | `ngwr/version` | `import { NGWR_VERSION } from 'ngwr/version'` | — |
 | `ngwr/virtual-scroll` | `import { WrVirtualScroll } from 'ngwr/virtual-scroll'` | `wr-virtual-scroll` |
-| `ngwr/window` | `import { WrWindowManager } from 'ngwr/window'` | `wr-window-taskbar` |
+| `ngwr/window` | `import { WrWindowManager, WrWindowTaskbar } from 'ngwr/window'` | `wr-window-taskbar` |
 | `ngwr/window/testing` | `import { WrWindowHarness } from 'ngwr/window/testing'` | — |
 
 Descriptions and every public export per entry point:

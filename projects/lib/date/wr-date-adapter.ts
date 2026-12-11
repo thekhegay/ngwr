@@ -210,6 +210,25 @@ const NAMED_KEYS: ReadonlySet<string> = new Set(Object.keys(INTL_OPTIONS));
  */
 const PART_RE = /'((?:[^']|'')*)'|yyyy|yy|y|MMMM|MMM|MM|M|dd|d|HH|H|hh|h|mm|ss|a/g;
 
+/** A two-digit year in the window from 80 years before to 19 years after the current year. */
+function wrExpandTwoDigitYear(n: number): number {
+  const current = new Date().getFullYear();
+  let year = Math.floor(current / 100) * 100 + n;
+  if (year > current + 19) year -= 100;
+  else if (year < current - 80) year += 100;
+  return year;
+}
+
+/** A calendar date moved by `amount` months, the day clamped to the target month (31 January to 28 February). */
+function shiftMonth(year: number, month: number, day: number, amount: number): [number, number, number] {
+  const total = year * 12 + month + amount;
+  const y = Math.floor(total / 12);
+  const m = total - y * 12;
+  const last = new Date(0);
+  last.setUTCFullYear(y, m + 1, 0);
+  return [y, m, Math.min(day, last.getUTCDate())];
+}
+
 /** The text a quoted run stands for: `''` alone is one quote, and so is `''` inside a run. */
 function unquote(quoted: string): string {
   return quoted === '' ? "'" : quoted.replaceAll("''", "'");
@@ -354,7 +373,9 @@ export abstract class WrDateAdapter<TDate = Date> {
    * adapter that treats one as a raw pattern prints its letters into the field.
    * v15 added them; an adapter written for v14 has to handle them.
    *
-   * Supported tokens for raw strings: `yyyy`, `yy`, `y` (the full year, as
+   * Supported tokens for raw strings: `yyyy`, `yy` (parsed into the window from 80 years
+   * before to 19 years after the current year, so `85` is 1985 and `30` is 2030 in 2026),
+   * `y` (the full year, as
    * `DatePipe` reads it: `d MMM y`), `MMMM`, `MMM`, `MM`, `M`,
    * `dd`, `d`, `HH`, `H`, `hh`, `h`, `mm`, `ss`, `a` (the locale's day-period
    * marker — `PM`, `م`, `午後`).
@@ -419,6 +440,28 @@ export abstract class WrDateAdapter<TDate = Date> {
 
   /** `0` Sunday, `1` Monday — locale-dependent. */
   abstract getFirstDayOfWeek(): number;
+
+  /**
+   * How many days of the new year a week needs to be its week 1, `1` to `7`,
+   * for `wrWeekOfYear`, `wrWeekStart` and the date picker's `week` mode. `4` is
+   * the ISO rule, the week holding 4 January, in every locale. Override it to
+   * count another way: `1` makes the week holding 1 January week 1, as US
+   * calendars do, and `7` the first full week.
+   *
+   * @example
+   * ```ts
+   * class UsWeeksAdapter extends WrNativeDateAdapter {
+   *   override getMinimalDaysInFirstWeek(): number {
+   *     return 1;
+   *   }
+   * }
+   *
+   * provideWr(withDates({ adapter: UsWeeksAdapter }));
+   * ```
+   */
+  getMinimalDaysInFirstWeek(): number {
+    return 4;
+  }
 
   /** Names ordered from `getFirstDayOfWeek()` onwards. Length 7. */
   abstract getDayOfWeekNames(style: 'narrow' | 'short' | 'long'): readonly string[];
@@ -588,31 +631,19 @@ export class WrNativeDateAdapter extends WrDateAdapter<Date> {
   // Immutable math
 
   addYears(date: Date, amount: number): Date {
-    const wall = this.wall(date);
-    if (wall) {
-      wall.setUTCFullYear(wall.getUTCFullYear() + amount);
-      return this.instant(wall);
-    }
-    const d = this.clone(date);
-    d.setFullYear(d.getFullYear() + amount);
-    return d;
+    return this.addMonths(date, amount * 12);
   }
 
   addMonths(date: Date, amount: number): Date {
     const wall = this.wall(date);
     if (wall) {
-      const day = wall.getUTCDate();
-      wall.setUTCDate(1);
-      wall.setUTCMonth(wall.getUTCMonth() + amount);
-      wall.setUTCDate(Math.min(day, new Date(wall.getUTCFullYear(), wall.getUTCMonth() + 1, 0).getDate()));
+      wall.setUTCFullYear(...shiftMonth(wall.getUTCFullYear(), wall.getUTCMonth(), wall.getUTCDate(), amount));
       return this.instant(wall);
     }
+    // Year, month and day in one call: a step through day 1 can land on a midnight that
+    // daylight saving skips, and the hour moves.
     const d = this.clone(date);
-    const desiredDay = d.getDate();
-    d.setDate(1);
-    d.setMonth(d.getMonth() + amount);
-    // Clamp day to the new month's length (Jan 31 + 1 month → Feb 28/29).
-    d.setDate(Math.min(desiredDay, this.getDaysInMonth(d)));
+    d.setFullYear(...shiftMonth(d.getFullYear(), d.getMonth(), d.getDate(), amount));
     return d;
   }
 
@@ -669,6 +700,7 @@ export class WrNativeDateAdapter extends WrDateAdapter<Date> {
   // while still accepting any other string as a raw token pattern.
   format(date: Date, formatKeyOrString: WrDateFormat | (string & {})): string {
     if (wrIsNamedFormat(formatKeyOrString)) {
+      if (Number.isNaN(date.getTime())) return '';
       const wall = this.wall(date);
       return wall ? this.intl(formatKeyOrString, true).format(wall) : this.intl(formatKeyOrString).format(date);
     }
@@ -981,7 +1013,7 @@ export class WrNativeDateAdapter extends WrDateAdapter<Date> {
           parts.year = n;
           break;
         case 'yy':
-          parts.year = 2000 + n;
+          parts.year = wrExpandTwoDigitYear(n);
           break;
         case 'MM':
         case 'M':
@@ -1165,9 +1197,8 @@ export class WrNativeDateAdapter extends WrDateAdapter<Date> {
       if (Number.isNaN(n)) return null;
       switch (field.kind) {
         case 'year':
-          // Two digits mean this century, the same reading the `yy` token gives — the
-          // picker's own doc promises `1/5/25` cleans up to 2025.
-          parts.year = captured.length <= 2 ? 2000 + n : n;
+          // Two digits read as the `yy` token reads them; `1/5/25` cleans up to 2025.
+          parts.year = captured.length <= 2 ? wrExpandTwoDigitYear(n) : n;
           break;
         case 'month':
           parts.month = n - 1;

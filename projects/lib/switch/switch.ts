@@ -22,6 +22,7 @@ import {
 import type { FormCheckboxControl } from '@angular/forms/signals';
 
 import { useFormFieldAria } from 'ngwr/form';
+import { WrSpinner } from 'ngwr/spinner';
 import { wrRandomId, wrCheckStyles } from 'ngwr/utils';
 
 /** Whether `el` holds text, or an element with a name of its own, that can label a control. */
@@ -53,6 +54,7 @@ export type WrSwitchSize = 'sm' | 'md' | 'lg';
   selector: 'wr-switch',
   templateUrl: './switch.html',
   encapsulation: ViewEncapsulation.None,
+  imports: [WrSpinner],
   host: {
     class: 'wr-switch',
     '[class]': 'classes()',
@@ -116,6 +118,26 @@ export class WrSwitch implements FormCheckboxControl {
    */
   readonly readonly = input(false, { transform: coerceBooleanProperty });
 
+  /**
+   * Show a spinner in the thumb and mark the input `aria-busy`. Clicks and Space
+   * are ignored meanwhile. The switch stays focusable and is not disabled, so
+   * focus does not leave it while a request is in flight.
+   *
+   * @default false
+   */
+  readonly loading = input(false, { transform: coerceBooleanProperty });
+
+  /**
+   * Leave `checked` to the app. A click or Space emits `checkedRequest` with the
+   * state the user asked for and writes nothing: the switch keeps showing
+   * `checked` until the app binds a new value. For a direct `[checked]` binding
+   * to a server value, not for a form field: with `[formField]` the form owns
+   * the value.
+   *
+   * @default false
+   */
+  readonly controlled = input(false, { transform: coerceBooleanProperty });
+
   /** The surrounding `<wr-form-field>`'s error state. @internal */
   protected readonly fieldAria = useFormFieldAria();
 
@@ -124,6 +146,12 @@ export class WrSwitch implements FormCheckboxControl {
 
   /** On / off state. Bound by `[formField]`, or two-way via `[(checked)]`. */
   readonly checked = model<boolean>(false);
+
+  /**
+   * The state the user asked for. Emitted only while `controlled`, in place of
+   * the write to `checked`.
+   */
+  readonly checkedRequest = output<boolean>();
 
   /** Emitted on blur so a bound field can mark itself touched. */
   readonly touch = output<void>();
@@ -154,6 +182,7 @@ export class WrSwitch implements FormCheckboxControl {
     if (this.checked()) parts.push('wr-switch--checked');
     if (this.disabled()) parts.push('wr-switch--disabled');
     else if (this.readonly()) parts.push('wr-switch--readonly');
+    if (this.loading()) parts.push('wr-switch--loading');
     return parts.join(' ');
   });
 
@@ -169,21 +198,30 @@ export class WrSwitch implements FormCheckboxControl {
   // Template handlers
 
   /**
-   * Cancel the toggle while readonly. `change` never fires for a click whose
+   * Cancel the toggle while readonly or loading. `change` never fires for a click whose
    * default was prevented, so this is the only guard the pointer and Space paths
    * need; `onInputChange` keeps its own for a synthetic `change`.
    */
   protected onInputClick(event: Event): void {
-    if (this.readonly()) event.preventDefault();
+    if (this.readonly() || this.loading()) event.preventDefault();
   }
 
   protected onInputChange(event: Event): void {
-    if (this.readonly()) {
+    const native = event.target as HTMLInputElement;
+    if (this.readonly() || this.loading()) {
       // A synthetic `change` cannot be prevented — put the DOM back instead.
-      (event.target as HTMLInputElement).checked = this.checked();
+      native.checked = this.checked();
       return;
     }
-    this.checked.set((event.target as HTMLInputElement).checked);
+    const next = native.checked;
+    if (this.controlled()) {
+      // The box toggled itself, and an unchanged `[checked]` binding is never
+      // written again, so the DOM goes back by hand.
+      native.checked = this.checked();
+      this.checkedRequest.emit(next);
+      return;
+    }
+    this.checked.set(next);
   }
 
   protected onInputBlur(): void {

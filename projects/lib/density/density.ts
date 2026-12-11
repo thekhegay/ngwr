@@ -10,7 +10,7 @@ import { Service, type Signal, effect, inject, signal } from '@angular/core';
 
 import { WrStorage } from 'ngwr/storage';
 
-import { WR_DENSITY_CONFIG, type WrDensityValue } from './density-config';
+import { AUTO_DENSITY_QUERY, WR_DENSITY_CONFIG, type WrDensityValue } from './density-config';
 
 const VALID: readonly WrDensityValue[] = ['sm', 'md', 'lg', 'touch'];
 
@@ -28,7 +28,8 @@ function isDensity(v: unknown): v is WrDensityValue {
  * - **Persisted** via {@link WrStorage} (swap the engine globally if you
  *   need a different store).
  * - **Booted at startup** by `provideWr(withDensity(...))`, which also sets
- *   the default. Without it nothing writes the attribute until something
+ *   the default; `defaultDensity: 'auto'` picks `touch` on a coarse pointer
+ *   and `md` otherwise, once at boot. Without it nothing writes the attribute until something
  *   injects this service.
  *
  * @example
@@ -49,7 +50,7 @@ export class WrDensity {
   /** Active density. */
   readonly current: Signal<WrDensityValue>;
 
-  private readonly _current = signal<WrDensityValue>(this.readPersisted() ?? this.config.defaultDensity);
+  private readonly _current = signal<WrDensityValue>(this.readPersisted() ?? this.defaultDensity());
 
   constructor() {
     this.current = this._current.asReadonly();
@@ -74,6 +75,15 @@ export class WrDensity {
     const next = order[(i + 1) % order.length];
     this._current.set(next);
     this.persist(next);
+  }
+
+  private defaultDensity(): WrDensityValue {
+    const density = this.config.defaultDensity;
+    if (density !== 'auto') return density;
+    // No `matchMedia` on a server: it renders `md`, and the pre-paint script
+    // answers the query before the first paint.
+    const view = this.doc.defaultView;
+    return typeof view?.matchMedia === 'function' && view.matchMedia(AUTO_DENSITY_QUERY).matches ? 'touch' : 'md';
   }
 
   // Persistence

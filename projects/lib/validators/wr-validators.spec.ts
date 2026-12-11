@@ -267,6 +267,15 @@ describe('WrValidators.match', () => {
     expect(half.get('confirm')?.errors).toEqual({ match: { target: 'password' } });
   });
 
+  it('reads null, undefined and an empty string as one empty value', () => {
+    const form = new FormGroup({
+      password: new FormControl<string | null>(null),
+      confirm: new FormControl<string | null>('', [WrValidators.match('password')]),
+    });
+    form.get('confirm')?.updateValueAndValidity();
+    expect(form.get('confirm')?.errors).toBeNull();
+  });
+
   it('passes when there is no such sibling — a missing target is not the user’s error', () => {
     const detached = new FormControl('x', WrValidators.match('nope'));
     expect(detached.errors).toBeNull();
@@ -377,6 +386,43 @@ describe('WrValidators.minDate / maxDate', () => {
       expect(from(control(value)), value).toEqual(early);
       expect(until(control(value)), value).toEqual(late);
     }
+  });
+
+  it('reads a date-only max as the whole day under endOfDay', () => {
+    const exact = WrValidators.maxDate('2026-12-31');
+    const wholeDay = WrValidators.maxDate('2026-12-31', { endOfDay: true });
+    const refused = { maxDate: { max: '2026-12-31' } };
+
+    expect(exact(control(new Date(2026, 11, 31, 14, 30)))).toEqual(refused);
+    expect(wholeDay(control(new Date(2026, 11, 31, 14, 30)))).toBeNull();
+    expect(wholeDay(control('2026-12-31T23:59:59.999'))).toBeNull();
+    expect(wholeDay(control('2026-12-31'))).toBeNull();
+    expect(wholeDay(control(new Date(2027, 0, 1)))).toEqual(refused);
+    expect(wholeDay(control('2027-01-01'))).toEqual(refused);
+  });
+
+  it("ends the whole day at the next midnight when DST skips the bound day's own", () => {
+    const zone = process.env['TZ'];
+    process.env['TZ'] = 'America/Santiago';
+    try {
+      const wholeDay = WrValidators.maxDate('2026-09-06', { endOfDay: true });
+      expect(wholeDay(control(new Date(new Date(2026, 8, 7).getTime() - 1)))).toBeNull();
+      expect(wholeDay(control(new Date(2026, 8, 7, 0, 30)))).toEqual({ maxDate: { max: '2026-09-06' } });
+    } finally {
+      if (zone === undefined) delete process.env['TZ'];
+      else process.env['TZ'] = zone;
+    }
+  });
+
+  it('keeps a max with a time exact under endOfDay', () => {
+    const late = { maxDate: { max: '2026-12-31T10:00' } };
+    expect(WrValidators.maxDate('2026-12-31T10:00', { endOfDay: true })(control('2026-12-31T14:30'))).toEqual(late);
+    expect(WrValidators.maxDate('2026-12-31T10:00', { endOfDay: true })(control('2026-12-31T10:00'))).toBeNull();
+
+    const midnight = new Date(2026, 11, 31);
+    expect(WrValidators.maxDate(midnight, { endOfDay: true })(control(new Date(2026, 11, 31, 14, 30)))).toEqual({
+      maxDate: { max: midnight },
+    });
   });
 
   it('treats an unparsable value as out of bounds', () => {

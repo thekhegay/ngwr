@@ -504,6 +504,11 @@ export const wrKo: WrI18nCatalog = {
     am: '오전',
     pm: '오후',
   },
+  bottomNav: {
+    label: '기본 탐색',
+    more: '더보기',
+    containsCurrent: '현재 페이지 포함',
+  },
   sidebar: {
     label: '사이드바',
     containsCurrent: '현재 페이지 포함',

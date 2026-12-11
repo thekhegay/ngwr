@@ -1,7 +1,15 @@
 import { TestBed } from '@angular/core/testing';
 
 import { provideWr } from 'ngwr';
-import { WrDateAdapter, withDates, wrPeriodEnd, wrPeriodStart, wrWeekOfYear, wrWeekStart } from 'ngwr/date';
+import {
+  WrDateAdapter,
+  WrNativeDateAdapter,
+  withDates,
+  wrPeriodEnd,
+  wrPeriodStart,
+  wrWeekOfYear,
+  wrWeekStart,
+} from 'ngwr/date';
 import { describe, expect, it } from 'vitest';
 
 /** `en-GB` weeks start on Monday, `en-US` weeks on Sunday. */
@@ -87,6 +95,51 @@ describe('wrWeekOfYear / wrWeekStart', () => {
     // Week 1 holds 4 January, here Sunday 4 January 2026 itself.
     expect(ymd(wrWeekStart(adapter, 2026, 1))).toBe('2026-1-4');
     expect(wrWeekOfYear(adapter, new Date(2026, 0, 2))).toEqual({ week: 53, year: 2025 });
+  });
+
+  it('counts from the week holding 1 January when the adapter asks for one day', () => {
+    class UsWeeksAdapter extends WrNativeDateAdapter {
+      override getMinimalDaysInFirstWeek(): number {
+        return 1;
+      }
+    }
+    TestBed.configureTestingModule({ providers: [provideWr(withDates({ adapter: UsWeeksAdapter, locale: 'en-US' }))] });
+    const adapter = TestBed.inject<WrDateAdapter<Date>>(WrDateAdapter);
+
+    // 1 January 2027 is a Friday, in the week of Sunday 27 December 2026.
+    expect(wrWeekOfYear(adapter, new Date(2026, 11, 31))).toEqual({ week: 1, year: 2027 });
+    expect(wrWeekOfYear(adapter, new Date(2027, 0, 1))).toEqual({ week: 1, year: 2027 });
+    expect(wrWeekOfYear(adapter, new Date(2027, 0, 4))).toEqual({ week: 2, year: 2027 });
+    expect(wrWeekOfYear(adapter, new Date(2027, 0, 7))).toEqual({ week: 2, year: 2027 });
+    expect(wrWeekOfYear(adapter, new Date(2026, 11, 26))).toEqual({ week: 52, year: 2026 });
+    expect(ymd(wrWeekStart(adapter, 2027, 1))).toBe('2026-12-27');
+    expect(wrWeekStart(adapter, 2026, 53)).toBeNull();
+    for (let week = 1; week <= 52; week++) {
+      const start = wrWeekStart(adapter, 2027, week);
+      expect(start && wrWeekOfYear(adapter, start)).toEqual({ week, year: 2027 });
+    }
+  });
+
+  it('keeps the 4 January rule on the same days without it', () => {
+    const adapter = adapterFor('en-US');
+
+    expect(adapter.getMinimalDaysInFirstWeek()).toBe(4);
+    expect(wrWeekOfYear(adapter, new Date(2026, 11, 31))).toEqual({ week: 52, year: 2026 });
+    expect(wrWeekOfYear(adapter, new Date(2027, 0, 1))).toEqual({ week: 52, year: 2026 });
+    expect(wrWeekOfYear(adapter, new Date(2027, 0, 4))).toEqual({ week: 1, year: 2027 });
+    expect(wrWeekOfYear(adapter, new Date(2027, 0, 7))).toEqual({ week: 1, year: 2027 });
+  });
+
+  it('falls back to four days when an adapter answers outside 1 to 7', () => {
+    class OddAdapter extends WrNativeDateAdapter {
+      override getMinimalDaysInFirstWeek(): number {
+        return 0;
+      }
+    }
+    TestBed.configureTestingModule({ providers: [provideWr(withDates({ adapter: OddAdapter, locale: 'en-GB' }))] });
+    const adapter = TestBed.inject<WrDateAdapter<Date>>(WrDateAdapter);
+
+    expect(wrWeekOfYear(adapter, new Date(2027, 0, 1))).toEqual({ week: 53, year: 2026 });
   });
 
   it('round-trips every week of a year', () => {

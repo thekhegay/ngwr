@@ -23,6 +23,14 @@
 // A row whose link has the focus ring, which the row draws for it.
 $row-link-focused: ':has(> td > .wr-table__row-link:focus-visible)';
 
+// The row tones and the hook each one paints with, see `&__tr--<tone>`.
+$row-tones: (
+  danger: var(--wr-table-row-danger),
+  warning: var(--wr-table-row-warning),
+  success: var(--wr-table-row-success),
+  info: var(--wr-table-row-info),
+);
+
 // The controls in a linked row that keep the pointer, see `&__tr--link`.
 $row-controls: "a[href], button, input, select, textarea, label, [role='button'], [contenteditable]:not([contenteditable='false']), [wrTableIgnoreRowClick], .wr-table__actions";
 
@@ -121,6 +129,11 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
   --wr-table-tree-toggle-hover-bg: var(--wr-color-hover);
   --wr-table-tree-toggle-hover-color: var(--wr-color-on-surface);
   --wr-table-row-selected: var(--wr-color-primary-soft);
+  // The tint of a row wearing `wr-table__tr--<tone>`, which `rowClass` returns.
+  --wr-table-row-danger: var(--wr-color-danger-soft);
+  --wr-table-row-warning: var(--wr-color-warning-soft);
+  --wr-table-row-success: var(--wr-color-success-soft);
+  --wr-table-row-info: var(--wr-color-info-soft);
   --wr-table-expand-btn-color: var(--wr-color-on-surface-muted);
   --wr-table-expand-btn-hover-color: var(--wr-color-on-surface);
   --wr-table-detail-bg: var(--wr-color-fill-subtle);
@@ -793,6 +806,32 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     }
   }
 
+  // --- Row tones --------------------------------------------------------------
+  // A layer over the row's colour, so the hover fill and the selection tint show
+  // through it. Each selector outranks, or ties and follows, the state rule it
+  // layers on. A pinned cell is opaque and repeats the layers itself.
+  @each $tone, $tint in $row-tones {
+    &__tr#{&}__tr--#{$tone},
+    &__tr--#{$tone} > &__td--pin-left,
+    &__tr--#{$tone} > &__td--pin-right {
+      background-image: linear-gradient($tint, $tint);
+    }
+
+    &__tr--#{$tone}#{&}__tr--selected > &__td--pin-left,
+    &__tr--#{$tone}#{&}__tr--selected > &__td--pin-right {
+      background-image:
+        linear-gradient($tint, $tint), linear-gradient(var(--wr-table-row-selected), var(--wr-table-row-selected));
+    }
+
+    &__tr--#{$tone}#{&}__tr--link:hover > &__td--pin-left,
+    &__tr--#{$tone}#{&}__tr--link:hover > &__td--pin-right,
+    &__tr--#{$tone}#{&}__tr--clickable:hover > &__td--pin-left,
+    &__tr--#{$tone}#{&}__tr--clickable:hover > &__td--pin-right {
+      background-image:
+        linear-gradient($tint, $tint), linear-gradient(var(--wr-table-row-hover), var(--wr-table-row-hover));
+    }
+  }
+
   // --- Row links (`rowLink`) --------------------------------------------------
   // One empty anchor per row, stretched under the cells. The row is its own
   // stacking context, so the link sits below every cell and the cells let the
@@ -1368,6 +1407,15 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     box-shadow: none;
     background-color: transparent;
     background-image: none;
+  }
+
+  // The pair above loses to a toned row's cell rules, and the card already wears
+  // the row's own layer.
+  @each $tone, $tint in $row-tones {
+    .wr-table--responsive .wr-table__tr.wr-table__tr--#{$tone} > .wr-table__td--pin-left,
+    .wr-table--responsive .wr-table__tr.wr-table__tr--#{$tone} > .wr-table__td--pin-right {
+      background-image: none;
+    }
   }
 
   // An unfrozen cell no longer covers the row's ring, so it draws no stretch of

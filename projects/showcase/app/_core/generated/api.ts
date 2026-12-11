@@ -140,6 +140,17 @@ export const API = {
     { name: "stagger", description: "Gap between the start of one piece and the next, in ms. Unset, the mode decides: 70 for words, 28 for letters. Either way the whole reveal spreads over 1.2 s at most, so for a long text the gap shrinks until the last piece starts by then.", type: "number | null", default: "null" },
     { name: "delay", description: "Pause between the host entering the viewport and the first piece, in ms.", type: "number", default: "0" },
   ],
+  // <wr-bottom-nav>
+  WrBottomNav: [
+    { name: "items", description: "The destinations on the bar, in order. Three to five fit a phone, the More item included.", type: "readonly WrBottomNavItem[]", default: "[]" },
+    { name: "moreItems", description: "The destinations behind the More item, as rows of its sheet.", type: "readonly WrBottomNavItem[]", default: "[]" },
+    { name: "moreOpen", description: "Whether the More sheet is open. Two-way bindable.", type: "boolean", default: "false" },
+    { name: "moreCurrent", description: "Paint the More item as holding the current page, for a page that is linked from projected `[wrBottomNavMore]` content. A current entry of `moreItems` does it without this.", type: "boolean", default: "false" },
+    { name: "fixed", description: "Pin the bar to the bottom of the viewport.", type: "boolean", default: "false" },
+    { name: "ariaLabel", description: "Accessible name of the navigation landmark. Falls back to `bottomNav.label`, then `'Main navigation'`.", type: "string | null", default: "null" },
+    { name: "moreLabel", description: "Text of the More item and title of its sheet. Falls back to `bottomNav.more`, then `'More'`.", type: "string | null", default: "null" },
+    { name: "(itemClick)", description: "Emits the item a tap, a click or the keyboard activated, on the bar or in the sheet.", type: "WrBottomNavItem" },
+  ],
   // <wr-boxplot-chart>
   WrBoxplotChart: [
     { name: "groups", description: "One entry per box, in reading order: each with its raw `values` or a `stats` summary worked out elsewhere. A group with neither, or with nothing finite to summarise, keeps its slot and its name and draws no box.", type: "readonly WrBoxplotGroup[]", default: "[]" },
@@ -742,6 +753,7 @@ export const API = {
     { name: "placeholder", description: "Hint shown while the document is empty, and exposed as `aria-placeholder`.", type: "string", default: "''" },
     { name: "ariaLabel", description: "Accessible name of the text — of the surface, or of the document a read-only editor draws in its place. Falls back to the surrounding `<wr-form-field>`'s label, then to `editor.label`.", type: "string | null", default: "null" },
     { name: "toolbar", description: "The toolbar's tools, in order, with `'|'` between groups; `false` hides it.", type: "readonly WrEditorTool[] | false", default: "WR_EDITOR_TOOLBAR" },
+    { name: "bordered", description: "Draws the frame, the background, the text padding and the minimum height. Turn it off to show a document as page text: the host carries `wr-editor--flat`, and the focus ring stays.", type: "boolean", default: "true" },
   ],
   // <wr-empty>
   WrEmpty: [
@@ -807,7 +819,7 @@ export const API = {
     { name: "(rejected)", description: "Emitted when files are rejected for type / size / count reasons.", type: "readonly WrFileUploadRejection[]" },
     { name: "(storedRemove)", description: "Emitted with the descriptor when the remove button of a stored row is pressed.", type: "WrStoredFile" },
     { name: "(retry)", description: "Emitted with the file when the retry button of a failed row is pressed.", type: "File" },
-    { name: "(touch)", description: "Emitted on commit and when focus leaves the drop zone, so a bound field can mark itself touched.", type: "void" },
+    { name: "(touch)", description: "Emitted on commit and when focus leaves the component, so a bound field can mark itself touched.", type: "void" },
   ],
   // <[wrFitText]>
   WrFitText: [
@@ -1145,6 +1157,7 @@ export const API = {
     { name: "isEmpty", description: "Decides whether a settled value shows the empty slot instead of the content. The default is empty for `null`, `undefined` and an empty array.", type: "(value: T | undefined) => boolean", default: "isEmptyValue" },
     { name: "lines", description: "How many lines the default skeleton draws.", type: "number", default: "3" },
     { name: "errorLabel", description: "The failure's title. Falls back to `loadState.failed`, then `'Could not load'`.", type: "string | null", default: "null" },
+    { name: "errorReason", description: "The line under the default failure's title. `true` shows the `wrHttpErrorText` sentence when `resource.error()` carries an HTTP status, and nothing for any other error. `false` shows no line. A string is the line. A function gets the error and returns the line: blank, `null` or `undefined` for none. Driven by `status` there is no error, so only a string shows. A `wrLoadStateError` template ignores it.", type: "WrLoadStateErrorReason", default: "true" },
     { name: "retryLabel", description: "The retry button's label. Falls back to `loadState.retry`, then `'Try again'`.", type: "string | null", default: "null" },
     { name: "emptyLabel", description: "The default empty slot's title. Falls back to `empty.noData` through `<wr-empty>`.", type: "string | null", default: "null" },
     { name: "(retry)", description: "Emitted when the retry button is pressed, once per press that starts a retry. With a `resource`, `reload()` has been called as well.", type: "void" },
@@ -1227,6 +1240,9 @@ export const API = {
   WrPagination: [
     { name: "page", description: "Currently displayed page (1-based). Two-way bindable. `page` rather than `currentPage` since v14, so this and `<wr-table>` — which renders one of these in its own footer — spell the two concepts they share one way each. It also names the output: a `model()` called `X` forces `(XChange)`, so the old name produced `(currentPageChange)` against the table's `(pageChange)`.", type: "number", default: "1" },
     { name: "pageSize", description: "Items per page. Two-way bindable.", type: "number", default: "10" },
+    { name: "controlled", description: "Leave `page` and `pageSize` to the app. A user action emits `pageRequest` or `pageSizeRequest` with the value asked for and writes nothing: the pager keeps showing the bound values until the app binds new ones. For direct bindings to server state.", type: "boolean", default: "false" },
+    { name: "(pageRequest)", description: "The page the user asked for. Emitted only while `controlled`, in place of the write to `page`.", type: "number" },
+    { name: "(pageSizeRequest)", description: "The page size the user asked for. Emitted only while `controlled`, in place of the write to `pageSize`.", type: "number" },
     { name: "total", description: "Total item count across all pages.", type: "number", default: "0" },
     { name: "pageSizeOptions", description: "Options shown in the page-size dropdown.", type: "readonly number[]", default: "[10, 20, 50, 100]" },
     { name: "showSizeChanger", description: "Render the page-size dropdown.", type: "boolean", default: "false" },
@@ -1512,6 +1528,8 @@ export const API = {
     { name: "selectAllLabel", description: "Text of the select-all row. Falls back to `select.selectAll`, then `'Select all'`.", type: "string | null", default: "null" },
     { name: "maxTagCount", description: "Maximum number of chips rendered before collapsing the rest into a `+N more` indicator. `0` = render every chip.", type: "number", default: "0" },
     { name: "value", description: "Unified value. Single mode holds a scalar (or `null`); multi / tag mode holds `readonly V[]`. Bound by `[formField]`, or two-way via `[(value)]`.", type: "V | readonly V[] | null", default: "null" },
+    { name: "controlled", description: "Leave `value` to the app. Every user edit (an option pick, a multi toggle, a chip remove, clear, a new tag, select all, a free-text commit) emits `valueRequest` with the value asked for and writes nothing: the select keeps showing `value` until the app binds a new one. For a direct `[value]` binding to a server value, not for a form field: with `[formField]` the form owns the value.", type: "boolean", default: "false" },
+    { name: "(valueRequest)", description: "The value the user asked for, in the shape `value` holds. Emitted only while `controlled`, in place of the write to `value`.", type: "V | readonly V[] | null" },
     { name: "(touch)", description: "Emitted on blur / commit so a bound field can mark itself touched.", type: "void" },
     { name: "(opened)", description: "Fires after the panel opens.", type: "void" },
     { name: "(closed)", description: "Fires after the panel closes.", type: "void" },
@@ -1659,8 +1677,11 @@ export const API = {
     { name: "id", description: "Stable id used to associate the native input with its label. Lands on the inner `<input>`; the host never keeps it.", type: "string", default: "wrRandomId('wr-switch')" },
     { name: "disabled", description: "Disable the switch. Bound automatically from the field's disabled state when used with `[formField]`.", type: "boolean", default: "false" },
     { name: "readonly", description: "Refuse edits while staying focusable and submittable. Bound automatically from the field's readonly state when used with `[formField]`. A native checkbox ignores the `readonly` attribute, so this cancels the click's activation behaviour instead — which covers Space too, since the key arrives as a click — and mirrors the state as `aria-readonly`, which role `switch` supports.", type: "boolean", default: "false" },
+    { name: "loading", description: "Show a spinner in the thumb and mark the input `aria-busy`. Clicks and Space are ignored meanwhile. The switch stays focusable and is not disabled, so focus does not leave it while a request is in flight.", type: "boolean", default: "false" },
+    { name: "controlled", description: "Leave `checked` to the app. A click or Space emits `checkedRequest` with the state the user asked for and writes nothing: the switch keeps showing `checked` until the app binds a new value. For a direct `[checked]` binding to a server value, not for a form field: with `[formField]` the form owns the value.", type: "boolean", default: "false" },
     { name: "size", description: "Control size — shares the `--wr-control-*` contract.", type: "WrSwitchSize", default: "'md'" },
     { name: "checked", description: "On / off state. Bound by `[formField]`, or two-way via `[(checked)]`.", type: "boolean", default: "false" },
+    { name: "(checkedRequest)", description: "The state the user asked for. Emitted only while `controlled`, in place of the write to `checked`.", type: "boolean" },
     { name: "(touch)", description: "Emitted on blur so a bound field can mark itself touched.", type: "void" },
   ],
   // <wr-tab>
@@ -1687,7 +1708,7 @@ export const API = {
     { name: "columnChooser", description: "Show a toolbar above the table with a button that opens the column chooser: one checkbox per column, in column order, named by the column's title. A `hideable: false` column and the last visible one cannot be unchecked. Each toggle writes `hiddenColumns`.", type: "boolean", default: "false" },
     { name: "rowSelection", description: "Row selection with a leading checkbox column — `'multiple'` adds a select-all header; `'single'` keeps one row selected.", type: "'single' | 'multiple' | null", default: "null (off)" },
     { name: "selectAllScope", description: "What the header select-all covers. `'page'` is the rows on screen: the current page, less a collapsed group's rows and a closed parent's children. `'all'` is the same rule over every page of `items`, so the box reads checked only when all of them are selected, mixed when some are, and one click selects or clears them all. Either way a selected key that is not in the scope stays selected. The table filters nothing itself: `items` is already what the filters left, so `'all'` never reaches a row a filter removed. Group band checkboxes keep their page scope, since grouping runs after pagination. In server mode (`total` set) the table holds one page and cannot name the rows of the others, so `'all'` behaves as `'page'` there.", type: "'page' | 'all'", default: "'page'" },
-    { name: "rowClass", description: "Extra CSS classes per body row, from the row and its drawn index. The `<tr>` is ngwr's own element and there is no template slot that renders as one, so this is the only way to mark a row — overdue, unsaved, over budget — without a rule that has to re-derive the condition in CSS. It does NOT touch the detail row an expanded row opens, the group header or the summary row: each of those is a sibling `<tr>` with its own meaning, and a row predicate that painted them too would stripe a table's totals.", type: "WrTableRowClass | null", default: "null" },
+    { name: "rowClass", description: "Extra CSS classes per body row, from the row and its drawn index. The `<tr>` is ngwr's own element and there is no template slot that renders as one, so this is the only way to mark a row — overdue, unsaved, over budget — without a rule that has to re-derive the condition in CSS. Four classes are the table's own and tint the row, pinned cells included, under its hover and selection: `wr-table__tr--danger`, `--warning`, `--success` and `--info`, each painted from `--wr-table-row-<tone>`. It does NOT touch the detail row an expanded row opens, the group header or the summary row: each of those is a sibling `<tr>` with its own meaning, and a row predicate that painted them too would stripe a table's totals.", type: "WrTableRowClass | null", default: "null" },
     { name: "rowKey", description: "How to identify a row for selection — a property name or a function. Unset uses the row object itself (fine for a stable row array).", type: "string | ((row: Record<string, unknown>) => unknown) | null", default: "null" },
     { name: "selection", description: "Two-way bindable selected row keys.", type: "readonly unknown[]", default: "[]" },
     { name: "expanded", description: "Two-way bindable expanded row keys (needs a `[wrTableExpand]` template).", type: "readonly unknown[]", default: "[]" },

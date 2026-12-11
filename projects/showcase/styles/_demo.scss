@@ -239,6 +239,29 @@ ngwr-doc-overview {
   }
 }
 
+// A phone-sized shell for a demo of something that lives at an edge of a phone
+// screen (the bottom navigation): a column, the page as `__screen`, which takes
+// the room and scrolls, and the bar after it.
+.ngwr-demo-phone {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 22.5rem);
+  height: 24rem;
+  overflow: hidden;
+  border: 1px solid var(--wr-border-base);
+  border-radius: var(--wr-border-radius-lg);
+  background: var(--wr-color-surface);
+
+  &__screen {
+    flex: 1 1 auto;
+    min-height: 0;
+    margin: 0;
+    padding: var(--wr-space-lg);
+    overflow: auto;
+    color: var(--wr-color-on-surface-muted);
+  }
+}
+
 // A preview's host: what a catalog card and a page's overview both render. A
 // centred row by default. The width modifiers are columns that stretch their
 // children, so a control fills the width whatever its own `display` is.

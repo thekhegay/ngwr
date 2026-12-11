@@ -600,6 +600,10 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
    * as one, so this is the only way to mark a row — overdue, unsaved, over
    * budget — without a rule that has to re-derive the condition in CSS.
    *
+   * Four classes are the table's own and tint the row, pinned cells included,
+   * under its hover and selection: `wr-table__tr--danger`, `--warning`,
+   * `--success` and `--info`, each painted from `--wr-table-row-<tone>`.
+   *
    * It does NOT touch the detail row an expanded row opens, the group header or
    * the summary row: each of those is a sibling `<tr>` with its own meaning, and
    * a row predicate that painted them too would stripe a table's totals.

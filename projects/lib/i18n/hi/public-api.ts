@@ -491,6 +491,11 @@ export const wrHi: WrI18nCatalog = {
     am: 'पूर्वाह्न',
     pm: 'अपराह्न',
   },
+  bottomNav: {
+    label: 'मुख्य नेविगेशन',
+    more: 'अधिक',
+    containsCurrent: 'वर्तमान पृष्ठ शामिल है',
+  },
   sidebar: {
     label: 'साइडबार',
     containsCurrent: 'वर्तमान पृष्ठ शामिल है',

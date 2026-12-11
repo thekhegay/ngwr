@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Toast"
-  updated="17.0.0"
+  updated="17.2.0"
   description="Short notifications that stack in a corner of the screen."
   [keywords]="['toast', 'notification', 'wr-toast']"
   [labels]="['Service', 'CDK Overlay']"
@@ -119,6 +119,40 @@
       </li>
       <li><code>success</code> and <code>error</code> take a string, or a function of the value or the error.</li>
       <li>Updating a toast that is already gone does nothing.</li>
+    </ul>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Repeats"
+    description="A `key` names what a toast is about. While a toast with that key is up, `show()` updates it and adds nothing."
+  >
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.repeats },
+        { label: 'TS', language: 'angular-ts', code: snippets.repeatsTs },
+      ]"
+    >
+      <div class="ngwr-demo-pair">
+        <div>
+          <p class="ngwr-demo-pair__caption">
+            <code>key: 'offline'</code>
+          </p>
+          <wr-btn color="danger" (click)="failKeyed()">Fail again</wr-btn>
+        </div>
+        <div>
+          <p class="ngwr-demo-pair__caption">No key</p>
+          <wr-btn color="danger" outlined (click)="fail()">Fail again</wr-btn>
+        </div>
+      </div>
+    </ngwr-doc-snippet>
+    <ul>
+      <li>
+        The repeat replaces the options, starts the countdown again and returns the handle of the toast on screen. It is
+        announced as an <code>update()</code> is.
+      </li>
+      <li>The key is free once the toast is gone, however it went. The next call adds a new toast.</li>
+      <li>With <code>duration: 0</code> the toast stays until the user closes it, so nothing repeats before that.</li>
+      <li>A key belongs to one stack: the global one and each outlet keep their own.</li>
     </ul>
   </ngwr-doc-section>
 

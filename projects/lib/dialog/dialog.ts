@@ -155,13 +155,13 @@ export class WrDialog {
     // the user can get rid of. Overlay subscriptions complete when the overlay is
     // disposed, so no explicit teardown is required.
     if (options.closeOnBackdropClick !== false) {
-      overlayRef.backdropClick().subscribe(() => dialogRef.close());
+      overlayRef.backdropClick().subscribe(() => dialogRef.dismiss());
     }
     if (options.closeOnEscape !== false) {
       overlayRef.keydownEvents().subscribe(event => {
         if (event.key === 'Escape' && !wrIsComposing(event)) {
           event.preventDefault();
-          dialogRef.close();
+          dialogRef.dismiss();
         }
       });
     }
@@ -179,7 +179,7 @@ export class WrDialog {
       if (options.closable !== false) {
         host.classList.add('wr-dialog-panel--closable');
         const label = options.closeLabel ?? this.closeLabel();
-        wrAppendOverlayClose(host, 'wr-dialog__close', label, () => dialogRef.close());
+        dialogRef.closeButton = wrAppendOverlayClose(host, 'wr-dialog__close', label, () => dialogRef.dismiss());
       }
       // Wire aria-labelledby to wrDialogTitle's auto-id once content is in DOM.
       // Has to wait for a render, not a microtask: attaching the portal only
@@ -364,7 +364,7 @@ export class WrDialog {
    * every dialog it ever opened.
    */
   private closeLabel(): string {
-    const resolved = this.i18n?.t('dialog.close');
-    return !resolved || resolved === 'dialog.close' ? 'Close dialog' : resolved;
+    const resolved = this.i18n?.t('dialog.close', undefined, { fallback: '' });
+    return resolved === undefined || resolved === '' ? 'Close dialog' : resolved;
   }
 }

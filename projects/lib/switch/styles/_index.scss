@@ -1,4 +1,5 @@
 @use '../../theme/styles' as theme;
+@use '../../spinner/styles' as spinner-styles; // WrSpinner
 @include theme.loaded('switch');
 
 .wr-switch {
@@ -15,6 +16,8 @@
   --wr-switch-thumb: var(--wr-color-surface);
   --wr-switch-color: var(--wr-color-on-surface);
   --wr-switch-thumb-shadow: var(--wr-shadow-xs);
+  --wr-switch-spinner: var(--wr-color-primary);
+  --wr-switch-spinner-size: calc(var(--wr-switch-thumb-size) - 0.25rem);
 
   // The containing block of the visually hidden input: without it the input is
   // placed against a positioned ancestor outside any scroller between them, and
@@ -76,6 +79,17 @@
     transition: inset-inline-start var(--wr-transition-base);
   }
 
+  // Two classes, so the size wins over the spinner's own default whichever
+  // stylesheet loads first.
+  & &__spinner {
+    --wr-spinner-size: var(--wr-switch-spinner-size);
+
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    color: var(--wr-switch-spinner);
+  }
+
   // Sizes — track, thumb, label font + line-height scale together.
   &--sm,
   &:where([size='sm']) {
@@ -111,6 +125,11 @@
   // say "disabled", which is the other state.
   &--readonly &__label {
     cursor: default;
+  }
+
+  // Busy, not disabled: the full visual stays and so does the tab stop.
+  &--loading &__label {
+    cursor: progress;
   }
 
   &--disabled {

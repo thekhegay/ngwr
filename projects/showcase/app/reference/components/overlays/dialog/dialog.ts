@@ -1,22 +1,33 @@
 import { Component, inject, signal } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 
 import { WrButton } from 'ngwr/button';
 import { WrDialog, type WrDialogIntent, type WrDialogSize } from 'ngwr/dialog';
+import { type WrUnsavedChanges, wrUnsavedChangesGuard, wrWarnBeforeUnload } from 'ngwr/dialog/router';
 
 import { ConfirmDialogComponent, type ConfirmData } from './confirm-dialog';
 import DialogPreview from './dialog.preview';
+import { SavingDialogComponent } from './saving-dialog';
 import { SizedDialogComponent } from './sized-dialog';
 import { WaitingDialogComponent } from './waiting-dialog';
 
 import {
   DocApiComponent,
   type DocApiRow,
+  type DocCodeFile,
   DocCodeComponent,
   DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
   DocSnippetComponent,
 } from '#core/components';
+
+const UNSAVED_GUARD = wrUnsavedChangesGuard({
+  title: 'Leave without saving?',
+  message: 'The change you made on this page will be lost.',
+  confirmLabel: 'Leave',
+  cancelLabel: 'Stay',
+});
 
 @Component({
   selector: 'ngwr-dialog-page',
@@ -32,11 +43,26 @@ import {
     DocApiComponent,
   ],
 })
-export default class DialogPageComponent {
+export default class DialogPageComponent implements WrUnsavedChanges {
   private readonly dialog = inject(WrDialog);
+
+  /** The demo's "form": what the guard on this page's own route asks about. */
+  protected readonly edited = signal(false);
+  readonly wrHasUnsavedChanges = this.edited.asReadonly();
+
+  constructor() {
+    // An app writes the guard in its route, as the snippet shows. This page
+    // adds it to its own route here, because the showcase's `routing.ts` files
+    // stay plain data that build scripts import.
+    const route = inject(ActivatedRoute).routeConfig;
+    if (route) route.canDeactivate ??= [UNSAVED_GUARD];
+    wrWarnBeforeUnload(this.wrHasUnsavedChanges);
+  }
+
   protected readonly lastResult = signal<string>('—');
   protected readonly lastAnswer = signal<string>('-');
   protected readonly lastSignalResult = signal<string>('-');
+  protected readonly lastSaveResult = signal<string>('-');
 
   protected readonly snippets = {
     open: `const ref = dialog.open(ConfirmComponent, {
@@ -144,6 +170,12 @@ provideWr(withDialog({ tabTitle: true }));
 provideWr(withDialog({ tabTitle: true }), withMeta({ titleSeparator: ' · ' }));`,
     toastsBelow: `this.dialog.open(EditComponent, { toasts: 'below' });
 this.dialog.confirm({ title: 'Discard changes?', toasts: 'below' });`,
+    unsavedTranslated: `canDeactivate: [
+  wrUnsavedChangesGuard(() => {
+    const t = inject(Translations);
+    return { title: t('unsaved.title'), confirmLabel: t('unsaved.leave'), cancelLabel: t('unsaved.stay') };
+  }),
+]`,
     closeWhen: `const ref = this.dialog.open(UploadingComponent);
 ref.closeWhen(this.upload.isDone, 'uploaded');
 
@@ -175,6 +207,139 @@ const result = await ref.awaitClose(); // 'uploaded', or undefined when dismisse
       name: 'withDialog(defaults)',
       description: 'App-wide defaults, as a feature of `provideWr()`. Takes `tabTitle`, `autoFocus` and `size`.',
       type: '(WrDialogDefaults) => WrFeature',
+      default: '-',
+    },
+  ];
+
+  protected readonly keepOpenFiles: readonly DocCodeFile[] = [
+    {
+      label: 'HTML',
+      language: 'angular-html',
+      code: `<h2 wrDialogTitle>Rename folder</h2>
+<div wrDialogContent>
+  @if (error()) {
+    <wr-alert type="danger" [message]="error()" />
+  } @else {
+    <p>Press Save, then try Escape, the backdrop and ✕. The first save is refused.</p>
+  }
+</div>
+<div wrDialogFooter>
+  <wr-btn wrDialogClose>Cancel</wr-btn>
+  <wr-btn color="primary" [loading]="saving()" (click)="save()">Save</wr-btn>
+</div>`,
+    },
+    {
+      label: 'TS',
+      language: 'angular-ts',
+      code: `import { Component, DestroyRef, inject, signal } from '@angular/core';
+
+import { WrAlert } from 'ngwr/alert';
+import { WrButton } from 'ngwr/button';
+import { WrDialogClose, WrDialogContent, WrDialogFooter, WrDialogRef, WrDialogTitle } from 'ngwr/dialog';
+
+@Component({
+  selector: 'app-saving-dialog',
+  templateUrl: './saving-dialog.html',
+  imports: [WrAlert, WrButton, WrDialogTitle, WrDialogContent, WrDialogFooter, WrDialogClose],
+})
+export class SavingDialogComponent {
+  private readonly ref = inject<WrDialogRef<SavingDialogComponent, string>>(WrDialogRef);
+
+  protected readonly saving = signal(false);
+  protected readonly error = signal('');
+  private attempts = 0;
+
+  // A stand-in for the request: 1.5 s, refused the first time.
+  private timer?: ReturnType<typeof setTimeout>;
+
+  constructor() {
+    this.ref.keepOpenWhile(this.saving);
+    inject(DestroyRef).onDestroy(() => clearTimeout(this.timer));
+  }
+
+  protected save(): void {
+    this.saving.set(true);
+    this.error.set('');
+    this.timer = setTimeout(() => {
+      this.saving.set(false);
+      if (++this.attempts === 1) this.error.set('The server refused: this name is taken.');
+      else this.ref.close('saved');
+    }, 1500);
+  }
+}`,
+    },
+  ];
+
+  protected readonly unsavedFiles: readonly DocCodeFile[] = [
+    {
+      label: 'HTML',
+      language: 'angular-html',
+      code: `<wr-btn color="primary" (click)="edited.set(true)">Make a change</wr-btn>
+<wr-btn (click)="edited.set(false)">Save</wr-btn>
+<span>Unsaved changes: {{ edited() ? 'yes' : 'no' }}</span>`,
+    },
+    {
+      label: 'TS',
+      language: 'angular-ts',
+      code: `import { Component, signal } from '@angular/core';
+import type { Routes } from '@angular/router';
+
+import { WrButton } from 'ngwr/button';
+import { type WrUnsavedChanges, wrUnsavedChangesGuard, wrWarnBeforeUnload } from 'ngwr/dialog/router';
+
+@Component({
+  selector: 'app-editor',
+  templateUrl: './editor.html',
+  imports: [WrButton],
+})
+export class Editor implements WrUnsavedChanges {
+  protected readonly edited = signal(false);
+  // With a form: computed(() => this.order().dirty())
+  readonly wrHasUnsavedChanges = this.edited.asReadonly();
+
+  constructor() {
+    // Optional: closing or reloading the tab asks too.
+    wrWarnBeforeUnload(this.wrHasUnsavedChanges);
+  }
+}
+
+export const routes: Routes = [
+  {
+    path: 'edit',
+    component: Editor,
+    canDeactivate: [
+      wrUnsavedChangesGuard({
+        title: 'Leave without saving?',
+        message: 'The change you made on this page will be lost.',
+        confirmLabel: 'Leave',
+        cancelLabel: 'Stay',
+      }),
+    ],
+  },
+];`,
+    },
+  ];
+
+  protected readonly unsavedApi: readonly DocApiRow[] = [
+    {
+      name: 'wrUnsavedChangesGuard(question)',
+      description:
+        "The guard, for a route's `canDeactivate`. `question` is the options of `confirm()`, or a function returning them that runs in the guard's injection context each time it asks. On the server a page with unsaved changes stays.",
+      type: '(WrDialogConfirmOptions | (() => WrDialogConfirmOptions)) => CanDeactivateFn<WrUnsavedChanges>',
+      default: '-',
+    },
+    {
+      name: 'WrUnsavedChanges',
+      description:
+        'What the routed component implements: whether leaving now would lose something. A `computed` satisfies it.',
+      type: '{ wrHasUnsavedChanges(): boolean }',
+      default: '-',
+    },
+    {
+      name: 'wrWarnBeforeUnload(unsaved)',
+      description:
+        'Makes the browser ask before the tab is closed or reloaded while `unsaved()` is `true`. Reads signals; the `beforeunload` listener is attached only while it is `true` and removed with the injection context. Needs an injection context. Does nothing on the server.',
+      type: '(unsaved: () => boolean) => void',
       default: '-',
     },
   ];
@@ -282,6 +447,13 @@ const result = await ref.awaitClose(); // 'uploaded', or undefined when dismisse
       description:
         'Closes with `result` once `source` reads `true`. The watcher dies with the dialog, so nothing leaks and no injection context is needed.',
       type: '(Signal<boolean>, R?) => void',
+      sub: true,
+    },
+    {
+      name: 'keepOpenWhile(source)',
+      description:
+        'Holds the dialog while `source` reads `true`: Escape, the backdrop, the ✕ and `[wrDialogClose]` do nothing, and the ✕ is disabled. `close()`, `closeWhen()` and navigation still close. Several sources: held while any is `true`.',
+      type: '(Signal<boolean>) => void',
       sub: true,
     },
     {
@@ -472,7 +644,8 @@ const result = await ref.awaitClose(); // 'uploaded', or undefined when dismisse
     },
     {
       name: '[wrDialogClose]',
-      description: 'Closes the dialog when clicked. Import `WrDialogClose`.',
+      description:
+        'Closes the dialog when clicked. Does nothing and is `aria-disabled` while `keepOpenWhile()` holds the dialog. Import `WrDialogClose`.',
       type: 'directive',
       default: '—',
     },
@@ -543,6 +716,11 @@ const result = await ref.awaitClose(); // 'uploaded', or undefined when dismisse
     };
     const ok = await this.dialog.confirm({ ...copy[intent], intent });
     this.lastAnswer.set(String(ok));
+  }
+
+  protected async openSaving(): Promise<void> {
+    const ref = this.dialog.open<SavingDialogComponent, string>(SavingDialogComponent, { width: '24rem' });
+    this.lastSaveResult.set((await ref.awaitClose()) ?? 'dismissed');
   }
 
   protected async openUntilDone(): Promise<void> {

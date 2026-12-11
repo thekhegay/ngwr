@@ -220,6 +220,15 @@ export class WrEditor implements FormValueControl<WrEditorValue> {
    */
   readonly toolbar = input<readonly WrEditorTool[] | false>(WR_EDITOR_TOOLBAR);
 
+  /**
+   * Draws the frame, the background, the text padding and the minimum height.
+   * Turn it off to show a document as page text: the host carries
+   * `wr-editor--flat`, and the focus ring stays.
+   *
+   * @default true
+   */
+  readonly bordered = input(true, { transform: coerceBooleanProperty });
+
   private readonly document = inject(DOCUMENT);
   private readonly injector = inject(Injector);
   private readonly destroyRef = inject(DestroyRef);
@@ -465,6 +474,7 @@ export class WrEditor implements FormValueControl<WrEditorValue> {
 
   protected readonly classes = computed(() => {
     const parts: string[] = [];
+    if (!this.bordered()) parts.push('wr-editor--flat');
     if (this.focused()) parts.push('wr-editor--focused');
     if (this.disabled()) parts.push('wr-editor--disabled');
     else if (this.locked()) parts.push('wr-editor--readonly');

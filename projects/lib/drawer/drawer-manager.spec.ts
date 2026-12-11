@@ -83,6 +83,18 @@ describe('WrDrawerManager', () => {
     expect(closeButton()?.getAttribute('aria-label')).toBe('Close drawer');
   });
 
+  it('keeps the English name and skips a custom missingHandler', () => {
+    const missingHandler = vi.fn((key: string) => `[${key}]`);
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [provideWrI18n({ defaultLocale: 'en', availableLocales: ['en'], missingHandler })],
+    });
+    TestBed.inject(WrDrawerManager).open(Panel);
+
+    expect(closeButton()?.getAttribute('aria-label')).toBe('Close drawer');
+    expect(missingHandler).not.toHaveBeenCalledWith('drawer.close', expect.anything());
+  });
+
   it('prefers a registered catalog string over the fallback', async () => {
     const drawers = setup(true);
     // The static loader is async even when it serves an object literal, so the

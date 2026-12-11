@@ -356,6 +356,108 @@ export const cls = ['wr-load-state--error', 'wr-step--error', 'MyWrResultStatus'
     });
   });
 
+  describe('the removals it reports and leaves alone', () => {
+    it('lists the removed file upload keys of a TypeScript catalog by line', () => {
+      const catalog = [
+        'export const ru = {',
+        '  fileUpload: {',
+        "    browse: 'Выбрать',",
+        "    size: '{{value}} {{unit}}',",
+        "    unitByte: 'Б',",
+        "    'unitKb': 'КБ',",
+        '    // unitMb: left out',
+        "    status: 'unitGb: {{name}}',",
+        '  },',
+        '};',
+        '',
+      ].join('\n');
+      const { logs, read } = run({ '/src/i18n/ru.ts': catalog });
+
+      expect(said(logs, 'a removed file upload catalog key in 1 file(s)')).toBe(true);
+      expect(logs.filter(line => line.startsWith('  /'))).toEqual(['  /src/i18n/ru.ts:4, 5, 6']);
+      expect(read('/src/i18n/ru.ts')).toBe(catalog);
+      expect(said(logs, 'nothing to do')).toBe(false);
+    });
+
+    it('lists them in a JSON catalog, and a quoted read in a template', () => {
+      const json =
+        '{\n  "fileUpload": {\n    "browse": "Browse",\n    "unitTb": "TB",\n    "size": "{{value}}"\n  }\n}\n';
+      const { logs, read } = run({
+        '/public/i18n/en.json': json,
+        '/src/app/a.html': "<p>\n  {{ 'fileUpload.unitMb' | wrT }}\n</p>\n",
+      });
+
+      expect(said(logs, 'a removed file upload catalog key in 2 file(s)')).toBe(true);
+      expect(logs).toContain('  /public/i18n/en.json:4, 5');
+      expect(logs).toContain('  /src/app/a.html:2');
+      expect(read('/public/i18n/en.json')).toBe(json);
+    });
+
+    it('lists a key past a nested template literal, and an escaped quoted read in an inline template', () => {
+      const catalog = [
+        'export const en = {',
+        '  fileUpload: {',
+        // eslint-disable-next-line no-template-curly-in-string -- the source under test IS a template literal
+        '    browse: `Choose ${String(`}`)}`,',
+        "    size: '{{value}}',",
+        '  },',
+        '};',
+        '',
+      ].join('\n');
+      const component = "@Component({ template: '<p>{{ \\'fileUpload.size\\' | wrT }}</p>' })\nexport class A {}\n";
+      const { logs } = run({ '/src/i18n/en.ts': catalog, '/src/app/a.ts': component });
+
+      expect(logs).toContain('  /src/i18n/en.ts:4');
+      expect(logs).toContain('  /src/app/a.ts:1');
+    });
+
+    it('lists a computed literal key and a key under an angle-bracket assertion', () => {
+      const catalog = [
+        "export const a = { fileUpload: { ['unitKb']: 'KB' } };",
+        "export const b = { ['fileUpload']: { size: '{{value}}' } };",
+        "export const c = { fileUpload: <Record<string, string>>{ unitMb: 'MB' } };",
+        '',
+      ].join('\n');
+      const { logs } = run({ '/src/i18n/en.ts': catalog });
+
+      expect(logs).toContain('  /src/i18n/en.ts:1, 2, 3');
+    });
+
+    it('leaves a fileUpload object in a comment', () => {
+      const { logs } = run({ '/src/app/a.ts': "// fileUpload: { size: 'old' }\nexport const a = 1;\n" });
+
+      expect(said(logs, 'nothing to do')).toBe(true);
+    });
+
+    it('leaves a size that is not a file upload key', () => {
+      const { logs } = run({
+        '/src/app/a.ts': [
+          "export const config = { size: 'md', fileUpload: { errors: { size: 'Too big' }, browse: 'x' } };",
+          'export const bytes = this.fileUpload.size;',
+          "export const key = 'fileUpload.sizeLimit';",
+          '',
+        ].join('\n'),
+        '/package.json': '{ "size": 1, "unitKb": 2 }\n',
+      });
+
+      expect(said(logs, 'nothing to do')).toBe(true);
+    });
+
+    it('lists --wr-splitter-handle-border, set or read, and no longer hook', () => {
+      const sheet = [
+        '.pane { --wr-splitter-handle-border: 1px solid red; }',
+        '.grip { --wr-splitter-handle-border-x: 0; --wr-splitter-handle-bg: red; }',
+        '.own { border: var(--wr-splitter-handle-border); }',
+        '',
+      ].join('\n');
+      const { logs, read } = run({ '/src/styles.scss': sheet });
+
+      expect(said(logs, '`--wr-splitter-handle-border` in 1 file(s)')).toBe(true);
+      expect(logs).toContain('  /src/styles.scss:1, 3');
+      expect(read('/src/styles.scss')).toBe(sheet);
+    });
+  });
+
   describe('running it twice', () => {
     const files = {
       '/src/styles.scss': `:root { --wr-color-white: #fafafa; --wr-color-text-faint: #aaa; }

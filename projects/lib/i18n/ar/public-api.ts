@@ -515,6 +515,11 @@ export const wrAr: WrI18nCatalog = {
     am: 'ص',
     pm: 'م',
   },
+  bottomNav: {
+    label: 'التنقل الرئيسي',
+    more: 'المزيد',
+    containsCurrent: 'تحتوي على الصفحة الحالية',
+  },
   sidebar: {
     label: 'الشريط الجانبي',
     containsCurrent: 'تحتوي على الصفحة الحالية',

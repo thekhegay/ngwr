@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Date Picker"
-  updated="17.0.0"
+  updated="17.2.0"
   description="A text field with a popup for picking a date, a time, both, or a week, month, quarter or year."
   [keywords]="['date', 'time', 'datetime', 'month', 'quarter', 'year', 'week', 'period', 'picker', 'wr-date-picker']"
   [labels]="['Signal Forms', 'CDK Overlay']"
@@ -206,7 +206,8 @@
       </li>
       <li>
         A week starts on the locale's first day, and week 1 is the one holding 4 January: the ISO week where weeks start
-        on Monday.
+        on Monday. A date adapter that overrides <code>getMinimalDaysInFirstWeek()</code> counts another way:
+        <code>1</code> makes the week holding 1 January week 1, as US calendars do.
       </li>
       <li>
         The month name and the numbers come from the date adapter. Their order comes from the i18n catalog:

@@ -1,0 +1,54 @@
+/**
+ * @license
+ *
+ * Use of this source code is governed by an MIT-style license that can be
+ * found in the LICENSE file at https://github.com/thekhegay/ngwr/blob/main/LICENSE
+ */
+
+import type { WrIconName } from 'ngwr/icon';
+
+/** One destination: a tab on the bar, or a row of the More sheet. */
+export interface WrBottomNavItem {
+  /** One line, cut with an ellipsis on the bar. The accessible name. */
+  readonly title: string;
+  /** Icon above the title on the bar, before it in the sheet. */
+  readonly icon?: WrIconName;
+  /** Number over the icon, drawn by `wr-badge`: `0` draws nothing, past 99 reads `99+`. */
+  readonly count?: number;
+  /**
+   * What a screen reader hears for `count` (`'12 new orders'`). ngwr has no
+   * plural rules, so the app words it. @default the count itself
+   */
+  readonly countLabel?: string;
+  /**
+   * Router commands, the shape `[routerLink]` takes. Needs `WrBottomNavRouting`
+   * from `ngwr/bottom-nav/router`, which also decides the current item.
+   */
+  readonly url?: readonly (string | number)[];
+  /**
+   * Current on the exact path only. The default matches a path PREFIX, so an
+   * item at `['/']` is current on every route. @default false
+   */
+  readonly exact?: boolean;
+  /** A plain link, for an app with no router. Ignored when `url` is set. */
+  readonly href?: string;
+  /**
+   * Whether this is the current page, said by the app. It wins over the router's
+   * answer, and is the only source for an item with `href` or no link at all.
+   */
+  readonly current?: boolean;
+}
+
+/**
+ * What the bar needs from a router: an href to render, whether a link is the
+ * current page, and how to navigate on click. `WrBottomNavRouting` from
+ * `ngwr/bottom-nav/router` implements it.
+ */
+export interface WrBottomNavRoutingAdapter {
+  /** The href for the commands, as the browser should see it. */
+  href(commands: readonly (string | number)[]): string;
+  /** Whether the commands lead to the current page. Reactive when read in a computed. */
+  isActive(commands: readonly (string | number)[], exact: boolean): boolean;
+  /** Navigates on a plain click and leaves a modified one to the browser. */
+  navigate(commands: readonly (string | number)[], event: MouseEvent): void;
+}

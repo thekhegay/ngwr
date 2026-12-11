@@ -15,4 +15,6 @@ export interface WrSwitchHarnessFilters extends BaseHarnessFilters {
   readonly on?: boolean;
   /** Match only enabled (`false`) or only disabled (`true`) switches. */
   readonly disabled?: boolean;
+  /** Match only busy (`true`) or only idle (`false`) switches. */
+  readonly loading?: boolean;
 }

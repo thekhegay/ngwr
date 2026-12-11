@@ -7,8 +7,25 @@
 
 import { graphemes } from './graphemes';
 
-/** A run of anything that is not a letter, a combining mark or a digit. */
-const SEPARATORS = /[^\p{L}\p{M}\p{N}]+/u;
+/**
+ * A run of anything that is not a letter, a combining mark, a digit or a zero-width
+ * (non-)joiner. A joiner inside a word is part of its spelling; one at an edge of a word
+ * is trimmed by `trimJoiners`.
+ */
+const SEPARATORS = /[^\p{L}\p{M}\p{N}\u200C\u200D]+/u;
+
+function isJoiner(code: number): boolean {
+  return code === 0x200c || code === 0x200d;
+}
+
+/** `word` without the zero-width (non-)joiners at either end; a linear scan, no regex backtracking. */
+function trimJoiners(word: string): string {
+  let start = 0;
+  let end = word.length;
+  while (start < end && isJoiner(word.charCodeAt(start))) start++;
+  while (end > start && isJoiner(word.charCodeAt(end - 1))) end--;
+  return word.slice(start, end);
+}
 
 /** Marks alone, such as the variation selector of an emoji, are no word. */
 const WORD = /[\p{L}\p{N}]/u;
@@ -20,7 +37,7 @@ function cut(word: string, max: number): string {
     if (head.length + grapheme.length > max) break;
     head += grapheme;
   }
-  return WORD.test(head) ? head : '';
+  return WORD.test(head) ? trimJoiners(head) : '';
 }
 
 export interface WrSlugOptions {
@@ -79,8 +96,11 @@ export function wrSlug(text: string | null | undefined, options: WrSlugOptions =
   const { separator = '-', maxLength = Infinity } = options;
   const words = String(text)
     .normalize('NFKC')
+    // Turkish `İ` lower-cases to `i` plus a combining dot; the slug wants the plain `i`.
+    .replaceAll('\u0130', 'I')
     .toLowerCase()
     .split(SEPARATORS)
+    .map(trimJoiners)
     .filter(word => WORD.test(word));
 
   let slug = '';

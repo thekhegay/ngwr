@@ -110,7 +110,7 @@ function matchesAccept(file: File, accept: string): boolean {
   selector: 'wr-file-upload',
   templateUrl: './file-upload.html',
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'wr-file-upload', '[class]': 'classes()' },
+  host: { class: 'wr-file-upload', '[class]': 'classes()', '(focusout)': 'onFocusOut($event)' },
   imports: [WrButton, WrProgress],
 })
 export class WrFileUpload implements FormValueControl<File | readonly File[] | null> {
@@ -304,7 +304,7 @@ export class WrFileUpload implements FormValueControl<File | readonly File[] | n
   /** Emitted with the file when the retry button of a failed row is pressed. */
   readonly retry = output<File>();
 
-  /** Emitted on commit and when focus leaves the drop zone, so a bound field can mark itself touched. */
+  /** Emitted on commit and when focus leaves the component, so a bound field can mark itself touched. */
   readonly touch = output<void>();
 
   protected readonly picker = viewChild.required<ElementRef<HTMLInputElement>>('picker');
@@ -543,6 +543,13 @@ export class WrFileUpload implements FormValueControl<File | readonly File[] | n
     );
   }
 
+  /** Touched once focus is outside the component; moving between the zone and a remove button is not leaving. */
+  protected onFocusOut(event: FocusEvent): void {
+    const next = event.relatedTarget;
+    if (next instanceof Node && this.host.nativeElement.contains(next)) return;
+    this.touch.emit();
+  }
+
   protected removeAt(index: number): void {
     if (this.disabled() || this.readonly()) return;
     // Read before the row goes: the button that holds focus is about to leave the
@@ -553,6 +560,7 @@ export class WrFileUpload implements FormValueControl<File | readonly File[] | n
     const hadFocus = !!focused?.matches('.wr-file-upload__remove') && this.host.nativeElement.contains(focused);
     const next = this.files().filter((_, i) => i !== index);
     this.files.set(next);
+    this.touch.emit();
     this.emit();
     if (!hadFocus) return;
     // The row that took this one's place, else the one before it, else the zone.

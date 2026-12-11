@@ -3,7 +3,7 @@
   description="Page navigation for a long list."
   [keywords]="['pagination', 'wr-pagination']"
   [labels]="['Component']"
-  updated="17.0.0"
+  updated="17.2.0"
 >
   <ngwr-doc-overview><ngwr-pagination-preview /></ngwr-doc-overview>
 
@@ -107,6 +107,34 @@
         <wr-pagination [total]="serverTotal()" [page]="serverPage()" (pageChange)="onServerPage($event)" />
       </div>
     </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Controlled"
+    description="With `controlled`, a click emits `pageRequest` or `pageSizeRequest` and changes nothing. The pager moves when you write `page` or `pageSize`, so a failed request leaves it on the page the list shows."
+  >
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.controlledHtml },
+        { label: 'TS', language: 'typescript', code: snippets.controlledTs },
+      ]"
+    >
+      <div style="width: 100%; display: flex; flex-direction: column; gap: 0.5rem">
+        <span style="color: var(--wr-color-on-surface-muted); font-size: 0.875rem">
+          Loaded: page {{ loadedPage() }}, {{ loadedSize() }} per page. {{ loadState() }}
+        </span>
+        <wr-pagination
+          controlled
+          showSizeChanger
+          [total]="120"
+          [page]="loadedPage()"
+          [pageSize]="loadedSize()"
+          (pageRequest)="load($event, loadedSize())"
+          (pageSizeRequest)="load(1, $event)"
+        />
+      </div>
+    </ngwr-doc-snippet>
+    <p>Every second request in this demo fails.</p>
   </ngwr-doc-section>
 
   <ngwr-doc-section

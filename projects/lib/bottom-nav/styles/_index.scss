@@ -1,0 +1,232 @@
+@use '../../theme/styles' as theme;
+
+// Styles for the entry points this component's own markup renders.
+@use '../../badge/styles' as badge-styles; // WrBadge
+@use '../../drawer/styles' as drawer-styles; // WrDrawer
+@use '../../icon/styles' as icon-styles; // WrIcon
+@include theme.loaded('bottom-nav');
+
+// The sheet renders in the overlay container, outside the host, so it declares
+// the hooks it reads itself.
+.wr-bottom-nav,
+.wr-bottom-nav__sheet {
+  --wr-bottom-nav-font-family: var(--wr-font-family-base);
+  --wr-bottom-nav-current-color: var(--wr-color-primary-ink);
+  --wr-bottom-nav-current-bg: var(--wr-color-primary-soft);
+  --wr-bottom-nav-icon-size: var(--wr-icon-size-lg);
+}
+
+.wr-bottom-nav {
+  --wr-bottom-nav-bg: var(--wr-color-surface);
+  --wr-bottom-nav-border: var(--wr-border-base);
+  // 56px: the row a thumb expects, and above the 44px target under any pointer.
+  --wr-bottom-nav-height: 3.5rem;
+  --wr-bottom-nav-color: var(--wr-color-on-surface-muted);
+  --wr-bottom-nav-hover-color: var(--wr-color-on-surface);
+  --wr-bottom-nav-font-size: var(--wr-text-xs);
+  --wr-bottom-nav-line-height: var(--wr-text-xs-leading);
+  --wr-bottom-nav-font-weight: var(--wr-font-weight-medium);
+  // 2px between the icon and the title, below the scale's first step.
+  --wr-bottom-nav-gap: 0.125rem;
+  // The tint behind the current icon: 52 by 28, from the apps this came from.
+  --wr-bottom-nav-pill-width: 3.25rem;
+  --wr-bottom-nav-pill-height: 1.75rem;
+  --wr-bottom-nav-pill-radius: var(--wr-border-radius-pill);
+  --wr-bottom-nav-z-index: var(--wr-z-float);
+  // The home indicator of a phone. Needs `viewport-fit=cover` to be non-zero.
+  --wr-bottom-nav-safe-area: env(safe-area-inset-bottom, 0px);
+
+  display: block;
+  box-sizing: border-box;
+  // rtl-ok: `env(safe-area-inset-bottom)` names a physical edge of the screen
+  padding-bottom: var(--wr-bottom-nav-safe-area);
+  border-block-start: 1px solid var(--wr-bottom-nav-border);
+  background: var(--wr-bottom-nav-bg);
+  color: var(--wr-bottom-nav-color);
+  font-family: var(--wr-bottom-nav-font-family);
+
+  &--fixed,
+  &:where([fixed]:not([fixed='false'])) {
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: var(--wr-bottom-nav-z-index);
+  }
+
+  &__list {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__cell {
+    display: flex;
+    min-width: 0;
+  }
+
+  &__item {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--wr-bottom-nav-gap);
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: var(--wr-bottom-nav-height);
+    margin: 0;
+    padding: var(--wr-space-xs) var(--wr-bottom-nav-gap);
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: var(--wr-bottom-nav-font-size);
+    font-weight: var(--wr-bottom-nav-font-weight);
+    line-height: var(--wr-bottom-nav-line-height);
+    text-decoration: none;
+    cursor: pointer;
+    transition: color var(--wr-transition-base);
+    -webkit-tap-highlight-color: transparent;
+
+    &:hover {
+      color: var(--wr-bottom-nav-hover-color);
+    }
+
+    // Inset: the bar runs to the edges of the screen, which clip an outset ring.
+    &:focus-visible {
+      @include theme.focus-ring;
+
+      outline-offset: -2px;
+    }
+
+    &--current,
+    &--current:hover {
+      color: var(--wr-bottom-nav-current-color);
+    }
+  }
+
+  &__icon {
+    display: inline-grid;
+    place-items: center;
+    width: var(--wr-bottom-nav-pill-width);
+    max-width: 100%;
+    height: var(--wr-bottom-nav-pill-height);
+    border-radius: var(--wr-bottom-nav-pill-radius);
+    transition: background var(--wr-transition-base);
+
+    --wr-icon-size: var(--wr-bottom-nav-icon-size);
+    // Onto the icon rather than the corner of the pill, which is wider than it.
+    --wr-badge-anchor-offset-x: 0.75rem;
+    --wr-badge-anchor-offset-y: 0.25rem;
+  }
+
+  &__item--current &__icon {
+    background: var(--wr-bottom-nav-current-bg);
+  }
+
+  &__ellipsis {
+    width: var(--wr-bottom-nav-icon-size);
+    height: var(--wr-bottom-nav-icon-size);
+  }
+
+  &__label {
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  &__sr {
+    @include theme.visually-hidden;
+  }
+}
+
+.wr-bottom-nav__sheet {
+  // 44px rows under any pointer: the sheet is a phone's.
+  --wr-bottom-nav-row-height: 2.75rem;
+  --wr-bottom-nav-row-gap: var(--wr-space-md);
+  --wr-bottom-nav-row-padding-x: var(--wr-space-sm);
+  --wr-bottom-nav-row-radius: var(--wr-border-radius-sm);
+  --wr-bottom-nav-row-color: var(--wr-color-on-surface);
+  --wr-bottom-nav-row-hover-bg: var(--wr-color-hover);
+  --wr-bottom-nav-row-icon-color: var(--wr-color-on-surface-muted);
+  --wr-bottom-nav-row-font-size: var(--wr-text-base);
+
+  font-family: var(--wr-bottom-nav-font-family);
+}
+
+.wr-bottom-nav__sheet-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wr-bottom-nav__row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--wr-bottom-nav-row-gap);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--wr-bottom-nav-row-height);
+  margin: 0;
+  padding: var(--wr-space-xs) var(--wr-bottom-nav-row-padding-x);
+  border: 0;
+  border-radius: var(--wr-bottom-nav-row-radius);
+  background: transparent;
+  color: var(--wr-bottom-nav-row-color);
+  font: inherit;
+  font-size: var(--wr-bottom-nav-row-font-size);
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background var(--wr-transition-base),
+    color var(--wr-transition-base);
+
+  &:hover {
+    background: var(--wr-bottom-nav-row-hover-bg);
+  }
+
+  &:focus-visible {
+    @include theme.focus-ring;
+
+    outline-offset: -2px;
+  }
+
+  &--current,
+  &--current:hover {
+    background: var(--wr-bottom-nav-current-bg);
+    color: var(--wr-bottom-nav-current-color);
+    font-weight: var(--wr-font-weight-semibold);
+  }
+}
+
+.wr-bottom-nav__row-icon {
+  flex: none;
+  color: var(--wr-bottom-nav-row-icon-color);
+
+  --wr-icon-size: var(--wr-bottom-nav-icon-size);
+}
+
+.wr-bottom-nav__row--current .wr-bottom-nav__row-icon {
+  color: inherit;
+}
+
+.wr-bottom-nav__row-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+@media print {
+  .wr-bottom-nav {
+    display: none;
+  }
+}

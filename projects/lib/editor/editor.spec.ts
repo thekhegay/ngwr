@@ -64,6 +64,7 @@ const link = (href: string): WrEditorMarkJson => ({ type: 'link', attrs: { href,
       [readonly]="readonly()"
       [disabled]="disabled()"
       [toolbar]="toolbar()"
+      [bordered]="bordered()"
       (touch)="touched = touched + 1"
     />
     <button type="button" class="outside">outside</button>
@@ -75,6 +76,7 @@ class Host {
   readonly ariaLabel = signal<string | null>(null);
   readonly readonly = signal(false);
   readonly disabled = signal(false);
+  readonly bordered = signal(true);
   readonly toolbar = signal<readonly WrEditorTool[] | false>([
     'bold',
     'italic',
@@ -542,6 +544,49 @@ describe('WrEditor', () => {
       expect(surface().getAttribute('contenteditable')).toBe('false');
       expect(root().querySelector('wr-editor')!.classList).toContain('wr-editor--refused');
       warn.mockRestore();
+    });
+  });
+
+  describe('the flat look', () => {
+    const editor = (): HTMLElement => root().querySelector<HTMLElement>('wr-editor')!;
+
+    it('is framed unless asked otherwise', async () => {
+      await mount();
+
+      expect(editor().classList.contains('wr-editor--flat')).toBe(false);
+    });
+
+    it('carries the flat modifier, with or without readonly, and keeps the toolbar working', async () => {
+      await mount(h => h.bordered.set(false));
+
+      expect(editor().classList.contains('wr-editor--flat')).toBe(true);
+      expect(editor().classList.contains('wr-editor--readonly')).toBe(false);
+
+      surface().focus();
+      await fixture.whenStable();
+      expect(editor().classList.contains('wr-editor--focused')).toBe(true);
+
+      key(surface(), { key: 'a', ctrlKey: true });
+      tool('Bold').click();
+      fixture.detectChanges();
+      expect(host().value()).toEqual(doc(para(text('Hello', strong))));
+
+      host().readonly.set(true);
+      await fixture.whenStable();
+      expect(editor().className).toContain('wr-editor--flat');
+      expect(editor().className).toContain('wr-editor--readonly');
+    });
+
+    it('draws a stored document flat without starting the editor', async () => {
+      await mount(h => {
+        h.bordered.set(false);
+        h.readonly.set(true);
+        h.toolbar.set(false);
+      });
+
+      expect(editor().classList.contains('wr-editor--flat')).toBe(true);
+      expect(root().querySelector('.wr-editor__preview--static')?.textContent).toBe('Hello');
+      expect(surface()).toBeNull();
     });
   });
 

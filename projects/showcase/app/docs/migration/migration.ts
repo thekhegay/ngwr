@@ -85,7 +85,7 @@ export default class MigrationPageComponent {
     {
       before: '`fileUpload.size`, `fileUpload.unitByte`, `unitKb`, `unitMb`, `unitGb`, `unitTb`',
       after: 'Gone. `<wr-file-upload>` prints sizes as `wrBytes` does: `3.4 kB`.',
-      update: 'Nothing',
+      update: 'Lists files',
     },
     {
       before: 'The colour picker HEX field and `WrColorPickerHarness.getHex()` read `#3969e2ff`',

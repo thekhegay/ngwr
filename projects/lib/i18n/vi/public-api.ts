@@ -509,6 +509,11 @@ export const wrVi: WrI18nCatalog = {
     am: 'SA',
     pm: 'CH',
   },
+  bottomNav: {
+    label: 'Điều hướng chính',
+    more: 'Thêm',
+    containsCurrent: 'chứa trang hiện tại',
+  },
   sidebar: {
     label: 'Thanh bên',
     containsCurrent: 'chứa trang hiện tại',

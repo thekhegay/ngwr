@@ -109,8 +109,8 @@ other `'error'` typed as `WrResultType` stops the build.
 
 **The file upload prints sizes as `wrBytes` does.** `3.4 KB` reads `3.4 kB`, and the number and the
 unit follow `LOCALE_ID`. The catalog keys `fileUpload.size`, `fileUpload.unitByte`, `unitKb`,
-`unitMb`, `unitGb` and `unitTb` are gone: delete them from your catalogs. No codemod, since no key
-replaces them.
+`unitMb`, `unitGb` and `unitTb` are gone: delete them from your catalogs. No key replaces them, so
+the migration lists each one by file and line, in `.ts` and `.json` catalogs, and rewrites nothing.
 
 **The colour picker's HEX field prints 6 digits at full opacity.** `value` is written as before. A
 spec that reads the field, `WrColorPickerHarness.getHex()` or the harness `color` filter expects
@@ -131,6 +131,8 @@ No codemod here either, for the reason v10 gives. Check the pages.
 | The splitter divider                                             | A 4px bar under a bordered pill, primary on hover        | The handle `wrResizable` draws: an 8px strip, a hairline and a grip   | `--wr-splitter-divider-*` and `--wr-splitter-handle-*` size and colour it. `--wr-splitter-handle-border` is gone: the grip has no border           |
 | A `selectable` graph node under the pointer                      | Flat                                                     | The shadow a hoverable card lifts to                                  | `--wr-graph-node-hover-shadow: none`                                                                                                               |
 | Graph arrowheads                                                 | 6px long                                                 | 8px long                                                              | Nothing: the size is fixed                                                                                                                         |
+
+The migration lists every use of `--wr-splitter-handle-border` by file and line.
 
 ---
 

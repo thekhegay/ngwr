@@ -297,6 +297,15 @@ export class WrEditorHarness extends ComponentHarness {
   }
 
   /**
+   * Whether the editor is drawn flat (`[bordered]="false"`): no frame, background or
+   * text padding. Read from the public `wr-editor--flat` modifier, which is styling
+   * and not state.
+   */
+  async isFlat(): Promise<boolean> {
+    return (await this.host()).hasClass('wr-editor--flat');
+  }
+
+  /**
    * Whether the editor is announced invalid — the `aria-invalid` the surrounding
    * `<wr-form-field>` hands it when a bound field fails validation and has been
    * touched. An editor outside a field is never invalid.

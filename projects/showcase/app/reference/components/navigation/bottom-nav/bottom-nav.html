@@ -1,0 +1,75 @@
+<ngwr-doc-page
+  title="Bottom Nav"
+  since="17.2.0"
+  description="The bottom bar of a phone: a few destinations, counts, and a More sheet with the rest."
+  [keywords]="['bottom navigation', 'tab bar', 'mobile', 'phone', 'wr-bottom-nav']"
+  [labels]="['Component']"
+>
+  <ngwr-doc-overview><ngwr-bottom-nav-preview /></ngwr-doc-overview>
+
+  <ngwr-doc-section
+    title="Basic usage"
+    description="Pass `[items]` for the bar and `[moreItems]` for the sheet behind More. The current item gets `aria-current`; a current row in the sheet paints More."
+  >
+    <ngwr-doc-snippet [files]="basicFiles">
+      <div class="ngwr-demo-phone">
+        <p class="ngwr-demo-phone__screen" aria-live="polite">{{ current() }}</p>
+        <wr-bottom-nav
+          ariaLabel="Basic demo"
+          [items]="items()"
+          [moreItems]="moreItems()"
+          (itemClick)="current.set($event.title)"
+        />
+      </div>
+    </ngwr-doc-snippet>
+    <p>
+      An item with a <code>url</code> is a router link, one with an <code>href</code> a plain link, one with neither a
+      button. Three to five items fit a phone, More included.
+    </p>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="With the router"
+    description="Add `WrBottomNavRouting` from `ngwr/bottom-nav/router` and put `wrBottomNavRouting` on the bar. Items match by URL prefix, so give `['/']` `exact: true`."
+  >
+    <ngwr-doc-code [code]="snippets.router" language="angular-ts" />
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Own content in the sheet"
+    description="Mark any element `wrBottomNavMore`: it is drawn under the rows, and alone it is enough to show More. Close the sheet through `[(moreOpen)]`."
+  >
+    <ngwr-doc-snippet [files]="sheetFiles">
+      <div class="ngwr-demo-phone">
+        <p class="ngwr-demo-phone__screen">Open More</p>
+        <wr-bottom-nav ariaLabel="Sheet demo" [items]="sheetItems" [moreItems]="sheetMoreItems" [(moreOpen)]="moreOpen">
+          <button wr-btn wrBottomNavMore block outlined type="button" (click)="moreOpen.set(false)">Sign out</button>
+        </wr-bottom-nav>
+      </div>
+    </ngwr-doc-snippet>
+    <p>
+      When the current page is linked from that content and not from <code>moreItems</code>, set
+      <code>moreCurrent</code> to paint More.
+    </p>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Fixed and the safe area"
+    description="The bar sits in the flow, at the end of a column shell. `fixed` pins it to the viewport instead, and the page pads its own end."
+  >
+    <ngwr-doc-code
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.fixed },
+        { label: 'SCSS', language: 'scss', code: snippets.fixedStyles },
+      ]"
+    />
+    <p>
+      The bar pads itself by <code>env(safe-area-inset-bottom)</code>, which is zero until the viewport meta carries
+      <code>viewport-fit=cover</code>.
+    </p>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section title="API">
+    <ngwr-doc-api [rows]="api" />
+  </ngwr-doc-section>
+</ngwr-doc-page>

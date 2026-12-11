@@ -230,8 +230,10 @@ that sequence is a position rather than an oversight:
   binding, with the quote-safe tag pattern) and a static `status="error"` to
   `type="danger"`, then `WrResultStatus`, the `wr-result--error` class and the
   `--wr-result-error-color` hook. A bound expression that names `'error'` is
-  reported, not edited. It has nothing for the `fileUpload.unit*` and
-  `fileUpload.size` catalog keys, which have no successor, or for the visual
+  reported, not edited. The `fileUpload.unit*` and `fileUpload.size` catalog
+  keys, which have no successor, are REPORTED: as a direct key of a
+  `fileUpload` object in TypeScript or JSON, and as a quoted read. So is
+  `--wr-splitter-handle-border`, set or read. It has nothing for the visual
   changes (table cell padding, typeset heading weights, affix icon sizes, the
   chart track): MIGRATION.md carries those, as it does for v10 and v11.
 - **v14 ships `migration-v14`, split down the middle of the rule**, and that

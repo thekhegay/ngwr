@@ -104,6 +104,9 @@
         so an attribute there names nothing and never reaches the `role="combobox"`
         button inside — the size changer announced itself as the catalog's generic
         "Select".
+
+        Controlled, the select is controlled too: it would otherwise hold the size
+        the user picked while `pageSize` stays where the app left it.
       -->
       <wr-select
         class="wr-pagination__size"
@@ -111,7 +114,9 @@
         [size]="size()"
         [disabled]="disabled()"
         [value]="pageSize()"
+        [controlled]="controlled()"
         (valueChange)="onSizeChange($event)"
+        (valueRequest)="onSizeChange($event)"
       >
         @for (option of pageSizeOptions(); track option) {
           <wr-option [value]="option">{{ perPage({ size: option }) }}</wr-option>

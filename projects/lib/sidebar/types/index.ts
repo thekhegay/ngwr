@@ -5,7 +5,7 @@
  * found in the LICENSE file at https://github.com/thekhegay/ngwr/blob/main/LICENSE
  */
 
-import type { IsActiveMatchOptions } from '@angular/router';
+import type { IsActiveMatchOptions, Params, QueryParamsHandling } from '@angular/router';
 
 import type { WrIconName } from 'ngwr/icon';
 
@@ -57,11 +57,22 @@ export interface WrSidebarRow {
 export interface WrSidebarItem extends WrSidebarRow {
   /** Router commands array, passed to `[routerLink]`. Empty renders plain text. */
   readonly url: readonly (string | number)[];
+  /** Query params of the link, passed to `[queryParams]`. */
+  readonly queryParams?: Params;
+  /**
+   * What happens to the URL's current query on click, passed to
+   * `[queryParamsHandling]`: `'preserve'` keeps it, `'merge'` adds `queryParams`
+   * to it. Neither changes the current-page state, which ignores the query unless
+   * `activeOptions` asks for it.
+   */
+  readonly queryParamsHandling?: QueryParamsHandling;
+  /** Fragment of the link, passed to `[fragment]`. */
+  readonly fragment?: string;
   /** Render as plain text, out of the tab order. A `badge` can say why (`Soon`). */
   readonly disabled?: boolean;
   /**
    * How the router decides this entry is the current page, in the shape of
-   * `[routerLinkActiveOptions]`. The default matches a path PREFIX, so an entry
+   * `[routerLinkActiveOptions]`. The default matches a path PREFIX and ignores the query and the fragment, so an entry
    * at `['/']` is current on every route; `{ exact: true }` is what a "Home"
    * entry wants. It decides the current row only: `autoExpand` finds the groups
    * holding the current route by the same prefix rule either way.
@@ -80,6 +91,17 @@ export interface WrSidebarGroup extends WrSidebarRow {
    * since its children own the paths below it.
    */
   readonly url?: readonly (string | number)[];
+  /** Query params of the group's own link, passed to `[queryParams]`. */
+  readonly queryParams?: Params;
+  /**
+   * What happens to the URL's current query on click, passed to
+   * `[queryParamsHandling]`: `'preserve'` keeps it, `'merge'` adds `queryParams`
+   * to it. Neither changes the current-page state: a group's link ignores the
+   * query.
+   */
+  readonly queryParamsHandling?: QueryParamsHandling;
+  /** Fragment of the group's own link, passed to `[fragment]`. */
+  readonly fragment?: string;
   /** Open on first render. @default false */
   readonly defaultOpen?: boolean;
 }

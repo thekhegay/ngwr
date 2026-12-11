@@ -9,6 +9,7 @@ import { of, throwError } from 'rxjs';
 
 import { wrEn } from 'ngwr/i18n/en';
 import { wrRu } from 'ngwr/i18n/ru';
+import { wrZhTw } from 'ngwr/i18n/zh-TW';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { WrI18n, wrInterpolate } from './i18n';
@@ -33,6 +34,45 @@ describe('wrInterpolate', () => {
     expect(wrInterpolate('a{{nope}}b', { other: 1 })).toBe('ab');
     expect(wrInterpolate('a{{x}}b', { x: null })).toBe('ab');
     expect(wrInterpolate('a{{x}}b', { x: undefined })).toBe('ab');
+  });
+
+  it('prints a Date as a local short date, never quoted UTC JSON', () => {
+    const date = new Date(2026, 0, 1);
+    expect(wrInterpolate('Not before {{min}}', { min: date }, 'en-US')).toBe('Not before 1/1/26');
+    expect(wrInterpolate('{{min}}', { min: new Date(NaN) })).toBe('');
+  });
+
+  it('joins an array with a comma and leaves its strings unquoted', () => {
+    expect(wrInterpolate('{{x}}', { x: ['a', 'b', 3] })).toBe('a, b, 3');
+  });
+
+  it('prints an array that holds itself as empty instead of overflowing the stack', () => {
+    const cycle: unknown[] = [];
+    cycle.push(cycle);
+    expect(wrInterpolate('Value {{x}}', { x: cycle })).toBe('Value ');
+  });
+
+  it('prints a long array that repeats itself, or one whose item throws, as empty in one pass', () => {
+    let serialized = 0;
+    const item = {
+      toJSON: () => {
+        serialized++;
+        return 1;
+      },
+    };
+    const cycle: unknown[] = Array.from({ length: 1000 }, () => item);
+    for (let i = 0; i < 1000; i++) cycle.push(cycle);
+    const throwing: unknown[] = ['a'];
+    Object.defineProperty(throwing, 1, {
+      get: () => {
+        throw new Error('nope');
+      },
+      enumerable: true,
+    });
+
+    expect(wrInterpolate('{{x}}', { x: cycle })).toBe('');
+    expect(serialized).toBeLessThanOrEqual(2000);
+    expect(wrInterpolate('{{x}}', { x: throwing })).toBe('');
   });
 
   it('returns the template untouched when there are no params at all', () => {
@@ -288,6 +328,11 @@ describe('WrI18n locale chain', () => {
     expect(i18n.t('greeting')).toBe('Привет');
   });
 
+  it('walks a script subtag before the language', async () => {
+    const i18n = await mount('zh-Hant-TW', { 'zh-Hant': { greeting: '你好' }, zh: { greeting: '你好吗' } });
+    expect(i18n.t('greeting')).toBe('你好');
+  });
+
   it('prefers the region catalog over the language one', async () => {
     const i18n = await mount('pt-BR', { 'pt-BR': { greeting: 'Oi' }, pt: { greeting: 'Olá' } });
     expect(i18n.t('greeting')).toBe('Oi');
@@ -315,6 +360,26 @@ describe('WrI18n locale chain', () => {
     const i18n = TestBed.inject(WrI18n);
     await settle();
     expect(i18n.t('select.noResults')).toBe('Ничего не найдено');
+  });
+
+  it('serves a catalog registered under a second tag, the alias the guide documents', async () => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideWrI18n({ defaultLocale: 'zh-TW', availableLocales: ['zh-TW', 'zh-HK', 'zh-Hant', 'zh-Hant-MO'] }),
+        provideWrI18nBaseCatalogs({ 'zh-TW': wrZhTw, 'zh-HK': wrZhTw, 'zh-Hant': wrZhTw }),
+      ],
+    });
+    const i18n = TestBed.inject(WrI18n);
+    await settle();
+    const traditional = i18n.t('select.noResults');
+    expect(traditional).not.toBe('select.noResults');
+
+    for (const tag of ['zh-HK', 'zh-Hant', 'zh-Hant-MO']) {
+      i18n.use(tag);
+      await settle();
+      expect(i18n.locale(), tag).toBe(tag);
+      expect(i18n.t('select.noResults'), tag).toBe(traditional);
+    }
   });
 });
 

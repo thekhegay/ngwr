@@ -7,7 +7,9 @@
 
 import { type Rule, type SchematicContext, SchematicsException, type Tree } from '@angular-devkit/schematics';
 import { getWorkspace } from '@schematics/angular/utility/workspace';
+import * as ts from 'typescript';
 
+import { propertyKey, unwrap } from '../utility/ast';
 import { NOT_SASS_ADVICE, addStyleUse, globalStylesheet, isSass } from '../utility/global-styles';
 
 import type { ProviderName, Schema } from './schema';
@@ -34,6 +36,23 @@ interface ProviderSpec {
    * selects live in `ngwr/density`'s sheet, which no component sheet loads.
    */
   readonly stylesheet?: string;
+  /**
+   * Calls of the same entry point the provider does nothing useful without,
+   * each a provider of its own in the same array. Written with `call` when the
+   * array has none of it; listed, and nothing written, when `call` is already
+   * there, since its arguments say which of them fit and only the app knows.
+   */
+  readonly companions?: readonly Companion[];
+  /** Said once after the companions are written or listed. */
+  readonly note?: string;
+}
+
+interface Companion {
+  readonly factory: string;
+  readonly call: string;
+  readonly extras?: readonly (readonly [string, string])[];
+  /** Whether `node`, the array or a constant it names, already does this call's job under another name. */
+  readonly covered?: (file: ts.SourceFile, node: ts.Node) => boolean;
 }
 
 /** The root entry point's single call that carries every feature. */
@@ -48,7 +67,9 @@ const PROVIDE_WR = 'provideWr';
 // `provideWr()` features, `withTheme()` is offered bare, which is what makes a
 // stored scheme land at boot; `withMeta()` and `withDates()` are not, since each
 // exists to carry a value only the app knows — `<head>` defaults, a locale or an
-// adapter.
+// adapter. The i18n setup is the three calls `mcp/providers.ts` names: a bare
+// `provideWrI18n()` compiles and translates nothing, since ngwr registers no
+// catalog of its own and a loader serves only what it is given.
 const PROVIDERS: Record<ProviderName, ProviderSpec> = {
   icons: {
     // `ngwr/icon` ships no icons — there are no bare icon exports. The glyphs
@@ -64,7 +85,30 @@ const PROVIDERS: Record<ProviderName, ProviderSpec> = {
   },
   // `withToast` takes a required config object, so the call cannot be bare.
   toast: { subpath: 'ngwr/toast', factory: 'withToast', call: 'withToast({})', feature: true },
-  i18n: { subpath: 'ngwr/i18n', factory: 'provideWrI18n', call: 'provideWrI18n()' },
+  i18n: {
+    subpath: 'ngwr/i18n',
+    factory: 'provideWrI18n',
+    call: 'provideWrI18n()',
+    companions: [
+      {
+        factory: 'provideWrI18nBaseCatalogs',
+        call: 'provideWrI18nBaseCatalogs({ en: wrEn })',
+        extras: [['wrEn', 'ngwr/i18n/en']],
+      },
+      {
+        factory: 'provideWrI18nStaticLoader',
+        call: 'provideWrI18nStaticLoader({ en: {} })',
+        covered: (file, node) =>
+          !!findCall(file, node, 'provideWrI18nHttpLoader') ||
+          mentions(file, node, 'WR_I18N_LOADER') ||
+          hasOption(findCall(file, node, 'provideWrI18n'), 'loader'),
+      },
+    ],
+    note:
+      "Your own keys go in the loader, per locale; ngwr's catalogs go in provideWrI18nBaseCatalogs(), one per " +
+      'locale you ship (wrRu from ngwr/i18n/ru, and so on). Never spread an ngwr catalog into yours: a spread ' +
+      'is shallow and drops one side of every namespace both define.',
+  },
   density: {
     subpath: 'ngwr/density',
     factory: 'withDensity',
@@ -122,6 +166,17 @@ async function spliceProvider(
     return;
   }
 
+  const missing = missingCompanions(original, spec);
+  if (spliced.source === original && missing.length > 0) {
+    context.logger.warn(
+      `ngwr:provider: ${filePath} already has ${spec.factory}, and its arguments say what fits beside it, so ` +
+        'nothing was written. A working setup also needs, in the same providers array:'
+    );
+    for (const line of companionLines(spec, missing)) context.logger.warn(`  ${line}`);
+    if (spec.note) context.logger.info(spec.note);
+    return;
+  }
+
   let next = spliced.source;
 
   // `provideWr` first, so a fresh pair lands in the order a reader expects:
@@ -134,6 +189,12 @@ async function spliceProvider(
   for (const [symbols, subpath] of spec.extras ?? []) {
     next = ensureImport(next, symbols, subpath);
   }
+  for (const companion of missing) {
+    next = ensureProviderCall(next, companion.call)?.source ?? next;
+    for (const [symbols, subpath] of [[companion.factory, spec.subpath], ...(companion.extras ?? [])]) {
+      next = ensureImport(next, symbols, subpath);
+    }
+  }
 
   if (next === original) {
     context.logger.info(`ngwr:provider: ${filePath} already has ${spec.factory} — no changes.`);
@@ -143,6 +204,64 @@ async function spliceProvider(
   tree.overwrite(filePath, next);
   const where = spliced.into ? `${spliced.into} in ${filePath}` : filePath;
   context.logger.info(`✓ Added ${spliced.added} to ${where}.`);
+  for (const companion of missing) context.logger.info(`✓ Added ${companion.call} to ${filePath}.`);
+  if (missing.length > 0 && spec.note) context.logger.info(spec.note);
+}
+
+/**
+ * The companions the providers array of `source` neither calls nor covers. A constant of the same file the
+ * array names counts as part of it: an empty static loader after a custom one would replace it.
+ */
+function missingCompanions(source: string, spec: ProviderSpec): readonly Companion[] {
+  const file = parse(source);
+  const array = findProvidersArray(file);
+  if (!array || !spec.companions) return [];
+
+  const reached = registered(file, array);
+  return spec.companions.filter(
+    companion =>
+      !reached.some(node => !!findCall(file, node, factoryOf(companion.call)) || !!companion.covered?.(file, node))
+  );
+}
+
+/** `array`, and the initializers of the constants of `file` it names, followed through the constants they name. */
+function registered(file: ts.SourceFile, array: ts.ArrayLiteralExpression): readonly ts.Node[] {
+  const declarations = new Map<string, ts.Expression>();
+  const collect = (node: ts.Node): void => {
+    if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.initializer) {
+      declarations.set(node.name.text, node.initializer);
+    }
+    ts.forEachChild(node, collect);
+  };
+  collect(file);
+
+  const reached: ts.Node[] = [];
+  const follow = (node: ts.Node): void => {
+    reached.push(node);
+    const visit = (child: ts.Node): void => {
+      const initializer = ts.isIdentifier(child) ? declarations.get(child.text) : undefined;
+      if (initializer && !reached.includes(initializer)) follow(initializer);
+      ts.forEachChild(child, visit);
+    };
+    visit(node);
+  };
+  follow(array);
+  return reached;
+}
+
+/** The calls to paste, then the imports they need, one line per module. */
+function companionLines(spec: ProviderSpec, companions: readonly Companion[]): string[] {
+  const bySubpath = new Map<string, string[]>();
+  for (const { factory, extras } of companions) {
+    for (const [symbols, subpath] of [[factory, spec.subpath], ...(extras ?? [])]) {
+      bySubpath.set(subpath, [...(bySubpath.get(subpath) ?? []), symbols]);
+    }
+  }
+
+  return [
+    ...companions.map(companion => `${companion.call},`),
+    ...[...bySubpath].map(([subpath, symbols]) => `import { ${symbols.join(', ')} } from '${subpath}';`),
+  ];
 }
 
 /**
@@ -184,9 +303,6 @@ async function addStylesheet(
   for (const added of edit.added) context.logger.info(`✓ Added \`${added}\` to ${path}.`);
 }
 
-/** Where the providers array of a `bootstrapApplication` call or an `ApplicationConfig` opens. */
-const PROVIDERS_OPEN = /\bproviders\s*:\s*\[/;
-
 /** A splice, and what it added where — for the log line. */
 interface Splice {
   readonly source: string;
@@ -212,7 +328,7 @@ interface Splice {
 async function resolveTargetFile(tree: Tree, options: Schema): Promise<string | null> {
   const entry = await resolveEntryFile(tree, options);
   if (!entry) return null;
-  if (findProvidersArray(tree.readText(entry))) return entry;
+  if (findProvidersArray(parse(tree.readText(entry)))) return entry;
 
   return followConfigImport(tree, entry) ?? entry;
 }
@@ -225,7 +341,7 @@ function followConfigImport(tree: Tree, entry: string): string | null {
     // TypeScript module specifiers carry no extension; `.ts` is the only one
     // `ng new` produces for this file, and a wrong guess just misses.
     const candidate = normalisePath(`${dir}${specifier}.ts`);
-    if (tree.exists(candidate) && findProvidersArray(tree.readText(candidate))) return candidate;
+    if (tree.exists(candidate) && findProvidersArray(parse(tree.readText(candidate)))) return candidate;
   }
 
   return null;
@@ -287,16 +403,16 @@ function ensureImport(source: string, symbol: string, subpath: string): string {
 
 /** The source with `call` spliced into the providers array, or `null` when there is no array. */
 function ensureProviderCall(source: string, call: string): Splice | null {
-  const array = findProvidersArray(source);
+  const file = parse(source);
+  const array = findProvidersArray(file);
   // `null`, not the untouched source: "nothing to do" and "already done" are
   // different answers, and returning the same value for both is what let the
   // caller report a successful edit it had not made.
   if (!array) return null;
 
-  const body = source.slice(array.start, array.end);
-  if (calls(body, call)) return { source, added: call };
+  if (findCall(file, array, factoryOf(call))) return { source, added: call };
 
-  return { source: replaceRange(source, array.start, array.end, appendItem(body, call)), added: call };
+  return { source: appendItem(source, array, array.elements, call), added: call };
 }
 
 /**
@@ -305,26 +421,22 @@ function ensureProviderCall(source: string, call: string): Splice | null {
  * there is no array.
  */
 function ensureFeature(source: string, feature: string): Splice | null {
-  const array = findProvidersArray(source);
+  const file = parse(source);
+  const array = findProvidersArray(file);
   if (!array) return null;
 
-  const body = source.slice(array.start, array.end);
-  const at = new RegExp(`\\b${PROVIDE_WR}\\s*\\(`).exec(body);
-  if (!at) {
+  const wr = findCall(file, array, PROVIDE_WR);
+  if (!wr) {
     const call = `${PROVIDE_WR}(${feature})`;
-    return { source: replaceRange(source, array.start, array.end, appendItem(body, call)), added: call };
+    return { source: appendItem(source, array, array.elements, call), added: call };
   }
 
   const inside = { added: feature, into: `${PROVIDE_WR}()` };
-  const open = array.start + at.index + at[0].length - 1;
-  const close = closingIndex(source, open);
-  // An unbalanced call is not one to edit; the caller prints the snippet.
-  if (close === -1) return null;
+  // An unclosed call is not one to edit; the caller prints the snippet.
+  if (source[wr.end - 1] !== ')') return null;
+  if (findCall(file, wr, factoryOf(feature))) return { source, ...inside };
 
-  const args = source.slice(open + 1, close);
-  if (calls(args, feature)) return { source, ...inside };
-
-  return { source: replaceRange(source, open + 1, close, appendItem(args, feature)), ...inside };
+  return { source: appendItem(source, wr, wr.arguments, feature), ...inside };
 }
 
 /** `source` with the text between `start` and `end` replaced by `text`. */
@@ -332,76 +444,113 @@ function replaceRange(source: string, start: number, end: number, text: string):
   return `${source.slice(0, start)}${text}${source.slice(end)}`;
 }
 
-/** Whether `list` already calls what `call` calls. */
-function calls(list: string, call: string): boolean {
-  return new RegExp(`\\b${escapeRegExp(call.split('(')[0])}\\s*\\(`).test(list);
+/** The function a call snippet such as `withToast({})` calls. */
+function factoryOf(call: string): string {
+  return call.slice(0, call.indexOf('('));
+}
+
+/** `source` parsed, so a comment, a string or a regular expression is never taken for code. */
+function parse(source: string): ts.SourceFile {
+  return ts.createSourceFile('app.ts', source, ts.ScriptTarget.Latest, true);
 }
 
 /**
- * Where `providers: [ … ]` sits: the index just past its `[`, and that of the
- * `]` matching it.
- *
- * Bracket-matched rather than read up to the first `]`, which is what this used
- * to do: an array holding `importProvidersFrom([…])` ended inside that inner
- * array, and the call was spliced in there.
+ * The first `providers: [ … ]` in `file`, the outer one when another sits inside it; none when its `]` is
+ * missing, since an unclosed array is not one to edit.
  */
-function findProvidersArray(source: string): { readonly start: number; readonly end: number } | null {
-  const match = PROVIDERS_OPEN.exec(source);
-  if (!match) return null;
-
-  const start = match.index + match[0].length;
-  const end = closingIndex(source, start - 1);
-  return end === -1 ? null : { start, end };
+function findProvidersArray(file: ts.SourceFile): ts.ArrayLiteralExpression | undefined {
+  let found: ts.ArrayLiteralExpression | undefined;
+  const visit = (node: ts.Node): void => {
+    if (found) return;
+    if (
+      ts.isPropertyAssignment(node) &&
+      propertyKey(node.name) === 'providers' &&
+      ts.isArrayLiteralExpression(node.initializer)
+    ) {
+      found = node.initializer;
+      return;
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(file);
+  return found && file.text[found.end - 1] === ']' ? found : undefined;
 }
 
-/**
- * The index of the bracket closing the one at `open`, or -1 when it never
- * closes. String literals and comments are skipped; a `${…}` inside a template
- * literal and a regular-expression literal are not, which no providers array
- * `ng new` writes contains.
- */
-function closingIndex(source: string, open: number): number {
-  let depth = 0;
-  for (let i = open; i < source.length; i++) {
-    const char = source[i];
-    if (char === '"' || char === "'" || char === '`') {
-      // Past the closing quote, stepping over every escaped character.
-      for (i++; i < source.length && source[i] !== char; i++) {
-        if (source[i] === '\\') i++;
-      }
-    } else if (char === '/' && source[i + 1] === '/') {
-      i = source.indexOf('\n', i);
-      if (i === -1) return -1;
-    } else if (char === '/' && source[i + 1] === '*') {
-      i = source.indexOf('*/', i + 2);
-      if (i === -1) return -1;
-      i++;
-    } else if (char === '(' || char === '[' || char === '{') {
-      depth++;
-    } else if (char === ')' || char === ']' || char === '}') {
-      depth--;
-      if (depth === 0) return i;
+/** `name`, and every local name `file` imports it under. */
+function localNames(file: ts.SourceFile, name: string): ReadonlySet<string> {
+  const names = new Set([name]);
+  for (const statement of file.statements) {
+    const bindings = ts.isImportDeclaration(statement) ? statement.importClause?.namedBindings : undefined;
+    if (!bindings || !ts.isNamedImports(bindings)) continue;
+    for (const element of bindings.elements) {
+      if ((element.propertyName ?? element.name).text === name) names.add(element.name.text);
     }
   }
+  return names;
+}
 
-  return -1;
+/** The first call to `factory` within `node`: by its own name, by an alias it is imported under, or through a namespace. */
+function findCall(file: ts.SourceFile, node: ts.Node | undefined, factory: string): ts.CallExpression | undefined {
+  const names = localNames(file, factory);
+  const visit = (child: ts.Node): ts.CallExpression | undefined => {
+    if (ts.isCallExpression(child)) {
+      const callee = child.expression;
+      if (
+        ts.isIdentifier(callee)
+          ? names.has(callee.text)
+          : ts.isPropertyAccessExpression(callee) && callee.name.text === factory
+      ) {
+        return child;
+      }
+    }
+    return ts.forEachChild(child, visit);
+  };
+  return node && visit(node);
+}
+
+/** Whether `node` names `name` anywhere, by its own name or by an alias it is imported under. */
+function mentions(file: ts.SourceFile, node: ts.Node, name: string): boolean {
+  const names = localNames(file, name);
+  const visit = (child: ts.Node): true | undefined =>
+    ts.isIdentifier(child) && names.has(child.text) ? true : ts.forEachChild(child, visit);
+  return !!visit(node);
+}
+
+/** Whether the options object `call` takes first sets `key`. */
+function hasOption(call: ts.CallExpression | undefined, key: string): boolean {
+  const options = call?.arguments[0] && unwrap(call.arguments[0]);
+  return (
+    !!options &&
+    ts.isObjectLiteralExpression(options) &&
+    options.properties.some(member => propertyKey(member.name) === key)
+  );
 }
 
 /**
- * `list` — the inside of an array or of a call's parentheses — with `item` as
- * its last element, in the layout it already has: one element per line gets
- * a line of its own at the same indent, keeping a trailing comma; anything
- * else stays inline.
+ * `source` with `item` as the last of `list`, the elements of `owner` (an array, or a call's arguments), in
+ * the layout the list already has: one element per line gets a line of its own at the same indent, keeping
+ * a trailing comma; anything else stays inline. A comment in the list stays where it is.
  */
-function appendItem(list: string, item: string): string {
-  const content = list.replace(/\s+$/, '');
-  if (!content.trim()) return item;
+function appendItem(source: string, owner: ts.Node, list: ts.NodeArray<ts.Node>, item: string): string {
+  const close = owner.end - 1;
+  const inside = source.slice(list.pos, close);
+  const last = list[list.length - 1];
+  // Before any comment, which is all such a list holds: after one, a line comment would swallow the item.
+  if (!last) return replaceRange(source, list.pos, close, inside.trim() ? `${item} ${inside.trimStart()}` : item);
 
-  const comma = content.endsWith(',');
-  if (!/^[^\S\n]*\n/.test(list)) return `${content}${comma ? ' ' : ', '}${item}`;
+  // Past the last element and its trailing comma, if it has one.
+  const after = list.end;
+  const comma = list.hasTrailingComma;
+  const end = list.pos + inside.trimEnd().length;
+  if (!/^[^\S\n]*\n/.test(inside)) {
+    // Blank space up to the bracket goes; a comment stays after the item.
+    return replaceRange(source, after, end === after ? close : after, `${comma ? ' ' : ', '}${item}`);
+  }
 
-  const indent = /^\s*/.exec(content.slice(content.lastIndexOf('\n') + 1))?.[0] ?? '';
-  return `${content}${comma ? '' : ','}\n${indent}${item}${comma ? ',' : ''}${list.slice(content.length)}`;
+  const line = source.slice(source.lastIndexOf('\n', last.getStart()) + 1);
+  const indent = /^[^\S\n]*/.exec(line)?.[0] ?? '';
+  const next = replaceRange(source, end, end, `\n${indent}${item}${comma ? ',' : ''}`);
+  return comma ? next : replaceRange(next, after, after, ',');
 }
 
 function escapeRegExp(value: string): string {
@@ -417,10 +566,12 @@ function printSnippet(spec: ProviderSpec): string {
   // printing a second import of `ngwr/icon` — the shape `ensureImport` writes.
   const bySubpath = new Map<string, string[]>();
   if (spec.feature) bySubpath.set('ngwr', [PROVIDE_WR]);
-  bySubpath.set(spec.subpath, [spec.factory]);
-  for (const [symbols, subpath] of spec.extras ?? []) {
+  bySubpath.set(spec.subpath, [spec.factory, ...(spec.companions ?? []).map(companion => companion.factory)]);
+  const extras = [...(spec.extras ?? []), ...(spec.companions ?? []).flatMap(companion => companion.extras ?? [])];
+  for (const [symbols, subpath] of extras) {
     bySubpath.set(subpath, [...(bySubpath.get(subpath) ?? []), symbols]);
   }
+  const call = [spec.call, ...(spec.companions ?? []).map(companion => companion.call)].join(', ');
   const imports = [...bySubpath]
     .map(([subpath, symbols]) => `  import { ${symbols.join(', ')} } from '${subpath}';`)
     .join('\n');
@@ -431,9 +582,9 @@ ngwr:provider — copy this into your app config (src/app/app.config.ts in an \`
 ${imports}
 
   export const appConfig: ApplicationConfig = {
-    providers: [/* …, */ ${spec.feature ? `${PROVIDE_WR}(${spec.call})` : spec.call}],
+    providers: [/* …, */ ${spec.feature ? `${PROVIDE_WR}(${spec.call})` : call}],
   };
-${spec.feature ? `\n  Already calling ${PROVIDE_WR}()? Add ${spec.call} inside it instead.\n` : ''}`;
+${spec.note ? `\n  ${spec.note}\n` : ''}${spec.feature ? `\n  Already calling ${PROVIDE_WR}()? Add ${spec.call} inside it instead.\n` : ''}`;
 }
 
 export default provider;

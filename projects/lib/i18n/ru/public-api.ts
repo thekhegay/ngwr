@@ -505,6 +505,11 @@ export const wrRu: WrI18nCatalog = {
     am: 'ДП',
     pm: 'ПП',
   },
+  bottomNav: {
+    label: 'Основная навигация',
+    more: 'Ещё',
+    containsCurrent: 'содержит текущую страницу',
+  },
   sidebar: {
     label: 'Боковая панель',
     containsCurrent: 'содержит текущую страницу',

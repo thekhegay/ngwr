@@ -179,6 +179,7 @@ describe('WrPopconfirmHarness', () => {
     // The question resolved the way a screen reader resolves it. Without the link
     // the dialog announces its name and then nothing at all.
     expect(await remove.getDescriptionText()).toBe('Delete this for good?');
+    expect(await remove.getDescription()).toBe('Delete this for good?');
   });
 
   it('reads the anchor side off the panel, and re-reads it on the next open', async () => {
@@ -218,6 +219,7 @@ describe('WrPopconfirmHarness', () => {
     document.querySelector('.wr-popconfirm__message')?.removeAttribute('id');
 
     expect(await remove.getDescriptionText()).toBeNull();
+    expect(await remove.getDescription()).toBeNull();
     expect(await remove.getMessage()).toBe('Delete this for good?');
   });
 

@@ -14,7 +14,7 @@
  * entry means the class is not exported from any `public-api.ts` — fix it
  * there, not here. The scan is `scripts/lib/build-selector-map.ts`.
  *
- * 214 of 229 declarations are mapped: 0 carry no selector and
+ * 217 of 232 declarations are mapped: 0 carry no selector and
  * 15 are internal classes no entry point publishes. A deliberate subset,
  * not a lossy one — the generator throws rather than skipping what it cannot read.
  */
@@ -45,6 +45,7 @@ export const SELECTORS = {
     "wr-back-top": { symbol: "WrBackTop", path: "ngwr/back-top" },
     "wr-badge": { symbol: "WrBadge", path: "ngwr/badge" },
     "wr-bar-chart": { symbol: "WrBarChart", path: "ngwr/charts/bar-chart" },
+    "wr-bottom-nav": { symbol: "WrBottomNav", path: "ngwr/bottom-nav" },
     "wr-boxplot-chart": { symbol: "WrBoxplotChart", path: "ngwr/charts/boxplot-chart" },
     "wr-breadcrumbs": { symbol: "WrBreadcrumbs", path: "ngwr/breadcrumbs" },
     "wr-breadcrumbs-item": { symbol: "WrBreadcrumbsItem", path: "ngwr/breadcrumbs" },
@@ -193,6 +194,8 @@ export const SELECTORS = {
     "wrAutofocus": { symbol: "WrAutofocus", path: "ngwr/directives" },
     "wrAutosize": { symbol: "WrAutosize", path: "ngwr/directives" },
     "wrBlurReveal": { symbol: "WrBlurReveal", path: "ngwr/animations/blur-reveal" },
+    "wrBottomNavMore": { symbol: "WrBottomNavMore", path: "ngwr/bottom-nav" },
+    "wrBottomNavRouting": { symbol: "WrBottomNavRouting", path: "ngwr/bottom-nav/router" },
     "wrBusy": { symbol: "WrBusy", path: "ngwr/busy" },
     "wrCalendarEvent": { symbol: "WrCalendarEventTemplate", path: "ngwr/event-calendar" },
     "wrClickOutside": { symbol: "WrClickOutside", path: "ngwr/directives" },
@@ -294,6 +297,7 @@ export const STYLE_ENTRY_POINTS: readonly string[] = [
   "ngwr/avatar",
   "ngwr/back-top",
   "ngwr/badge",
+  "ngwr/bottom-nav",
   "ngwr/breadcrumbs",
   "ngwr/burger",
   "ngwr/busy",
