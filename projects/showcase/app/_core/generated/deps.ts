@@ -304,7 +304,7 @@ export const DEMO_RELATED: Readonly<Record<string, readonly string[]>> = {
   "reference/components/context-menu": ["icon"],
   "reference/components/date-picker": ["form"],
   "reference/components/date-stamp": ["table"],
-  "reference/components/dialog": ["form","input"],
+  "reference/components/dialog": ["alert","form","input"],
   "reference/components/drawer": ["input"],
   "reference/components/dropdown": ["icon"],
   "reference/components/editor": ["form"],
