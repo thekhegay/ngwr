@@ -194,7 +194,7 @@ export const UPDATED = {
   "reference/components/tabs": "17.0.0",
   "reference/components/textarea": "16.3.0",
   "reference/components/timeline": "15.0.0",
-  "reference/components/toast": "17.0.0",
+  "reference/components/toast": "17.2.0",
   "reference/components/toolbar": "16.9.0",
   "reference/components/transfer": "17.0.0",
   "reference/components/tree": "17.0.0",
