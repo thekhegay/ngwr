@@ -21,13 +21,6 @@ on:
         description: 'Versioned URL path / target subdir (e.g. v9)'
         required: true
         type: string
-    secrets:
-      SSH_PRIVATE_KEY:
-        required: true
-      SSH_REMOTE_HOST:
-        required: true
-      SSH_REMOTE_USER:
-        required: true
 
 permissions: {}
 
@@ -126,15 +119,6 @@ jobs:
           SCRIPT
           find dist/showcase -name '*.html' -print0 \
             | xargs -0 node "$RUNNER_TEMP/mark-archived.mjs"
-
-      - uses: easingthemes/ssh-deploy@35647dbb6c84e9f4c4ff546acffbfe40e5650576 # v6.0.3
-        with:
-          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
-          ARGS: '-rlgoDzvc -i'
-          SOURCE: 'dist/showcase/'
-          REMOTE_HOST: ${{ secrets.SSH_REMOTE_HOST }}
-          REMOTE_USER: ${{ secrets.SSH_REMOTE_USER }}
-          TARGET: '/var/www/ngwr-showcase/${{ inputs.path }}/'
 
       # The next production deploy picks the tarball up and serves it from Cloudflare Pages.
       - name: Attach the snapshot to the release
