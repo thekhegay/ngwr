@@ -260,6 +260,29 @@ platformBrowserDynamic().bootstrapModule(AppModule);
     expect(logs.join('\n')).toContain('export const appConfig: ApplicationConfig = {');
   });
 
+  it('adds a feature after a commented-out one and keeps the call valid', async () => {
+    const config = APP_CONFIG.replace(
+      'provideRouter(routes)]',
+      'provideRouter(routes), provideWr(withDensity(), /* withToast({}) */)]'
+    );
+    const { tree } = await run(workspace({ '/src/main.ts': SPLIT_MAIN, '/src/app/app.config.ts': config }), {
+      name: 'toast',
+    });
+
+    expect(tree.readText('/src/app/app.config.ts')).toContain(
+      'provideWr(withDensity(), withToast({}) /* withToast({}) */)'
+    );
+  });
+
+  it('finds the array past a regular expression that holds a quote', async () => {
+    const config = APP_CONFIG.replace('export const appConfig', "const quote = /'/;\n\nexport const appConfig");
+    const { tree } = await run(workspace({ '/src/main.ts': SPLIT_MAIN, '/src/app/app.config.ts': config }), {
+      name: 'toast',
+    });
+
+    expect(tree.readText('/src/app/app.config.ts')).toContain('provideRouter(routes), provideWr(withToast({}))]');
+  });
+
   it('is a no-op the second time for a feature too', async () => {
     const first = await run(workspace({ '/src/main.ts': INLINE_MAIN }), { name: 'toast' });
     const patched = first.tree.readText('/src/main.ts');
@@ -364,6 +387,22 @@ describe('ng g ngwr:provider i18n: the whole setup', () => {
 
     expect(logs).toContain('  provideWrI18nBaseCatalogs({ en: wrEn }),');
     expect(logs.join('\n')).not.toContain('provideWrI18nStaticLoader({ en: {} })');
+  });
+
+  it('sees the HTTP loader under an alias, and a quoted loader option', async () => {
+    const aliased = `import { provideWrI18nHttpLoader as httpLoader } from 'ngwr/i18n';\n${APP_CONFIG}`.replace(
+      'provideRouter(routes)]',
+      "provideRouter(routes), httpLoader({ url: '/i18n' })]"
+    );
+    const quoted = APP_CONFIG.replace(
+      'provideRouter(routes)]',
+      "provideRouter(routes), provideWrI18n({ 'loader': custom })]"
+    );
+
+    for (const config of [aliased, quoted]) {
+      const { tree } = await run(workspace({ ...app, '/src/app/app.config.ts': config }), { name: 'i18n' });
+      expect(tree.readText('/src/app/app.config.ts')).not.toContain('provideWrI18nStaticLoader');
+    }
   });
 
   it('takes a call in a comment for no call', async () => {

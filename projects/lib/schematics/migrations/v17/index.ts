@@ -8,6 +8,8 @@
 import type { Rule, SchematicContext, Tree } from '@angular-devkit/schematics';
 import * as ts from 'typescript';
 
+import { propertyKey } from '../../utility/ast';
+
 /**
  * v16 to v17 migration. v17 dropped the theme tokens that were a second name
  * for something else, and gave `<wr-result>` the `type` input the alert and the
@@ -165,17 +167,20 @@ function uploadKeys(path: string, text: string): number[] {
     ? ts.parseJsonText(path, text)
     : ts.createSourceFile(path, text, ts.ScriptTarget.Latest, true);
   const offsets: number[] = [];
-  const keyOf = (name: ts.Node | undefined): string =>
-    name && (ts.isIdentifier(name) || ts.isStringLiteral(name)) ? name.text : '';
   const walk = (node: ts.Node): void => {
-    if (ts.isPropertyAssignment(node) && keyOf(node.name) === 'fileUpload') {
+    if (ts.isPropertyAssignment(node) && propertyKey(node.name) === 'fileUpload') {
       let value = node.initializer;
-      while (ts.isAsExpression(value) || ts.isSatisfiesExpression(value) || ts.isParenthesizedExpression(value)) {
+      while (
+        ts.isAsExpression(value) ||
+        ts.isSatisfiesExpression(value) ||
+        ts.isTypeAssertionExpression(value) ||
+        ts.isParenthesizedExpression(value)
+      ) {
         value = value.expression;
       }
       if (ts.isObjectLiteralExpression(value)) {
         for (const member of value.properties) {
-          if (UPLOAD_ENTRY.test(keyOf(member.name))) offsets.push(member.getStart(source));
+          if (UPLOAD_ENTRY.test(propertyKey(member.name))) offsets.push(member.getStart(source));
         }
       }
     }

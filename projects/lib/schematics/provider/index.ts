@@ -7,7 +7,9 @@
 
 import { type Rule, type SchematicContext, SchematicsException, type Tree } from '@angular-devkit/schematics';
 import { getWorkspace } from '@schematics/angular/utility/workspace';
+import * as ts from 'typescript';
 
+import { propertyKey } from '../utility/ast';
 import { NOT_SASS_ADVICE, addStyleUse, globalStylesheet, isSass } from '../utility/global-styles';
 
 import type { ProviderName, Schema } from './schema';
@@ -49,8 +51,8 @@ interface Companion {
   readonly factory: string;
   readonly call: string;
   readonly extras?: readonly (readonly [string, string])[];
-  /** Whether the array, as {@link codeOnly} gives it, already does this call's job under another name. */
-  readonly covered?: (code: string) => boolean;
+  /** Whether the providers array already does this call's job under another name. */
+  readonly covered?: (file: ts.SourceFile, array: ts.ArrayLiteralExpression) => boolean;
 }
 
 /** The root entry point's single call that carries every feature. */
@@ -96,9 +98,10 @@ const PROVIDERS: Record<ProviderName, ProviderSpec> = {
       {
         factory: 'provideWrI18nStaticLoader',
         call: 'provideWrI18nStaticLoader({ en: {} })',
-        covered: code =>
-          /\bprovideWrI18nHttpLoader\s*\(|\bWR_I18N_LOADER\b/.test(code) ||
-          /\bloader\b/.test(argsOf(code, 'provideWrI18n')),
+        covered: (file, array) =>
+          !!findCall(file, array, 'provideWrI18nHttpLoader') ||
+          mentions(file, array, 'WR_I18N_LOADER') ||
+          hasOption(findCall(file, array, 'provideWrI18n'), 'loader'),
       },
     ],
     note:
@@ -207,11 +210,13 @@ async function spliceProvider(
 
 /** The companions the providers array of `source` neither calls nor covers. */
 function missingCompanions(source: string, spec: ProviderSpec): readonly Companion[] {
-  const array = findProvidersArray(source);
+  const file = parse(source);
+  const array = findProvidersArray(file);
   if (!array || !spec.companions) return [];
 
-  const body = codeOnly(source).slice(array.start, array.end);
-  return spec.companions.filter(companion => !calls(body, companion.call) && !companion.covered?.(body));
+  return spec.companions.filter(
+    companion => !findCall(file, array, factoryOf(companion.call)) && !companion.covered?.(file, array)
+  );
 }
 
 /** The calls to paste, then the imports they need, one line per module. */
@@ -268,9 +273,6 @@ async function addStylesheet(
   for (const added of edit.added) context.logger.info(`✓ Added \`${added}\` to ${path}.`);
 }
 
-/** Where the providers array of a `bootstrapApplication` call or an `ApplicationConfig` opens. */
-const PROVIDERS_OPEN = /\bproviders\s*:\s*\[/;
-
 /** A splice, and what it added where — for the log line. */
 interface Splice {
   readonly source: string;
@@ -296,7 +298,7 @@ interface Splice {
 async function resolveTargetFile(tree: Tree, options: Schema): Promise<string | null> {
   const entry = await resolveEntryFile(tree, options);
   if (!entry) return null;
-  if (findProvidersArray(tree.readText(entry))) return entry;
+  if (findProvidersArray(parse(tree.readText(entry)))) return entry;
 
   return followConfigImport(tree, entry) ?? entry;
 }
@@ -309,7 +311,7 @@ function followConfigImport(tree: Tree, entry: string): string | null {
     // TypeScript module specifiers carry no extension; `.ts` is the only one
     // `ng new` produces for this file, and a wrong guess just misses.
     const candidate = normalisePath(`${dir}${specifier}.ts`);
-    if (tree.exists(candidate) && findProvidersArray(tree.readText(candidate))) return candidate;
+    if (tree.exists(candidate) && findProvidersArray(parse(tree.readText(candidate)))) return candidate;
   }
 
   return null;
@@ -371,16 +373,16 @@ function ensureImport(source: string, symbol: string, subpath: string): string {
 
 /** The source with `call` spliced into the providers array, or `null` when there is no array. */
 function ensureProviderCall(source: string, call: string): Splice | null {
-  const array = findProvidersArray(source);
+  const file = parse(source);
+  const array = findProvidersArray(file);
   // `null`, not the untouched source: "nothing to do" and "already done" are
   // different answers, and returning the same value for both is what let the
   // caller report a successful edit it had not made.
   if (!array) return null;
 
-  const body = source.slice(array.start, array.end);
-  if (calls(body, call)) return { source, added: call };
+  if (findCall(file, array, factoryOf(call))) return { source, added: call };
 
-  return { source: replaceRange(source, array.start, array.end, appendItem(body, call)), added: call };
+  return { source: appendItem(source, array, array.elements, call), added: call };
 }
 
 /**
@@ -389,27 +391,22 @@ function ensureProviderCall(source: string, call: string): Splice | null {
  * there is no array.
  */
 function ensureFeature(source: string, feature: string): Splice | null {
-  const array = findProvidersArray(source);
+  const file = parse(source);
+  const array = findProvidersArray(file);
   if (!array) return null;
 
-  const body = source.slice(array.start, array.end);
-  const code = codeOnly(source);
-  const at = new RegExp(`\\b${PROVIDE_WR}\\s*\\(`).exec(code.slice(array.start, array.end));
-  if (!at) {
+  const wr = findCall(file, array, PROVIDE_WR);
+  if (!wr) {
     const call = `${PROVIDE_WR}(${feature})`;
-    return { source: replaceRange(source, array.start, array.end, appendItem(body, call)), added: call };
+    return { source: appendItem(source, array, array.elements, call), added: call };
   }
 
   const inside = { added: feature, into: `${PROVIDE_WR}()` };
-  const open = array.start + at.index + at[0].length - 1;
-  const close = closingIndex(code, open);
-  // An unbalanced call is not one to edit; the caller prints the snippet.
-  if (close === -1) return null;
+  // An unclosed call is not one to edit; the caller prints the snippet.
+  if (source[wr.end - 1] !== ')') return null;
+  if (findCall(file, wr, factoryOf(feature))) return { source, ...inside };
 
-  const args = source.slice(open + 1, close);
-  if (calls(args, feature)) return { source, ...inside };
-
-  return { source: replaceRange(source, open + 1, close, appendItem(args, feature)), ...inside };
+  return { source: appendItem(source, wr, wr.arguments, feature), ...inside };
 }
 
 /** `source` with the text between `start` and `end` replaced by `text`. */
@@ -417,81 +414,113 @@ function replaceRange(source: string, start: number, end: number, text: string):
   return `${source.slice(0, start)}${text}${source.slice(end)}`;
 }
 
-/** Whether `list` already calls what `call` calls, a comment or a string aside. */
-function calls(list: string, call: string): boolean {
-  return new RegExp(`\\b${escapeRegExp(call.split('(')[0])}\\s*\\(`).test(codeOnly(list));
+/** The function a call snippet such as `withToast({})` calls. */
+function factoryOf(call: string): string {
+  return call.slice(0, call.indexOf('('));
 }
 
-/** The inside of the parentheses of the first call to `factory` in `code`, or `''` when there is none. */
-function argsOf(code: string, factory: string): string {
-  const at = new RegExp(`\\b${escapeRegExp(factory)}\\s*\\(`).exec(code);
-  if (!at) return '';
-  const open = at.index + at[0].length - 1;
-  const close = closingIndex(code, open);
-  return close === -1 ? '' : code.slice(open + 1, close);
+/** `source` parsed, so a comment, a string or a regular expression is never taken for code. */
+function parse(source: string): ts.SourceFile {
+  return ts.createSourceFile('app.ts', source, ts.ScriptTarget.Latest, true);
 }
 
 /**
- * Where `providers: [ … ]` sits: the index just past its `[`, and that of the
- * `]` matching it.
- *
- * Bracket-matched rather than read up to the first `]`, which is what this used
- * to do: an array holding `importProvidersFrom([…])` ended inside that inner
- * array, and the call was spliced in there.
+ * The first `providers: [ … ]` in `file`, the outer one when another sits inside it; none when its `]` is
+ * missing, since an unclosed array is not one to edit.
  */
-function findProvidersArray(source: string): { readonly start: number; readonly end: number } | null {
-  const code = codeOnly(source);
-  const match = PROVIDERS_OPEN.exec(code);
-  if (!match) return null;
-
-  const start = match.index + match[0].length;
-  const end = closingIndex(code, start - 1);
-  return end === -1 ? null : { start, end };
+function findProvidersArray(file: ts.SourceFile): ts.ArrayLiteralExpression | undefined {
+  let found: ts.ArrayLiteralExpression | undefined;
+  const visit = (node: ts.Node): void => {
+    if (found) return;
+    if (
+      ts.isPropertyAssignment(node) &&
+      propertyKey(node.name) === 'providers' &&
+      ts.isArrayLiteralExpression(node.initializer)
+    ) {
+      found = node.initializer;
+      return;
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(file);
+  return found && file.text[found.end - 1] === ']' ? found : undefined;
 }
 
-/** A comment or a string literal, closed or running to the end. */
-const NOT_CODE = /\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$)|(["'`])(?:\\[\s\S]|(?!\1)[^\\])*(?:\1|$)/g;
-
-/**
- * `source` with every comment and string literal blanked to spaces, newlines kept, so a search finds code
- * alone and an index in it is the same index in `source`. A `${…}` inside a template literal and a
- * regular-expression literal are not told apart, which no providers array `ng new` writes contains.
- */
-function codeOnly(source: string): string {
-  return source.replace(NOT_CODE, text => text.replace(/[^\n]/g, ' '));
-}
-
-/** The index of the bracket closing the one at `open` in `code` ({@link codeOnly}), or -1 when it never closes. */
-function closingIndex(code: string, open: number): number {
-  let depth = 0;
-  for (let i = open; i < code.length; i++) {
-    const char = code[i];
-    if (char === '(' || char === '[' || char === '{') {
-      depth++;
-    } else if (char === ')' || char === ']' || char === '}') {
-      depth--;
-      if (depth === 0) return i;
+/** `name`, and every local name `file` imports it under. */
+function localNames(file: ts.SourceFile, name: string): ReadonlySet<string> {
+  const names = new Set([name]);
+  for (const statement of file.statements) {
+    const bindings = ts.isImportDeclaration(statement) ? statement.importClause?.namedBindings : undefined;
+    if (!bindings || !ts.isNamedImports(bindings)) continue;
+    for (const element of bindings.elements) {
+      if ((element.propertyName ?? element.name).text === name) names.add(element.name.text);
     }
   }
+  return names;
+}
 
-  return -1;
+/** The first call to `factory` within `node`: by its own name, by an alias it is imported under, or through a namespace. */
+function findCall(file: ts.SourceFile, node: ts.Node | undefined, factory: string): ts.CallExpression | undefined {
+  const names = localNames(file, factory);
+  const visit = (child: ts.Node): ts.CallExpression | undefined => {
+    if (ts.isCallExpression(child)) {
+      const callee = child.expression;
+      if (
+        ts.isIdentifier(callee)
+          ? names.has(callee.text)
+          : ts.isPropertyAccessExpression(callee) && callee.name.text === factory
+      ) {
+        return child;
+      }
+    }
+    return ts.forEachChild(child, visit);
+  };
+  return node && visit(node);
+}
+
+/** Whether `node` names `name` anywhere, by its own name or by an alias it is imported under. */
+function mentions(file: ts.SourceFile, node: ts.Node, name: string): boolean {
+  const names = localNames(file, name);
+  const visit = (child: ts.Node): true | undefined =>
+    ts.isIdentifier(child) && names.has(child.text) ? true : ts.forEachChild(child, visit);
+  return !!visit(node);
+}
+
+/** Whether the options object `call` takes first sets `key`. */
+function hasOption(call: ts.CallExpression | undefined, key: string): boolean {
+  const options = call?.arguments[0];
+  return (
+    !!options &&
+    ts.isObjectLiteralExpression(options) &&
+    options.properties.some(member => propertyKey(member.name) === key)
+  );
 }
 
 /**
- * `list` — the inside of an array or of a call's parentheses — with `item` as
- * its last element, in the layout it already has: one element per line gets
- * a line of its own at the same indent, keeping a trailing comma; anything
- * else stays inline.
+ * `source` with `item` as the last of `list`, the elements of `owner` (an array, or a call's arguments), in
+ * the layout the list already has: one element per line gets a line of its own at the same indent, keeping
+ * a trailing comma; anything else stays inline. A comment in the list stays where it is.
  */
-function appendItem(list: string, item: string): string {
-  const content = list.replace(/\s+$/, '');
-  if (!content.trim()) return item;
+function appendItem(source: string, owner: ts.Node, list: ts.NodeArray<ts.Node>, item: string): string {
+  const close = owner.end - 1;
+  const inside = source.slice(list.pos, close);
+  const last = list[list.length - 1];
+  // Before any comment, which is all such a list holds: after one, a line comment would swallow the item.
+  if (!last) return replaceRange(source, list.pos, close, inside.trim() ? `${item} ${inside.trimStart()}` : item);
 
-  const comma = content.endsWith(',');
-  if (!/^[^\S\n]*\n/.test(list)) return `${content}${comma ? ' ' : ', '}${item}`;
+  // Past the last element and its trailing comma, if it has one.
+  const after = list.end;
+  const comma = list.hasTrailingComma;
+  const end = list.pos + inside.trimEnd().length;
+  if (!/^[^\S\n]*\n/.test(inside)) {
+    // Blank space up to the bracket goes; a comment stays after the item.
+    return replaceRange(source, after, end === after ? close : after, `${comma ? ' ' : ', '}${item}`);
+  }
 
-  const indent = /^\s*/.exec(content.slice(content.lastIndexOf('\n') + 1))?.[0] ?? '';
-  return `${content}${comma ? '' : ','}\n${indent}${item}${comma ? ',' : ''}${list.slice(content.length)}`;
+  const line = source.slice(source.lastIndexOf('\n', last.getStart()) + 1);
+  const indent = /^[^\S\n]*/.exec(line)?.[0] ?? '';
+  const next = replaceRange(source, end, end, `\n${indent}${item}${comma ? ',' : ''}`);
+  return comma ? next : replaceRange(next, after, after, ',');
 }
 
 function escapeRegExp(value: string): string {

@@ -411,6 +411,18 @@ export const cls = ['wr-load-state--error', 'wr-step--error', 'MyWrResultStatus'
       expect(logs).toContain('  /src/app/a.ts:1');
     });
 
+    it('lists a computed literal key and a key under an angle-bracket assertion', () => {
+      const catalog = [
+        "export const a = { fileUpload: { ['unitKb']: 'KB' } };",
+        "export const b = { ['fileUpload']: { size: '{{value}}' } };",
+        "export const c = { fileUpload: <Record<string, string>>{ unitMb: 'MB' } };",
+        '',
+      ].join('\n');
+      const { logs } = run({ '/src/i18n/en.ts': catalog });
+
+      expect(logs).toContain('  /src/i18n/en.ts:1, 2, 3');
+    });
+
     it('leaves a fileUpload object in a comment', () => {
       const { logs } = run({ '/src/app/a.ts': "// fileUpload: { size: 'old' }\nexport const a = 1;\n" });
 
