@@ -57,7 +57,29 @@ export default class PaginationComponent {
     // signals of a destroyed page.
     inject(DestroyRef).onDestroy(() => {
       if (this.serverTimer) clearTimeout(this.serverTimer);
+      if (this.loadTimer) clearTimeout(this.loadTimer);
     });
+  }
+
+  /** Controlled demo: a fake 700 ms request that fails every other time. */
+  protected readonly loadedPage = signal(1);
+  protected readonly loadedSize = signal(10);
+  protected readonly loadState = signal('');
+  private loadAttempts = 0;
+  private loadTimer: ReturnType<typeof setTimeout> | null = null;
+
+  protected load(page: number, size: number): void {
+    if (this.loadTimer) clearTimeout(this.loadTimer);
+    this.loadState.set(`Loading page ${page}…`);
+    this.loadTimer = setTimeout(() => {
+      if (++this.loadAttempts % 2 === 0) {
+        this.loadState.set(`The request for page ${page} failed.`);
+        return;
+      }
+      this.loadedPage.set(page);
+      this.loadedSize.set(size);
+      this.loadState.set('');
+    }, 700);
   }
 
   protected onServerPage(page: number): void {
@@ -102,6 +124,33 @@ private readonly result = rxResource({
 
 readonly rows = computed(() => this.result.value()?.data ?? []);
 readonly total = computed(() => this.result.value()?.total ?? 0);`,
+    controlledHtml: `<wr-pagination
+  controlled
+  showSizeChanger
+  [total]="total()"
+  [page]="page()"
+  [pageSize]="size()"
+  (pageRequest)="load($event, size())"
+  (pageSizeRequest)="load(1, $event)"
+/>`,
+    controlledTs: `private readonly http = inject(HttpClient);
+
+readonly rows = signal<readonly User[]>([]);
+readonly total = signal(0);
+readonly page = signal(1);
+readonly size = signal(10);
+
+load(page: number, size: number): void {
+  this.http
+    .get<{ data: User[]; total: number }>('/api/users', { params: { page, size } })
+    // On an error nothing is written, so the pager is still on the page the list shows.
+    .subscribe(result => {
+      this.rows.set(result.data);
+      this.total.set(result.total);
+      this.page.set(page);
+      this.size.set(size);
+    });
+}`,
     sizeHtml: `<wr-pagination
   showSizeChanger
   [total]="total()"

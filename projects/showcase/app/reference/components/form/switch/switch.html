@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Switch"
-  updated="15.0.0"
+  updated="17.2.0"
   description="Turn a setting on or off."
   [keywords]="['switch', 'toggle', 'wr-switch']"
   [labels]="['Component']"
@@ -22,6 +22,39 @@
       <wr-switch disabled>Off</wr-switch>
       <wr-switch disabled [(checked)]="enabled">On + disabled</wr-switch>
     </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Loading"
+    description="`loading` draws a spinner in the thumb and ignores clicks and Space. The switch keeps focus and is not disabled."
+  >
+    <ngwr-doc-snippet [code]="snippets.loading">
+      <wr-switch loading>Saving</wr-switch>
+      <wr-switch loading [checked]="true">Saving</wr-switch>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Controlled"
+    description="With `controlled`, a click emits `checkedRequest` and changes nothing. The switch moves when you write `checked`, so a failed request leaves it where the server is."
+  >
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.controlledHtml },
+        { label: 'TS', language: 'typescript', code: snippets.controlledTs },
+      ]"
+    >
+      <wr-switch controlled [checked]="served()" [loading]="saving()" (checkedRequest)="save($event)">
+        Equipment enabled
+      </wr-switch>
+      <span style="color: var(--wr-color-on-surface-muted); font-size: 0.875rem">
+        Server: {{ served() ? 'on' : 'off' }}{{ failed() ? '. The request failed.' : '' }}
+      </span>
+    </ngwr-doc-snippet>
+    <ul>
+      <li>Every second request in this demo fails.</li>
+      <li>It is for a direct <code>[checked]</code> binding. With <code>[formField]</code> the form owns the value.</li>
+    </ul>
   </ngwr-doc-section>
 
   <ngwr-doc-section title="API">

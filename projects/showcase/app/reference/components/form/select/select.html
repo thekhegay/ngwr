@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Select"
-  updated="17.0.0"
+  updated="17.2.0"
   description="Pick one or several values from a list, with search and free-text tags."
   [keywords]="['select', 'wr-select', 'wr-option', 'overlay']"
   [labels]="['Component', 'CDK Overlay']"
@@ -501,6 +501,33 @@
         </span>
       </form>
     </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Controlled"
+    description="With `controlled`, every edit emits `valueRequest` and changes nothing: a pick, a chip remove, clear, a new tag. The select shows a new value when you write `value`, so a failed request leaves it on the server's one."
+  >
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.controlledHtml },
+        { label: 'TS', language: 'typescript', code: snippets.controlledTs },
+      ]"
+    >
+      <div style="display: flex; flex-direction: column; gap: 0.5rem; width: 100%; max-width: 16rem">
+        <wr-select controlled ariaLabel="Status" [value]="servedStatus()" (valueRequest)="saveStatus($event)">
+          <wr-option value="open">Open</wr-option>
+          <wr-option value="review">In review</wr-option>
+          <wr-option value="closed">Closed</wr-option>
+        </wr-select>
+        <span style="color: var(--wr-color-on-surface-muted); font-size: 0.875rem">
+          Server: {{ servedStatus() }}. {{ statusState() }}
+        </span>
+      </div>
+    </ngwr-doc-snippet>
+    <ul>
+      <li>Every second request in this demo fails.</li>
+      <li>It is for a direct <code>[value]</code> binding. With <code>[formField]</code> the form owns the value.</li>
+    </ul>
   </ngwr-doc-section>
 
   <ngwr-doc-section
