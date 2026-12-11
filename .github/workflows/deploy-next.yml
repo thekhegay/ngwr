@@ -1,7 +1,7 @@
 name: Deploy next docs
 
-# The next release's docs at next.ngwr.dev, rebuilt on every push to `next`. The
-# server answers that host with `X-Robots-Tag: noindex`, and the `next`
+# The next release's docs at next.ngwr.dev, on Cloudflare Pages, rebuilt on every
+# push to `next`. Every page says `X-Robots-Tag: noindex`, and the `next`
 # environment admits this branch only.
 on:
   push:
@@ -107,18 +107,8 @@ jobs:
           name: showcase
           path: dist/showcase
 
-      - uses: easingthemes/ssh-deploy@35647dbb6c84e9f4c4ff546acffbfe40e5650576 # v6.0.3
-        with:
-          ARGS: '-rlgoDzvc -i --delete'
-          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
-          SOURCE: 'dist/showcase/'
-          REMOTE_HOST: ${{ secrets.SSH_REMOTE_HOST }}
-          REMOTE_USER: ${{ secrets.SSH_REMOTE_USER }}
-          TARGET: '/var/www/ngwr-next/'
-
-      # The same build for Cloudflare Pages, at ngwr-next.pages.dev. One file in
-      # its own directory: the script imports only Node built-ins, and with no
-      # package.json in the workspace Wrangler installs alone.
+      # One file in its own directory: the script imports only Node built-ins,
+      # and with no package.json in the workspace Wrangler installs alone.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
