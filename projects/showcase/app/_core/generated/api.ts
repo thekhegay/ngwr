@@ -1157,6 +1157,7 @@ export const API = {
     { name: "isEmpty", description: "Decides whether a settled value shows the empty slot instead of the content. The default is empty for `null`, `undefined` and an empty array.", type: "(value: T | undefined) => boolean", default: "isEmptyValue" },
     { name: "lines", description: "How many lines the default skeleton draws.", type: "number", default: "3" },
     { name: "errorLabel", description: "The failure's title. Falls back to `loadState.failed`, then `'Could not load'`.", type: "string | null", default: "null" },
+    { name: "errorReason", description: "The line under the default failure's title. `true` shows the `wrHttpErrorText` sentence when `resource.error()` carries an HTTP status, and nothing for any other error. `false` shows no line. A string is the line. A function gets the error and returns the line: blank, `null` or `undefined` for none. Driven by `status` there is no error, so only a string shows. A `wrLoadStateError` template ignores it.", type: "WrLoadStateErrorReason", default: "true" },
     { name: "retryLabel", description: "The retry button's label. Falls back to `loadState.retry`, then `'Try again'`.", type: "string | null", default: "null" },
     { name: "emptyLabel", description: "The default empty slot's title. Falls back to `empty.noData` through `<wr-empty>`.", type: "string | null", default: "null" },
     { name: "(retry)", description: "Emitted when the retry button is pressed, once per press that starts a retry. With a `resource`, `reload()` has been called as well.", type: "void" },

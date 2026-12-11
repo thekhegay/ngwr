@@ -1,3 +1,4 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { Component, resource, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
@@ -5,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { WrLoadState } from './load-state';
 import { WrLoadStateContent, WrLoadStateEmpty, WrLoadStateError, WrLoadStateLoading } from './load-state-templates';
-import type { WrLoadStateStatus } from './types';
+import type { WrLoadStateErrorReason, WrLoadStateStatus } from './types';
 
 /** One load the spec settles by hand. */
 interface Deferred<T> {
@@ -415,5 +416,158 @@ describe('WrLoadState labels', () => {
     fixture.detectChanges();
     expect(text(root, '.wr-empty__title')).toBe('Nothing here');
     fixture.destroy();
+  });
+});
+
+describe('WrLoadState reason', () => {
+  @Component({
+    imports: [WrLoadState, WrLoadStateContent, WrLoadStateError],
+    template: `
+      <wr-load-state [resource]="driven() ? rows : null" status="error" [errorReason]="reason()">
+        @if (custom()) {
+          <ng-template wrLoadStateError let-error>
+            <p class="my-error">{{ error?.message ?? 'no error' }}</p>
+          </ng-template>
+        }
+        <ng-template wrLoadStateContent><p class="content">Loaded</p></ng-template>
+      </wr-load-state>
+    `,
+  })
+  class ReasonHost {
+    /** `false` drives the wrapper by its `status`, which carries no error. */
+    readonly driven = signal(true);
+    readonly custom = signal(false);
+    readonly reason = signal<WrLoadStateErrorReason>(true);
+    readonly loads: Deferred<string>[] = [];
+
+    readonly rows = resource<string, unknown>({
+      loader: () => {
+        const load = deferred<string>();
+        this.loads.push(load);
+        return load.promise;
+      },
+    });
+  }
+
+  const NOT_FOUND = 'Not found. It may have been deleted.';
+
+  let fixture: ReturnType<typeof TestBed.createComponent<ReasonHost>>;
+
+  const root = (): HTMLElement => fixture.nativeElement as HTMLElement;
+  const reasonLine = (): string | null => text(root(), '.wr-result__description');
+  const announce = (): string => text(root(), '.wr-load-state__announce') ?? '';
+  const notFound = (): HttpErrorResponse => new HttpErrorResponse({ status: 404, statusText: 'Not Found' });
+
+  const fail = async (error: unknown): Promise<void> => {
+    fixture.componentInstance.loads.at(-1)!.reject(error);
+    await tick();
+    fixture.detectChanges();
+  };
+
+  beforeEach(async () => {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({});
+    fixture = TestBed.createComponent(ReasonHost);
+    fixture.detectChanges();
+    await tick();
+    fixture.detectChanges();
+  });
+
+  afterEach(() => fixture.destroy());
+
+  it('says why under the title for an error with an HTTP status, and announces both', async () => {
+    await fail(notFound());
+
+    expect(text(root(), '.wr-result__title')).toBe('Could not load');
+    expect(reasonLine()).toBe(NOT_FOUND);
+    expect(announce()).toBe(`Could not load ${NOT_FOUND}`);
+  });
+
+  it('shows no reason for an error that is not an HTTP one', async () => {
+    await fail(new Error('offline'));
+
+    expect(text(root(), '.wr-result__title')).toBe('Could not load');
+    expect(reasonLine()).toBeNull();
+    expect(announce()).toBe('Could not load');
+  });
+
+  it('hides the reason when set to false', async () => {
+    fixture.componentInstance.reason.set(false);
+    await fail(notFound());
+
+    expect(reasonLine()).toBeNull();
+    expect(announce()).toBe('Could not load');
+  });
+
+  it('shows a string as it is, whatever the error', async () => {
+    fixture.componentInstance.reason.set('The orders service is down.');
+    await fail(new Error('offline'));
+
+    expect(reasonLine()).toBe('The orders service is down.');
+    expect(announce()).toBe('Could not load The orders service is down.');
+  });
+
+  it('hands the error to a function and trims what it returns', async () => {
+    const seen: unknown[] = [];
+    fixture.componentInstance.reason.set(error => {
+      seen.push(error);
+      return `  ${(error as Error).message}  `;
+    });
+    const error = new Error('Gateway timeout');
+    await fail(error);
+
+    expect(seen).toContain(error);
+    expect(root().querySelector('.wr-result__description')!.textContent).toBe('Gateway timeout');
+    expect(announce()).toBe('Could not load Gateway timeout');
+  });
+
+  it.each([null, undefined, '   '])('shows no line for a function returning %j', async answer => {
+    fixture.componentInstance.reason.set(() => answer);
+    await fail(notFound());
+
+    expect(reasonLine()).toBeNull();
+    expect(announce()).toBe('Could not load');
+  });
+
+  it('driven by a status has no error: only a string shows', () => {
+    let calls = 0;
+    fixture.componentInstance.driven.set(false);
+    fixture.detectChanges();
+    expect(reasonLine()).toBeNull();
+
+    fixture.componentInstance.reason.set(() => `call ${++calls}`);
+    fixture.detectChanges();
+    expect(reasonLine()).toBeNull();
+    expect(calls).toBe(0);
+
+    fixture.componentInstance.reason.set('Saved filters are gone.');
+    fixture.detectChanges();
+    expect(reasonLine()).toBe('Saved filters are gone.');
+    expect(announce()).toBe('Could not load Saved filters are gone.');
+  });
+
+  it('clears the announcement while a retry runs and reads the next failure', async () => {
+    await fail(notFound());
+
+    root().querySelector<HTMLElement>('.wr-load-state__retry')!.click();
+    fixture.detectChanges();
+    expect(announce()).toBe('');
+
+    await tick();
+    fixture.detectChanges();
+    await fail(new HttpErrorResponse({ status: 503, statusText: 'Service Unavailable' }));
+
+    expect(reasonLine()).toBe('The server is unavailable. Try again in a minute.');
+    expect(announce()).toBe('Could not load The server is unavailable. Try again in a minute.');
+  });
+
+  it('leaves a custom error template alone', async () => {
+    fixture.componentInstance.custom.set(true);
+    fixture.componentInstance.reason.set('Ignored');
+    await fail(notFound());
+
+    expect(text(root(), '.my-error')).toContain('404');
+    expect(root().querySelector('.wr-result')).toBeNull();
+    expect(announce()).toBe('Could not load');
   });
 });
