@@ -1,0 +1,12 @@
+<h2 wrDialogTitle>Rename folder</h2>
+<div wrDialogContent>
+  @if (error()) {
+    <wr-alert type="danger" [message]="error()" />
+  } @else {
+    <p>Press Save, then try Escape, the backdrop and ✕. The first save is refused.</p>
+  }
+</div>
+<div wrDialogFooter>
+  <wr-btn wrDialogClose>Cancel</wr-btn>
+  <wr-btn color="primary" [loading]="saving()" (click)="save()">Save</wr-btn>
+</div>

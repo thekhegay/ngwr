@@ -7,6 +7,7 @@ import { type WrUnsavedChanges, wrUnsavedChangesGuard, wrWarnBeforeUnload } from
 
 import { ConfirmDialogComponent, type ConfirmData } from './confirm-dialog';
 import DialogPreview from './dialog.preview';
+import { SavingDialogComponent } from './saving-dialog';
 import { SizedDialogComponent } from './sized-dialog';
 import { WaitingDialogComponent } from './waiting-dialog';
 
@@ -61,6 +62,7 @@ export default class DialogPageComponent implements WrUnsavedChanges {
   protected readonly lastResult = signal<string>('—');
   protected readonly lastAnswer = signal<string>('-');
   protected readonly lastSignalResult = signal<string>('-');
+  protected readonly lastSaveResult = signal<string>('-');
 
   protected readonly snippets = {
     open: `const ref = dialog.open(ConfirmComponent, {
@@ -206,6 +208,65 @@ const result = await ref.awaitClose(); // 'uploaded', or undefined when dismisse
       description: 'App-wide defaults, as a feature of `provideWr()`. Takes `tabTitle`, `autoFocus` and `size`.',
       type: '(WrDialogDefaults) => WrFeature',
       default: '-',
+    },
+  ];
+
+  protected readonly keepOpenFiles: readonly DocCodeFile[] = [
+    {
+      label: 'HTML',
+      language: 'angular-html',
+      code: `<h2 wrDialogTitle>Rename folder</h2>
+<div wrDialogContent>
+  @if (error()) {
+    <wr-alert type="danger" [message]="error()" />
+  } @else {
+    <p>Press Save, then try Escape, the backdrop and ✕. The first save is refused.</p>
+  }
+</div>
+<div wrDialogFooter>
+  <wr-btn wrDialogClose>Cancel</wr-btn>
+  <wr-btn color="primary" [loading]="saving()" (click)="save()">Save</wr-btn>
+</div>`,
+    },
+    {
+      label: 'TS',
+      language: 'angular-ts',
+      code: `import { Component, DestroyRef, inject, signal } from '@angular/core';
+
+import { WrAlert } from 'ngwr/alert';
+import { WrButton } from 'ngwr/button';
+import { WrDialogClose, WrDialogContent, WrDialogFooter, WrDialogRef, WrDialogTitle } from 'ngwr/dialog';
+
+@Component({
+  selector: 'app-saving-dialog',
+  templateUrl: './saving-dialog.html',
+  imports: [WrAlert, WrButton, WrDialogTitle, WrDialogContent, WrDialogFooter, WrDialogClose],
+})
+export class SavingDialogComponent {
+  private readonly ref = inject<WrDialogRef<SavingDialogComponent, string>>(WrDialogRef);
+
+  protected readonly saving = signal(false);
+  protected readonly error = signal('');
+  private attempts = 0;
+
+  // A stand-in for the request: 1.5 s, refused the first time.
+  private timer?: ReturnType<typeof setTimeout>;
+
+  constructor() {
+    this.ref.keepOpenWhile(this.saving);
+    inject(DestroyRef).onDestroy(() => clearTimeout(this.timer));
+  }
+
+  protected save(): void {
+    this.saving.set(true);
+    this.error.set('');
+    this.timer = setTimeout(() => {
+      this.saving.set(false);
+      if (++this.attempts === 1) this.error.set('The server refused: this name is taken.');
+      else this.ref.close('saved');
+    }, 1500);
+  }
+}`,
     },
   ];
 
@@ -386,6 +447,13 @@ export const routes: Routes = [
       description:
         'Closes with `result` once `source` reads `true`. The watcher dies with the dialog, so nothing leaks and no injection context is needed.',
       type: '(Signal<boolean>, R?) => void',
+      sub: true,
+    },
+    {
+      name: 'keepOpenWhile(source)',
+      description:
+        'Holds the dialog while `source` reads `true`: Escape, the backdrop, the ✕ and `[wrDialogClose]` do nothing, and the ✕ is disabled. `close()`, `closeWhen()` and navigation still close. Several sources: held while any is `true`.',
+      type: '(Signal<boolean>) => void',
       sub: true,
     },
     {
@@ -576,7 +644,8 @@ export const routes: Routes = [
     },
     {
       name: '[wrDialogClose]',
-      description: 'Closes the dialog when clicked. Import `WrDialogClose`.',
+      description:
+        'Closes the dialog when clicked. Does nothing and is `aria-disabled` while `keepOpenWhile()` holds the dialog. Import `WrDialogClose`.',
       type: 'directive',
       default: '—',
     },
@@ -647,6 +716,11 @@ export const routes: Routes = [
     };
     const ok = await this.dialog.confirm({ ...copy[intent], intent });
     this.lastAnswer.set(String(ok));
+  }
+
+  protected async openSaving(): Promise<void> {
+    const ref = this.dialog.open<SavingDialogComponent, string>(SavingDialogComponent, { width: '24rem' });
+    this.lastSaveResult.set((await ref.awaitClose()) ?? 'dismissed');
   }
 
   protected async openUntilDone(): Promise<void> {
