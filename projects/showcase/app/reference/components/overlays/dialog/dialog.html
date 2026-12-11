@@ -200,6 +200,18 @@
   </ngwr-doc-section>
 
   <ngwr-doc-section
+    title="Keep open while saving"
+    description="`keepOpenWhile(source)` holds the dialog while `source` is `true`. Escape, the backdrop, the ✕ and `[wrDialogClose]` do nothing, so a refused save still has a dialog to show its reason in. Your own `close()` still closes."
+  >
+    <ngwr-doc-snippet [files]="keepOpenFiles">
+      <wr-btn (click)="openSaving()">Open and save</wr-btn>
+      <span style="color: var(--wr-color-on-surface-muted); font-size: 0.875rem; align-self: center">
+        Last result: {{ lastSaveResult() }}
+      </span>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
     title="Closing from the content"
     description="Inject `WrDialogRef` and call `close(result)`; `[wrDialogClose]` does the same on click."
   >

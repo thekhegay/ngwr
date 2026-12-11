@@ -1326,8 +1326,9 @@ export class MyWidgetHarness extends ComponentHarness {
       type: 'Promise<…>',
     },
     {
-      name: 'isClosable() / getCloseLabel() / close() / sendEscape()',
-      description: '`close()` throws when opened with `closable: false`.',
+      name: 'isClosable() / getCloseLabel() / isCloseDisabled() / close() / sendEscape()',
+      description:
+        '`close()` throws when opened with `closable: false`. `isCloseDisabled()` is `true` while `keepOpenWhile()` holds the dialog.',
       type: 'Promise<…>',
     },
     {
