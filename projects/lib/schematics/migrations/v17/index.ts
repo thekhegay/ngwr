@@ -8,7 +8,7 @@
 import type { Rule, SchematicContext, Tree } from '@angular-devkit/schematics';
 import * as ts from 'typescript';
 
-import { propertyKey } from '../../utility/ast';
+import { propertyKey, unwrap } from '../../utility/ast';
 
 /**
  * v16 to v17 migration. v17 dropped the theme tokens that were a second name
@@ -169,15 +169,7 @@ function uploadKeys(path: string, text: string): number[] {
   const offsets: number[] = [];
   const walk = (node: ts.Node): void => {
     if (ts.isPropertyAssignment(node) && propertyKey(node.name) === 'fileUpload') {
-      let value = node.initializer;
-      while (
-        ts.isAsExpression(value) ||
-        ts.isSatisfiesExpression(value) ||
-        ts.isTypeAssertionExpression(value) ||
-        ts.isParenthesizedExpression(value)
-      ) {
-        value = value.expression;
-      }
+      const value = unwrap(node.initializer);
       if (ts.isObjectLiteralExpression(value)) {
         for (const member of value.properties) {
           if (UPLOAD_ENTRY.test(propertyKey(member.name))) offsets.push(member.getStart(source));

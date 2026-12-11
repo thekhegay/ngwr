@@ -16,3 +16,16 @@ export function propertyKey(name: ts.Node | undefined): string {
   if (ts.isComputedPropertyName(name)) return ts.isStringLiteralLike(name.expression) ? name.expression.text : '';
   return ts.isIdentifier(name) || ts.isStringLiteralLike(name) ? name.text : '';
 }
+
+/** `node` without the parentheses and the `as`, `satisfies` and `<T>` assertions around it. */
+export function unwrap(node: ts.Expression): ts.Expression {
+  while (
+    ts.isAsExpression(node) ||
+    ts.isSatisfiesExpression(node) ||
+    ts.isTypeAssertionExpression(node) ||
+    ts.isParenthesizedExpression(node)
+  ) {
+    node = node.expression;
+  }
+  return node;
+}
