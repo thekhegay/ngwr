@@ -1,13 +1,21 @@
 <p class="wr-popconfirm__message" [attr.id]="messageId()">{{ message() }}</p>
 
 <div class="wr-popconfirm__actions">
-  <wr-btn class="wr-popconfirm__action wr-popconfirm__action--cancel" size="sm" (click)="cancelled.emit()">
+  <wr-btn
+    class="wr-popconfirm__action wr-popconfirm__action--cancel"
+    size="sm"
+    [disabled]="pending()"
+    (click)="cancelled.emit()"
+  >
     {{ cancelText() }}
   </wr-btn>
+  <!-- Loading without `disabled`: the button keeps the focus and says `aria-busy`. -->
   <wr-btn
     class="wr-popconfirm__action wr-popconfirm__action--confirm"
     size="sm"
     [color]="confirmColor()"
+    [loading]="pending()"
+    [disabledWhenLoading]="false"
     (click)="confirmed.emit()"
   >
     {{ confirmText() }}

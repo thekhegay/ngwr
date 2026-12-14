@@ -575,3 +575,34 @@ describe('WrPopconfirmHarness — a disabled trigger', () => {
     ]);
   });
 });
+
+@Component({
+  imports: [WrPopconfirm],
+  template: `<button type="button" wrPopconfirm="Delete this for good?" [confirmAction]="work">Delete</button>`,
+})
+class PendingHost {
+  fail: () => void = () => undefined;
+  readonly work = (): Promise<void> => new Promise<void>((_, reject) => (this.fail = () => reject(new Error('no'))));
+}
+
+describe('WrPopconfirmHarness — waiting for the action', () => {
+  it('reports the pending state, and follows it back after a failure', async () => {
+    TestBed.resetTestingModule();
+    const fixture = TestBed.createComponent(PendingHost);
+    const popconfirm = await TestbedHarnessEnvironment.loader(fixture).getHarness(WrPopconfirmHarness);
+
+    await popconfirm.open();
+    expect(await popconfirm.isPending()).toBe(false);
+
+    await popconfirm.confirm();
+    expect(await popconfirm.isOpen()).toBe(true);
+    expect(await popconfirm.isPending()).toBe(true);
+
+    fixture.componentInstance.fail();
+    await new Promise(resolve => setTimeout(resolve));
+    expect(await popconfirm.isOpen()).toBe(true);
+    expect(await popconfirm.isPending()).toBe(false);
+
+    fixture.destroy();
+  });
+});

@@ -205,9 +205,22 @@ export class WrPopconfirmHarness extends ContentContainerComponentHarness {
     return null;
   }
 
-  /** Answer the question: click confirm, which emits `confirmed` and closes the dialog. */
+  /**
+   * Answer the question: click confirm, which emits `confirmed` and closes the
+   * dialog. Under `confirmAction` it starts the action instead, and the dialog
+   * closes when that succeeds.
+   */
   async confirm(): Promise<void> {
     return (await this.action('confirm')).click();
+  }
+
+  /**
+   * Whether the panel waits for `confirmAction`: Confirm shows its loading state
+   * and every dismissal is held. `false` again once the action has failed; after
+   * a success there is no panel to ask.
+   */
+  async isPending(): Promise<boolean> {
+    return (await (await this.action('confirm')).getAttribute('aria-busy')) === 'true';
   }
 
   /** Whether the panel itself holds focus, as it does right after it opens by default. */

@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Popconfirm"
-  updated="16.5.0"
+  updated="17.3.0"
   description='Ask "Are you sure?" next to a button before its action runs.'
   [keywords]="['popconfirm', 'confirm', 'wr-popconfirm']"
   [labels]="['Directive', 'CDK Overlay']"
@@ -65,6 +65,40 @@
         Last result: {{ status() }}
       </span>
     </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Wait for the answer"
+    description="`confirmAction` keeps the panel open while the work runs: Confirm shows its loading state, and Cancel, Escape and an outside click do nothing. A success fires `(confirmed)` and closes; a failure leaves the panel open for another try. Since v17.3."
+  >
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.action },
+        { label: 'TS', language: 'angular-ts', code: snippets.actionTs },
+      ]"
+    >
+      <wr-btn
+        color="danger"
+        wrPopconfirm="Delete this file?"
+        confirmText="Delete"
+        confirmColor="danger"
+        [confirmAction]="remove"
+        (confirmed)="status.set('Deleted')"
+        (cancelled)="onCancel()"
+        >Delete</wr-btn
+      >
+      <span style="color: var(--wr-color-on-surface-muted); font-size: 0.875rem; align-self: center">
+        @if (remove.status() === 'error') {
+          Refused once. Confirm again.
+        } @else {
+          Last result: {{ status() }}
+        }
+      </span>
+    </ngwr-doc-snippet>
+    <p>
+      Pass a <code>wrAction()</code>, whose <code>error()</code> keeps the failure for you to show, or a function that
+      returns a promise, where a rejection is the failure. Your own <code>close()</code> still closes a waiting panel.
+    </p>
   </ngwr-doc-section>
 
   <ngwr-doc-section title="Template reference" description="Export as `wrPopconfirm` to open it from another control.">
