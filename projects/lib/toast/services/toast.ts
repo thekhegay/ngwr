@@ -195,11 +195,15 @@ export class WrToast {
     promise
       .then(
         value => {
-          if (owns())
-            ref.update({ type: 'success', message: typeof success === 'function' ? success(value) : success });
+          if (!owns()) return;
+          const message = typeof success === 'function' ? success(value) : success;
+          // Asked again: the function may have started the next call under this key.
+          if (owns()) ref.update({ type: 'success', message });
         },
         (reason: unknown) => {
-          if (owns()) ref.update({ type: 'danger', message: typeof error === 'function' ? error(reason) : error });
+          if (!owns()) return;
+          const message = typeof error === 'function' ? error(reason) : error;
+          if (owns()) ref.update({ type: 'danger', message });
         }
       )
       .catch((thrown: unknown) => {
