@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { RenderMode } from '@angular/ssr';
+
 import { describe, expect, it } from 'vitest';
 
 import { serverRoutes } from './app.routes.server';
