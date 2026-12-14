@@ -7,20 +7,20 @@
     "build": "ng build"
   },
   "dependencies": {
-    "@angular/cdk": "^22.2.5",
-    "@angular/common": "^22.2.5",
-    "@angular/compiler": "^22.2.5",
-    "@angular/core": "^22.2.5",
-    "@angular/forms": "^22.2.5",
-    "@angular/platform-browser": "^22.2.5",
-    "ngwr": "^16.0.0",
+    "@angular/cdk": "^22.3.2",
+    "@angular/common": "^22.3.2",
+    "@angular/compiler": "^22.3.2",
+    "@angular/core": "^22.3.2",
+    "@angular/forms": "^22.3.2",
+    "@angular/platform-browser": "^22.3.2",
+    "ngwr": "^17.0.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.9.1"
   },
   "devDependencies": {
     "@angular/build": "^22.3.0-rc.0",
     "@angular/cli": "^22.2.7",
-    "@angular/compiler-cli": "^22.2.5",
+    "@angular/compiler-cli": "^22.3.2",
     "typescript": "~6.0.0"
   }
 }

@@ -1,5 +1,51 @@
 # Changelog
 
+## [17.2.0](https://github.com/thekhegay/ngwr/compare/v17.1.0...v17.2.0) (2026-12-11)
+
+### Features
+
+* auto density on touch and a level-one active bar in the sidebar ([6885f40](https://github.com/thekhegay/ngwr/commit/6885f40d196b655dd0afc05b779545f45afc43ad))
+* **bottom-nav:** bottom navigation for phones ([cc3a421](https://github.com/thekhegay/ngwr/commit/cc3a4217e87ac94e5723ff8e919f328577781f78))
+* **dialog:** keep a dialog open while a source is true ([f6a532f](https://github.com/thekhegay/ngwr/commit/f6a532fb90a13712a2a17b8de5b0789ff5bd6036))
+* **dialog:** unsaved changes guard ([c2b996a](https://github.com/thekhegay/ngwr/commit/c2b996a6098b6cdf84714eb95f4bfaf69e183bdd))
+* **editor:** flat look without the frame ([8d04da8](https://github.com/thekhegay/ngwr/commit/8d04da892df3346d98f0228d3ebd38cff9d8f344))
+* end-of-day max date, week minimal days and zh locale alias docs ([3a720e7](https://github.com/thekhegay/ngwr/commit/3a720e7b2b12ec6a7d27c4b61fbc014cfcf47869))
+* **i18n:** let the app pick the server message of an http error ([e73268c](https://github.com/thekhegay/ngwr/commit/e73268cd75aaba18e6d25424f8a796c298e9be5a))
+* **load-state:** show the reason of a failure under the title ([745151e](https://github.com/thekhegay/ngwr/commit/745151ec96fbbe2619adb49e716c998b8d2cf28f))
+* **pagination:** controlled mode ([04130cc](https://github.com/thekhegay/ngwr/commit/04130cc16f417181bd1e0f9fc98c3797d303108c))
+* **schematics:** v17 removal reports and full i18n provider setup ([25c375d](https://github.com/thekhegay/ngwr/commit/25c375d9bd1e992c9f30422ab9868c7459e45816))
+* **select:** controlled mode ([570e3ab](https://github.com/thekhegay/ngwr/commit/570e3ab3f1c12ad25a3201f6aa7b2b0ec8d0cad5))
+* **sidebar:** query params and fragment on entry links ([a22ea6e](https://github.com/thekhegay/ngwr/commit/a22ea6e5df9c8c9daacbde8696c3a05a3f423468))
+* **switch:** controlled mode and loading state ([4f571fb](https://github.com/thekhegay/ngwr/commit/4f571fb594d09c0483fff4bf898efb1531b4abd1))
+* **table:** row tones ([fc8d1d4](https://github.com/thekhegay/ngwr/commit/fc8d1d49cde963a7c5e4dd16c33e924ace38ac23))
+* **testing:** harnesses for empty, list, tag, result, statistic and back top ([72bc5ab](https://github.com/thekhegay/ngwr/commit/72bc5ab185ea05b828bf98b60b471cf10406324a))
+* **toast:** a key updates the toast on screen instead of stacking ([52a162c](https://github.com/thekhegay/ngwr/commit/52a162cdd8b4d16b877111d476e43939549272ac))
+
+### Bug Fixes
+
+* **bottom-nav:** close the model with the last more content and scope the harness sheet ([4e6e07f](https://github.com/thekhegay/ngwr/commit/4e6e07f1248463ec9a4964bcd15e5e95f8a84758))
+* catalog imports, llms forms notes and angular floor in ai assets ([32f9f48](https://github.com/thekhegay/ngwr/commit/32f9f4881127b10a14e975f04373bc7c37d928a2))
+* **dialog:** give the close directive host its block class and regenerate install ([4e62c42](https://github.com/thekhegay/ngwr/commit/4e62c42c12f0f45cd045a45f262a2f03d4d334b1))
+* **dialog:** keep the unsaved changes question open on back ([37311d9](https://github.com/thekhegay/ngwr/commit/37311d9bcd2640d7df94cd5c3222880e029adbf8))
+* **dialog:** set aria-disabled on a close button only while the dialog is held ([f829bef](https://github.com/thekhegay/ngwr/commit/f829befd31d33724285897e7ada555dd8881673e))
+* **editor:** give the flat padding hooks a length so one axis can be set alone ([9f1769a](https://github.com/thekhegay/ngwr/commit/9f1769a18c27df247fe0c63f2817e3fedd785098))
+* **file-upload:** touched on removal and when focus leaves the whole control ([0760bdb](https://github.com/thekhegay/ngwr/commit/0760bdbb9d790fb83ce40c6787a1f757f8b5664c))
+* **i18n:** check an array param in one pass before joining it ([c9f0270](https://github.com/thekhegay/ngwr/commit/c9f02703363a5708635c70f7434d4fd169f963f4))
+* **i18n:** trim the text a server message function returns ([f3b9bf1](https://github.com/thekhegay/ngwr/commit/f3b9bf1a7dd04d226552bc10bed59c0638231579))
+* keep the hour across month steps, cap array params and scan joiners linearly ([df7e953](https://github.com/thekhegay/ngwr/commit/df7e953ce29370e50a7f9316419331857981de13))
+* **list:** leave the required star out of the harness label ([8709ce7](https://github.com/thekhegay/ngwr/commit/8709ce72131cd8fb3a4646076992ee8d7ac398f8))
+* **schematics:** count only the constants the providers array names ([1d8865c](https://github.com/thekhegay/ngwr/commit/1d8865ca25b4ef2e8127dde39d1962405755e7df))
+* **schematics:** look for the i18n loader in the whole file and unwrap its options ([a650fd2](https://github.com/thekhegay/ngwr/commit/a650fd2f8407702b2016842bf8ca4c623ef6eb87))
+* **schematics:** parse catalogs and skip comments in the v17 report and provider splice ([83fc46a](https://github.com/thekhegay/ngwr/commit/83fc46ab2e2a661ad7934c5ffa980e27ad915ace))
+* **schematics:** read the provider splice and the v17 catalog keys through the typescript ast ([180133a](https://github.com/thekhegay/ngwr/commit/180133a0e164eed542ea17b4a16025143ff3e39f))
+* **sidebar:** draw the level-one bar as a start border inside the row corners ([e348372](https://github.com/thekhegay/ngwr/commit/e348372631b8b0b68fd4cfafab3790d90c5c0fc5))
+* **sidebar:** latch the matched groups in sorted order ([6a335b3](https://github.com/thekhegay/ngwr/commit/6a335b36d86bbc9835479281d6969f0b47539c69))
+* **sidebar:** open the new group when new entries move the page under it ([4fc498d](https://github.com/thekhegay/ngwr/commit/4fc498d00ed60e9cdb89a5c4d2c12c6471f62c23))
+* **table:** tone only the row's own cells and complete the tone snippet ([39632ce](https://github.com/thekhegay/ngwr/commit/39632ce8fe53168fd7a444542e8a7bc1df667b51))
+* **testing:** dialog backdrop and state readers, select state, clear harness errors ([a6d34eb](https://github.com/thekhegay/ngwr/commit/a6d34ebf670f69dbf9c43cc14e53eea0e184560c))
+* two-digit years, missing-key labels, match empty values and date edge cases ([aec1e8c](https://github.com/thekhegay/ngwr/commit/aec1e8cc3a3d82efbc426458ad002a6bb07a303c))
+* **validators:** end an end-of-day max at the next local midnight ([0463a4e](https://github.com/thekhegay/ngwr/commit/0463a4ef5bc04e36b06caf3900424b34647671b2))
+
 ## [17.1.0](https://github.com/thekhegay/ngwr/compare/v17.0.0...v17.1.0) (2026-12-08)
 
 ### Features
