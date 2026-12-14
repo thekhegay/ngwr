@@ -366,13 +366,13 @@ export class WrPopconfirm {
   }
 
   private confirm(): void {
+    if (this.pending) return;
     const action = untracked(this.confirmAction);
     if (!action) {
       this.confirmed.emit();
       this.close();
       return;
     }
-    if (this.pending) return;
     const mine = ++this.flight;
     this.setPending(true);
     // `aria-busy` on a focused button is not read out when it changes.
