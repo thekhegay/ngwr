@@ -100,6 +100,14 @@ describe('WrStatisticHarness', () => {
     await expect(revenue.toggle()).rejects.toThrow(/not a toggle/);
   });
 
+  it('takes a static card for a static one, whatever aria-pressed the app set on it', async () => {
+    const revenue = await loader.getHarness(WrStatisticHarness.with({ label: 'Revenue' }));
+    (fixture.nativeElement as HTMLElement).querySelector('wr-statistic')!.setAttribute('aria-pressed', 'true');
+
+    expect(await revenue.isPressed()).toBe(false);
+    await expect(revenue.toggle()).rejects.toThrow(/not a toggle/);
+  });
+
   it('narrows by label', async () => {
     expect((await loader.getAllHarnesses(WrStatisticHarness.with({ label: 'Revenue' }))).length).toBe(1);
     expect((await loader.getAllHarnesses(WrStatisticHarness.with({ label: /Churn/ }))).length).toBe(0);

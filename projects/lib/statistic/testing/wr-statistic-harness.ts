@@ -83,17 +83,17 @@ export class WrStatisticHarness extends ComponentHarness {
   }
 
   /**
-   * Whether a toggle card is pressed, from `aria-pressed`. `false` for a static
-   * card too, which carries no `aria-pressed` at all.
+   * Whether a toggle card is pressed. `false` for a static card too, whatever
+   * `aria-pressed` the app set on it.
    */
   async isPressed(): Promise<boolean> {
-    return (await (await this.host()).getAttribute('aria-pressed')) === 'true';
+    return (await this.host()).hasClass('wr-statistic--pressed');
   }
 
   /** Clicks the card, which flips a toggle card. Throws on a static one, which a click does not change. */
   async toggle(): Promise<void> {
     const host = await this.host();
-    if ((await host.getAttribute('aria-pressed')) === null) {
+    if (!(await host.hasClass('wr-statistic--pressable'))) {
       throw new Error('WrStatisticHarness.toggle(): this card is not a toggle. Bind `pressed` to make it one.');
     }
     await host.click();
