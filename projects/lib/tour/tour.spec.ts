@@ -145,6 +145,39 @@ describe('WrTour', () => {
     expect(progress()).toBe('Step 3 of 3');
   });
 
+  it('moves on when the target leaves the page during its step, and ends past the last', () => {
+    tour.start(STEPS);
+    sync();
+    document.querySelector('#one')!.remove();
+    window.dispatchEvent(new Event('resize'));
+    sync();
+
+    expect(progress()).toContain('2');
+    expect(title()).toBeNull();
+
+    document.querySelector('#two')!.remove();
+    window.dispatchEvent(new Event('resize'));
+    sync();
+
+    expect(tour.active()).toBe(false);
+    expect(popup()).toBeNull();
+    expect(spotlight()).toBeNull();
+  });
+
+  it('stays on the step when a new element takes the place of its target', () => {
+    tour.start(STEPS);
+    sync();
+    const before = progress();
+    const old = document.querySelector('#one')!;
+    old.replaceWith(old.cloneNode(true));
+    window.dispatchEvent(new Event('resize'));
+    sync();
+
+    expect(progress()).toBe(before);
+    expect(popup()).not.toBeNull();
+    expect(document.querySelectorAll('.wr-tour__spotlight').length).toBe(1);
+  });
+
   it('offers Done on the last REACHABLE step', () => {
     // The primary button used to read "Next" here and then end the tour when
     // pressed, because `isLast` compared against the raw step count and the
