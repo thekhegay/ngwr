@@ -26,9 +26,9 @@ describe('WrSelect loader abort signal', () => {
     [...document.querySelectorAll<HTMLElement>('.wr-option')].map(o => o.textContent.trim());
   const errorRow = (): HTMLElement | null => document.querySelector<HTMLElement>('.wr-select-panel__error');
 
-  /** One turn of the event loop: the `timer(0)` debounce, then the loader's microtasks. */
+  /** The `timer(0)` debounce, then the loader's microtasks. Faked, so a loaded machine cannot reorder them. */
   const turn = async (): Promise<void> => {
-    await new Promise<void>(resolve => setTimeout(resolve, 0));
+    await vi.advanceTimersByTimeAsync(0);
     fixture.detectChanges();
   };
   const type = async (text: string): Promise<void> => {
@@ -58,11 +58,24 @@ describe('WrSelect loader abort signal', () => {
   };
 
   beforeEach(() => {
+    vi.useFakeTimers({
+      toFake: [
+        'setTimeout',
+        'clearTimeout',
+        'setInterval',
+        'clearInterval',
+        'requestAnimationFrame',
+        'cancelAnimationFrame',
+      ],
+    });
     TestBed.resetTestingModule();
     fixture = TestBed.createComponent(Host);
   });
 
-  afterEach(() => fixture.destroy());
+  afterEach(() => {
+    fixture.destroy();
+    vi.useRealTimers();
+  });
 
   it('aborts a pending call when a newer search replaces it', async () => {
     const { load, signals } = hanging();
@@ -140,7 +153,7 @@ describe('WrSelect loader abort signal', () => {
 
     await type('abc');
     fixture.destroy();
-    await new Promise<void>(resolve => setTimeout(resolve, 0));
+    await vi.advanceTimersByTimeAsync(0);
 
     expect(rejected).toEqual(['a', 'abc']);
     expect(error).not.toHaveBeenCalled();
