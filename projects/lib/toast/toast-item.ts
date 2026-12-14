@@ -18,6 +18,7 @@ import {
   signal,
 } from '@angular/core';
 
+import { WrClipboard } from 'ngwr/clipboard';
 import { WrSpinner } from 'ngwr/spinner';
 import { wrToClassList, wrCheckStyles, type WrClassInput } from 'ngwr/utils';
 
@@ -169,15 +170,13 @@ export class WrToastItem {
    */
   private readonly copyText = computed(() => (this.message() !== '' ? this.message() : (this.title() ?? '')));
 
+  private readonly clipboard = inject(WrClipboard);
+
   protected async onCopy(): Promise<void> {
-    try {
-      await navigator.clipboard.writeText(this.copyText());
-      this.justCopied.set(true);
-      if (this.copyResetTimer) clearTimeout(this.copyResetTimer);
-      this.copyResetTimer = setTimeout(() => this.justCopied.set(false), 1500);
-    } catch {
-      // Clipboard unavailable (insecure context / permission denied) — silent.
-    }
+    if (!(await this.clipboard.write(this.copyText()))) return;
+    this.justCopied.set(true);
+    if (this.copyResetTimer) clearTimeout(this.copyResetTimer);
+    this.copyResetTimer = setTimeout(() => this.justCopied.set(false), 1500);
   }
 
   // Swipe-sideways-to-dismiss. The toast follows the finger and fades; releasing
