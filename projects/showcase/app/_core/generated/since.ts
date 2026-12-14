@@ -200,7 +200,7 @@ export const UPDATED = {
   "reference/components/transfer": "17.0.0",
   "reference/components/tree": "17.0.0",
   "reference/components/virtual-scroll": "17.0.0",
-  "reference/components/window": "16.5.0",
+  "reference/components/window": "17.3.0",
   "reference/directives/autofocus": "16.6.0",
   "reference/directives/copy-to-clipboard": "16.1.0",
   "reference/directives/typography": "17.0.0",

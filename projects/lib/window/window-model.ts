@@ -60,6 +60,7 @@ export interface WrWindowGeometry {
 export interface WrWindowOptions {
   readonly os: WrWindowOs;
   readonly chromeSize: WrWindowChromeSize;
+  readonly flush: boolean;
   readonly animations: boolean;
   readonly minWidth: number;
   readonly minHeight: number;
@@ -94,6 +95,7 @@ export function resolveOptions(config: WrWindowConfig): WrWindowOptions {
   return {
     os: config.os ?? 'auto',
     chromeSize: config.chromeSize ?? 'md',
+    flush: config.flush ?? false,
     animations: config.animations ?? true,
     minWidth: num(config.minWidth, 220),
     minHeight: num(config.minHeight, 140),

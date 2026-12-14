@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Window"
-  updated="16.5.0"
+  updated="17.3.0"
   description="Draggable, resizable windows that you open from code with `WrWindowManager`."
   [keywords]="['window', 'floating', 'panel', 'wr-window', 'taskbar', 'snap']"
   [labels]="['Service', 'a11y']"
@@ -43,6 +43,15 @@
   <ngwr-doc-section title="Compact chrome" description="`chromeSize: 'sm'` makes the title bar smaller.">
     <ngwr-doc-snippet>
       <wr-btn (click)="openCompact()">Open compact window</wr-btn>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Flush body"
+    description="`flush: true` drops the body's padding and makes it a clipped flex column, for content that scrolls a part of itself: a thread above a composer, a table above its pager. The body component takes the height and scrolls inside."
+  >
+    <ngwr-doc-snippet [files]="flushFiles">
+      <wr-btn (click)="openFlush()">Open flush window</wr-btn>
     </ngwr-doc-snippet>
   </ngwr-doc-section>
 
