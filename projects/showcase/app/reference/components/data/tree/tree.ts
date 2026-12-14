@@ -241,7 +241,8 @@ intoFolders: WrTreeCanDrop = (node, target) => target.parent === null || !!targe
     },
     {
       name: 'WrTreeChildrenLoader',
-      description: '`(node) => WrTreeNode[]`, or a Promise or an Observable of it. What `loadChildren` takes.',
+      description:
+        '`(node, { signal }) => WrTreeNode[]`, or a Promise or an Observable of it. What `loadChildren` takes.',
       type: 'type',
       default: '—',
     },

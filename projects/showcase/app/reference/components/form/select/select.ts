@@ -321,6 +321,10 @@ export class AssigneePicker {
     <wr-option [value]="c">{{ c }}</wr-option>
   }
 </wr-select>`,
+    loaderAbort: `import type { WrSelectSearchLoader } from 'ngwr/select';
+
+search: WrSelectSearchLoader<Country> = (query, { signal }) =>
+  fetch(\`/api/countries?q=\${encodeURIComponent(query)}\`, { signal }).then(r => r.json());`,
     loaderError: `<wr-select mode="search" retryable [loader]="search" [(value)]="country" />`,
     loaderErrorTemplate: `<wr-select mode="search" retryable [loader]="search" [(value)]="country">
   <ng-template wrSelectLoadError let-query="query" let-canRetry="canRetry" let-retry="retry" let-retrying="retrying">

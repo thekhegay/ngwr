@@ -7,6 +7,8 @@
 
 import type { Observable } from 'rxjs';
 
+import type { WrLoadContext } from 'ngwr/utils';
+
 /**
  * Behavior mode for `<wr-select>`. The component is the unified
  * combobox primitive — every shape (single, multi, type-to-search,
@@ -31,10 +33,14 @@ export type WrSelectTagValidator = (value: string, existing: readonly string[]) 
  * Search-mode async loader. Receives the current query, returns matching
  * items as an array, Observable, or Promise. Cancellation: `switchMap`
  * inside `WrSelect` cancels in-flight calls when a new keystroke lands,
- * so stale responses can't clobber fresh ones.
+ * so stale responses can't clobber fresh ones. An Observable is unsubscribed;
+ * a Promise cannot be, so the second argument carries an `AbortSignal` for
+ * `fetch`, aborted when a newer query replaces the call or the select is
+ * destroyed, and never after the answer arrived.
  */
 export type WrSelectSearchLoader<T> = (
-  query: string
+  query: string,
+  context: WrLoadContext
 ) => Observable<readonly T[]> | Promise<readonly T[]> | readonly T[];
 
 /** Control size for `<wr-select>` — shares the `--wr-control-*` contract. */
