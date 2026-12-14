@@ -77,9 +77,10 @@ export default class CardPage {
 </wr-card>`,
     },
     {
-      label: 'SCSS',
+      label: 'styles.scss',
       language: 'scss',
-      code: `.usage {
+      code: `// A global sheet: the card renders the body, so a component's own styles do not reach it
+.usage {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
