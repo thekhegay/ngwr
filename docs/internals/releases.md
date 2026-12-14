@@ -63,9 +63,10 @@ afterwards would ship in the tag with no line anywhere, and the job refuses
 until the Release PR workflow is run again with the same bump.
 
 **The deploy publishes ngwr.dev to Cloudflare Pages** (project `ngwr`). A Pages
-deployment replaces the whole site, so `deploy.yml` unpacks every `docs-vN.tar.gz` release asset into the build as `/vN/` first, and
-`scripts/build/pages.ts --site=prod` writes the cache headers and the redirects
-of the withdrawn `/v7` to `/v14`. `archive-docs.yml` uploads that tarball to the
+deployment replaces the whole site, so `deploy.yml` unpacks every
+`docs-vN.tar.gz` release asset into the build as `/vN/` first, and
+`scripts/build/pages.ts --site=prod` writes the cache headers, the 404 page and
+the redirects of the withdrawn `/v7` to `/v14`. `archive-docs.yml` uploads that tarball to the
 superseded release, so after a major let the archive job finish before you
 approve the deploy, or run the deploy again. The newest tarball of a major wins.
 
@@ -76,7 +77,7 @@ ones give `16.0.0-rc.0`, library features (a `feat` not scoped `showcase`) give
 `15.1.0-rc.0`, anything else `15.0.1-rc.0`, and a later run counts the rc up.
 It opens the release PR against `next` and stages npm under the `next`
 dist-tag. Every push to `next` redeploys `next.ngwr.dev` (`deploy-next.yml`,
-the `next` environment, no approval; the server marks the host noindex), and
+the `next` environment, no approval; `_headers` marks the host noindex), and
 its banner names the candidate, or no number before the first one. The SECURITY
 table moves only with a stable major, and a stable version can only publish
 from `main`.
