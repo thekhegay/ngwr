@@ -103,7 +103,7 @@
     "jsdom": "^31.0.1",
     "lucide": "^1.84.0",
     "ngtrue": "^0.4.0",
-    "playwright": "^1.65.1",
+    "playwright": "^1.65.2",
     "prettier": "^3.10.2",
     "prosemirror-commands": "^1.7.2",
     "prosemirror-history": "^1.5.3",
