@@ -33,7 +33,14 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { useI18nText } from 'ngwr/i18n';
-import { WR_OVERLAY, WrOverlayOrder, WrScrollBlock, wrFocusOverlay, wrFollowDirection } from 'ngwr/overlay';
+import {
+  WR_OVERLAY,
+  WrOverlayOrder,
+  WrScrollBlock,
+  wrFocusOverlay,
+  wrFollowDirection,
+  wrHoldOverlayClose,
+} from 'ngwr/overlay';
 import {
   wrIsComposing,
   wrToClassList,
@@ -251,14 +258,11 @@ export class WrDrawer {
         this.closeOverlay();
       }
     });
-    // Written here, not bound: focus has to leave the button before it is
-    // disabled, or it drops on `<body>`.
+    // Written here, not bound: focus has to leave the button before it is disabled.
     effect(() => {
       const held = this.keepOpen();
       const button = this.closeButton()?.nativeElement;
-      if (!button) return;
-      if (held && button.ownerDocument.activeElement === button) this.overlayRef?.overlayElement.focus();
-      button.disabled = held;
+      if (button) wrHoldOverlayClose(button, this.overlayRef?.overlayElement ?? null, held);
     });
     afterEveryRender(() => this.syncLabel());
     this.destroyRef.onDestroy(() => this.closeOverlay());

@@ -6,6 +6,7 @@ export {
   wrAnchoredPositions,
 } from './wr-anchored-positions';
 export { wrAppendOverlayClose } from './wr-overlay-close';
+export { wrHoldOverlayClose, wrMarkHeld } from './wr-overlay-hold';
 export { type WrOverlayAutoFocus, wrFocusOverlay } from './wr-focus-overlay';
 export { wrFollowDirection } from './wr-follow-direction';
 export { wrFollowSize } from './wr-follow-size';

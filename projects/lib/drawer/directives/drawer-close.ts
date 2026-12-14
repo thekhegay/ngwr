@@ -5,8 +5,9 @@
  * found in the LICENSE file at https://github.com/thekhegay/ngwr/blob/main/LICENSE
  */
 
-import { Directive, ElementRef, Renderer2, computed, effect, inject, input } from '@angular/core';
+import { Directive, computed, inject, input } from '@angular/core';
 
+import { wrMarkHeld } from 'ngwr/overlay';
 import { wrCheckStyles } from 'ngwr/utils';
 
 import { WrDrawer } from '../drawer';
@@ -35,28 +36,13 @@ import { WR_DRAWER_REF } from '../tokens';
   host: {
     class: 'wr-drawer-close',
     '[class.wr-drawer-close--disabled]': 'held()',
-    '(click)': 'close()',
+    '(click)': 'close($event)',
   },
 })
 export class WrDrawerClose<R = unknown> {
   constructor() {
     if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('drawer');
-
-    // Written only while held and put back after, never bound: a host binding
-    // would also write `null` at rest, over the `aria-disabled` a `<a wr-btn>`
-    // sets for itself.
-    const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
-    const renderer = inject(Renderer2);
-    effect(onCleanup => {
-      if (!this.held()) return;
-      const before = host.getAttribute('aria-disabled');
-      renderer.setAttribute(host, 'aria-disabled', 'true');
-      onCleanup(() =>
-        before === null
-          ? renderer.removeAttribute(host, 'aria-disabled')
-          : renderer.setAttribute(host, 'aria-disabled', before)
-      );
-    });
+    wrMarkHeld(this.held);
   }
 
   /**
@@ -79,7 +65,12 @@ export class WrDrawerClose<R = unknown> {
   // and a native button's `disabled` belongs to the app's own binding.
   protected readonly held = computed(() => (this.drawer ? this.drawer.keepOpen() : (this.ref?.held() ?? false)));
 
-  protected close(): void {
+  protected close(event: Event): void {
+    // The host may be a link, which would navigate away from the held drawer.
+    if (this.held()) {
+      event.preventDefault();
+      return;
+    }
     if (this.drawer) {
       this.drawer.dismiss();
       return;
