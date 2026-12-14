@@ -968,6 +968,21 @@ describe('WrPopconfirm waiting for its action', () => {
     expect(document.querySelector('.cdk-live-announcer-element')!.textContent).toBe('Loading');
   });
 
+  it('holds a second Confirm when the action is taken away while it runs', async () => {
+    await start();
+    host().action.set(null);
+    fixture.detectChanges();
+
+    click(confirm());
+    expect(panel()).not.toBeNull();
+    expect(host().log).toEqual([]);
+
+    host().succeed();
+    await flush();
+    expect(panel()).toBeNull();
+    expect(host().log).toEqual(['confirmed']);
+  });
+
   it('holds Cancel, Escape, an outside click, the trigger, Tab and a second Confirm', async () => {
     await start();
 
