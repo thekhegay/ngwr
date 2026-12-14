@@ -372,6 +372,12 @@ export class WrTour {
   private placeSpotlight(target: HTMLElement): void {
     const el = this.spotlight;
     if (!el) return;
+    // The target left the page while its step was shown. Its selector may match a
+    // new element, so the step is resolved again, and skipped only without one.
+    if (!target.isConnected) {
+      this.goTo(this.cursor(), 1);
+      return;
+    }
     const r = target.getBoundingClientRect();
     const pad = 6;
     el.style.top = `${r.top - pad}px`;
