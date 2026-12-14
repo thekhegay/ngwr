@@ -6,7 +6,18 @@
  */
 
 import { coerceBooleanProperty } from '@angular/cdk/coercion';
-import { Component, LOCALE_ID, ViewEncapsulation, computed, effect, inject, input, model, output } from '@angular/core';
+import {
+  Component,
+  LOCALE_ID,
+  ViewEncapsulation,
+  computed,
+  effect,
+  inject,
+  input,
+  model,
+  output,
+  untracked,
+} from '@angular/core';
 
 import { WrButton } from 'ngwr/button';
 import { useI18nFormatter, useI18nText } from 'ngwr/i18n';
@@ -62,8 +73,9 @@ export class WrPagination {
   /**
    * Leave `page` and `pageSize` to the app. A user action emits `pageRequest`
    * or `pageSizeRequest` with the value asked for and writes nothing: the pager
-   * keeps showing the bound values until the app binds new ones. For direct
-   * bindings to server state.
+   * keeps showing the bound values until the app binds new ones. A bound `page`
+   * outside the range (the total shrank) is asked for as the nearest valid page
+   * through `pageRequest`. For direct bindings to server state.
    *
    * @default false
    */
@@ -375,7 +387,9 @@ export class WrPagination {
       // NaN and a fraction from the host are repaired here: `Math.min` and `Math.max` keep NaN.
       const floored = Number.isFinite(page) ? Math.max(1, Math.floor(page)) : 1;
       const clamped = this.total() <= 0 ? floored : Math.min(floored, this.totalPages());
-      if (clamped !== page) this.page.set(clamped);
+      if (clamped === page) return;
+      if (untracked(this.controlled)) untracked(() => this.pageRequest.emit(clamped));
+      else this.page.set(clamped);
     });
   }
 
