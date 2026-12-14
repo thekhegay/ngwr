@@ -307,6 +307,7 @@ export const API = {
     { name: "hoverable", description: "Lift / shadow the card on hover.", type: "boolean", default: "false" },
     { name: "loading", description: "Overlay with a centred spinner — for in-place data loads.", type: "boolean", default: "false" },
     { name: "compact", description: "Compact paddings — half the default vertical / horizontal spacing.", type: "boolean", default: "false" },
+    { name: "bodyClass", description: "Extra CSS classes for `.wr-card__body`, the element around the projected content. The card renders it, so nothing in the consumer's own template encloses it: use this to lay the content out (a flex column, a grid, full height) instead of a rule on the card's class from outside. A space-separated string works as well as an array.", type: "WrClassInput", default: "null" },
   ],
   // <wr-carousel>
   WrCarousel: [

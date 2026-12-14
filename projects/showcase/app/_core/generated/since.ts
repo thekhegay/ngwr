@@ -140,7 +140,7 @@ export const UPDATED = {
   "reference/components/breadcrumbs": "16.6.0",
   "reference/components/button": "17.0.0",
   "reference/components/calendar": "17.0.0",
-  "reference/components/card": "17.0.0",
+  "reference/components/card": "17.3.0",
   "reference/components/carousel": "17.0.0",
   "reference/components/cascader": "16.6.0",
   "reference/components/checkbox": "15.0.0",

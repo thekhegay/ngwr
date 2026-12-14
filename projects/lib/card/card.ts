@@ -8,7 +8,7 @@
 import { coerceBooleanProperty } from '@angular/cdk/coercion';
 import { Component, ViewEncapsulation, computed, input } from '@angular/core';
 
-import { wrCheckStyles } from 'ngwr/utils';
+import { type WrClassInput, wrCheckStyles, wrToClassList } from 'ngwr/utils';
 
 /**
  * Surface container with optional header, body, and footer slots.
@@ -57,6 +57,15 @@ export class WrCard {
   /** Compact paddings — half the default vertical / horizontal spacing. @default false */
   readonly compact = input(false, { transform: coerceBooleanProperty });
 
+  /**
+   * Extra CSS classes for `.wr-card__body`, the element around the projected
+   * content. The card renders it, so nothing in the consumer's own template
+   * encloses it: use this to lay the content out (a flex column, a grid, full
+   * height) instead of a rule on the card's class from outside. A
+   * space-separated string works as well as an array.
+   */
+  readonly bodyClass = input<WrClassInput>(null);
+
   protected readonly classes = computed(() => {
     const parts: string[] = [];
     if (this.bordered()) parts.push('wr-card--bordered');
@@ -65,6 +74,8 @@ export class WrCard {
     if (this.compact()) parts.push('wr-card--compact');
     return parts.join(' ');
   });
+
+  protected readonly bodyClasses = computed(() => wrToClassList('wr-card__body', this.bodyClass()));
 }
 
 /** Header slot — projects content under `.wr-card__header`. */

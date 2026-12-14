@@ -8,6 +8,7 @@ import CardPreview from './card.preview';
 import {
   DocApiComponent,
   type DocApiRow,
+  type DocCodeFile,
   DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
@@ -65,6 +66,28 @@ export default class CardPage {
 </wr-card>`,
   };
 
+  protected readonly bodyFiles: readonly DocCodeFile[] = [
+    {
+      label: 'HTML',
+      language: 'html',
+      code: `<wr-card bodyClass="usage">
+  <strong>Storage</strong>
+  <span>6.4 GB of 10 GB used</span>
+  <button wr-btn type="button" size="sm">Manage</button>
+</wr-card>`,
+    },
+    {
+      label: 'SCSS',
+      language: 'scss',
+      code: `.usage {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--wr-space-sm);
+}`,
+    },
+  ];
+
   protected readonly api: readonly DocApiRow[] = [
     { name: 'bordered', description: '1px border around the surface.', type: 'boolean', default: 'true' },
     {
@@ -80,6 +103,12 @@ export default class CardPage {
       default: 'false',
     },
     { name: 'compact', description: 'Half the padding.', type: 'boolean', default: 'false' },
+    {
+      name: 'bodyClass',
+      description: 'Extra classes on `.wr-card__body`, the element around the content. A string or an array.',
+      type: 'WrClassInput',
+      default: 'null',
+    },
     {
       name: '<wr-card-header>',
       description: 'Header slot (`.wr-card__header`).',
