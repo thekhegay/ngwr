@@ -1099,6 +1099,19 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
   /** Size of the pager under the table: its cells and its size menu. @default 'md' */
   readonly paginationSize = input<WrPaginationSize>('md');
 
+  /**
+   * Accessible name of the pager's navigation landmark. `null` keeps the generic
+   * `pagination.label`. Set it when the page holds more than one pager, so each
+   * landmark has its own name: two tables on one page, or a table in a dialog
+   * over a page with a table.
+   *
+   * @example
+   * ```html
+   * <wr-table [columns]="columns" [items]="orders" [pageSize]="25" paginationLabel="Orders pages" />
+   * ```
+   */
+  readonly paginationLabel = input<string | null>(null);
+
   /** Fires with the size the reader picks in the pager's size menu. */
   readonly pageSizeChange = output<number>();
 

@@ -589,6 +589,7 @@
       (pageSizeChange)="onPageSizeChange($event)"
       [total]="resolvedTotal()"
       [size]="paginationSize()"
+      [label]="paginationLabel()"
       [showSizeChanger]="pageSizeOptions().length > 0"
       [pageSizeOptions]="pageSizeOptions()"
     />
