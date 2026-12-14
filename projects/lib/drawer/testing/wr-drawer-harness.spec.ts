@@ -44,6 +44,7 @@ const stubLayout = (): void => {
       [hasBackdrop]="hasBackdrop()"
       [closeOnEscape]="closeOnEscape()"
       [closeOnBackdropClick]="closeOnBackdropClick()"
+      [keepOpen]="keepOpen()"
     >
       @if (showTitle()) {
         <h2 wrDrawerTitle>Filters</h2>
@@ -67,6 +68,7 @@ class Host {
   readonly hasBackdrop = signal(true);
   readonly closeOnEscape = signal(true);
   readonly closeOnBackdropClick = signal(true);
+  readonly keepOpen = signal(false);
 }
 
 @Component({
@@ -126,6 +128,24 @@ describe('WrDrawerHarness — <wr-drawer>', () => {
   afterEach(() => {
     vi.restoreAllMocks();
     fixture.destroy();
+  });
+
+  it('reports a drawer held by keepOpen and survives every dismissal meanwhile', async () => {
+    fixture.componentInstance.keepOpen.set(true);
+    const drawer = await open();
+
+    expect(await drawer.isCloseDisabled()).toBe(true);
+    await drawer.sendEscape();
+    await drawer.clickBackdrop();
+    await drawer.close();
+    expect(await drawer.isOpen()).toBe(true);
+
+    fixture.componentInstance.keepOpen.set(false);
+    await fixture.whenStable();
+
+    expect(await drawer.isCloseDisabled()).toBe(false);
+    await drawer.close();
+    expect(await drawer.isOpen()).toBe(false);
   });
 
   it('has no panel to find until the drawer is opened', async () => {
@@ -348,6 +368,34 @@ describe('WrDrawerHarness — WrDrawerManager.open()', () => {
     opened.length = 0;
     vi.restoreAllMocks();
     fixture.destroy();
+  });
+
+  it('reports a drawer held by keepOpenWhile() and survives every dismissal meanwhile', async () => {
+    const saving = signal(true);
+    const drawer = await open();
+    opened[0].keepOpenWhile(saving);
+    await fixture.whenStable();
+
+    expect(await drawer.isCloseDisabled()).toBe(true);
+    await drawer.sendEscape();
+    await drawer.clickBackdrop();
+    await drawer.close();
+    expect(await drawer.isOpen()).toBe(true);
+
+    saving.set(false);
+    await fixture.whenStable();
+
+    expect(await drawer.isCloseDisabled()).toBe(false);
+    await drawer.close();
+    expect(await drawer.isOpen()).toBe(false);
+  });
+
+  it('reports no disabled dismiss button on a drawer without one', async () => {
+    const drawer = await open({ closable: false });
+    opened[0].keepOpenWhile(signal(true));
+    await fixture.whenStable();
+
+    expect(await drawer.isCloseDisabled()).toBe(false);
   });
 
   it("reads the title and content out of the caller's own component", async () => {

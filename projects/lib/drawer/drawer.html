@@ -1,7 +1,13 @@
 <ng-template>
   <div [class]="panelClasses()">
     @if (closable()) {
-      <button type="button" class="wr-drawer__close" [attr.aria-label]="resolvedCloseLabel()" (click)="open.set(false)">
+      <button
+        #closeButton
+        type="button"
+        class="wr-drawer__close"
+        [attr.aria-label]="resolvedCloseLabel()"
+        (click)="dismiss()"
+      >
         <svg
           class="wr-icon__svg"
           xmlns="http://www.w3.org/2000/svg"

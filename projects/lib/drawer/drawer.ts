@@ -14,6 +14,7 @@ import { isPlatformBrowser } from '@angular/common';
 import {
   Component,
   DestroyRef,
+  type ElementRef,
   EnvironmentInjector,
   Injector,
   PLATFORM_ID,
@@ -26,6 +27,7 @@ import {
   inject,
   input,
   model,
+  untracked,
   viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -128,6 +130,17 @@ export class WrDrawer {
   readonly closeOnEscape = input(true, { transform: coerceBooleanProperty });
 
   /**
+   * Keep the drawer open while `true`: Escape, a backdrop click, the dismiss
+   * button and every `[wrDrawerClose]` inside do nothing, so an answer that
+   * arrives late still has a drawer to show its error in. The dismiss button is
+   * `disabled` meanwhile and a `[wrDrawerClose]` host is marked `aria-disabled`.
+   * Setting `open` to `false` yourself still closes it. A drawer opened by
+   * `WrDrawerManager` takes `WrDrawerRef.keepOpenWhile()` instead.
+   * @default false
+   */
+  readonly keepOpen = input(false, { transform: coerceBooleanProperty });
+
+  /**
    * Show a dismiss (×) button in the panel's top-right corner. Set `false` when
    * the projected content supplies its own close affordance. @default true
    */
@@ -164,6 +177,8 @@ export class WrDrawer {
   protected readonly resolvedCloseLabel = useI18nText(this.closeLabel, 'drawer.close', 'Close drawer');
 
   protected readonly panelTpl = viewChild.required(TemplateRef);
+
+  private readonly closeButton = viewChild<ElementRef<HTMLButtonElement>>('closeButton');
 
   /**
    * A projected `[wrDrawerTitle]`, if the consumer gave one.
@@ -236,8 +251,25 @@ export class WrDrawer {
         this.closeOverlay();
       }
     });
+    // Written here, not bound: focus has to leave the button before it is
+    // disabled, or it drops on `<body>`.
+    effect(() => {
+      const held = this.keepOpen();
+      const button = this.closeButton()?.nativeElement;
+      if (!button) return;
+      if (held && button.ownerDocument.activeElement === button) this.overlayRef?.overlayElement.focus();
+      button.disabled = held;
+    });
     afterEveryRender(() => this.syncLabel());
     this.destroyRef.onDestroy(() => this.closeOverlay());
+  }
+
+  /**
+   * @internal What the user's own dismissals call: Escape, the backdrop, the
+   * dismiss button and `[wrDrawerClose]`. Does nothing under `keepOpen`.
+   */
+  dismiss(): void {
+    if (!untracked(this.keepOpen)) this.open.set(false);
   }
 
   /**
@@ -361,7 +393,7 @@ export class WrDrawer {
       this.overlayRef
         .backdropClick()
         .pipe(takeUntilDestroyed(this.destroyRef))
-        .subscribe(() => this.open.set(false));
+        .subscribe(() => this.dismiss());
     }
 
     if (this.closeOnEscape()) {
@@ -371,7 +403,7 @@ export class WrDrawer {
         .subscribe(event => {
           if (event.key === 'Escape' && !wrIsComposing(event)) {
             event.preventDefault();
-            this.open.set(false);
+            this.dismiss();
           }
         });
     }

@@ -1,16 +1,18 @@
 import { FocusMonitor, type FocusOrigin } from '@angular/cdk/a11y';
 import { type Direction, Directionality } from '@angular/cdk/bidi';
 import { Location } from '@angular/common';
-import { Component, type Type } from '@angular/core';
+import { Component, type Type, inject, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
+import { WrButton } from 'ngwr/button';
 import { provideWrI18n, provideWrI18nStaticLoader } from 'ngwr/i18n';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { compileSass } from '../spec-sass';
 
+import { WrDrawerClose } from './directives';
 import { WrDrawerManager } from './drawer-manager';
-import type { WrDrawerRef } from './drawer-ref';
+import { WrDrawerRef } from './drawer-ref';
 import type { WrDrawerOptions } from './types';
 
 @Component({ template: '<p>panel body</p>' })
@@ -471,5 +473,272 @@ describe('WrDrawerManager autoFocus', () => {
   it('draws no ring on the panel', () => {
     const css = compileSass("@use 'drawer/styles';");
     expect(css).toMatch(/\.wr-drawer-overlay:focus\s*\{[^}]*outline:\s*none/);
+  });
+});
+
+@Component({
+  imports: [WrDrawerClose],
+  template: `<button type="button" class="cancel" wrDrawerClose>Cancel</button>`,
+})
+class CancelPanel {}
+
+describe('WrDrawerRef.keepOpenWhile', () => {
+  let manager: WrDrawerManager;
+
+  const panel = (): HTMLElement | null => document.querySelector<HTMLElement>('.wr-drawer__panel');
+  const backdrop = (): HTMLElement => document.querySelector<HTMLElement>('.wr-drawer-backdrop')!;
+  const dismiss = (): HTMLButtonElement => document.querySelector<HTMLButtonElement>('.wr-drawer__close')!;
+  const cancel = (): HTMLButtonElement => panel()!.querySelector<HTMLButtonElement>('.cancel')!;
+  const escape = (): KeyboardEvent => {
+    const event = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true });
+    panel()!.dispatchEvent(event);
+    return event;
+  };
+
+  const settle = async (): Promise<void> => {
+    TestBed.tick();
+    await Promise.resolve();
+    TestBed.tick();
+  };
+
+  const open = async (options: WrDrawerOptions = {}): Promise<WrDrawerRef<CancelPanel, boolean>> => {
+    const ref = manager.open<CancelPanel, boolean>(CancelPanel, options);
+    await settle();
+    return ref;
+  };
+
+  /** Each way the user dismisses a drawer, so every one is held and released by the same test. */
+  const dismissals: readonly (readonly [string, () => void])[] = [
+    ['Escape', () => void escape()],
+    ['a backdrop click', () => backdrop().click()],
+    ['the dismiss button', () => dismiss().click()],
+    ['[wrDrawerClose]', () => cancel().click()],
+  ];
+
+  beforeEach(() => {
+    TestBed.resetTestingModule();
+    manager = TestBed.inject(WrDrawerManager);
+  });
+
+  afterEach(() => TestBed.resetTestingModule());
+
+  for (const [name, act] of dismissals) {
+    it(`ignores ${name} while the source is true and closes on it once released`, async () => {
+      const saving = signal(true);
+      const ref = await open();
+      ref.keepOpenWhile(saving);
+      await settle();
+
+      act();
+      await settle();
+      expect(panel()).toBeTruthy();
+
+      saving.set(false);
+      await settle();
+      act();
+      await settle();
+      expect(panel()).toBeNull();
+    });
+  }
+
+  it('holds from the moment the source turns true, before the next render', async () => {
+    const saving = signal(false);
+    const ref = await open();
+    ref.keepOpenWhile(saving);
+    await settle();
+
+    saving.set(true);
+    backdrop().click();
+    dismiss().click();
+
+    expect(panel()).toBeTruthy();
+    // Still the drawer's key: nothing under it gets to act on the Escape.
+    expect(escape().defaultPrevented).toBe(true);
+    expect(panel()).toBeTruthy();
+  });
+
+  it('holds a drawer without a backdrop against Escape from inside it', async () => {
+    const saving = signal(true);
+    const ref = await open({ hasBackdrop: false });
+    ref.keepOpenWhile(saving);
+    await settle();
+    cancel().focus();
+
+    escape();
+    expect(panel()).toBeTruthy();
+
+    saving.set(false);
+    await settle();
+    escape();
+    expect(panel()).toBeNull();
+  });
+
+  it('disables the dismiss button while held and enables it after', async () => {
+    const saving = signal(false);
+    const ref = await open();
+    ref.keepOpenWhile(saving);
+    await settle();
+    expect(dismiss().disabled).toBe(false);
+
+    saving.set(true);
+    await settle();
+    expect(dismiss().disabled).toBe(true);
+    expect(panel()!.contains(dismiss())).toBe(true);
+
+    saving.set(false);
+    await settle();
+    expect(dismiss().disabled).toBe(false);
+  });
+
+  it('moves focus to the panel when the dismiss button is disabled under it', async () => {
+    const saving = signal(false);
+    const ref = await open();
+    ref.keepOpenWhile(saving);
+    dismiss().focus();
+
+    saving.set(true);
+    await settle();
+
+    expect(document.activeElement).toBe(panel());
+  });
+
+  it('marks a [wrDrawerClose] host aria-disabled while held, and never sets disabled on it', async () => {
+    const saving = signal(true);
+    const ref = await open();
+    ref.keepOpenWhile(saving);
+    await settle();
+
+    expect(cancel().getAttribute('aria-disabled')).toBe('true');
+    expect(cancel().classList.contains('wr-drawer-close--disabled')).toBe(true);
+    expect(cancel().disabled).toBe(false);
+
+    saving.set(false);
+    await settle();
+
+    expect(cancel().hasAttribute('aria-disabled')).toBe(false);
+    expect(cancel().classList.contains('wr-drawer-close--disabled')).toBe(false);
+  });
+
+  it('still closes on the app’s own close() while held', async () => {
+    const ref = await open();
+    ref.keepOpenWhile(signal(true));
+    await settle();
+
+    ref.close(true);
+
+    expect(panel()).toBeNull();
+    await expect(ref.awaitClose()).resolves.toBe(true);
+  });
+
+  it('still closes on navigation while held', async () => {
+    const ref = await open();
+    ref.keepOpenWhile(signal(true));
+    await settle();
+
+    TestBed.inject(Location).go('/elsewhere');
+    await settle();
+
+    expect(panel()).toBeNull();
+  });
+
+  it('is held while any of several sources is true', async () => {
+    const saving = signal(true);
+    const uploading = signal(true);
+    const ref = await open();
+    ref.keepOpenWhile(saving);
+    ref.keepOpenWhile(uploading);
+    await settle();
+
+    saving.set(false);
+    await settle();
+    escape();
+    expect(panel()).toBeTruthy();
+    expect(dismiss().disabled).toBe(true);
+
+    uploading.set(false);
+    await settle();
+    expect(dismiss().disabled).toBe(false);
+    escape();
+    expect(panel()).toBeNull();
+  });
+
+  it('holds a drawer whose content calls it while constructing', async () => {
+    const saving = signal(true);
+    @Component({
+      imports: [WrDrawerClose],
+      template: `<button type="button" class="inner" wrDrawerClose>Cancel</button>`,
+    })
+    class Saving {
+      constructor() {
+        inject(WrDrawerRef).keepOpenWhile(saving);
+      }
+    }
+    manager.open(Saving);
+    await settle();
+
+    expect(dismiss().disabled).toBe(true);
+    panel()!.querySelector<HTMLButtonElement>('.inner')!.click();
+    escape();
+    expect(panel()).toBeTruthy();
+
+    saving.set(false);
+    await settle();
+    escape();
+    expect(panel()).toBeNull();
+  });
+
+  it("leaves an app-disabled button's own aria-disabled alone, held or not", async () => {
+    const saving = signal(false);
+    @Component({
+      imports: [WrButton, WrDrawerClose],
+      template: `<a wr-btn class="inner" disabled wrDrawerClose>Cancel</a>`,
+    })
+    class Saving {
+      constructor() {
+        inject(WrDrawerRef).keepOpenWhile(saving);
+      }
+    }
+    manager.open(Saving);
+    await settle();
+    const inner = (): HTMLElement => panel()!.querySelector<HTMLElement>('.inner')!;
+
+    expect(inner().getAttribute('aria-disabled')).toBe('true');
+    saving.set(true);
+    await settle();
+    expect(inner().getAttribute('aria-disabled')).toBe('true');
+    saving.set(false);
+    await settle();
+    expect(inner().getAttribute('aria-disabled')).toBe('true');
+  });
+
+  it('holds a drawer with no dismiss button', async () => {
+    const ref = await open({ closable: false });
+    ref.keepOpenWhile(signal(true));
+    await settle();
+
+    escape();
+    backdrop().click();
+
+    expect(panel()).toBeTruthy();
+  });
+
+  it('leaves a drawer that never calls it as it was', async () => {
+    await open();
+
+    expect(dismiss().disabled).toBe(false);
+    expect(cancel().hasAttribute('aria-disabled')).toBe(false);
+    escape();
+
+    expect(panel()).toBeNull();
+  });
+
+  it('ignores the call on a closed drawer, and refuses a ref with no injector', async () => {
+    const ref = await open();
+    ref.close();
+
+    expect(() => ref.keepOpenWhile(signal(true))).not.toThrow();
+    expect(() => new WrDrawerRef<unknown, unknown>({} as never).keepOpenWhile(signal(true))).toThrow(
+      /opened by WrDrawerManager/
+    );
   });
 });

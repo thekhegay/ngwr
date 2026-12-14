@@ -173,6 +173,17 @@ export class WrDrawerHarness extends ContentContainerComponentHarness {
     return (await this.locatorForOptional('.wr-drawer__close')()) !== null;
   }
 
+  /**
+   * Whether the drawer is held open, by `keepOpen` on `<wr-drawer>` or by
+   * `WrDrawerRef.keepOpenWhile()`, read off the dismiss button, which is
+   * disabled meanwhile. `false` on a drawer with `closable` off, which has no
+   * button to read.
+   */
+  async isCloseDisabled(): Promise<boolean> {
+    const close = await this.locatorForOptional('.wr-drawer__close')();
+    return close !== null && (await close.getProperty<boolean>('disabled'));
+  }
+
   /** The dismiss button's accessible name — the string a screen reader reads out. */
   async getCloseLabel(): Promise<string | null> {
     const close = await this.locatorForOptional('.wr-drawer__close')();
