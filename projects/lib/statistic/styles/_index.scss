@@ -38,12 +38,58 @@
   --wr-statistic-delta-up-color: var(--wr-color-success-ink);
   --wr-statistic-delta-down-color: var(--wr-color-danger-ink);
   --wr-statistic-delta-flat-color: var(--wr-color-on-surface-muted);
+  // The five below paint only a pressable card.
+  --wr-statistic-padding: var(--wr-space-md);
+  --wr-statistic-radius: var(--wr-border-radius-base);
+  --wr-statistic-hover-bg: var(--wr-color-hover);
+  --wr-statistic-pressed-bg: var(--wr-color-fill-strong);
+  --wr-statistic-pressed-border: var(--wr-color-primary);
 
   display: inline-flex;
   flex-direction: column;
   gap: var(--wr-statistic-gap);
   font-family: var(--wr-statistic-font-family);
   color: var(--wr-statistic-color);
+
+  // A toggle (`pressed` set) is a button.
+  &--pressable {
+    position: relative;
+    padding: var(--wr-statistic-padding);
+    border-radius: var(--wr-statistic-radius);
+    cursor: pointer;
+    user-select: none;
+    transition: background-color var(--wr-transition-base);
+
+    @include theme.touch-target($positioned: true);
+
+    &:hover {
+      background: var(--wr-statistic-hover-bg);
+    }
+  }
+
+  // Pressed: a deeper fill plus an inner ring, so the state is not the fill
+  // alone. The ring is a shadow, so the card keeps its size.
+  &--pressed,
+  &--pressed:hover {
+    background: var(--wr-statistic-pressed-bg);
+    box-shadow: inset 0 0 0 1px var(--wr-statistic-pressed-border);
+
+    @media (forced-colors: active) {
+      --wr-statistic-label-color: HighlightText;
+      --wr-statistic-affix-color: HighlightText;
+      --wr-statistic-delta-up-color: HighlightText;
+      --wr-statistic-delta-down-color: HighlightText;
+      --wr-statistic-delta-flat-color: HighlightText;
+
+      color: HighlightText;
+      background: Highlight;
+    }
+  }
+
+  // The figure a screen reader gets while the visible one is still counting.
+  &__final {
+    @include theme.visually-hidden;
+  }
 
   &__label {
     font-size: var(--wr-statistic-label-font-size);

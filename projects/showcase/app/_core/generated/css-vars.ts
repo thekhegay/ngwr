@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2490 hook(s) across 122 page(s). A property is here only when the
+ * 2495 hook(s) across 122 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 84 declaration(s) are one component setting
@@ -2465,23 +2465,28 @@ export const CSS_VARS = {
   "reference/components/statistic": {
     subpath: "ngwr/statistic",
     vars: [
-      { name: "--wr-statistic-affix-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-statistic" },
+      { name: "--wr-statistic-affix-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-statistic", overrides: 1 },
       { name: "--wr-statistic-affix-font-size", default: "var(--wr-text-lg)", scope: ".wr-statistic" },
       { name: "--wr-statistic-affix-font-weight", default: "var(--wr-font-weight-medium)", scope: ".wr-statistic" },
       { name: "--wr-statistic-color", default: "var(--wr-color-on-surface)", scope: ".wr-statistic" },
-      { name: "--wr-statistic-delta-down-color", default: "var(--wr-color-danger-ink)", scope: ".wr-statistic" },
-      { name: "--wr-statistic-delta-flat-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-statistic" },
+      { name: "--wr-statistic-delta-down-color", default: "var(--wr-color-danger-ink)", scope: ".wr-statistic", overrides: 1 },
+      { name: "--wr-statistic-delta-flat-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-statistic", overrides: 1 },
       { name: "--wr-statistic-delta-font-size", default: "var(--wr-text-xs)", scope: ".wr-statistic" },
       { name: "--wr-statistic-delta-font-weight", default: "var(--wr-font-weight-semibold)", scope: ".wr-statistic" },
       { name: "--wr-statistic-delta-gap", default: "var(--wr-space-xs)", scope: ".wr-statistic" },
-      { name: "--wr-statistic-delta-up-color", default: "var(--wr-color-success-ink)", scope: ".wr-statistic" },
+      { name: "--wr-statistic-delta-up-color", default: "var(--wr-color-success-ink)", scope: ".wr-statistic", overrides: 1 },
       { name: "--wr-statistic-font-family", default: "var(--wr-font-family-base)", scope: ".wr-statistic" },
       { name: "--wr-statistic-gap", default: "var(--wr-space-xs)", scope: ".wr-statistic" },
       { name: "--wr-statistic-group-font-family", default: "var(--wr-font-family-base)", scope: ".wr-statistic-group" },
       { name: "--wr-statistic-group-gap", default: "var(--wr-space-xl)", scope: ".wr-statistic-group", overrides: 1 },
-      { name: "--wr-statistic-label-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-statistic" },
+      { name: "--wr-statistic-hover-bg", default: "var(--wr-color-hover)", scope: ".wr-statistic" },
+      { name: "--wr-statistic-label-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-statistic", overrides: 1 },
       { name: "--wr-statistic-label-font-size", default: "var(--wr-text-sm)", scope: ".wr-statistic" },
       { name: "--wr-statistic-label-line-height", default: "var(--wr-leading-normal)", scope: ".wr-statistic" },
+      { name: "--wr-statistic-padding", default: "var(--wr-space-md)", scope: ".wr-statistic" },
+      { name: "--wr-statistic-pressed-bg", default: "var(--wr-color-fill-strong)", scope: ".wr-statistic" },
+      { name: "--wr-statistic-pressed-border", default: "var(--wr-color-primary)", scope: ".wr-statistic" },
+      { name: "--wr-statistic-radius", default: "var(--wr-border-radius-base)", scope: ".wr-statistic" },
       { name: "--wr-statistic-value-font-size", default: "var(--wr-text-3xl)", scope: ".wr-statistic" },
       { name: "--wr-statistic-value-font-weight", default: "var(--wr-font-weight-semibold)", scope: ".wr-statistic" },
       { name: "--wr-statistic-value-gap", default: "var(--wr-space-xs)", scope: ".wr-statistic" },

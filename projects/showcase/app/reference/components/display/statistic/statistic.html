@@ -1,5 +1,6 @@
 <ngwr-doc-page
   title="Statistic"
+  updated="17.3.0"
   description="A key number with a label and an optional change."
   [keywords]="['statistic', 'kpi', 'wr-statistic']"
 >
@@ -51,6 +52,36 @@
         <wr-statistic label="Sessions" [value]="sessions()" />
         <wr-statistic label="Sessions (no animation)" [value]="sessions()" [animate]="false" />
       </div>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Filter tile"
+    description="Bind `pressed` and the card is a toggle button: a click, Enter or Space flips it. The content you project sits under the figure. Project nothing interactive."
+  >
+    <ngwr-doc-snippet [files]="pressedFiles">
+      <wr-statistic-group [columns]="3" min="10rem" role="group" aria-label="Which invoices">
+        <wr-statistic label="Overdue" [value]="7" [(pressed)]="overdue">3 this week</wr-statistic>
+        <wr-statistic label="Unpaid" [value]="18" [(pressed)]="unpaid">due this month</wr-statistic>
+        <wr-statistic label="Disputed" [value]="2" [(pressed)]="disputed">waiting for a reply</wr-statistic>
+      </wr-statistic-group>
+    </ngwr-doc-snippet>
+    <p>
+      One tile of several: add <code>controlled</code>. A press then asks through <code>(pressedRequest)</code> and the
+      tile shows what you bind.
+    </p>
+    <ngwr-doc-snippet [files]="viewFiles">
+      <wr-statistic-group [columns]="3" min="10rem" role="group" aria-label="Which requests">
+        @for (tile of views; track tile.view) {
+          <wr-statistic
+            controlled
+            [label]="tile.label"
+            [value]="tile.count"
+            [pressed]="view() === tile.view"
+            (pressedRequest)="view.set(tile.view)"
+          />
+        }
+      </wr-statistic-group>
     </ngwr-doc-snippet>
   </ngwr-doc-section>
 

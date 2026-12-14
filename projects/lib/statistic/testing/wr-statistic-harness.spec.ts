@@ -12,11 +12,13 @@ import { WrStatisticHarness } from './wr-statistic-harness';
   template: `
     <wr-statistic label="Revenue" [value]="value()" prefix="$" suffix="USD" [delta]="delta()" [animate]="false" />
     <wr-statistic [value]="null" />
+    <wr-statistic label="Overdue" [value]="7" [animate]="false" [(pressed)]="pressed" />
   `,
 })
 class Host {
   readonly value = signal<number | string | null>(9512);
   readonly delta = signal<number | null>(12.4);
+  readonly pressed = signal(false);
 }
 
 describe('WrStatisticHarness', () => {
@@ -83,6 +85,19 @@ describe('WrStatisticHarness', () => {
       .classList.remove('wr-statistic__delta--up');
 
     await expect(revenue.getDeltaDirection()).rejects.toThrow(/no direction modifier/);
+  });
+
+  it('reads and flips a toggle card, and refuses to toggle a static one', async () => {
+    const overdue = await loader.getHarness(WrStatisticHarness.with({ label: 'Overdue' }));
+    const revenue = await loader.getHarness(WrStatisticHarness.with({ label: 'Revenue' }));
+
+    expect([await overdue.isPressed(), await revenue.isPressed()]).toEqual([false, false]);
+
+    await overdue.toggle();
+    expect(await overdue.isPressed()).toBe(true);
+    expect(fixture.componentInstance.pressed()).toBe(true);
+
+    await expect(revenue.toggle()).rejects.toThrow(/not a toggle/);
   });
 
   it('narrows by label', async () => {
