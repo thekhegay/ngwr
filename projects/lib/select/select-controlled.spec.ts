@@ -49,6 +49,7 @@ class Host {
       mode="tag"
       ariaLabel="Tags"
       [controlled]="controlled()"
+      [maxItems]="maxItems()"
       [value]="value()"
       (valueChange)="changes.push($event)"
       (valueRequest)="requests.push($event)"
@@ -58,6 +59,7 @@ class Host {
 class TagHost {
   readonly controlled = signal(true);
   readonly value = signal<readonly string[]>(['angular']);
+  readonly maxItems = signal(0);
   readonly changes: unknown[] = [];
   readonly requests: unknown[] = [];
 }
@@ -286,6 +288,48 @@ describe('WrSelect controlled', () => {
       host.value.set(['angular', 'signals']);
       fixture.detectChanges();
       expect(chips()).toEqual(['angular', 'signals']);
+    });
+
+    const paste = (text: string): void => {
+      const event = new Event('paste', { bubbles: true, cancelable: true });
+      Object.assign(event, { clipboardData: { getData: (): string => text } });
+      trigger().dispatchEvent(event);
+      fixture.detectChanges();
+    };
+
+    it('asks once with every pasted tag', () => {
+      const host = mount(TagHost);
+      paste('a, b, c');
+
+      expect(host.requests).toEqual([['angular', 'a', 'b', 'c']]);
+    });
+
+    it('takes a repeated pasted tag once', () => {
+      const host = mount(TagHost);
+      paste('a, a');
+
+      expect(host.requests).toEqual([['angular', 'a']]);
+    });
+
+    it('cuts a paste at maxItems', () => {
+      const host = mount(TagHost, h => h.maxItems.set(3));
+      paste('a, b, c');
+
+      expect(host.requests).toEqual([['angular', 'a', 'b']]);
+    });
+
+    it('asks for nothing when no pasted tag is accepted', () => {
+      const host = mount(TagHost);
+      paste('angular');
+
+      expect(host.requests).toEqual([]);
+    });
+
+    it('adds every pasted tag in one change when not controlled', () => {
+      const host = mount(TagHost, h => h.controlled.set(false));
+      paste('a, b, c');
+
+      expect(host.changes).toEqual([['angular', 'a', 'b', 'c']]);
     });
 
     it('adds the tag and asks for nothing when not controlled', () => {

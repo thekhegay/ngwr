@@ -2216,7 +2216,7 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
     // first in the class, where it is literal — position-dependent luck.
     const escaped = seps.map(s => s.replace(/[-.*+?^${}()|[\]\\]/g, '\\$&')).join('');
     const splitRegex = new RegExp(`[${escaped}\\n]+`);
-    for (const part of text.split(splitRegex)) this.tryAddTag(part);
+    this.addTags(text.split(splitRegex));
   }
 
   protected onTagBlur(): void {
@@ -2231,18 +2231,29 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
   }
 
   private tryAddTag(raw: string): void {
-    if (!this.isTag() || this.atCapacity()) return;
-    const value = raw.trim();
-    if (!value) return;
+    this.addTags([raw]);
+  }
 
-    const existing = this.asArray(this.value()).map(String);
-    if (!this.allowDuplicates() && existing.includes(value)) return;
-
+  /** Checks each part against the list plus the parts already taken, then commits once. */
+  private addTags(parts: readonly string[]): void {
+    if (!this.isTag()) return;
+    const cap = this.maxItems();
     const validator = this.validate();
-    if (validator && !validator(value, existing)) return;
+    const list = this.asArray(this.value()).map(String);
+    let added = 0;
 
-    const next: readonly unknown[] = [...existing, value];
-    this.commitValue(next as readonly V[]);
+    for (const raw of parts) {
+      if (cap > 0 && list.length >= cap) break;
+      const value = raw.trim();
+      if (!value) continue;
+      if (!this.allowDuplicates() && list.includes(value)) continue;
+      if (validator && !validator(value, list)) continue;
+      list.push(value);
+      added++;
+    }
+
+    if (added === 0) return;
+    this.commitValue(list as unknown as readonly V[]);
     this.touch.emit();
   }
 
