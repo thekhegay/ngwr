@@ -23,17 +23,16 @@ const icons = ROUTES.icons;
  *    `wrSvgIcon()` gallery as the six and stays prerendered only because it was
  *    before v15, when it documented an adapter.
  *
- * Client-rendered routes emit no HTML and fall through to the existing Angie
- * SPA fallback, exactly as today.
+ * Client-rendered routes emit no HTML, so on Cloudflare Pages each needs its own
+ * rule to the root page: `CLIENT_ROUTES` in `scripts/build/pages.ts` lists them.
  *
  * The `**` entry below reads as "prerender everything else", and for the app's
  * own `**` route — the not-found page added in `routing.ts` — it is not what
  * happens: `@angular/build` skips any extracted route whose path contains `*`,
  * both from the prerender pass and from `prerendered-routes.json`. So the 404
  * is client-rendered whatever this file says, no `.md` twin is generated for
- * it, and it stays out of the sitemap. It is a soft 404 by construction — the
- * SPA fallback answers 200 with the shell — and a real status code would have
- * to come from the origin, not from a route table.
+ * it, and it stays out of the sitemap. The status is a real 404: Pages answers
+ * an unknown path with `404.html`, the copy of the shell `pages.ts` writes.
  */
 export const serverRoutes: ServerRoute[] = [
   // Legacy URL redirects from the start / guides / reference reorganisation.
