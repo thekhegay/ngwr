@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { Subject, of } from 'rxjs';
+import { Observable, Subject, of } from 'rxjs';
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -95,7 +95,7 @@ describe('WrTree lazy children', () => {
     render();
 
     expect(loader).toHaveBeenCalledTimes(1);
-    expect(loader).toHaveBeenCalledWith(NODES[0]);
+    expect(loader).toHaveBeenCalledWith(NODES[0], { signal: expect.any(AbortSignal) as AbortSignal });
     expect(row('Remote').getAttribute('aria-expanded')).toBe('true');
     expect(row('Remote').getAttribute('aria-busy')).toBe('true');
     expect(status()).not.toBeNull();
@@ -132,6 +132,76 @@ describe('WrTree lazy children', () => {
     expect(row('One').getAttribute('aria-level')).toBe('2');
     // A loaded child can be lazy in its turn.
     expect(row('Two').getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('aborts the signal of a pending load when the tree is destroyed', () => {
+    const signals: AbortSignal[] = [];
+    mount((_node, { signal }) => {
+      signals.push(signal);
+      return deferred<readonly WrTreeNode[]>().promise;
+    });
+    toggle('Remote');
+    render();
+    expect(signals.map(signal => signal.aborted)).toEqual([false]);
+
+    fixture.destroy();
+
+    expect(signals.map(signal => signal.aborted)).toEqual([true]);
+  });
+
+  it('never aborts a load that has answered or failed', async () => {
+    const signals: AbortSignal[] = [];
+    let fail = true;
+    mount((_node, { signal }) => {
+      signals.push(signal);
+      return fail ? Promise.reject(new Error('offline')) : Promise.resolve(CHILDREN);
+    });
+
+    toggle('Remote');
+    await settle();
+    fail = false;
+    status()!.querySelector<HTMLButtonElement>('button.wr-tree__retry')!.click();
+    await settle();
+    expect(labels()).toEqual(['Remote', 'One', 'Two', 'Local']);
+    fixture.destroy();
+
+    expect(signals.map(signal => signal.aborted)).toEqual([false, false]);
+  });
+
+  it('logs nothing when the aborted load rejects', async () => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    let rejected = false;
+    // What `fetch(url, { signal })` does: it rejects with an `AbortError` once aborted.
+    mount(
+      (_node, { signal }) =>
+        new Promise<readonly WrTreeNode[]>((_resolve, reject) =>
+          signal.addEventListener('abort', () => {
+            rejected = true;
+            reject(new DOMException('The operation was aborted.', 'AbortError'));
+          })
+        )
+    );
+    toggle('Remote');
+    render();
+
+    fixture.destroy();
+    await new Promise<void>(resolve => setTimeout(resolve, 0));
+
+    expect(rejected).toBe(true);
+    expect(error).not.toHaveBeenCalled();
+    error.mockRestore();
+  });
+
+  it('unsubscribes from an Observable loader when the tree is destroyed', () => {
+    let closed = false;
+    mount(() => new Observable<readonly WrTreeNode[]>(() => () => (closed = true)));
+    toggle('Remote');
+    render();
+    expect(closed).toBe(false);
+
+    fixture.destroy();
+
+    expect(closed).toBe(true);
   });
 
   it('loads once: a second expand reads the cache', async () => {

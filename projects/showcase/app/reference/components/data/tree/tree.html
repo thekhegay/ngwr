@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Tree"
-  updated="17.0.0"
+  updated="17.3.0"
   description="A nested list to browse and select from, inline or as a dropdown picker."
   [keywords]="['tree', 'tree-select', 'wr-tree', 'hierarchy', 'folders']"
   [labels]="['Composite']"
@@ -136,6 +136,11 @@
     >
       <wr-tree ariaLabel="Mail folders" selectionMode="none" [nodes]="remote" [loadChildren]="loadFolder" />
     </ngwr-doc-snippet>
+    <p>
+      The loader's second argument is <code>&#123; signal &#125;</code>, an <code>AbortSignal</code> to hand to
+      <code>fetch</code>: it is aborted when the tree is destroyed with the call pending. An Observable is unsubscribed
+      instead.
+    </p>
   </ngwr-doc-section>
 
   <ngwr-doc-section

@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Select"
-  updated="17.2.0"
+  updated="17.3.0"
   description="Pick one or several values from a list, with search and free-text tags."
   [keywords]="['select', 'wr-select', 'wr-option', 'overlay']"
   [labels]="['Component', 'CDK Overlay']"
@@ -332,6 +332,13 @@
         </span>
       </div>
     </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Cancel a request"
+    description="A newer query drops the pending call. An Observable `[loader]` is unsubscribed; a Promise one gets an `AbortSignal` as its second argument, aborted then and when the select is destroyed. A rejection that follows the abort is not a failed load."
+  >
+    <ngwr-doc-code [code]="snippets.loaderAbort" language="typescript" />
   </ngwr-doc-section>
 
   <ngwr-doc-section
