@@ -302,6 +302,7 @@ describe('WrSelect controlled', () => {
       paste('a, b, c');
 
       expect(host.requests).toEqual([['angular', 'a', 'b', 'c']]);
+      expect(chips()).toEqual(['angular']);
     });
 
     it('takes a repeated pasted tag once', () => {
@@ -309,6 +310,7 @@ describe('WrSelect controlled', () => {
       paste('a, a');
 
       expect(host.requests).toEqual([['angular', 'a']]);
+      expect(chips()).toEqual(['angular']);
     });
 
     it('cuts a paste at maxItems', () => {
@@ -316,6 +318,7 @@ describe('WrSelect controlled', () => {
       paste('a, b, c');
 
       expect(host.requests).toEqual([['angular', 'a', 'b']]);
+      expect(chips()).toEqual(['angular']);
     });
 
     it('asks for nothing when no pasted tag is accepted', () => {
@@ -323,6 +326,7 @@ describe('WrSelect controlled', () => {
       paste('angular');
 
       expect(host.requests).toEqual([]);
+      expect(chips()).toEqual(['angular']);
     });
 
     it('adds every pasted tag in one change when not controlled', () => {
@@ -330,6 +334,7 @@ describe('WrSelect controlled', () => {
       paste('a, b, c');
 
       expect(host.changes).toEqual([['angular', 'a', 'b', 'c']]);
+      expect(chips()).toEqual(['angular', 'a', 'b', 'c']);
     });
 
     it('adds the tag and asks for nothing when not controlled', () => {
