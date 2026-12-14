@@ -20,6 +20,7 @@ import {
 
 import { ReplaySubject } from 'rxjs';
 
+import { wrHoldOverlayClose } from 'ngwr/overlay';
 import { wrRestoreFocus } from 'ngwr/utils';
 
 import { drawerHasFocus, focusIsLost } from './drawer-focus';
@@ -200,10 +201,7 @@ export class WrDrawerRef<C, R = unknown> {
       () => {
         const held = this.held();
         const button = this.closeButton;
-        if (!button) return;
-        // A button disabled while focused drops focus on `<body>`.
-        if (held && button.ownerDocument.activeElement === button) button.parentElement?.focus();
-        button.disabled = held;
+        if (button) wrHoldOverlayClose(button, button.parentElement, held);
       },
       { injector: this.injector }
     );

@@ -602,6 +602,39 @@ describe('WrDrawerRef.keepOpenWhile', () => {
     expect(document.activeElement).toBe(panel());
   });
 
+  for (const autoFocus of ['first-tabbable', false] as const) {
+    it(`moves focus to a panel that had no tabindex, opened with autoFocus ${String(autoFocus)}`, async () => {
+      const saving = signal(false);
+      const ref = await open({ autoFocus });
+      ref.keepOpenWhile(saving);
+      dismiss().focus();
+
+      saving.set(true);
+      await settle();
+
+      expect(document.activeElement).toBe(panel());
+    });
+  }
+
+  it('cancels a click on a [wrDrawerClose] while held, so a link does not navigate', async () => {
+    const saving = signal(true);
+    const ref = await open();
+    ref.keepOpenWhile(saving);
+    await settle();
+    const click = (): MouseEvent => {
+      const event = new MouseEvent('click', { bubbles: true, cancelable: true });
+      cancel().dispatchEvent(event);
+      return event;
+    };
+
+    expect(click().defaultPrevented).toBe(true);
+    expect(panel()).toBeTruthy();
+
+    saving.set(false);
+    await settle();
+    expect(click().defaultPrevented).toBe(false);
+  });
+
   it('marks a [wrDrawerClose] host aria-disabled while held, and never sets disabled on it', async () => {
     const saving = signal(true);
     const ref = await open();
