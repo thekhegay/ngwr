@@ -129,6 +129,7 @@ function redirects(site: Site, root: string): string[] {
 
   // A rule wins over a file, so a route with a page of its own must not be here.
   const trees = CLIENT_ROUTES.filter(route => route.endsWith('/**')).map(route => route.slice(0, -3));
+  const leaves = CLIENT_ROUTES.filter(route => !route.endsWith('/**'));
   const paths = CLIENT_ROUTES.map(route => route.replace(/\/\*\*$/, ''));
   for (const path of paths) {
     if (existsSync(join(root, path))) fail(`${path} has files, and CLIENT_ROUTES sends it to the root page`);
@@ -137,6 +138,8 @@ function redirects(site: Site, root: string): string[] {
   return [
     ...withdrawn.map(name => `/${name} ${HOME} 301`),
     ...paths.map(path => `/${path} / 200`),
+    // Pages drops the slash of a path with a file by itself; a rule is exact.
+    ...leaves.map(path => `/${path}/ /${path} 308`),
     ...withdrawn.map(name => `/${name}/* ${HOME} 301`),
     ...trees.map(path => `/${path}/* / 200`),
   ];
