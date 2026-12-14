@@ -20,6 +20,14 @@ const onResize = wrDebounce(() => recalcLayout(), 150);
 window.addEventListener('resize', onResize);
 destroyRef.onDestroy(() => onResize.cancel());`;
 
+  protected readonly signalSnippet = `import { computed, debounced, signal } from '@angular/core';
+
+protected readonly search = signal('');
+// Follows \`search\` once it has been still for 300 ms.
+protected readonly query = debounced(this.search, 300);
+
+protected readonly results = computed(() => filterRows(this.rows(), this.query.value()));`;
+
   protected readonly api: readonly DocApiRow[] = [
     {
       name: 'wrDebounce(fn, waitMs)',
