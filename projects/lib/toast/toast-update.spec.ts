@@ -385,6 +385,22 @@ describe('WrToast update, loading and promise', () => {
       expect(items()).toHaveLength(0);
     });
 
+    it.each(['success', 'error'] as const)('keeps the call that a %s function starts under the same key', async end => {
+      const next = (): string => {
+        void toast.promise(
+          new Promise(() => undefined),
+          { loading: 'Next', success: 'Yes', error: 'No' },
+          { key: 'save' }
+        );
+        return 'Old outcome';
+      };
+      const first = end === 'success' ? Promise.resolve() : Promise.reject(new Error('refused'));
+      toast.promise(first, { loading: 'First', success: next, error: next }, { key: 'save' }).catch(() => undefined);
+      await settle();
+
+      expect(messages()).toEqual(['Next']);
+    });
+
     it('lets the latest call with a key own the toast', async () => {
       let resolveFirst!: (v: number) => void;
       const first = new Promise<number>(r => (resolveFirst = r));

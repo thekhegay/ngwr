@@ -210,6 +210,8 @@ export class WrToastChannel {
     this.live = false;
     this.held = false;
     this.release();
+    // Hover and focus went with the view; the next outlet starts without them.
+    for (const entry of this.toasts()) entry.paused = false;
     this.syncTimers();
   }
 

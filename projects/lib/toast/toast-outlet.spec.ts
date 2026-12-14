@@ -345,6 +345,22 @@ describe('WrToastOutlet', () => {
     expect(items(box('alarms'))).toHaveLength(0);
   });
 
+  it('counts down again after a remount when the toast was hovered as the outlet left', () => {
+    toast.show({ outlet: 'alarms', message: 'Door 3', duration: 2000 });
+    tick();
+    mouse(items(box('alarms'))[0], 'mouseenter');
+
+    fixture.componentInstance.mounted.set(false);
+    tick();
+    fixture.componentInstance.mounted.set(true);
+    tick();
+    expect(messages(box('alarms'))).toEqual(['Door 3']);
+
+    vi.advanceTimersByTime(2000);
+    tick();
+    expect(items(box('alarms'))).toHaveLength(0);
+  });
+
   it('announces like the global stack, with no more live regions than toasts', () => {
     toast.show({ message: 'bad', type: 'danger', outlet: 'alarms' });
     toast.show({ message: 'fine', outlet: 'alarms' });
