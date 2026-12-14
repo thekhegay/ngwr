@@ -1,5 +1,25 @@
 # Changelog
 
+## [17.2.1](https://github.com/thekhegay/ngwr/compare/v17.2.0...v17.2.1) (2026-12-14)
+
+### Bug Fixes
+
+* **image-cropper:** drop an encode that finishes after destroy ([1288e54](https://github.com/thekhegay/ngwr/commit/1288e5435e6c7b710dc769cde902dbca2e58c873))
+* **pagination:** ask for the clamped page while controlled ([61e399f](https://github.com/thekhegay/ngwr/commit/61e399f95ce247b7d2be8defcc3dbfb09aab0dd9))
+* **pagination:** repair the page when controlled mode turns off ([1701a0c](https://github.com/thekhegay/ngwr/commit/1701a0c506fb8fd1463ec4f35f45e1ae08f3d8b5))
+* **select:** commit a tag paste once ([5738485](https://github.com/thekhegay/ngwr/commit/57384851c61f5147eae07eb62320f1cd6f73ceb8))
+* **toast:** copy through the clipboard service and its fallback ([6fa298a](https://github.com/thekhegay/ngwr/commit/6fa298af13235965b076dd860f41d3ca3db5bd13))
+* **toast:** hold the countdown of a hovered toast through update ([c4f1785](https://github.com/thekhegay/ngwr/commit/c4f1785803c6c86f1927700f96ba99c989be4444))
+* **toast:** keep a hold and a keyed call from outliving their owner ([03a8a5c](https://github.com/thekhegay/ngwr/commit/03a8a5c63817679e0239a3eec5d632280aa9e869))
+* **toast:** let the latest keyed promise own the toast ([5bde1a9](https://github.com/thekhegay/ngwr/commit/5bde1a9f272f992a58bf652d16dde31bee12667a))
+* **tour:** skip a step whose target left the page ([e195cef](https://github.com/thekhegay/ngwr/commit/e195cefa4e7ebe8ae35df9779013b6ec76929872))
+* **utils:** settle the focus-first-invalid promise on injector destroy ([e928603](https://github.com/thekhegay/ngwr/commit/e9286034094bdd6bf71316a0639bdaf902bf1c40))
+
+### Showcase
+
+* answer 404 for a missing file, not the home page ([88fa4e9](https://github.com/thekhegay/ngwr/commit/88fa4e9e06890e357ddd4259a0c04c0e1ccf499e))
+* drop the trailing slash of the client-rendered galleries ([eb54d63](https://github.com/thekhegay/ngwr/commit/eb54d63595f75e57a7d79c0265e49adf2436b264))
+
 ## [17.2.0](https://github.com/thekhegay/ngwr/compare/v17.1.0...v17.2.0) (2026-12-11)
 
 ### Features
