@@ -28,8 +28,9 @@ export interface WrBottomNavItem {
   /**
    * Query params of the `url` link, the shape `[queryParams]` takes. They are
    * part of the current-page rule: the item is current only while the URL
-   * carries each of them, so two tabs to one path with different params are
-   * never current together. An item with none is current whatever the query.
+   * carries each of them. Tabs to one path that give the same param different
+   * values are never current together; tabs with different params can be. An
+   * item with none is current whatever the query.
    */
   readonly queryParams?: Readonly<Record<string, unknown>>;
   /**
