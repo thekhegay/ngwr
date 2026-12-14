@@ -167,13 +167,13 @@ export class WrDrawerManager {
     // the user can get rid of. Overlay subscriptions complete when the overlay is
     // disposed, so no explicit teardown is required.
     if (options.closeOnBackdropClick !== false) {
-      overlayRef.backdropClick().subscribe(() => drawerRef.close());
+      overlayRef.backdropClick().subscribe(() => drawerRef.dismiss());
     }
     if (options.closeOnEscape !== false) {
       overlayRef.keydownEvents().subscribe(event => {
         if (event.key === 'Escape' && !wrIsComposing(event)) {
           event.preventDefault();
-          drawerRef.close();
+          drawerRef.dismiss();
         }
       });
     }
@@ -189,7 +189,7 @@ export class WrDrawerManager {
       if (options.closable !== false) {
         host.classList.add('wr-drawer__panel--closable');
         const label = options.closeLabel ?? this.closeLabel();
-        wrAppendOverlayClose(host, 'wr-drawer__close', label, () => drawerRef.close());
+        drawerRef.closeButton = wrAppendOverlayClose(host, 'wr-drawer__close', label, () => drawerRef.dismiss());
       }
       // Wire aria-labelledby to wrDrawerTitle's auto-id once content is in DOM.
       // Has to wait for a render, not a microtask: attaching the portal only

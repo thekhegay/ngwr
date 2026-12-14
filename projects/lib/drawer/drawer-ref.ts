@@ -7,7 +7,16 @@
 
 import { type FocusTrap, FocusMonitor } from '@angular/cdk/a11y';
 import type { OverlayRef } from '@angular/cdk/overlay';
-import type { ComponentRef, Injector } from '@angular/core';
+import {
+  type ComponentRef,
+  type EffectRef,
+  type Injector,
+  type Signal,
+  computed,
+  effect,
+  signal,
+  untracked,
+} from '@angular/core';
 
 import { ReplaySubject } from 'rxjs';
 
@@ -67,16 +76,30 @@ export class WrDrawerRef<C, R = unknown> {
   /** @internal — `false` for a drawer opened with `hasBackdrop: false`. */
   modal = true;
 
+  /** @internal The built-in dismiss button, which `keepOpenWhile()` disables. */
+  closeButton: HTMLButtonElement | null = null;
+
+  private watcher: EffectRef | null = null;
+
+  private readonly holds = signal<readonly Signal<boolean>[]>([]);
+
   /**
-   * @param _overlayRef the overlay the drawer is mounted in.
-   * @param injector where the focus hand-back finds the CDK `FocusMonitor`; without
-   *   one it is a plain `focus()`.
+   * @internal Whether a `keepOpenWhile()` source reads `true`. The one state
+   * every dismissal reads: `dismiss()`, the dismiss button and `[wrDrawerClose]`.
    */
+  readonly held = computed(() => this.holds().some(source => source()));
+
   private readonly focusMonitor: FocusMonitor | null;
 
+  /**
+   * @param _overlayRef the overlay the drawer is mounted in.
+   * @param injector where the focus hand-back finds the CDK `FocusMonitor`, and
+   *   what `keepOpenWhile()` runs its watcher in. `WrDrawerManager.open()` passes
+   *   the root injector; a ref built without one cannot be held.
+   */
   constructor(
     private readonly _overlayRef: OverlayRef,
-    injector?: Injector
+    private readonly injector?: Injector
   ) {
     // Resolved now: the injector may be gone by the time the drawer closes.
     this.focusMonitor = injector?.get(FocusMonitor, null) ?? null;
@@ -96,6 +119,9 @@ export class WrDrawerRef<C, R = unknown> {
   close(result?: R): void {
     if (this.isClosed) return;
     this.isClosed = true;
+    this.watcher?.destroy();
+    this.watcher = null;
+    this.holds.set([]);
     this.closed.next(result);
     this.closed.complete();
     // Content that closes itself while constructing gets here with
@@ -107,6 +133,14 @@ export class WrDrawerRef<C, R = unknown> {
       return;
     }
     this.teardown();
+  }
+
+  /**
+   * @internal What the user's own dismissals call: Escape, the backdrop, the
+   * dismiss button and `[wrDrawerClose]`. Does nothing while the drawer is held.
+   */
+  dismiss(result?: R): void {
+    if (!untracked(this.held)) this.close(result);
   }
 
   private teardown(): void {
@@ -126,6 +160,53 @@ export class WrDrawerRef<C, R = unknown> {
     if (returnFocus && restore && typeof restore.focus === 'function') {
       wrRestoreFocus(restore, this.focusMonitor);
     }
+  }
+
+  /**
+   * Keep the drawer open while `source` reads `true`: Escape, a backdrop click,
+   * the dismiss button and every `[wrDrawerClose]` inside do nothing, so an
+   * answer that arrives late still has a drawer to show its error in. The
+   * dismiss button stays in place and is `disabled` meanwhile, and a
+   * `[wrDrawerClose]` host is marked `aria-disabled`. All of them work again
+   * once `source` reads `false`.
+   *
+   * Your own `close()` still closes a held drawer, and so does a navigation
+   * under `closeOnNavigation`, which is unchanged. Each call adds a source, and
+   * the drawer is held while any of them is `true`. It needs no injection
+   * context, and a closed drawer ignores the call. In a template, `<wr-drawer>`
+   * takes the `keepOpen` input instead.
+   *
+   * @example
+   * ```ts
+   * export class EditContactPanel {
+   *   private readonly ref = inject(WrDrawerRef);
+   *   protected readonly saving = signal(false);
+   *
+   *   constructor() {
+   *     this.ref.keepOpenWhile(this.saving);
+   *   }
+   * }
+   * ```
+   */
+  keepOpenWhile(source: Signal<boolean>): void {
+    if (this.isClosed) return;
+    if (!this.injector) {
+      throw new Error('WrDrawerRef: keepOpenWhile() needs a ref opened by WrDrawerManager, which carries the injector');
+    }
+    this.holds.update(sources => [...sources, source]);
+    // One watcher for the button, however many sources: it has no template to
+    // bind `disabled` in. Null on the server and under `closable: false`.
+    this.watcher ??= effect(
+      () => {
+        const held = this.held();
+        const button = this.closeButton;
+        if (!button) return;
+        // A button disabled while focused drops focus on `<body>`.
+        if (held && button.ownerDocument.activeElement === button) button.parentElement?.focus();
+        button.disabled = held;
+      },
+      { injector: this.injector }
+    );
   }
 
   /** Resolves with the close result when the drawer is dismissed. */

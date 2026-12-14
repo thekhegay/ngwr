@@ -31,6 +31,14 @@
 .wr-drawer-overlay--right.wr-drawer__panel {
   height: 100dvh;
 }
+
+// A `[wrDrawerClose]` host while the drawer is held open.
+.wr-drawer-close--disabled {
+  cursor: default;
+  pointer-events: none;
+  opacity: var(--wr-disabled-opacity);
+}
+
 // No title to sit beside, so the corner chrome needs its own room.
 //
 // `__close` is absolutely positioned at an offset chosen to centre it on the
@@ -256,6 +264,13 @@
 
     &:focus-visible {
       @include theme.focus-ring;
+    }
+
+    // Held by `keepOpen` or `keepOpenWhile()`.
+    &:disabled {
+      cursor: default;
+      pointer-events: none;
+      opacity: var(--wr-disabled-opacity);
     }
   }
 
