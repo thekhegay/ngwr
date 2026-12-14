@@ -7,6 +7,7 @@ import StatisticPreview from './statistic.preview';
 import {
   DocApiComponent,
   type DocApiRow,
+  type DocCodeFile,
   DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
@@ -70,6 +71,64 @@ constructor() {
     inject(DestroyRef).onDestroy(() => clearInterval(id));
   }
 
+  protected readonly pressedFiles: readonly DocCodeFile[] = [
+    {
+      label: 'HTML',
+      language: 'angular-html',
+      code: `<wr-statistic-group [columns]="3" min="10rem" role="group" aria-label="Which invoices">
+  <wr-statistic label="Overdue" [value]="7" [(pressed)]="overdue">3 this week</wr-statistic>
+  <wr-statistic label="Unpaid" [value]="18" [(pressed)]="unpaid">due this month</wr-statistic>
+  <wr-statistic label="Disputed" [value]="2" [(pressed)]="disputed">waiting for a reply</wr-statistic>
+</wr-statistic-group>`,
+    },
+    {
+      label: 'TS',
+      language: 'typescript',
+      code: `protected readonly overdue = signal(true);
+protected readonly unpaid = signal(false);
+protected readonly disputed = signal(false);`,
+    },
+  ];
+
+  protected readonly viewFiles: readonly DocCodeFile[] = [
+    {
+      label: 'HTML',
+      language: 'angular-html',
+      code: `<wr-statistic-group [columns]="3" min="10rem" role="group" aria-label="Which requests">
+  @for (tile of views; track tile.view) {
+    <wr-statistic
+      controlled
+      [label]="tile.label"
+      [value]="tile.count"
+      [pressed]="view() === tile.view"
+      (pressedRequest)="view.set(tile.view)"
+    />
+  }
+</wr-statistic-group>`,
+    },
+    {
+      label: 'TS',
+      language: 'typescript',
+      code: `protected readonly view = signal('all');
+protected readonly views = [
+  { view: 'all', label: 'All', count: 128 },
+  { view: 'open', label: 'Open', count: 31 },
+  { view: 'late', label: 'Late', count: 4 },
+];`,
+    },
+  ];
+
+  protected readonly view = signal('all');
+  protected readonly views = [
+    { view: 'all', label: 'All', count: 128 },
+    { view: 'open', label: 'Open', count: 31 },
+    { view: 'late', label: 'Late', count: 4 },
+  ];
+
+  protected readonly overdue = signal(true);
+  protected readonly unpaid = signal(false);
+  protected readonly disputed = signal(false);
+
   protected readonly countdownSnippet = `<wr-statistic-countdown
   label="Launch in"
   [target]="launchDate"
@@ -116,6 +175,28 @@ protected readonly launchDate = new Date(Date.now() + 1000 * 60 * 60 * 36);`;
       sub: true,
     },
     { name: 'duration', description: 'Count-up duration in ms.', type: 'number', default: '700', sub: true },
+    {
+      name: '[(pressed)]',
+      description:
+        'Toggle state. A boolean makes the card a toggle button with `aria-pressed`; `undefined` is the static card.',
+      type: 'boolean | undefined',
+      default: 'undefined',
+      sub: true,
+    },
+    {
+      name: 'controlled',
+      description: 'Leave `pressed` to the app: a press emits `pressedRequest` and writes nothing.',
+      type: 'boolean',
+      default: 'false',
+      sub: true,
+    },
+    {
+      name: '(pressedRequest)',
+      description: 'The state the user asked for. Emitted only while `controlled`.',
+      type: 'boolean',
+      default: '—',
+      sub: true,
+    },
     { name: 'delta', description: 'Change vs previous period.', type: 'number | null', default: 'null', sub: true },
     {
       name: 'deltaSuffix',

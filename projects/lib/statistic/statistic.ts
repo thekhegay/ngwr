@@ -8,12 +8,16 @@
 import { coerceBooleanProperty, coerceNumberProperty } from '@angular/cdk/coercion';
 import {
   Component,
+  ElementRef,
   LOCALE_ID,
+  Renderer2,
   ViewEncapsulation,
   computed,
   effect,
   inject,
   input,
+  model,
+  output,
   signal,
   untracked,
 } from '@angular/core';
@@ -25,6 +29,8 @@ import { wrNumAttr, wrCheckStyles } from 'ngwr/utils';
 
 /** Digits with one optional point and a sign: the form `Intl` reads exactly. */
 const PLAIN_DECIMAL = /^[+-]?(?:\d+\.?\d*|\.\d+)$/;
+
+const TOGGLE_ATTRS = ['role', 'tabindex', 'aria-pressed'] as const;
 
 /**
  * KPI card — label + big number + optional prefix/suffix + delta. Pair
@@ -39,6 +45,7 @@ const PLAIN_DECIMAL = /^[+-]?(?:\d+\.?\d*|\.\d+)$/;
  * <wr-statistic label="Active users" [value]="12345" suffix="users" />
  * <wr-statistic label="Revenue" [value]="9512" prefix="$" [delta]="12.4" />
  * <wr-statistic label="Churn" [value]="1.8" suffix="%" [precision]="1" />
+ * <wr-statistic label="Overdue" [value]="7" [(pressed)]="onlyOverdue">3 this week</wr-statistic>
  * ```
  *
  * @see https://ngwr.dev/reference/components/statistic
@@ -47,12 +54,19 @@ const PLAIN_DECIMAL = /^[+-]?(?:\d+\.?\d*|\.\d+)$/;
   selector: 'wr-statistic',
   templateUrl: './statistic.html',
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'wr-statistic' },
+  host: {
+    class: 'wr-statistic',
+    '[class.wr-statistic--pressable]': 'pressable()',
+    '[class.wr-statistic--pressed]': 'pressed() === true',
+    '(click)': 'onHostClick()',
+    '(keydown)': 'onHostKeydown($event)',
+  },
   imports: [WrCountUp],
 })
 export class WrStatistic {
   private readonly platform = inject(WrPlatform);
   private readonly locale = inject(LOCALE_ID);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   /**
    * The caption above the figure — what the number counts. Keep it short; the
@@ -80,6 +94,40 @@ export class WrStatistic {
 
   /** Count-up duration (ms). @default 700 */
   readonly duration = input(700, { transform: wrNumAttr(700) });
+
+  /**
+   * Toggle state, for a tile that filters what is under it. `undefined` (default)
+   * is the static card. A boolean makes the card a toggle button: `role="button"`,
+   * a tab stop, `aria-pressed`, the `wr-statistic--pressable` and
+   * `wr-statistic--pressed` modifiers, and a click, Enter or Space flips it. Its
+   * accessible name is what it shows, with the final figure in place of the
+   * count. A `model()` takes no attribute transform, so set it as
+   * `[pressed]="true"` or two-way as `[(pressed)]="on"`; a bare `pressed`
+   * attribute is not a value. Project nothing interactive into such a card: no
+   * button, link, field or chart with a tooltip, since a control inside a button
+   * does not reach every screen reader.
+   *
+   * @default undefined
+   */
+  readonly pressed = model<boolean | undefined>(undefined);
+
+  /**
+   * Leave `pressed` to the app. A click, Enter or Space emits `pressedRequest`
+   * with the state the user asked for and writes nothing: the card keeps showing
+   * `pressed` until the app binds a new value. For one tile of several, where
+   * `[pressed]` is derived from the view the app shows. Nothing on a static card.
+   *
+   * @default false
+   */
+  readonly controlled = input(false, { transform: coerceBooleanProperty });
+
+  /**
+   * The state the user asked for. Emitted only while `controlled`, in place of
+   * the write to `pressed`.
+   */
+  readonly pressedRequest = output<boolean>();
+
+  protected readonly pressable = computed(() => this.pressed() !== undefined);
 
   /**
    * The current value coerced to a finite number, or `null` when `value` is
@@ -120,6 +168,53 @@ export class WrStatistic {
         this.lastNumeric.set(next);
       });
     });
+
+    // Not host bindings: those would strip a consumer's own `[attr.role]`,
+    // `[attr.tabindex]` or `[attr.aria-pressed]` from a static card.
+    const renderer = inject(Renderer2);
+    const el = this.host.nativeElement;
+    let before: Record<string, string | null> | null = null;
+    let ownTabStop = false;
+    effect(() => {
+      const pressed = this.pressed();
+      if (pressed === undefined) {
+        if (before) {
+          for (const name of ['role', 'aria-pressed']) {
+            const value = before[name];
+            if (value === null) renderer.removeAttribute(el, name);
+            else renderer.setAttribute(el, name, value);
+          }
+          if (ownTabStop && el.getAttribute('tabindex') === '0') renderer.removeAttribute(el, 'tabindex');
+        }
+        before = null;
+        ownTabStop = false;
+        return;
+      }
+      if (!before) {
+        before = Object.fromEntries(TOGGLE_ATTRS.map(name => [name, el.getAttribute(name)]));
+        // Written once, on entering the mode: a tab stop the consumer sets, such
+        // as a roving `-1`, stays theirs.
+        ownTabStop = before['tabindex'] === null;
+        if (ownTabStop) renderer.setAttribute(el, 'tabindex', '0');
+      }
+      renderer.setAttribute(el, 'role', 'button');
+      renderer.setAttribute(el, 'aria-pressed', String(pressed));
+    });
+  }
+
+  protected onHostClick(): void {
+    const pressed = this.pressed();
+    if (pressed === undefined) return;
+    if (this.controlled()) this.pressedRequest.emit(!pressed);
+    else this.pressed.set(!pressed);
+  }
+
+  protected onHostKeydown(event: KeyboardEvent): void {
+    if (this.pressed() === undefined || event.target !== this.host.nativeElement) return;
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    // Space would scroll the page.
+    event.preventDefault();
+    if (!event.repeat) this.host.nativeElement.click();
   }
 
   /**

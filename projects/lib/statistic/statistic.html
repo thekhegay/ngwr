@@ -8,11 +8,15 @@
   @if (animated()) {
     <wr-count-up
       class="wr-statistic__number"
+      [attr.aria-hidden]="pressable() ? 'true' : null"
       [from]="animateFrom()"
       [to]="numericValue() ?? 0"
       [decimals]="precision()"
       [duration]="duration()"
     />
+    @if (pressable()) {
+      <span class="wr-statistic__final">{{ displayValue() }}</span>
+    }
   } @else {
     <span class="wr-statistic__number">{{ displayValue() }}</span>
   }
@@ -34,3 +38,4 @@
     <span>{{ deltaText() }}</span>
   </div>
 }
+<ng-content />

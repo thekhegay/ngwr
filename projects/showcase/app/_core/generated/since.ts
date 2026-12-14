@@ -190,6 +190,7 @@ export const UPDATED = {
   "reference/components/sortable-list": "17.0.0",
   "reference/components/speed-dial": "17.0.0",
   "reference/components/splitter": "17.0.0",
+  "reference/components/statistic": "17.3.0",
   "reference/components/stepper": "16.9.0",
   "reference/components/switch": "17.2.0",
   "reference/components/table": "17.3.0",
