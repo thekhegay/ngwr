@@ -261,6 +261,7 @@ export class WrWindow implements OnInit {
       model.isActive() ? 'wr-window--active' : 'wr-window--inactive',
     ];
     if (this.resizeHandles()) parts.push('wr-window--resizable');
+    if (this.options().flush) parts.push('wr-window--flush');
     if (!this.options().animations) parts.push('wr-window--no-anim');
     const mode = model.keyboardMode();
     if (mode) parts.push(mode === 'move' ? 'wr-window--keyboard-moving' : 'wr-window--keyboard-resizing');

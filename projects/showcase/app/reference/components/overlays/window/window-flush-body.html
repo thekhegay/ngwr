@@ -1,0 +1,9 @@
+<ul class="log" tabindex="0" aria-label="Deploy log">
+  @for (line of lines; track line) {
+    <li>{{ line }}</li>
+  }
+</ul>
+<footer class="bar">
+  <span>{{ lines.length }} lines</span>
+  <wr-btn size="sm" (click)="ref.close()">Close</wr-btn>
+</footer>

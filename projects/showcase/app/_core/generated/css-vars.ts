@@ -2931,7 +2931,7 @@ export const CSS_VARS = {
       { name: "--wr-window-action-size", default: "1.5rem", scope: ".wr-window", overrides: 4 },
       { name: "--wr-window-anim-duration", default: "0.18s", scope: ".wr-window" },
       { name: "--wr-window-bg", default: "var(--wr-color-surface)", scope: ".wr-window" },
-      { name: "--wr-window-body-padding", default: "var(--wr-space-lg)", scope: ".wr-window__body" },
+      { name: "--wr-window-body-padding", default: "var(--wr-space-lg)", scope: ".wr-window__body", overrides: 1 },
       { name: "--wr-window-border", default: "var(--wr-border-base)", scope: ".wr-window" },
       { name: "--wr-window-chrome-action-active-bg", default: "color-mix(in srgb, var(--wr-color-on-surface) 4%, transparent)", scope: ".wr-window__chrome-action", overrides: 2 },
       { name: "--wr-window-chrome-action-active-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-window__chrome-action", overrides: 2 },

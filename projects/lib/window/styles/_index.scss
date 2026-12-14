@@ -633,6 +633,15 @@
     }
   }
 
+  // The content scrolls a part of itself, so the body neither pads nor scrolls.
+  &--flush &__body {
+    --wr-window-body-padding: 0;
+
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
   &--minimized &__body {
     display: none;
   }
