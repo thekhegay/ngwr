@@ -5,12 +5,13 @@
  * found in the LICENSE file at https://github.com/thekhegay/ngwr/blob/main/LICENSE
  */
 
-import { type FocusTrap, FocusMonitor, FocusTrapFactory } from '@angular/cdk/a11y';
+import { type FocusTrap, FocusMonitor, FocusTrapFactory, LiveAnnouncer } from '@angular/cdk/a11y';
 import { Directionality } from '@angular/cdk/bidi';
 import { coerceBooleanProperty } from '@angular/cdk/coercion';
 import { type OverlayRef, ScrollStrategyOptions } from '@angular/cdk/overlay';
 import { ComponentPortal } from '@angular/cdk/portal';
 import {
+  type ComponentRef,
   DestroyRef,
   Directive,
   ElementRef,
@@ -21,10 +22,11 @@ import {
   input,
   output,
   signal,
+  untracked,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
-import { useI18nText } from 'ngwr/i18n';
+import { useI18nText, wrReadI18nText } from 'ngwr/i18n';
 import {
   WR_OVERLAY,
   WrOutsideClick,
@@ -44,7 +46,7 @@ import {
 } from 'ngwr/utils';
 
 import { WrPopconfirmPanel } from './popconfirm-panel';
-import { type WrPopconfirmPosition, wrPopconfirmPositions } from './types';
+import { type WrPopconfirmAction, type WrPopconfirmPosition, wrPopconfirmPositions } from './types';
 
 /**
  * How close, in px, `withPush` may park the panel to the viewport edge — the
@@ -163,7 +165,39 @@ export class WrPopconfirm {
    */
   readonly disabled = input(false, { alias: 'wrPopconfirmDisabled', transform: coerceBooleanProperty });
 
-  /** Fires when the user clicks confirm. */
+  /**
+   * The work Confirm starts, for a panel that waits for the answer. While it
+   * runs, Confirm shows its loading state and Cancel, Escape, an outside click,
+   * Tab and the trigger do nothing. When it succeeds, `confirmed` fires and the
+   * panel closes; when it fails, the panel stays open for another try.
+   *
+   * Takes a `wrAction()`, which succeeds when its `status()` ends as
+   * `'success'` and keeps the failure in its `error()`, or a function that
+   * returns a promise, which fails by rejecting. The rejection is caught and
+   * dropped, so a function that has an error to show catches it and throws
+   * again. Pass the `wrAction()` itself, never `() => action.run()`: `run()`
+   * never rejects.
+   *
+   * Your own `close()`, `wrPopconfirmDisabled` and the trigger leaving the page
+   * still close a waiting panel, and the late answer then fires nothing.
+   * `null` keeps the plain behaviour: `confirmed` fires and the panel closes at once.
+   *
+   * @example
+   * ```ts
+   * readonly remove = wrAction(() => this.api.remove(this.id()));
+   * ```
+   * ```html
+   * <wr-btn wrPopconfirm="Delete this file?" [confirmAction]="remove" (confirmed)="back()">Delete</wr-btn>
+   * ```
+   *
+   * @default null
+   */
+  readonly confirmAction = input<WrPopconfirmAction | null>(null);
+
+  /**
+   * Fires when the user clicks confirm. With `confirmAction`, fires once the
+   * action has succeeded.
+   */
   readonly confirmed = output<void>();
 
   /** Fires when the user clicks cancel or dismisses the overlay. */
@@ -172,6 +206,7 @@ export class WrPopconfirm {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly focusMonitor = inject(FocusMonitor);
   private readonly focusTraps = inject(FocusTrapFactory);
+  private readonly announcer = inject(LiveAnnouncer);
   private readonly overlay = inject(WR_OVERLAY);
   private readonly dir = inject(Directionality, { optional: true });
   private readonly outsideClick = inject(WrOutsideClick);
@@ -187,6 +222,15 @@ export class WrPopconfirm {
 
   private overlayRef: OverlayRef | null = null;
   private finder: FocusTrap | null = null;
+  private panelRef: ComponentRef<WrPopconfirmPanel> | null = null;
+
+  private readonly busyLabel = wrReadI18nText('spinner.label', 'Loading');
+
+  /** Whether `confirmAction` is running, which holds every dismissal. */
+  private pending = false;
+
+  /** Bumped when the panel goes, so an answer that lands after it is dropped. */
+  private flight = 0;
 
   private readonly uid = ++popconfirmUid;
 
@@ -207,6 +251,7 @@ export class WrPopconfirm {
   protected toggle(event: MouseEvent): void {
     if (this.disabled()) return;
     event.stopPropagation();
+    if (this.pending) return;
     if (this.overlayRef) {
       this.close();
     } else {
@@ -267,6 +312,7 @@ export class WrPopconfirm {
 
     const portal = new ComponentPortal(WrPopconfirmPanel, this.vcr);
     const ref = this.overlayRef.attach(portal);
+    this.panelRef = ref;
     ref.setInput('message', this.message());
     ref.setInput('messageId', this.messageId);
     ref.setInput('confirmText', this.resolvedConfirm());
@@ -292,10 +338,7 @@ export class WrPopconfirm {
     pane.addEventListener('focusout', this.onPaneFocusOut);
     this.openState.set(true);
 
-    ref.instance.confirmed.subscribe(() => {
-      this.confirmed.emit();
-      this.close();
-    });
+    ref.instance.confirmed.subscribe(() => this.confirm());
     ref.instance.cancelled.subscribe(() => this.dismiss());
 
     this.outsideClick
@@ -317,12 +360,46 @@ export class WrPopconfirm {
       });
   }
 
+  /** Close the panel without an answer. Closes a panel that waits for `confirmAction` too. */
   close(): void {
     this.dispose();
   }
 
+  private confirm(): void {
+    const action = untracked(this.confirmAction);
+    if (!action) {
+      this.confirmed.emit();
+      this.close();
+      return;
+    }
+    if (this.pending) return;
+    const mine = ++this.flight;
+    this.setPending(true);
+    // `aria-busy` on a focused button is not read out when it changes.
+    void this.announcer.announce(untracked(this.busyLabel), 'polite');
+    const run =
+      typeof action === 'function'
+        ? new Promise(resolve => resolve(action())).then(
+            () => true,
+            () => false
+          )
+        : action.run().then(() => untracked(action.status) === 'success');
+    void run.then(succeeded => {
+      if (mine !== this.flight) return;
+      this.setPending(false);
+      if (!succeeded) return;
+      this.confirmed.emit();
+      this.close();
+    });
+  }
+
+  private setPending(pending: boolean): void {
+    this.pending = pending;
+    this.panelRef?.setInput('pending', pending);
+  }
+
   private dismiss(): void {
-    if (!this.overlayRef) return;
+    if (!this.overlayRef || this.pending) return;
     this.cancelled.emit();
     this.dispose();
   }
@@ -343,6 +420,9 @@ export class WrPopconfirm {
     this.finder = null;
     this.overlayRef.dispose();
     this.overlayRef = null;
+    this.panelRef = null;
+    this.flight++;
+    this.pending = false;
     this.openState.set(false);
     if (returnFocus) wrRestoreFocus(this.host.nativeElement, this.focusMonitor);
     else wrNoteFocusReturn(this.host.nativeElement);
@@ -363,6 +443,11 @@ export class WrPopconfirm {
   private readonly onPaneKeydown = (event: KeyboardEvent): void => {
     const pane = this.overlayRef?.overlayElement;
     if (!pane || event.key !== 'Tab' || event.defaultPrevented) return;
+    // Held: leaving is a dismissal, and there is none. Confirm is the one stop left.
+    if (this.pending) {
+      event.preventDefault();
+      return;
+    }
     const stops = [...pane.querySelectorAll<HTMLElement>('.wr-popconfirm__action')];
     const active = document.activeElement;
     if (event.shiftKey) {

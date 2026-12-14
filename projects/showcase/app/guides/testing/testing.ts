@@ -2213,8 +2213,9 @@ export class MyWidgetHarness extends ComponentHarness {
 
   protected readonly popconfirmApi: readonly DocApiRow[] = [
     {
-      name: 'getTriggerText() / isOpen() / isDisabled()',
-      description: 'The trigger label and state. `isDisabled()` reads `wrPopconfirmDisabled`.',
+      name: 'getTriggerText() / isOpen() / isDisabled() / isPending()',
+      description:
+        'The trigger label and state. `isDisabled()` reads `wrPopconfirmDisabled`. `isPending()` is `true` while `confirmAction` runs.',
       type: 'Promise<string> | Promise<boolean>',
     },
     {
