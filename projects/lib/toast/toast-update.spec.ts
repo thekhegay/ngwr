@@ -130,6 +130,30 @@ describe('WrToast update, loading and promise', () => {
       expect(messages()).toEqual(['Saved']);
     });
 
+    it('does not count down under a hovered toast after an update, only once the pointer leaves', () => {
+      const ref = toast.show({ message: 'Saving' });
+      tick();
+      const [item] = items();
+      item.dispatchEvent(new MouseEvent('mouseenter'));
+      tick();
+
+      ref.update({ message: 'Saved', duration: 2000 });
+      tick();
+      vi.advanceTimersByTime(60_000);
+      tick();
+      expect(messages()).toEqual(['Saved']);
+
+      item.dispatchEvent(new MouseEvent('mouseleave'));
+      tick();
+      vi.advanceTimersByTime(1999);
+      tick();
+      expect(messages()).toEqual(['Saved']);
+
+      vi.advanceTimersByTime(1);
+      tick();
+      expect(items()).toHaveLength(0);
+    });
+
     it('reports the updated options on the ref', () => {
       const ref = toast.show({ message: 'Saving', title: 'Upload' });
 
