@@ -19,9 +19,12 @@ import {
 
 import { filter, map, startWith } from 'rxjs';
 
-import { WR_BOTTOM_NAV_ROUTING, type WrBottomNavRoutingAdapter } from 'ngwr/bottom-nav';
+import { WR_BOTTOM_NAV_ROUTING, type WrBottomNavLink, type WrBottomNavRoutingAdapter } from 'ngwr/bottom-nav';
 
-/** How `routerLinkActive` matches by default: a path PREFIX, so `/orders/42` keeps the Orders item current. */
+/**
+ * How `routerLinkActive` matches by default: a path PREFIX, so `/orders/42` keeps the Orders item current,
+ * and the item's query params a SUBSET of the URL's, so `?status=open` and `?status=closed` are two tabs.
+ */
 const MATCH: IsActiveMatchOptions = {
   paths: 'subset',
   queryParams: 'subset',
@@ -81,26 +84,31 @@ export class WrBottomNavRouting implements WrBottomNavRoutingAdapter {
     { initialValue: this.router.url }
   );
 
-  href(commands: readonly (string | number)[]): string {
+  href(commands: readonly (string | number)[], link?: WrBottomNavLink): string {
     this.url();
     // `prepareExternalUrl`, as `RouterLink` does: the href is what the browser
     // uses for "open in new tab", under a hash location or a base href too.
-    return this.locationStrategy.prepareExternalUrl(this.router.serializeUrl(this.tree(commands)));
+    return this.locationStrategy.prepareExternalUrl(this.router.serializeUrl(this.tree(commands, link)));
   }
 
-  isActive(commands: readonly (string | number)[], exact: boolean): boolean {
+  isActive(commands: readonly (string | number)[], exact: boolean, link?: WrBottomNavLink): boolean {
     const current = this.router.lastSuccessfulNavigation()?.finalUrl ?? this.router.parseUrl(this.url());
-    return containsTree(current, this.tree(commands), exact ? MATCH_EXACT : MATCH);
+    return containsTree(current, this.tree(commands, link), exact ? MATCH_EXACT : MATCH);
   }
 
-  navigate(commands: readonly (string | number)[], event: MouseEvent): void {
+  navigate(commands: readonly (string | number)[], event: MouseEvent, link?: WrBottomNavLink): void {
     // The guard `RouterLink` applies: a middle click or a modified one belongs to the browser.
     if (event.button !== 0 || event.ctrlKey || event.shiftKey || event.altKey || event.metaKey) return;
     event.preventDefault();
-    void this.router.navigateByUrl(this.tree(commands));
+    void this.router.navigateByUrl(this.tree(commands, link));
   }
 
-  private tree(commands: readonly (string | number)[]): UrlTree {
-    return this.router.createUrlTree([...commands], { relativeTo: this.route });
+  private tree(commands: readonly (string | number)[], link?: WrBottomNavLink): UrlTree {
+    return this.router.createUrlTree([...commands], {
+      relativeTo: this.route,
+      queryParams: link?.queryParams,
+      queryParamsHandling: link?.queryParamsHandling,
+      fragment: link?.fragment,
+    });
   }
 }

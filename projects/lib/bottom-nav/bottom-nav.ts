@@ -180,7 +180,7 @@ export class WrBottomNav {
 
   protected activate(node: BottomNavNode, event: MouseEvent, fromSheet: boolean): void {
     const url = node.item.url;
-    if (url && this.routing) this.routing.navigate(url, event);
+    if (url && this.routing) this.routing.navigate(url, event, node.item);
     if (fromSheet) this.moreOpen.set(false);
     this.itemClick.emit(node.item);
   }
@@ -206,8 +206,8 @@ export class WrBottomNav {
       icon: item.icon ?? null,
       count,
       countText: count === null ? null : (item.countLabel ?? String(count)),
-      href: url && this.routing ? this.routing.href(url) : (item.href ?? null),
-      current: item.current ?? (url && this.routing ? this.routing.isActive(url, item.exact ?? false) : false),
+      href: url && this.routing ? this.routing.href(url, item) : (item.href ?? null),
+      current: item.current ?? (url && this.routing ? this.routing.isActive(url, item.exact ?? false, item) : false),
     };
   }
 }

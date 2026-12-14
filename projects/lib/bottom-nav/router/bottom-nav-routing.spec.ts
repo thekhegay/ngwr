@@ -203,6 +203,75 @@ describe('WrBottomNavRouting', () => {
     expect(item('Orders').getAttribute('href')).toBe('#/orders');
   });
 
+  describe('query params and fragment', () => {
+    const FILTERS: readonly WrBottomNavItem[] = [
+      { title: 'Open', url: ['/orders'], queryParams: { status: 'open' } },
+      { title: 'Closed', url: ['/orders'], queryParams: { status: 'closed' }, fragment: 'list' },
+      { title: 'Profile', url: ['/profile'] },
+    ];
+
+    const withItems = async (url: string, list: readonly WrBottomNavItem[]): Promise<void> => {
+      await create(url);
+      fixture.componentInstance.items.set(list);
+      await settle();
+    };
+
+    it('writes the query and the fragment into the href', async () => {
+      await withItems('/', FILTERS);
+
+      expect(items().map(el => el.getAttribute('href'))).toEqual([
+        '/orders?status=open',
+        '/orders?status=closed#list',
+        '/profile',
+      ]);
+    });
+
+    it('marks only the item whose query params the URL carries', async () => {
+      await withItems('/orders?status=open', FILTERS);
+      expect(current()).toEqual(['Open']);
+
+      await router.navigateByUrl('/orders?status=closed&page=2');
+      await settle();
+      expect(current()).toEqual(['Closed']);
+
+      await router.navigateByUrl('/orders');
+      await settle();
+      expect(current()).toEqual([]);
+    });
+
+    it('keeps an item with no query params current whatever the query', async () => {
+      await withItems('/orders?status=open', [{ title: 'Orders', url: ['/orders'] }, ...FILTERS]);
+
+      expect(current()).toEqual(['Orders', 'Open']);
+    });
+
+    it('navigates with the query and the fragment on a click', async () => {
+      await withItems('/', FILTERS);
+
+      item('Closed').dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 }));
+      await settle();
+
+      expect(router.url).toBe('/orders?status=closed#list');
+      expect(current()).toEqual(['Closed']);
+    });
+
+    it('keeps or merges the current query as the handling says', async () => {
+      await withItems('/orders?page=2', [
+        { title: 'Kept', url: ['/profile'], queryParamsHandling: 'preserve' },
+        { title: 'Merged', url: ['/orders'], queryParams: { status: 'open' }, queryParamsHandling: 'merge' },
+      ]);
+
+      expect(items().map(el => el.getAttribute('href'))).toEqual(['/profile?page=2', '/orders?page=2&status=open']);
+      expect(current()).toEqual([]);
+
+      item('Merged').dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 }));
+      await settle();
+
+      expect(router.url).toBe('/orders?page=2&status=open');
+      expect(current()).toEqual(['Merged']);
+    });
+  });
+
   it('resolves relative commands against the route that declares the bar', async () => {
     TestBed.resetTestingModule();
     TestBed.configureTestingModule({
