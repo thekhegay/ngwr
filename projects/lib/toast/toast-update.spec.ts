@@ -385,6 +385,26 @@ describe('WrToast update, loading and promise', () => {
       expect(items()).toHaveLength(0);
     });
 
+    it('lets the latest call with a key own the toast', async () => {
+      let resolveFirst!: (v: number) => void;
+      const first = new Promise<number>(r => (resolveFirst = r));
+      const firstRun = toast.promise(first, { loading: 'One', success: 'First done', error: 'No' }, { key: 'save' });
+      let resolveSecond!: (v: number) => void;
+      const second = new Promise<number>(r => (resolveSecond = r));
+      const secondRun = toast.promise(second, { loading: 'Two', success: 'Second done', error: 'No' }, { key: 'save' });
+      tick();
+
+      resolveSecond(2);
+      await settle();
+      expect(messages()).toEqual(['Second done']);
+
+      resolveFirst(1);
+      await settle();
+      expect(messages()).toEqual(['Second done']);
+      await expect(firstRun).resolves.toBe(1);
+      await expect(secondRun).resolves.toBe(2);
+    });
+
     it('passes options to every state', async () => {
       void toast.promise(
         Promise.resolve(1),
