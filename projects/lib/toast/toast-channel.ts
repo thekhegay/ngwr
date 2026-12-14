@@ -23,6 +23,8 @@ export type WrToastEntry = WrToastOptions & {
   startedAt?: number;
   /** Milliseconds left when paused. */
   remaining: number;
+  /** The toast itself is hovered or focused: no countdown starts until `resume`. */
+  paused?: boolean;
   /** How many times the toast was updated. */
   readonly revision?: number;
 };
@@ -144,6 +146,7 @@ export class WrToastChannel {
       id,
       resolvedDuration,
       remaining: resolvedDuration,
+      paused: old.paused,
       revision: (old.revision ?? 0) + 1,
     };
     if (at < 0) {
@@ -165,12 +168,16 @@ export class WrToastChannel {
 
   pause(id: number): void {
     const entry = this.find(id);
-    if (entry) this.pauseTimer(entry);
+    if (!entry) return;
+    entry.paused = true;
+    this.pauseTimer(entry);
   }
 
   resume(id: number): void {
     const entry = this.find(id);
-    if (entry) this.startTimer(entry);
+    if (!entry) return;
+    entry.paused = false;
+    this.startTimer(entry);
   }
 
   setHeld(held: boolean): void {
@@ -203,6 +210,8 @@ export class WrToastChannel {
     this.live = false;
     this.held = false;
     this.release();
+    // Hover and focus went with the view; the next outlet starts without them.
+    for (const entry of this.toasts()) entry.paused = false;
     this.syncTimers();
   }
 
@@ -241,7 +250,7 @@ export class WrToastChannel {
   private startTimer(entry: WrToastEntry): void {
     // Never a second timer for one entry: a toast's own pause and the host's
     // hold both resume, and whichever comes second finds the clock running.
-    if (entry.remaining <= 0 || entry.timer || this.held || !this.live) return;
+    if (entry.remaining <= 0 || entry.timer || entry.paused || this.held || !this.live) return;
     entry.startedAt = Date.now();
     entry.timer = setTimeout(() => this.expire(entry.id), entry.remaining);
   }

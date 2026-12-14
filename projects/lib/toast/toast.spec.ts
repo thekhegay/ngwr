@@ -503,6 +503,28 @@ describe('WrToast', () => {
         expect(vi.getTimerCount()).toBe(before);
       });
 
+      it('copies through the fallback when navigator.clipboard is missing', async () => {
+        Object.defineProperty(navigator, 'clipboard', { value: undefined, configurable: true });
+        const execCommand = vi.fn().mockReturnValue(true);
+        Object.defineProperty(document, 'execCommand', { value: execCommand, configurable: true });
+        toast.show({ message: 'Hello', showCopy: true, duration: 0 });
+        tick();
+        await copy();
+
+        expect(execCommand).toHaveBeenCalledWith('copy');
+        expect(actions(items()[0])[0].getAttribute('aria-label')).toBe('Copied');
+      });
+
+      it('shows no check when the copy is refused', async () => {
+        Object.defineProperty(navigator, 'clipboard', { value: undefined, configurable: true });
+        Object.defineProperty(document, 'execCommand', { value: vi.fn().mockReturnValue(false), configurable: true });
+        toast.show({ message: 'Hello', showCopy: true, duration: 0 });
+        tick();
+        await copy();
+
+        expect(actions(items()[0])[0].getAttribute('aria-label')).toBe('Copy');
+      });
+
       it('copies the title when the toast has nothing else', async () => {
         // It used to copy the empty message and still flip to "Copied".
         toast.show({ title: 'Saved', message: '', showCopy: true });

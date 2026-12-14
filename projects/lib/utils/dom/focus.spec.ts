@@ -5,7 +5,8 @@
  * found in the LICENSE file at https://github.com/thekhegay/ngwr/blob/main/LICENSE
  */
 
-import { Injector, PLATFORM_ID } from '@angular/core';
+import { EnvironmentInjector, Injector, PLATFORM_ID, createEnvironmentInjector } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -220,6 +221,16 @@ describe('wrFocusFirstInvalid', () => {
     document.body.innerHTML = '';
     scrolled.length = 0;
     vi.unstubAllGlobals();
+  });
+
+  it('resolves to false when the injector is destroyed before the render', async () => {
+    const root = render('<input id="bad" aria-invalid="true" />');
+    const injector = createEnvironmentInjector([], TestBed.inject(EnvironmentInjector));
+
+    const pending = wrFocusFirstInvalid(root, { injector });
+    injector.destroy();
+
+    expect(await pending).toBe(false);
   });
 
   it('focuses the first control marked invalid and resolves to true', async () => {

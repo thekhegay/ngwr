@@ -33,6 +33,27 @@ class Host {
   readonly sizeRequests: number[] = [];
 }
 
+@Component({
+  imports: [WrPagination],
+  template: `
+    <wr-pagination
+      [controlled]="controlled()"
+      [total]="total()"
+      [page]="page()"
+      [pageSize]="10"
+      (pageChange)="pageChanges.push($event)"
+      (pageRequest)="pageRequests.push($event)"
+    />
+  `,
+})
+class ShrinkHost {
+  readonly controlled = signal(true);
+  readonly total = signal(100);
+  readonly page = signal(5);
+  readonly pageChanges: number[] = [];
+  readonly pageRequests: number[] = [];
+}
+
 /**
  * A controlled pager asks and never writes. A server-paged list binds `page`
  * one way, so a click has to come out as `pageRequest` and leave the strip on
@@ -150,5 +171,64 @@ describe('WrPagination controlled', () => {
     expect(host().sizeChanges).toEqual([20]);
     expect(host().pageRequests).toEqual([]);
     expect(host().sizeRequests).toEqual([]);
+  });
+});
+
+describe('WrPagination controlled clamp', () => {
+  const mount = (): ReturnType<typeof TestBed.createComponent<ShrinkHost>> => {
+    TestBed.resetTestingModule();
+    const f = TestBed.createComponent(ShrinkHost);
+    f.detectChanges();
+    return f;
+  };
+
+  it('asks for the nearest valid page when the total shrinks and keeps the page', () => {
+    const f = mount();
+    const host = f.componentInstance;
+    host.total.set(20);
+    f.detectChanges();
+
+    expect(host.pageRequests).toEqual([2]);
+    expect(host.pageChanges).toEqual([]);
+    expect(host.page()).toBe(5);
+  });
+
+  it('asks again only when something changes, never in a loop', () => {
+    const f = mount();
+    const host = f.componentInstance;
+    host.total.set(20);
+    f.detectChanges();
+    f.detectChanges();
+    f.detectChanges();
+
+    expect(host.pageRequests).toEqual([2]);
+
+    host.page.set(2);
+    f.detectChanges();
+    expect(host.pageRequests).toEqual([2]);
+  });
+
+  it('repairs the page itself once it is no longer controlled', () => {
+    const f = mount();
+    const host = f.componentInstance;
+    host.total.set(20);
+    f.detectChanges();
+    host.controlled.set(false);
+    f.detectChanges();
+
+    expect(host.pageRequests).toEqual([2]);
+    expect(host.pageChanges).toEqual([2]);
+    const current = (f.nativeElement as HTMLElement).querySelector('[aria-current="page"]');
+    expect(current?.textContent?.trim()).toBe('2');
+  });
+
+  it('asks for nothing while the total is 0 and the page is valid', () => {
+    const f = mount();
+    const host = f.componentInstance;
+    host.page.set(1);
+    host.total.set(0);
+    f.detectChanges();
+
+    expect(host.pageRequests).toEqual([]);
   });
 });

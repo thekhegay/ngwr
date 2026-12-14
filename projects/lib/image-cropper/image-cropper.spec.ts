@@ -1510,6 +1510,28 @@ describe('WrImageCropper', () => {
       expect(host().blobs).toEqual([pending[1].blob]);
     });
 
+    it('does not emit a crop that finishes encoding after the cropper is destroyed', async () => {
+      const pending: { blob: Blob; done: BlobCallback }[] = [];
+      vi.spyOn(HTMLCanvasElement.prototype, 'toBlob').mockImplementation(function (
+        this: HTMLCanvasElement,
+        done: BlobCallback
+      ) {
+        pending.push({ blob: new Blob([String(this.width)]), done });
+      });
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+      load({ display: 400, natural: 800 });
+      const run = cropper().refresh();
+      const blobs = host().blobs;
+
+      fixture.destroy();
+      pending[0].done(pending[0].blob);
+      await run;
+
+      expect(blobs).toEqual([]);
+      // An emit on a destroyed output is refused and reported by the catch below it.
+      expect(warn).not.toHaveBeenCalled();
+    });
+
     it('measures the upright stage from the sizer too, where there is a layout to ask', () => {
       load({ display: 400, natural: 800 });
 

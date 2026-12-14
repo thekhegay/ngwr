@@ -613,6 +613,7 @@ export class WrImageCropper {
     });
 
     this.destroyRef.onDestroy(() => {
+      this.emitRun++;
       if (this.emitTimer !== null) clearTimeout(this.emitTimer);
       if (this.previousObjectUrl) URL.revokeObjectURL(this.previousObjectUrl);
       this.resizeObserver?.disconnect();

@@ -130,6 +130,30 @@ describe('WrToast update, loading and promise', () => {
       expect(messages()).toEqual(['Saved']);
     });
 
+    it('does not count down under a hovered toast after an update, only once the pointer leaves', () => {
+      const ref = toast.show({ message: 'Saving' });
+      tick();
+      const [item] = items();
+      item.dispatchEvent(new MouseEvent('mouseenter'));
+      tick();
+
+      ref.update({ message: 'Saved', duration: 2000 });
+      tick();
+      vi.advanceTimersByTime(60_000);
+      tick();
+      expect(messages()).toEqual(['Saved']);
+
+      item.dispatchEvent(new MouseEvent('mouseleave'));
+      tick();
+      vi.advanceTimersByTime(1999);
+      tick();
+      expect(messages()).toEqual(['Saved']);
+
+      vi.advanceTimersByTime(1);
+      tick();
+      expect(items()).toHaveLength(0);
+    });
+
     it('reports the updated options on the ref', () => {
       const ref = toast.show({ message: 'Saving', title: 'Upload' });
 
@@ -359,6 +383,42 @@ describe('WrToast update, loading and promise', () => {
       await settle();
 
       expect(items()).toHaveLength(0);
+    });
+
+    it.each(['success', 'error'] as const)('keeps the call that a %s function starts under the same key', async end => {
+      const next = (): string => {
+        void toast.promise(
+          new Promise(() => undefined),
+          { loading: 'Next', success: 'Yes', error: 'No' },
+          { key: 'save' }
+        );
+        return 'Old outcome';
+      };
+      const first = end === 'success' ? Promise.resolve() : Promise.reject(new Error('refused'));
+      toast.promise(first, { loading: 'First', success: next, error: next }, { key: 'save' }).catch(() => undefined);
+      await settle();
+
+      expect(messages()).toEqual(['Next']);
+    });
+
+    it('lets the latest call with a key own the toast', async () => {
+      let resolveFirst!: (v: number) => void;
+      const first = new Promise<number>(r => (resolveFirst = r));
+      const firstRun = toast.promise(first, { loading: 'One', success: 'First done', error: 'No' }, { key: 'save' });
+      let resolveSecond!: (v: number) => void;
+      const second = new Promise<number>(r => (resolveSecond = r));
+      const secondRun = toast.promise(second, { loading: 'Two', success: 'Second done', error: 'No' }, { key: 'save' });
+      tick();
+
+      resolveSecond(2);
+      await settle();
+      expect(messages()).toEqual(['Second done']);
+
+      resolveFirst(1);
+      await settle();
+      expect(messages()).toEqual(['Second done']);
+      await expect(firstRun).resolves.toBe(1);
+      await expect(secondRun).resolves.toBe(2);
     });
 
     it('passes options to every state', async () => {

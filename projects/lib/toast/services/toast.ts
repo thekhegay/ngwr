@@ -178,7 +178,9 @@ export class WrToast {
    * `danger` when it rejects, in place. Returns the promise it was given, so
    * the caller still awaits the value and handles the rejection. A toast
    * dismissed while pending shows no outcome. A `success` or `error` function
-   * that throws dismisses the toast, and the error goes to `ErrorHandler`.
+   * that throws dismisses the toast, and the error goes to `ErrorHandler`. With
+   * a `key` shared by overlapping calls, the latest call owns the toast: an
+   * older call's outcome changes nothing.
    */
   promise<T>(
     promise: Promise<T>,
@@ -187,18 +189,32 @@ export class WrToast {
   ): Promise<T> {
     const ref = this.loading(messages.loading, options);
     const { success, error } = messages;
+    const turn = Symbol();
+    this.promiseTurns.set(ref, turn);
+    const owns = (): boolean => this.promiseTurns.get(ref) === turn;
     promise
       .then(
-        value => ref.update({ type: 'success', message: typeof success === 'function' ? success(value) : success }),
-        (reason: unknown) =>
-          ref.update({ type: 'danger', message: typeof error === 'function' ? error(reason) : error })
+        value => {
+          if (!owns()) return;
+          const message = typeof success === 'function' ? success(value) : success;
+          // Asked again: the function may have started the next call under this key.
+          if (owns()) ref.update({ type: 'success', message });
+        },
+        (reason: unknown) => {
+          if (!owns()) return;
+          const message = typeof error === 'function' ? error(reason) : error;
+          if (owns()) ref.update({ type: 'danger', message });
+        }
       )
       .catch((thrown: unknown) => {
-        ref.dismiss();
+        if (owns()) ref.dismiss();
         this.errorHandler.handleError(thrown);
       });
     return promise;
   }
+
+  /** The latest `promise()` call per handle. */
+  private readonly promiseTurns = new WeakMap<WrToastRef, symbol>();
 
   /** The handle of the toast already in the stack under the `key` of these options. */
   private keyed(options: WrToastOptions): WrToastRef | undefined {

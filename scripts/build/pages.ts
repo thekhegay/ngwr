@@ -6,8 +6,7 @@
  */
 
 /**
- * Turns a built showcase into the tree Cloudflare Pages serves the way the
- * origin server does.
+ * Turns a built showcase into the tree Cloudflare Pages serves.
  *
  * Every prerendered route is `route/index.html`, and its canonical URL has no
  * trailing slash. Pages answers `/route` with a 308 to `/route/` when only
@@ -15,8 +14,12 @@
  * `dir/index.html` becomes `dir.html`. The root `index.html` stays, and so does
  * the root page of a top-level archive directory (`v15`, `v15.1`, `v15-rc`).
  *
- * An unknown path falls back to the root `index.html` with a 200 only while the
- * deployment has no top-level `404.html`, so one is refused.
+ * A path with no file gets the top-level `404.html`, a copy of the root
+ * `index.html`: the app draws its not-found page, and the status is a 404. Pages
+ * never caches that answer. Without the file it would answer with the home page
+ * and a 200, and the immutable rule of a missing `/chunk-*` would keep that page
+ * in the browser for a year. The routes the app renders in the browser only have
+ * no file either, so `_redirects` sends them to the root page with a 200.
  *
  * Production also carries the archived majors, each a whole site in its own
  * `vNN/`. An unknown path under one must get that archive's app, not the
@@ -25,9 +28,8 @@
  * would come back as its home page. The archive gets a `404.html` copy of its
  * `index.html` instead, which Pages serves for a path with no file, with a 404.
  *
- * The source is copied and never changed: the same build is also deployed as
- * it is. This file imports only Node built-ins, so the deploy job runs it with
- * plain `node` and installs nothing.
+ * The source is copied and never changed. This file imports only Node
+ * built-ins, so the deploy job runs it with plain `node` and installs nothing.
  *
  * Usage:
  *   pnpm tsx scripts/build/pages.ts --site=next <source> <target>
@@ -52,6 +54,35 @@ const IMMUTABLE = 'Cache-Control: public, max-age=31536000, immutable';
 /** Majors whose archives were withdrawn: the path and everything under it go to the home page. */
 const WITHDRAWN = [7, 8, 9, 10, 11, 12, 13, 14].map(major => `v${major}`);
 const HOME = 'https://ngwr.dev/';
+
+/**
+ * The `RenderMode.Client` routes of `projects/showcase/app/app.routes.server.ts`,
+ * in its own syntax. `app.routes.server.spec.ts` holds the two lists together.
+ */
+const CLIENT_ROUTES = [
+  'getting-started/**',
+  'tokens/**',
+  'translate/**',
+  'typography/**',
+  'components/**',
+  'directives/**',
+  'pipes/**',
+  'services/**',
+  'utils/**',
+  'validators/**',
+  'interfaces/**',
+  'types/**',
+  'start/**',
+  'docs/components/**',
+  'docs/getting-started/**',
+  'docs/core/**',
+  'icons/tabler',
+  'icons/phosphor',
+  'icons/heroicons',
+  'icons/iconoir',
+  'icons/radix',
+  'icons/bootstrap',
+];
 
 class PagesError extends Error {}
 
@@ -91,12 +122,27 @@ function archiveFallbacks(root: string): string[] {
 
 /** The `_redirects` rules of a site: the exact paths first, as Pages asks. */
 function redirects(site: Site, root: string): string[] {
-  if (site !== 'prod') return [];
-
-  for (const name of WITHDRAWN) {
+  const withdrawn = site === 'prod' ? WITHDRAWN : [];
+  for (const name of withdrawn) {
     if (existsSync(join(root, name))) fail(`${name} exists, and /${name} is redirected to ${HOME}`);
   }
-  return [...WITHDRAWN.map(name => `/${name} ${HOME} 301`), ...WITHDRAWN.map(name => `/${name}/* ${HOME} 301`)];
+
+  // A rule wins over a file, so a route with a page of its own must not be here.
+  const trees = CLIENT_ROUTES.filter(route => route.endsWith('/**')).map(route => route.slice(0, -3));
+  const leaves = CLIENT_ROUTES.filter(route => !route.endsWith('/**'));
+  const paths = CLIENT_ROUTES.map(route => route.replace(/\/\*\*$/, ''));
+  for (const path of paths) {
+    if (existsSync(join(root, path))) fail(`${path} has files, and CLIENT_ROUTES sends it to the root page`);
+  }
+
+  return [
+    ...withdrawn.map(name => `/${name} ${HOME} 301`),
+    ...paths.map(path => `/${path} / 200`),
+    // Pages drops the slash of a path with a file by itself; a rule is exact.
+    ...leaves.map(path => `/${path}/ /${path} 308`),
+    ...withdrawn.map(name => `/${name}/* ${HOME} 301`),
+    ...trees.map(path => `/${path}/* / 200`),
+  ];
 }
 
 /** The `_headers` rules of a site, a blank line between them. */
@@ -152,13 +198,14 @@ function main(): void {
     stdout.write(`✓ Gave ${archives.length} archive(s) a 404.html: ${archives.join(', ') || 'none'}\n`);
   }
 
+  copyFileSync(join(target, 'index.html'), join(target, '404.html'));
+  stdout.write('✓ Copied index.html to 404.html\n');
+
   writeFileSync(join(target, '_headers'), `${rules.join('\n\n')}\n`);
   stdout.write(`✓ Wrote ${rules.length} rule(s) to _headers\n`);
 
-  if (moves.length > 0) {
-    writeFileSync(join(target, '_redirects'), `${moves.join('\n')}\n`);
-    stdout.write(`✓ Wrote ${moves.length} rule(s) to _redirects\n`);
-  }
+  writeFileSync(join(target, '_redirects'), `${moves.join('\n')}\n`);
+  stdout.write(`✓ Wrote ${moves.length} rule(s) to _redirects\n`);
 }
 
 try {
