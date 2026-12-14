@@ -7,4 +7,4 @@
 
 export { WrBottomNav, WrBottomNavMore } from './bottom-nav';
 export { WR_BOTTOM_NAV_ROUTING } from './tokens';
-export type { WrBottomNavItem, WrBottomNavRoutingAdapter } from './types';
+export type { WrBottomNavItem, WrBottomNavLink, WrBottomNavRoutingAdapter } from './types';
