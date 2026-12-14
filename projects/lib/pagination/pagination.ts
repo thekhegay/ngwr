@@ -388,7 +388,7 @@ export class WrPagination {
       const floored = Number.isFinite(page) ? Math.max(1, Math.floor(page)) : 1;
       const clamped = this.total() <= 0 ? floored : Math.min(floored, this.totalPages());
       if (clamped === page) return;
-      if (untracked(this.controlled)) untracked(() => this.pageRequest.emit(clamped));
+      if (this.controlled()) untracked(() => this.pageRequest.emit(clamped));
       else this.page.set(clamped);
     });
   }

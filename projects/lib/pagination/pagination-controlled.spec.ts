@@ -37,7 +37,7 @@ class Host {
   imports: [WrPagination],
   template: `
     <wr-pagination
-      controlled
+      [controlled]="controlled()"
       [total]="total()"
       [page]="page()"
       [pageSize]="10"
@@ -47,6 +47,7 @@ class Host {
   `,
 })
 class ShrinkHost {
+  readonly controlled = signal(true);
   readonly total = signal(100);
   readonly page = signal(5);
   readonly pageChanges: number[] = [];
@@ -205,6 +206,20 @@ describe('WrPagination controlled clamp', () => {
     host.page.set(2);
     f.detectChanges();
     expect(host.pageRequests).toEqual([2]);
+  });
+
+  it('repairs the page itself once it is no longer controlled', () => {
+    const f = mount();
+    const host = f.componentInstance;
+    host.total.set(20);
+    f.detectChanges();
+    host.controlled.set(false);
+    f.detectChanges();
+
+    expect(host.pageRequests).toEqual([2]);
+    expect(host.pageChanges).toEqual([2]);
+    const current = (f.nativeElement as HTMLElement).querySelector('[aria-current="page"]');
+    expect(current?.textContent?.trim()).toBe('2');
   });
 
   it('asks for nothing while the total is 0 and the page is valid', () => {
