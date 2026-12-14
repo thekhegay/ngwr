@@ -6,7 +6,7 @@
  */
 
 import type { FocusMonitor } from '@angular/cdk/a11y';
-import { type Injector, PLATFORM_ID, afterNextRender } from '@angular/core';
+import { DestroyRef, type Injector, PLATFORM_ID, afterNextRender } from '@angular/core';
 
 let lastRestored: WeakRef<HTMLElement> | null = null;
 
@@ -243,5 +243,15 @@ export function wrFocusFirstInvalid(root: HTMLElement, options: WrFocusFirstInva
   };
 
   if (!injector) return Promise.resolve(run());
-  return new Promise(resolve => afterNextRender(() => resolve(run()), { injector }));
+  return new Promise(resolve => {
+    // A destroyed injector drops the render hook, which would leave the promise pending.
+    const unregister = injector.get(DestroyRef).onDestroy(() => resolve(false));
+    afterNextRender(
+      () => {
+        unregister();
+        resolve(run());
+      },
+      { injector }
+    );
+  });
 }
