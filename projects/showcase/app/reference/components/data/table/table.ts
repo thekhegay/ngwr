@@ -744,6 +744,7 @@ protected readonly columns: WrTableColumns = {
   [(pageSize)]="pageSize"
   [pageSizeOptions]="[5, 10, 20]"
   [(page)]="page"
+  paginationLabel="Users pages"
 />`,
     sortState: `protected readonly sort = signal<readonly WrTableSortState[]>([]);
 
