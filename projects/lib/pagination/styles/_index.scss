@@ -123,6 +123,14 @@
   // physically left, though, so it ends up aiming at the pages it moves AWAY
   // from. Turn the glyphs around with the strip, the same way the carousel's
   // arrows do — "previous" is the inline start in both directions.
+  // The end of the range: `aria-disabled` keeps the focus the button holds, so
+  // the look and the pointer silence of `.wr-btn[disabled]` are repeated here.
+  &__nav-btn[aria-disabled='true'] {
+    cursor: default;
+    pointer-events: none;
+    opacity: var(--wr-disabled-opacity);
+  }
+
   &__nav-btn {
     [dir='rtl'] & svg {
       transform: scaleX(-1);

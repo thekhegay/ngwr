@@ -131,6 +131,26 @@ describe('WrPagination', () => {
     expect([isOff(labelled('prev')!), isOff(labelled('next')!)]).toEqual([false, true]);
   });
 
+  it('keeps focus on the arrow that reaches the last page, and a press there does nothing', () => {
+    document.body.append(root());
+    fixture.componentInstance.page.set(9);
+    fixture.detectChanges();
+    const next = labelled('next')!;
+    next.focus();
+
+    next.click();
+    fixture.detectChanges();
+    expect(page()).toBe(10);
+    expect(isOff(next)).toBe(true);
+    expect(next.hasAttribute('disabled')).toBe(false);
+    expect(next.getAttribute('tabindex')).toBe('0');
+    expect(document.activeElement).toBe(next);
+
+    next.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+    fixture.detectChanges();
+    expect(page()).toBe(10);
+  });
+
   it('keeps every control reachable by keyboard', () => {
     // Built on the `<wr-btn>` element, which has no button semantics of its
     // own. Measured in Chromium before the fix: this whole subtree held zero

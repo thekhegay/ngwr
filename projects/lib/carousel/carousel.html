@@ -38,11 +38,13 @@
 </div>
 
 @if (showArrows() && count() > 1) {
+  <!-- `aria-disabled`, not `disabled`: a disabled button drops the focus it holds to <body>
+       when the end is reached. `goTo` clamps at the ends, so a press there moves nothing. -->
   <button
     type="button"
     class="wr-carousel__nav wr-carousel__nav--prev"
     [attr.aria-label]="resolvedPrevLabel()"
-    [disabled]="atStart()"
+    [attr.aria-disabled]="atStart() ? 'true' : null"
     (click)="prev()"
   >
     <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
@@ -53,7 +55,7 @@
     type="button"
     class="wr-carousel__nav wr-carousel__nav--next"
     [attr.aria-label]="resolvedNextLabel()"
-    [disabled]="atEnd()"
+    [attr.aria-disabled]="atEnd() ? 'true' : null"
     (click)="next()"
   >
     <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">

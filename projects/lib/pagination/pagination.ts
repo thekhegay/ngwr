@@ -8,6 +8,7 @@
 import { coerceBooleanProperty } from '@angular/cdk/coercion';
 import {
   Component,
+  ElementRef,
   LOCALE_ID,
   ViewEncapsulation,
   computed,
@@ -16,6 +17,7 @@ import {
   input,
   model,
   output,
+  afterRenderEffect,
   untracked,
 } from '@angular/core';
 
@@ -261,6 +263,7 @@ export class WrPagination {
   private readonly compactText = useI18nFormatter('pagination.compact', '{{current}} / {{total}}');
 
   private readonly locale = inject(LOCALE_ID);
+  private readonly hostEl = inject<ElementRef<HTMLElement>>(ElementRef);
 
   /**
    * Grouped per `LOCALE_ID`. Only the range and the compact pager go through
@@ -382,6 +385,21 @@ export class WrPagination {
     // enabled and steps back INTO range via `prevPage`. That is a change from
     // the "enabled and inert" behaviour described above, which this component
     // used to accept at both ends.
+    // The arrow at an end of the range is `aria-disabled`, never `disabled`: a
+    // disabled button that holds focus drops it to `<body>`. A host binding on
+    // `wr-btn` owns that attribute, so it is written here, after render, and only
+    // for the end state; `goTo` refuses the move.
+    afterRenderEffect(() => {
+      const ends = [this.page() <= 1, this.page() >= this.totalPages()];
+      const off = this.disabled();
+      if (this.hidden()) return;
+      const arrows = this.hostEl.nativeElement.querySelectorAll('.wr-pagination__nav-btn');
+      arrows.forEach((arrow, i) => {
+        if (ends[i] || off) arrow.setAttribute('aria-disabled', 'true');
+        else arrow.removeAttribute('aria-disabled');
+      });
+    });
+
     effect(() => {
       const page = this.page();
       // NaN and a fraction from the host are repaired here: `Math.min` and `Math.max` keep NaN.
