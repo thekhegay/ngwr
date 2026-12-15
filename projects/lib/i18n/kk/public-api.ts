@@ -335,6 +335,9 @@ export const wrKk: WrI18nCatalog = {
   bulletChart: {
     label: 'Бұллет диаграммасы',
     target: 'Мақсат',
+    value: 'Мәні',
+    range: '{{index}}-аралық',
+    rangeValue: '{{from}} – {{to}}',
     summary: '{{label}}: {{value}}, мақсат {{target}}',
     summaryNoTarget: '{{label}}: {{value}}',
     summaryNoValue: '{{label}}: мәні жоқ, мақсат {{target}}',

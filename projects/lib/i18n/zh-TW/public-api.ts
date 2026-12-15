@@ -330,6 +330,9 @@ export const wrZhTw: WrI18nCatalog = {
   bulletChart: {
     label: '子彈圖',
     target: '目標',
+    value: '值',
+    range: '範圍 {{index}}',
+    rangeValue: '{{from}} – {{to}}',
     summary: '{{label}}: {{value}}，目標 {{target}}',
     summaryNoTarget: '{{label}}: {{value}}',
     summaryNoValue: '{{label}}: 無值，目標 {{target}}',

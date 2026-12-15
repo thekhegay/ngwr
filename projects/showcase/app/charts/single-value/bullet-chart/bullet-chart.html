@@ -1,7 +1,7 @@
 <ngwr-doc-page
   title="Bullet Chart"
   since="15.1.0"
-  updated="16.5.0"
+  updated="17.4.0"
   description="One measure against its target, over qualitative bands: Stephen Few's bullet graph, a compact replacement for a gauge."
   [keywords]="['bullet-chart', 'bullet-graph', 'kpi', 'target', 'wr-bullet-chart']"
   [labels]="['Component']"
@@ -128,6 +128,23 @@
     </ngwr-doc-snippet>
   </ngwr-doc-section>
 
+  <ngwr-doc-section
+    title="Data table"
+    description="`dataTable` adds a table only screen readers reach: a row for the value, one for the target and one per band with its limits. Nothing changes on screen."
+  >
+    <ngwr-doc-snippet [code]="snippets.table">
+      <wr-bullet-chart
+        style="width: 100%"
+        label="Revenue"
+        subLabel="USD, thousands"
+        dataTable
+        [value]="270"
+        [target]="250"
+        [ranges]="[150, 225, 300]"
+      />
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
   <ngwr-doc-section title="Accessibility">
     <div class="ngwr-table">
       <table>
@@ -154,7 +171,10 @@
           </tr>
           <tr>
             <th scope="row">Bands</th>
-            <td>Not announced: they have no names. Say what they mean in <code>ariaLabel</code> where it matters.</td>
+            <td>
+              The name leaves them out: they have no names. Say what they mean in <code>ariaLabel</code>, or set
+              <code>dataTable</code> to list their limits.
+            </td>
           </tr>
           <tr>
             <th scope="row">Colour</th>

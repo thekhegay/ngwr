@@ -98,7 +98,7 @@ export const SINCE = {
 export const UPDATED = {
   "charts/bar-chart": "17.4.0",
   "charts/boxplot-chart": "17.4.0",
-  "charts/bullet-chart": "16.5.0",
+  "charts/bullet-chart": "17.4.0",
   "charts/calendar-heatmap": "16.5.0",
   "charts/candlestick-chart": "17.4.0",
   "charts/chart-legend": "16.5.0",

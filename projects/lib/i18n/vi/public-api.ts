@@ -340,6 +340,9 @@ export const wrVi: WrI18nCatalog = {
   bulletChart: {
     label: 'Biểu đồ bullet',
     target: 'Mục tiêu',
+    value: 'Giá trị',
+    range: 'Khoảng {{index}}',
+    rangeValue: '{{from}} – {{to}}',
     summary: '{{label}}: {{value}} trên mục tiêu {{target}}',
     summaryNoTarget: '{{label}}: {{value}}',
     summaryNoValue: '{{label}}: không có giá trị, mục tiêu {{target}}',

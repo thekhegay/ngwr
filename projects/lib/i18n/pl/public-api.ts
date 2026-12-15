@@ -346,6 +346,9 @@ export const wrPl: WrI18nCatalog = {
   bulletChart: {
     label: 'Wykres bullet',
     target: 'Cel',
+    value: 'Wartość',
+    range: 'Zakres {{index}}',
+    rangeValue: '{{from}} – {{to}}',
     summary: '{{label}}: {{value}} przy celu {{target}}',
     summaryNoTarget: '{{label}}: {{value}}',
     summaryNoValue: '{{label}}: brak wartości, cel {{target}}',

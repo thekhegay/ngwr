@@ -337,6 +337,9 @@ export const wrFr: WrI18nCatalog = {
   bulletChart: {
     label: 'Graphique à puces',
     target: 'Objectif',
+    value: 'Valeur',
+    range: 'Plage {{index}}',
+    rangeValue: '{{from}} – {{to}}',
     summary: '{{label}}: {{value}} pour un objectif de {{target}}',
     summaryNoTarget: '{{label}}: {{value}}',
     summaryNoValue: '{{label}}: aucune valeur, objectif {{target}}',

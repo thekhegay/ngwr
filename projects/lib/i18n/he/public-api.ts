@@ -341,6 +341,9 @@ export const wrHe: WrI18nCatalog = {
   bulletChart: {
     label: 'תרשים תבליט',
     target: 'יעד',
+    value: 'ערך',
+    range: 'טווח {{index}}',
+    rangeValue: '{{from}} – {{to}}',
     summary: '{{label}}: {{value}} מתוך יעד {{target}}',
     summaryNoTarget: '{{label}}: {{value}}',
     summaryNoValue: '{{label}}: אין ערך, יעד {{target}}',

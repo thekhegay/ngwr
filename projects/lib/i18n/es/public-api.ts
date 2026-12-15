@@ -331,6 +331,9 @@ export const wrEs: WrI18nCatalog = {
   bulletChart: {
     label: 'Gráfico de viñetas',
     target: 'Objetivo',
+    value: 'Valor',
+    range: 'Rango {{index}}',
+    rangeValue: '{{from}} – {{to}}',
     summary: '{{label}}: {{value}} de un objetivo de {{target}}',
     summaryNoTarget: '{{label}}: {{value}}',
     summaryNoValue: '{{label}}: sin valor, objetivo {{target}}',

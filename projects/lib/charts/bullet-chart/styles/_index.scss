@@ -3,7 +3,7 @@
 
 // Styles for the entry points this component's own markup renders, and the chart theme
 // the hooks below default to.
-@use '../../core/styles' as core-styles; // WrChartState
+@use '../../core/styles' as core-styles; // WrChartTable, WrChartState
 @include theme.loaded('charts/bullet-chart');
 
 .wr-bullet-chart {
