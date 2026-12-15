@@ -162,21 +162,29 @@ export class WrGauge {
   // and the dial vanishes — which a fat stroke reaches at 99 units. `wr-knob` floors it too.
   protected readonly radius = computed(() => Math.max(1, wrChartRound(50 - this.stroke() / 2 - 0.5, 2)));
 
+  /** The scale's ends in order: a `min` above `max` is read as the reversed pair. */
+  protected readonly bounds = computed(() => {
+    const min = this.min();
+    const max = this.max();
+    return min <= max ? { min, max } : { min: max, max: min };
+  });
+
   /**
    * The reading as it can actually be shown. Only `ratio` used to be clamped, so an
    * over-range value drew a full bar while `aria-valuenow` announced the raw number
    * against `aria-valuemax` — an invalid state for `role="meter"` — and the printed
    * text disagreed with the bar as well.
    */
-  protected readonly displayValue = computed(() => wrClamp(this.value(), this.min(), this.max()));
+  protected readonly displayValue = computed(() => wrClamp(this.value(), this.bounds().min, this.bounds().max));
 
   /** The reading as the centre prints it, without the suffix. */
   protected readonly displayText = computed(() => this.numbers.value(this.displayValue()));
 
   protected readonly ratio = computed(() => {
-    const range = this.max() - this.min();
+    const { min, max } = this.bounds();
+    const range = max - min;
     if (range <= 0) return 0;
-    return wrClamp((this.value() - this.min()) / range, 0, 1);
+    return wrClamp((this.value() - min) / range, 0, 1);
   });
 
   protected readonly trackPath = computed(() => {

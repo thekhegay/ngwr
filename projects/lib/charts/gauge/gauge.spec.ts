@@ -150,6 +150,18 @@ describe('WrGauge', () => {
     expect(bar().getAttribute('d')).toBe('M 5.5 50 A 44.5 44.5 0 0 1 50.00 5.50');
   });
 
+  it('reads a min above max as the reversed pair', () => {
+    fixture.componentInstance.min.set(20);
+    fixture.componentInstance.max.set(10);
+    fixture.componentInstance.value.set(15);
+    fixture.detectChanges();
+
+    expect(meter().getAttribute('aria-valuemin')).toBe('10');
+    expect(meter().getAttribute('aria-valuemax')).toBe('20');
+    expect(meter().getAttribute('aria-valuenow')).toBe('15');
+    expect(bar().getAttribute('d')).toBe('M 5.5 50 A 44.5 44.5 0 0 1 50.00 5.50');
+  });
+
   it('prints the suffix beside the reading, and hides the text on request', () => {
     fixture.componentInstance.suffix.set('%');
     fixture.detectChanges();
