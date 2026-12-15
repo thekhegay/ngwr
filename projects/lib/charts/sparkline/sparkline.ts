@@ -8,8 +8,15 @@
 import { coerceBooleanProperty, coerceNumberProperty } from '@angular/cdk/coercion';
 import { Component, ElementRef, LOCALE_ID, ViewEncapsulation, computed, inject, input, viewChild } from '@angular/core';
 
-import { WrChartTable, type WrChartTableData, useChartNumbers, wrChartNumberFormat } from 'ngwr/charts/core';
-import { wrReadI18nText } from 'ngwr/i18n';
+import {
+  WrChartState,
+  WrChartTable,
+  type WrChartTableData,
+  useChartNumbers,
+  useChartState,
+  wrChartNumberFormat,
+} from 'ngwr/charts/core';
+import { useI18nFormatter, wrReadI18nText } from 'ngwr/i18n';
 import { useChartTooltip, wrCoerceChartTooltip } from 'ngwr/popover';
 import { wrCheckStyles } from 'ngwr/utils';
 
@@ -31,6 +38,7 @@ import { wrCheckStyles } from 'ngwr/utils';
  * **What a screen reader gets.** Nothing by default: the drawing is `aria-hidden` until
  * `ariaLabel` names it, and then it is one `role="img"` with that name and no figure.
  * `dataTable` renders the values of a named sparkline as a table a reader can walk.
+ * While loading, failed or empty, the name of a named sparkline says so.
  *
  * @see https://ngwr.dev/charts/sparkline
  */
@@ -39,7 +47,7 @@ import { wrCheckStyles } from 'ngwr/utils';
   templateUrl: './sparkline.html',
   encapsulation: ViewEncapsulation.None,
   host: { class: 'wr-sparkline' },
-  imports: [WrChartTable],
+  imports: [WrChartState, WrChartTable],
 })
 export class WrSparkline {
   constructor() {
@@ -121,6 +129,31 @@ export class WrSparkline {
    */
   readonly dataTable = input(false, { transform: coerceBooleanProperty });
 
+  /**
+   * A request for the data is in flight: the line gives way to a spinner. A sparkline is
+   * too small for the message, so a named one says it in its name, "Revenue: Loading…",
+   * and an unnamed one stays hidden from a screen reader. @default false
+   */
+  readonly loading = input(false, { transform: coerceBooleanProperty });
+
+  /**
+   * The data failed to load: the line gives way to a dash in the error colour, and the
+   * name of a named sparkline says so. `loading` wins over it. @default false
+   */
+  readonly error = input(false, { transform: coerceBooleanProperty });
+
+  /**
+   * What the name of a named sparkline says with nothing to draw, where a muted dash
+   * stands for the line. Falls back to `chart.empty`, then `'No data'`.
+   */
+  readonly emptyLabel = input<string | null>(null);
+
+  /** What the name says while `loading`. Falls back to `chart.loading`, then `'Loading…'`. */
+  readonly loadingLabel = input<string | null>(null);
+
+  /** What the name says on `error`. Falls back to `chart.error`, then `'Could not load'`. */
+  readonly errorLabel = input<string | null>(null);
+
   /** The heading of the data table's one column. */
   private readonly valueName = wrReadI18nText('sparkline.value', 'Value');
 
@@ -148,14 +181,34 @@ export class WrSparkline {
    */
   private readonly values = computed(() => this.data().filter(v => Number.isFinite(v)));
 
+  /** What the sparkline shows in place of its line, or `null` while it draws it. */
+  protected readonly state = useChartState({
+    loading: this.loading,
+    error: this.error,
+    empty: computed(() => this.values().length === 0),
+    emptyLabel: this.emptyLabel,
+    loadingLabel: this.loadingLabel,
+    errorLabel: this.errorLabel,
+  });
+
+  private readonly stateName = useI18nFormatter('sparkline.state', '{{label}}: {{state}}');
+
+  /** The drawing's name: `ariaLabel`, with the state after it while there is one. `null` for an unnamed sparkline. */
+  protected readonly name = computed(() => {
+    const label = this.ariaLabel();
+    const shown = this.state();
+    return label && shown ? this.stateName({ label, state: shown.label }) : label;
+  });
+
   /**
    * The figures for `dataTable`, or `null` while there is no table to render: `dataTable`
-   * is off, or the sparkline has no name to caption it with. A row per point drawn, headed
-   * by its position, and its value as the one column.
+   * is off, the sparkline has no name to caption it with, or it is loading or failed. A row per
+   * point drawn, headed by its position, and its value as the one column.
    */
   protected readonly tableData = computed<WrChartTableData | null>(() => {
     const caption = this.ariaLabel();
-    if (!this.dataTable() || !caption) return null;
+    const shown = this.state();
+    if (!this.dataTable() || !caption || (shown && shown.kind !== 'empty')) return null;
     return {
       caption,
       columns: [this.valueName()],
@@ -170,10 +223,10 @@ export class WrSparkline {
     };
   });
 
-  /** Mapped `{ x, y }` points for the path. */
+  /** Mapped `{ x, y }` points for the path. None under a state, which draws no line and answers no pointer. */
   protected readonly points = computed(() => {
     const data = this.values();
-    if (data.length === 0) return [] as readonly { x: number; y: number }[];
+    if (data.length === 0 || this.state()) return [] as readonly { x: number; y: number }[];
     if (data.length === 1) return [{ x: this.vbW / 2, y: this.vbH / 2 }];
 
     let min = data[0];

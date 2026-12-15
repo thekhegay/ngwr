@@ -102,6 +102,16 @@ export class WrSparklineHarness extends ComponentHarness {
     return line ? line.getAttribute('stroke') : null;
   }
 
+  /**
+   * The message of the state the sparkline shows in place of its line: `emptyLabel`,
+   * `loadingLabel` or `errorLabel`, or the catalog's. `null` while it draws its line. The
+   * message is drawn nowhere at this size: a named sparkline says it in its name.
+   */
+  async getStateLabel(): Promise<string | null> {
+    const state = await this.locatorForOptional('.wr-chart-state')();
+    return state ? (await state.text()).trim() : null;
+  }
+
   /** Whether the hidden data table is rendered (`dataTable`, on a sparkline with an `ariaLabel`). */
   async hasDataTable(): Promise<boolean> {
     return (await this.locatorForOptional('.wr-chart-table')()) !== null;

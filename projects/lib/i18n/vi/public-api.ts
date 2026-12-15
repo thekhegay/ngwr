@@ -547,6 +547,7 @@ export const wrVi: WrI18nCatalog = {
   },
   sparkline: {
     value: 'Giá trị',
+    state: '{{label}}: {{state}}',
   },
   knob: {
     label: 'Giá trị',

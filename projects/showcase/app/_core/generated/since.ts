@@ -110,7 +110,7 @@ export const UPDATED = {
   "charts/meter-group": "16.8.0",
   "charts/radar-chart": "16.5.0",
   "charts/scatter-chart": "17.4.0",
-  "charts/sparkline": "16.8.0",
+  "charts/sparkline": "17.4.0",
   "charts/treemap-chart": "16.5.0",
   "charts/waterfall-chart": "17.4.0",
   "docs/configuration": "16.2.0",
