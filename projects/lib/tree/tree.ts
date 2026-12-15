@@ -1146,6 +1146,9 @@ export class WrTree<TId = string> implements FormValueControl<unknown> {
     const current = flat[i];
     if (!current) return;
 
+    // Alt, Ctrl and Meta with an arrow belong to the browser (history, tab and word jumps).
+    if (event.key.startsWith('Arrow') && (event.altKey || event.ctrlKey || event.metaKey)) return;
+
     if (this.move()?.keyboard) {
       this.onMoveKey(event);
       return;
@@ -1155,9 +1158,6 @@ export class WrTree<TId = string> implements FormValueControl<unknown> {
       if (this.canDrag(current)) this.grab(current);
       return;
     }
-
-    // Alt, Ctrl and Meta with an arrow belong to the browser (history, tab and word jumps).
-    if (event.key.startsWith('Arrow') && (event.altKey || event.ctrlKey || event.metaKey)) return;
 
     // A letter moves to the next visible row that starts with it. It opens
     // nothing, a status row has no label of its own to match, and a disabled
