@@ -169,16 +169,16 @@ export function wrKeyedAction<K, A = void, R = void>(fn: (key: K, arg: A) => Pro
     if (live) return live;
     const mine = generation;
     keys.update(set => new Set(set).add(key));
-    const flight = new Promise<R>(resolve => resolve(fn(key, arg))).then(
+    const flight: Promise<R | undefined> = new Promise<R>(resolve => resolve(fn(key, arg))).then(
       result => {
-        if (mine !== generation) return undefined;
+        if (mine !== generation) return disowned(flight);
         drop(key);
         error.set(undefined);
         OUTCOMES.set(flight, { failed: false, error: undefined });
         return result;
       },
       (reason: unknown) => {
-        if (mine !== generation) return undefined;
+        if (mine !== generation) return disowned(flight);
         drop(key);
         error.set(reason);
         OUTCOMES.set(flight, { failed: true, error: reason });
@@ -187,6 +187,12 @@ export function wrKeyedAction<K, A = void, R = void>(fn: (key: K, arg: A) => Pro
     );
     flights.set(key, flight);
     return flight;
+  };
+
+  // Nothing vouches for a run `reset()` disowned, so it reads as failed, with no error.
+  const disowned = (flight: Promise<unknown>): undefined => {
+    OUTCOMES.set(flight, { failed: true, error: undefined });
+    return undefined;
   };
 
   const reset = (): void => {
@@ -209,8 +215,8 @@ export function wrKeyedAction<K, A = void, R = void>(fn: (key: K, arg: A) => Pro
  * How the run behind a promise from `WrKeyedAction.run()` ended: whether it
  * failed, and what it rejected with. A keyed action keeps one `error` for all
  * its keys, the last to settle, so this is the only reading of one key's own
- * outcome. `undefined` for a run that has not settled, one `reset()` disowned,
- * and a promise no `wrKeyedAction()` returned.
+ * outcome. A run `reset()` disowned reads as failed, with no error. `undefined`
+ * for a run that has not settled and a promise no `wrKeyedAction()` returned.
  *
  * @internal
  */
