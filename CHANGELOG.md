@@ -1,5 +1,28 @@
 # Changelog
 
+## [17.3.0](https://github.com/thekhegay/ngwr/compare/v17.2.1...v17.3.0) (2026-12-15)
+
+### Features
+
+* **bottom-nav:** add query params and fragment to items ([2fe3216](https://github.com/thekhegay/ngwr/commit/2fe32166d0880af455b7374192235389149230c1))
+* **card:** add a body class input for the card body ([4d044c4](https://github.com/thekhegay/ngwr/commit/4d044c401cc714f45b38f8b8bfd1d6ce9defc3b9))
+* **drawer:** keep a drawer open while a source is true ([6e0c0b3](https://github.com/thekhegay/ngwr/commit/6e0c0b3cc9b1781b6d063aedf9ad2cea3059b7cb))
+* **popconfirm:** keep the panel open while the confirmed action runs ([c200d33](https://github.com/thekhegay/ngwr/commit/c200d33ac0aa0539f7a0737264e3674bfa886f40))
+* **select:** pass an abort signal to the select and tree loaders ([9930824](https://github.com/thekhegay/ngwr/commit/993082425e05075867bc6ee8353bc4b863ff5ada))
+* **statistic:** add a pressed model for a tile that filters ([5246857](https://github.com/thekhegay/ngwr/commit/5246857dcc63bd872af31a1906d192088adb17ee))
+* **table:** name the built-in pager with a pagination label ([63d17a5](https://github.com/thekhegay/ngwr/commit/63d17a5e96eb8c83d6b25a5a2081bfc3a206931e))
+* **window:** add a flush option for a bare clipped body ([4f1b198](https://github.com/thekhegay/ngwr/commit/4f1b19896f0974be2b196020e09f16d5ee856993))
+
+### Bug Fixes
+
+* **dialog:** keep focus, links and aria-disabled right while held open ([6ca75ae](https://github.com/thekhegay/ngwr/commit/6ca75aec833364bb9d167399aa4a8e7f5ac6062f))
+* **popconfirm:** hold confirm when the action is taken away ([c1df52c](https://github.com/thekhegay/ngwr/commit/c1df52c1703df025fa91baf12de47442994093df))
+* **statistic:** tell a toggle card by its class in the harness ([73baa48](https://github.com/thekhegay/ngwr/commit/73baa48b0c3ce4eea55ac2c26780685d0580303b))
+
+### Showcase
+
+* drop the link header that asks for chunks at wrong paths ([ba8e4a3](https://github.com/thekhegay/ngwr/commit/ba8e4a30abc30995da5592bf437e86f1d7337f4c))
+
 ## [17.2.1](https://github.com/thekhegay/ngwr/compare/v17.2.0...v17.2.1) (2026-12-14)
 
 ### Bug Fixes
