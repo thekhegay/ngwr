@@ -9,11 +9,13 @@ import { type FocusTrap, FocusMonitor } from '@angular/cdk/a11y';
 import type { OverlayRef } from '@angular/cdk/overlay';
 import {
   type ComponentRef,
+  DestroyRef,
   type EffectRef,
   type Injector,
   type Signal,
   computed,
   effect,
+  inject,
   signal,
   untracked,
 } from '@angular/core';
@@ -82,7 +84,7 @@ export class WrDrawerRef<C, R = unknown> {
 
   private watcher: EffectRef | null = null;
 
-  private readonly holds = signal<readonly Signal<boolean>[]>([]);
+  private readonly holds = signal<readonly (() => boolean)[]>([]);
 
   /**
    * @internal Whether a `keepOpenWhile()` source reads `true`. The one state
@@ -177,6 +179,12 @@ export class WrDrawerRef<C, R = unknown> {
    * context, and a closed drawer ignores the call. In a template, `<wr-drawer>`
    * takes the `keepOpen` input instead.
    *
+   * It returns a function that removes this source, for one that goes away
+   * before the drawer does: a section behind an `@if` that would otherwise keep
+   * holding with the value it had when it was destroyed. Called in an
+   * injection context, a constructor or a field initialiser, the source is
+   * also removed when that context is destroyed.
+   *
    * @example
    * ```ts
    * export class EditContactPanel {
@@ -189,12 +197,19 @@ export class WrDrawerRef<C, R = unknown> {
    * }
    * ```
    */
-  keepOpenWhile(source: Signal<boolean>): void {
-    if (this.isClosed) return;
+  keepOpenWhile(source: Signal<boolean>): () => void {
+    if (this.isClosed) return () => undefined;
     if (!this.injector) {
       throw new Error('WrDrawerRef: keepOpenWhile() needs a ref opened by WrDrawerManager, which carries the injector');
     }
-    this.holds.update(sources => [...sources, source]);
+    const entry = (): boolean => source();
+    this.holds.update(sources => [...sources, entry]);
+    const release = (): void => this.holds.update(sources => sources.filter(held => held !== entry));
+    try {
+      inject(DestroyRef).onDestroy(release);
+    } catch {
+      // Not in an injection context: the source stays until `release()` or `close()`.
+    }
     // One watcher for the button, however many sources: it has no template to
     // bind `disabled` in. Null on the server and under `closable: false`.
     this.watcher ??= effect(
@@ -205,6 +220,7 @@ export class WrDrawerRef<C, R = unknown> {
       },
       { injector: this.injector }
     );
+    return release;
   }
 
   /** Resolves with the close result when the drawer is dismissed. */

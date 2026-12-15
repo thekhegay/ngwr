@@ -9,11 +9,13 @@ import { type ConfigurableFocusTrap, FocusMonitor } from '@angular/cdk/a11y';
 import type { OverlayRef } from '@angular/cdk/overlay';
 import {
   type ComponentRef,
+  DestroyRef,
   type EffectRef,
   type Injector,
   type Signal,
   computed,
   effect,
+  inject,
   signal,
   untracked,
 } from '@angular/core';
@@ -77,7 +79,9 @@ export class WrDialogRef<C, R = unknown> {
 
   private readonly watchers: EffectRef[] = [];
 
-  private readonly holds = signal<readonly Signal<boolean>[]>([]);
+  private readonly holds = signal<readonly (() => boolean)[]>([]);
+
+  private holdWatched = false;
 
   /**
    * @internal Whether a `keepOpenWhile()` source reads `true`. The one state
@@ -199,6 +203,12 @@ export class WrDialogRef<C, R = unknown> {
    * `closeWhen()`, it needs no injection context, and a closed dialog ignores
    * the call.
    *
+   * It returns a function that removes this source, for one that goes away
+   * before the dialog does: a section behind an `@if` that would otherwise keep
+   * holding with the value it had when it was destroyed. Called in an
+   * injection context, a constructor or a field initialiser, the source is
+   * also removed when that context is destroyed.
+   *
    * @example
    * ```ts
    * export class EditDirectoryDialog {
@@ -211,14 +221,21 @@ export class WrDialogRef<C, R = unknown> {
    * }
    * ```
    */
-  keepOpenWhile(source: Signal<boolean>): void {
-    if (this.isClosed) return;
+  keepOpenWhile(source: Signal<boolean>): () => void {
+    if (this.isClosed) return () => undefined;
     if (!this.injector) {
       throw new Error('WrDialogRef: keepOpenWhile() needs a ref opened by WrDialog, which carries the injector');
     }
-    const first = untracked(this.holds).length === 0;
-    this.holds.update(sources => [...sources, source]);
-    if (!first) return;
+    const entry = (): boolean => source();
+    this.holds.update(sources => [...sources, entry]);
+    const release = (): void => this.holds.update(sources => sources.filter(held => held !== entry));
+    try {
+      inject(DestroyRef).onDestroy(release);
+    } catch {
+      // Not in an injection context: the source stays until `release()` or `close()`.
+    }
+    if (this.holdWatched) return release;
+    this.holdWatched = true;
     // One watcher for the button, however many sources: it has no template to
     // bind `disabled` in. Null on the server and under `closable: false`.
     this.watchers.push(
@@ -231,6 +248,7 @@ export class WrDialogRef<C, R = unknown> {
         { injector: this.injector }
       )
     );
+    return release;
   }
 
   /** Resolves with the close result when the dialog is dismissed. */
