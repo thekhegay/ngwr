@@ -87,6 +87,17 @@ describe('WrTabs', () => {
     fixture.detectChanges();
   });
 
+  it('leaves modifier + arrow to the browser', () => {
+    for (const init of [{ altKey: true }, { ctrlKey: true }, { metaKey: true }]) {
+      const event = new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true, ...init });
+      strip().dispatchEvent(event);
+      fixture.detectChanges();
+
+      expect(event.defaultPrevented).toBe(false);
+      expect(selected()).toBe('One');
+    }
+  });
+
   it('renders one tab per <wr-tab>, in order', () => {
     expect(tabs().map(t => t.textContent?.trim())).toEqual(['One', 'Two', 'Three', 'Four']);
   });
