@@ -188,6 +188,17 @@ describe('WrRating', () => {
     expect(score()).toBe(2);
   });
 
+  it('leaves modifier + arrow to the browser', () => {
+    for (const init of [{ altKey: true }, { ctrlKey: true }, { metaKey: true }]) {
+      const event = new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true, ...init });
+      slider().dispatchEvent(event);
+      fixture.detectChanges();
+
+      expect(event.defaultPrevented).toBe(false);
+      expect(score()).toBeNull();
+    }
+  });
+
   it('stops at both ends instead of running past them', () => {
     for (let i = 0; i < 8; i++) press('ArrowRight');
     expect(score()).toBe(5);

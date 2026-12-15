@@ -477,6 +477,8 @@ export class WrSlider implements FormValueControl<WrSliderValue> {
 
   protected onKey(event: KeyboardEvent, thumb: 'low' | 'high'): void {
     if (this.disabled() || this.readonly()) return;
+    // Alt, Ctrl and Meta with an arrow belong to the browser (history, tab and word jumps).
+    if (event.key.startsWith('Arrow') && (event.altKey || event.ctrlKey || event.metaKey)) return;
     const big = event.shiftKey || event.key === 'PageUp' || event.key === 'PageDown' ? 10 : 1;
     const delta = this.step() * big;
     const current = thumb === 'low' ? this.low() : this.high();

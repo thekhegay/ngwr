@@ -131,6 +131,15 @@ describe('WrSlider', () => {
     expect(amount()).toBe(50);
   });
 
+  it('leaves modifier + arrow to the browser', () => {
+    for (const init of [{ altKey: true }, { ctrlKey: true }, { metaKey: true }]) {
+      const event = press('ArrowRight', init);
+
+      expect(event.defaultPrevented).toBe(false);
+      expect(amount()).toBe(50);
+    }
+  });
+
   it('honours a custom step', () => {
     fixture.componentInstance.step.set(10);
     fixture.detectChanges();
