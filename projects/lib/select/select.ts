@@ -1737,6 +1737,9 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
     // multi-word query ("dump trucks") impossible to type.
     if (event.key === ' ') return;
 
+    // Home and End move the caret in a text field, as in the APG editable combobox.
+    if (event.key === 'Home' || event.key === 'End') return;
+
     // Backspace on an empty query drops the last chip, matching tag mode. The
     // button-trigger path only does this while closed, and a chip-search input
     // keeps the panel open, so it never reaches that branch.
