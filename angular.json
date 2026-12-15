@@ -186,6 +186,66 @@
           }
         }
       }
+    },
+    "bench": {
+      "projectType": "application",
+      "root": "projects/bench",
+      "sourceRoot": "projects/bench",
+      "prefix": "bench",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "outputPath": {
+              "base": "dist/bench",
+              "browser": ""
+            },
+            "index": "projects/bench/index.html",
+            "browser": "projects/bench/main.ts",
+            "polyfills": [],
+            "tsConfig": "projects/bench/tsconfig.app.json",
+            "inlineStyleLanguage": "scss",
+            "styles": [
+              "projects/bench/styles.scss"
+            ],
+            "stylePreprocessorOptions": {
+              "includePaths": [
+                "projects"
+              ]
+            }
+          },
+          "configurations": {
+            "production": {
+              "outputHashing": "none",
+              "extractLicenses": false,
+              "sourceMap": false,
+              "optimization": {
+                "scripts": true,
+                "styles": {
+                  "minify": true,
+                  "inlineCritical": false
+                },
+                "fonts": false
+              }
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "projects/bench/**/*.ts",
+              "projects/bench/**/*.html"
+            ]
+          }
+        }
+      }
     }
   }
 }
