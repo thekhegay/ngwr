@@ -28,6 +28,7 @@ const DATA: readonly WrHeatmapDatum[] = [
       [emptyColor]="emptyColor()"
       [showLegend]="showLegend()"
       [legendPosition]="legendPosition()"
+      [dataTable]="dataTable()"
       [loading]="loading()"
       [error]="error()"
       [emptyLabel]="emptyLabel()"
@@ -40,6 +41,7 @@ class Host {
   readonly emptyColor = signal<string | null>(null);
   readonly showLegend = signal(true);
   readonly legendPosition = signal<'top' | 'bottom' | 'none'>('bottom');
+  readonly dataTable = signal(false);
   readonly loading = signal(false);
   readonly error = signal(false);
   readonly emptyLabel = signal<string | null>(null);
@@ -269,6 +271,23 @@ describe('WrCalendarHeatmap on the chart theme', () => {
         h.error.set(true);
       });
       expect(state()!.getAttribute('role')).toBe('alert');
+    });
+
+    it('hides the data table while loading or failed, and shows it otherwise', () => {
+      set(h => h.dataTable.set(true));
+      expect(root().querySelector('wr-chart-table')).not.toBeNull();
+
+      set(h => h.loading.set(true));
+      expect(root().querySelector('wr-chart-table')).toBeNull();
+
+      set(h => {
+        h.loading.set(false);
+        h.error.set(true);
+      });
+      expect(root().querySelector('wr-chart-table')).toBeNull();
+
+      set(h => h.error.set(false));
+      expect(root().querySelector('wr-chart-table')).not.toBeNull();
     });
   });
 });

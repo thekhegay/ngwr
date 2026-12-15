@@ -73,7 +73,7 @@
   }
 </div>
 
-@if (dataTable()) {
+@if (dataTable() && !shown) {
   <!-- The figures for a screen reader, beside the stages rather than inside an `img`, which
        would make them presentational. Clipped to nothing by its own stylesheet, so it takes
        no room and draws nothing. -->
