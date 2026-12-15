@@ -118,14 +118,6 @@
     }
   }
 
-  // The end of the range: `aria-disabled` keeps the focus the button holds, so
-  // the look and the pointer silence of `.wr-btn[disabled]` are repeated here.
-  &__nav-btn[aria-disabled='true'] {
-    cursor: default;
-    pointer-events: none;
-    opacity: var(--wr-disabled-opacity);
-  }
-
   // `__nav` is a plain flex row, so it already mirrors: under `dir="rtl"` the
   // previous button lays out at the right edge. Its chevron is drawn pointing
   // physically left, though, so it ends up aiming at the pages it moves AWAY
