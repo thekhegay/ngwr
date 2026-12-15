@@ -1,5 +1,37 @@
 # Changelog
 
+## [17.4.0](https://github.com/thekhegay/ngwr/compare/v17.3.0...v17.4.0) (2026-12-15)
+
+### Features
+
+* **bullet-chart:** data table with the value, the target and the bands ([27f02f4](https://github.com/thekhegay/ngwr/commit/27f02f4d7db2a392ad0059d6fc7839eecf41026e))
+* **button:** disabled button that stays focusable, and the pager on it ([fb79b2b](https://github.com/thekhegay/ngwr/commit/fb79b2b89d8d9f8b812d675ca8db00e99c5088f8))
+* **charts:** fixed axis bounds on the value charts ([e0db75c](https://github.com/thekhegay/ngwr/commit/e0db75c6dd423989a89601cbffcf12f2e2af4678))
+* **color-picker:** page up and page down on the hue and alpha sliders ([e9363cb](https://github.com/thekhegay/ngwr/commit/e9363cb518ed0d2b9bfb482f5e565307579e1009))
+* **dialog:** harnesses read the held state without the dismiss button ([d6639d2](https://github.com/thekhegay/ngwr/commit/d6639d27cfa3cc42c2e259fd7cc20333c6ada2c8))
+* **dialog:** release function for a keep-open source, on dialog and drawer ([1235a0d](https://github.com/thekhegay/ngwr/commit/1235a0df5867970bcb4fe48242c17b21ae8f1d75))
+* **popconfirm:** keyed action per row and failure text in the panel ([d839b62](https://github.com/thekhegay/ngwr/commit/d839b62d0b071772df4518697650ff59bd3f1836))
+* **sparkline:** keep the slot of a missing reading and break the line ([720057c](https://github.com/thekhegay/ngwr/commit/720057cf69ad3ebdc8d7e971143d719890242bf3))
+* **sparkline:** loading, error and empty states in a compact form ([bfc2888](https://github.com/thekhegay/ngwr/commit/bfc2888e61c5912f30d7c61875d98b843735f182))
+* **statistic:** disabled on a pressable card ([578273e](https://github.com/thekhegay/ngwr/commit/578273e17695becf334e518fb499b4fe5498739b))
+* **stepper:** controlled mode that asks before a step changes ([7a96bfe](https://github.com/thekhegay/ngwr/commit/7a96bfe0418f8fc3609b72c736a3facb2cf06a2c))
+
+### Bug Fixes
+
+* **bullet-chart:** position the host for its data table ([66dc639](https://github.com/thekhegay/ngwr/commit/66dc639aaa219e00d05656cc5b6659a8630ef29c))
+* **carousel:** keep focus on the end arrows of carousel and pagination ([b347e7a](https://github.com/thekhegay/ngwr/commit/b347e7aa9678c7e23ed340a4114311f2301a622e))
+* **charts:** fit the data when bounds leave no finite span ([6e951b7](https://github.com/thekhegay/ngwr/commit/6e951b7e4821f4b96f74a9c034e5a7404f6a91e4))
+* **charts:** hide the data table while funnel, treemap and heatmaps load or fail ([328af60](https://github.com/thekhegay/ngwr/commit/328af60b931247b311863a4427a510d06bba37a9))
+* **gauge:** order min and max once so a reversed pair reads in order ([5b857f9](https://github.com/thekhegay/ngwr/commit/5b857f9fe88e24a32b2f66d3a3bd903639865af8))
+* **keyboard:** leave modifier plus arrow to the browser in four controls ([e827f02](https://github.com/thekhegay/ngwr/commit/e827f0280bca83605952fe15bd211e0aaf7b5261))
+* review findings on the december 15 candidates ([9862683](https://github.com/thekhegay/ngwr/commit/98626834cf3278fd6d18eafce1d4d4fd6c2e4433))
+* **select:** leave home and end to the caret in the search field ([a117bd8](https://github.com/thekhegay/ngwr/commit/a117bd813553ae19fc09d1b18a871871c07ee770))
+* **transfer:** fall back to the pane filter when no row can take focus ([6d44009](https://github.com/thekhegay/ngwr/commit/6d44009bacb2bd6c61e1258c275ee11305b61b8d))
+* **tree:** leave a modified arrow to the browser during a keyboard move ([435233e](https://github.com/thekhegay/ngwr/commit/435233e4c99b95aabec5513e62133a6694ea3afa))
+* **treemap-chart:** keep the data table when every node has no area ([5f6f7c1](https://github.com/thekhegay/ngwr/commit/5f6f7c1e01717bd20e16a0c740c000962b9ed976))
+* **utils:** leave a number too large to scale as it is when rounding ([91e4024](https://github.com/thekhegay/ngwr/commit/91e402466c1c8173358c1ca07946bd0f9ce6cebb))
+* **utils:** read a run that reset disowned as failed ([35eb1eb](https://github.com/thekhegay/ngwr/commit/35eb1ebfb17d623096139c5191542507c460a5e9))
+
 ## [17.3.0](https://github.com/thekhegay/ngwr/compare/v17.2.1...v17.3.0) (2026-12-15)
 
 ### Features
