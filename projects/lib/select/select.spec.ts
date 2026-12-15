@@ -815,6 +815,22 @@ describe('WrSelect in search mode', () => {
     expect(field().getAttribute('aria-expanded')).toBe('false');
   });
 
+  it('leaves Home and End to the caret in the open search field', () => {
+    field().click();
+    fixture.detectChanges();
+    type('l');
+    const active = (): string | null => field().getAttribute('aria-activedescendant');
+    const before = active();
+
+    for (const key of ['Home', 'End']) {
+      const event = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true });
+      field().dispatchEvent(event);
+      fixture.detectChanges();
+      expect(event.defaultPrevented, `${key} was prevented`).toBe(false);
+      expect(active(), `${key} moved the active row`).toBe(before);
+    }
+  });
+
   it('carries the search modifier class', () => {
     expect(root().querySelector('wr-select')!.className).toContain('wr-select--search');
   });
