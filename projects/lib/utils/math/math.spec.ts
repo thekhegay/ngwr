@@ -17,6 +17,11 @@ describe('wrRound', () => {
     expect(wrRound(-0.1)).toBe(0);
   });
 
+  it('keeps a number too large to scale as it is', () => {
+    expect(wrRound(1e308, 6)).toBe(1e308);
+    expect(wrRound(-1.05e308, 15)).toBe(-1.05e308);
+  });
+
   it('rounds to a number of decimals', () => {
     expect(wrRound(3.14159, 2)).toBe(3.14);
     expect(wrRound(3.14159, 4)).toBe(3.1416);

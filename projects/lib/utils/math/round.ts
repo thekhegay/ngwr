@@ -19,6 +19,8 @@
  */
 export function wrRound(value: number, decimals = 0): number {
   const factor = 10 ** decimals;
+  // Too large to scale is far past 2^53, where every double is already whole.
+  if (!Number.isFinite(value * factor)) return value;
   const rounded = Math.round((Math.abs(value) + Number.EPSILON) * factor) / factor;
   return value < 0 ? -rounded || 0 : rounded;
 }

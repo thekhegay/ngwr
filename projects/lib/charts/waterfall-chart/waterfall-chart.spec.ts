@@ -41,6 +41,8 @@ const PDI = '\u2069';
       [decreaseColor]="decreaseColor()"
       [totalColor]="totalColor()"
       [height]="height()"
+      [min]="min()"
+      [max]="max()"
     />
   `,
 })
@@ -57,6 +59,8 @@ class Host {
   readonly decreaseColor = signal('var(--wr-color-danger)');
   readonly totalColor = signal('var(--wr-color-primary)');
   readonly height = signal(240);
+  readonly min = signal<number | null>(null);
+  readonly max = signal<number | null>(null);
 }
 
 /**
@@ -433,6 +437,20 @@ describe('WrWaterfallChart', () => {
     set(h => h.showAxis.set(false));
     expect(all('.wr-waterfall-chart__tick')).toHaveLength(0);
     expect(root().querySelector('.wr-waterfall-chart__y-axis')).toBeNull();
+    expect(all('.wr-waterfall-chart__baseline')).toHaveLength(1);
+  });
+
+  it('draws no zero line when a held range leaves zero outside', () => {
+    set(h => {
+      h.min.set(200);
+      h.max.set(1000);
+    });
+    expect(all('.wr-waterfall-chart__baseline')).toHaveLength(0);
+    expect(all('.wr-waterfall-chart__step')).toHaveLength(5);
+    set(h => {
+      h.min.set(null);
+      h.max.set(null);
+    });
     expect(all('.wr-waterfall-chart__baseline')).toHaveLength(1);
   });
 

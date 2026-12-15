@@ -426,6 +426,9 @@ export class WrWaterfallChart {
   /** Where zero is, as a percentage of the drawing's height from its bottom: the line every total stands on. */
   protected readonly zero = computed(() => this.level(0));
 
+  /** Whether zero is inside the axis: a held `min` above it or `max` below it leaves no zero line to draw. */
+  protected readonly zeroShown = computed(() => this.axis().min <= 0 && this.axis().max >= 0);
+
   /**
    * The ticks, top to bottom: each value's label, and its gridline's distance from the
    * drawing's top (for the label) and from its bottom (for the line).

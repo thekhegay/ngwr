@@ -87,9 +87,12 @@ function tickCount(options: WrChartAxisOptions): number {
 function snapper(step: number): (value: number) => number {
   return value => {
     const q = value / step;
-    return Math.abs(q - Math.round(q)) <= 1e-9 * Math.max(1, Math.abs(q)) ? Math.round(q) : q;
+    return Math.abs(q - Math.round(q)) <= 8 * Number.EPSILON * Math.max(1, Math.abs(q)) ? Math.round(q) : q;
   };
 }
+
+/** More gaps than any axis draws: a span this many steps wide is a non-finite or absurd one. */
+const MAX_GAPS = 10_000;
 
 /**
  * Every tick from `top` down to `bottom`, both whole multiples of `step`.
@@ -100,6 +103,9 @@ function snapper(step: number): (value: number) => number {
 function ticksBetween(bottom: number, top: number, step: number): number[] {
   const digits = tickDigits(step);
   const gaps = Math.round((top - bottom) / step);
+  if (!Number.isFinite(gaps) || gaps < 0 || gaps > MAX_GAPS) {
+    return [top, bottom].filter((value, i, all) => Number.isFinite(value) && all.indexOf(value) === i);
+  }
   const ticks: number[] = [];
   for (let i = 0; i <= gaps; i++) ticks.push(wrRound(top - i * step, digits));
   return ticks;
@@ -113,7 +119,9 @@ function ticksBetween(bottom: number, top: number, step: number): number[] {
  * bound that is not one of them has no tick of its own.
  *
  * Two bounds in the wrong order are swapped. A range left with no span, by one bound
- * past the data or by two equal ones, is given one above the lower end.
+ * past the data or by two equal ones, is given one above the lower end. `null` when
+ * the bounds leave no span a number can hold (`min` at `Number.MAX_VALUE`, or ends
+ * near ±1e308): the caller fits the data instead.
  */
 function boundedAxis(
   min: number,
@@ -121,7 +129,7 @@ function boundedAxis(
   options: WrChartAxisOptions,
   fixedMin: number | null,
   fixedMax: number | null
-): WrChartAxis {
+): WrChartAxis | null {
   if (fixedMin !== null && fixedMax !== null && fixedMin > fixedMax) [fixedMin, fixedMax] = [fixedMax, fixedMin];
   const hasData = Number.isFinite(min) && Number.isFinite(max);
   const dataLo = hasData ? Math.min(min, max) : (fixedMin ?? fixedMax ?? 0);
@@ -133,6 +141,7 @@ function boundedAxis(
     if (fixedMax !== null && fixedMin === null) lo = hi - room;
     else hi = lo + room;
   }
+  if (!Number.isFinite(hi - lo)) return null;
 
   const step = niceStep((hi - lo) / tickCount(options));
   const snap = snapper(step);
@@ -149,7 +158,10 @@ function boundedAxis(
     if (near(topStep * step, dataHi)) topStep += 1;
     top = topStep * step;
   }
-  const ticks = ticksBetween(Math.ceil(snap(bottom)) * step, Math.floor(snap(top)) * step, step);
+  if (!Number.isFinite(top - bottom)) return null;
+  const ticks = ticksBetween(Math.ceil(snap(bottom)) * step, Math.floor(snap(top)) * step, step).filter(
+    tick => tick >= bottom - step * 1e-9 && tick <= top + step * 1e-9
+  );
   return { min: bottom, max: top, step, ticks };
 }
 
@@ -202,7 +214,8 @@ export function niceStep(raw: number): number {
 export function wrChartAxis(min: number, max: number, options: WrChartAxisOptions = {}): WrChartAxis {
   const fixedMin = finite(options.bounds?.min);
   const fixedMax = finite(options.bounds?.max);
-  if (fixedMin !== null || fixedMax !== null) return boundedAxis(min, max, options, fixedMin, fixedMax);
+  const bounded = fixedMin !== null || fixedMax !== null ? boundedAxis(min, max, options, fixedMin, fixedMax) : null;
+  if (bounded) return bounded;
   if (!Number.isFinite(min) || !Number.isFinite(max)) return EMPTY;
   const dataLo = Math.min(min, max);
   const dataHi = Math.max(min, max);

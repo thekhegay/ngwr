@@ -38,6 +38,7 @@ export default class SparklinePageComponent {
     states: `<wr-sparkline [data]="data" ariaLabel="Signups" loading />
 <wr-sparkline [data]="data" ariaLabel="Signups" error />
 <wr-sparkline [data]="[]" ariaLabel="Signups" />`,
+    statesTs: `data = [12, 18, 9, 22, 30, 25, 27, 35, 32, 41, 38, 45];`,
     basic: `<wr-sparkline [data]="data" width="100%" height="4rem" />`,
     inline: `<strong>1,284</strong>
 <wr-sparkline [data]="data" ariaLabel="Signups, last 30 days" />

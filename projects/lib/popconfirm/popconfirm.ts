@@ -469,7 +469,10 @@ export class WrPopconfirm {
     const flight = action.run(untracked(this.confirmKey));
     return flight.then(() => {
       const outcome = wrKeyedActionOutcome(flight);
-      return outcome && !outcome.failed ? null : { error: outcome?.error };
+      if (outcome) return outcome.failed ? { error: outcome.error } : null;
+      // A wrapper returned its own promise: the action's last error is all that is left to read.
+      const error = untracked(action.error);
+      return error === undefined ? null : { error };
     });
   }
 

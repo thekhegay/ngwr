@@ -1,7 +1,15 @@
-import { Component, inject, signal } from '@angular/core';
+import type { DestroyRef } from '@angular/core';
+import {
+  Component,
+  EnvironmentInjector,
+  createEnvironmentInjector,
+  inject,
+  runInInjectionContext,
+  signal,
+} from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { WrDialog } from './dialog';
 import { WrDialogRef } from './dialog-ref';
@@ -139,5 +147,19 @@ describe('WrDialogRef.keepOpenWhile release', () => {
     await settle();
 
     expect(() => ref.keepOpenWhile(signal(true))()).not.toThrow();
+  });
+
+  it('unregisters its destroy hook on a manual release and on close', async () => {
+    const off = vi.fn();
+    const context = createEnvironmentInjector([], TestBed.inject(EnvironmentInjector));
+    vi.spyOn(context as unknown as DestroyRef, 'onDestroy').mockReturnValue(off);
+    const ref = await open();
+
+    runInInjectionContext(context, () => ref.keepOpenWhile(signal(true)))();
+    expect(off).toHaveBeenCalledTimes(1);
+
+    runInInjectionContext(context, () => ref.keepOpenWhile(signal(true)));
+    ref.close();
+    expect(off).toHaveBeenCalledTimes(2);
   });
 });

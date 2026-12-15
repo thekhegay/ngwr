@@ -311,16 +311,22 @@ describe('wrKeyedActionOutcome', () => {
     expect(wrKeyedActionOutcome(good)).toEqual({ failed: false, error: undefined });
   });
 
-  it('knows nothing of a run that reset disowned, or of a promise that is not a run', async () => {
+  it('reads a run that reset disowned as failed, with no error, whatever it settled with', async () => {
     const gate = deferred<void>();
-    const action = wrKeyedAction<string>(() => gate.promise);
+    const action = wrKeyedAction<string>(id => (id === 'bad' ? Promise.reject(new Error(id)) : gate.promise));
 
-    const run = action.run('a');
+    const good = action.run('good');
+    const bad = action.run('bad');
     action.reset();
     gate.resolve();
-    await run;
+    await Promise.all([good, bad]);
 
-    expect(wrKeyedActionOutcome(run)).toBeUndefined();
+    expect(action.error()).toBeUndefined();
+    expect(wrKeyedActionOutcome(good)).toEqual({ failed: true, error: undefined });
+    expect(wrKeyedActionOutcome(bad)).toEqual({ failed: true, error: undefined });
+  });
+
+  it('knows nothing of a promise that is not a run', () => {
     expect(wrKeyedActionOutcome(Promise.resolve())).toBeUndefined();
   });
 });

@@ -206,5 +206,32 @@ describe('wrChartAxis', () => {
         wrChartAxis(0, 35)
       );
     });
+
+    it.each([
+      [{ min: 1e308 }],
+      [{ min: Number.MAX_VALUE }],
+      [{ max: -Number.MAX_VALUE }],
+      [{ min: -1e308, max: 1e308 }],
+    ])('fits the data when %o leaves no span a number can hold', bounds => {
+      expect(wrChartAxis(100, 150, { bounds })).toEqual(wrChartAxis(100, 150));
+    });
+
+    it('keeps the ticks of a held range near the largest number', () => {
+      const { ticks } = wrChartAxis(100, 150, { bounds: { min: 1e308, max: 1.1e308 } });
+      expect(ticks.length).toBeGreaterThan(1);
+      expect(ticks.every(Number.isFinite)).toBe(true);
+    });
+
+    it('draws no tick outside the held ends at a large offset', () => {
+      const axis = wrChartAxis(1, 2, { bounds: { min: 100000000.1, max: 100000000.5 } });
+      for (const tick of axis.ticks) {
+        expect(tick).toBeGreaterThanOrEqual(100000000.1);
+        expect(tick).toBeLessThanOrEqual(100000000.5);
+      }
+    });
+
+    it('still snaps a quotient a hair off a whole number', () => {
+      expect(wrChartAxis(0, 0.3, { bounds: { min: 0, max: 0.3 }, tickCount: 12 }).ticks).toContain(0.3);
+    });
   });
 });

@@ -94,11 +94,13 @@ export default class StepperPageComponent {
     controlledTs: `private readonly drafts = inject(DraftService);
 
 readonly step = signal(0);
+private latest = 0;
 
 async save(next: number): Promise<void> {
+  const request = ++this.latest;
   try {
     await this.drafts.save();
-    this.step.set(next);
+    if (request === this.latest) this.step.set(next);
   } catch {
     // Still on the step that failed to save.
   }

@@ -109,6 +109,17 @@ describe('WrStepper controlled', () => {
     expect(host().requests).toEqual([]);
   });
 
+  it('asks for a whole step, and for the first one on a number that is not finite', () => {
+    host().active.set(1);
+    fixture.detectChanges();
+
+    host().stepper().goTo(1.5);
+    host().stepper().goTo(Number.NaN);
+    host().stepper().goTo(2.9);
+
+    expect(host().requests).toEqual([0, 2]);
+  });
+
   it('keeps the rules of linear and of a disabled step', () => {
     host().linear.set(true);
     host().accountDone.set(false);

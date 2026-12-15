@@ -191,6 +191,12 @@ export class WrStatistic {
     let droppedTabStop = false;
     // Whether the card wrote `aria-disabled`, so one the consumer binds is left alone otherwise.
     let marked = false;
+    // The consumer's `aria-disabled` at the moment the card overwrote it.
+    let ariaBefore: string | null = null;
+    const restoreAria = (): void => {
+      if (ariaBefore === null) renderer.removeAttribute(el, 'aria-disabled');
+      else renderer.setAttribute(el, 'aria-disabled', ariaBefore);
+    };
     const restore = (name: string): void => {
       const value = before?.[name] ?? null;
       if (value === null) renderer.removeAttribute(el, name);
@@ -202,7 +208,7 @@ export class WrStatistic {
       if (pressed === undefined) {
         if (before) {
           for (const name of ['role', 'aria-pressed']) restore(name);
-          if (marked) restore('aria-disabled');
+          if (marked) restoreAria();
           if (ownTabStop && el.getAttribute('tabindex') === '0') renderer.removeAttribute(el, 'tabindex');
         }
         before = null;
@@ -229,8 +235,10 @@ export class WrStatistic {
         if (!el.hasAttribute('tabindex')) renderer.setAttribute(el, 'tabindex', '0');
         droppedTabStop = false;
       }
-      if (off && !marked) renderer.setAttribute(el, 'aria-disabled', 'true');
-      else if (!off && marked) restore('aria-disabled');
+      if (off && !marked) {
+        ariaBefore = el.getAttribute('aria-disabled');
+        renderer.setAttribute(el, 'aria-disabled', 'true');
+      } else if (!off && marked) restoreAria();
       marked = off;
     });
   }

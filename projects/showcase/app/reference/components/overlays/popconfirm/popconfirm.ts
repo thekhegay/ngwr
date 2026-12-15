@@ -49,6 +49,7 @@ export default class PopconfirmPageComponent {
     { id: 'notes', name: 'notes.txt' },
   ];
 
+  protected readonly allFiles = PopconfirmPageComponent.FILES.length;
   protected readonly files = signal(PopconfirmPageComponent.FILES);
 
   /** Stands in for a request: the locked file is refused, the others go. */
