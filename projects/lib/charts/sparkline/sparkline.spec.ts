@@ -546,11 +546,12 @@ describe('WrSparkline data table', () => {
   it('follows the data, listing the points as drawn', () => {
     create();
     set(h => h.data.set([5, Number.NaN, 7, Number.POSITIVE_INFINITY, 8]));
-    // A value that is not a number is not drawn, so it has no row and takes no position.
+    // A value that is not a number is not drawn and has no row. It keeps its slot, so
+    // the rows after it are headed by the positions they are drawn at.
     expect(rows()).toEqual([
       ['1', '5'],
-      ['2', '7'],
-      ['3', '8'],
+      ['3', '7'],
+      ['5', '8'],
     ]);
 
     set(h => h.data.set([]));

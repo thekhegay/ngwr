@@ -57,6 +57,21 @@
   </ngwr-doc-section>
 
   <ngwr-doc-section
+    title="Gaps"
+    description="A reading that is not a number, `NaN` or `null`, keeps its place: the line breaks there and the points after it stay where they belong. A gap has no tooltip and no row in the data table."
+  >
+    <ngwr-doc-snippet [files]="gapFiles">
+      <wr-sparkline
+        [data]="gappy"
+        ariaLabel="Latency, last 12 hours"
+        width="100%"
+        height="4rem"
+        style="display: block; width: 100%"
+      />
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
     title="States"
     description='`loading` shows a spinner and `error` a dash in the error colour. A sparkline with no data shows a muted dash. There is no room for the message, so a sparkline with an `ariaLabel` says it in its name: "Signups: Loading…". The words come from `loadingLabel`, `errorLabel` and `emptyLabel`.'
   >
