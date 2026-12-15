@@ -330,6 +330,9 @@ export const wrSv: WrI18nCatalog = {
   bulletChart: {
     label: 'Bulletdiagram',
     target: 'Mål',
+    value: 'Värde',
+    range: 'Intervall {{index}}',
+    rangeValue: '{{from}} – {{to}}',
     summary: '{{label}}: {{value}} av målet {{target}}',
     summaryNoTarget: '{{label}}: {{value}}',
     summaryNoValue: '{{label}}: inget värde, mål {{target}}',

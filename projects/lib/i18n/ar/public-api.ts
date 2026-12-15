@@ -340,6 +340,9 @@ export const wrAr: WrI18nCatalog = {
   bulletChart: {
     label: 'مخطط رصاصي',
     target: 'الهدف',
+    value: 'القيمة',
+    range: 'النطاق {{index}}',
+    rangeValue: '{{from}} – {{to}}',
     summary: '{{label}}: {{value}} من هدف {{target}}',
     summaryNoTarget: '{{label}}: {{value}}',
     summaryNoValue: '{{label}}: لا قيمة، الهدف {{target}}',

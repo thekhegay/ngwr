@@ -15,6 +15,14 @@ export interface WrBulletChartHarnessFilters extends BaseHarnessFilters {
   readonly label?: string | RegExp;
 }
 
+/** One row of the chart's data table (`dataTable`), as {@link WrBulletChartHarness} reads it. */
+export interface WrBulletChartTableRow {
+  /** The row header: the value's word, the target's, or the band's number. */
+  readonly header: string;
+  /** The one figure of the row, or a band's limits, written as the tooltip writes numbers. */
+  readonly cells: readonly string[];
+}
+
 /**
  * Where a part of the drawing lies along the scale, as {@link WrBulletChartHarness} reads
  * it: shares of the scale from 0 at its start to 1 at its end, as the component wrote them.

@@ -335,6 +335,9 @@ export const wrPt: WrI18nCatalog = {
   bulletChart: {
     label: 'Gráfico de marcadores',
     target: 'Meta',
+    value: 'Valor',
+    range: 'Faixa {{index}}',
+    rangeValue: '{{from}} – {{to}}',
     summary: '{{label}}: {{value}} de uma meta de {{target}}',
     summaryNoTarget: '{{label}}: {{value}}',
     summaryNoValue: '{{label}}: sem valor, meta {{target}}',

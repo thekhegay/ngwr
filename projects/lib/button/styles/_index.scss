@@ -84,8 +84,10 @@
     --wr-btn-bg: var(--wr-color-fill-strong);
   }
 
+  // `--aria-disabled` is `focusableWhenDisabled`: off, and still in the tab order.
   &[disabled],
-  &:disabled {
+  &:disabled,
+  &--aria-disabled {
     cursor: default;
     pointer-events: none;
     opacity: var(--wr-disabled-opacity);

@@ -330,6 +330,9 @@ export const wrHi: WrI18nCatalog = {
   bulletChart: {
     label: 'बुलेट चार्ट',
     target: 'लक्ष्य',
+    value: 'मान',
+    range: 'सीमा {{index}}',
+    rangeValue: '{{from}} – {{to}}',
     summary: '{{label}}: लक्ष्य {{target}} में से {{value}}',
     summaryNoTarget: '{{label}}: {{value}}',
     summaryNoValue: '{{label}}: कोई मान नहीं, लक्ष्य {{target}}',

@@ -20,6 +20,15 @@ import { useI18nFormatter, wrReadI18nText } from 'ngwr/i18n';
 import { useChartTooltip, wrCoerceChartTooltip } from 'ngwr/popover';
 import { wrCheckStyles } from 'ngwr/utils';
 
+/** A point of the drawing, in viewBox units. */
+interface Point {
+  readonly x: number;
+  readonly y: number;
+}
+
+/** A point as a path writes it. */
+const at = (point: Point): string => `${point.x.toFixed(2)} ${point.y.toFixed(2)}`;
+
 /**
  * Tiny inline trend line. SVG path drawn from `[data]: number[]` — no
  * axes, no labels, just the shape. Optional area fill + tip dot.
@@ -57,6 +66,10 @@ export class WrSparkline {
   /**
    * The values, left to right. Evenly spaced — a sparkline carries no x axis, so
    * pass an already-ordered series rather than points with their own timestamps.
+   *
+   * A reading that is not a finite number, `NaN` or `null`, keeps its place and is a
+   * gap: the line breaks across it, the points after it stay where they belong, and it
+   * has no tooltip and no row in the data table.
    */
   readonly data = input<readonly number[]>([]);
 
@@ -114,8 +127,8 @@ export class WrSparkline {
   /**
    * Render the sparkline's values as a table that only assistive technology reaches: a
    * row per point drawn, headed by its position in the series, counted from one, with its
-   * value as the tooltip writes it. A value that is not a number is not drawn and has no
-   * row.
+   * value as the tooltip writes it. A value that is not a number is a gap in the line
+   * and has no row, and the rows after it keep their own positions.
    *
    * Only with `ariaLabel`, which is the table's caption: a sparkline with no name is
    * decoration, hidden from a screen reader as a whole, and renders no table. The drawing
@@ -173,13 +186,18 @@ export class WrSparkline {
   private readonly padding = 2;
 
   /**
-   * The data as drawn. Non-finite values are dropped rather than scaled: every
-   * `min`/`max` comparison against a NaN is false, so it survived into the scale and
-   * `toFixed(2)` wrote the literal text `NaN` into the path `d` — invalid geometry,
-   * and the line vanishes. The tooltip reads this list too, so the value it shows is
-   * the one under the point it marks.
+   * The data, a slot per reading, with a hole where one is not a finite number. It
+   * cannot stay a number: every `min`/`max` comparison against a NaN is false, so it
+   * reached the scale and `toFixed(2)` wrote the text `NaN` into the path `d`. Nor is it
+   * dropped, which closed the gap and slid every later point one slot to the left. The
+   * tooltip reads this list too, so the value it shows is the one under the point it marks.
    */
-  private readonly values = computed(() => this.data().filter(v => Number.isFinite(v)));
+  private readonly slots = computed<readonly (number | null)[]>(() =>
+    this.data().map(v => (typeof v === 'number' && Number.isFinite(v) ? v : null))
+  );
+
+  /** The readings there are, without the holes: what the scale is fitted to. */
+  private readonly values = computed(() => this.slots().filter(v => v !== null));
 
   /** What the sparkline shows in place of its line, or `null` while it draws it. */
   protected readonly state = useChartState({
@@ -214,20 +232,24 @@ export class WrSparkline {
       columns: [this.valueName()],
       groups: [
         {
-          rows: this.values().map((value, index) => ({
-            header: this.positions.format(index + 1),
-            cells: [this.numbers.value(value)],
-          })),
+          // A hole has no row, and the rows after it keep the positions they are drawn at.
+          rows: this.slots().flatMap((value, index) =>
+            value === null ? [] : [{ header: this.positions.format(index + 1), cells: [this.numbers.value(value)] }]
+          ),
         },
       ],
     };
   });
 
-  /** Mapped `{ x, y }` points for the path. None under a state, which draws no line and answers no pointer. */
-  protected readonly points = computed(() => {
+  /**
+   * A `{ x, y }` point per slot for the path, `null` at a hole. None under a state, which
+   * draws no line and answers no pointer.
+   */
+  protected readonly points = computed<readonly (Point | null)[]>(() => {
+    const slots = this.slots();
     const data = this.values();
-    if (data.length === 0 || this.state()) return [] as readonly { x: number; y: number }[];
-    if (data.length === 1) return [{ x: this.vbW / 2, y: this.vbH / 2 }];
+    if (data.length === 0 || this.state()) return [];
+    if (slots.length === 1) return [{ x: this.vbW / 2, y: this.vbH / 2 }];
 
     let min = data[0];
     let max = data[0];
@@ -238,44 +260,61 @@ export class WrSparkline {
     const pad = this.padding;
     const w = this.vbW - pad * 2;
     const h = this.vbH - pad * 2;
+    const last = slots.length - 1;
     // A series with no spread has no shape, and dividing by the old `|| 1` fallback
     // pinned every point to `pad + h` — the bottom edge — so a steady series at 500
     // read as rock bottom. Centred instead, which is what a lone datum already does.
-    if (max === min) {
-      return data.map((_, i) => ({ x: pad + (i / (data.length - 1)) * w, y: this.vbH / 2 }));
-    }
     const span = max - min;
-    return data.map((v, i) => ({
-      x: pad + (i / (data.length - 1)) * w,
-      y: pad + h - ((v - min) / span) * h,
-    }));
+    return slots.map((v, i) =>
+      v === null ? null : { x: pad + (i / last) * w, y: span === 0 ? this.vbH / 2 : pad + h - ((v - min) / span) * h }
+    );
+  });
+
+  /** The unbroken runs of points, in order: a hole ends one and the next reading starts another. */
+  private readonly runs = computed<readonly (readonly Point[])[]>(() => {
+    const runs: Point[][] = [];
+    let run: Point[] | null = null;
+    for (const point of this.points()) {
+      if (!point) run = null;
+      else if (run) run.push(point);
+      else runs.push((run = [point]));
+    }
+    return runs;
   });
 
   /**
-   * The line through every point. A lone point repeats itself: a subpath of one `M` is
+   * The line, a subpath per run, so a hole in the data is a hole in the line and never a
+   * straight segment across it. A lone point repeats itself: a subpath of one `M` is
    * never stroked, so a one-value sparkline with `showTip` off drew nothing at all, and
    * the round cap paints the repeat as a dot of the line's width.
    */
-  protected readonly linePath = computed(() => {
-    const points = this.points();
-    const path = points.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(2)} ${p.y.toFixed(2)}`).join(' ');
-    return points.length === 1 ? `${path} L ${points[0].x.toFixed(2)} ${points[0].y.toFixed(2)}` : path;
-  });
+  protected readonly linePath = computed(() =>
+    this.runs()
+      .map(run => {
+        const path = run.map((p, i) => `${i === 0 ? 'M' : 'L'} ${at(p)}`).join(' ');
+        return run.length === 1 ? `${path} L ${at(run[0])}` : path;
+      })
+      .join(' ')
+  );
 
+  /** The fill under the line, one closed shape per run of two points or more: one point has no width to fill. */
   protected readonly areaPath = computed(() => {
-    const pts = this.points();
-    if (pts.length < 2) return '';
     const baseY = this.vbH - this.padding;
-    const start = `M ${pts[0].x.toFixed(2)} ${baseY}`;
-    const line = pts.map(p => `L ${p.x.toFixed(2)} ${p.y.toFixed(2)}`).join(' ');
-    const close = `L ${pts[pts.length - 1].x.toFixed(2)} ${baseY} Z`;
-    return `${start} ${line} ${close}`;
+    return this.runs()
+      .filter(run => run.length > 1)
+      .map(run => {
+        const start = `M ${run[0].x.toFixed(2)} ${baseY}`;
+        const line = run.map(p => `L ${at(p)}`).join(' ');
+        const close = `L ${run[run.length - 1].x.toFixed(2)} ${baseY} Z`;
+        return `${start} ${line} ${close}`;
+      })
+      .join(' ');
   });
 
-  /** A zero-length line at the last point, which a round cap paints as the tip dot. */
+  /** A zero-length line at the last reading, which a round cap paints as the tip dot. */
   protected readonly tipPath = computed(() => {
-    const last = this.points().at(-1);
-    return last ? `M ${last.x.toFixed(2)} ${last.y.toFixed(2)} h 0` : null;
+    const last = this.runs().at(-1)?.at(-1);
+    return last ? `M ${at(last)} h 0` : null;
   });
 
   protected readonly viewBox = `0 0 ${this.vbW} ${this.vbH}`;
@@ -312,9 +351,10 @@ export class WrSparkline {
   protected readonly tip = useChartTooltip(
     this.tooltip,
     index => {
-      const value = this.values()[index];
+      // A hole has no value to show and no marker: over one the chip closes.
+      const value = this.slots()[index] ?? null;
       const marker = this.marker()?.nativeElement;
-      if (value === undefined || !marker) return null;
+      if (value === null || !marker) return null;
       return {
         datum: { label: this.ariaLabel() ?? undefined, value: this.numbers.value(value), color: this.color() },
         anchor: marker,
@@ -363,9 +403,9 @@ export class WrSparkline {
   }
 
   /**
-   * The point nearest the pointer, along x only — the points are evenly spaced, so
-   * that is a rounding rather than a search. A box with no width (nothing laid out
-   * yet) answers nothing rather than a NaN index.
+   * The slot nearest the pointer, along x only — the slots are evenly spaced, so
+   * that is a rounding rather than a search, and a hole is a slot like any other. A box
+   * with no width (nothing laid out yet) answers nothing rather than a NaN index.
    */
   private indexAt(clientX: number, box: DOMRect): number | null {
     const count = this.points().length;

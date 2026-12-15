@@ -23,6 +23,8 @@ import {
 
 import {
   WrChartState,
+  WrChartTable,
+  type WrChartTableData,
   useChartHover,
   useChartNumbers,
   useChartSize,
@@ -116,8 +118,9 @@ interface Measured {
  * "Revenue: 270 of target 250" (`bulletChart.summary`) — and described by the sub-label.
  * The label and the sub-label beside it are `aria-hidden`, since the sentence and the
  * description already carry them, and so are the scale's ticks. The bands have no names,
- * so they are not announced: say what they mean in `ariaLabel` where it matters. There is
- * no data table, since there is one number, and no tab stop.
+ * so the sentence leaves them out: say what they mean in `ariaLabel` where it matters, or
+ * set `dataTable`, which lists the value, the target and each band's limits in a table
+ * only a screen reader reaches. There is no tab stop.
  *
  * @see https://ngwr.dev/charts/bullet-chart
  */
@@ -131,7 +134,7 @@ interface Measured {
     // drawing takes the whole width rather than leaving a gap where a column would be.
     '[class.wr-bullet-chart--labelled]': 'labelled()',
   },
-  imports: [WrChartState],
+  imports: [WrChartState, WrChartTable],
 })
 export class WrBulletChart {
   /**
@@ -214,6 +217,18 @@ export class WrBulletChart {
    * rest on the chip instead, as WCAG 1.4.13 asks of a hint. @default true
    */
   readonly tooltip = input<boolean | 'hoverable', unknown>(true, { transform: wrCoerceChartTooltip });
+
+  /**
+   * Render the figures as a table for a screen reader, beside the drawing: a row for the
+   * value, one for the target, and one per band with the limits it runs between, each
+   * number written as the tooltip writes it. A missing value or target has no row.
+   *
+   * The drawing's name says the value and the target and leaves the bands out, since they
+   * have no names. The table is where their limits can be read. It is clipped to nothing:
+   * it takes no room, draws nothing and holds no tab stop.
+   * @default false
+   */
+  readonly dataTable = input(false, { transform: coerceBooleanProperty });
 
   /**
    * A request for the measure is in flight: the bands, the bar and the marker give way to
@@ -498,6 +513,36 @@ export class WrBulletChart {
     return target === null
       ? this.summaryNoTargetText({ label, value: this.numbers.value(value) })
       : this.summaryText({ label, value: this.numbers.value(value), target: this.numbers.value(target) });
+  });
+
+  private readonly valueWord = wrReadI18nText('bulletChart.value', 'Value');
+  private readonly rangeName = useI18nFormatter('bulletChart.range', 'Range {{index}}');
+  private readonly rangeLimits = useI18nFormatter('bulletChart.rangeValue', '{{from}} – {{to}}');
+
+  /**
+   * The figures for `dataTable`: the chart's name as the caption and its subject as the one
+   * column, then a row for the value, one for the target and one per band, from the limit
+   * before it to its own. The first band runs from the scale's start. Every limit given
+   * has a row, whether or not the scale leaves its band room to be drawn.
+   */
+  protected readonly tableData = computed<WrChartTableData>(() => {
+    const value = this.value();
+    const target = this.target();
+    const limits = this.limits();
+    const rows = [
+      ...(value === null ? [] : [{ header: this.valueWord(), cells: [this.numbers.value(value)] }]),
+      ...(target === null ? [] : [{ header: this.targetWord(), cells: [this.numbers.value(target)] }]),
+      ...limits.map((limit, index) => ({
+        header: this.rangeName({ index: index + 1 }),
+        cells: [
+          this.rangeLimits({
+            from: this.numbers.value(index === 0 ? this.scale().min : limits[index - 1]),
+            to: this.numbers.value(limit),
+          }),
+        ],
+      })),
+    ];
+    return { caption: this.resolvedAriaLabel(), columns: [this.subject()], groups: [{ rows }] };
   });
 
   /**

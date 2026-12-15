@@ -331,6 +331,9 @@ export const wrCs: WrI18nCatalog = {
   bulletChart: {
     label: 'Odrážkový graf',
     target: 'Cíl',
+    value: 'Hodnota',
+    range: 'Pásmo {{index}}',
+    rangeValue: '{{from}} – {{to}}',
     summary: '{{label}}: {{value}} z cíle {{target}}',
     summaryNoTarget: '{{label}}: {{value}}',
     summaryNoValue: '{{label}}: bez hodnoty, cíl {{target}}',

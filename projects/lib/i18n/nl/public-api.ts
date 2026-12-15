@@ -336,6 +336,9 @@ export const wrNl: WrI18nCatalog = {
   bulletChart: {
     label: 'Bulletgrafiek',
     target: 'Doel',
+    value: 'Waarde',
+    range: 'Bereik {{index}}',
+    rangeValue: '{{from}} – {{to}}',
     summary: '{{label}}: {{value}} van doel {{target}}',
     summaryNoTarget: '{{label}}: {{value}}',
     summaryNoValue: '{{label}}: geen waarde, doel {{target}}',

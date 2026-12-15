@@ -595,6 +595,30 @@ describe('WrColorPicker', () => {
       expect(value().toLowerCase()).toBe('#ff8800e6');
     });
 
+    it('takes the coarse step on PageUp and PageDown, on both sliders', () => {
+      expect(key(hue(), 'PageUp')).toBe(true);
+      expect(hue().getAttribute('aria-valuenow')).toBe('42');
+
+      expect(key(hue(), 'PageDown')).toBe(true);
+      key(hue(), 'PageDown');
+      expect(hue().getAttribute('aria-valuenow')).toBe('22');
+
+      key(alphaBar()!, 'PageDown');
+      expect(alphaBar()!.getAttribute('aria-valuenow')).toBe('90');
+      expect(value().toLowerCase()).toContain('e6');
+
+      key(alphaBar()!, 'PageUp');
+      key(alphaBar()!, 'PageUp');
+      expect(alphaBar()!.getAttribute('aria-valuenow')).toBe('100');
+    });
+
+    it('stops PageDown at the low end of the hue', () => {
+      key(hue(), 'Home');
+      key(hue(), 'PageDown');
+
+      expect(hue().getAttribute('aria-valuenow')).toBe('0');
+    });
+
     it('runs the sv canvas along saturation left to right and brightness up and down', () => {
       key(sv(), 'ArrowLeft', { shiftKey: true });
       expect(sv().getAttribute('aria-label')).toBe('Saturation and brightness, 90% and 100%');

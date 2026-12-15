@@ -331,6 +331,9 @@ export const wrId: WrI18nCatalog = {
   bulletChart: {
     label: 'Diagram peluru',
     target: 'Sasaran',
+    value: 'Nilai',
+    range: 'Rentang {{index}}',
+    rangeValue: '{{from}} – {{to}}',
     summary: '{{label}}: {{value}} dari sasaran {{target}}',
     summaryNoTarget: '{{label}}: {{value}}',
     summaryNoValue: '{{label}}: tanpa nilai, sasaran {{target}}',

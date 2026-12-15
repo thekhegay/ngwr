@@ -336,6 +336,9 @@ export const wrIt: WrI18nCatalog = {
   bulletChart: {
     label: 'Grafico bullet',
     target: 'Obiettivo',
+    value: 'Valore',
+    range: 'Intervallo {{index}}',
+    rangeValue: '{{from}} – {{to}}',
     summary: '{{label}}: {{value}} su un obiettivo di {{target}}',
     summaryNoTarget: '{{label}}: {{value}}',
     summaryNoValue: '{{label}}: nessun valore, obiettivo {{target}}',

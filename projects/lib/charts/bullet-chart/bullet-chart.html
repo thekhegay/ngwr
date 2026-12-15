@@ -62,6 +62,12 @@
   </div>
 }
 
+@if (dataTable() && !shown) {
+  <!-- The figures for a screen reader who wants the bands' limits too, beside the drawing
+       rather than inside its `img`. Clipped to nothing by its own stylesheet. -->
+  <wr-chart-table [data]="tableData()" />
+}
+
 @if (showScale()) {
   <div class="wr-bullet-chart__scale" aria-hidden="true">
     @for (tick of ticks(); track $index) {

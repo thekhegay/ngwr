@@ -335,6 +335,9 @@ export const wrJa: WrI18nCatalog = {
   bulletChart: {
     label: 'ブレットチャート',
     target: '目標',
+    value: '値',
+    range: '範囲 {{index}}',
+    rangeValue: '{{from}}〜{{to}}',
     summary: '{{label}}: {{value}}（目標 {{target}}）',
     summaryNoTarget: '{{label}}: {{value}}',
     summaryNoValue: '{{label}}: 値なし、目標 {{target}}',
