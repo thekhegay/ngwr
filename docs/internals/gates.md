@@ -82,7 +82,7 @@ are value-set identities, and no binding changes.
 | ------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------- |
 | PR      | `ci.yml`, PRs into and pushes to `main`      | `lint`, `test`, `check:api-docs`, `check:css-vars`, `build:lib`, `check:package`, `build:showcase` |
 | Nightly | `nightly.yml`, 20:00 UTC                     | `site-checks.yml`: `build:showcase` once, then `check:a11y`, `check:contrast` (four jobs, one per theme and `prefers-contrast` mode), `check:state-a11y`, `check:layout` and `check:rtl-layout` in parallel on its `dist/showcase`; `test` + `build:lib` on Node 22 and 24 |
-| Release | `release.yml`, before it cuts the release PR | the same `check:release` set as parallel jobs: lint and docs checks, test and package checks, and the same `site-checks.yml` as the nightly |
+| Release | `release.yml`, before it cuts the release PR | the same `check:release` set as parallel jobs: lint and docs checks, test and package checks, the same `site-checks.yml` as the nightly, and `perf.yml`: `check:perf` on its own build of `projects/bench` |
 
 **`check:nav` is the last step of `build:showcase`** (`scripts/check/nav.ts`),
 so it runs in every tier that builds the site, `check:release` included, with no
@@ -101,12 +101,33 @@ finished nightly checked; a manual dispatch always runs. A failed job opens one
 `Nightly failed` issue (or comments on the open one) with the date, the SHA,
 the run and the failed jobs, and the next green nightly closes it. The lists
 are parsed into `prGates` / `nightlyGates` in `#core/generated/quality`.
-The release and the nightly call one reusable workflow, so the site checks run the same way in both. `pnpm check:nightly` and `pnpm check:release` run a tier by hand in one chain (Playwright's
+The release and the nightly call one reusable workflow, so the site checks run the same way in both. `perf.yml` is reusable too and runs only before a release; a manual dispatch runs it on any branch, and with `update` it re-records the baseline on the runner and uploads it. `pnpm check:nightly` and `pnpm check:release` run a tier by hand in one chain (Playwright's
 Chromium needed; the Node 22 / 24 job has no local twin) — not to be confused with
 `release:check`, the CHANGELOG guard in `publish.yml`, which also re-runs
 `pnpm lint` + `pnpm build:lib` before it ships. Commit subjects are checked by
 the commitlint `commit-msg` hook; PR titles are not, since a rebase merge
 never puts one in the history.
+
+**`check:perf` measures the library, not the site** (`scripts/check/perf.ts`).
+It builds `projects/bench` and, for each fixture, mounts one component, runs its
+steps and destroys it: two warm-up cycles, then five measured ones, a fresh tab
+per fixture.
+
+| It fails on                | Rule                                                                                                                              |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| A count that grows         | DOM nodes, listeners, documents (after a forced GC), pending timeouts, intervals, observers, listeners on `window` / `document` / `<body>`: a rise in all but one interval and no fall. One rise is a cache |
+| Something left behind      | an overlay pane, an extra child of `<body>`, a changed attribute on `<html>`, `<body>` or a child of it, a timer, observer or global listener the cycle created |
+| A count above its baseline | layouts, style recalculations and elements per step, against `scripts/baselines/perf.json`, by more than `TOLERANCE`             |
+| A fixture that breaks      | a step that throws, a page error, a console error                                                                                 |
+
+The heap is printed and fails only on a near-linear climb above `HEAP_SLOPE`.
+Times are printed and never compared. A `clocked` fixture animates on its own,
+so its counts follow the clock and are not compared either. `--update`
+re-records, `--only=<regex>` narrows, `--dist` reuses `dist/bench`, and
+`--channel=chrome` (or `NGWR_PERF_CHANNEL`) drives the installed Chrome where
+Playwright's Chromium is absent. A leftover names its source as the bench app
+saw it (`listener window resize`, `ResizeObserver on div.wr-table`), which a
+heap number cannot.
 
 **[ngtrue](https://ngtrue.khegay.dev) checks the controls and the package.** It
 is a dev dependency with two halves here. `form/signal-forms-conformance.spec.ts`

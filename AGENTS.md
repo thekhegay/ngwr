@@ -38,6 +38,8 @@ A pnpm + Angular CLI monorepo:
   `@angular/build:library`, not ng-packagr.
 - **`projects/showcase/`** is the docs site (ngwr.dev). Shared doc scaffolding is
   in `app/_core/` (alias `#core/*`).
+- **`projects/bench/`** is the app `check:perf` measures: one fixture per
+  component, never published or deployed.
 - **`projects/starter/`** is the StackBlitz starter, a standalone npm app on ngwr
   from npm, outside the root `angular.json` and `pnpm install`.
 - **`projects/lib/theme/`** is the styling foundation: `--wr-*` tokens and SCSS
@@ -146,6 +148,7 @@ from `ngwr/utils`, never from `ngwr/utils/types`, which is not an entry point.
 | RTL layout sweep  | `pnpm check:rtl-layout` (Chromium, LTR vs RTL overflow per route — **nightly**)                     |
 | Dangling tokens   | `pnpm check:tokens` (a `var(--wr-color-…)` / `var(--wr-border-…)` at a token nothing declares — a `pnpm lint` stage) |
 | Layout geometry   | `pnpm check:layout` (box sizes vs `scripts/baselines/layout.json`; `--update` re-records — **nightly**)        |
+| Leaks and cost    | `pnpm check:perf` (builds `projects/bench`, then mounts, drives and destroys each fixture in Chromium: leaks fail, counts vs `scripts/baselines/perf.json`; `--update` re-records, `--only=<regex>` narrows; **release**) |
 | API-docs drift    | `pnpm check:api-docs` (docs tables vs the library JSDoc); `pnpm gen:api-docs` rewrites the data      |
 | Selector map      | `pnpm gen:selectors` (every `@Component` / `@Directive` selector → symbol + subpath, for the docs' code tabs, `check:attrs` and `gen:install`); `check:selectors` gates the committed copy — a `pnpm lint` stage |
 | Component hooks   | `pnpm gen:css-vars` (the `--wr-<name>-*` each component publishes → the docs' CSS-variables tables); `check:css-vars` gates the committed copy |

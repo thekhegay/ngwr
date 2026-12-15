@@ -83,9 +83,16 @@ jobs:
     if: github.ref == 'refs/heads/main' || (github.ref == 'refs/heads/next' && inputs.bump == 'rc')
     uses: $/.github/workflows/site-checks.yml
 
+  perf:
+    name: Leaks and cost
+    permissions:
+      contents: read
+    if: github.ref == 'refs/heads/main' || (github.ref == 'refs/heads/next' && inputs.bump == 'rc')
+    uses: $/.github/workflows/perf.yml
+
   release-pr:
     name: Cut release PR
-    needs: [lint, test, site]
+    needs: [lint, test, site, perf]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
