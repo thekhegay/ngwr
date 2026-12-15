@@ -106,3 +106,16 @@ export function drag(target: Element, from: readonly [number, number], to: reado
   }
   at('up', to);
 }
+
+/** Resolves once nothing in the document matches `selector`: for what a root service removes on its own clock. */
+export function gone(selector: string): Promise<void> {
+  return new Promise(resolve => {
+    if (!document.querySelector(selector)) return resolve();
+    const observer = new MutationObserver(() => {
+      if (document.querySelector(selector)) return;
+      observer.disconnect();
+      resolve();
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+  });
+}
