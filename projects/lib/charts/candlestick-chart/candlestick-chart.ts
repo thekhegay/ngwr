@@ -32,6 +32,7 @@ import {
   useChartSize,
   useChartState,
   wrChartAxis,
+  wrCoerceChartBound,
   wrChartLongest,
   wrChartRound,
 } from 'ngwr/charts/core';
@@ -184,6 +185,7 @@ interface DrawnCandle {
     // A rising body drawn as an outline; one too narrow for that is dotted, see `dense`.
     '[class.wr-candlestick-chart--hollow]': 'hollow()',
     '[class.wr-candlestick-chart--dense]': 'dense()',
+    '[class.wr-candlestick-chart--bounded]': 'min() !== null || max() !== null',
     // Variables of their own rather than the hooks, which an author sets from outside: a
     // `null` binding wipes a value of its own name from the host's `style` attribute.
     '[style.--wr-candlestick-chart-input-increase-color]': 'increaseColor()',
@@ -234,6 +236,18 @@ export class WrCandlestickChart {
 
   /** The axis' compact ticks and the prices at the data's own precision, in `LOCALE_ID` unless `valueFormat` is given. */
   private readonly numbers = useChartNumbers(this.valueFormat);
+
+  /**
+   * The low end of the price axis. `null` fits it to the data. A number holds the axis there
+   * whatever the data, so several charts can share one scale. A candle that reaches past it is cut off at the edge of the plot, and the tooltip and the data table still give its prices. @default null
+   */
+  readonly min = input<number | null, unknown>(null, { transform: wrCoerceChartBound });
+
+  /**
+   * The high end of the price axis, held the way `min` is. With `min` above it, the two are
+   * swapped. @default null
+   */
+  readonly max = input<number | null, unknown>(null, { transform: wrCoerceChartBound });
 
   /** The plot's height in px, at least 80. @default 240 */
   readonly height = input(240, { transform: (v: unknown): number => Math.max(80, coerceNumberProperty(v, 240)) });
@@ -399,7 +413,8 @@ export class WrCandlestickChart {
    * nothing to draw, the 0 to 1 frame.
    *
    * A high below the body or a low above it counts as the body's edge, so nothing is
-   * drawn outside the frame. Read off the merged candles, which keep the data's extremes.
+   * drawn outside the frame. `min` and `max` hold an end where they say, and the
+   * stylesheet cuts what reaches past it. Read off the merged candles, which keep the data's extremes.
    */
   protected readonly axis = computed(() => {
     let lo = Number.POSITIVE_INFINITY;
@@ -408,7 +423,7 @@ export class WrCandlestickChart {
       lo = Math.min(lo, d.low, d.open, d.close);
       hi = Math.max(hi, d.high, d.open, d.close);
     }
-    return wrChartAxis(lo, hi, { symmetric: true });
+    return wrChartAxis(lo, hi, { symmetric: true, bounds: { min: this.min(), max: this.max() } });
   });
 
   /**

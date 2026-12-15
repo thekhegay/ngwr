@@ -146,6 +146,9 @@
   --wr-chart-state-error-color: var(--wr-color-danger-ink);
   --wr-chart-state-spinner-size: 1em;
   --wr-chart-state-spinner-color: var(--wr-chart-1);
+  // The compact form's mark for no data and for a failed load: a short dash.
+  --wr-chart-state-dash-size: 1em;
+  --wr-chart-state-dash-width: 2px;
   // A plate under the spinner and the words, so the gridlines and a track do not run
   // through them, and the muted and error colours keep the contrast they are measured
   // to against the surface.
@@ -176,6 +179,37 @@
     padding: var(--wr-chart-state-padding);
     border-radius: var(--wr-chart-state-radius);
     background: var(--wr-chart-state-bg);
+  }
+
+  // For a chart too small for words: the mark alone, with no plate under it. The message
+  // stays for assistive technology, clipped the way the data table is.
+  &--compact {
+    padding: 0;
+  }
+
+  &--compact &__plate {
+    gap: 0;
+    padding: 0;
+    background: none;
+  }
+
+  &--compact &__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  // No data, or a failed load: a dash in the state's own colour, where the spinner is
+  // while loading.
+  &--compact:not(&--loading) &__plate::before {
+    content: '';
+    width: var(--wr-chart-state-dash-size);
+    border-block-start: var(--wr-chart-state-dash-width) solid currentColor;
+    border-radius: var(--wr-chart-state-dash-width);
   }
 
   // A ring with one arc of it painted, turning. Still under reduced motion, where the

@@ -529,6 +529,7 @@ export const wrSv: WrI18nCatalog = {
   },
   sparkline: {
     value: 'Värde',
+    state: '{{label}}: {{state}}',
   },
   knob: {
     label: 'Värde',

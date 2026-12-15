@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Line Chart"
-  updated="16.5.0"
+  updated="17.4.0"
   description="One or more series of values as lines or as an area chart, overlaid or stacked."
   [keywords]="['line-chart', 'wr-line-chart', 'area-chart', 'stacked-area']"
   [labels]="['Component']"
@@ -54,6 +54,25 @@
         <div>
           <p class="ngwr-demo-pair__caption">Both off</p>
           <wr-line-chart [series]="series" [xLabels]="xLabels" [height]="180" [showGrid]="false" [showAxis]="false" />
+        </div>
+      </div>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+  <ngwr-doc-section
+    title="Fixed axis"
+    description="`min` and `max` set the ends of the y axis. A percentage line stays on 0 to 100, and two charts with the same bounds share one scale. A value past a bound is cut off at the edge of the plot. The tooltip and the data table still show it."
+  >
+    <ngwr-doc-snippet [code]="snippets.bounds">
+      <div class="ngwr-demo-pair">
+        <div>
+          <p class="ngwr-demo-pair__caption">Fitted to the data (default)</p>
+          <wr-line-chart [series]="hits" [xLabels]="xLabels" [height]="180" />
+        </div>
+        <div>
+          <p class="ngwr-demo-pair__caption">
+            <code>[min]="0" [max]="100"</code>
+          </p>
+          <wr-line-chart [series]="hits" [xLabels]="xLabels" [height]="180" [min]="0" [max]="100" />
         </div>
       </div>
     </ngwr-doc-snippet>

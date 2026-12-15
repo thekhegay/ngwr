@@ -144,4 +144,94 @@ describe('wrChartAxis', () => {
     // Nonsense falls back to four.
     expect(wrChartAxis(0, 100, { tickCount: 0 }).step).toBe(wrChartAxis(0, 100).step);
   });
+
+  describe('bounds', () => {
+    it('holds both ends where they are given, whatever the data', () => {
+      expect(wrChartAxis(62, 81, { bounds: { min: 0, max: 100 } })).toEqual({
+        min: 0,
+        max: 100,
+        step: 25,
+        ticks: [100, 75, 50, 25, 0],
+      });
+      // Data past a bound does not move it.
+      expect(wrChartAxis(-40, 250, { bounds: { min: 0, max: 100 } })).toMatchObject({ min: 0, max: 100 });
+    });
+
+    it('holds one end and fits the other', () => {
+      // The top is the data's, snapped and lifted off the peak as usual.
+      expect(wrChartAxis(62, 80, { bounds: { min: 50 } })).toEqual({
+        min: 50,
+        max: 90,
+        step: 10,
+        ticks: [90, 80, 70, 60, 50],
+      });
+      expect(wrChartAxis(3, 35, { bounds: { max: 100 } })).toMatchObject({ min: 0, max: 100, step: 25 });
+    });
+
+    it('keeps the ticks on whole steps inside a range that does not end on one', () => {
+      expect(wrChartAxis(0, 10, { bounds: { min: 5, max: 95 } })).toEqual({
+        min: 5,
+        max: 95,
+        step: 25,
+        ticks: [75, 50, 25],
+      });
+    });
+
+    it('wins over includeZero and is never lifted off the data', () => {
+      const axis = wrChartAxis(60, 100, { includeZero: true, symmetric: true, bounds: { min: 50, max: 100 } });
+      expect(axis).toMatchObject({ min: 50, max: 100 });
+    });
+
+    it('swaps two bounds given in the wrong order', () => {
+      expect(wrChartAxis(1, 2, { bounds: { min: 100, max: 0 } })).toMatchObject({ min: 0, max: 100 });
+    });
+
+    it('gives a range with no span one above its lower end', () => {
+      expect(wrChartAxis(1, 2, { bounds: { min: 40, max: 40 } })).toMatchObject({ min: 40, max: 80 });
+      // The data ends below the floor.
+      expect(wrChartAxis(1, 2, { bounds: { min: 40 } })).toMatchObject({ min: 40, max: 80 });
+      // The data starts above the ceiling.
+      expect(wrChartAxis(8, 9, { bounds: { max: 4 } })).toMatchObject({ min: 0, max: 4 });
+    });
+
+    it('draws the bounds with no data, and the empty frame with only one of them', () => {
+      expect(wrChartAxis(Number.NaN, Number.NaN, { bounds: { min: 0, max: 100 } }).ticks).toEqual([100, 75, 50, 25, 0]);
+      expect(wrChartAxis(Number.NaN, Number.NaN, { bounds: { min: null, max: undefined } })).toEqual(
+        wrChartAxis(Number.NaN, Number.NaN)
+      );
+    });
+
+    it('reads a bound that is not finite as none', () => {
+      expect(wrChartAxis(0, 35, { bounds: { min: Number.NaN, max: Number.POSITIVE_INFINITY } })).toEqual(
+        wrChartAxis(0, 35)
+      );
+    });
+
+    it.each([
+      [{ min: 1e308 }],
+      [{ min: Number.MAX_VALUE }],
+      [{ max: -Number.MAX_VALUE }],
+      [{ min: -1e308, max: 1e308 }],
+    ])('fits the data when %o leaves no span a number can hold', bounds => {
+      expect(wrChartAxis(100, 150, { bounds })).toEqual(wrChartAxis(100, 150));
+    });
+
+    it('keeps the ticks of a held range near the largest number', () => {
+      const { ticks } = wrChartAxis(100, 150, { bounds: { min: 1e308, max: 1.1e308 } });
+      expect(ticks.length).toBeGreaterThan(1);
+      expect(ticks.every(Number.isFinite)).toBe(true);
+    });
+
+    it('draws no tick outside the held ends at a large offset', () => {
+      const axis = wrChartAxis(1, 2, { bounds: { min: 100000000.1, max: 100000000.5 } });
+      for (const tick of axis.ticks) {
+        expect(tick).toBeGreaterThanOrEqual(100000000.1);
+        expect(tick).toBeLessThanOrEqual(100000000.5);
+      }
+    });
+
+    it('still snaps a quotient a hair off a whole number', () => {
+      expect(wrChartAxis(0, 0.3, { bounds: { min: 0, max: 0.3 }, tickCount: 12 }).ticks).toContain(0.3);
+    });
+  });
 });

@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2495 hook(s) across 122 page(s). A property is here only when the
+ * 2499 hook(s) across 122 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 84 declaration(s) are one component setting
@@ -2046,6 +2046,8 @@ export const CSS_VARS = {
       { name: "--wr-popconfirm-bg", default: "var(--wr-color-surface)", scope: ".wr-popconfirm" },
       { name: "--wr-popconfirm-border", default: "var(--wr-border-base)", scope: ".wr-popconfirm" },
       { name: "--wr-popconfirm-color", default: "var(--wr-color-on-surface)", scope: ".wr-popconfirm" },
+      { name: "--wr-popconfirm-error-color", default: "var(--wr-color-danger-ink)", scope: ".wr-popconfirm" },
+      { name: "--wr-popconfirm-error-gap", default: "var(--wr-space-xs)", scope: ".wr-popconfirm" },
       { name: "--wr-popconfirm-font-family", default: "var(--wr-font-family-base)", scope: ".wr-popconfirm" },
       { name: "--wr-popconfirm-message-font-size", default: "var(--wr-text-sm)", scope: ".wr-popconfirm" },
       { name: "--wr-popconfirm-message-line-height", default: "var(--wr-text-sm-leading)", scope: ".wr-popconfirm" },

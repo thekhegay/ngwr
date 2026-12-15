@@ -553,6 +553,7 @@ export const wrAr: WrI18nCatalog = {
   },
   sparkline: {
     value: 'القيمة',
+    state: '{{label}}: {{state}}',
   },
   knob: {
     label: 'القيمة',

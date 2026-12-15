@@ -15,6 +15,8 @@ import {
   forwardRef,
   input,
   model,
+  output,
+  untracked,
 } from '@angular/core';
 
 import { useI18nText } from 'ngwr/i18n';
@@ -29,7 +31,8 @@ import { WR_STEPPER, type WrStepperContext } from './tokens';
  * body of the currently active one.
  *
  * Two-way bind `[(active)]` to the active step index. Set `linear="true"`
- * to forbid jumping past incomplete steps.
+ * to forbid jumping past incomplete steps. With `controlled` the stepper asks
+ * through `activeRequest` and moves only when the app writes `active`.
  *
  * @example
  * ```html
@@ -58,6 +61,24 @@ import { WR_STEPPER, type WrStepperContext } from './tokens';
 export class WrStepper implements WrStepperContext {
   /** Index of the currently visible step. */
   readonly active = model(0);
+
+  /**
+   * Leave `active` to the app. A header click, `next()`, `prev()` and `goTo()`
+   * emit `activeRequest` with the step asked for and write nothing: the stepper
+   * stays on the bound step until the app binds a new one. A bound `active`
+   * outside the range is asked for as the nearest step through `activeRequest`.
+   * `linear` and a disabled step refuse a header click as before. For a wizard
+   * that saves or checks a step on the server before it moves on.
+   *
+   * @default false
+   */
+  readonly controlled = input(false, { transform: coerceBooleanProperty });
+
+  /**
+   * The step the user asked for. Emitted only while `controlled`, in place of
+   * the write to `active`.
+   */
+  readonly activeRequest = output<number>();
 
   /** Layout direction. @default 'horizontal' */
   readonly orientation = input<'horizontal' | 'vertical'>('horizontal');
@@ -133,7 +154,9 @@ export class WrStepper implements WrStepperContext {
       const current = this.active();
       // NaN and a fraction from the host are repaired here: `Math.min` and `Math.max` keep NaN.
       const clamped = Number.isFinite(current) ? Math.min(Math.max(0, Math.floor(current)), last) : 0;
-      if (clamped !== current) this.active.set(clamped);
+      if (clamped === current) return;
+      if (this.controlled()) untracked(() => this.activeRequest.emit(clamped));
+      else this.active.set(clamped);
     });
   }
 
@@ -164,8 +187,9 @@ export class WrStepper implements WrStepperContext {
   goTo(index: number): void {
     const last = this.steps().length - 1;
     if (last < 0) return;
-    const clamped = Math.min(Math.max(0, index), last);
-    this.active.set(clamped);
+    const clamped = Number.isFinite(index) ? Math.min(Math.max(0, Math.floor(index)), last) : 0;
+    if (!this.controlled()) this.active.set(clamped);
+    else if (clamped !== this.active()) this.activeRequest.emit(clamped);
   }
 
   next(): void {

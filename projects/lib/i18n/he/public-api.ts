@@ -548,6 +548,7 @@ export const wrHe: WrI18nCatalog = {
   },
   sparkline: {
     value: 'ערך',
+    state: '{{label}}: {{state}}',
   },
   knob: {
     label: 'ערך',

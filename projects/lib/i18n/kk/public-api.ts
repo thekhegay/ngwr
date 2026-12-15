@@ -540,6 +540,7 @@ export const wrKk: WrI18nCatalog = {
   },
   sparkline: {
     value: 'Мәні',
+    state: '{{label}}: {{state}}',
   },
   knob: {
     label: 'Мәні',

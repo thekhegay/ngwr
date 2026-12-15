@@ -40,13 +40,20 @@ import {
   wrIsComposing,
   wrToClassList,
   wrCheckStyles,
+  type WrAction,
   type WrClassInput,
+  wrKeyedActionOutcome,
   wrNoteFocusReturn,
   wrRestoreFocus,
 } from 'ngwr/utils';
 
 import { WrPopconfirmPanel } from './popconfirm-panel';
-import { type WrPopconfirmAction, type WrPopconfirmPosition, wrPopconfirmPositions } from './types';
+import {
+  type WrPopconfirmAction,
+  type WrPopconfirmError,
+  type WrPopconfirmPosition,
+  wrPopconfirmPositions,
+} from './types';
 
 /**
  * How close, in px, `withPush` may park the panel to the viewport edge — the
@@ -173,10 +180,14 @@ export class WrPopconfirm {
    *
    * Takes a `wrAction()`, which succeeds when its `status()` ends as
    * `'success'` and keeps the failure in its `error()`, or a function that
-   * returns a promise, which fails by rejecting. The rejection is caught and
-   * dropped, so a function that has an error to show catches it and throws
-   * again. Pass the `wrAction()` itself, never `() => action.run()`: `run()`
-   * never rejects.
+   * returns a promise, which fails by rejecting. Pass the `wrAction()` itself,
+   * never `() => action.run()`: `run()` never rejects.
+   *
+   * A list with a popconfirm per row takes a `wrKeyedAction()` and the row's
+   * key in `confirmKey`. The panel runs the action for that key and reads that
+   * run's own outcome, so a failure in another row changes nothing here.
+   *
+   * `confirmError` is the text the panel shows after a failure.
    *
    * Your own `close()`, `wrPopconfirmDisabled` and the trigger leaving the page
    * still close a waiting panel, and the late answer then fires nothing.
@@ -193,6 +204,35 @@ export class WrPopconfirm {
    * @default null
    */
   readonly confirmAction = input<WrPopconfirmAction | null>(null);
+
+  /**
+   * The key Confirm runs a `wrKeyedAction()` for: the row's id in a list.
+   * Read when Confirm is clicked. Has no effect on a `wrAction()` or a function.
+   *
+   * @example
+   * ```ts
+   * readonly remove = wrKeyedAction((id: string) => this.api.remove(id));
+   * ```
+   * ```html
+   * <wr-btn wrPopconfirm="Delete this file?" [confirmAction]="remove" [confirmKey]="file.id">Delete</wr-btn>
+   * ```
+   *
+   * @default undefined
+   */
+  readonly confirmKey = input<unknown>(undefined);
+
+  /**
+   * The text the panel shows when `confirmAction` fails: a string, or a
+   * function that gets the error and returns the text. The error is the
+   * rejection of a function, the `error()` of a `wrAction()`, or what the
+   * run for `confirmKey` rejected with. The text is announced once, and goes
+   * on the next try and when the panel closes. `null`, or a function that
+   * returns nothing, shows no text: the panel stays open and Confirm stops
+   * loading. The library ships no text of its own.
+   *
+   * @default null
+   */
+  readonly confirmError = input<WrPopconfirmError | null>(null);
 
   /**
    * Fires when the user clicks confirm. With `confirmAction`, fires once the
@@ -232,6 +272,12 @@ export class WrPopconfirm {
   /** Bumped when the panel goes, so an answer that lands after it is dropped. */
   private flight = 0;
 
+  /** What the last try failed with, while the panel that ran it is open and no new try has started. */
+  private readonly failure = signal<{ readonly error: unknown } | null>(null);
+
+  /** The failure whose text was announced, so a later change of the text is not read out again. */
+  private announced: object | null = null;
+
   private readonly uid = ++popconfirmUid;
 
   /** @internal Public so the host binding can read it. */
@@ -239,11 +285,22 @@ export class WrPopconfirm {
 
   private readonly messageId = `wr-popconfirm-message-${this.uid}`;
 
+  private readonly errorId = `wr-popconfirm-error-${this.uid}`;
+
   constructor() {
     if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('popconfirm');
     this.destroyRef.onDestroy(() => this.dispose());
     effect(() => {
       if (this.disabled()) this.close();
+    });
+    effect(() => {
+      const failure = this.failure();
+      const source = this.confirmError();
+      const raw =
+        failure === null || source === null ? null : typeof source === 'function' ? source(failure.error) : source;
+      // An empty text is no text.
+      const text = raw === '' ? null : (raw ?? null);
+      untracked(() => this.showError(text, failure));
     });
   }
 
@@ -315,6 +372,7 @@ export class WrPopconfirm {
     this.panelRef = ref;
     ref.setInput('message', this.message());
     ref.setInput('messageId', this.messageId);
+    ref.setInput('errorId', this.errorId);
     ref.setInput('confirmText', this.resolvedConfirm());
     ref.setInput('cancelText', this.resolvedCancel());
     ref.setInput('confirmColor', this.confirmColor());
@@ -374,23 +432,65 @@ export class WrPopconfirm {
       return;
     }
     const mine = ++this.flight;
+    this.failure.set(null);
     this.setPending(true);
     // `aria-busy` on a focused button is not read out when it changes.
     void this.announcer.announce(untracked(this.busyLabel), 'polite');
-    const run =
-      typeof action === 'function'
-        ? new Promise(resolve => resolve(action())).then(
-            () => true,
-            () => false
-          )
-        : action.run().then(() => untracked(action.status) === 'success');
-    void run.then(succeeded => {
+    void this.run(action).then(failure => {
       if (mine !== this.flight) return;
       this.setPending(false);
-      if (!succeeded) return;
+      if (failure) {
+        this.failure.set(failure);
+        return;
+      }
       this.confirmed.emit();
       this.close();
     });
+  }
+
+  /** Runs the action and answers `null` when it succeeded, or what it failed with. Never rejects. */
+  private run(action: WrPopconfirmAction): Promise<{ readonly error: unknown } | null> {
+    if (typeof action === 'function') {
+      return new Promise(resolve => resolve(action())).then(
+        () => null,
+        (error: unknown) => ({ error })
+      );
+    }
+    if ('status' in action) {
+      return action
+        .run()
+        .then(() =>
+          untracked(action.status) === 'success'
+            ? null
+            : { error: untracked(() => (action as Partial<Pick<WrAction, 'error'>>).error?.()) }
+        );
+    }
+    // A keyed action keeps one `error` for every key, so the run's own outcome is read.
+    const flight = action.run(untracked(this.confirmKey));
+    return flight.then(() => {
+      const outcome = wrKeyedActionOutcome(flight);
+      if (outcome) return outcome.failed ? { error: outcome.error } : null;
+      // A wrapper returned its own promise: the action's last error is all that is left to read.
+      const error = untracked(action.error);
+      return error === undefined ? null : { error };
+    });
+  }
+
+  /** Puts the failure text in the panel, or takes it out, and reads a new failure's text out once. */
+  private showError(text: string | null, failure: object | null): void {
+    const panel = this.panelRef;
+    if (!panel || !this.overlayRef) return;
+    panel.setInput('error', text);
+    this.overlayRef.overlayElement.setAttribute(
+      'aria-describedby',
+      text ? `${this.messageId} ${this.errorId}` : this.messageId
+    );
+    // The panel grew or shrank by a line, and one above its trigger has to move with it.
+    panel.changeDetectorRef.detectChanges();
+    this.overlayRef.updatePosition();
+    if (!text || failure === this.announced) return;
+    this.announced = failure;
+    void this.announcer.announce(text, 'assertive');
   }
 
   private setPending(pending: boolean): void {
@@ -423,6 +523,8 @@ export class WrPopconfirm {
     this.panelRef = null;
     this.flight++;
     this.pending = false;
+    this.failure.set(null);
+    this.announced = null;
     this.openState.set(false);
     if (returnFocus) wrRestoreFocus(this.host.nativeElement, this.focusMonitor);
     else wrNoteFocusReturn(this.host.nativeElement);

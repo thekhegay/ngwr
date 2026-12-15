@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Sparkline"
-  updated="16.8.0"
+  updated="17.4.0"
   description="A small trend line with no axes, to sit beside a number."
   [keywords]="['sparkline', 'trend', 'wr-sparkline']"
   [labels]="['Component']"
@@ -52,6 +52,24 @@
           </p>
           <wr-sparkline [data]="data" ariaLabel="Signups" [tooltip]="false" style="width: 100%" />
         </div>
+      </div>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="States"
+    description='`loading` shows a spinner and `error` a dash in the error colour. A sparkline with no data shows a muted dash. There is no room for the message, so a sparkline with an `ariaLabel` says it in its name: "Signups: Loading…". The words come from `loadingLabel`, `errorLabel` and `emptyLabel`.'
+  >
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.states },
+        { label: 'TS', language: 'angular-ts', code: snippets.statesTs },
+      ]"
+    >
+      <div style="display: flex; align-items: center; gap: 1.5rem">
+        <wr-sparkline [data]="data" ariaLabel="Signups" loading />
+        <wr-sparkline [data]="data" ariaLabel="Signups" error />
+        <wr-sparkline [data]="[]" ariaLabel="Signups" />
       </div>
     </ngwr-doc-snippet>
   </ngwr-doc-section>

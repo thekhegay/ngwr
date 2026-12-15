@@ -3,7 +3,7 @@
   description="A multi-step flow with numbered headers."
   [keywords]="['stepper', 'wizard', 'wr-stepper']"
   [labels]="['Composite']"
-  updated="16.9.0"
+  updated="17.4.0"
 >
   <ngwr-doc-overview><ngwr-stepper-preview /></ngwr-doc-overview>
 
@@ -44,6 +44,34 @@
         <wr-btn outlined (click)="linearNext()">Next</wr-btn>
       </div>
     </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Controlled"
+    description="With `controlled`, a header click, `next()`, `prev()` and `goTo()` emit `activeRequest` and change nothing. The stepper moves when you write `active`, so a wizard can save a step first and stay on it when the save fails."
+  >
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.controlledHtml },
+        { label: 'TS', language: 'typescript', code: snippets.controlledTs },
+      ]"
+    >
+      <div style="width: 100%; display: flex; flex-direction: column; gap: 0.5rem">
+        <span style="color: var(--wr-color-on-surface-muted); font-size: 0.875rem">{{ saveState() }}</span>
+        <wr-stepper controlled [active]="saved()" (activeRequest)="save($event)">
+          <wr-step label="Account">
+            <p>Tell us about your account.</p>
+          </wr-step>
+          <wr-step label="Profile">
+            <p>Fill in your profile details.</p>
+          </wr-step>
+          <wr-step label="Confirm">
+            <p>Review and submit.</p>
+          </wr-step>
+        </wr-stepper>
+      </div>
+    </ngwr-doc-snippet>
+    <p>Every second save in this demo fails.</p>
   </ngwr-doc-section>
 
   <ngwr-doc-section

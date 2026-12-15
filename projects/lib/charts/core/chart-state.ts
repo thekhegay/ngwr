@@ -5,6 +5,7 @@
  * found in the LICENSE file at https://github.com/thekhegay/ngwr/blob/main/LICENSE
  */
 
+import { coerceBooleanProperty } from '@angular/cdk/coercion';
 import { Component, type Signal, ViewEncapsulation, computed, input } from '@angular/core';
 
 import { useI18nText } from 'ngwr/i18n';
@@ -77,6 +78,10 @@ export function useChartState(options: WrChartStateOptions): Signal<WrChartState
  * three a reader has to act on. The chart renders it inside the box its marks are drawn
  * in, which it positions; the grid and the axis under it stay.
  *
+ * `compact` is the form for a chart too small for words, a sparkline in a table cell:
+ * the spinner alone while loading, a short dash for no data and for a failed load, and
+ * the message kept in the DOM, drawn nowhere.
+ *
  * @example
  * ```html
  * @if (state(); as shown) {
@@ -95,6 +100,7 @@ export function useChartState(options: WrChartStateOptions): Signal<WrChartState
     '[class.wr-chart-state--empty]': "kind() === 'empty'",
     '[class.wr-chart-state--loading]': "kind() === 'loading'",
     '[class.wr-chart-state--error]': "kind() === 'error'",
+    '[class.wr-chart-state--compact]': 'compact()',
     '[attr.role]': "kind() === 'error' ? 'alert' : 'status'",
   },
 })
@@ -104,4 +110,7 @@ export class WrChartState {
 
   /** The message, already translated. */
   readonly label = input.required<string>();
+
+  /** Draw the mark alone and keep the message out of sight. @default false */
+  readonly compact = input(false, { transform: coerceBooleanProperty });
 }

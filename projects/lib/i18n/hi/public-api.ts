@@ -529,6 +529,7 @@ export const wrHi: WrI18nCatalog = {
   },
   sparkline: {
     value: 'मान',
+    state: '{{label}}: {{state}}',
   },
   knob: {
     label: 'मान',

@@ -452,8 +452,8 @@ export const routes: Routes = [
     {
       name: 'keepOpenWhile(source)',
       description:
-        'Holds the dialog while `source` reads `true`: Escape, the backdrop, the ✕ and `[wrDialogClose]` do nothing, and the ✕ is disabled. `close()`, `closeWhen()` and navigation still close. Several sources: held while any is `true`.',
-      type: '(Signal<boolean>) => void',
+        'Holds the dialog while `source` reads `true`: Escape, the backdrop, the ✕ and `[wrDialogClose]` do nothing, and the ✕ is disabled. `close()`, `closeWhen()` and navigation still close. Several sources: held while any is `true`. Returns a function that removes the source.',
+      type: '(Signal<boolean>) => () => void',
       sub: true,
     },
     {

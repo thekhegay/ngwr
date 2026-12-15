@@ -1,4 +1,4 @@
-import { Component, signal, viewChild } from '@angular/core';
+import { Component, DestroyRef, inject, signal, viewChild } from '@angular/core';
 
 import { WrButton } from 'ngwr/button';
 import { WrStep, WrStepper } from 'ngwr/stepper';
@@ -45,6 +45,32 @@ export default class StepperPageComponent {
     this.linearStepper()?.prev();
   }
 
+  protected readonly saved = signal(0);
+  protected readonly saveState = signal('Click a step header.');
+  private saves = 0;
+  private saveTimer: ReturnType<typeof setTimeout> | null = null;
+
+  constructor() {
+    inject(DestroyRef).onDestroy(() => {
+      if (this.saveTimer !== null) clearTimeout(this.saveTimer);
+    });
+  }
+
+  /** Stands in for a request: answers after a moment, and fails every second time. */
+  protected save(step: number): void {
+    if (this.saveTimer !== null) clearTimeout(this.saveTimer);
+    this.saveState.set('Saving…');
+    this.saveTimer = setTimeout(() => {
+      this.saveTimer = null;
+      if (++this.saves % 2 === 0) {
+        this.saveState.set('The save failed: still on the same step.');
+        return;
+      }
+      this.saved.set(step);
+      this.saveState.set('Saved.');
+    }, 600);
+  }
+
   protected readonly snippets = {
     basic: `<wr-stepper [(active)]="step">
   <wr-step label="Account">Account form…</wr-step>
@@ -59,6 +85,26 @@ export default class StepperPageComponent {
 </wr-stepper>
 
 <button (click)="stepper.next()">Next</button>`,
+
+    controlledHtml: `<wr-stepper controlled [active]="step()" (activeRequest)="save($event)">
+  <wr-step label="Account">…</wr-step>
+  <wr-step label="Profile">…</wr-step>
+  <wr-step label="Confirm">…</wr-step>
+</wr-stepper>`,
+    controlledTs: `private readonly drafts = inject(DraftService);
+
+readonly step = signal(0);
+private latest = 0;
+
+async save(next: number): Promise<void> {
+  const request = ++this.latest;
+  try {
+    await this.drafts.save();
+    if (request === this.latest) this.step.set(next);
+  } catch {
+    // Still on the step that failed to save.
+  }
+}`,
 
     status: `<wr-stepper [(active)]="step">
   <wr-step label="Account">…</wr-step>
@@ -118,7 +164,25 @@ export default class StepperPageComponent {
       type: 'string | null',
       default: 'null',
     },
-    { name: 'next() / prev() / goTo(i)', description: 'Imperative navigation.', type: 'method', default: '—' },
+    {
+      name: 'controlled',
+      description:
+        'Leave `active` to the app: a header click, `next()`, `prev()` and `goTo()` emit `activeRequest` and write nothing.',
+      type: 'boolean',
+      default: 'false',
+    },
+    {
+      name: '(activeRequest)',
+      description: 'The step the user asked for. Emitted only while `controlled`.',
+      type: 'number',
+      default: '—',
+    },
+    {
+      name: 'next() / prev() / goTo(i)',
+      description: 'Imperative navigation. While `controlled` they ask through `activeRequest`.',
+      type: 'method',
+      default: '—',
+    },
     { name: '<wr-step>.label', description: 'Header text.', type: 'string', default: "''" },
     { name: '<wr-step>.description', description: 'Secondary header text.', type: 'string', default: "''" },
     {

@@ -551,6 +551,7 @@ export const wrUk: WrI18nCatalog = {
   },
   sparkline: {
     value: 'Значення',
+    state: '{{label}}: {{state}}',
   },
   knob: {
     label: 'Значення',

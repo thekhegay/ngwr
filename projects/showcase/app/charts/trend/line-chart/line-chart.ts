@@ -27,6 +27,8 @@ export default class LineChartPageComponent {
 
   protected readonly balance: readonly WrLineSeries[] = [{ label: 'Balance', data: [14, 6, -8, -12, 4, 18, 9] }];
 
+  protected readonly hits: readonly WrLineSeries[] = [{ label: 'Cache hits, %', data: [62, 68, 71, 66, 74, 81, 78] }];
+
   /** Four thousand readings: several times more points than the plot has pixels. */
   protected readonly load: readonly WrLineSeries[] = [
     {
@@ -70,6 +72,8 @@ export default class LineChartPageComponent {
     basic: `<wr-line-chart [series]="series" [xLabels]="labels" />`,
     grid: `<wr-line-chart [series]="series" [xLabels]="labels" [showGrid]="false" />
 <wr-line-chart [series]="series" [xLabels]="labels" [showAxis]="false" />`,
+    bounds: `<wr-line-chart [series]="hits" [xLabels]="labels" />
+<wr-line-chart [series]="hits" [xLabels]="labels" [min]="0" [max]="100" />`,
     legend: `<wr-line-chart [series]="series" [xLabels]="labels" legendPosition="top" />
 <wr-line-chart [series]="series" [xLabels]="labels" legendPosition="end" />
 <wr-line-chart [series]="visits" [xLabels]="labels" showLegend />`,

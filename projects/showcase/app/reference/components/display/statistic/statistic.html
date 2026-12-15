@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Statistic"
-  updated="17.3.0"
+  updated="17.4.0"
   description="A key number with a label and an optional change."
   [keywords]="['statistic', 'kpi', 'wr-statistic']"
 >
@@ -81,6 +81,16 @@
             (pressedRequest)="view.set(tile.view)"
           />
         }
+      </wr-statistic-group>
+    </ngwr-doc-snippet>
+    <p>
+      <code>disabled</code> turns a tile off the way a button is: it is dimmed, leaves the tab order and is marked
+      <code>aria-disabled</code>. It still shows whether it is pressed.
+    </p>
+    <ngwr-doc-snippet [code]="disabledSnippet">
+      <wr-statistic-group [columns]="3" min="10rem" role="group" aria-label="Which invoices, archive">
+        <wr-statistic label="Overdue" [value]="7" [pressed]="true" disabled>3 this week</wr-statistic>
+        <wr-statistic label="Unpaid" [value]="18" [pressed]="false" disabled>due this month</wr-statistic>
       </wr-statistic-group>
     </ngwr-doc-snippet>
   </ngwr-doc-section>

@@ -223,6 +223,17 @@ export class WrPopconfirmHarness extends ContentContainerComponentHarness {
     return (await (await this.action('confirm')).getAttribute('aria-busy')) === 'true';
   }
 
+  /**
+   * The failure text the panel shows after `confirmAction` failed, from
+   * `confirmError`, or `null` when it shows none.
+   */
+  async getErrorText(): Promise<string | null> {
+    const error = await this.documentRootLocatorFactory().locatorForOptional(
+      `#${await this.panelId()} .wr-popconfirm__error`
+    )();
+    return error ? error.text() : null;
+  }
+
   /** Whether the panel itself holds focus, as it does right after it opens by default. */
   async isPanelFocused(): Promise<boolean> {
     return (await this.pane()).isFocused();

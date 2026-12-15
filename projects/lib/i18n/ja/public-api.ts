@@ -534,6 +534,7 @@ export const wrJa: WrI18nCatalog = {
   },
   sparkline: {
     value: '値',
+    state: '{{label}}: {{state}}',
   },
   knob: {
     label: '値',

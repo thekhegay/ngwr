@@ -530,6 +530,7 @@ export const wrId: WrI18nCatalog = {
   },
   sparkline: {
     value: 'Nilai',
+    state: '{{label}}: {{state}}',
   },
   knob: {
     label: 'Nilai',

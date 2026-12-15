@@ -524,6 +524,7 @@ export const wrZh: WrI18nCatalog = {
   },
   sparkline: {
     value: '值',
+    state: '{{label}}: {{state}}',
   },
   knob: {
     label: '数值',

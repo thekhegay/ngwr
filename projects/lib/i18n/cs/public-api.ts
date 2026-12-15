@@ -530,6 +530,7 @@ export const wrCs: WrI18nCatalog = {
   },
   sparkline: {
     value: 'Hodnota',
+    state: '{{label}}: {{state}}',
   },
   knob: {
     label: 'Hodnota',

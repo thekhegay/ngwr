@@ -16,12 +16,13 @@ import {
   useChartNumbers,
   useChartState,
   wrChartAxis,
+  wrCoerceChartBound,
   wrChartColor,
   wrChartRound,
 } from 'ngwr/charts/core';
 import { wrReadI18nText, useI18nFormatter, useI18nText } from 'ngwr/i18n';
 import { type WrChartTooltipRow, useChartTooltip, wrCoerceChartTooltip } from 'ngwr/popover';
-import { wrCheckStyles } from 'ngwr/utils';
+import { wrCheckStyles, wrClamp } from 'ngwr/utils';
 
 import type { WrWaterfallStep, WrWaterfallValueContext } from './types';
 
@@ -214,6 +215,18 @@ export class WrWaterfallChart {
    */
   readonly totalColor = input<string>(wrChartColor(0));
 
+  /**
+   * The low end of the value axis. `null` fits it to the data. A number holds the axis there
+   * whatever the data, so several charts can share one scale. A bar that reaches past it is drawn to the edge of the plot, and its name, the tooltip and the data table still give its figures. @default null
+   */
+  readonly min = input<number | null, unknown>(null, { transform: wrCoerceChartBound });
+
+  /**
+   * The high end of the value axis, held the way `min` is. With `min` above it, the two are
+   * swapped. @default null
+   */
+  readonly max = input<number | null, unknown>(null, { transform: wrCoerceChartBound });
+
   /** The plot's height in px, at least 80. @default 240 */
   readonly height = input(240, { transform: (v: unknown): number => Math.max(80, coerceNumberProperty(v, 240)) });
 
@@ -393,11 +406,13 @@ export class WrWaterfallChart {
   /**
    * The value axis, from `wrChartAxis` over every bar's two ends with zero always inside —
    * a total stands on it — snapped outward to a readable step and lifted a step where the
-   * highest bar would end on the frame. With no step, the empty 0 to 1 frame.
+   * highest bar would end on the frame. With no step, the empty 0 to 1 frame. `min` and
+   * `max` hold an end where they say, zero or not.
    */
   protected readonly axis = computed(() => {
     const steps = this.resolved();
-    if (steps.length === 0) return wrChartAxis(Number.NaN, Number.NaN);
+    const bounds = { min: this.min(), max: this.max() };
+    if (steps.length === 0) return wrChartAxis(Number.NaN, Number.NaN, { bounds });
     let min = 0;
     let max = 0;
     for (const { start, end, kind } of steps) {
@@ -405,11 +420,14 @@ export class WrWaterfallChart {
       min = Math.min(min, from, end);
       max = Math.max(max, from, end);
     }
-    return wrChartAxis(min, max, { includeZero: true });
+    return wrChartAxis(min, max, { includeZero: true, bounds });
   });
 
   /** Where zero is, as a percentage of the drawing's height from its bottom: the line every total stands on. */
   protected readonly zero = computed(() => this.level(0));
+
+  /** Whether zero is inside the axis: a held `min` above it or `max` below it leaves no zero line to draw. */
+  protected readonly zeroShown = computed(() => this.axis().min <= 0 && this.axis().max >= 0);
 
   /**
    * The ticks, top to bottom: each value's label, and its gridline's distance from the
@@ -544,10 +562,14 @@ export class WrWaterfallChart {
     };
   });
 
-  /** Where `value` sits on the axis, as a percentage of the drawing's height from its bottom. */
+  /**
+   * Where `value` sits on the axis, as a percentage of the drawing's height from its
+   * bottom. Held to the axis: with `min` or `max` set a value can lie past an end, and
+   * is drawn on it.
+   */
   private level(value: number): number {
     const { min, max } = this.axis();
-    return percent(((value - min) / (max - min)) * 100);
+    return percent(wrClamp(((value - min) / (max - min)) * 100, 0, 100));
   }
 
   /** A change with its sign in front of its magnitude: `+` up, `−` down, and none for a change of zero. */

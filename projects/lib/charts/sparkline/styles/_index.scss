@@ -4,7 +4,7 @@
 // The chart theme the line's colour and the marker's ring default to, and the
 // `<wr-chart-table>` that `dataTable` renders beside the drawing, which its own sheet
 // clips out of sight.
-@use '../../core/styles' as core-styles; // WrChartTable
+@use '../../core/styles' as core-styles; // WrChartTable, WrChartState
 @include theme.loaded('charts/sparkline');
 
 .wr-sparkline {
@@ -29,6 +29,13 @@
 
   &__area {
     fill-opacity: var(--wr-sparkline-area-opacity);
+  }
+
+  // The state's mark, over the drawing and not the host, which something may stretch
+  // wider: the component sizes it as it sizes the drawing.
+  .wr-chart-state {
+    inset-block: 0 auto;
+    inset-inline: 0 auto;
   }
 
   // The point the hover tooltip is reading. Placed by the component in SVG

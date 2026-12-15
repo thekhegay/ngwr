@@ -150,6 +150,13 @@ $-body: calc(100% - $-upper - $-lower);
     height: 100%;
   }
 
+  // With `min` or `max` set a candle can reach past the axis, so the drawing is cut at
+  // its own top and bottom. The pixel below keeps the last gridline, which is drawn
+  // under the box; nothing is cut sideways.
+  &--bounded &__drawing {
+    clip-path: inset(0 -100vw -1px);
+  }
+
   &__grid-line {
     position: absolute;
     inset-inline: 0;

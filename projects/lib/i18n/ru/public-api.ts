@@ -543,6 +543,7 @@ export const wrRu: WrI18nCatalog = {
   },
   sparkline: {
     value: 'Значение',
+    state: '{{label}}: {{state}}',
   },
   knob: {
     label: 'Значение',
