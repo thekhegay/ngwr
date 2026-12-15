@@ -1,7 +1,7 @@
 import type { ApplicationRef, ComponentRef, ViewContainerRef } from '@angular/core';
 
 import type { BenchFixture } from './fixture';
-import { type BenchTracked, hasShortTimeout, native, startCycle, takeLongTasks, tracked } from './track';
+import { type BenchTracked, hasShortTimeout, native, startCycle, takeFrames, takeLongTasks, tracked } from './track';
 
 /** An element as the runner compares it: what it is and every attribute on it. */
 interface BenchElementState {
@@ -27,12 +27,16 @@ interface BenchFixtureInfo {
   readonly clocked: boolean;
 }
 
-/** `window.ngwrBench`, the runner's whole view of the app. */
+/**
+ * `window.ngwrBench`, the runner's whole view of the app. `mount`, `step` and
+ * `unmount` resolve to whether the call waited on an animation, so that how
+ * many frames it saw, and its layout and style counts, follow the clock.
+ */
 interface BenchDriver {
   fixtures(): BenchFixtureInfo[];
-  mount(name: string): Promise<void>;
-  step(name: string): Promise<void>;
-  unmount(): Promise<void>;
+  mount(name: string): Promise<boolean>;
+  step(name: string): Promise<boolean>;
+  unmount(): Promise<boolean>;
   tracked(): BenchTracked;
   page(): BenchPageState;
   longTasks(): number[];
@@ -40,6 +44,9 @@ interface BenchDriver {
 
 /** The longest a step is given to come to rest. */
 const SETTLE_LIMIT = 3000;
+
+/** Frames a call may ask for and still count as one-off work rather than an animation. */
+const ONE_OFF_FRAMES = 2;
 
 function frame(): Promise<void> {
   return new Promise(resolve => native.requestAnimationFrame(() => resolve()));
@@ -57,18 +64,25 @@ function animating(): boolean {
 /**
  * Resolves when the page is at rest: Angular stable, no short timeout pending,
  * no finite animation running. A loop that never ends is not waited for.
+ * Resolves to whether an animation ran: a CSS or Web animation, or the app
+ * asking for frame after frame.
  */
-async function settle(app: ApplicationRef): Promise<void> {
+async function settle(app: ApplicationRef): Promise<boolean> {
   const deadline = performance.now() + SETTLE_LIMIT;
+  let animated = false;
   await frame();
   await app.whenStable();
   await frame();
-  while ((hasShortTimeout() || animating()) && performance.now() < deadline) {
+  while (performance.now() < deadline) {
+    const moving = animating();
+    animated ||= moving;
+    if (!moving && !hasShortTimeout()) break;
     await new Promise(resolve => native.setTimeout(resolve, 16));
   }
   await app.whenStable();
   await frame();
   await frame();
+  return animated || takeFrames() > ONE_OFF_FRAMES;
 }
 
 /**
@@ -101,10 +115,11 @@ function createDriver(app: ApplicationRef, outlet: ViewContainerRef, registry: r
       if (!fixture) throw new Error(`bench: no fixture "${name}"`);
       await task();
       startCycle();
+      takeFrames();
       const ref = outlet.createComponent(fixture.component);
       ref.changeDetectorRef.detectChanges();
       mounted = { fixture, ref };
-      await settle(app);
+      return settle(app);
     },
 
     async step(name) {
@@ -112,16 +127,18 @@ function createDriver(app: ApplicationRef, outlet: ViewContainerRef, registry: r
       const run = mounted.fixture.steps[name];
       if (!run) throw new Error(`bench: "${mounted.fixture.name}" has no step "${name}"`);
       await task();
+      takeFrames();
       await run(mounted.ref.instance, mounted.ref.location.nativeElement as HTMLElement);
-      await settle(app);
+      return settle(app);
     },
 
     async unmount() {
       if (!mounted) throw new Error('bench: nothing is mounted');
       await task();
+      takeFrames();
       mounted.ref.destroy();
       mounted = null;
-      await settle(app);
+      return settle(app);
     },
 
     tracked,
