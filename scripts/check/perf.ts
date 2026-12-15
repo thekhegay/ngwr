@@ -60,6 +60,12 @@ const WARMUP = 2;
 const MEASURED = 5;
 
 /**
+ * The longest one driver call may take. The app gives up waiting for rest after
+ * 3 s, but a step can wait on something of its own that never comes.
+ */
+const CALL_LIMIT = 30_000;
+
+/**
  * How far a count may sit above its baseline: half as much again, plus ten.
  * The ten is for the small counts, where one more frame of a transition is a
  * large share of the whole.
@@ -174,7 +180,12 @@ async function measured(
   name: string
 ): Promise<Cost> {
   const before = await metrics(cdp);
-  const after = await page.evaluate(
+  const label = name ? `${action} ${name}` : action;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const limit = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`${label} took longer than ${CALL_LIMIT / 1000} s`)), CALL_LIMIT);
+  });
+  const call = page.evaluate(
     async ([what, arg]) => {
       const bench = (window as unknown as BenchWindow).ngwrBench;
       bench.longTasks();
@@ -184,6 +195,7 @@ async function measured(
     },
     [action, name] as const
   );
+  const after = await Promise.race([call, limit]).finally(() => clearTimeout(timer));
   const now = await metrics(cdp);
   const ms = (key: string): number => Math.round(((now[key] ?? 0) - (before[key] ?? 0)) * 10000) / 10;
   return {

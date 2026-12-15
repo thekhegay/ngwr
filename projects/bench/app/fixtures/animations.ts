@@ -33,8 +33,14 @@ import { type BenchFixture, fixture } from '../fixture';
 
 const BOX = '.bench-box';
 
+/** A second move after the hover: an effect that follows the pointer starts on the distance between two. */
 function over(host: HTMLElement, selector: string): void {
-  hover(q(host, selector));
+  const target = q(host, selector);
+  hover(target);
+  const { left, top, width, height } = target.getBoundingClientRect();
+  const init = { bubbles: true, clientX: left + width * 0.75, clientY: top + height * 0.75 };
+  target.dispatchEvent(new PointerEvent('pointermove', init));
+  target.dispatchEvent(new MouseEvent('mousemove', init));
 }
 
 function off(host: HTMLElement, selector: string): void {
