@@ -75,7 +75,7 @@
   <ng-container [ngTemplateOutlet]="legend" />
 }
 
-@if (dataTable() && !shown) {
+@if (dataTable() && (!shown || shown.kind === 'empty')) {
   <!-- The figures for a screen reader, beside the drawing's `img` and never inside it:
        `img` makes everything it holds presentational. Clipped to nothing by its own
        stylesheet, so it takes no room and draws nothing. -->
