@@ -148,6 +148,20 @@ describe('WrDrawerHarness — <wr-drawer>', () => {
     expect(await drawer.isOpen()).toBe(false);
   });
 
+  it('reports a held drawer without a dismiss button, off its own [wrDrawerClose]', async () => {
+    fixture.componentInstance.closable.set(false);
+    fixture.componentInstance.keepOpen.set(true);
+    const drawer = await open();
+
+    expect(await drawer.isCloseDisabled()).toBe(false);
+    expect(await drawer.isHeld()).toBe(true);
+
+    fixture.componentInstance.keepOpen.set(false);
+    await fixture.whenStable();
+
+    expect(await drawer.isHeld()).toBe(false);
+  });
+
   it('has no panel to find until the drawer is opened', async () => {
     expect(await rootLoader.getHarnessOrNull(WrDrawerHarness)).toBeNull();
 
@@ -396,6 +410,20 @@ describe('WrDrawerHarness — WrDrawerManager.open()', () => {
     await fixture.whenStable();
 
     expect(await drawer.isCloseDisabled()).toBe(false);
+  });
+
+  it('reports a drawer held by keepOpenWhile() without a dismiss button', async () => {
+    const saving = signal(true);
+    const drawer = await open({ closable: false });
+    opened[0].keepOpenWhile(saving);
+    await fixture.whenStable();
+
+    expect(await drawer.isHeld()).toBe(true);
+
+    saving.set(false);
+    await fixture.whenStable();
+
+    expect(await drawer.isHeld()).toBe(false);
   });
 
   it("reads the title and content out of the caller's own component", async () => {

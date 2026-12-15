@@ -109,6 +109,19 @@ export class WrDialogHarness extends ContentContainerComponentHarness {
     return close !== null && (await close.getProperty<boolean>('disabled'));
   }
 
+  /**
+   * Whether the dialog is held open, by `WrDialogRef.keepOpenWhile()`, read off what is
+   * marked meanwhile: the dismiss button, which is disabled, and every
+   * `[wrDialogClose]` host, which carries `aria-disabled`. So it answers for a
+   * dialog with `closable` off too, the usual shape of a save form, as long as it
+   * has a `[wrDialogClose]` of its own. `false` when it has neither: nothing in
+   * the DOM says such a dialog is held.
+   */
+  async isHeld(): Promise<boolean> {
+    if (await this.isCloseDisabled()) return true;
+    return (await this.locatorForOptional('.wr-dialog-close--disabled')()) !== null;
+  }
+
   /** The dismiss button's accessible name — the string a screen reader reads out. */
   async getCloseLabel(): Promise<string | null> {
     const close = await this.locatorForOptional('.wr-dialog__close')();
