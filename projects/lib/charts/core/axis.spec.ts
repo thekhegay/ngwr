@@ -216,6 +216,12 @@ describe('wrChartAxis', () => {
       expect(wrChartAxis(100, 150, { bounds })).toEqual(wrChartAxis(100, 150));
     });
 
+    it('keeps the ticks of a held range near the largest number', () => {
+      const { ticks } = wrChartAxis(100, 150, { bounds: { min: 1e308, max: 1.1e308 } });
+      expect(ticks.length).toBeGreaterThan(1);
+      expect(ticks.every(Number.isFinite)).toBe(true);
+    });
+
     it('draws no tick outside the held ends at a large offset', () => {
       const axis = wrChartAxis(1, 2, { bounds: { min: 100000000.1, max: 100000000.5 } });
       for (const tick of axis.ticks) {
