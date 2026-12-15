@@ -26,6 +26,23 @@ export interface WrBottomNavItem {
    */
   readonly url?: readonly (string | number)[];
   /**
+   * Query params of the `url` link, the shape `[queryParams]` takes. They are
+   * part of the current-page rule: the item is current only while the URL
+   * carries each of them. Tabs to one path that give the same param different
+   * values are never current together; tabs with different params can be. An
+   * item with none is current whatever the query.
+   */
+  readonly queryParams?: Readonly<Record<string, unknown>>;
+  /**
+   * What happens to the URL's current query on click, the shape
+   * `[queryParamsHandling]` takes: `'preserve'` keeps it, `'merge'` adds
+   * `queryParams` to it. Under `'preserve'` the query no longer decides the
+   * current item.
+   */
+  readonly queryParamsHandling?: 'merge' | 'preserve' | 'replace' | '';
+  /** Fragment of the `url` link, the shape `[fragment]` takes. It never decides the current item. */
+  readonly fragment?: string;
+  /**
    * Current on the exact path only. The default matches a path PREFIX, so an
    * item at `['/']` is current on every route. @default false
    */
@@ -45,10 +62,13 @@ export interface WrBottomNavItem {
  * `ngwr/bottom-nav/router` implements it.
  */
 export interface WrBottomNavRoutingAdapter {
-  /** The href for the commands, as the browser should see it. */
-  href(commands: readonly (string | number)[]): string;
-  /** Whether the commands lead to the current page. Reactive when read in a computed. */
-  isActive(commands: readonly (string | number)[], exact: boolean): boolean;
+  /** The href for the commands and the item's query and fragment, as the browser should see it. */
+  href(commands: readonly (string | number)[], link?: WrBottomNavLink): string;
+  /** Whether the commands and the item's query lead to the current page. Reactive when read in a computed. */
+  isActive(commands: readonly (string | number)[], exact: boolean, link?: WrBottomNavLink): boolean;
   /** Navigates on a plain click and leaves a modified one to the browser. */
-  navigate(commands: readonly (string | number)[], event: MouseEvent): void;
+  navigate(commands: readonly (string | number)[], event: MouseEvent, link?: WrBottomNavLink): void;
 }
+
+/** The part of an item a routing adapter reads beside its `url`. */
+export type WrBottomNavLink = Pick<WrBottomNavItem, 'queryParams' | 'queryParamsHandling' | 'fragment'>;

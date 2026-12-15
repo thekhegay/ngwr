@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Drawer"
-  updated="17.0.0"
+  updated="17.3.0"
   description="A side panel that slides in from any edge of the screen."
   [keywords]="['drawer', 'wr-drawer', 'panel', 'overlay', 'sheet']"
   [labels]="['Component', 'Service', 'Directives', 'CDK Overlay']"
@@ -51,6 +51,20 @@
   </ngwr-doc-section>
 
   <ngwr-doc-section
+    title="The page behind a modal"
+    description="While a modal is open every other child of `<body>` is `inert`: it takes no click and no focus, and a screen reader skips it."
+  >
+    <p>
+      That includes an element your app or a third-party script appends to <code>&lt;body&gt;</code> itself, a chat
+      widget for one, also when it arrives while the modal is open. Overlay containers and live regions
+      (<code>aria-live</code>, <code>role="status"</code>, <code>alert</code>, <code>log</code>) are left alone, so a
+      toast is still read. To keep an element of your own usable, open it as an overlay through
+      <code>WR_OVERLAY</code> from <code>ngwr/overlay</code>; a drawer with <code>hasBackdrop</code> off is not modal
+      and makes nothing inert.
+    </p>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
     title="Opening a drawer from code"
     description="`WrDrawerManager.open()` opens any component as a drawer and returns its close result. The content injects `WR_DRAWER_DATA` and `WrDrawerRef`."
   >
@@ -65,6 +79,44 @@
         Last result: {{ lastResult() }}
       </span>
     </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Keep open while saving"
+    description="`keepOpen` holds the drawer while it is `true`. Escape, the backdrop, the ✕ and `[wrDrawerClose]` do nothing, so a refused save still has a drawer to show its reason in. Setting `open` to `false` yourself still closes."
+  >
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.keepOpen },
+        { label: 'TS', language: 'angular-ts', code: snippets.keepOpenTs },
+      ]"
+    >
+      <wr-btn (click)="savingOpen.set(true)">Open and save</wr-btn>
+    </ngwr-doc-snippet>
+
+    <p>
+      A drawer from <code>WrDrawerManager</code> has no input to bind: its content calls
+      <code>inject(WrDrawerRef).keepOpenWhile(saving)</code>, and <code>ref.close()</code> still closes.
+    </p>
+
+    <wr-drawer [(open)]="savingOpen" [keepOpen]="saving()" width="22rem">
+      <h2 wrDrawerTitle>Rename folder</h2>
+      <div wrDrawerContent>
+        @if (saveError()) {
+          <p role="alert" style="margin: 0; color: var(--wr-color-danger-ink); font-size: 0.875rem">
+            {{ saveError() }}
+          </p>
+        } @else {
+          <p style="margin: 0; color: var(--wr-color-on-surface-muted); font-size: 0.875rem">
+            Press Save, then try Escape, the backdrop and ✕. The first save is refused.
+          </p>
+        }
+      </div>
+      <div wrDrawerFooter>
+        <wr-btn wrDrawerClose>Cancel</wr-btn>
+        <wr-btn color="primary" [loading]="saving()" (click)="save()">Save</wr-btn>
+      </div>
+    </wr-drawer>
   </ngwr-doc-section>
 
   <ngwr-doc-section title="Drawer API">

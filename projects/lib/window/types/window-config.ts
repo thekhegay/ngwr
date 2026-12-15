@@ -65,6 +65,14 @@ export interface WrWindowConfig<D = unknown> {
   readonly size?: WrWindowSize;
   /** Title-bar density. @default 'md' */
   readonly chromeSize?: WrWindowChromeSize;
+  /**
+   * A body that runs to the frame's edges: no padding, a flex column, clipped
+   * to the window instead of scrolling as a whole. For content that scrolls a
+   * part of itself, such as a thread above a fixed composer or a table above
+   * its pager: the body component takes the height (`flex: 1` and
+   * `min-height: 0`) and scrolls inside. @default false
+   */
+  readonly flush?: boolean;
 
   // Initial geometry (pixels)
   /** Opening left edge, in viewport pixels. Omit to cascade from the work area's start edge. */

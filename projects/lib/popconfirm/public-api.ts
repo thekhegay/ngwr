@@ -1,3 +1,3 @@
 export { WrPopconfirm } from './popconfirm';
 export { WrPopconfirmPanel } from './popconfirm-panel';
-export type { WrPopconfirmPosition } from './types';
+export type { WrPopconfirmAction, WrPopconfirmPosition } from './types';

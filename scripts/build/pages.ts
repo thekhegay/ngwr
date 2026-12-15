@@ -155,9 +155,16 @@ function headers(site: Site, root: string): string[] {
     }
   }
 
-  return [
+  const everywhere = [
+    // Pages builds a `Link` header from each `<link rel="modulepreload">` and ignores
+    // `<base href>`, so a nested page would ask for its chunks beside itself.
+    '! Link',
     // Production is indexed, and an archive says noindex in its own HTML.
-    ...(site === 'next' ? ['/*\n  X-Robots-Tag: noindex, follow'] : []),
+    ...(site === 'next' ? ['X-Robots-Tag: noindex, follow'] : []),
+  ];
+
+  return [
+    ['/*', ...everywhere].join('\n  '),
     ...HASHED_PREFIXES.map(prefix => `/${prefix}-*\n  ${IMMUTABLE}`),
     `/assets/*\n  ${IMMUTABLE}`,
   ];

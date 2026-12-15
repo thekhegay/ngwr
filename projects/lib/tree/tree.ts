@@ -34,7 +34,7 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import type { FormValueControl } from '@angular/forms/signals';
 
-import { finalize, from, isObservable, take } from 'rxjs';
+import { finalize, from, isObservable, take, tap } from 'rxjs';
 
 import { WrEmpty } from 'ngwr/empty';
 import { useFormFieldAria } from 'ngwr/form';
@@ -370,7 +370,9 @@ export class WrTree<TId = string> implements FormValueControl<unknown> {
    * Loads the children of a node that set `hasChildren` and left `children`
    * undefined. Runs once, on the first expand, and the answer is cached by node
    * id: the row shows a loading row meanwhile and an error row with a retry
-   * when the loader fails. Accepts an array, a Promise or an Observable.
+   * when the loader fails. Accepts an array, a Promise or an Observable. Its
+   * second argument carries an `AbortSignal` for `fetch`, aborted when the
+   * tree is destroyed with the call pending.
    * @default null
    */
   readonly loadChildren = input<WrTreeChildrenLoader<TId> | null>(null);
@@ -1499,16 +1501,28 @@ export class WrTree<TId = string> implements FormValueControl<unknown> {
     settle({ status: 'loading' });
     // A pending task, so `whenStable()` and a harness wait for the children.
     const done = this.pendingTasks.add();
+    const controller = new AbortController();
+    // Whether the loader is done with this call: answered, failed or completed.
+    let over = false;
     let answer: ReturnType<WrTreeChildrenLoader<TId>>;
     try {
-      answer = loader(node);
+      answer = loader(node, { signal: controller.signal });
     } catch {
       settle({ status: 'error' });
       done();
       return;
     }
     (isObservable(answer) ? answer : from(Promise.resolve(answer)))
-      .pipe(take(1), takeUntilDestroyed(this.destroyRef), finalize(done))
+      .pipe(
+        take(1),
+        // Ahead of `takeUntilDestroyed`, so it sees the loader's own end and not the teardown.
+        tap({ next: () => (over = true), error: () => (over = true), complete: () => (over = true) }),
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => {
+          if (!over) controller.abort();
+          done();
+        })
+      )
       .subscribe({
         next: children => {
           settle({ status: 'loaded', children });

@@ -7,6 +7,8 @@
 
 import type { Observable } from 'rxjs';
 
+import type { WrLoadContext } from 'ngwr/utils';
+
 /** A single node in a {@link WrTree}. Nodes are immutable. */
 export interface WrTreeNode<TId = string> {
   readonly id: TId;
@@ -23,10 +25,13 @@ export interface WrTreeNode<TId = string> {
 /**
  * Loads the children of a node that set `hasChildren`. Called once, on the
  * first expand; the answer is cached by node id. An array, a Promise or an
- * Observable (its first value is taken), as `wr-select`'s search loader.
+ * Observable (its first value is taken), as `wr-select`'s search loader. The
+ * second argument carries an `AbortSignal` for `fetch`, aborted when the tree
+ * is destroyed with the call pending.
  */
 export type WrTreeChildrenLoader<TId = string> = (
-  node: WrTreeNode<TId>
+  node: WrTreeNode<TId>,
+  context: WrLoadContext
 ) => Observable<readonly WrTreeNode<TId>[]> | Promise<readonly WrTreeNode<TId>[]> | readonly WrTreeNode<TId>[];
 
 /** Decides whether a node matches the tree's `filter` text. */

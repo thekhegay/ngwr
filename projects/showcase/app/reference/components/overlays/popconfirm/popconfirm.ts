@@ -2,6 +2,7 @@ import { Component, signal } from '@angular/core';
 
 import { WrButton } from 'ngwr/button';
 import { type WrPopconfirmPosition, WrPopconfirm } from 'ngwr/popconfirm';
+import { wrAction } from 'ngwr/utils';
 
 import PopconfirmPreview from './popconfirm.preview';
 
@@ -33,6 +34,14 @@ import { API } from '#core/generated/api';
 export default class PopconfirmPageComponent {
   protected readonly status = signal<string>('—');
   protected readonly dirty = signal(false);
+
+  private attempts = 0;
+
+  /** Refuses every first try, so the demo shows the panel staying open. */
+  protected readonly remove = wrAction(async () => {
+    await new Promise(resolve => setTimeout(resolve, 1200));
+    if (++this.attempts % 2 === 1) throw new Error('Refused');
+  });
 
   protected readonly positions: readonly WrPopconfirmPosition[] = [
     'top',
@@ -66,6 +75,21 @@ export default class PopconfirmPageComponent {
   (click)="!dirty() && close()"
   (confirmed)="close()"
 >Close</wr-btn>`,
+    action: `<wr-btn
+  color="danger"
+  wrPopconfirm="Delete this file?"
+  confirmText="Delete"
+  confirmColor="danger"
+  [confirmAction]="remove"
+  (confirmed)="toast.success('Deleted')"
+>Delete</wr-btn>
+
+@if (remove.status() === 'error') {
+  <wr-alert type="danger" message="Could not delete." />
+}`,
+    actionTs: `import { wrAction } from 'ngwr/utils';
+
+readonly remove = wrAction(() => this.api.remove(this.fileId()));`,
     exportAs: `<wr-btn wrPopconfirm="Delete this file?" #ask="wrPopconfirm" (confirmed)="remove()">
   Delete
 </wr-btn>

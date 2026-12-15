@@ -82,6 +82,23 @@ export class WrStatisticHarness extends ComponentHarness {
     throw new Error('WrStatisticHarness.getDeltaDirection(): the delta carries no direction modifier.');
   }
 
+  /**
+   * Whether a toggle card is pressed. `false` for a static card too, whatever
+   * `aria-pressed` the app set on it.
+   */
+  async isPressed(): Promise<boolean> {
+    return (await this.host()).hasClass('wr-statistic--pressed');
+  }
+
+  /** Clicks the card, which flips a toggle card. Throws on a static one, which a click does not change. */
+  async toggle(): Promise<void> {
+    const host = await this.host();
+    if (!(await host.hasClass('wr-statistic--pressable'))) {
+      throw new Error('WrStatisticHarness.toggle(): this card is not a toggle. Bind `pressed` to make it one.');
+    }
+    await host.click();
+  }
+
   /** The delta as drawn, sign and unit included (`'+12.4%'`), or `null` when the card shows none. */
   async getDeltaText(): Promise<string | null> {
     return (await (await this.delta())?.text()) ?? null;

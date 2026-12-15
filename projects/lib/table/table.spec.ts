@@ -2261,6 +2261,7 @@ describe('WrTable summary over decimal strings', () => {
       [(page)]="page"
       [pageSizeOptions]="options()"
       [paginationSize]="pagerSize()"
+      [paginationLabel]="pagerLabel()"
     />
   `,
 })
@@ -2271,6 +2272,7 @@ class PageSizeHost {
   readonly page = signal(1);
   readonly options = signal<readonly number[]>([10, 25, 100]);
   readonly pagerSize = signal<WrPaginationSize>('sm');
+  readonly pagerLabel = signal<string | null>(null);
 }
 
 describe('WrTable page size menu', () => {
@@ -2301,6 +2303,20 @@ describe('WrTable page size menu', () => {
     fixture.componentInstance.pagerSize.set('lg');
     fixture.detectChanges();
     expect(host().classList).toContain('wr-pagination--lg');
+  });
+
+  it('names the pager landmark with paginationLabel, and keeps the generic name without it', () => {
+    const fixture = mount();
+    const host = (): HTMLElement => (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('wr-pagination')!;
+    expect(host().getAttribute('aria-label')).toBe('Pagination');
+
+    fixture.componentInstance.pagerLabel.set('Orders pages');
+    fixture.detectChanges();
+    expect(host().getAttribute('aria-label')).toBe('Orders pages');
+
+    fixture.componentInstance.pagerLabel.set(null);
+    fixture.detectChanges();
+    expect(host().getAttribute('aria-label')).toBe('Pagination');
   });
 
   it('shows no size menu without options', () => {

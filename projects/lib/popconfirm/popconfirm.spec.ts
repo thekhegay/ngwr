@@ -11,10 +11,11 @@ import {
   type WrOverlayAutoFocus,
   wrAnchoredPositions,
 } from 'ngwr/overlay';
+import { wrAction } from 'ngwr/utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { WrPopconfirm } from './popconfirm';
-import { type WrPopconfirmPosition, wrPopconfirmPositions } from './types';
+import { type WrPopconfirmAction, type WrPopconfirmPosition, wrPopconfirmPositions } from './types';
 
 @Component({
   imports: [WrPopconfirm],
@@ -857,5 +858,293 @@ describe('WrPopconfirm while disabled', () => {
 
     expect(panel()).not.toBeNull();
     expect(trigger().getAttribute('aria-expanded')).toBe('true');
+  });
+});
+
+/**
+ * `confirmAction`: the panel waits for the answer. Each case settles the work by
+ * hand, so what is asserted in between is the held panel itself.
+ */
+describe('WrPopconfirm waiting for its action', () => {
+  @Component({
+    imports: [WrPopconfirm],
+    template: `
+      @if (shown()) {
+        <button
+          type="button"
+          wrPopconfirm="Delete this for good?"
+          [confirmAction]="action()"
+          [wrPopconfirmDisabled]="off()"
+          #ask="wrPopconfirm"
+          (confirmed)="log.push('confirmed')"
+          (cancelled)="log.push('cancelled')"
+        >
+          Delete
+        </button>
+      }
+      <button type="button" id="elsewhere">Something else</button>
+    `,
+  })
+  class ActionHost {
+    readonly ask = viewChild<WrPopconfirm>('ask');
+    readonly shown = signal(true);
+    readonly off = signal(false);
+    readonly log: string[] = [];
+    calls = 0;
+    private settle: { resolve: () => void; reject: (reason: unknown) => void } | null = null;
+    readonly work = (): Promise<void> => {
+      this.calls++;
+      return new Promise<void>((resolve, reject) => (this.settle = { resolve, reject }));
+    };
+    readonly action = signal<WrPopconfirmAction | null>(this.work);
+    succeed(): void {
+      this.settle?.resolve();
+    }
+    fail(): void {
+      this.settle?.reject(new Error('refused'));
+    }
+  }
+
+  let fixture: ReturnType<typeof TestBed.createComponent<ActionHost>>;
+
+  const host = (): ActionHost => fixture.componentInstance;
+  const trigger = (): HTMLButtonElement =>
+    (fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>('.wr-popconfirm-trigger')!;
+  const panel = (): HTMLElement | null => document.querySelector<HTMLElement>('.wr-popconfirm');
+  const cancel = (): HTMLElement => document.querySelector<HTMLElement>('.wr-popconfirm__action--cancel')!;
+  const confirm = (): HTMLElement => document.querySelector<HTMLElement>('.wr-popconfirm__action--confirm')!;
+
+  const click = (el: HTMLElement): void => {
+    el.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, detail: 1 }));
+    fixture.detectChanges();
+  };
+
+  /** Lets the settled promise reach the directive, then renders what it did. */
+  const flush = async (): Promise<void> => {
+    await new Promise(resolve => setTimeout(resolve));
+    await fixture.whenStable();
+    fixture.detectChanges();
+  };
+
+  /** Opens the panel and presses Confirm from the keyboard's place: focus on the button. */
+  const start = async (): Promise<void> => {
+    click(trigger());
+    confirm().focus();
+    click(confirm());
+    await flush();
+  };
+
+  beforeEach(() => {
+    TestBed.resetTestingModule();
+    fixture = TestBed.createComponent(ActionHost);
+    fixture.detectChanges();
+  });
+
+  afterEach(() => fixture.destroy());
+
+  it('stays open with Confirm loading and Cancel off while the action runs', async () => {
+    await start();
+
+    expect(host().calls).toBe(1);
+    expect(panel()).not.toBeNull();
+    expect(confirm().classList.contains('wr-btn--loading')).toBe(true);
+    expect(confirm().getAttribute('aria-busy')).toBe('true');
+    expect(cancel().getAttribute('aria-disabled')).toBe('true');
+    expect(host().log).toEqual([]);
+  });
+
+  it('keeps the focus on Confirm, which stays a tab stop', async () => {
+    await start();
+
+    expect(document.activeElement).toBe(confirm());
+    expect(confirm().getAttribute('tabindex')).toBe('0');
+    expect(confirm().hasAttribute('aria-disabled')).toBe(false);
+  });
+
+  it('announces that it is busy', async () => {
+    await start();
+    await new Promise(resolve => setTimeout(resolve, 150));
+
+    expect(document.querySelector('.cdk-live-announcer-element')!.textContent).toBe('Loading');
+  });
+
+  it('holds a second Confirm when the action is taken away while it runs', async () => {
+    await start();
+    host().action.set(null);
+    fixture.detectChanges();
+
+    click(confirm());
+    expect(panel()).not.toBeNull();
+    expect(host().log).toEqual([]);
+
+    host().succeed();
+    await flush();
+    expect(panel()).toBeNull();
+    expect(host().log).toEqual(['confirmed']);
+  });
+
+  it('holds Cancel, Escape, an outside click, the trigger, Tab and a second Confirm', async () => {
+    await start();
+
+    click(cancel());
+    document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    const elsewhere = (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('#elsewhere')!;
+    for (const type of ['pointerdown', 'click']) {
+      elsewhere.dispatchEvent(new MouseEvent(type, { bubbles: true, cancelable: true, detail: 1 }));
+    }
+    click(trigger());
+    const tab = new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true });
+    confirm().dispatchEvent(tab);
+    click(confirm());
+    await flush();
+
+    expect(panel()).not.toBeNull();
+    expect(tab.defaultPrevented).toBe(true);
+    expect(document.activeElement).toBe(confirm());
+    expect(host().calls).toBe(1);
+    expect(host().log).toEqual([]);
+  });
+
+  it('stays open when focus is taken elsewhere', async () => {
+    await start();
+
+    const elsewhere = (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('#elsewhere')!;
+    elsewhere.focus();
+    await flush();
+
+    expect(panel()).not.toBeNull();
+    expect(host().log).toEqual([]);
+  });
+
+  it('fires confirmed, closes and returns focus to the trigger once the action succeeds', async () => {
+    await start();
+
+    host().succeed();
+    await flush();
+
+    expect(panel()).toBeNull();
+    expect(host().log).toEqual(['confirmed']);
+    expect(document.activeElement).toBe(trigger());
+  });
+
+  it('stays open and usable after a failure, and a second try can succeed', async () => {
+    await start();
+
+    host().fail();
+    await flush();
+
+    expect(panel()).not.toBeNull();
+    expect(host().log).toEqual([]);
+    expect(confirm().classList.contains('wr-btn--loading')).toBe(false);
+    expect(cancel().hasAttribute('aria-disabled')).toBe(false);
+    expect(document.activeElement).toBe(confirm());
+
+    click(confirm());
+    await flush();
+    expect(host().calls).toBe(2);
+    host().succeed();
+    await flush();
+
+    expect(panel()).toBeNull();
+    expect(host().log).toEqual(['confirmed']);
+  });
+
+  it('can be cancelled again after a failure', async () => {
+    await start();
+    host().fail();
+    await flush();
+
+    click(cancel());
+
+    expect(panel()).toBeNull();
+    expect(host().log).toEqual(['cancelled']);
+  });
+
+  it('counts a function that throws as a failure', async () => {
+    host().action.set(() => {
+      throw new Error('refused');
+    });
+    fixture.detectChanges();
+
+    await start();
+
+    expect(panel()).not.toBeNull();
+    expect(confirm().classList.contains('wr-btn--loading')).toBe(false);
+    expect(host().log).toEqual([]);
+  });
+
+  it('reads a wrAction by its status: an error keeps the panel, a success closes it', async () => {
+    let refuse = true;
+    const remove = wrAction(() => (refuse ? Promise.reject(new Error('refused')) : Promise.resolve()));
+    host().action.set(remove);
+    fixture.detectChanges();
+
+    await start();
+
+    expect(remove.status()).toBe('error');
+    expect(panel()).not.toBeNull();
+    expect(host().log).toEqual([]);
+
+    refuse = false;
+    click(confirm());
+    await flush();
+
+    expect(remove.status()).toBe('success');
+    expect(panel()).toBeNull();
+    expect(host().log).toEqual(['confirmed']);
+  });
+
+  it('leaves no panel when the trigger is destroyed meanwhile, and the late answer fires nothing', async () => {
+    await start();
+
+    host().shown.set(false);
+    fixture.detectChanges();
+    expect(panel()).toBeNull();
+
+    host().succeed();
+    await flush();
+
+    expect(panel()).toBeNull();
+    expect(host().log).toEqual([]);
+  });
+
+  it("closes on the app's own close() while waiting, and drops the late answer", async () => {
+    await start();
+
+    host().ask()!.close();
+    fixture.detectChanges();
+    expect(panel()).toBeNull();
+
+    host().succeed();
+    await flush();
+    expect(host().log).toEqual([]);
+
+    // The next question starts clean: not held by the run that was dropped.
+    click(trigger());
+    click(cancel());
+    expect(panel()).toBeNull();
+    expect(host().log).toEqual(['cancelled']);
+  });
+
+  it('closes when it becomes disabled while waiting', async () => {
+    await start();
+
+    host().off.set(true);
+    fixture.detectChanges();
+
+    expect(panel()).toBeNull();
+    expect(host().log).toEqual([]);
+  });
+
+  it('closes at once without an action, as before', () => {
+    host().action.set(null);
+    fixture.detectChanges();
+
+    click(trigger());
+    click(confirm());
+
+    expect(panel()).toBeNull();
+    expect(host().log).toEqual(['confirmed']);
+    expect(host().calls).toBe(0);
   });
 });

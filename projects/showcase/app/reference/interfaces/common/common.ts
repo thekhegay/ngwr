@@ -15,7 +15,7 @@ import {
 })
 export default class CommonTypesPage {
   protected readonly snippets = {
-    install: `import type { WrMaybe, WrSafeAny, WrClassInput } from 'ngwr/utils';`,
+    install: `import type { WrMaybe, WrSafeAny, WrClassInput, WrLoadContext } from 'ngwr/utils';`,
     usage: `function findUser(id: string): WrMaybe<User> {
   return db.get(id) ?? null;
 }
@@ -47,6 +47,13 @@ const extra: WrClassInput = wide() ? 'w-[40rem] shadow-2xl' : null;`,
       description:
         'Extra classes for a part ngwr renders: `string | readonly string[] | null | undefined`. Every `panelClass` takes it; [wrToClassList](/reference/utils/wr-to-class-list) normalises one.',
       type: 'type alias',
+      default: '—',
+    },
+    {
+      name: 'WrLoadContext',
+      description:
+        '`{ signal: AbortSignal }`, the second argument of the `loader` of [wr-select](/reference/components/select) and `loadChildren` of [wr-tree](/reference/components/tree). Aborted when a newer call replaces this one or the component is destroyed.',
+      type: 'interface',
       default: '—',
     },
   ];

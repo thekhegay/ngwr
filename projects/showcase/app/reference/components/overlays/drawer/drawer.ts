@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
 
 import { WrButton } from 'ngwr/button';
 import { WrDrawerClose, WrDrawer, WrDrawerContent, WrDrawerFooter, WrDrawerManager, WrDrawerTitle } from 'ngwr/drawer';
@@ -44,6 +44,11 @@ export default class DrawerPageComponent {
   protected readonly panelOpen = signal(false);
   protected readonly position = signal<'left' | 'right' | 'top' | 'bottom'>('right');
   protected readonly lastResult = signal<string>('—');
+  protected readonly savingOpen = signal(false);
+  protected readonly saving = signal(false);
+  protected readonly saveError = signal('');
+  private attempts = 0;
+  private timer?: ReturnType<typeof setTimeout>;
 
   protected readonly positionOptions: readonly WrSegmentedOption<'left' | 'right' | 'top' | 'bottom'>[] = [
     { value: 'left', label: 'Left' },
@@ -52,7 +57,41 @@ export default class DrawerPageComponent {
     { value: 'bottom', label: 'Bottom' },
   ];
 
+  constructor() {
+    inject(DestroyRef).onDestroy(() => clearTimeout(this.timer));
+  }
+
   protected readonly snippets = {
+    keepOpen: `<wr-drawer [(open)]="open" [keepOpen]="saving()">
+  <h2 wrDrawerTitle>Rename folder</h2>
+  <div wrDrawerContent>
+    @if (error()) {
+      <p role="alert">{{ error() }}</p>
+    }
+  </div>
+  <div wrDrawerFooter>
+    <wr-btn wrDrawerClose>Cancel</wr-btn>
+    <wr-btn color="primary" [loading]="saving()" (click)="save()">Save</wr-btn>
+  </div>
+</wr-drawer>`,
+    keepOpenTs: `export class Folders {
+  protected readonly open = signal(false);
+  protected readonly saving = signal(false);
+  protected readonly error = signal('');
+
+  protected async save(): Promise<void> {
+    this.saving.set(true);
+    this.error.set('');
+    try {
+      await this.api.rename(this.name());
+      this.open.set(false);
+    } catch {
+      this.error.set('The server refused: this name is taken.');
+    } finally {
+      this.saving.set(false);
+    }
+  }
+}`,
     toastsBelow: `this.drawers.open(FiltersComponent, { toasts: 'below' });
 
 // <wr-drawer [(open)]="open" toasts="below">…</wr-drawer>`,
@@ -128,6 +167,13 @@ export class ChatComponent {
     },
     { name: 'closeOnBackdropClick', description: 'Close when backdrop is clicked.', type: 'boolean', default: 'true' },
     { name: 'closeOnEscape', description: 'Close on Escape.', type: 'boolean', default: 'true' },
+    {
+      name: 'keepOpen',
+      description:
+        'Holds the drawer while `true`: Escape, the backdrop, the ✕ and `[wrDrawerClose]` do nothing, and the ✕ is disabled. Setting `open` to `false` still closes.',
+      type: 'boolean',
+      default: 'false',
+    },
     {
       name: 'closable',
       description: 'Show the built-in dismiss (×) in the top-right corner.',
@@ -244,7 +290,8 @@ export class ChatComponent {
     },
     {
       name: 'WrDrawerRef',
-      description: 'The open drawer’s own ref — call close(result) to dismiss it from the content.',
+      description:
+        'The open drawer’s own ref — call close(result) to dismiss it from the content. `keepOpenWhile(source)` holds the drawer while `source` reads `true`; `close()` and navigation still close, and with several sources it is held while any is `true`.',
       type: 'WrDrawerRef<unknown, unknown>',
       default: '—',
     },
@@ -274,11 +321,23 @@ export class ChatComponent {
     },
     {
       name: '[wrDrawerClose]="value?"',
-      description: 'Closes the drawer on click. The value is the close result of a service-opened drawer.',
+      description:
+        'Closes the drawer on click. The value is the close result of a service-opened drawer. Does nothing and is `aria-disabled` while the drawer is held open.',
       type: 'directive',
       default: '—',
     },
   ];
+
+  // A stand-in for the request: 1.5 s, refused the first time.
+  protected save(): void {
+    this.saving.set(true);
+    this.saveError.set('');
+    this.timer = setTimeout(() => {
+      this.saving.set(false);
+      if (++this.attempts === 1) this.saveError.set('The server refused: this name is taken.');
+      else this.savingOpen.set(false);
+    }, 1500);
+  }
 
   protected async openChat(): Promise<void> {
     const ref = this.drawers.open<ChatDrawerComponent, string, ChatData>(ChatDrawerComponent, {

@@ -37,6 +37,9 @@ export class WrPopconfirmPanel {
   readonly cancelText = input<string>('Cancel');
   readonly confirmColor = input<WrColor>('primary');
 
+  /** Whether the confirmed action is running: Confirm loads and Cancel is off. */
+  readonly pending = input(false);
+
   readonly confirmed = output<void>();
   readonly cancelled = output<void>();
 }

@@ -1,6 +1,7 @@
 <ngwr-doc-page
   title="Bottom Nav"
   since="17.2.0"
+  updated="17.3.0"
   description="The bottom bar of a phone: a few destinations, counts, and a More sheet with the rest."
   [keywords]="['bottom navigation', 'tab bar', 'mobile', 'phone', 'wr-bottom-nav']"
   [labels]="['Component']"
@@ -33,6 +34,17 @@
     description="Add `WrBottomNavRouting` from `ngwr/bottom-nav/router` and put `wrBottomNavRouting` on the bar. Items match by URL prefix, so give `['/']` `exact: true`."
   >
     <ngwr-doc-code [code]="snippets.router" language="angular-ts" />
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Tabs that filter"
+    description="An item takes `queryParams`, `queryParamsHandling` and `fragment`, like a router link. The item is current only while the URL carries its `queryParams`, so two tabs to one path that give one param different values are never current together."
+  >
+    <ngwr-doc-code [code]="snippets.query" language="typescript" />
+    <p>
+      An item with no <code>queryParams</code> is current whatever the query: beside such tabs, give it
+      <code>current</code> itself. The fragment never decides the current item.
+    </p>
   </ngwr-doc-section>
 
   <ngwr-doc-section

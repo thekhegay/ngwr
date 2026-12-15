@@ -217,6 +217,12 @@
   @include focus-ring;
 }
 
+// Statistic as a toggle (`pressed` set). Safe as an OUTSET ring: neither the
+// card nor `.wr-statistic-group` sets `overflow`.
+.wr-statistic--pressable:focus-visible {
+  @include focus-ring;
+}
+
 // Graph viewport — the scroller is the graph's one tab stop, so a keyboard user
 // scrolling it needs to see where focus is. Safe as an OUTSET ring: the outline
 // sits outside the scroller's own box, and `.wr-graph` sets no `overflow`.

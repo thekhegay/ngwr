@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Card"
-  updated="17.0.0"
+  updated="17.3.0"
   description="A surface that groups related content."
   [keywords]="['card', 'panel', 'surface', 'wr-card']"
   [labels]="['Component']"
@@ -52,6 +52,19 @@
           </p>
         </wr-card>
       </div>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Body layout"
+    description="The card renders its own body element, `.wr-card__body`. `bodyClass` puts your classes on it, to lay the content out without a rule on the card's class."
+  >
+    <ngwr-doc-snippet [files]="bodyFiles">
+      <wr-card style="max-width: 22rem" bodyClass="ngwr-demo-lines">
+        <strong>Storage</strong>
+        <span>6.4 GB of 10 GB used</span>
+        <button wr-btn type="button" size="sm" style="align-self: flex-start">Manage</button>
+      </wr-card>
     </ngwr-doc-snippet>
   </ngwr-doc-section>
 

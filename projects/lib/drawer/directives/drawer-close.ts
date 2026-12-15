@@ -5,8 +5,9 @@
  * found in the LICENSE file at https://github.com/thekhegay/ngwr/blob/main/LICENSE
  */
 
-import { Directive, inject, input } from '@angular/core';
+import { Directive, computed, inject, input } from '@angular/core';
 
+import { wrMarkHeld } from 'ngwr/overlay';
 import { wrCheckStyles } from 'ngwr/utils';
 
 import { WrDrawer } from '../drawer';
@@ -20,7 +21,9 @@ import { WR_DRAWER_REF } from '../tokens';
  * component's `open` model, and inside a `WrDrawerManager.open()` drawer it
  * closes the ref — optionally passing a `[wrDrawerClose]` value as the close
  * result (the component flavour has no result to carry, so the value is
- * ignored there).
+ * ignored there). While the drawer is held, by `keepOpen` on `<wr-drawer>` or by
+ * `WrDrawerRef.keepOpenWhile()`, a click does nothing and the host is marked
+ * `aria-disabled`.
  *
  * @example
  * ```html
@@ -30,11 +33,16 @@ import { WR_DRAWER_REF } from '../tokens';
  */
 @Directive({
   selector: '[wrDrawerClose]',
-  host: { '(click)': 'close()' },
+  host: {
+    class: 'wr-drawer-close',
+    '[class.wr-drawer-close--disabled]': 'held()',
+    '(click)': 'close($event)',
+  },
 })
 export class WrDrawerClose<R = unknown> {
   constructor() {
     if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('drawer');
+    wrMarkHeld(this.held);
   }
 
   /**
@@ -51,13 +59,22 @@ export class WrDrawerClose<R = unknown> {
   private readonly drawer = inject(WrDrawer, { optional: true });
   private readonly ref = inject<WrDrawerRef<unknown, R>>(WR_DRAWER_REF, { optional: true });
 
-  protected close(): void {
-    // Element injectors win, so a surrounding `<wr-drawer>` is the nearer
-    // owner even when a service-opened drawer sits further up the tree.
-    if (this.drawer) {
-      this.drawer.open.set(false);
+  // Element injectors win, so a surrounding `<wr-drawer>` is the nearer
+  // owner even when a service-opened drawer sits further up the tree.
+  // `aria-disabled`, never `disabled`: the host may be a link or `<wr-btn>`,
+  // and a native button's `disabled` belongs to the app's own binding.
+  protected readonly held = computed(() => (this.drawer ? this.drawer.keepOpen() : (this.ref?.held() ?? false)));
+
+  protected close(event: Event): void {
+    // The host may be a link, which would navigate away from the held drawer.
+    if (this.held()) {
+      event.preventDefault();
       return;
     }
-    this.ref?.close(this.result());
+    if (this.drawer) {
+      this.drawer.dismiss();
+      return;
+    }
+    this.ref?.dismiss(this.result());
   }
 }

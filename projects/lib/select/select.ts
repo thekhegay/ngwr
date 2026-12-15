@@ -471,7 +471,9 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
   /**
    * Search mode: async loader. When set, the loader is called on every
    * (debounced) keystroke and its result replaces `[options]`. Supports
-   * Observables, Promises, and plain arrays.
+   * Observables, Promises, and plain arrays. Its second argument carries an
+   * `AbortSignal` for `fetch`, aborted when a newer query replaces the call or
+   * the select is destroyed.
    */
   readonly loader = input<WrSelectSearchLoader<T> | null>(null);
 
@@ -1918,6 +1920,9 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
           if (!retry) this.failedQuery.set(null);
           // Whether this load answered at all, with a value or an error.
           let settled = false;
+          // Whether the loader is done with this call: answered, failed or completed.
+          let over = false;
+          const controller = new AbortController();
           this.loaderLoading.set(true);
           // `defer` so the loader CALL is part of the inner observable too. Called
           // out here, a loader that throws SYNCHRONOUSLY throws from switchMap's
@@ -1925,7 +1930,7 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
           // the `catchError` below and past `finalize`, so the flag raised on the
           // line above would stay up for good.
           const source = defer((): Observable<readonly T[]> => {
-            const result = loader(query);
+            const result = loader(query, { signal: controller.signal });
             return isObservable(result) ? result : from(Promise.resolve(result));
           });
           return source.pipe(
@@ -1933,11 +1938,15 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
             // say) that emits and never completes — so the first value lowers the
             // flag. `finalize` still covers completion, errors and cancellation,
             // including a loader that completes without emitting.
-            tap(() => {
-              settled = true;
-              this.loaderLoading.set(false);
-              this.failedQuery.set(null);
-              this.retrying.set(false);
+            tap({
+              next: () => {
+                settled = true;
+                over = true;
+                this.loaderLoading.set(false);
+                this.failedQuery.set(null);
+                this.retrying.set(false);
+              },
+              complete: () => (over = true),
             }),
             // INSIDE the projection, which is the whole point: an error allowed to
             // reach the outer subscriber closes the subscription for good, and the
@@ -1949,12 +1958,15 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
             // panel says the load failed instead of "no results".
             catchError((error: unknown) => {
               settled = true;
+              over = true;
               this.failedQuery.set(query);
               this.loadErrorValue.set(error);
               this.retrying.set(false);
               return of<readonly T[]>([]);
             }),
             finalize(() => {
+              // Torn down before the loader was done: a newer query, or destroy.
+              if (!over) controller.abort();
               this.loaderLoading.set(false);
               this.retrying.set(false);
               // A retry that completed with nothing did not fail: "no results".

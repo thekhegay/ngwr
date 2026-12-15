@@ -107,6 +107,14 @@ export class Shell {
     { title: 'Settings', icon: 'cog', url: ['/settings'] },
   ];
 }`,
+    query: `protected readonly tabs: readonly WrBottomNavItem[] = [
+  // current on /orders?status=open, and on /orders/42?status=open
+  { title: 'Open', icon: 'cart', url: ['/orders'], queryParams: { status: 'open' } },
+  // current on /orders?status=closed
+  { title: 'Closed', icon: 'box', url: ['/orders'], queryParams: { status: 'closed' } },
+  // on /orders?status=open a click goes to /customers?status=open
+  { title: 'Customers', icon: 'users', url: ['/customers'], queryParamsHandling: 'preserve' },
+];`,
     sheet: `<wr-bottom-nav [items]="items" [moreItems]="moreItems" [(moreOpen)]="moreOpen">
   <button wr-btn wrBottomNavMore block outlined type="button" (click)="signOut()">
     Sign out
@@ -209,13 +217,20 @@ protected signOut(): void {
     },
     {
       name: 'WrBottomNavItem',
-      description: '`{ title, icon?, count?, countLabel?, url?, exact?, href?, current? }`: one destination.',
+      description:
+        '`{ title, icon?, count?, countLabel?, url?, queryParams?, queryParamsHandling?, fragment?, exact?, href?, current? }`: one destination.',
       type: 'interface',
     },
     {
       name: 'WrBottomNavRoutingAdapter',
       description: '`{ href(), isActive(), navigate() }`: what `WR_BOTTOM_NAV_ROUTING` provides.',
       type: 'interface',
+    },
+    {
+      name: 'WrBottomNavLink',
+      description:
+        '`{ queryParams?, queryParamsHandling?, fragment? }` of an item: what an adapter reads beside `url`.',
+      type: 'type',
     },
     {
       name: 'WR_BOTTOM_NAV_ROUTING',

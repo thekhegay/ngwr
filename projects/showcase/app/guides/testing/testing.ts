@@ -1050,8 +1050,9 @@ export class MyWidgetHarness extends ComponentHarness {
       type: 'Promise<boolean> | Promise<void>',
     },
     {
-      name: 'isClosable() / getCloseLabel() / close()',
-      description: '`close()` throws when opened with `closable: false`.',
+      name: 'isClosable() / getCloseLabel() / isCloseDisabled() / close()',
+      description:
+        '`close()` throws when opened with `closable: false`. `isCloseDisabled()` is `true` while `keepOpenWhile()` holds the dialog.',
       type: 'Promise<boolean> | Promise<string | null> | Promise<void>',
     },
     {
@@ -1328,7 +1329,7 @@ export class MyWidgetHarness extends ComponentHarness {
     {
       name: 'isClosable() / getCloseLabel() / isCloseDisabled() / close() / sendEscape()',
       description:
-        '`close()` throws when opened with `closable: false`. `isCloseDisabled()` is `true` while `keepOpenWhile()` holds the dialog.',
+        '`close()` throws when opened with `closable: false`. `isCloseDisabled()` is `true` while `keepOpen` or `keepOpenWhile()` holds the drawer.',
       type: 'Promise<…>',
     },
     {
@@ -2212,8 +2213,9 @@ export class MyWidgetHarness extends ComponentHarness {
 
   protected readonly popconfirmApi: readonly DocApiRow[] = [
     {
-      name: 'getTriggerText() / isOpen() / isDisabled()',
-      description: 'The trigger label and state. `isDisabled()` reads `wrPopconfirmDisabled`.',
+      name: 'getTriggerText() / isOpen() / isDisabled() / isPending()',
+      description:
+        'The trigger label and state. `isDisabled()` reads `wrPopconfirmDisabled`. `isPending()` is `true` while `confirmAction` runs.',
       type: 'Promise<string> | Promise<boolean>',
     },
     {

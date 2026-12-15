@@ -9,6 +9,17 @@
     <ngwr-doc-code [code]="snippet" language="angular-ts" />
   </ngwr-doc-section>
 
+  <ngwr-doc-section
+    title="Debouncing a signal"
+    description="`wrDebounce` is for an event callback: resize, scroll, a keystroke handler. For a signal, such as the text of a search box, use Angular's own `debounced(source, wait)` from `@angular/core`, so ngwr ships no signal util."
+  >
+    <ngwr-doc-code [code]="signalSnippet" language="angular-ts" />
+    <p>
+      <code>debounced</code> returns a <code>Resource</code>: read <code>value()</code>, and <code>isLoading()</code> is
+      true while a newer value waits. It needs an injection context, cleans up with it, and is experimental in Angular.
+    </p>
+  </ngwr-doc-section>
+
   <ngwr-doc-section title="API">
     <ngwr-doc-api [rows]="api" />
   </ngwr-doc-section>

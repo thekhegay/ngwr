@@ -2,9 +2,10 @@ import { Dir, type Direction, Directionality } from '@angular/cdk/bidi';
 import { Component, signal, viewChild } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
+import { WrButton } from 'ngwr/button';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { WrDrawerFooter, WrDrawerTitle } from './directives';
+import { WrDrawerClose, WrDrawerFooter, WrDrawerTitle } from './directives';
 import { WrDrawer } from './drawer';
 import type { WrDrawerAutoFocus, WrDrawerPosition } from './types';
 
@@ -955,4 +956,150 @@ describe('WrDrawer autoFocus', () => {
       expect(document.activeElement).toBe(q('.inside'));
     });
   }
+});
+
+@Component({
+  imports: [WrButton, WrDrawer, WrDrawerClose],
+  template: `
+    <wr-drawer [(open)]="open" [keepOpen]="saving()" [closable]="closable()">
+      <button type="button" class="cancel" wrDrawerClose>Cancel</button>
+      <a wr-btn class="off" disabled wrDrawerClose>Off</a>
+    </wr-drawer>
+  `,
+})
+class KeepOpenHost {
+  readonly open = signal(true);
+  readonly saving = signal(false);
+  readonly closable = signal(true);
+}
+
+describe('WrDrawer keepOpen', () => {
+  let fixture: ReturnType<typeof TestBed.createComponent<KeepOpenHost>>;
+
+  const panel = (): HTMLElement | null => document.querySelector<HTMLElement>('.wr-drawer-overlay');
+  const backdrop = (): HTMLElement => document.querySelector<HTMLElement>('.wr-drawer-backdrop')!;
+  const dismiss = (): HTMLButtonElement => document.querySelector<HTMLButtonElement>('.wr-drawer__close')!;
+  const cancel = (): HTMLButtonElement => panel()!.querySelector<HTMLButtonElement>('.cancel')!;
+  const escape = (): KeyboardEvent => {
+    const event = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true });
+    panel()!.dispatchEvent(event);
+    return event;
+  };
+  const hold = async (saving: boolean): Promise<void> => {
+    fixture.componentInstance.saving.set(saving);
+    await fixture.whenStable();
+  };
+
+  const dismissals: readonly (readonly [string, () => void])[] = [
+    ['Escape', () => void escape()],
+    ['a backdrop click', () => backdrop().click()],
+    ['the dismiss button', () => dismiss().click()],
+    ['[wrDrawerClose]', () => cancel().click()],
+  ];
+
+  beforeEach(async () => {
+    TestBed.resetTestingModule();
+    fixture = TestBed.createComponent(KeepOpenHost);
+    await fixture.whenStable();
+  });
+
+  afterEach(() => fixture.destroy());
+
+  for (const [name, act] of dismissals) {
+    it(`ignores ${name} while held and closes on it once released`, async () => {
+      await hold(true);
+
+      act();
+      await fixture.whenStable();
+      expect(panel()).toBeTruthy();
+      expect(fixture.componentInstance.open()).toBe(true);
+
+      await hold(false);
+      act();
+      await fixture.whenStable();
+      expect(panel()).toBeNull();
+      expect(fixture.componentInstance.open()).toBe(false);
+    });
+  }
+
+  it('holds from the moment the input turns true, before the next render', () => {
+    fixture.componentInstance.saving.set(true);
+    fixture.detectChanges();
+    backdrop().click();
+    dismiss().click();
+
+    expect(escape().defaultPrevented).toBe(true);
+    expect(panel()).toBeTruthy();
+  });
+
+  it('disables the dismiss button while held and enables it after', async () => {
+    expect(dismiss().disabled).toBe(false);
+
+    await hold(true);
+    expect(dismiss().disabled).toBe(true);
+
+    await hold(false);
+    expect(dismiss().disabled).toBe(false);
+  });
+
+  it('disables a dismiss button that appears while held', async () => {
+    fixture.componentInstance.closable.set(false);
+    await hold(true);
+    expect(document.querySelector('.wr-drawer__close')).toBeNull();
+
+    fixture.componentInstance.closable.set(true);
+    await fixture.whenStable();
+
+    expect(dismiss().disabled).toBe(true);
+  });
+
+  it('opens held with a disabled dismiss button', async () => {
+    fixture.componentInstance.open.set(false);
+    await hold(true);
+
+    fixture.componentInstance.open.set(true);
+    await fixture.whenStable();
+
+    expect(dismiss().disabled).toBe(true);
+  });
+
+  it('moves focus to the panel when the dismiss button is disabled under it', async () => {
+    dismiss().focus();
+
+    await hold(true);
+
+    expect(document.activeElement).toBe(panel());
+  });
+
+  it('marks a [wrDrawerClose] host aria-disabled while held, and never sets disabled on it', async () => {
+    await hold(true);
+
+    expect(cancel().getAttribute('aria-disabled')).toBe('true');
+    expect(cancel().classList.contains('wr-drawer-close--disabled')).toBe(true);
+    expect(cancel().disabled).toBe(false);
+
+    await hold(false);
+
+    expect(cancel().hasAttribute('aria-disabled')).toBe(false);
+    expect(cancel().classList.contains('wr-drawer-close--disabled')).toBe(false);
+  });
+
+  it("leaves an app-disabled button's own aria-disabled alone, held or not", async () => {
+    const off = (): HTMLElement => panel()!.querySelector<HTMLElement>('.off')!;
+
+    expect(off().getAttribute('aria-disabled')).toBe('true');
+    await hold(true);
+    expect(off().getAttribute('aria-disabled')).toBe('true');
+    await hold(false);
+    expect(off().getAttribute('aria-disabled')).toBe('true');
+  });
+
+  it('still closes when the app sets open to false while held', async () => {
+    await hold(true);
+
+    fixture.componentInstance.open.set(false);
+    await fixture.whenStable();
+
+    expect(panel()).toBeNull();
+  });
 });

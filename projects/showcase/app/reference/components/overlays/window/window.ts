@@ -13,12 +13,14 @@ import {
 } from 'ngwr/window';
 
 import WindowDemoBodyComponent from './window-demo-body';
+import WindowFlushBodyComponent from './window-flush-body';
 import WindowPreview from './window.preview';
 
 import {
   DocApiComponent,
   type DocApiRow,
   DocCodeComponent,
+  type DocCodeFile,
   DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
@@ -104,6 +106,10 @@ export default class WindowPageComponent {
       chromeSize: 'sm',
       message: 'Tight title bar — good for utility panels.',
     });
+  }
+
+  protected openFlush(): void {
+    this.manager.open(WindowFlushBodyComponent, { title: 'Deploy log', id: 'docs.flush', size: 'md', flush: true });
   }
 
   protected openOs(os: 'auto' | 'macos' | 'windows' | 'linux'): void {
@@ -240,6 +246,31 @@ export default class WindowPageComponent {
   protected closeAll(): void {
     this.manager.closeAll();
   }
+
+  protected readonly flushFiles: readonly DocCodeFile[] = [
+    {
+      label: 'TS',
+      language: 'angular-ts',
+      code: `manager.open(LogComponent, { title: 'Deploy log', flush: true });`,
+    },
+    {
+      label: 'SCSS',
+      language: 'scss',
+      code: `// log.scss: the body component fills the window and scrolls its list
+:host {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.log {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}`,
+    },
+  ];
 
   protected readonly snippets = {
     install: `import { WrWindowManager, WrWindowTaskbar } from 'ngwr/window';
@@ -402,6 +433,14 @@ ref.close(savedDocId);`,
       default: "'md'",
     },
     { name: 'chromeSize', sub: true, description: 'Title-bar density.', type: 'WrWindowChromeSize', default: "'md'" },
+    {
+      name: 'flush',
+      sub: true,
+      description:
+        'A body with no padding, laid out as a clipped flex column. The body component takes the height and scrolls inside.',
+      type: 'boolean',
+      default: 'false',
+    },
     {
       name: 'x / y',
       sub: true,
