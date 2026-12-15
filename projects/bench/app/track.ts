@@ -26,7 +26,7 @@ interface ListenerEntry {
 }
 
 /** Live handles by kind, and the ones the current cycle added, one line per distinct source. */
-export interface BenchTracked {
+interface BenchTracked {
   readonly timeouts: number;
   readonly intervals: number;
   readonly frames: number;
@@ -38,13 +38,16 @@ export interface BenchTracked {
 type AnyFn = (...args: never[]) => unknown;
 
 /** The browser's own functions, for the bench's waits: they must not show up in what it counts. */
-export const native = {
+const native = {
   setTimeout: window.setTimeout.bind(window),
   requestAnimationFrame: window.requestAnimationFrame.bind(window),
 };
 
-/** A pending timeout at most this long is something a step should wait out. */
-const SHORT_TIMEOUT = 1000;
+/**
+ * A pending timeout at most this long is something a step should wait out. It
+ * covers the 1.5s after which the CDK's live announcer clears its region.
+ */
+const SHORT_TIMEOUT = 2000;
 
 const timers = new Map<number, TimerEntry>();
 const frames = new Map<number, TimerEntry>();
@@ -65,7 +68,12 @@ function describe(node: unknown): string {
 }
 
 function patchTimers(): void {
-  const { setTimeout, setInterval, clearTimeout, clearInterval, requestAnimationFrame, cancelAnimationFrame } = window;
+  const setTimeout = window.setTimeout.bind(window);
+  const setInterval = window.setInterval.bind(window);
+  const clearTimeout = window.clearTimeout.bind(window);
+  const clearInterval = window.clearInterval.bind(window);
+  const requestAnimationFrame = window.requestAnimationFrame.bind(window);
+  const cancelAnimationFrame = window.cancelAnimationFrame.bind(window);
 
   const timeout = (handler: TimerHandler, delay?: number, ...args: unknown[]): number => {
     if (typeof handler !== 'function') return setTimeout(handler, delay, ...args);
@@ -91,8 +99,8 @@ function patchTimers(): void {
 
   window.setTimeout = timeout as typeof window.setTimeout;
   window.setInterval = interval as typeof window.setInterval;
-  window.clearTimeout = clear(clearTimeout.bind(window)) as typeof window.clearTimeout;
-  window.clearInterval = clear(clearInterval.bind(window)) as typeof window.clearInterval;
+  window.clearTimeout = clear(clearTimeout) as typeof window.clearTimeout;
+  window.clearInterval = clear(clearInterval) as typeof window.clearInterval;
 
   window.requestAnimationFrame = (callback: FrameRequestCallback): number => {
     const id = requestAnimationFrame(time => {
@@ -154,6 +162,7 @@ function patchObserver(name: 'ResizeObserver' | 'MutationObserver' | 'Intersecti
 function patchListeners(): void {
   const tracked = (target: unknown): target is EventTarget =>
     target === window || target === document || target === document.body || target === document.documentElement;
+  // eslint-disable-next-line @typescript-eslint/unbound-method -- always invoked through `.call(target, ...)`
   const { addEventListener, removeEventListener } = EventTarget.prototype;
   const captures = (options?: boolean | AddEventListenerOptions): boolean =>
     typeof options === 'boolean' ? options : (options?.capture ?? false);
@@ -173,9 +182,9 @@ function patchListeners(): void {
     if (listener && tracked(target)) {
       const key = `${type}${captures(options) ? ' (capture)' : ''}`;
       let byKey = listeners.get(target);
-      if (!byKey) listeners.set(target, (byKey = new Map()));
+      if (!byKey) listeners.set(target, (byKey = new Map<string, Map<unknown, ListenerEntry>>()));
       let entries = byKey.get(key);
-      if (!entries) byKey.set(key, (entries = new Map()));
+      if (!entries) byKey.set(key, (entries = new Map<unknown, ListenerEntry>()));
       if (!entries.has(listener)) {
         entries.set(listener, { on: describe(target), type: key, cycle });
         if (typeof options === 'object') {
@@ -206,7 +215,7 @@ function patchListeners(): void {
 }
 
 /** Patches the page. Call once, before any Angular module is evaluated. */
-export function installTracking(): void {
+function installTracking(): void {
   if (installed) return;
   installed = true;
 
@@ -223,24 +232,24 @@ export function installTracking(): void {
 }
 
 /** Starts a cycle: what is created from here on is what `tracked().added` lists. */
-export function startCycle(): void {
+function startCycle(): void {
   cycle++;
 }
 
 /** Long tasks since the last call, in milliseconds. */
-export function takeLongTasks(): number[] {
+function takeLongTasks(): number[] {
   return longTasks.splice(0);
 }
 
 /** Whether a timeout a step should wait for is still pending. */
-export function hasShortTimeout(): boolean {
+function hasShortTimeout(): boolean {
   for (const timer of timers.values()) {
     if (timer.kind === 'timeout' && timer.delay <= SHORT_TIMEOUT) return true;
   }
   return false;
 }
 
-export function tracked(): BenchTracked {
+function tracked(): BenchTracked {
   const added = new Map<string, number>();
   const add = (line: string): void => void added.set(line, (added.get(line) ?? 0) + 1);
 
@@ -281,3 +290,6 @@ export function tracked(): BenchTracked {
     added: [...added].map(([line, count]) => (count > 1 ? `${line} x${count}` : line)).sort(),
   };
 }
+
+export { hasShortTimeout, installTracking, native, startCycle, takeLongTasks, tracked };
+export type { BenchTracked };

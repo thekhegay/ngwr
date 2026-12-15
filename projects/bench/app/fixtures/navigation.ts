@@ -43,9 +43,9 @@ const TAB_TITLES = [
   imports: [WrTabs, WrTab],
   template: `
     <wr-tabs style="width: 480px" [(active)]="active">
-      @for (title of titles; track title; let index = $index) {
-        <wr-tab [key]="'tab-' + index" [title]="title">
-          <p>{{ title }} for the Acme workspace: {{ index + 3 }} changes since the last review.</p>
+      @for (title of titles; track title) {
+        <wr-tab [key]="'tab-' + $index" [title]="title">
+          <p>{{ title }} for the Acme workspace: {{ $index + 3 }} changes since the last review.</p>
         </wr-tab>
       }
     </wr-tabs>

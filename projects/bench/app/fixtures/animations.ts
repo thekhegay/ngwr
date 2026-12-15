@@ -28,7 +28,7 @@ import { WrCard } from 'ngwr/card';
 import { WrIcon } from 'ngwr/icon';
 import { WrTypography } from 'ngwr/typography';
 
-import { click, hover, q, unhover } from '../dom';
+import { click, gone, hover, q, unhover } from '../dom';
 import { type BenchFixture, fixture } from '../fixture';
 
 const BOX = '.bench-box';
@@ -244,7 +244,13 @@ export const ANIMATION_FIXTURES: readonly BenchFixture[] = [
   fixture('animations/aurora', AuroraBench, pointerSteps(BOX), CLOCKED),
   fixture('animations/blur-reveal', BlurRevealBench),
   fixture('animations/click-sparks', ClickSparksBench, { fire: (_, host) => click(q(host, 'button')) }),
-  fixture('animations/confetti', ConfettiBench, { fire: (_, host) => click(q(host, 'button')) }),
+  // The burst belongs to a root service and outlives its trigger, so the cycle waits for it to land.
+  fixture(
+    'animations/confetti',
+    ConfettiBench,
+    { fire: (_, host) => click(q(host, 'button')), land: () => gone('canvas.wr-confetti') },
+    CLOCKED
+  ),
   fixture('animations/decode', DecodeBench, pointerSteps('p')),
   fixture('animations/destruct', DestructBench, pointerSteps('[wrDestruct]')),
   fixture('animations/dot-grid', DotGridBench, pointerSteps(BOX), CLOCKED),

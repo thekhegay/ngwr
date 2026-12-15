@@ -4,13 +4,13 @@ import type { BenchFixture } from './fixture';
 import { type BenchTracked, hasShortTimeout, native, startCycle, takeLongTasks, tracked } from './track';
 
 /** An element as the runner compares it: what it is and every attribute on it. */
-export interface BenchElementState {
+interface BenchElementState {
   readonly element: string;
   readonly attributes: Readonly<Record<string, string>>;
 }
 
 /** What a component can leave on the page outside its own host. */
-export interface BenchPageState {
+interface BenchPageState {
   readonly html: BenchElementState;
   readonly body: BenchElementState;
   /** The direct children of `<body>`. */
@@ -21,14 +21,14 @@ export interface BenchPageState {
 }
 
 /** The fixtures, as the runner lists them. */
-export interface BenchFixtureInfo {
+interface BenchFixtureInfo {
   readonly name: string;
   readonly steps: readonly string[];
   readonly clocked: boolean;
 }
 
 /** `window.ngwrBench`, the runner's whole view of the app. */
-export interface BenchDriver {
+interface BenchDriver {
   fixtures(): BenchFixtureInfo[];
   mount(name: string): Promise<void>;
   step(name: string): Promise<void>;
@@ -88,11 +88,7 @@ function elementState(element: Element): BenchElementState {
   };
 }
 
-export function createDriver(
-  app: ApplicationRef,
-  outlet: ViewContainerRef,
-  registry: readonly BenchFixture[]
-): BenchDriver {
+function createDriver(app: ApplicationRef, outlet: ViewContainerRef, registry: readonly BenchFixture[]): BenchDriver {
   let mounted: { readonly fixture: BenchFixture; readonly ref: ComponentRef<unknown> } | null = null;
 
   return {
@@ -141,3 +137,6 @@ export function createDriver(
     longTasks: takeLongTasks,
   };
 }
+
+export { createDriver };
+export type { BenchDriver, BenchElementState, BenchFixtureInfo, BenchPageState };
