@@ -1680,6 +1680,8 @@ export const API = {
   // <wr-stepper>
   WrStepper: [
     { name: "active", description: "Index of the currently visible step.", type: "number", default: "0" },
+    { name: "controlled", description: "Leave `active` to the app. A header click, `next()`, `prev()` and `goTo()` emit `activeRequest` with the step asked for and write nothing: the stepper stays on the bound step until the app binds a new one. A bound `active` outside the range is asked for as the nearest step through `activeRequest`. `linear` and a disabled step refuse a header click as before. For a wizard that saves or checks a step on the server before it moves on.", type: "boolean", default: "false" },
+    { name: "(activeRequest)", description: "The step the user asked for. Emitted only while `controlled`, in place of the write to `active`.", type: "number" },
     { name: "orientation", description: "Layout direction.", type: "'horizontal' | 'vertical'", default: "'horizontal'" },
     { name: "linear", description: "Lock steps after the latest completed one.", type: "boolean", default: "false" },
     { name: "responsive", description: "Drop a horizontal stepper to a vertical layout when its own box is too narrow for the row (a container query on its own width, not the viewport — so it adapts inside a narrow column or side panel). No effect when `orientation` is already `vertical`.", type: "boolean", default: "false" },
