@@ -406,6 +406,9 @@ export class WrTransfer implements FormValueControl<readonly unknown[]> {
    * the user's attention is and where the next action lives, so that is where
    * focus goes.
    *
+   * With no row to land on, the pane's filter takes the focus, then its
+   * select-all box.
+   *
    * `afterNextRender`, not `queueMicrotask`: under zoneless CD the microtask
    * runs before the moved rows are in the DOM, so the focus call would land on
    * the pane as it was before the move.
@@ -418,8 +421,12 @@ export class WrTransfer implements FormValueControl<readonly unknown[]> {
           landing === 'target'
             ? root.querySelector<HTMLElement>('.wr-transfer__pane--target')
             : root.querySelector<HTMLElement>('.wr-transfer__pane:not(.wr-transfer__pane--target)');
-        const row = pane?.querySelector<HTMLInputElement>('.wr-transfer__item input:not([disabled])');
-        row?.focus();
+        // A filter or an all-disabled pane can leave no row to land on.
+        const enabled = (selector: string): HTMLInputElement | null | undefined =>
+          pane?.querySelector<HTMLInputElement>(`${selector} input:not([disabled])`);
+        const target =
+          enabled('.wr-transfer__item') ?? enabled('.wr-transfer__search') ?? enabled('.wr-transfer__head');
+        target?.focus();
       },
       { injector: this.injector }
     );

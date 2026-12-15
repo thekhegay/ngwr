@@ -355,6 +355,18 @@ describe('WrTransfer', () => {
     expect(document.activeElement).not.toBe(document.body);
     expect(root().contains(document.activeElement)).toBe(true);
   });
+  it('lands on the pane filter when the filter hides every arriving row', async () => {
+    fixture.componentInstance.searchable.set(true);
+    fixture.detectChanges();
+    search(1, 'zzz');
+    check(0, 0);
+    press(toRight());
+    await fixture.whenStable();
+
+    expect(rowBoxes(1)).toHaveLength(0);
+    expect(document.activeElement).toBe(panes()[1].querySelector('.wr-transfer__search input'));
+  });
+
   /**
    * A value with no matching `items` entry lands in NEITHER pane — the left one
    * drops anything already selected, the right one can only render rows it
