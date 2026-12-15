@@ -7,6 +7,15 @@
 
 import { type Signal, computed, signal } from '@angular/core';
 
+/** How one run of a keyed action ended. */
+interface KeyedOutcome {
+  readonly failed: boolean;
+  readonly error: unknown;
+}
+
+/** Each settled run of a keyed action by the promise `run()` returned for it. */
+const OUTCOMES = new WeakMap<Promise<unknown>, KeyedOutcome>();
+
 /** Where a {@link WrAction} is: nothing ran yet, a run is in flight, or how the last one ended. */
 export type WrActionStatus = 'idle' | 'pending' | 'success' | 'error';
 
@@ -165,12 +174,14 @@ export function wrKeyedAction<K, A = void, R = void>(fn: (key: K, arg: A) => Pro
         if (mine !== generation) return undefined;
         drop(key);
         error.set(undefined);
+        OUTCOMES.set(flight, { failed: false, error: undefined });
         return result;
       },
       (reason: unknown) => {
         if (mine !== generation) return undefined;
         drop(key);
         error.set(reason);
+        OUTCOMES.set(flight, { failed: true, error: reason });
         return undefined;
       }
     );
@@ -192,4 +203,19 @@ export function wrKeyedAction<K, A = void, R = void>(fn: (key: K, arg: A) => Pro
     run,
     reset,
   };
+}
+
+/**
+ * How the run behind a promise from `WrKeyedAction.run()` ended: whether it
+ * failed, and what it rejected with. A keyed action keeps one `error` for all
+ * its keys, the last to settle, so this is the only reading of one key's own
+ * outcome. `undefined` for a run that has not settled, one `reset()` disowned,
+ * and a promise no `wrKeyedAction()` returned.
+ *
+ * @internal
+ */
+export function wrKeyedActionOutcome(
+  run: Promise<unknown>
+): { readonly failed: boolean; readonly error: unknown } | undefined {
+  return OUTCOMES.get(run);
 }

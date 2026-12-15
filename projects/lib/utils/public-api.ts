@@ -88,5 +88,5 @@ export { wrFeature } from './feature';
 export type { WrFeature } from './feature';
 
 // Async
-export { wrAction, wrKeyedAction, wrResourceValue } from './async';
+export { wrAction, wrKeyedAction, wrKeyedActionOutcome, wrResourceValue } from './async';
 export type { WrAction, WrActionStatus, WrKeyedAction } from './async';

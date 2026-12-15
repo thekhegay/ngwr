@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Popconfirm"
-  updated="17.3.0"
+  updated="17.4.0"
   description='Ask "Are you sure?" next to a button before its action runs.'
   [keywords]="['popconfirm', 'confirm', 'wr-popconfirm']"
   [labels]="['Directive', 'CDK Overlay']"
@@ -69,7 +69,7 @@
 
   <ngwr-doc-section
     title="Wait for the answer"
-    description="`confirmAction` keeps the panel open while the work runs: Confirm shows its loading state, and Cancel, Escape and an outside click do nothing. A success fires `(confirmed)` and closes; a failure leaves the panel open for another try. Since v17.3."
+    description="`confirmAction` keeps the panel open while the work runs: Confirm shows its loading state, and Cancel, Escape and an outside click do nothing. A success fires `(confirmed)` and closes. A failure leaves the panel open for another try and shows `confirmError` in it."
   >
     <ngwr-doc-snippet
       [files]="[
@@ -82,23 +82,60 @@
         wrPopconfirm="Delete this file?"
         confirmText="Delete"
         confirmColor="danger"
+        confirmError="Could not delete the file. Try again."
         [confirmAction]="remove"
         (confirmed)="status.set('Deleted')"
         (cancelled)="onCancel()"
         >Delete</wr-btn
       >
       <span style="color: var(--wr-color-on-surface-muted); font-size: 0.875rem; align-self: center">
-        @if (remove.status() === 'error') {
-          Refused once. Confirm again.
-        } @else {
-          Last result: {{ status() }}
-        }
+        Last result: {{ status() }}
       </span>
     </ngwr-doc-snippet>
     <p>
-      Pass a <code>wrAction()</code>, whose <code>error()</code> keeps the failure for you to show, or a function that
-      returns a promise, where a rejection is the failure. Your own <code>close()</code> still closes a waiting panel.
+      Pass a <code>wrAction()</code> or a function that returns a promise, where a rejection is the failure.
+      <code>confirmError</code> is a string, or a function that gets the error and returns the text. The library has no
+      text of its own, so without it a failure only stops the loading state. Your own <code>close()</code> still closes
+      a waiting panel.
     </p>
+    <p>Every other try in this demo fails, starting with the first.</p>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="One per row"
+    description="A list takes one `wrKeyedAction()` for every row and the row's key in `confirmKey`. Each panel waits for its own row, and a failure in one row does not touch another."
+  >
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.keyed },
+        { label: 'TS', language: 'angular-ts', code: snippets.keyedTs },
+      ]"
+    >
+      <ul
+        style="width: 100%; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.5rem"
+      >
+        @for (file of files(); track file.id) {
+          <li style="display: flex; align-items: center; justify-content: space-between; gap: 1rem">
+            <span>{{ file.name }}</span>
+            <wr-btn
+              size="sm"
+              color="danger"
+              outlined
+              wrPopconfirm="Delete this file?"
+              confirmText="Delete"
+              confirmColor="danger"
+              [confirmAction]="removeFile"
+              [confirmKey]="file.id"
+              [confirmError]="removeError"
+              >Delete</wr-btn
+            >
+          </li>
+        } @empty {
+          <li><wr-btn size="sm" outlined (click)="resetFiles()">Bring the files back</wr-btn></li>
+        }
+      </ul>
+    </ngwr-doc-snippet>
+    <p>The locked file in this demo cannot be deleted.</p>
   </ngwr-doc-section>
 
   <ngwr-doc-section title="Template reference" description="Export as `wrPopconfirm` to open it from another control.">

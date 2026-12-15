@@ -1,5 +1,9 @@
 <p class="wr-popconfirm__message" [attr.id]="messageId()">{{ message() }}</p>
 
+@if (error(); as text) {
+  <p class="wr-popconfirm__error" [attr.id]="errorId()">{{ text }}</p>
+}
+
 <div class="wr-popconfirm__actions">
   <wr-btn
     class="wr-popconfirm__action wr-popconfirm__action--cancel"
