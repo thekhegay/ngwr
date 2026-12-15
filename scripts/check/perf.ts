@@ -25,7 +25,8 @@
  * Cost is the script, layout and style time of each step, which is printed and
  * never compared (a runner is too noisy for that), and three counts that are:
  * layouts, style recalculations and elements, against
- * `scripts/baselines/perf.json`.
+ * `scripts/baselines/perf.json`. A step that waited on an animation sees as
+ * many frames as the machine draws, so its counts are printed, not compared.
  *
  *   pnpm check:perf                   # build the bench, verify against the baseline
  *   pnpm check:perf --update          # re-record the baseline
@@ -99,6 +100,8 @@ interface Cost {
   readonly styles: number;
   readonly longTasks: number;
   readonly nodes: number;
+  /** The step waited on an animation, so its layout and style counts follow the clock. */
+  readonly clocked: boolean;
 }
 
 /** The counts taken after one cycle, the fixture destroyed and the GC run. */
@@ -175,10 +178,9 @@ async function measured(
     async ([what, arg]) => {
       const bench = (window as unknown as BenchWindow).ngwrBench;
       bench.longTasks();
-      if (what === 'mount') await bench.mount(arg);
-      else if (what === 'step') await bench.step(arg);
-      else await bench.unmount();
-      return { longTasks: bench.longTasks().length, nodes: bench.page().nodes };
+      const clocked =
+        what === 'mount' ? await bench.mount(arg) : what === 'step' ? await bench.step(arg) : await bench.unmount();
+      return { longTasks: bench.longTasks().length, nodes: bench.page().nodes, clocked };
     },
     [action, name] as const
   );
@@ -200,7 +202,7 @@ function median(values: readonly number[]): number {
 }
 
 function medianCost(costs: readonly Cost[]): Cost {
-  const of = (key: keyof Cost): number => median(costs.map(cost => cost[key]));
+  const of = (key: Exclude<keyof Cost, 'clocked'>): number => median(costs.map(cost => cost[key]));
   return {
     script: of('script'),
     layout: of('layout'),
@@ -209,6 +211,7 @@ function medianCost(costs: readonly Cost[]): Cost {
     styles: of('styles'),
     longTasks: of('longTasks'),
     nodes: of('nodes'),
+    clocked: costs.some(cost => cost.clocked),
   };
 }
 
@@ -364,9 +367,10 @@ function ms(value: number): string {
 
 function costLine(cost: Cost): string {
   const long = cost.longTasks > 0 ? `, ${cost.longTasks} long task(s)` : '';
+  const clocked = cost.clocked ? ', animated' : '';
   return (
     `script ${ms(cost.script)}, layout ${ms(cost.layout)} (${cost.layouts}), ` +
-    `style ${ms(cost.style)} (${cost.styles}), ${cost.nodes} elements${long}`
+    `style ${ms(cost.style)} (${cost.styles}), ${cost.nodes} elements${long}${clocked}`
   );
 }
 
@@ -431,6 +435,8 @@ function regressions(results: readonly Result[], baseline: Baseline): string[] {
       continue;
     }
     for (const [label, cost] of costs) {
+      // A step that waited on an animation sees as many frames as the clock gives it.
+      if (cost.clocked) continue;
       const was = recorded[label];
       if (!was) {
         found.push(`  + ${fixture.name} ${label}: not in the baseline. Re-record with --update.`);

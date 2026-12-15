@@ -51,6 +51,9 @@ const SHORT_TIMEOUT = 2000;
 
 const timers = new Map<number, TimerEntry>();
 const frames = new Map<number, TimerEntry>();
+
+/** Frames the app asked for since `takeFrames()` last ran. */
+let requestedFrames = 0;
 const observers = new Map<number, ObserverEntry>();
 const listeners = new Map<EventTarget, Map<string, Map<unknown, ListenerEntry>>>();
 const longTasks: number[] = [];
@@ -108,6 +111,7 @@ function patchTimers(): void {
       callback(time);
     });
     frames.set(id, { kind: 'raf', delay: 0, cycle });
+    requestedFrames++;
     return id;
   };
   window.cancelAnimationFrame = (id: number): void => {
@@ -291,5 +295,12 @@ function tracked(): BenchTracked {
   };
 }
 
-export { hasShortTimeout, installTracking, native, startCycle, takeLongTasks, tracked };
+/** How many frames the app asked for since the last call. */
+function takeFrames(): number {
+  const count = requestedFrames;
+  requestedFrames = 0;
+  return count;
+}
+
+export { hasShortTimeout, installTracking, native, startCycle, takeFrames, takeLongTasks, tracked };
 export type { BenchTracked };
