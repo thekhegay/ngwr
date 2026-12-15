@@ -1,0 +1,43 @@
+import {
+  Bell,
+  Check,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronUp,
+  Copy,
+  File,
+  Folder,
+  House,
+  Pencil,
+  Plus,
+  Search,
+  Settings,
+  Star,
+  Trash,
+  User,
+  X,
+} from 'lucide';
+import { wrLucideIcons, type WrIconDef } from 'ngwr/icon';
+
+/** The names fixtures may pass to an `icon` input or `<wr-icon name>`. */
+export const BENCH_ICONS: readonly WrIconDef[] = wrLucideIcons({
+  bell: Bell,
+  checkmark: Check,
+  'chevron-down': ChevronDown,
+  'chevron-left': ChevronLeft,
+  'chevron-right': ChevronRight,
+  'chevron-up': ChevronUp,
+  close: X,
+  copy: Copy,
+  edit: Pencil,
+  file: File,
+  folder: Folder,
+  home: House,
+  plus: Plus,
+  search: Search,
+  settings: Settings,
+  star: Star,
+  trash: Trash,
+  user: User,
+});
