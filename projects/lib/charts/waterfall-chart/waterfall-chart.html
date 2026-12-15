@@ -39,7 +39,9 @@
       }
 
       <!-- Before the bars, so a bar that reaches zero covers it and a total of 0 draws nothing. -->
-      <span class="wr-waterfall-chart__baseline" aria-hidden="true"></span>
+      @if (zeroShown()) {
+        <span class="wr-waterfall-chart__baseline" aria-hidden="true"></span>
+      }
 
       @if (shown) {
         <!-- Empty, loading or failed: the message, over the grid and the scale the chart keeps. -->

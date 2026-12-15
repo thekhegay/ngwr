@@ -87,9 +87,12 @@ function tickCount(options: WrChartAxisOptions): number {
 function snapper(step: number): (value: number) => number {
   return value => {
     const q = value / step;
-    return Math.abs(q - Math.round(q)) <= 1e-9 * Math.max(1, Math.abs(q)) ? Math.round(q) : q;
+    return Math.abs(q - Math.round(q)) <= 8 * Number.EPSILON * Math.max(1, Math.abs(q)) ? Math.round(q) : q;
   };
 }
+
+/** More gaps than any axis draws: a span this many steps wide is a non-finite or absurd one. */
+const MAX_GAPS = 10_000;
 
 /**
  * Every tick from `top` down to `bottom`, both whole multiples of `step`.
@@ -100,6 +103,9 @@ function snapper(step: number): (value: number) => number {
 function ticksBetween(bottom: number, top: number, step: number): number[] {
   const digits = tickDigits(step);
   const gaps = Math.round((top - bottom) / step);
+  if (!Number.isFinite(gaps) || gaps < 0 || gaps > MAX_GAPS) {
+    return [top, bottom].filter((value, i, all) => Number.isFinite(value) && all.indexOf(value) === i);
+  }
   const ticks: number[] = [];
   for (let i = 0; i <= gaps; i++) ticks.push(wrRound(top - i * step, digits));
   return ticks;
@@ -132,6 +138,8 @@ function boundedAxis(
     const room = Math.abs(fixedMin ?? fixedMax ?? 0) || 1;
     if (fixedMax !== null && fixedMin === null) lo = hi - room;
     else hi = lo + room;
+    if (!Number.isFinite(hi)) hi = Number.MAX_VALUE;
+    if (!Number.isFinite(lo)) lo = -Number.MAX_VALUE;
   }
 
   const step = niceStep((hi - lo) / tickCount(options));
@@ -149,7 +157,11 @@ function boundedAxis(
     if (near(topStep * step, dataHi)) topStep += 1;
     top = topStep * step;
   }
-  const ticks = ticksBetween(Math.ceil(snap(bottom)) * step, Math.floor(snap(top)) * step, step);
+  if (!Number.isFinite(bottom)) bottom = lo;
+  if (!Number.isFinite(top)) top = hi;
+  const ticks = ticksBetween(Math.ceil(snap(bottom)) * step, Math.floor(snap(top)) * step, step).filter(
+    tick => tick >= bottom - step * 1e-9 && tick <= top + step * 1e-9
+  );
   return { min: bottom, max: top, step, ticks };
 }
 

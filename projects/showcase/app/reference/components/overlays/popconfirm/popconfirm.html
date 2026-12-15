@@ -130,7 +130,8 @@
               >Delete</wr-btn
             >
           </li>
-        } @empty {
+        }
+        @if (files().length < allFiles) {
           <li><wr-btn size="sm" outlined (click)="resetFiles()">Bring the files back</wr-btn></li>
         }
       </ul>

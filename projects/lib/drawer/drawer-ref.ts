@@ -84,6 +84,7 @@ export class WrDrawerRef<C, R = unknown> {
 
   private watcher: EffectRef | null = null;
 
+  private readonly unregisters: (() => void)[] = [];
   private readonly holds = signal<readonly (() => boolean)[]>([]);
 
   /**
@@ -124,6 +125,7 @@ export class WrDrawerRef<C, R = unknown> {
     this.isClosed = true;
     this.watcher?.destroy();
     this.watcher = null;
+    for (const unregister of this.unregisters.splice(0)) unregister();
     this.holds.set([]);
     this.closed.next(result);
     this.closed.complete();
@@ -204,9 +206,18 @@ export class WrDrawerRef<C, R = unknown> {
     }
     const entry = (): boolean => source();
     this.holds.update(sources => [...sources, entry]);
-    const release = (): void => this.holds.update(sources => sources.filter(held => held !== entry));
+    let unregister: (() => void) | null = null;
+    const release = (): void => {
+      this.holds.update(sources => sources.filter(held => held !== entry));
+      if (!unregister) return;
+      const off = unregister;
+      unregister = null;
+      this.unregisters.splice(this.unregisters.indexOf(off), 1);
+      off();
+    };
     try {
-      inject(DestroyRef).onDestroy(release);
+      unregister = inject(DestroyRef).onDestroy(release);
+      this.unregisters.push(unregister);
     } catch {
       // Not in an injection context: the source stays until `release()` or `close()`.
     }

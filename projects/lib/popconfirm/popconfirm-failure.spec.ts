@@ -129,6 +129,22 @@ describe('WrPopconfirm keyed action and failure text', () => {
       expect(host().log).toEqual([]);
     });
 
+    it('reads a wrapper whose run returns a derived promise by the action error', async () => {
+      const keyed = host().keyed;
+      host().action.set({ ...keyed, run: (key: string) => keyed.run(key).then(value => value) });
+      fixture.detectChanges();
+      await start(0);
+      host().gate.succeed();
+      await flush();
+      expect(panel()).toBeNull();
+      expect(host().log).toEqual(['confirmed a']);
+
+      await start(1);
+      host().gate.fail(new Error('refused'));
+      await flush();
+      expect(panel()).not.toBeNull();
+    });
+
     it('hands a function in confirmError what that run failed with', async () => {
       host().error.set(error => `Could not delete: ${(error as Error).message}`);
       await start(0);

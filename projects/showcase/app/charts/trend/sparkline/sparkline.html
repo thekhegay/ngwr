@@ -60,7 +60,12 @@
     title="States"
     description='`loading` shows a spinner and `error` a dash in the error colour. A sparkline with no data shows a muted dash. There is no room for the message, so a sparkline with an `ariaLabel` says it in its name: "Signups: Loading…". The words come from `loadingLabel`, `errorLabel` and `emptyLabel`.'
   >
-    <ngwr-doc-snippet [code]="snippets.states">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.states },
+        { label: 'TS', language: 'angular-ts', code: snippets.statesTs },
+      ]"
+    >
       <div style="display: flex; align-items: center; gap: 1.5rem">
         <wr-sparkline [data]="data" ariaLabel="Signups" loading />
         <wr-sparkline [data]="data" ariaLabel="Signups" error />

@@ -206,5 +206,29 @@ describe('wrChartAxis', () => {
         wrChartAxis(0, 35)
       );
     });
+
+    it('terminates when the free end overflows', () => {
+      const axis = wrChartAxis(100, 150, { bounds: { min: 1e308 } });
+      expect(axis.min).toBe(1e308);
+      expect(Number.isFinite(axis.max)).toBe(true);
+      expect(axis.ticks.length).toBeLessThan(100);
+    });
+
+    it('terminates on a span that overflows', () => {
+      const axis = wrChartAxis(0, 1, { bounds: { min: -1e308, max: 1e308 } });
+      expect(axis.ticks.every(Number.isFinite)).toBe(true);
+    });
+
+    it('draws no tick outside the held ends at a large offset', () => {
+      const axis = wrChartAxis(1, 2, { bounds: { min: 100000000.1, max: 100000000.5 } });
+      for (const tick of axis.ticks) {
+        expect(tick).toBeGreaterThanOrEqual(100000000.1);
+        expect(tick).toBeLessThanOrEqual(100000000.5);
+      }
+    });
+
+    it('still snaps a quotient a hair off a whole number', () => {
+      expect(wrChartAxis(0, 0.3, { bounds: { min: 0, max: 0.3 }, tickCount: 12 }).ticks).toContain(0.3);
+    });
   });
 });
