@@ -15,7 +15,7 @@
  * another, and not a public API: nothing here carries a stability promise, and an
  * app imports a chart instead.
  */
-export { wrChartAxis } from './axis';
+export { wrChartAxis, wrCoerceChartBound } from './axis';
 export { WrChartState, useChartState } from './chart-state';
 export type { WrChartStateKind, WrChartStateOptions, WrChartStateView } from './chart-state';
 export { WrChartTable } from './chart-table';

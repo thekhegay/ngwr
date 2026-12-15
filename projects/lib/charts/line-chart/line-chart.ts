@@ -40,6 +40,7 @@ import {
   useChartSize,
   useChartState,
   wrChartAxis,
+  wrCoerceChartBound,
   wrChartColor,
   wrChartDash,
   wrChartLongest,
@@ -179,6 +180,7 @@ interface HoverPoint {
     '[class.wr-line-chart--axis]': 'showAxis()',
     '[class.wr-line-chart--area]': 'showArea()',
     '[class.wr-line-chart--stacked]': 'stacked()',
+    '[class.wr-line-chart--bounded]': 'min() !== null || max() !== null',
   },
   imports: [NgTemplateOutlet, WrChartLegend, WrChartState, WrChartTable],
   // The legend's rows keep the classes this chart drew before it drew them through
@@ -223,6 +225,22 @@ export class WrLineChart {
    * table.
    */
   readonly xLabels = input<readonly string[]>([]);
+
+  /**
+   * The low end of the y axis. `null` fits it to the data: zero, or the lowest value below
+   * zero. A number holds the axis there whatever the data, so several charts can share one
+   * scale. A point below it is cut off at the edge of the plot, and the tooltip and the
+   * data table still give its value. @default null
+   */
+  readonly min = input<number | null, unknown>(null, { transform: wrCoerceChartBound });
+
+  /**
+   * The high end of the y axis. `null` fits it to the data. A number holds the axis there,
+   * so a percentage line can run from 0 to 100 and not zoom in on its own range. A point
+   * above it is cut off at the edge of the plot, and the tooltip and the data table still
+   * give its value. With `min` above it, the two are swapped. @default null
+   */
+  readonly max = input<number | null, unknown>(null, { transform: wrCoerceChartBound });
 
   /** Chart pixel height. @default 240 */
   readonly height = input(240, { transform: (v: unknown): number => Math.max(80, coerceNumberProperty(v, 240)) });
@@ -547,7 +565,7 @@ export class WrLineChart {
    * an axis that ends just above its peak, and it snaps to a readable step: seven
    * integers between 3 and 35 read 0 / 10 / 20 / 30 / 40, where "the data's max plus
    * 10%, divided into four" read 38.2 / 28.7 / 19.1 / 9.6 / 0. With nothing to fit, it is
-   * the empty 0 to 1 frame.
+   * the empty 0 to 1 frame. `min` and `max` hold an end where they say, whatever the data.
    *
    * With `showArea` or `stacked` it takes zero in on either side instead: zero is the
    * baseline a fill reaches and the floor a stack starts from, so an axis that stopped
@@ -565,9 +583,10 @@ export class WrLineChart {
         if (v > max) max = v;
       }
     }
-    if (min > max) return wrChartAxis(Number.NaN, Number.NaN);
-    if (this.showArea() || this.stacked()) return wrChartAxis(min, max, { includeZero: true });
-    return wrChartAxis(Math.min(0, min), max);
+    const bounds = { min: this.min(), max: this.max() };
+    if (min > max) return wrChartAxis(Number.NaN, Number.NaN, { bounds });
+    if (this.showArea() || this.stacked()) return wrChartAxis(min, max, { includeZero: true, bounds });
+    return wrChartAxis(Math.min(0, min), max, { bounds });
   });
 
   protected readonly pointCount = computed(() => {

@@ -73,6 +73,86 @@ function centredAxis(value: number): WrChartAxis {
   };
 }
 
+/** A bound as given, or `null` for none: `null`, `undefined` and anything not finite. */
+function finite(value: number | null | undefined): number | null {
+  return typeof value === 'number' && Number.isFinite(value) ? value : null;
+}
+
+/** How many gaps the axis aims for. */
+function tickCount(options: WrChartAxisOptions): number {
+  return options.tickCount !== undefined && options.tickCount >= 1 ? Math.round(options.tickCount) : TICK_COUNT;
+}
+
+/** A value in steps, where a quotient a hair off a whole number (0.3 / 0.025 is 11.999999999999998) is that number. */
+function snapper(step: number): (value: number) => number {
+  return value => {
+    const q = value / step;
+    return Math.abs(q - Math.round(q)) <= 1e-9 * Math.max(1, Math.abs(q)) ? Math.round(q) : q;
+  };
+}
+
+/**
+ * Every tick from `top` down to `bottom`, both whole multiples of `step`.
+ *
+ * Floating-point: 0.1 + 0.2 walks past an exact bound, so count in integers and
+ * multiply, and stop on the count rather than on `value >= min`.
+ */
+function ticksBetween(bottom: number, top: number, step: number): number[] {
+  const digits = tickDigits(step);
+  const gaps = Math.round((top - bottom) / step);
+  const ticks: number[] = [];
+  for (let i = 0; i <= gaps; i++) ticks.push(wrRound(top - i * step, digits));
+  return ticks;
+}
+
+/**
+ * The axis with one end or both held by `bounds`. A held end is the bound as given,
+ * whatever the data: nothing is snapped or lifted there, and data past it is the
+ * chart's to cut. The other end is fitted and snapped as usual. The step is still a
+ * readable one, and the ticks are its whole multiples that fall inside the range, so a
+ * bound that is not one of them has no tick of its own.
+ *
+ * Two bounds in the wrong order are swapped. A range left with no span, by one bound
+ * past the data or by two equal ones, is given one above the lower end.
+ */
+function boundedAxis(
+  min: number,
+  max: number,
+  options: WrChartAxisOptions,
+  fixedMin: number | null,
+  fixedMax: number | null
+): WrChartAxis {
+  if (fixedMin !== null && fixedMax !== null && fixedMin > fixedMax) [fixedMin, fixedMax] = [fixedMax, fixedMin];
+  const hasData = Number.isFinite(min) && Number.isFinite(max);
+  const dataLo = hasData ? Math.min(min, max) : (fixedMin ?? fixedMax ?? 0);
+  const dataHi = hasData ? Math.max(min, max) : (fixedMax ?? fixedMin ?? 0);
+  let lo = fixedMin ?? (options.includeZero ? Math.min(0, dataLo) : dataLo);
+  let hi = fixedMax ?? (options.includeZero ? Math.max(0, dataHi) : dataHi);
+  if (hi <= lo) {
+    const room = Math.abs(fixedMin ?? fixedMax ?? 0) || 1;
+    if (fixedMax !== null && fixedMin === null) lo = hi - room;
+    else hi = lo + room;
+  }
+
+  const step = niceStep((hi - lo) / tickCount(options));
+  const snap = snapper(step);
+  const near = (a: number, b: number): boolean => Math.abs(a - b) <= step * 1e-9;
+  let bottom = lo;
+  let top = hi;
+  if (fixedMin === null) {
+    let bottomStep = Math.floor(snap(lo));
+    if (options.symmetric && near(bottomStep * step, dataLo)) bottomStep -= 1;
+    bottom = bottomStep * step;
+  }
+  if (fixedMax === null) {
+    let topStep = Math.ceil(snap(hi));
+    if (near(topStep * step, dataHi)) topStep += 1;
+    top = topStep * step;
+  }
+  const ticks = ticksBetween(Math.ceil(snap(bottom)) * step, Math.floor(snap(top)) * step, step);
+  return { min: bottom, max: top, step, ticks };
+}
+
 /**
  * The smallest 1 / 2 / 2.5 / 5 × 10ⁿ at or above `raw` — the conventional
  * nice-number ladder every plotting library uses to pick an axis step.
@@ -115,9 +195,14 @@ export function niceStep(raw: number): number {
  * keeps an axis that ends just above its peak. `includeZero` is the other reading,
  * zero inside the range on either side, which an area needs for its baseline.
  *
+ * `bounds` holds one end or both at a value the chart was given, whatever the data.
+ *
  * @internal
  */
 export function wrChartAxis(min: number, max: number, options: WrChartAxisOptions = {}): WrChartAxis {
+  const fixedMin = finite(options.bounds?.min);
+  const fixedMax = finite(options.bounds?.max);
+  if (fixedMin !== null || fixedMax !== null) return boundedAxis(min, max, options, fixedMin, fixedMax);
   if (!Number.isFinite(min) || !Number.isFinite(max)) return EMPTY;
   const dataLo = Math.min(min, max);
   const dataHi = Math.max(min, max);
@@ -126,15 +211,11 @@ export function wrChartAxis(min: number, max: number, options: WrChartAxisOption
   // A scale with no baseline has no reason to put a lone value anywhere but the middle.
   if (options.symmetric && lo === hi) return centredAxis(lo);
 
-  const count = options.tickCount !== undefined && options.tickCount >= 1 ? Math.round(options.tickCount) : TICK_COUNT;
+  const count = tickCount(options);
   // A flat series has no span to divide, so give it one rather than a zero step.
   const span = hi - lo || Math.abs(hi) || 1;
   const step = niceStep(span / count);
-  // A quotient a hair off a whole number (0.3 / 0.025 is 11.999999999999998) is that number.
-  const snap = (value: number): number => {
-    const q = value / step;
-    return Math.abs(q - Math.round(q)) <= 1e-9 * Math.max(1, Math.abs(q)) ? Math.round(q) : q;
-  };
+  const snap = snapper(step);
   const near = (a: number, b: number): boolean => Math.abs(a - b) <= step * 1e-9;
   let bottomStep = Math.floor(snap(lo));
   let topStep = Math.ceil(snap(hi));
@@ -146,12 +227,18 @@ export function wrChartAxis(min: number, max: number, options: WrChartAxisOption
   if (options.symmetric && near(bottomStep * step, dataLo)) bottomStep -= 1;
   const bottom = bottomStep * step;
   const top = topStep * step;
+  return { min: bottom, max: top, step, ticks: ticksBetween(bottom, top, step) };
+}
 
-  // Floating-point: 0.1 + 0.2 walks past an exact bound, so count in integers and
-  // multiply, and stop on the count rather than on `value >= min`.
-  const digits = tickDigits(step);
-  const gaps = Math.round((top - bottom) / step);
-  const ticks: number[] = [];
-  for (let i = 0; i <= gaps; i++) ticks.push(wrRound(top - i * step, digits));
-  return { min: bottom, max: top, step, ticks };
+/**
+ * A chart's `min` / `max` input: a number, or `null` for the end fitted to the data.
+ * `null`, `undefined`, an empty attribute and anything that is not a finite number
+ * all read as `null`.
+ *
+ * @internal
+ */
+export function wrCoerceChartBound(value: unknown): number | null {
+  if (value === null || value === undefined || value === '') return null;
+  const bound = Number(value);
+  return Number.isFinite(bound) ? bound : null;
 }

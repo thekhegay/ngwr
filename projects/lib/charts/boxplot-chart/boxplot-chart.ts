@@ -26,6 +26,7 @@ import {
   useChartNumbers,
   useChartState,
   wrChartAxis,
+  wrCoerceChartBound,
   wrChartColor,
   wrChartNumberFormat,
   wrChartRound,
@@ -171,6 +172,7 @@ function summarise(group: WrBoxplotGroup): Summary | null {
   host: {
     class: 'wr-boxplot-chart',
     '[class.wr-boxplot-chart--axis]': 'showAxis()',
+    '[class.wr-boxplot-chart--bounded]': 'min() !== null || max() !== null',
   },
   imports: [WrChartState, WrChartTable],
 })
@@ -240,6 +242,18 @@ export class WrBoxplotChart {
    * first colour of the chart palette, `--wr-chart-1`. @default 'var(--wr-chart-1)'
    */
   readonly color = input<string>(wrChartColor(0));
+
+  /**
+   * The low end of the value axis. `null` fits it to the data. A number holds the axis there
+   * whatever the data, so several charts can share one scale. A box, a whisker or an outlier past it is cut off at the edge of the plot, and the tooltip and the data table still give its numbers. @default null
+   */
+  readonly min = input<number | null, unknown>(null, { transform: wrCoerceChartBound });
+
+  /**
+   * The high end of the value axis, held the way `min` is. With `min` above it, the two are
+   * swapped. @default null
+   */
+  readonly max = input<number | null, unknown>(null, { transform: wrCoerceChartBound });
 
   /**
    * The plot's height in px, at least 80. Under 160 the value axis aims for fewer ticks,
@@ -319,7 +333,8 @@ export class WrBoxplotChart {
    * The value axis, from `wrChartAxis` over every number drawn — whisker ends, quartiles,
    * medians and outliers alike, so a summary given out of order still lands inside it —
    * with no zero forced in and both ends kept off the data (`symmetric`). A single value
-   * is centred with a step either side; with nothing to draw, the 0 to 1 frame.
+   * is centred with a step either side; with nothing to draw, the 0 to 1 frame. `min`
+   * and `max` hold an end where they say, and the stylesheet cuts what reaches past it.
    *
    * It aims for four gaps, and for fewer on a short plot: a gap per 40px of `height`, so
    * the tick labels, a line of text each, never stand on one another — at the 80px
@@ -339,7 +354,7 @@ export class WrBoxplotChart {
       }
     }
     const tickCount = Math.min(TICK_COUNT, Math.max(2, Math.floor(this.height() / TICK_ROOM)));
-    return wrChartAxis(min, max, { symmetric: true, tickCount });
+    return wrChartAxis(min, max, { symmetric: true, tickCount, bounds: { min: this.min(), max: this.max() } });
   });
 
   /**

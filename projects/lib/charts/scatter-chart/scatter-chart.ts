@@ -34,6 +34,7 @@ import {
   useChartSize,
   useChartState,
   wrChartAxis,
+  wrCoerceChartBound,
   wrChartColor,
   wrChartMarker,
   wrChartNumberFormat,
@@ -247,6 +248,23 @@ export class WrScatterChart {
    * to `scatterChart.size` ("Size").
    */
   readonly sizeLabel = input<string | null>(null);
+
+  /**
+   * The low end of the x axis. `null` fits it to the points. A number holds the axis
+   * there whatever the points, so several charts can share one scale. A point outside a
+   * held end is not drawn and has no tooltip, and the data table still lists it. Two
+   * ends of one axis given in the wrong order are swapped. @default null
+   */
+  readonly xMin = input<number | null, unknown>(null, { transform: wrCoerceChartBound });
+
+  /** The high end of the x axis, held the way `xMin` is. @default null */
+  readonly xMax = input<number | null, unknown>(null, { transform: wrCoerceChartBound });
+
+  /** The low end of the y axis, held the way `xMin` is. @default null */
+  readonly yMin = input<number | null, unknown>(null, { transform: wrCoerceChartBound });
+
+  /** The high end of the y axis, held the way `xMin` is. @default null */
+  readonly yMax = input<number | null, unknown>(null, { transform: wrCoerceChartBound });
 
   protected readonly xName = useI18nText(this.xLabel, 'scatterChart.x', 'X');
   protected readonly yName = useI18nText(this.yLabel, 'scatterChart.y', 'Y');
@@ -481,10 +499,15 @@ export class WrScatterChart {
    * the frame. A single value — one point, or a column of them — is centred with a step
    * either side. With nothing to fit, the 0 to 1 frame.
    */
-  protected readonly xAxis = computed(() => this.fit(p => p.x));
+  protected readonly xAxis = computed(() => this.fit(p => p.x, { min: this.xMin(), max: this.xMax() }));
 
   /** The y axis, fitted the way {@link xAxis} is. */
-  protected readonly yAxis = computed(() => this.fit(p => p.y));
+  protected readonly yAxis = computed(() => this.fit(p => p.y, { min: this.yMin(), max: this.yMax() }));
+
+  /** Whether an end of either axis is held, so a point can lie outside the frame. */
+  private readonly bounded = computed(
+    () => this.xMin() !== null || this.xMax() !== null || this.yMin() !== null || this.yMax() !== null
+  );
 
   /**
    * The points as drawn: placed by percentage on both axes, sized, and ordered LARGEST
@@ -496,8 +519,13 @@ export class WrScatterChart {
     const y = this.yAxis();
     const maxSize = this.maxSize();
     const maxRadius = this.maxRadius();
+    // A held end can leave a point outside the frame, and it is not drawn there.
+    const inside = this.bounded()
+      ? (p: { readonly x: number; readonly y: number }): boolean =>
+          p.x >= x.min && p.x <= x.max && p.y >= y.min && p.y <= y.max
+      : null;
     const drawn = this.visibleSeries().flatMap(s =>
-      s.points.map(p => {
+      (inside ? s.points.filter(inside) : s.points).map(p => {
         const r =
           p.size === null || maxSize === null
             ? POINT_RADIUS
@@ -652,7 +680,12 @@ export class WrScatterChart {
    */
   protected readonly xSlot = computed(() => {
     const count = this.xTicks().length;
-    return count <= 1 ? 100 : percent(100 / (count - 1));
+    if (count <= 1) return 100;
+    // A held end need not be a tick, so the ticks no longer share the whole width.
+    const { min, max, step } = this.xAxis();
+    return this.xMin() !== null || this.xMax() !== null
+      ? percent((step / (max - min)) * 100)
+      : percent(100 / (count - 1));
   });
 
   /**
@@ -768,8 +801,11 @@ export class WrScatterChart {
     );
   }
 
-  /** One axis over the points shown: `wrChartAxis` with both ends kept off the data, and one value centred. */
-  private fit(read: (point: { readonly x: number; readonly y: number }) => number): WrChartAxis {
+  /** One axis over the points shown: `wrChartAxis` with both ends kept off the data unless held, and one value centred. */
+  private fit(
+    read: (point: { readonly x: number; readonly y: number }) => number,
+    bounds: { readonly min: number | null; readonly max: number | null }
+  ): WrChartAxis {
     let min = Number.POSITIVE_INFINITY;
     let max = Number.NEGATIVE_INFINITY;
     for (const s of this.visibleSeries()) {
@@ -781,7 +817,7 @@ export class WrScatterChart {
     }
     // No point at all leaves both infinite, which `wrChartAxis` answers with the empty frame;
     // one value, or a column of them, it centres between a step on either side.
-    return wrChartAxis(min, max, { symmetric: true });
+    return wrChartAxis(min, max, { symmetric: true, bounds });
   }
 }
 
