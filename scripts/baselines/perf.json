@@ -1,0 +1,3177 @@
+{
+  "animations/aurora": {
+    "mount": {
+      "layouts": 2,
+      "styles": 7,
+      "nodes": 26
+    },
+    "move": {
+      "layouts": 0,
+      "styles": 0,
+      "nodes": 26
+    },
+    "leave": {
+      "layouts": 0,
+      "styles": 0,
+      "nodes": 26
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 14
+    }
+  },
+  "animations/blur-reveal": {
+    "mount": {
+      "layouts": 3,
+      "styles": 28,
+      "nodes": 16
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 14
+    }
+  },
+  "animations/click-sparks": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 17
+    },
+    "fire": {
+      "layouts": 2,
+      "styles": 4,
+      "nodes": 17
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 14
+    }
+  },
+  "animations/confetti": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 17
+    },
+    "fire": {
+      "layouts": 1,
+      "styles": 7,
+      "nodes": 26
+    },
+    "land": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 17
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 14
+    }
+  },
+  "animations/decode": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 16
+    },
+    "move": {
+      "layouts": 3,
+      "styles": 3,
+      "nodes": 35
+    },
+    "leave": {
+      "layouts": 3,
+      "styles": 3,
+      "nodes": 35
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 14
+    }
+  },
+  "animations/destruct": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 21
+    },
+    "move": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 21
+    },
+    "leave": {
+      "layouts": 0,
+      "styles": 0,
+      "nodes": 21
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 14
+    }
+  },
+  "animations/dot-grid": {
+    "mount": {
+      "layouts": 2,
+      "styles": 4,
+      "nodes": 22
+    },
+    "move": {
+      "layouts": 0,
+      "styles": 0,
+      "nodes": 22
+    },
+    "leave": {
+      "layouts": 0,
+      "styles": 0,
+      "nodes": 22
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 14
+    }
+  },
+  "animations/falling-letters": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 16
+    },
+    "fall": {
+      "layouts": 2,
+      "styles": 6,
+      "nodes": 46
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 14
+    }
+  },
+  "animations/flow-lines": {
+    "mount": {
+      "layouts": 2,
+      "styles": 5,
+      "nodes": 24
+    },
+    "move": {
+      "layouts": 0,
+      "styles": 0,
+      "nodes": 24
+    },
+    "leave": {
+      "layouts": 0,
+      "styles": 0,
+      "nodes": 24
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 14
+    }
+  },
+  "animations/fluid-cursor": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 19
+    },
+    "move": {
+      "layouts": 1,
+      "styles": 7,
+      "nodes": 27
+    },
+    "leave": {
+      "layouts": 0,
+      "styles": 0,
+      "nodes": 27
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 14
+    }
+  },
+  "animations/glitch": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 16
+    },
+    "move": {
+      "layouts": 1,
+      "styles": 4,
+      "nodes": 18
+    },
+    "leave": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 16
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 14
+    }
+  },
+  "animations/glow-border": {
+    "mount": {
+      "layouts": 1,
+      "styles": 4,
+      "nodes": 17
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 14
+    }
+  },
+  "animations/gradient-flow": {
+    "mount": {
+      "layouts": 1,
+      "styles": 4,
+      "nodes": 17
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 14
+    }
+  },
+  "animations/marquee": {
+    "mount": {
+      "layouts": 2,
+      "styles": 5,
+      "nodes": 52
+    },
+    "move": {
+      "layouts": 0,
+      "styles": 1,
+      "nodes": 52
+    },
+    "leave": {
+      "layouts": 0,
+      "styles": 3,
+      "nodes": 52
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 14
+    }
+  },
+  "animations/orbit": {
+    "mount": {
+      "layouts": 2,
+      "styles": 5,
+      "nodes": 25
+    },
+    "move": {
+      "layouts": 0,
+      "styles": 4,
+      "nodes": 25
+    },
+    "leave": {
+      "layouts": 0,
+      "styles": 4,
+      "nodes": 25
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 14
+    }
+  },
+  "animations/reveal": {
+    "mount": {
+      "layouts": 16,
+      "styles": 46,
+      "nodes": 18
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 14
+    }
+  },
+  "animations/ripple-grid": {
+    "mount": {
+      "layouts": 2,
+      "styles": 4,
+      "nodes": 22
+    },
+    "fire": {
+      "layouts": 0,
+      "styles": 0,
+      "nodes": 22
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 14
+    }
+  },
+  "animations/rotate-reveal": {
+    "mount": {
+      "layouts": 6,
+      "styles": 6,
+      "nodes": 20
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 14
+    }
+  },
+  "animations/shimmer": {
+    "mount": {
+      "layouts": 2,
+      "styles": 14,
+      "nodes": 17
+    },
+    "hover": {
+      "layouts": 0,
+      "styles": 32,
+      "nodes": 17
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 14
+    }
+  },
+  "animations/spotlight": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 20
+    },
+    "move": {
+      "layouts": 0,
+      "styles": 6,
+      "nodes": 20
+    },
+    "leave": {
+      "layouts": 0,
+      "styles": 7,
+      "nodes": 20
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 14
+    }
+  },
+  "animations/thread-lines": {
+    "mount": {
+      "layouts": 2,
+      "styles": 5,
+      "nodes": 24
+    },
+    "move": {
+      "layouts": 0,
+      "styles": 0,
+      "nodes": 24
+    },
+    "leave": {
+      "layouts": 0,
+      "styles": 0,
+      "nodes": 24
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 14
+    }
+  },
+  "animations/tilt": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 20
+    },
+    "move": {
+      "layouts": 1,
+      "styles": 4,
+      "nodes": 20
+    },
+    "leave": {
+      "layouts": 1,
+      "styles": 4,
+      "nodes": 20
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 14
+    }
+  },
+  "animations/typewriter": {
+    "mount": {
+      "layouts": 11,
+      "styles": 5,
+      "nodes": 24
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 14
+    }
+  },
+  "charts/bar-chart": {
+    "mount": {
+      "layouts": 1,
+      "styles": 7,
+      "nodes": 182
+    },
+    "data": {
+      "layouts": 0,
+      "styles": 7,
+      "nodes": 182
+    },
+    "hover": {
+      "layouts": 7,
+      "styles": 11,
+      "nodes": 199
+    },
+    "leave": {
+      "layouts": 1,
+      "styles": 4,
+      "nodes": 182
+    },
+    "resize": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 182
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 16
+    }
+  },
+  "charts/boxplot-chart": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 114
+    },
+    "data": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 111
+    },
+    "hover": {
+      "layouts": 7,
+      "styles": 10,
+      "nodes": 135
+    },
+    "leave": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 111
+    },
+    "resize": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 111
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 16
+    }
+  },
+  "charts/bullet-chart": {
+    "mount": {
+      "layouts": 1,
+      "styles": 6,
+      "nodes": 40
+    },
+    "data": {
+      "layouts": 0,
+      "styles": 6,
+      "nodes": 40
+    },
+    "hover": {
+      "layouts": 7,
+      "styles": 10,
+      "nodes": 50
+    },
+    "leave": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 40
+    },
+    "resize": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 40
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 16
+    }
+  },
+  "charts/calendar-heatmap": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 420
+    },
+    "data": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 420
+    },
+    "hover": {
+      "layouts": 7,
+      "styles": 11,
+      "nodes": 424
+    },
+    "leave": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 420
+    },
+    "resize": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 420
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 16
+    }
+  },
+  "charts/candlestick-chart": {
+    "mount": {
+      "layouts": 2,
+      "styles": 4,
+      "nodes": 448
+    },
+    "data": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 448
+    },
+    "hover": {
+      "layouts": 7,
+      "styles": 11,
+      "nodes": 466
+    },
+    "leave": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 448
+    },
+    "resize": {
+      "layouts": 2,
+      "styles": 4,
+      "nodes": 442
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 16
+    }
+  },
+  "charts/donut-chart": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 54
+    },
+    "data": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 54
+    },
+    "hover": {
+      "layouts": 8,
+      "styles": 10,
+      "nodes": 60
+    },
+    "leave": {
+      "layouts": 1,
+      "styles": 3,
+      "nodes": 54
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 16
+    }
+  },
+  "charts/funnel-chart": {
+    "mount": {
+      "layouts": 1,
+      "styles": 7,
+      "nodes": 66
+    },
+    "data": {
+      "layouts": 1,
+      "styles": 7,
+      "nodes": 66
+    },
+    "hover": {
+      "layouts": 7,
+      "styles": 9,
+      "nodes": 72
+    },
+    "leave": {
+      "layouts": 2,
+      "styles": 4,
+      "nodes": 66
+    },
+    "resize": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 66
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 16
+    }
+  },
+  "charts/gauge": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 24
+    },
+    "data": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 24
+    },
+    "hover": {
+      "layouts": 7,
+      "styles": 9,
+      "nodes": 29
+    },
+    "leave": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 24
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 16
+    }
+  },
+  "charts/heatmap-chart": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 231
+    },
+    "data": {
+      "layouts": 0,
+      "styles": 1,
+      "nodes": 231
+    },
+    "hover": {
+      "layouts": 7,
+      "styles": 9,
+      "nodes": 239
+    },
+    "leave": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 231
+    },
+    "resize": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 231
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 16
+    }
+  },
+  "charts/line-chart": {
+    "mount": {
+      "layouts": 2,
+      "styles": 4,
+      "nodes": 63
+    },
+    "data": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 65
+    },
+    "hover": {
+      "layouts": 8,
+      "styles": 11,
+      "nodes": 89
+    },
+    "leave": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 65
+    },
+    "resize": {
+      "layouts": 2,
+      "styles": 4,
+      "nodes": 60
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 16
+    }
+  },
+  "charts/meter-group": {
+    "mount": {
+      "layouts": 1,
+      "styles": 6,
+      "nodes": 46
+    },
+    "data": {
+      "layouts": 1,
+      "styles": 7,
+      "nodes": 46
+    },
+    "hover": {
+      "layouts": 8,
+      "styles": 11,
+      "nodes": 52
+    },
+    "leave": {
+      "layouts": 2,
+      "styles": 4,
+      "nodes": 46
+    },
+    "resize": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 46
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 16
+    }
+  },
+  "charts/radar-chart": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 69
+    },
+    "data": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 71
+    },
+    "hover": {
+      "layouts": 8,
+      "styles": 11,
+      "nodes": 95
+    },
+    "leave": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 71
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 16
+    }
+  },
+  "charts/scatter-chart": {
+    "mount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 1053
+    },
+    "data": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 1053
+    },
+    "hover": {
+      "layouts": 8,
+      "styles": 11,
+      "nodes": 1067
+    },
+    "leave": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 1053
+    },
+    "resize": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 1053
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 16
+    }
+  },
+  "charts/sparkline": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 22
+    },
+    "data": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 22
+    },
+    "hover": {
+      "layouts": 7,
+      "styles": 8,
+      "nodes": 28
+    },
+    "leave": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 22
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 16
+    }
+  },
+  "charts/treemap-chart": {
+    "mount": {
+      "layouts": 2,
+      "styles": 2,
+      "nodes": 118
+    },
+    "data": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 122
+    },
+    "hover": {
+      "layouts": 7,
+      "styles": 9,
+      "nodes": 132
+    },
+    "leave": {
+      "layouts": 2,
+      "styles": 2,
+      "nodes": 122
+    },
+    "resize": {
+      "layouts": 2,
+      "styles": 2,
+      "nodes": 111
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 16
+    }
+  },
+  "charts/waterfall-chart": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 81
+    },
+    "data": {
+      "layouts": 0,
+      "styles": 10,
+      "nodes": 81
+    },
+    "hover": {
+      "layouts": 7,
+      "styles": 11,
+      "nodes": 93
+    },
+    "leave": {
+      "layouts": 1,
+      "styles": 4,
+      "nodes": 81
+    },
+    "resize": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 81
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 16
+    }
+  },
+  "data/calendar": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 82
+    },
+    "next": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 82
+    },
+    "pick": {
+      "layouts": 1,
+      "styles": 5,
+      "nodes": 82
+    },
+    "openMonths": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 37
+    },
+    "pickMonth": {
+      "layouts": 1,
+      "styles": 4,
+      "nodes": 82
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 14
+    }
+  },
+  "data/event-calendar": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 315
+    },
+    "next": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 199
+    },
+    "week": {
+      "layouts": 2,
+      "styles": 6,
+      "nodes": 828
+    },
+    "nextWeek": {
+      "layouts": 2,
+      "styles": 2,
+      "nodes": 828
+    },
+    "day": {
+      "layouts": 2,
+      "styles": 6,
+      "nodes": 234
+    },
+    "today": {
+      "layouts": 2,
+      "styles": 2,
+      "nodes": 234
+    },
+    "month": {
+      "layouts": 2,
+      "styles": 6,
+      "nodes": 177
+    },
+    "unmount": {
+      "layouts": 2,
+      "styles": 2,
+      "nodes": 14
+    }
+  },
+  "data/graph": {
+    "mount": {
+      "layouts": 2,
+      "styles": 2,
+      "nodes": 371
+    },
+    "select": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 371
+    },
+    "zoomIn": {
+      "layouts": 1,
+      "styles": 7,
+      "nodes": 371
+    },
+    "zoomOut": {
+      "layouts": 1,
+      "styles": 8,
+      "nodes": 371
+    },
+    "fit": {
+      "layouts": 0,
+      "styles": 2,
+      "nodes": 371
+    },
+    "clear": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 371
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 14
+    }
+  },
+  "data/list": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 1218
+    },
+    "pick": {
+      "layouts": 1,
+      "styles": 4,
+      "nodes": 1218
+    },
+    "down": {
+      "layouts": 0,
+      "styles": 2,
+      "nodes": 1218
+    },
+    "toggle": {
+      "layouts": 1,
+      "styles": 3,
+      "nodes": 1218
+    },
+    "end": {
+      "layouts": 0,
+      "styles": 2,
+      "nodes": 1218
+    },
+    "pickLast": {
+      "layouts": 1,
+      "styles": 3,
+      "nodes": 1218
+    },
+    "home": {
+      "layouts": 0,
+      "styles": 2,
+      "nodes": 1218
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 14
+    }
+  },
+  "data/sortable-list": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 140
+    },
+    "grab": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 140
+    },
+    "moveDown": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 140
+    },
+    "moveDownAgain": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 140
+    },
+    "drop": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 140
+    },
+    "drag": {
+      "layouts": 0,
+      "styles": 0,
+      "nodes": 140
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 14
+    }
+  },
+  "data/table": {
+    "mount": {
+      "layouts": 3,
+      "styles": 4,
+      "nodes": 349
+    },
+    "sort": {
+      "layouts": 1,
+      "styles": 6,
+      "nodes": 350
+    },
+    "sortAgain": {
+      "layouts": 1,
+      "styles": 3,
+      "nodes": 350
+    },
+    "select": {
+      "layouts": 1,
+      "styles": 5,
+      "nodes": 350
+    },
+    "selectAll": {
+      "layouts": 1,
+      "styles": 6,
+      "nodes": 350
+    },
+    "scroll": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 442
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 14
+    }
+  },
+  "data/table-paged": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 855
+    },
+    "next": {
+      "layouts": 2,
+      "styles": 6,
+      "nodes": 855
+    },
+    "nextAgain": {
+      "layouts": 1,
+      "styles": 4,
+      "nodes": 855
+    },
+    "sort": {
+      "layouts": 1,
+      "styles": 7,
+      "nodes": 856
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 14
+    }
+  },
+  "data/transfer": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 1650
+    },
+    "pick1": {
+      "layouts": 2,
+      "styles": 5,
+      "nodes": 1650
+    },
+    "pick2": {
+      "layouts": 1,
+      "styles": 5,
+      "nodes": 1650
+    },
+    "pick3": {
+      "layouts": 1,
+      "styles": 5,
+      "nodes": 1650
+    },
+    "moveRight": {
+      "layouts": 1,
+      "styles": 6,
+      "nodes": 1649
+    },
+    "pickBack": {
+      "layouts": 2,
+      "styles": 5,
+      "nodes": 1649
+    },
+    "moveLeft": {
+      "layouts": 1,
+      "styles": 5,
+      "nodes": 1649
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 14
+    }
+  },
+  "data/tree": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 47
+    },
+    "expand": {
+      "layouts": 1,
+      "styles": 4,
+      "nodes": 72
+    },
+    "expandNested": {
+      "layouts": 1,
+      "styles": 5,
+      "nodes": 105
+    },
+    "expandLazy": {
+      "layouts": 1,
+      "styles": 5,
+      "nodes": 120
+    },
+    "collapse": {
+      "layouts": 2,
+      "styles": 4,
+      "nodes": 105
+    },
+    "select": {
+      "layouts": 1,
+      "styles": 6,
+      "nodes": 105
+    },
+    "down": {
+      "layouts": 0,
+      "styles": 2,
+      "nodes": 105
+    },
+    "right": {
+      "layouts": 0,
+      "styles": 0,
+      "nodes": 105
+    },
+    "left": {
+      "layouts": 0,
+      "styles": 2,
+      "nodes": 105
+    },
+    "up": {
+      "layouts": 0,
+      "styles": 2,
+      "nodes": 105
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 14
+    }
+  },
+  "data/virtual-scroll": {
+    "mount": {
+      "layouts": 2,
+      "styles": 2,
+      "nodes": 39
+    },
+    "middle": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 43
+    },
+    "end": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 35
+    },
+    "top": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 35
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 14
+    }
+  },
+  "forms/checkbox": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 156
+    },
+    "toggle": {
+      "layouts": 0,
+      "styles": 9,
+      "nodes": 156
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 14
+    }
+  },
+  "forms/editor": {
+    "mount": {
+      "layouts": 3,
+      "styles": 7,
+      "nodes": 134
+    },
+    "focus": {
+      "layouts": 0,
+      "styles": 7,
+      "nodes": 134
+    },
+    "type": {
+      "layouts": 4,
+      "styles": 6,
+      "nodes": 134
+    },
+    "bold": {
+      "layouts": 4,
+      "styles": 15,
+      "nodes": 137
+    },
+    "typeBold": {
+      "layouts": 3,
+      "styles": 11,
+      "nodes": 134
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 17
+    }
+  },
+  "forms/file-upload": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 24
+    },
+    "drop": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 37
+    },
+    "pick": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 43
+    },
+    "remove": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 37
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 14
+    }
+  },
+  "forms/form": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 27
+    },
+    "typeInvalid": {
+      "layouts": 1,
+      "styles": 7,
+      "nodes": 28
+    },
+    "fix": {
+      "layouts": 1,
+      "styles": 6,
+      "nodes": 27
+    },
+    "typeBadEmail": {
+      "layouts": 1,
+      "styles": 7,
+      "nodes": 29
+    },
+    "fixEmail": {
+      "layouts": 1,
+      "styles": 6,
+      "nodes": 27
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 14
+    }
+  },
+  "forms/input": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 58
+    },
+    "typeName": {
+      "layouts": 1,
+      "styles": 11,
+      "nodes": 61
+    },
+    "typeEmail": {
+      "layouts": 1,
+      "styles": 9,
+      "nodes": 64
+    },
+    "clearName": {
+      "layouts": 2,
+      "styles": 10,
+      "nodes": 61
+    },
+    "reveal": {
+      "layouts": 1,
+      "styles": 9,
+      "nodes": 63
+    },
+    "hide": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 61
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 14
+    }
+  },
+  "forms/input-number": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 27
+    },
+    "type": {
+      "layouts": 1,
+      "styles": 8,
+      "nodes": 27
+    },
+    "stepUp": {
+      "layouts": 1,
+      "styles": 3,
+      "nodes": 27
+    },
+    "arrowUp": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 27
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 14
+    }
+  },
+  "forms/input-otp": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 22
+    },
+    "type": {
+      "layouts": 6,
+      "styles": 28,
+      "nodes": 22
+    },
+    "erase": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 22
+    },
+    "backspace": {
+      "layouts": 1,
+      "styles": 9,
+      "nodes": 22
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 14
+    }
+  },
+  "forms/knob": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 23
+    },
+    "arrows": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 23
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 14
+    }
+  },
+  "forms/radio": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 31
+    },
+    "pick": {
+      "layouts": 0,
+      "styles": 5,
+      "nodes": 31
+    },
+    "pickAgain": {
+      "layouts": 0,
+      "styles": 5,
+      "nodes": 31
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 14
+    }
+  },
+  "forms/rating": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 42
+    },
+    "click": {
+      "layouts": 0,
+      "styles": 4,
+      "nodes": 42
+    },
+    "arrows": {
+      "layouts": 0,
+      "styles": 3,
+      "nodes": 42
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 14
+    }
+  },
+  "forms/schema-form": {
+    "mount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 198
+    },
+    "typeName": {
+      "layouts": 1,
+      "styles": 9,
+      "nodes": 198
+    },
+    "typeEmail": {
+      "layouts": 1,
+      "styles": 7,
+      "nodes": 198
+    },
+    "toggle": {
+      "layouts": 4,
+      "styles": 6,
+      "nodes": 198
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 14
+    }
+  },
+  "forms/segmented": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 26
+    },
+    "pick": {
+      "layouts": 0,
+      "styles": 8,
+      "nodes": 26
+    },
+    "resize": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 26
+    },
+    "widen": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 26
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 14
+    }
+  },
+  "forms/slider": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 27
+    },
+    "arrows": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 27
+    },
+    "drag": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 27
+    },
+    "rangeArrows": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 27
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 14
+    }
+  },
+  "forms/switch": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 21
+    },
+    "on": {
+      "layouts": 2,
+      "styles": 4,
+      "nodes": 21
+    },
+    "off": {
+      "layouts": 2,
+      "styles": 4,
+      "nodes": 21
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 14
+    }
+  },
+  "forms/textarea": {
+    "mount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 17
+    },
+    "type": {
+      "layouts": 2,
+      "styles": 7,
+      "nodes": 22
+    },
+    "clear": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 17
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 14
+    }
+  },
+  "navigation/carousel": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 44
+    },
+    "next": {
+      "layouts": 4,
+      "styles": 11,
+      "nodes": 44
+    },
+    "next-again": {
+      "layouts": 4,
+      "styles": 11,
+      "nodes": 44
+    },
+    "prev": {
+      "layouts": 5,
+      "styles": 14,
+      "nodes": 44
+    },
+    "dot": {
+      "layouts": 4,
+      "styles": 13,
+      "nodes": 44
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 14
+    }
+  },
+  "navigation/carousel-autoplay": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 44
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 14
+    }
+  },
+  "navigation/pagination": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 44
+    },
+    "next": {
+      "layouts": 2,
+      "styles": 6,
+      "nodes": 44
+    },
+    "page": {
+      "layouts": 1,
+      "styles": 7,
+      "nodes": 44
+    },
+    "last": {
+      "layouts": 1,
+      "styles": 8,
+      "nodes": 44
+    },
+    "first": {
+      "layouts": 2,
+      "styles": 8,
+      "nodes": 44
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 14
+    }
+  },
+  "navigation/sidebar": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 246
+    },
+    "collapse": {
+      "layouts": 4,
+      "styles": 7,
+      "nodes": 246
+    },
+    "expand": {
+      "layouts": 5,
+      "styles": 7,
+      "nodes": 246
+    },
+    "open-group": {
+      "layouts": 5,
+      "styles": 10,
+      "nodes": 246
+    },
+    "close-group": {
+      "layouts": 4,
+      "styles": 9,
+      "nodes": 246
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 14
+    }
+  },
+  "navigation/splitter": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 29
+    },
+    "drag": {
+      "layouts": 1,
+      "styles": 5,
+      "nodes": 29
+    },
+    "arrow-right": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 29
+    },
+    "arrow-left": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 29
+    },
+    "end": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 29
+    },
+    "home": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 29
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 14
+    }
+  },
+  "navigation/stepper": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 53
+    },
+    "next": {
+      "layouts": 1,
+      "styles": 5,
+      "nodes": 56
+    },
+    "next-again": {
+      "layouts": 1,
+      "styles": 5,
+      "nodes": 59
+    },
+    "back": {
+      "layouts": 1,
+      "styles": 5,
+      "nodes": 56
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 14
+    }
+  },
+  "navigation/tabs": {
+    "mount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 43
+    },
+    "select-third": {
+      "layouts": 1,
+      "styles": 8,
+      "nodes": 43
+    },
+    "arrow-right": {
+      "layouts": 1,
+      "styles": 9,
+      "nodes": 43
+    },
+    "arrow-right-again": {
+      "layouts": 1,
+      "styles": 10,
+      "nodes": 43
+    },
+    "end": {
+      "layouts": 1,
+      "styles": 9,
+      "nodes": 43
+    },
+    "narrow": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 43
+    },
+    "widen": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 43
+    },
+    "home": {
+      "layouts": 1,
+      "styles": 9,
+      "nodes": 43
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 14
+    }
+  },
+  "other/affix": {
+    "mount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 19
+    },
+    "scroll": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 19
+    },
+    "top": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 19
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 14
+    }
+  },
+  "other/anchor": {
+    "mount": {
+      "layouts": 2,
+      "styles": 6,
+      "nodes": 34
+    },
+    "scroll": {
+      "layouts": 1,
+      "styles": 5,
+      "nodes": 34
+    },
+    "click": {
+      "layouts": 1,
+      "styles": 6,
+      "nodes": 34
+    },
+    "top": {
+      "layouts": 1,
+      "styles": 7,
+      "nodes": 34
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 14
+    }
+  },
+  "other/autosize": {
+    "mount": {
+      "layouts": 5,
+      "styles": 7,
+      "nodes": 16
+    },
+    "type": {
+      "layouts": 46,
+      "styles": 92,
+      "nodes": 16
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 14
+    }
+  },
+  "other/back-top": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 20
+    },
+    "scroll": {
+      "layouts": 0,
+      "styles": 4,
+      "nodes": 20
+    },
+    "click": {
+      "layouts": 0,
+      "styles": 4,
+      "nodes": 20
+    },
+    "top": {
+      "layouts": 0,
+      "styles": 3,
+      "nodes": 20
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 14
+    }
+  },
+  "other/busy": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 23
+    },
+    "on": {
+      "layouts": 2,
+      "styles": 5,
+      "nodes": 27
+    },
+    "off": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 23
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 15
+    }
+  },
+  "other/click-outside": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 16
+    },
+    "inside": {
+      "layouts": 0,
+      "styles": 0,
+      "nodes": 16
+    },
+    "outside": {
+      "layouts": 0,
+      "styles": 0,
+      "nodes": 16
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 14
+    }
+  },
+  "other/collapse": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 52
+    },
+    "first": {
+      "layouts": 4,
+      "styles": 7,
+      "nodes": 52
+    },
+    "second": {
+      "layouts": 4,
+      "styles": 6,
+      "nodes": 52
+    },
+    "close": {
+      "layouts": 3,
+      "styles": 6,
+      "nodes": 52
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 14
+    }
+  },
+  "other/compare": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 26
+    },
+    "drag": {
+      "layouts": 2,
+      "styles": 2,
+      "nodes": 26
+    },
+    "arrow-right": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 26
+    },
+    "arrow-left": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 26
+    },
+    "end": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 26
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 14
+    }
+  },
+  "other/copy-to-clipboard": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 20
+    },
+    "copy": {
+      "layouts": 6,
+      "styles": 7,
+      "nodes": 20
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 17
+    }
+  },
+  "other/copy-value": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 26
+    },
+    "copy": {
+      "layouts": 6,
+      "styles": 17,
+      "nodes": 29
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 17
+    }
+  },
+  "other/count-up": {
+    "mount": {
+      "layouts": 4,
+      "styles": 1,
+      "nodes": 16
+    },
+    "change": {
+      "layouts": 4,
+      "styles": 0,
+      "nodes": 16
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 14
+    }
+  },
+  "other/counter": {
+    "mount": {
+      "layouts": 1,
+      "styles": 18,
+      "nodes": 68
+    },
+    "up": {
+      "layouts": 1,
+      "styles": 20,
+      "nodes": 68
+    },
+    "down": {
+      "layouts": 2,
+      "styles": 19,
+      "nodes": 55
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 14
+    }
+  },
+  "other/counter-tween": {
+    "mount": {
+      "layouts": 4,
+      "styles": 1,
+      "nodes": 17
+    },
+    "up": {
+      "layouts": 4,
+      "styles": 0,
+      "nodes": 17
+    },
+    "down": {
+      "layouts": 4,
+      "styles": 0,
+      "nodes": 17
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 14
+    }
+  },
+  "other/date-stamp": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 24
+    },
+    "change": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 24
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 14
+    }
+  },
+  "other/fit-text": {
+    "mount": {
+      "layouts": 4,
+      "styles": 4,
+      "nodes": 17
+    },
+    "change": {
+      "layouts": 2,
+      "styles": 2,
+      "nodes": 17
+    },
+    "narrow": {
+      "layouts": 3,
+      "styles": 3,
+      "nodes": 17
+    },
+    "widen": {
+      "layouts": 3,
+      "styles": 3,
+      "nodes": 17
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 14
+    }
+  },
+  "other/hotkey": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 17
+    },
+    "global": {
+      "layouts": 1,
+      "styles": 0,
+      "nodes": 17
+    },
+    "scoped": {
+      "layouts": 1,
+      "styles": 0,
+      "nodes": 17
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 14
+    }
+  },
+  "other/image-cropper": {
+    "mount": {
+      "layouts": 2,
+      "styles": 2,
+      "nodes": 32
+    },
+    "drag": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 32
+    },
+    "arrow-right": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 32
+    },
+    "zoom-in": {
+      "layouts": 0,
+      "styles": 1,
+      "nodes": 32
+    },
+    "zoom-out": {
+      "layouts": 0,
+      "styles": 1,
+      "nodes": 32
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 14
+    }
+  },
+  "other/in-view": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 19
+    },
+    "scroll": {
+      "layouts": 1,
+      "styles": 0,
+      "nodes": 19
+    },
+    "top": {
+      "layouts": 1,
+      "styles": 0,
+      "nodes": 19
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 14
+    }
+  },
+  "other/loading-bar": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 19
+    },
+    "start": {
+      "layouts": 13,
+      "styles": 23,
+      "nodes": 19
+    },
+    "complete": {
+      "layouts": 5,
+      "styles": 9,
+      "nodes": 19
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 14
+    }
+  },
+  "other/progress": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 32
+    },
+    "half": {
+      "layouts": 2,
+      "styles": 3,
+      "nodes": 32
+    },
+    "done": {
+      "layouts": 3,
+      "styles": 4,
+      "nodes": 32
+    },
+    "narrow": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 32
+    },
+    "widen": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 32
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 14
+    }
+  },
+  "other/resizable": {
+    "mount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 20
+    },
+    "drag": {
+      "layouts": 1,
+      "styles": 5,
+      "nodes": 20
+    },
+    "arrow-right": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 20
+    },
+    "arrow-left": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 20
+    },
+    "reset": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 20
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 14
+    }
+  },
+  "other/scroll-follow": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 46
+    },
+    "add": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 51
+    },
+    "scroll-up": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 53
+    },
+    "add-while-reading": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 58
+    },
+    "jump": {
+      "layouts": 1,
+      "styles": 3,
+      "nodes": 56
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 14
+    }
+  },
+  "other/speed-dial": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 41
+    },
+    "open": {
+      "layouts": 1,
+      "styles": 4,
+      "nodes": 41
+    },
+    "outside": {
+      "layouts": 1,
+      "styles": 5,
+      "nodes": 41
+    },
+    "reopen": {
+      "layouts": 1,
+      "styles": 5,
+      "nodes": 41
+    },
+    "pick": {
+      "layouts": 1,
+      "styles": 7,
+      "nodes": 41
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 14
+    }
+  },
+  "other/statistic-countdown": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 19
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 14
+    }
+  },
+  "other/toolbar": {
+    "mount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 35
+    },
+    "focus": {
+      "layouts": 0,
+      "styles": 1,
+      "nodes": 35
+    },
+    "arrow-right": {
+      "layouts": 0,
+      "styles": 2,
+      "nodes": 35
+    },
+    "end": {
+      "layouts": 0,
+      "styles": 2,
+      "nodes": 35
+    },
+    "narrow": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 35
+    },
+    "widen": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 35
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 14
+    }
+  },
+  "overlays/cascader": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 23
+    },
+    "open": {
+      "layouts": 2,
+      "styles": 9,
+      "nodes": 35
+    },
+    "firstLevel": {
+      "layouts": 1,
+      "styles": 6,
+      "nodes": 44
+    },
+    "secondLevel": {
+      "layouts": 1,
+      "styles": 5,
+      "nodes": 49
+    },
+    "pick": {
+      "layouts": 3,
+      "styles": 9,
+      "nodes": 27
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 16
+    }
+  },
+  "overlays/color-picker": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 20
+    },
+    "open": {
+      "layouts": 2,
+      "styles": 4,
+      "nodes": 48
+    },
+    "hue": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 48
+    },
+    "hueBack": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 48
+    },
+    "close": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 20
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 17
+    }
+  },
+  "overlays/command-palette": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 20
+    },
+    "open": {
+      "layouts": 2,
+      "styles": 10,
+      "nodes": 98
+    },
+    "type": {
+      "layouts": 5,
+      "styles": 5,
+      "nodes": 76
+    },
+    "close": {
+      "layouts": 2,
+      "styles": 2,
+      "nodes": 20
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 16
+    }
+  },
+  "overlays/context-menu": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 19
+    },
+    "open": {
+      "layouts": 2,
+      "styles": 4,
+      "nodes": 31
+    },
+    "close": {
+      "layouts": 1,
+      "styles": 4,
+      "nodes": 19
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 16
+    }
+  },
+  "overlays/date-picker": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 27
+    },
+    "open": {
+      "layouts": 4,
+      "styles": 7,
+      "nodes": 96
+    },
+    "nextMonth": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 96
+    },
+    "pick": {
+      "layouts": 2,
+      "styles": 10,
+      "nodes": 27
+    },
+    "reset": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 27
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 16
+    }
+  },
+  "overlays/date-picker-datetime": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 28
+    },
+    "open": {
+      "layouts": 4,
+      "styles": 7,
+      "nodes": 125
+    },
+    "nextMonth": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 125
+    },
+    "pick": {
+      "layouts": 1,
+      "styles": 5,
+      "nodes": 125
+    },
+    "hour": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 125
+    },
+    "close": {
+      "layouts": 1,
+      "styles": 7,
+      "nodes": 28
+    },
+    "reset": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 28
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 16
+    }
+  },
+  "overlays/date-range-picker": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 29
+    },
+    "open": {
+      "layouts": 4,
+      "styles": 7,
+      "nodes": 99
+    },
+    "pickStart": {
+      "layouts": 1,
+      "styles": 6,
+      "nodes": 99
+    },
+    "pickEnd": {
+      "layouts": 2,
+      "styles": 9,
+      "nodes": 29
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 16
+    }
+  },
+  "overlays/dialog": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 19
+    },
+    "open": {
+      "layouts": 3,
+      "styles": 10,
+      "nodes": 36
+    },
+    "close": {
+      "layouts": 1,
+      "styles": 3,
+      "nodes": 19
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 16
+    }
+  },
+  "overlays/drawer": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 20
+    },
+    "open": {
+      "layouts": 3,
+      "styles": 13,
+      "nodes": 35
+    },
+    "close": {
+      "layouts": 1,
+      "styles": 3,
+      "nodes": 20
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 17
+    }
+  },
+  "overlays/dropdown": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 21
+    },
+    "open": {
+      "layouts": 3,
+      "styles": 7,
+      "nodes": 49
+    },
+    "submenu": {
+      "layouts": 4,
+      "styles": 9,
+      "nodes": 77
+    },
+    "closeSubmenu": {
+      "layouts": 1,
+      "styles": 3,
+      "nodes": 49
+    },
+    "close": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 21
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 16
+    }
+  },
+  "overlays/lightbox": {
+    "mount": {
+      "layouts": 2,
+      "styles": 7,
+      "nodes": 28
+    },
+    "open": {
+      "layouts": 3,
+      "styles": 9,
+      "nodes": 48
+    },
+    "next": {
+      "layouts": 1,
+      "styles": 3,
+      "nodes": 48
+    },
+    "close": {
+      "layouts": 1,
+      "styles": 6,
+      "nodes": 28
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 16
+    }
+  },
+  "overlays/mention": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 19
+    },
+    "type": {
+      "layouts": 15,
+      "styles": 22,
+      "nodes": 28
+    },
+    "pick": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 19
+    },
+    "clear": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 19
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 16
+    }
+  },
+  "overlays/popconfirm": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 21
+    },
+    "open": {
+      "layouts": 3,
+      "styles": 8,
+      "nodes": 30
+    },
+    "cancel": {
+      "layouts": 1,
+      "styles": 6,
+      "nodes": 21
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 18
+    }
+  },
+  "overlays/popover": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 20
+    },
+    "open": {
+      "layouts": 3,
+      "styles": 7,
+      "nodes": 25
+    },
+    "close": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 20
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 17
+    }
+  },
+  "overlays/popover-destroyed-open": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 20
+    },
+    "open": {
+      "layouts": 3,
+      "styles": 6,
+      "nodes": 25
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 17
+    }
+  },
+  "overlays/select-destroyed-open": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 22
+    },
+    "open": {
+      "layouts": 3,
+      "styles": 9,
+      "nodes": 42
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 16
+    }
+  },
+  "overlays/select-multi": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 22
+    },
+    "open": {
+      "layouts": 3,
+      "styles": 10,
+      "nodes": 42
+    },
+    "pickFirst": {
+      "layouts": 1,
+      "styles": 3,
+      "nodes": 52
+    },
+    "pickSecond": {
+      "layouts": 1,
+      "styles": 3,
+      "nodes": 58
+    },
+    "pickThird": {
+      "layouts": 1,
+      "styles": 3,
+      "nodes": 64
+    },
+    "close": {
+      "layouts": 2,
+      "styles": 4,
+      "nodes": 44
+    },
+    "clear": {
+      "layouts": 1,
+      "styles": 9,
+      "nodes": 22
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 16
+    }
+  },
+  "overlays/select-search": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 23
+    },
+    "type": {
+      "layouts": 5,
+      "styles": 12,
+      "nodes": 1026
+    },
+    "pick": {
+      "layouts": 2,
+      "styles": 5,
+      "nodes": 23
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 16
+    }
+  },
+  "overlays/select-single": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 22
+    },
+    "open": {
+      "layouts": 3,
+      "styles": 9,
+      "nodes": 42
+    },
+    "scroll": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 49
+    },
+    "pick": {
+      "layouts": 2,
+      "styles": 4,
+      "nodes": 22
+    },
+    "reopen": {
+      "layouts": 2,
+      "styles": 7,
+      "nodes": 49
+    },
+    "close": {
+      "layouts": 2,
+      "styles": 3,
+      "nodes": 22
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 16
+    }
+  },
+  "overlays/select-tag": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 25
+    },
+    "typeFirst": {
+      "layouts": 1,
+      "styles": 8,
+      "nodes": 25
+    },
+    "addFirst": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 31
+    },
+    "typeSecond": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 31
+    },
+    "addSecond": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 37
+    },
+    "removeSecond": {
+      "layouts": 1,
+      "styles": 10,
+      "nodes": 31
+    },
+    "removeFirst": {
+      "layouts": 1,
+      "styles": 3,
+      "nodes": 25
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 14
+    }
+  },
+  "overlays/toast": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 19
+    },
+    "show": {
+      "layouts": 2,
+      "styles": 9,
+      "nodes": 58
+    },
+    "dismiss": {
+      "layouts": 1,
+      "styles": 6,
+      "nodes": 19
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 16
+    }
+  },
+  "overlays/tooltip": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 20
+    },
+    "hover": {
+      "layouts": 3,
+      "styles": 7,
+      "nodes": 23
+    },
+    "unhover": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 20
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 17
+    }
+  },
+  "overlays/tour": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 26
+    },
+    "start": {
+      "layouts": 3,
+      "styles": 6,
+      "nodes": 41
+    },
+    "next": {
+      "layouts": 4,
+      "styles": 9,
+      "nodes": 43
+    },
+    "nextAgain": {
+      "layouts": 4,
+      "styles": 9,
+      "nodes": 43
+    },
+    "finish": {
+      "layouts": 1,
+      "styles": 5,
+      "nodes": 26
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 16
+    }
+  },
+  "overlays/window": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 20
+    },
+    "open": {
+      "layouts": 2,
+      "styles": 6,
+      "nodes": 50
+    },
+    "close": {
+      "layouts": 1,
+      "styles": 5,
+      "nodes": 20
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 17
+    }
+  }
+}
