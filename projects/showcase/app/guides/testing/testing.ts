@@ -1056,6 +1056,12 @@ export class MyWidgetHarness extends ComponentHarness {
       type: 'Promise<boolean> | Promise<string | null> | Promise<void>',
     },
     {
+      name: 'isHeld()',
+      description:
+        'Whether `keepOpenWhile()` holds the dialog, read off the ✕ and every `[wrDialogClose]`. Works with `closable: false`.',
+      type: 'Promise<boolean>',
+    },
+    {
       name: 'isConfirm() / confirm() / cancel()',
       description: 'A `WrDialog.confirm()` dialog and its two buttons. Both throw on any other dialog.',
       type: 'Promise<boolean> | Promise<void>',
@@ -1331,6 +1337,12 @@ export class MyWidgetHarness extends ComponentHarness {
       description:
         '`close()` throws when opened with `closable: false`. `isCloseDisabled()` is `true` while `keepOpen` or `keepOpenWhile()` holds the drawer.',
       type: 'Promise<…>',
+    },
+    {
+      name: 'isHeld()',
+      description:
+        'Whether `keepOpen` or `keepOpenWhile()` holds the drawer, read off the ✕ and every `[wrDrawerClose]`. Works with `closable: false`.',
+      type: 'Promise<boolean>',
     },
     {
       name: 'hasBackdrop() / clickBackdrop()',

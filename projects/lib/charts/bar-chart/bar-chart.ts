@@ -35,6 +35,7 @@ import {
   useChartSize,
   useChartState,
   wrChartAxis,
+  wrCoerceChartBound,
   wrChartColor,
   wrChartDash,
   wrChartLabelStep,
@@ -597,6 +598,23 @@ export class WrBarChart {
   protected readonly horizontal = computed(() => this.orientation() === 'horizontal');
 
   /**
+   * The low end of the value axis. `null` fits it: zero, or the lowest value below zero.
+   * A number holds the axis there whatever the data, so several charts can share one
+   * scale: above zero the bars start from it, and below zero it leaves room under the
+   * zero line. A value past it is drawn to the edge, and its name, the tooltip and the
+   * data table still give its own figure. With `max` set and below it, the two are
+   * swapped. @default null
+   */
+  readonly min = input<number | null, unknown>(null, { transform: wrCoerceChartBound });
+
+  /** The ends of the value axis that are held: `min` as given, and `max` when it is positive. */
+  private readonly held = computed(() => {
+    const min = this.min();
+    const max = this.max() > 0 ? this.max() : null;
+    return min !== null && max !== null && min > max ? { min: max, max: min } : { min, max };
+  });
+
+  /**
    * Whether the chart has `lines` to draw, shown or hidden. Beside `data` it moves the
    * bars into the layout `series` uses, whose track the lines are drawn over; hiding
    * every line keeps that layout, so a legend toggle never reflows the bars.
@@ -652,9 +670,10 @@ export class WrBarChart {
         hi = Math.max(hi, v);
       }
     }
-    const explicit = this.max();
-    if (explicit > 0) hi = explicit;
-    if (hi - lo <= 0) hi = 1;
+    const held = this.held();
+    if (held.max !== null) hi = held.max;
+    if (held.min !== null) lo = held.min;
+    if (hi - lo <= 0) hi = lo + 1;
     return { lo, hi };
   });
 
@@ -673,7 +692,12 @@ export class WrBarChart {
       const missing = !Number.isFinite(d.value);
       const text = missing ? '' : this.numbers.value(value);
       const below = combo && value < 0;
-      const share = below ? Math.min(floor, -value / (hi - lo)) : Math.min(1 - floor, Math.max(0, value) / (hi - lo));
+      const share = below
+        ? Math.min(floor, -value / (hi - lo))
+        : lo > 0
+          ? // A held `min` above zero: the bars start from it, so a bar is what it has past it.
+            this.at(value) - floor
+          : Math.min(1 - floor, Math.max(0, value) / (hi - lo));
       return {
         label: d.label,
         value,
@@ -794,9 +818,10 @@ export class WrBarChart {
         hi = Math.max(hi, v);
       }
     }
-    const explicit = this.max();
-    if (explicit > 0) hi = explicit;
-    if (hi - lo <= 0) hi = 1;
+    const held = this.held();
+    if (held.max !== null) hi = held.max;
+    if (held.min !== null) lo = held.min;
+    if (hi - lo <= 0) hi = lo + 1;
     return { lo, hi };
   });
 
@@ -808,15 +833,17 @@ export class WrBarChart {
    * 2.5 or 5 times a power of ten), so every gridline is a number a reader can do
    * arithmetic against. The top stops at the data's peak when that is already a tick: a
    * bar ending on the top gridline is not cut off, the way a line ending on the frame
-   * reads. An explicit `max` is the top as given, with the ticks that fit under it. With
+   * reads. An explicit `max` is the top as given, with the ticks that fit under it, and
+   * a `min` the bottom as given, with the ticks that fit over it. With
    * neither shown there is nothing to snap for, and the axis is the data's own extent,
    * so the longest bar reaches the end of the plot.
    */
   private readonly scale = computed<Scale>(() => {
     const { lo, hi } = this.seriesMode() ? this.seriesScale() : this.dataScale();
     if (!this.showGrid() && !this.showAxis()) return { lo, hi, ticks: [], step: hi - lo };
-    const axis = wrChartAxis(lo, hi, { includeZero: true });
-    const fixed = this.max() > 0;
+    const held = this.held();
+    const axis = wrChartAxis(lo, hi, { includeZero: true, bounds: { min: held.min } });
+    const fixed = held.max !== null;
     // A tick is a whole multiple of the step, so a sliver of one is tolerance enough for
     // "the peak is on this tick" and for "this tick is under the top".
     const slack = axis.step * 1e-6;

@@ -472,7 +472,8 @@ export class WrColorPicker implements FormValueControl<string> {
    *
    * The horizontal arrows name a SIDE of the track and so follow the reading
    * direction, exactly as `wr-slider`'s do; the vertical pair names a value's
-   * direction and never mirrors.
+   * direction and never mirrors. PageUp and PageDown take the coarse step Shift
+   * gives an arrow, and name a value too.
    */
   protected onSliderKeydown(event: KeyboardEvent, surface: 'hue' | 'alpha'): void {
     if (this.disabled() || this.readonly()) return;
@@ -493,6 +494,12 @@ export class WrColorPicker implements FormValueControl<string> {
         break;
       case 'ArrowDown':
         next = current - step;
+        break;
+      case 'PageUp':
+        next = current + KEY_STEP_COARSE;
+        break;
+      case 'PageDown':
+        next = current - KEY_STEP_COARSE;
         break;
       case 'Home':
         next = 0;

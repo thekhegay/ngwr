@@ -7,7 +7,18 @@
 
 import { ComponentHarness, HarnessPredicate, type TestElement } from '@angular/cdk/testing';
 
-import type { WrBulletChartExtent, WrBulletChartHarnessFilters } from './types';
+import type { WrBulletChartExtent, WrBulletChartHarnessFilters, WrBulletChartTableRow } from './types';
+
+/** One body row of the chart's data table, read off the row its header and cell sit in. */
+class TableRowHarness extends ComponentHarness {
+  static hostSelector = '.wr-chart-table tbody tr';
+
+  async read(): Promise<WrBulletChartTableRow> {
+    const header = await this.locatorFor('th[scope="row"]')();
+    const cells = await this.locatorForAll('td')();
+    return { header: await header.text(), cells: await Promise.all(cells.map(cell => cell.text())) };
+  }
+}
 
 /**
  * Test harness for `<wr-bullet-chart>`.
@@ -129,6 +140,26 @@ export class WrBulletChartHarness extends ComponentHarness {
   async getScaleLabels(): Promise<string[]> {
     const labels = await this.locatorForAll('.wr-bullet-chart__tick-label')();
     return Promise.all(labels.map(label => label.text()));
+  }
+
+  /** Whether the hidden data table is rendered (`dataTable`, and no state in place of the marks). */
+  async hasDataTable(): Promise<boolean> {
+    return (await this.locatorForOptional('.wr-chart-table')()) !== null;
+  }
+
+  /**
+   * The data table's rows as a screen reader walks them: the value, the target, then a
+   * row per band with the limits it runs between. Throws when the chart renders no table.
+   */
+  async getTableRows(): Promise<WrBulletChartTableRow[]> {
+    if (!(await this.hasDataTable())) {
+      throw new Error(
+        'WrBulletChartHarness.getTableRows(): the chart renders no data table: `dataTable` is off, or it ' +
+          'shows a state. Ask hasDataTable() first.'
+      );
+    }
+    const rows = await this.locatorForAll(TableRowHarness)();
+    return Promise.all(rows.map(row => row.read()));
   }
 
   private async extentOf(el: TestElement, method: string): Promise<WrBulletChartExtent> {

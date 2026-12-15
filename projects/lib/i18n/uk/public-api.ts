@@ -344,6 +344,9 @@ export const wrUk: WrI18nCatalog = {
   bulletChart: {
     label: 'Кульова діаграма',
     target: 'Ціль',
+    value: 'Значення',
+    range: 'Діапазон {{index}}',
+    rangeValue: '{{from}} – {{to}}',
     summary: '{{label}}: {{value}} за цілі {{target}}',
     summaryNoTarget: '{{label}}: {{value}}',
     summaryNoValue: '{{label}}: немає значення, ціль {{target}}',
@@ -551,6 +554,7 @@ export const wrUk: WrI18nCatalog = {
   },
   sparkline: {
     value: 'Значення',
+    state: '{{label}}: {{state}}',
   },
   knob: {
     label: 'Значення',

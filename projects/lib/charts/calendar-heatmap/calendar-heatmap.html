@@ -79,7 +79,7 @@
   />
 }
 
-@if (dataTable()) {
+@if (dataTable() && !shown) {
   <!-- The figures for a screen reader, beside the grid's `img` and never inside it: `img`
        makes everything it holds presentational. Clipped to nothing by its own stylesheet,
        so it takes no room, draws nothing and adds nothing to the scroll. -->

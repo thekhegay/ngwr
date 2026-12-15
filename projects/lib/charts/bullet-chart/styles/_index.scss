@@ -3,7 +3,7 @@
 
 // Styles for the entry points this component's own markup renders, and the chart theme
 // the hooks below default to.
-@use '../../core/styles' as core-styles; // WrChartState
+@use '../../core/styles' as core-styles; // WrChartTable, WrChartState
 @include theme.loaded('charts/bullet-chart');
 
 .wr-bullet-chart {
@@ -80,6 +80,8 @@
   // The drawing above its scale, and with a label, the label column at inline start of
   // both. A grid follows `direction`, so under RTL the labels are on the right.
   display: grid;
+  // The containing block of the out-of-flow `dataTable` copy, as on the other charts.
+  position: relative;
   grid-template-areas:
     'track'
     'scale';

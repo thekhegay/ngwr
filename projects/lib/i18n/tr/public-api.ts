@@ -341,6 +341,9 @@ export const wrTr: WrI18nCatalog = {
   bulletChart: {
     label: 'Bullet grafiği',
     target: 'Hedef',
+    value: 'Değer',
+    range: 'Aralık {{index}}',
+    rangeValue: '{{from}} – {{to}}',
     summary: '{{label}}: {{value}}, hedef {{target}}',
     summaryNoTarget: '{{label}}: {{value}}',
     summaryNoValue: '{{label}}: değer yok, hedef {{target}}',
@@ -555,6 +558,7 @@ export const wrTr: WrI18nCatalog = {
   },
   sparkline: {
     value: 'Değer',
+    state: '{{label}}: {{state}}',
   },
   knob: {
     label: 'Değer',

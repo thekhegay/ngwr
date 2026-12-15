@@ -67,6 +67,13 @@
     }
   }
 
+  // Off, the way a `<wr-btn>` is: dimmed, and nothing for the pointer to press.
+  &--disabled {
+    cursor: default;
+    pointer-events: none;
+    opacity: var(--wr-disabled-opacity);
+  }
+
   // Pressed: a deeper fill plus an inner ring, so the state is not the fill
   // alone. The ring is a shadow, so the card keeps its size.
   &--pressed,

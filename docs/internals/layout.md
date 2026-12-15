@@ -4,7 +4,7 @@ Part of [AGENTS.md](../../AGENTS.md). Read this before changing entry point coun
 
 ## Workspace layout
 
-A pnpm + Angular CLI monorepo with three projects:
+A pnpm + Angular CLI monorepo with four projects:
 
 - **`projects/lib/`** — the published package (`ngwr`). Almost every subfolder is
   a **tree-shakable secondary entry point** consumed as `ngwr/<name>`
@@ -84,6 +84,16 @@ A pnpm + Angular CLI monorepo with three projects:
   StackBlitz's container — a `development` configuration that `serve` defaults
   to, and one `@use` per rendered entry point after `ngwr/theme` — and move its
   `ngwr` range when a major ships.
+- **`projects/bench/`**: the app `check:perf` measures (`bench` in
+  `angular.json`): never published, deployed or linked. One page, no router, the
+  library from source through the same path mapping as the showcase. A fixture
+  (`app/fixtures/<family>.ts`, listed in `app/registry.ts`) is one component in
+  a typical setup plus named steps that drive it through the DOM (`app/dom.ts`).
+  `app/track.ts` patches timers, observers and `addEventListener` on `window`,
+  `document` and `<body>` before Angular loads, which is why `main.ts` imports
+  the rest lazily, and `app/driver.ts` puts `window.ngwrBench` there for the
+  runner: list, mount, step, unmount, and what is still live. A fixture starts
+  no timer of its own, or the check reports it as the library's.
 - **`projects/lib/theme/`** — the styling foundation: design tokens (CSS custom
   properties, `--wr-*`) and SCSS mixins under `theme/styles/`. Not a component.
 - **`scripts/`** — build/release tooling, run via `tsx`, **one directory per
@@ -104,6 +114,8 @@ A pnpm + Angular CLI monorepo with three projects:
   and state sweeps fall back to the SPA shell because an unresolved path is a
   client route; the two layout sweeps answer 404, because a target matching
   nothing has to fail the run rather than silently measure the home page.
+  `check:perf` is the fifth user: `withDistBrowser` takes the root to serve
+  (`dist/bench`) and the browser's launch options.
 
 ### Anatomy of an entry point — e.g. `projects/lib/alert/`
 

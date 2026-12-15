@@ -1146,6 +1146,9 @@ export class WrTree<TId = string> implements FormValueControl<unknown> {
     const current = flat[i];
     if (!current) return;
 
+    // Alt, Ctrl and Meta with an arrow belong to the browser (history, tab and word jumps).
+    if (event.key.startsWith('Arrow') && (event.altKey || event.ctrlKey || event.metaKey)) return;
+
     if (this.move()?.keyboard) {
       this.onMoveKey(event);
       return;

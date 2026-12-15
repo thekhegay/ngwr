@@ -171,8 +171,8 @@ export class WrCarousel implements WrCarouselContext {
   /**
    * Whether an arrow has nowhere to go: only without `loop`, at the matching end.
    * The arrows used to stay enabled there and do nothing — announced, focusable
-   * and clickable controls with no effect. Native `disabled`, the way
-   * `wr-pagination` stops its own previous / next at the ends.
+   * and clickable controls with no effect. Written as `aria-disabled`: a native
+   * `disabled` on the button that holds focus drops the focus to `<body>`.
    */
   protected readonly atStart = computed(() => !this.loop() && this.active() <= 0);
   protected readonly atEnd = computed(() => !this.loop() && this.active() >= this.count() - 1);

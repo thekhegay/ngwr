@@ -1,1 +1,5 @@
-export type { WrBulletChartExtent, WrBulletChartHarnessFilters } from './wr-bullet-chart-harness-filters';
+export type {
+  WrBulletChartExtent,
+  WrBulletChartHarnessFilters,
+  WrBulletChartTableRow,
+} from './wr-bullet-chart-harness-filters';

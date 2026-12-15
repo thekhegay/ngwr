@@ -19,6 +19,7 @@ const STAGES: readonly WrFunnelStage[] = [
   template: `
     <wr-funnel-chart
       [stages]="stages()"
+      [dataTable]="dataTable()"
       [loading]="loading()"
       [error]="error()"
       [emptyLabel]="emptyLabel()"
@@ -28,6 +29,7 @@ const STAGES: readonly WrFunnelStage[] = [
 })
 class Host {
   readonly stages = signal<readonly WrFunnelStage[]>(STAGES);
+  readonly dataTable = signal(false);
   readonly loading = signal(false);
   readonly error = signal(false);
   readonly emptyLabel = signal<string | null>(null);
@@ -136,6 +138,23 @@ describe('WrFunnelChart on the chart theme', () => {
       });
       expect(state()!.getAttribute('role')).toBe('alert');
       expect(state()!.textContent.trim()).toBe('Funnel is unavailable');
+    });
+
+    it('hides the data table while loading or failed, and shows it otherwise', () => {
+      set(h => h.dataTable.set(true));
+      expect(root().querySelector('wr-chart-table')).not.toBeNull();
+
+      set(h => h.loading.set(true));
+      expect(root().querySelector('wr-chart-table')).toBeNull();
+
+      set(h => {
+        h.loading.set(false);
+        h.error.set(true);
+      });
+      expect(root().querySelector('wr-chart-table')).toBeNull();
+
+      set(h => h.error.set(false));
+      expect(root().querySelector('wr-chart-table')).not.toBeNull();
     });
   });
 });

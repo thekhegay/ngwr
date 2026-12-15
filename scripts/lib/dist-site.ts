@@ -30,7 +30,7 @@ import { createServer, type Server } from 'node:http';
 import { extname, join, resolve } from 'node:path';
 import { exit } from 'node:process';
 
-import type { Browser, Page } from 'playwright';
+import type { Browser, LaunchOptions, Page } from 'playwright';
 
 import { err } from './log/err';
 import { ROOT_PATH } from './paths/root';
@@ -73,7 +73,7 @@ interface DistServer {
 }
 
 /**
- * Serves `dist/showcase` on an ephemeral loopback port.
+ * Serves `root`, `dist/showcase` unless told otherwise, on an ephemeral loopback port.
  *
  * `missing` picks the behaviour described in the module docblock; there is no
  * default, because getting it wrong is silent in both directions — a 404 where
@@ -81,10 +81,10 @@ interface DistServer {
  * wanted turns "this target does not exist" into "this target measured the
  * home page".
  */
-function serveDist(missing: MissingBehaviour): Promise<DistServer> {
+function serveDist(missing: MissingBehaviour, root: string = DIST): Promise<DistServer> {
   const server = createServer((req, res) => {
     const path = decodeURIComponent((req.url ?? '/').split('?')[0]);
-    let file = join(DIST, path);
+    let file = join(root, path);
 
     if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');
 
@@ -93,7 +93,7 @@ function serveDist(missing: MissingBehaviour): Promise<DistServer> {
         res.writeHead(404).end('not found');
         return;
       }
-      file = join(DIST, 'index.html');
+      file = join(root, 'index.html');
     }
 
     res.writeHead(200, { 'content-type': MIME[extname(file)] ?? 'application/octet-stream' });
@@ -184,8 +184,16 @@ function prerenderedRoutes(label: string): string[] {
 /** What a sweep gets inside `withDistBrowser`. */
 interface DistBrowser {
   readonly browser: Browser;
-  /** `http://127.0.0.1:<port>`, serving `dist/showcase`. */
+  /** `http://127.0.0.1:<port>`, serving the built site. */
   readonly origin: string;
+}
+
+/** Where `withDistBrowser` departs from the showcase and Playwright's own Chromium. */
+interface DistBrowserOptions {
+  /** The built site to serve, instead of `dist/showcase`. */
+  readonly root?: string;
+  /** Passed to `chromium.launch`. */
+  readonly launch?: LaunchOptions;
 }
 
 /**
@@ -193,12 +201,16 @@ interface DistBrowser {
  * whatever happens. Playwright is imported lazily so the generators that only
  * read the page list never load it.
  */
-async function withDistBrowser<T>(missing: MissingBehaviour, sweep: (site: DistBrowser) => Promise<T>): Promise<T> {
-  const { server, origin } = await serveDist(missing);
+async function withDistBrowser<T>(
+  missing: MissingBehaviour,
+  sweep: (site: DistBrowser) => Promise<T>,
+  options: DistBrowserOptions = {}
+): Promise<T> {
+  const { server, origin } = await serveDist(missing, options.root);
   let browser: Browser | null = null;
   try {
     const { chromium } = await import('playwright');
-    browser = await chromium.launch();
+    browser = await chromium.launch(options.launch);
     return await sweep({ browser, origin });
   } finally {
     await browser?.close();
@@ -272,4 +284,12 @@ export {
   routeFile,
   withDistBrowser,
 };
-export type { DistBrowser, DistServer, MissingBehaviour, PaintedScheme, PrerenderedPage, SchemeRefusal };
+export type {
+  DistBrowser,
+  DistBrowserOptions,
+  DistServer,
+  MissingBehaviour,
+  PaintedScheme,
+  PrerenderedPage,
+  SchemeRefusal,
+};

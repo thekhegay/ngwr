@@ -1,0 +1,19 @@
+// The showcase's generated aggregate: the theme and every component sheet.
+@use '../showcase/styles/components';
+@use '../lib/styles/reset';
+@use '../lib/styles/animations';
+
+.bench {
+  padding: 24px;
+}
+
+// A fixture that scrolls or sizes its component gives it this box.
+.bench-box {
+  position: relative;
+  width: 960px;
+  height: 480px;
+}
+
+.bench-box--scroll {
+  overflow: auto;
+}

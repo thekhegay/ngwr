@@ -239,6 +239,8 @@ export class WrRating implements FormValueControl<number | null> {
 
   protected onKeydown(event: KeyboardEvent): void {
     if (!this.interactive()) return;
+    // Alt, Ctrl and Meta with an arrow belong to the browser (history, tab and word jumps).
+    if (event.key.startsWith('Arrow') && (event.altKey || event.ctrlKey || event.metaKey)) return;
     const max = this.count();
     const step = this.step();
     // The clamped reading, so an arrow after an out-of-range external write

@@ -606,3 +606,33 @@ describe('WrPopconfirmHarness — waiting for the action', () => {
     fixture.destroy();
   });
 });
+
+@Component({
+  imports: [WrPopconfirm],
+  template: `
+    <button type="button" wrPopconfirm="Delete this for good?" confirmError="Could not delete" [confirmAction]="work">
+      Delete
+    </button>
+  `,
+})
+class FailingHost {
+  readonly work = (): Promise<void> => Promise.reject(new Error('no'));
+}
+
+describe('WrPopconfirmHarness — the failure text', () => {
+  it('reads the text a failed action leaves in the panel', async () => {
+    TestBed.resetTestingModule();
+    const fixture = TestBed.createComponent(FailingHost);
+    const popconfirm = await TestbedHarnessEnvironment.loader(fixture).getHarness(WrPopconfirmHarness);
+
+    await popconfirm.open();
+    expect(await popconfirm.getErrorText()).toBeNull();
+
+    await popconfirm.confirm();
+    await new Promise(resolve => setTimeout(resolve));
+    expect(await popconfirm.isOpen()).toBe(true);
+    expect(await popconfirm.getErrorText()).toBe('Could not delete');
+
+    fixture.destroy();
+  });
+});

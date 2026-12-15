@@ -184,6 +184,20 @@ export class WrDrawerHarness extends ContentContainerComponentHarness {
     return close !== null && (await close.getProperty<boolean>('disabled'));
   }
 
+  /**
+   * Whether the drawer is held open, by `keepOpen` on `<wr-drawer>` or by
+   * `WrDrawerRef.keepOpenWhile()`, read off what is
+   * marked meanwhile: the dismiss button, which is disabled, and every
+   * `[wrDrawerClose]` host, which carries `aria-disabled`. So it answers for a
+   * drawer with `closable` off too, the usual shape of a save form, as long as it
+   * has a `[wrDrawerClose]` of its own. `false` when it has neither: nothing in
+   * the DOM says such a drawer is held.
+   */
+  async isHeld(): Promise<boolean> {
+    if (await this.isCloseDisabled()) return true;
+    return (await this.locatorForOptional('.wr-drawer-close--disabled')()) !== null;
+  }
+
   /** The dismiss button's accessible name — the string a screen reader reads out. */
   async getCloseLabel(): Promise<string | null> {
     const close = await this.locatorForOptional('.wr-drawer__close')();

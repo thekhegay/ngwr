@@ -336,6 +336,9 @@ export const wrKo: WrI18nCatalog = {
   bulletChart: {
     label: '불릿 차트',
     target: '목표',
+    value: '값',
+    range: '범위 {{index}}',
+    rangeValue: '{{from}} – {{to}}',
     summary: '{{label}}: {{value}}, 목표 {{target}}',
     summaryNoTarget: '{{label}}: {{value}}',
     summaryNoValue: '{{label}}: 값 없음, 목표 {{target}}',
@@ -542,6 +545,7 @@ export const wrKo: WrI18nCatalog = {
   },
   sparkline: {
     value: '값',
+    state: '{{label}}: {{state}}',
   },
   knob: {
     label: '값',

@@ -336,6 +336,9 @@ export const wrRu: WrI18nCatalog = {
   bulletChart: {
     label: 'Пулевая диаграмма',
     target: 'Цель',
+    value: 'Значение',
+    range: 'Диапазон {{index}}',
+    rangeValue: '{{from}} – {{to}}',
     summary: '{{label}}: {{value}} при цели {{target}}',
     summaryNoTarget: '{{label}}: {{value}}',
     summaryNoValue: '{{label}}: нет значения, цель {{target}}',
@@ -543,6 +546,7 @@ export const wrRu: WrI18nCatalog = {
   },
   sparkline: {
     value: 'Значение',
+    state: '{{label}}: {{state}}',
   },
   knob: {
     label: 'Значение',

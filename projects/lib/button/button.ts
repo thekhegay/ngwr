@@ -146,6 +146,21 @@ export class WrButton {
   readonly disabledWhenLoading = input(true, { transform: coerceBooleanProperty });
 
   /**
+   * Keep the button focusable while it is off, by `disabled` or by `loading`. It
+   * is marked `aria-disabled="true"` and never gets the `disabled` attribute, so
+   * it keeps its tab stop and the focus it holds. A click, Enter and Space do
+   * nothing, on it and on every listener of its own, and it looks disabled,
+   * through the `wr-btn--aria-disabled` modifier.
+   *
+   * For a button that turns off under the user's hands: the arrow of a pager at
+   * the last page, a step that reaches its limit. A plain `disabled` there drops
+   * the focus to `<body>`.
+   *
+   * @default false
+   */
+  readonly focusableWhenDisabled = input(false, { transform: coerceBooleanProperty });
+
+  /**
    * Toggle state. `undefined` (default) is a plain button: no `aria-pressed`, and a
    * click changes nothing. A boolean makes it a toggle button: `aria-pressed`, the
    * `wr-btn--pressed` modifier, and a click flips it (unless the button is disabled
@@ -202,7 +217,13 @@ export class WrButton {
 
   private readonly isOff = computed(() => this.disabled() || (this.loading() && this.disabledWhenLoading()));
 
-  protected readonly nativeDisabled = computed<'' | null>(() => (this.isOff() ? '' : null));
+  /** Off the way `disabled` does it: out of the tab order, with nothing to focus. */
+  private readonly isInert = computed(() => this.isOff() && !this.focusableWhenDisabled());
+
+  /** Off and still focusable: `aria-disabled` alone says so, on every host. */
+  private readonly isSoftOff = computed(() => this.isOff() && this.focusableWhenDisabled());
+
+  protected readonly nativeDisabled = computed<'' | null>(() => (this.isInert() ? '' : null));
 
   protected readonly hostRole = computed<'button' | null>(() => (this.isCustomHost ? 'button' : null));
 
@@ -223,12 +244,12 @@ export class WrButton {
    * takes away.
    */
   protected readonly hostTabIndex = computed<'0' | '-1' | null>(() => {
-    if (this.isCustomHost) return this.isOff() ? null : '0';
-    return this.isAnchorHost && this.isOff() ? '-1' : null;
+    if (this.isCustomHost) return this.isInert() ? null : '0';
+    return this.isAnchorHost && this.isInert() ? '-1' : null;
   });
 
   protected readonly hostAriaDisabled = computed<'true' | null>(() =>
-    (this.isCustomHost || this.isAnchorHost) && this.isOff() ? 'true' : null
+    this.isSoftOff() || ((this.isCustomHost || this.isAnchorHost) && this.isOff()) ? 'true' : null
   );
 
   /**
@@ -264,6 +285,9 @@ export class WrButton {
    * A CAPTURE listener, because a host listener is registered after the
    * template's own `(click)` on the same element and could not stop it; at the
    * target, capture listeners run first.
+   *
+   * The same holds for any host under `focusableWhenDisabled`, which has no
+   * `disabled` attribute to stop a click for it.
    */
   private readonly onAnchorClick = (event: MouseEvent): void => {
     if (!this.isOff()) return;
@@ -314,9 +338,18 @@ export class WrButton {
   constructor() {
     if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('button');
     const renderer = inject(Renderer2);
+    const destroyRef = inject(DestroyRef);
+    const silence = (): (() => void) =>
+      renderer.listen(this.hostEl.nativeElement, 'click', this.onAnchorClick, { capture: true });
     if (this.isAnchorHost) {
-      const stop = renderer.listen(this.hostEl.nativeElement, 'click', this.onAnchorClick, { capture: true });
-      inject(DestroyRef).onDestroy(stop);
+      destroyRef.onDestroy(silence());
+    } else {
+      // Only a button that opts in pays for the listener, and only from then on.
+      let stop: (() => void) | null = null;
+      effect(() => {
+        if (this.focusableWhenDisabled()) stop ??= silence();
+      });
+      destroyRef.onDestroy(() => stop?.());
     }
 
     // Not a host binding: that would strip an `[attr.aria-pressed]` a consumer
@@ -383,6 +416,7 @@ export class WrButton {
     if (this.block()) parts.push('wr-btn--block');
     if (this.loading()) parts.push('wr-btn--loading');
     if (this.ariaPressed() === 'true') parts.push('wr-btn--pressed');
+    if (this.isSoftOff()) parts.push('wr-btn--aria-disabled');
 
     const hasAdornment = !!this.icon() || this.loading();
     if (hasAdornment) parts.push(`wr-btn--icon-${this.iconPosition()}`);

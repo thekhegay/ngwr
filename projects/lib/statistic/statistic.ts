@@ -30,7 +30,7 @@ import { wrNumAttr, wrCheckStyles } from 'ngwr/utils';
 /** Digits with one optional point and a sign: the form `Intl` reads exactly. */
 const PLAIN_DECIMAL = /^[+-]?(?:\d+\.?\d*|\.\d+)$/;
 
-const TOGGLE_ATTRS = ['role', 'tabindex', 'aria-pressed'] as const;
+const TOGGLE_ATTRS = ['role', 'tabindex', 'aria-pressed', 'aria-disabled'] as const;
 
 /**
  * KPI card — label + big number + optional prefix/suffix + delta. Pair
@@ -58,6 +58,7 @@ const TOGGLE_ATTRS = ['role', 'tabindex', 'aria-pressed'] as const;
     class: 'wr-statistic',
     '[class.wr-statistic--pressable]': 'pressable()',
     '[class.wr-statistic--pressed]': 'pressed() === true',
+    '[class.wr-statistic--disabled]': 'pressable() && disabled()',
     '(click)': 'onHostClick()',
     '(keydown)': 'onHostKeydown($event)',
   },
@@ -127,6 +128,16 @@ export class WrStatistic {
    */
   readonly pressedRequest = output<boolean>();
 
+  /**
+   * Turn a toggle card off, the way `<wr-btn>` is: a click, Enter and Space do
+   * nothing, it leaves the tab order, it is marked `aria-disabled="true"` and
+   * dimmed, with the `wr-statistic--disabled` modifier. It still shows whether it
+   * is pressed. Nothing on a static card.
+   *
+   * @default false
+   */
+  readonly disabled = input(false, { transform: coerceBooleanProperty });
+
   protected readonly pressable = computed(() => this.pressed() !== undefined);
 
   /**
@@ -170,24 +181,40 @@ export class WrStatistic {
     });
 
     // Not host bindings: those would strip a consumer's own `[attr.role]`,
-    // `[attr.tabindex]` or `[attr.aria-pressed]` from a static card.
+    // `[attr.tabindex]`, `[attr.aria-pressed]` or `[attr.aria-disabled]` from a
+    // static card.
     const renderer = inject(Renderer2);
     const el = this.host.nativeElement;
     let before: Record<string, string | null> | null = null;
     let ownTabStop = false;
+    // Whether `disabled` took the card's own tab stop away, to give back the same one.
+    let droppedTabStop = false;
+    // Whether the card wrote `aria-disabled`, so one the consumer binds is left alone otherwise.
+    let marked = false;
+    // The consumer's `aria-disabled` at the moment the card overwrote it.
+    let ariaBefore: string | null = null;
+    const restoreAria = (): void => {
+      if (ariaBefore === null) renderer.removeAttribute(el, 'aria-disabled');
+      else renderer.setAttribute(el, 'aria-disabled', ariaBefore);
+    };
+    const restore = (name: string): void => {
+      const value = before?.[name] ?? null;
+      if (value === null) renderer.removeAttribute(el, name);
+      else renderer.setAttribute(el, name, value);
+    };
     effect(() => {
       const pressed = this.pressed();
+      const off = this.disabled();
       if (pressed === undefined) {
         if (before) {
-          for (const name of ['role', 'aria-pressed']) {
-            const value = before[name];
-            if (value === null) renderer.removeAttribute(el, name);
-            else renderer.setAttribute(el, name, value);
-          }
+          for (const name of ['role', 'aria-pressed']) restore(name);
+          if (marked) restoreAria();
           if (ownTabStop && el.getAttribute('tabindex') === '0') renderer.removeAttribute(el, 'tabindex');
         }
         before = null;
         ownTabStop = false;
+        droppedTabStop = false;
+        marked = false;
         return;
       }
       if (!before) {
@@ -199,12 +226,26 @@ export class WrStatistic {
       }
       renderer.setAttribute(el, 'role', 'button');
       renderer.setAttribute(el, 'aria-pressed', String(pressed));
+      // Out of the tab order while off, as the `<wr-btn>` element is. Only the stop
+      // the card wrote itself: one the consumer set stays theirs.
+      if (off && ownTabStop && !droppedTabStop && el.getAttribute('tabindex') === '0') {
+        renderer.removeAttribute(el, 'tabindex');
+        droppedTabStop = true;
+      } else if (!off && droppedTabStop) {
+        if (!el.hasAttribute('tabindex')) renderer.setAttribute(el, 'tabindex', '0');
+        droppedTabStop = false;
+      }
+      if (off && !marked) {
+        ariaBefore = el.getAttribute('aria-disabled');
+        renderer.setAttribute(el, 'aria-disabled', 'true');
+      } else if (!off && marked) restoreAria();
+      marked = off;
     });
   }
 
   protected onHostClick(): void {
     const pressed = this.pressed();
-    if (pressed === undefined) return;
+    if (pressed === undefined || this.disabled()) return;
     if (this.controlled()) this.pressedRequest.emit(!pressed);
     else this.pressed.set(!pressed);
   }

@@ -33,6 +33,7 @@ const FOOD: readonly WrTreemapNode[] = [
       [data]="data()"
       [showLegend]="showLegend()"
       [legendPosition]="legendPosition()"
+      [dataTable]="dataTable()"
       [loading]="loading()"
       [error]="error()"
       [emptyLabel]="emptyLabel()"
@@ -44,6 +45,7 @@ class Host {
   readonly data = signal<readonly WrTreemapNode[]>(FOOD);
   readonly showLegend = signal<boolean | 'auto'>(false);
   readonly legendPosition = signal<WrChartLegendPosition>('bottom');
+  readonly dataTable = signal(false);
   readonly loading = signal(false);
   readonly error = signal(false);
   readonly emptyLabel = signal<string | null>(null);
@@ -295,6 +297,36 @@ describe('WrTreemapChart on the chart theme', () => {
       });
       expect(state()!.getAttribute('role')).toBe('alert');
       expect(state()!.textContent.trim()).toBe('Could not load');
+    });
+
+    it('hides the data table while loading or failed, and shows it otherwise', () => {
+      set(h => h.dataTable.set(true));
+      expect(root().querySelector('wr-chart-table')).not.toBeNull();
+
+      set(h => h.loading.set(true));
+      expect(root().querySelector('wr-chart-table')).toBeNull();
+
+      set(h => {
+        h.loading.set(false);
+        h.error.set(true);
+      });
+      expect(root().querySelector('wr-chart-table')).toBeNull();
+
+      set(h => h.error.set(false));
+      expect(root().querySelector('wr-chart-table')).not.toBeNull();
+    });
+
+    it('keeps the data table on a chart whose nodes all have no area', () => {
+      set(h => {
+        h.dataTable.set(true);
+        h.data.set([
+          { label: 'A', value: 0 },
+          { label: 'B', value: 0 },
+        ]);
+      });
+
+      expect(state()!.textContent.trim()).not.toBe('');
+      expect(root().querySelector('wr-chart-table')!.textContent).toContain('A');
     });
   });
 });

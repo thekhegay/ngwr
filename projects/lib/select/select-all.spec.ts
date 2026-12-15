@@ -477,7 +477,7 @@ describe('WrSelect selectAll', () => {
     it('is reached from the keyboard', async () => {
       const host = await mount(VirtualHost);
       await open();
-      await key('Home');
+      await key('ArrowUp');
       expect(trigger().getAttribute('aria-activedescendant')).toBe(row()!.id);
 
       await key('Enter');

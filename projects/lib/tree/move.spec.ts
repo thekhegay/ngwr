@@ -443,6 +443,18 @@ describe('WrTree keyboard move', () => {
     expect(root().querySelector('[aria-selected="true"]')).toBeNull();
   });
 
+  it('leaves a modified arrow to the browser while a row is held', async () => {
+    await grab('README.md');
+    const before = marked();
+
+    for (const init of [{ altKey: true }, { ctrlKey: true }, { metaKey: true }]) {
+      const event = await press('ArrowDown', init);
+      expect(event.defaultPrevented).toBe(false);
+    }
+    expect(marked()).toEqual(before);
+    expect(held()).toBe('README.md');
+  });
+
   it('indents into the sibling above and says which parent', async () => {
     await grab('README.md');
     await press('ArrowRight');

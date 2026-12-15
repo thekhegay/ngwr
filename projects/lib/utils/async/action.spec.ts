@@ -10,7 +10,7 @@ import { TestBed } from '@angular/core/testing';
 
 import { describe, expect, it, vi } from 'vitest';
 
-import { wrAction, wrKeyedAction } from './action';
+import { wrAction, wrKeyedAction, wrKeyedActionOutcome } from './action';
 
 /** A promise the spec settles by hand, so every state between two ticks can be read. */
 function deferred<T>(): { promise: Promise<T>; resolve: (value: T) => void; reject: (reason: unknown) => void } {
@@ -293,5 +293,40 @@ describe('wrKeyedAction', () => {
     second.resolve('fresh');
     await expect(fresh).resolves.toBe('fresh');
     expect(action.pending('a')).toBe(false);
+  });
+});
+
+describe('wrKeyedActionOutcome', () => {
+  it('reads each run by its own promise, whatever the shared error says', async () => {
+    const action = wrKeyedAction((id: string) => (id === 'bad' ? Promise.reject(new Error(id)) : Promise.resolve()));
+
+    const bad = action.run('bad');
+    const good = action.run('good');
+    expect(wrKeyedActionOutcome(bad)).toBeUndefined();
+    await Promise.all([bad, good]);
+
+    // The last to settle succeeded, so the action's own `error` is clear.
+    expect(action.error()).toBeUndefined();
+    expect(wrKeyedActionOutcome(bad)).toEqual({ failed: true, error: new Error('bad') });
+    expect(wrKeyedActionOutcome(good)).toEqual({ failed: false, error: undefined });
+  });
+
+  it('reads a run that reset disowned as failed, with no error, whatever it settled with', async () => {
+    const gate = deferred<void>();
+    const action = wrKeyedAction<string>(id => (id === 'bad' ? Promise.reject(new Error(id)) : gate.promise));
+
+    const good = action.run('good');
+    const bad = action.run('bad');
+    action.reset();
+    gate.resolve();
+    await Promise.all([good, bad]);
+
+    expect(action.error()).toBeUndefined();
+    expect(wrKeyedActionOutcome(good)).toEqual({ failed: true, error: undefined });
+    expect(wrKeyedActionOutcome(bad)).toEqual({ failed: true, error: undefined });
+  });
+
+  it('knows nothing of a promise that is not a run', () => {
+    expect(wrKeyedActionOutcome(Promise.resolve())).toBeUndefined();
   });
 });

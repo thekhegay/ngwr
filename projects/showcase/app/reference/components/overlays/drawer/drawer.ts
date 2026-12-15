@@ -291,7 +291,7 @@ export class ChatComponent {
     {
       name: 'WrDrawerRef',
       description:
-        'The open drawer’s own ref — call close(result) to dismiss it from the content. `keepOpenWhile(source)` holds the drawer while `source` reads `true`; `close()` and navigation still close, and with several sources it is held while any is `true`.',
+        'The open drawer’s own ref — call close(result) to dismiss it from the content. `keepOpenWhile(source)` holds the drawer while `source` reads `true`; `close()` and navigation still close, and with several sources it is held while any is `true`. It returns a function that removes the source.',
       type: 'WrDrawerRef<unknown, unknown>',
       default: '—',
     },

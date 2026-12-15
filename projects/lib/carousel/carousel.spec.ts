@@ -53,6 +53,7 @@ describe('WrCarousel', () => {
   const dots = (): HTMLButtonElement[] => [...root().querySelectorAll<HTMLButtonElement>('.wr-carousel__dot')];
   const active = (): number => fixture.componentInstance.active();
 
+  const off = (el: HTMLElement): boolean => el.getAttribute('aria-disabled') === 'true';
   const click = (el: HTMLElement): void => {
     el.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, detail: 1 }));
     fixture.detectChanges();
@@ -123,21 +124,40 @@ describe('WrCarousel', () => {
 
   it('disables the arrow that has nowhere to go, only without looping', () => {
     // Looping, both arrows always lead somewhere.
-    expect(prev().disabled).toBe(false);
-    expect(next().disabled).toBe(false);
+    expect(off(prev())).toBe(false);
+    expect(off(next())).toBe(false);
 
     fixture.componentInstance.loop.set(false);
     fixture.detectChanges();
     // An enabled arrow at the end it points past was a control that did nothing,
     // still focusable and still announced as a button.
-    expect(prev().disabled).toBe(true);
-    expect(next().disabled).toBe(false);
+    expect(off(prev())).toBe(true);
+    expect(off(next())).toBe(false);
 
     click(next());
     click(next());
     expect(active()).toBe(2);
-    expect(prev().disabled).toBe(false);
-    expect(next().disabled).toBe(true);
+    expect(off(prev())).toBe(false);
+    expect(off(next())).toBe(true);
+  });
+
+  it('keeps focus on the arrow that reaches the end, and a press there does nothing', () => {
+    fixture.componentInstance.loop.set(false);
+    fixture.detectChanges();
+    const arrow = next();
+    document.body.append(fixture.nativeElement as HTMLElement);
+    arrow.focus();
+
+    click(arrow);
+    click(arrow);
+    expect(active()).toBe(2);
+
+    expect(arrow.getAttribute('aria-disabled')).toBe('true');
+    expect(arrow.disabled).toBe(false);
+    expect(document.activeElement).toBe(arrow);
+
+    click(arrow);
+    expect(active()).toBe(2);
   });
 
   it('wraps at both ends while looping, and stops without it', () => {

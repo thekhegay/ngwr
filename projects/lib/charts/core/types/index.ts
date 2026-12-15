@@ -36,9 +36,9 @@ interface WrChartMarkerExtent {
  * @internal
  */
 interface WrChartAxis {
-  /** The bottom of the axis, a whole multiple of `step`. */
+  /** The bottom of the axis: a whole multiple of `step`, or the lower of `bounds` as given. */
   readonly min: number;
-  /** The top of the axis, a whole multiple of `step`, above the data. */
+  /** The top of the axis: a whole multiple of `step` above the data, or the upper of `bounds` as given. */
   readonly max: number;
   /** The gap between two ticks: 1, 2, 2.5 or 5 times a power of ten. */
   readonly step: number;
@@ -71,6 +71,13 @@ interface WrChartAxisOptions {
   readonly symmetric?: boolean;
   /** How many gaps the axis aims for. @default 4 */
   readonly tickCount?: number;
+  /**
+   * Ends held at a value, whatever the data. A held end is the bound as given, not
+   * snapped to the step and not lifted off the data, and the ticks are the step's whole
+   * multiples between the two ends. `null`, or a value that is not finite, fits that end
+   * to the data as usual. Two bounds in the wrong order are swapped.
+   */
+  readonly bounds?: { readonly min?: number | null; readonly max?: number | null };
 }
 
 /**

@@ -4,7 +4,7 @@ import { TestBed } from '@angular/core/testing';
 
 import { WrButton } from 'ngwr/button';
 import { WrButtonHarness } from 'ngwr/button/testing';
-import { WrDialog, WrDialogContent, WrDialogFooter, WrDialogTitle } from 'ngwr/dialog';
+import { WrDialog, WrDialogClose, WrDialogContent, WrDialogFooter, WrDialogTitle } from 'ngwr/dialog';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { WrDialogHarness } from './wr-dialog-harness';
@@ -21,6 +21,18 @@ import { WrDialogHarness } from './wr-dialog-harness';
   `,
 })
 class Confirm {}
+
+/** A save form: no dismiss button to read, a Cancel of its own. */
+@Component({
+  imports: [WrDialogTitle, WrDialogFooter, WrDialogClose],
+  template: `
+    <h2 wrDialogTitle>Edit item</h2>
+    <div wrDialogFooter>
+      <button type="button" wrDialogClose>Cancel</button>
+    </div>
+  `,
+})
+class SaveForm {}
 
 @Component({ template: '' })
 class Host {
@@ -309,6 +321,37 @@ describe('WrDialogHarness', () => {
     await fixture.whenStable();
 
     expect(await (await rootLoader.getHarness(WrDialogHarness)).isCloseDisabled()).toBe(false);
+  });
+
+  it('reports a held dialog without a dismiss button, off its own [wrDialogClose]', async () => {
+    const saving = signal(true);
+    fixture.componentInstance.dialog.open(SaveForm, { closable: false }).keepOpenWhile(saving);
+    await fixture.whenStable();
+
+    const dialog = await rootLoader.getHarness(WrDialogHarness);
+
+    expect(await dialog.isCloseDisabled()).toBe(false);
+    expect(await dialog.isHeld()).toBe(true);
+
+    saving.set(false);
+    await fixture.whenStable();
+
+    expect(await dialog.isHeld()).toBe(false);
+  });
+
+  it('reports a held dialog off the dismiss button too', async () => {
+    const saving = signal(false);
+    fixture.componentInstance.dialog.open(Confirm).keepOpenWhile(saving);
+    await fixture.whenStable();
+
+    const dialog = await rootLoader.getHarness(WrDialogHarness);
+
+    expect(await dialog.isHeld()).toBe(false);
+
+    saving.set(true);
+    await fixture.whenStable();
+
+    expect(await dialog.isHeld()).toBe(true);
   });
 
   it('refuses to answer a dialog opened with open()', async () => {

@@ -428,6 +428,9 @@ export const wrEn: WrI18nCatalog = {
   bulletChart: {
     label: 'Bullet chart',
     target: 'Target',
+    value: 'Value',
+    range: 'Range {{index}}',
+    rangeValue: '{{from}} – {{to}}',
     summary: '{{label}}: {{value}} of target {{target}}',
     summaryNoTarget: '{{label}}: {{value}}',
     summaryNoValue: '{{label}}: no value, target {{target}}',
@@ -658,6 +661,7 @@ export const wrEn: WrI18nCatalog = {
   },
   sparkline: {
     value: 'Value',
+    state: '{{label}}: {{state}}',
   },
   knob: {
     label: 'Value',

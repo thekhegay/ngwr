@@ -313,6 +313,18 @@ describe('WrTree keyboard cursor', () => {
 
   afterEach(() => fixture.destroy());
 
+  it('leaves modifier + arrow to the browser', () => {
+    const before = tabbable()[0];
+    for (const init of [{ altKey: true }, { ctrlKey: true }, { metaKey: true }]) {
+      const event = new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true, ...init });
+      root().querySelector('[role="tree"]')!.dispatchEvent(event);
+      fixture.detectChanges();
+
+      expect(event.defaultPrevented).toBe(false);
+      expect(tabbable()[0]).toBe(before);
+    }
+  });
+
   it('keeps exactly one tab stop when the list shrinks under the cursor', () => {
     // The cursor is a raw index that only grew. Collapsing a branch ABOVE it left
     // it past the end of the list, and since the tab stop is handed out by

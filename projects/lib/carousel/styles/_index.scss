@@ -102,13 +102,13 @@
       background var(--wr-transition-base),
       transform var(--wr-transition-base);
 
-    &:hover:not(:disabled) {
+    &:hover:not([aria-disabled='true']) {
       background: var(--wr-carousel-nav-hover-bg);
       transform: translateY(-50%) scale(1.05);
     }
 
     // Only without `loop`, at the end the arrow points past.
-    &:disabled {
+    &[aria-disabled='true'] {
       cursor: not-allowed;
       opacity: var(--wr-disabled-opacity);
     }

@@ -325,6 +325,9 @@ export const wrZh: WrI18nCatalog = {
   bulletChart: {
     label: '子弹图',
     target: '目标',
+    value: '值',
+    range: '范围 {{index}}',
+    rangeValue: '{{from}} – {{to}}',
     summary: '{{label}}: {{value}}，目标 {{target}}',
     summaryNoTarget: '{{label}}: {{value}}',
     summaryNoValue: '{{label}}: 无值，目标 {{target}}',
@@ -524,6 +527,7 @@ export const wrZh: WrI18nCatalog = {
   },
   sparkline: {
     value: '值',
+    state: '{{label}}: {{state}}',
   },
   knob: {
     label: '数值',

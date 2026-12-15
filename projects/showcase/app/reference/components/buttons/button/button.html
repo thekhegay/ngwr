@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Button"
-  updated="17.0.0"
+  updated="17.4.0"
   description="A button for an action or a link."
   [keywords]="['button', 'wr-btn']"
   [labels]="['Component']"
@@ -99,6 +99,17 @@
       <wr-btn disabled>Disabled</wr-btn>
       <wr-btn color="primary" disabled>Disabled</wr-btn>
       <wr-btn color="danger" outlined disabled>Disabled</wr-btn>
+    </ngwr-doc-snippet>
+    <p>
+      A disabled button that holds focus drops it to the page. For a button that turns off under the user's hands, such
+      as a step at its limit, add <code>focusableWhenDisabled</code>: it is marked <code>aria-disabled</code>, keeps its
+      tab stop and does nothing when pressed. Press the button three times and focus stays on it.
+    </p>
+    <ngwr-doc-snippet [code]="snippets.focusable">
+      <wr-btn color="primary" focusableWhenDisabled [disabled]="left() === 0" (click)="left.set(left() - 1)">
+        Use a credit ({{ left() }} left)
+      </wr-btn>
+      <wr-btn ghost (click)="left.set(3)">Reset</wr-btn>
     </ngwr-doc-snippet>
   </ngwr-doc-section>
 

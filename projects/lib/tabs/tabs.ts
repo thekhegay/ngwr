@@ -385,6 +385,9 @@ export class WrTabs implements WrTabsContext {
     const tabs = this.tabs().filter(t => !t.disabled());
     if (tabs.length === 0) return;
 
+    // Alt, Ctrl and Meta with an arrow belong to the browser (history, tab and word jumps).
+    if (event.key.startsWith('Arrow') && (event.altKey || event.ctrlKey || event.metaKey)) return;
+
     // Step from where FOCUS is, not from what is active.
     //
     // In router mode nothing ever moves `active` — `onTabClick` and this

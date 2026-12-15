@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Dialog"
-  updated="17.2.0"
+  updated="17.4.0"
   description="Open any component as a modal dialog and await its result."
   [keywords]="[
     'dialog',
@@ -201,7 +201,7 @@
 
   <ngwr-doc-section
     title="Keep open while saving"
-    description="`keepOpenWhile(source)` holds the dialog while `source` is `true`. Escape, the backdrop, the ✕ and `[wrDialogClose]` do nothing, so a refused save still has a dialog to show its reason in. Your own `close()` still closes."
+    description="`keepOpenWhile(source)` holds the dialog while `source` is `true`. Escape, the backdrop, the ✕ and `[wrDialogClose]` do nothing, so a refused save still has a dialog to show its reason in. Your own `close()` still closes. It returns a function that removes the source, and a source added in a constructor is removed with its component."
   >
     <ngwr-doc-snippet [files]="keepOpenFiles">
       <wr-btn (click)="openSaving()">Open and save</wr-btn>

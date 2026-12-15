@@ -33,6 +33,14 @@ export default class BulletChartPageComponent {
   protected readonly format = (value: number): string => this.usd.format(value * 1000);
 
   protected readonly snippets = {
+    table: `<wr-bullet-chart
+  label="Revenue"
+  subLabel="USD, thousands"
+  dataTable
+  [value]="270"
+  [target]="250"
+  [ranges]="[150, 225, 300]"
+/>`,
     states: `<wr-bullet-chart label="Revenue" [value]="null" />
 <wr-bullet-chart label="Revenue" [value]="270" [target]="250" loading />
 <wr-bullet-chart label="Revenue" [value]="270" [target]="250" error errorLabel="Revenue is unavailable" />`,

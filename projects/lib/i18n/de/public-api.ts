@@ -339,6 +339,9 @@ export const wrDe: WrI18nCatalog = {
   bulletChart: {
     label: 'Bullet-Diagramm',
     target: 'Ziel',
+    value: 'Wert',
+    range: 'Bereich {{index}}',
+    rangeValue: '{{from}} – {{to}}',
     summary: '{{label}}: {{value}} von Ziel {{target}}',
     summaryNoTarget: '{{label}}: {{value}}',
     summaryNoValue: '{{label}}: kein Wert, Ziel {{target}}',
@@ -548,6 +551,7 @@ export const wrDe: WrI18nCatalog = {
   },
   sparkline: {
     value: 'Wert',
+    state: '{{label}}: {{state}}',
   },
   knob: {
     label: 'Wert',

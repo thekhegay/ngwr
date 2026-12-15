@@ -40,6 +40,12 @@ export class WrPopconfirmPanel {
   /** Whether the confirmed action is running: Confirm loads and Cancel is off. */
   readonly pending = input(false);
 
+  /** Why the confirmed action failed, in the app's words: shown under the question. */
+  readonly error = input<string | null>(null);
+
+  /** Id the anchoring directive adds to `aria-describedby` while `error` shows. */
+  readonly errorId = input<string | null>(null);
+
   readonly confirmed = output<void>();
   readonly cancelled = output<void>();
 }

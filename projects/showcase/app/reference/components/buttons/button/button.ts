@@ -51,6 +51,8 @@ export default class ButtonComponent {
   protected readonly colors = WR_COLORS;
   protected readonly shapes: readonly WrButtonShape[] = ['rounded', 'pill', 'squircle'];
   protected readonly loading = signal(false);
+  protected readonly left = signal(3);
+
   protected readonly bold = signal<boolean | undefined>(false);
 
   protected readonly snippets = {
@@ -90,6 +92,9 @@ export default class ButtonComponent {
 <!-- No tooltip: name it yourself -->
 <wr-btn icon="add" color="primary" aria-label="Add" />`,
     disabled: `<wr-btn disabled>Disabled</wr-btn>`,
+    focusable: `<wr-btn color="primary" focusableWhenDisabled [disabled]="left() === 0" (click)="left.set(left() - 1)">
+  Use a credit ({{ left() }} left)
+</wr-btn>`,
     pressed: `<button type="button" wr-btn [(pressed)]="bold">Bold</button>`,
     loading: `<wr-btn [loading]="loading()" [disabledWhenLoading]="false" color="primary" (click)="loading.set(!loading())">
   Click to toggle

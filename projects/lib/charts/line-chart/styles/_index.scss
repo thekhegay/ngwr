@@ -246,6 +246,12 @@
     overflow: visible;
   }
 
+  // With `min` or `max` set a line can leave the axis, so the drawing is cut at the
+  // plot's own box: the padding the end dots and the hover ring overhang into stays.
+  &--bounded &__svg {
+    clip-path: inset(calc(var(--wr-line-chart-plot-inset-y) * -1) calc(var(--wr-line-chart-plot-inset-x) * -1));
+  }
+
   &__x-labels {
     --wr-line-chart-x-labels-margin-top: var(--wr-space-xs);
     --wr-line-chart-x-labels-font-size: var(--wr-chart-label-size);

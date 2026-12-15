@@ -14,12 +14,15 @@
         order. A mirror keyed to position would follow a reorder, or land on a
         page cell, without a word.
 
-        The two `[disabled]` bindings compare against the RANGE (`<= 1`,
-        `>= totalPages()`) rather than for equality with its ends. While `total`
-        is 0 the guard effect stops enforcing the upper bound, so the page can
-        legitimately sit past `totalPages()` — and `=== totalPages()` reported
-        next as enabled there while `goTo` refused the step. Prev is still
-        enabled in that state, correctly: `prevPage()` walks it back into range.
+        The arrow at an end of the range is off and stays focusable
+        (`focusableWhenDisabled`): a disabled button that holds focus drops it to
+        `<body>`. A disabled pager turns it off outright. The end state compares
+        against the RANGE (`<= 1`, `>= totalPages()`) rather than for equality
+        with its ends. While `total` is 0 the guard
+        effect stops enforcing the upper bound, so the page can legitimately sit
+        past `totalPages()` — and `=== totalPages()` reported next as enabled
+        there while `goTo` refused the step. Prev is still enabled in that
+        state, correctly: `prevPage()` walks it back into range.
       -->
       <wr-btn
         class="wr-pagination__nav-btn"
@@ -27,6 +30,7 @@
         outlined
         [attr.aria-label]="resolvedPrev()"
         [disabled]="disabled() || page() <= 1"
+        [focusableWhenDisabled]="!disabled()"
         (click)="goTo(prevPage())"
       >
         <svg
@@ -79,6 +83,7 @@
         outlined
         [attr.aria-label]="resolvedNext()"
         [disabled]="disabled() || page() >= totalPages()"
+        [focusableWhenDisabled]="!disabled()"
         (click)="goTo(page() + 1)"
       >
         <svg
