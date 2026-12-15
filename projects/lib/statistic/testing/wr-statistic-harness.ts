@@ -90,6 +90,14 @@ export class WrStatisticHarness extends ComponentHarness {
     return (await this.host()).hasClass('wr-statistic--pressed');
   }
 
+  /**
+   * Whether a toggle card is `disabled`: marked `aria-disabled`, out of the tab
+   * order and deaf to a click. `false` for a static card, which has no such state.
+   */
+  async isDisabled(): Promise<boolean> {
+    return (await this.host()).hasClass('wr-statistic--disabled');
+  }
+
   /** Clicks the card, which flips a toggle card. Throws on a static one, which a click does not change. */
   async toggle(): Promise<void> {
     const host = await this.host();

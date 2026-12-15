@@ -71,6 +71,9 @@ constructor() {
     inject(DestroyRef).onDestroy(() => clearInterval(id));
   }
 
+  protected readonly disabledSnippet = `<wr-statistic label="Overdue" [value]="7" [pressed]="true" disabled>3 this week</wr-statistic>
+<wr-statistic label="Unpaid" [value]="18" [pressed]="false" disabled>due this month</wr-statistic>`;
+
   protected readonly pressedFiles: readonly DocCodeFile[] = [
     {
       label: 'HTML',
@@ -195,6 +198,14 @@ protected readonly launchDate = new Date(Date.now() + 1000 * 60 * 60 * 36);`;
       description: 'The state the user asked for. Emitted only while `controlled`.',
       type: 'boolean',
       default: '—',
+      sub: true,
+    },
+    {
+      name: 'disabled',
+      description:
+        'Turn a toggle card off: no press, no tab stop, `aria-disabled` and the dimmed look. Nothing on a static card.',
+      type: 'boolean',
+      default: 'false',
       sub: true,
     },
     { name: 'delta', description: 'Change vs previous period.', type: 'number | null', default: 'null', sub: true },
