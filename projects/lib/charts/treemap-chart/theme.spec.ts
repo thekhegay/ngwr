@@ -315,6 +315,19 @@ describe('WrTreemapChart on the chart theme', () => {
       set(h => h.error.set(false));
       expect(root().querySelector('wr-chart-table')).not.toBeNull();
     });
+
+    it('keeps the data table on a chart whose nodes all have no area', () => {
+      set(h => {
+        h.dataTable.set(true);
+        h.data.set([
+          { label: 'A', value: 0 },
+          { label: 'B', value: 0 },
+        ]);
+      });
+
+      expect(state()!.textContent.trim()).not.toBe('');
+      expect(root().querySelector('wr-chart-table')!.textContent).toContain('A');
+    });
   });
 });
 
