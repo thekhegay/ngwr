@@ -207,16 +207,13 @@ describe('wrChartAxis', () => {
       );
     });
 
-    it('terminates when the free end overflows', () => {
-      const axis = wrChartAxis(100, 150, { bounds: { min: 1e308 } });
-      expect(axis.min).toBe(1e308);
-      expect(Number.isFinite(axis.max)).toBe(true);
-      expect(axis.ticks.length).toBeLessThan(100);
-    });
-
-    it('terminates on a span that overflows', () => {
-      const axis = wrChartAxis(0, 1, { bounds: { min: -1e308, max: 1e308 } });
-      expect(axis.ticks.every(Number.isFinite)).toBe(true);
+    it.each([
+      [{ min: 1e308 }],
+      [{ min: Number.MAX_VALUE }],
+      [{ max: -Number.MAX_VALUE }],
+      [{ min: -1e308, max: 1e308 }],
+    ])('fits the data when %o leaves no span a number can hold', bounds => {
+      expect(wrChartAxis(100, 150, { bounds })).toEqual(wrChartAxis(100, 150));
     });
 
     it('draws no tick outside the held ends at a large offset', () => {
