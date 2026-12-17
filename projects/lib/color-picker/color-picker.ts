@@ -477,6 +477,8 @@ export class WrColorPicker implements FormValueControl<string> {
    */
   protected onSliderKeydown(event: KeyboardEvent, surface: 'hue' | 'alpha'): void {
     if (this.disabled() || this.readonly()) return;
+    // Alt, Ctrl and Meta with an arrow belong to the browser (history, tab and word jumps).
+    if (event.key.startsWith('Arrow') && (event.altKey || event.ctrlKey || event.metaKey)) return;
     const step = event.shiftKey ? KEY_STEP_COARSE : KEY_STEP;
     const inline = this.dir?.value === 'rtl' ? -step : step;
     const max = surface === 'hue' ? 360 : 100;
@@ -528,6 +530,8 @@ export class WrColorPicker implements FormValueControl<string> {
    */
   protected onAreaKeydown(event: KeyboardEvent): void {
     if (this.disabled() || this.readonly()) return;
+    // Alt, Ctrl and Meta with an arrow belong to the browser (history, tab and word jumps).
+    if (event.key.startsWith('Arrow') && (event.altKey || event.ctrlKey || event.metaKey)) return;
     const step = (event.shiftKey ? KEY_STEP_COARSE : KEY_STEP) / 100;
     switch (event.key) {
       case 'ArrowRight':

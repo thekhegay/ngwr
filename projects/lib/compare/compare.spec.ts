@@ -164,6 +164,14 @@ describe('WrCompare', () => {
     expect(position()).toBe(51);
   });
 
+  it('leaves modifier + arrow to the browser', () => {
+    for (const init of [{ altKey: true }, { ctrlKey: true }, { metaKey: true }]) {
+      const before = position();
+      expect(press('ArrowRight', init).defaultPrevented).toBe(false);
+      expect(position()).toBe(before);
+    }
+  });
+
   it('takes a bigger step with shift, and the ends with Home and End', () => {
     press('ArrowRight', { shiftKey: true });
     expect(position()).toBe(60);

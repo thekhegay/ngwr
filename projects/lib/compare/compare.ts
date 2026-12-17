@@ -219,6 +219,8 @@ export class WrCompare {
 
   protected onKeydown(event: KeyboardEvent): void {
     if (this.disabled()) return;
+    // Alt, Ctrl and Meta with an arrow belong to the browser (history, tab and word jumps).
+    if (event.key.startsWith('Arrow') && (event.altKey || event.ctrlKey || event.metaKey)) return;
     const step = event.shiftKey ? 10 : 1;
     // Steps count from the whole percent a reader was told, so a key after a drag
     // lands on a round number instead of carrying the drag's fraction along.

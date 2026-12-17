@@ -270,6 +270,8 @@ export class WrKnob implements FormValueControl<number> {
    */
   protected onKeydown(event: KeyboardEvent): void {
     if (!this.interactive()) return;
+    // Alt, Ctrl and Meta with an arrow belong to the browser (history, tab and word jumps).
+    if (event.key.startsWith('Arrow') && (event.altKey || event.ctrlKey || event.metaKey)) return;
     const step = event.shiftKey ? this.step() * 10 : this.step();
     let next: number | null;
     switch (event.key) {

@@ -68,6 +68,14 @@ describe('WrKnob', () => {
     return event;
   };
 
+  it('leaves modifier + arrow to the browser', () => {
+    for (const init of [{ altKey: true }, { ctrlKey: true }, { metaKey: true }]) {
+      const before = value();
+      expect(press('ArrowRight', init).defaultPrevented).toBe(false);
+      expect(value()).toBe(before);
+    }
+  });
+
   /**
    * jsdom has no PointerEvent and no pointer capture, so the drag is driven with
    * a MouseEvent carrying the same `clientX` / `clientY` the handler reads, and
