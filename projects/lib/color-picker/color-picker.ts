@@ -523,7 +523,9 @@ export class WrColorPicker implements FormValueControl<string> {
   /**
    * The SV canvas is two axes at once, so the keys follow the picture: left and
    * right run along saturation, up and down along brightness — the directions
-   * the thumb visibly moves. Shift takes ten percent at a time.
+   * the thumb visibly moves. Shift takes ten percent at a time. PageUp and
+   * PageDown take that coarse step along brightness, as they do on the two
+   * sliders, and Home and End send saturation to its left and right ends.
    *
    * Not mirrored under `dir="rtl"`, unlike the two sliders above, and for the
    * reason given on `fraction()`: the canvas is a picture rather than a track, so
@@ -546,6 +548,18 @@ export class WrColorPicker implements FormValueControl<string> {
         break;
       case 'ArrowDown':
         this.v.set(wrClamp(this.v() - step, 0, 1));
+        break;
+      case 'PageUp':
+        this.v.set(wrClamp(this.v() + KEY_STEP_COARSE / 100, 0, 1));
+        break;
+      case 'PageDown':
+        this.v.set(wrClamp(this.v() - KEY_STEP_COARSE / 100, 0, 1));
+        break;
+      case 'Home':
+        this.s.set(0);
+        break;
+      case 'End':
+        this.s.set(1);
         break;
       default:
         return;
