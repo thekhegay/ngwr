@@ -37,6 +37,9 @@ export class WrCheckboxHarness extends ComponentHarness {
   static with(options: WrCheckboxHarnessFilters = {}): HarnessPredicate<WrCheckboxHarness> {
     return new HarnessPredicate(WrCheckboxHarness, options)
       .addOption('label', options.label, (harness, label) => HarnessPredicate.stringMatches(harness.getLabel(), label))
+      .addOption('checkboxValue', options.checkboxValue, (harness, value) =>
+        HarnessPredicate.stringMatches(harness.getCheckboxValue(), value)
+      )
       .addOption('checked', options.checked, async (harness, checked) => (await harness.isChecked()) === checked)
       .addOption('disabled', options.disabled, async (harness, disabled) => (await harness.isDisabled()) === disabled);
   }

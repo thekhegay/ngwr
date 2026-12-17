@@ -935,6 +935,30 @@ export class MyWidgetHarness extends ComponentHarness {
     { name: 'focus() / isFocused()', description: 'Focus.', type: 'Promise<void> | Promise<boolean>' },
   ];
 
+  protected readonly checkboxGroupApi: readonly DocApiRow[] = [
+    {
+      name: 'getCheckboxes(filters?) / getCheckboxLabels()',
+      description: "The group's own boxes. Filters: `label`, `checkboxValue`, `checked`, `disabled`.",
+      type: 'Promise<…>',
+    },
+    { name: 'getCheckedLabels()', description: 'Labels of the ticked boxes, in DOM order.', type: 'Promise<string[]>' },
+    {
+      name: 'getCheckedValues()',
+      description: 'The `checkboxValue` of each ticked box, in DOM order. `null` for one that is not a primitive.',
+      type: 'Promise<(string | null)[]>',
+    },
+    {
+      name: 'check(filters) / uncheck(filters)',
+      description: 'The first match. Throws when nothing matches or the box does not move.',
+      type: 'Promise<void>',
+    },
+    {
+      name: 'isDisabled() / isInvalid()',
+      description: '`isDisabled()` is true when every box is disabled. `isInvalid()` reads `aria-invalid`.',
+      type: 'Promise<boolean>',
+    },
+  ];
+
   protected readonly switchApi: readonly DocApiRow[] = [
     { name: 'getLabel()', description: 'The label.', type: 'Promise<string>' },
     { name: 'isOn() / isDisabled()', description: 'Switch state.', type: 'Promise<boolean>' },

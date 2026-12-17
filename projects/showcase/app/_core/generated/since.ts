@@ -121,7 +121,7 @@ export const UPDATED = {
   "guides/mobile": "15.0.0",
   "guides/overlay": "15.0.0",
   "guides/ssr": "15.0.0",
-  "guides/testing": "17.4.0",
+  "guides/testing": "17.5.0",
   "guides/theming": "17.0.0",
   "guides/tokens/colors": "17.0.0",
   "guides/tokens/density": "17.2.0",
