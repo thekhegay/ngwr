@@ -118,7 +118,6 @@ interface MonthWeek {
 }
 
 interface TimeCell {
-  readonly key: string;
   readonly date: Date;
   readonly label: string;
   readonly chips: readonly TimeChip[];
@@ -517,18 +516,17 @@ export class WrEventCalendar {
     return this.bandLayout(events, days, Number.POSITIVE_INFINITY).chips;
   });
 
-  protected readonly allDayCells = computed<
-    readonly { key: string; date: Date; label: string; bands: readonly BandChip[] }[]
-  >(() => {
-    const days = this.days();
-    const bands = this.byColumn(this.allDayBands(), days.length);
-    return days.map((date, col) => ({
-      key: this.iso(date),
-      date,
-      label: this.allDayCellText({ label: this.resolvedAllDayLabel(), date: this.adapter.format(date, 'longDate') }),
-      bands: bands[col],
-    }));
-  });
+  protected readonly allDayCells = computed<readonly { date: Date; label: string; bands: readonly BandChip[] }[]>(
+    () => {
+      const days = this.days();
+      const bands = this.byColumn(this.allDayBands(), days.length);
+      return days.map((date, col) => ({
+        date,
+        label: this.allDayCellText({ label: this.resolvedAllDayLabel(), date: this.adapter.format(date, 'longDate') }),
+        bands: bands[col],
+      }));
+    }
+  );
 
   protected readonly hasAllDay = computed(() => this.allDayBands().length > 0);
 
@@ -566,7 +564,6 @@ export class WrEventCalendar {
         major: minutes % 60 === 0,
         label: minutes % 60 === 0 ? clock : '',
         cells: days.map((date, col) => ({
-          key: `${this.iso(date)}:${minutes}`,
           date,
           label: this.slotLabelText({ time: clock, date: dayLabels[col] }),
           chips: placed[col].get(minutes) ?? [],

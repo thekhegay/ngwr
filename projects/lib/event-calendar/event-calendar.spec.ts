@@ -207,6 +207,20 @@ describe('WrEventCalendar', () => {
     });
   });
 
+  it('keeps the slot cells and rewrites their dates when the week steps', () => {
+    setView('week');
+    const before = cells().filter(c => c.getAttribute('data-cell-minutes') === '540');
+    const dates = before.map(c => c.getAttribute('data-cell-date'));
+
+    root().querySelector<HTMLElement>('.wr-event-calendar__step--next')!.click();
+    fixture.detectChanges();
+
+    const after = cells().filter(c => c.getAttribute('data-cell-minutes') === '540');
+    expect(after).toHaveLength(7);
+    expect(after.every((c, i) => c === before[i])).toBe(true);
+    expect(after.map(c => c.getAttribute('data-cell-date'))).not.toEqual(dates);
+  });
+
   describe('the roving cursor', () => {
     const cellAt = (index: number): HTMLElement => cells()[index];
     const arrow = (key: string, from: HTMLElement): void => {

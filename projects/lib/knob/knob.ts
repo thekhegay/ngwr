@@ -160,9 +160,10 @@ export class WrKnob implements FormValueControl<number> {
    * Only the display is clamped. Writing the clamped number back into the model
    * turned a form's out-of-range value into a different one and marked the
    * field dirty before anyone touched it — the rule `wr-input-number` and
-   * `wr-slider` already follow. A key press or a drag commits a value in range.
+   * `wr-slider` already follow. A null a classic form `reset()` writes shows
+   * `min`. A key press or a drag commits a value in range.
    */
-  protected readonly shown = computed(() => wrClamp(this.value(), this.minValue(), this.maxValue()));
+  protected readonly shown = computed(() => wrClamp(this.value() ?? this.minValue(), this.minValue(), this.maxValue()));
 
   /** Ratio of the filled arc — `0` at min, `1` at max. */
   protected readonly ratio = computed(() => {
@@ -270,6 +271,8 @@ export class WrKnob implements FormValueControl<number> {
    */
   protected onKeydown(event: KeyboardEvent): void {
     if (!this.interactive()) return;
+    // Alt, Ctrl and Meta with an arrow belong to the browser (history, tab and word jumps).
+    if (event.key.startsWith('Arrow') && (event.altKey || event.ctrlKey || event.metaKey)) return;
     const step = event.shiftKey ? this.step() * 10 : this.step();
     let next: number | null;
     switch (event.key) {

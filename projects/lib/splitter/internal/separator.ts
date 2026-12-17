@@ -31,6 +31,8 @@ export function wrSeparatorKeyMove(
   axis: 'inline' | 'block',
   rtl: boolean
 ): WrSeparatorKeyMove | null {
+  // Alt, Ctrl and Meta with an arrow belong to the browser (history, tab and word jumps).
+  if (event.key.startsWith('Arrow') && (event.altKey || event.ctrlKey || event.metaKey)) return null;
   if (event.key === 'Home') return 'min';
   if (event.key === 'End') return 'max';
   if (axis === 'inline') {

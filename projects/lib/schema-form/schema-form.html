@@ -96,10 +96,20 @@
               />
             }
             @case ('checkbox') {
-              <wr-checkbox [formField]="f.field">{{ f.label }}</wr-checkbox>
+              <wr-checkbox [formField]="f.field">
+                {{ f.label }}
+                @if (state.required()) {
+                  <span class="wr-form-field__required" aria-hidden="true">*</span>
+                }
+              </wr-checkbox>
             }
             @case ('switch') {
-              <wr-switch [formField]="f.field">{{ f.label }}</wr-switch>
+              <wr-switch [formField]="f.field">
+                {{ f.label }}
+                @if (state.required()) {
+                  <span class="wr-form-field__required" aria-hidden="true">*</span>
+                }
+              </wr-switch>
             }
             @case ('radio') {
               <!-- `wr-radio-group` has no `ariaLabel` input, and needs none: its
