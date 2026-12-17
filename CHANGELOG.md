@@ -1,5 +1,20 @@
 # Changelog
 
+## [17.5.0](https://github.com/thekhegay/ngwr/compare/v17.4.1...v17.5.0) (2026-12-17)
+
+### Features
+
+* **anchor:** add a test harness ([d536e6e](https://github.com/thekhegay/ngwr/commit/d536e6ef5bfd9873cc649add5b4f85a7fce7af70))
+* **checkbox:** add a harness for the checkbox group ([1ecfada](https://github.com/thekhegay/ngwr/commit/1ecfada0da97835d0fc5c00b73b2ca0cd93e641b))
+* **color-picker:** take page and home keys on the colour area ([af14bd8](https://github.com/thekhegay/ngwr/commit/af14bd8b4829cc6df651b1ffd02131e86a4e4c9e))
+* **context-menu:** add a disabled input that leaves the native menu ([0808cce](https://github.com/thekhegay/ngwr/commit/0808cce2186d2e205b167e6bafca282550aeaa03))
+* **dialog:** name a dialog or drawer with no title by an aria label ([d7759b3](https://github.com/thekhegay/ngwr/commit/d7759b3697b94c6fb5aa2cd244f3bd874656b026))
+* **form:** read required on a field from its bound control ([c6499db](https://github.com/thekhegay/ngwr/commit/c6499dbade258e45701000d6b8a892df8ceee6e5))
+* **overlay:** close dialog, drawer and tour on a path change only ([3de7502](https://github.com/thekhegay/ngwr/commit/3de75027bba3572aea435a2eb0adc2cd9f6bfd56))
+* **schema-form:** draw a date field in any mode and as a day string ([169f63d](https://github.com/thekhegay/ngwr/commit/169f63d4479a84c3756e5624f55264772a5031dc))
+* **schema-form:** take an autocomplete token on an input field ([c03a2e6](https://github.com/thekhegay/ngwr/commit/c03a2e6148cc37286e05aee24a06611a34763fff))
+* **toast:** hold the countdowns while the tab is hidden ([7d41dcd](https://github.com/thekhegay/ngwr/commit/7d41dcd40ed31cd6e6666755d8440b625ad51dea))
+
 ## [17.4.1](https://github.com/thekhegay/ngwr/compare/v17.4.0...v17.4.1) (2026-12-17)
 
 ### Bug Fixes
