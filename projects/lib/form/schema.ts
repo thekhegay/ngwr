@@ -105,6 +105,19 @@ export interface WrFieldSpec {
    * grid.
    */
   readonly section?: string | WrFieldSection;
+  /**
+   * For `date`: what the picker picks, as `mode` on `<wr-date-picker>`. A
+   * period mode holds the period's first day.
+   * @default 'date'
+   */
+  readonly mode?: 'date' | 'time' | 'datetime' | 'week' | 'month' | 'quarter' | 'year';
+  /**
+   * For `date`: what the field holds, as `valueFormat` on `<wr-date-picker>`.
+   * `'day'` is a `YYYY-MM-DD` string, `'date'` a `Date`. `time` and `datetime`
+   * hold an instant and always keep a `Date`.
+   * @default 'date'
+   */
+  readonly valueFormat?: 'date' | 'day';
   /** For `file`: accept several files, so the field holds `File[]` rather than `File | null`. */
   readonly multiple?: boolean;
   /** For `file`: the native `accept` list, e.g. `'image/*,.pdf'`. */

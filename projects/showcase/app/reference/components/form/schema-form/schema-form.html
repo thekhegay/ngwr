@@ -3,7 +3,7 @@
   description="Draws a whole form from a Signal Forms schema."
   [keywords]="['schema form', 'signal forms', 'generated form', 'metadata', 'wr-schema-form']"
   [labels]="['Component', 'Signal Forms']"
-  updated="17.0.0"
+  updated="17.5.0"
 >
   <ngwr-doc-overview><ngwr-schema-form-preview /></ngwr-doc-overview>
 
@@ -63,6 +63,20 @@
         </tbody>
       </table>
     </div>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Date fields"
+    description="A `date` field takes `mode` for a time, a date and time, a week, a month, a quarter or a year. `valueFormat: 'day'` makes it hold a `YYYY-MM-DD` string where the default holds a `Date`."
+  >
+    <ngwr-doc-snippet [files]="dateFieldsFiles">
+      <div style="max-width: 34rem">
+        <wr-schema-form [field]="visit" [columns]="3" />
+        <div class="ngwr-demo-lines">
+          <p>day: {{ visit.day().value() }}</p>
+        </div>
+      </div>
+    </ngwr-doc-snippet>
   </ngwr-doc-section>
 
   <ngwr-doc-section

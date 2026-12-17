@@ -181,7 +181,7 @@ export const UPDATED = {
   "reference/components/qrcode": "16.9.0",
   "reference/components/radio": "16.6.0",
   "reference/components/result": "17.0.0",
-  "reference/components/schema-form": "17.0.0",
+  "reference/components/schema-form": "17.5.0",
   "reference/components/segmented": "16.6.0",
   "reference/components/select": "17.3.0",
   "reference/components/sidebar": "17.2.0",

@@ -216,6 +216,58 @@ export default class SchemaFormPage {
 
   protected readonly refused = signal<WrSchemaFormRejection | null>(null);
 
+  protected readonly visit = form(
+    signal<{ readonly day: string; readonly at: Date | null; readonly month: Date | null }>({
+      day: '2026-03-14',
+      at: null,
+      month: null,
+    }),
+    schema<{ readonly day: string; readonly at: Date | null; readonly month: Date | null }>(path => {
+      metadata(path.day, WR_FIELD, () => ({ kind: 'date', valueFormat: 'day' }));
+      metadata(path.at, WR_FIELD, () => ({ kind: 'date', mode: 'time' }));
+      metadata(path.month, WR_FIELD, () => ({ kind: 'date', mode: 'month' }));
+    })
+  );
+
+  protected readonly dateFieldsFiles: readonly DocCodeFile[] = [
+    {
+      label: 'HTML',
+      language: 'angular-html',
+      code: `<wr-schema-form [field]="visit" [columns]="3" />
+<p>day: {{ visit.day().value() }}</p>`,
+    },
+    {
+      label: 'TS',
+      language: 'angular-ts',
+      code: `import { Component, signal } from '@angular/core';
+import { form, metadata, schema } from '@angular/forms/signals';
+
+import { WR_FIELD } from 'ngwr/form';
+import { WrSchemaForm } from 'ngwr/schema-form';
+
+interface Visit {
+  day: string; // '2026-03-14', as the backend sends it
+  at: Date | null;
+  month: Date | null;
+}
+
+const visitSchema = schema<Visit>(path => {
+  metadata(path.day, WR_FIELD, () => ({ kind: 'date', valueFormat: 'day' }));
+  metadata(path.at, WR_FIELD, () => ({ kind: 'date', mode: 'time' }));
+  metadata(path.month, WR_FIELD, () => ({ kind: 'date', mode: 'month' }));
+});
+
+@Component({
+  selector: 'app-visit',
+  templateUrl: './visit.html',
+  imports: [WrSchemaForm],
+})
+export class VisitForm {
+  protected readonly visit = form(signal<Visit>({ day: '2026-03-14', at: null, month: null }), visitSchema);
+}`,
+    },
+  ];
+
   protected readonly fileLimitsFiles: readonly DocCodeFile[] = [
     {
       label: 'HTML',
@@ -277,7 +329,7 @@ export class DocumentsForm {
     { kind: 'switch', control: '<wr-switch>', value: 'boolean' },
     { kind: 'radio', control: '<wr-radio-group>', value: 'T | null' },
     { kind: 'segmented', control: '<wr-segmented>', value: 'T | null' },
-    { kind: 'date', control: '<wr-date-picker>', value: 'Date | null' },
+    { kind: 'date', control: '<wr-date-picker>', value: "Date | null, or a day string with valueFormat: 'day'" },
     { kind: 'daterange', control: '<wr-date-range-picker>', value: 'WrDateRange | null' },
     { kind: 'slider', control: '<wr-slider>', value: 'number' },
     { kind: 'rating', control: '<wr-rating>', value: 'number | null' },
@@ -306,6 +358,8 @@ interface WrFieldSpec {
   step?: number;
   span?: number;
   section?: string | WrFieldSection;
+  mode?: 'date' | 'time' | 'datetime' | 'week' | 'month' | 'quarter' | 'year';
+  valueFormat?: 'date' | 'day';
   multiple?: boolean;
   accept?: string;
   maxSize?: number;
@@ -381,6 +435,20 @@ interface WrFieldSection {
       description: 'The section the field is drawn in: a title, or a `WrFieldSection`.',
       type: 'string | WrFieldSection',
       default: '—',
+      sub: true,
+    },
+    {
+      name: 'mode',
+      description: 'For `date`: what the picker picks. A period mode holds its first day.',
+      type: "'date' | 'time' | 'datetime' | 'week' | 'month' | 'quarter' | 'year'",
+      default: "'date'",
+      sub: true,
+    },
+    {
+      name: 'valueFormat',
+      description: "For `date`: `'day'` holds a `YYYY-MM-DD` string. `time` and `datetime` always hold a `Date`.",
+      type: "'date' | 'day'",
+      default: "'date'",
       sub: true,
     },
     {
