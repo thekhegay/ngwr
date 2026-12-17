@@ -846,6 +846,14 @@ it('walks focus without moving the selection', async () => {
   await trail.clickItem('Docs');
 });`,
 
+    anchor: `it('marks the section it was sent to', async () => {
+  const toc = await loader.getHarness(WrAnchorHarness);
+  expect(await toc.getLinkLabels()).toEqual(['Introduction', 'Usage']);
+
+  await toc.clickLink('Usage');
+  expect(await toc.getActiveLabel()).toBe('Usage');
+});`,
+
     schemaForm: `it('asks for a work address', async () => {
   const form = await loader.getHarness(WrSchemaFormHarness);
 
@@ -3147,6 +3155,24 @@ export class MyWidgetHarness extends ComponentHarness {
       name: 'getLabel() / isDisabled() / focus() / isFocused()',
       description: '`open()` and `close()` throw on a disabled toggle.',
       type: 'Promise<…>',
+    },
+  ];
+
+  protected readonly anchorApi: readonly DocApiRow[] = [
+    {
+      name: 'getLinkLabels() / getActiveLabel()',
+      description: 'Every link, nested ones included, and the one marked `aria-current`. Filter: `label`.',
+      type: 'Promise<string[]> | Promise<string | null>',
+    },
+    {
+      name: 'clickLink(label)',
+      description: 'Scrolls to the section and makes the link active. Throws when no link matches.',
+      type: 'Promise<void>',
+    },
+    {
+      name: 'getTargetId(label) / getLabel()',
+      description: 'The section id a link points at, and the `aria-label` of the navigation.',
+      type: 'Promise<string> | Promise<string | null>',
     },
   ];
 
