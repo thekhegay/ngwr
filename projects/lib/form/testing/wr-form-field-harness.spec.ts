@@ -93,7 +93,8 @@ describe('WrFormFieldHarness', () => {
     expect(await bio.isOptional()).toBe(true);
 
     const requiredFields = await loader.getAllHarnesses(WrFormFieldHarness.with({ required: true }));
-    expect(await Promise.all(requiredFields.map(one => one.getLabel()))).toEqual(['Email']);
+    // "Display name" sets no `required`: the field reads it from the schema's rule.
+    expect(await Promise.all(requiredFields.map(one => one.getLabel()))).toEqual(['Email', 'Display name']);
   });
 
   it('shows the hint until an error takes its slot', async () => {
