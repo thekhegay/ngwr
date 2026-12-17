@@ -228,6 +228,8 @@ export class WrTransfer implements FormValueControl<readonly unknown[]> {
   /** Staged rows, per pane. Cleared as soon as a move commits them. */
   private readonly sourceChecked = signal<readonly unknown[]>([]);
   private readonly targetChecked = signal<readonly unknown[]>([]);
+  private readonly sourceStaged = computed(() => new Set(this.sourceChecked()));
+  private readonly targetStaged = computed(() => new Set(this.targetChecked()));
 
   // The value as a guaranteed array — a classic-forms binding can write null even
   // though the type is `readonly unknown[]`, so normalise every read. Same hazard
@@ -323,7 +325,7 @@ export class WrTransfer implements FormValueControl<readonly unknown[]> {
   });
 
   protected isChecked(pane: 'source' | 'target', item: WrTransferItem): boolean {
-    return (pane === 'source' ? this.sourceChecked() : this.targetChecked()).includes(item.value);
+    return (pane === 'source' ? this.sourceStaged() : this.targetStaged()).has(item.value);
   }
 
   protected toggle(pane: 'source' | 'target', item: WrTransferItem, checked: boolean): void {
@@ -335,7 +337,7 @@ export class WrTransfer implements FormValueControl<readonly unknown[]> {
       return;
     }
     // A `Set` compares with SameValueZero, which is what `WrTransferItem['value']`
-    // is documented to use and what `isChecked`'s `includes` already does. A `!==`
+    // is documented to use and what `isChecked`'s `has` already does. A `!==`
     // filter cannot remove `NaN` from its own list, so such a row drew itself
     // unchecked while staying staged.
     const next = new Set(current);
