@@ -10,13 +10,16 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { compileSass } from '../spec-sass';
 
-import { WrDrawerClose } from './directives';
+import { WrDrawerClose, WrDrawerTitle } from './directives';
 import { WrDrawerManager } from './drawer-manager';
 import { WrDrawerRef } from './drawer-ref';
 import type { WrDrawerOptions } from './types';
 
 @Component({ template: '<p>panel body</p>' })
 class Panel {}
+
+@Component({ imports: [WrDrawerTitle], template: '<h2 wrDrawerTitle>Filters</h2>' })
+class TitledPanel {}
 
 @Component({ template: '<button type="button" class="inside">Inside</button>' })
 class ButtonPanel {}
@@ -63,6 +66,21 @@ describe('WrDrawerManager', () => {
     expect(document.activeElement).toBe(opener);
     expect(origins.at(-1)).toBe('program');
     opener.remove();
+  });
+
+  it('names a panel with no title by ariaLabel, and lets a title win', () => {
+    const drawers = setup(false);
+    const plain = drawers.open(Panel, { ariaLabel: 'Filters' });
+    TestBed.tick();
+
+    expect(panel()!.getAttribute('aria-label')).toBe('Filters');
+    expect(panel()!.hasAttribute('aria-labelledby')).toBe(false);
+    plain.close();
+
+    drawers.open(TitledPanel, { ariaLabel: 'Filters' });
+    TestBed.tick();
+    expect(panel()!.hasAttribute('aria-label')).toBe(false);
+    expect(panel()!.getAttribute('aria-labelledby')).toBeTruthy();
   });
 
   it('presents the panel as a modal dialog', () => {

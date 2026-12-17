@@ -75,6 +75,12 @@ export interface WrDrawerOptions<D = unknown> {
   readonly closable?: boolean;
   /** Accessible name for the dismiss button. Falls back to the `drawer.close` catalog key. */
   readonly closeLabel?: string;
+  /**
+   * Accessible name for a drawer that shows no title, written as `aria-label` on the
+   * panel. A `[wrDrawerTitle]` in the content wins: the panel is then named by it
+   * through `aria-labelledby` and carries no `aria-label`.
+   */
+  readonly ariaLabel?: string;
   /** Extra CSS class(es) added to the panel. */
   /**
    * Extra CSS classes for the panel. A space-separated string works as well as

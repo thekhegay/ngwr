@@ -190,6 +190,13 @@ export class ChatComponent {
       default: 'null',
     },
     {
+      name: 'ariaLabel',
+      description:
+        'Accessible name for a drawer with no `[wrDrawerTitle]`, set as `aria-label` on the panel. A title wins.',
+      type: 'string | null',
+      default: 'null',
+    },
+    {
       name: 'toasts',
       description: "`'below'` keeps the global toast stack under the drawer while it is open.",
       type: "'above' | 'below'",
@@ -261,6 +268,13 @@ export class ChatComponent {
     {
       name: 'closeLabel',
       description: 'Accessible name for the dismiss button. Falls back to the drawer.close catalog key.',
+      type: 'string',
+      default: '—',
+    },
+    {
+      name: 'ariaLabel',
+      description:
+        'Accessible name for a drawer with no `[wrDrawerTitle]`, set as `aria-label` on the panel. A title wins.',
       type: 'string',
       default: '—',
     },

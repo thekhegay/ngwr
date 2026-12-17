@@ -332,6 +332,13 @@
   </ngwr-doc-section>
 
   <ngwr-doc-section
+    title="A dialog with no title"
+    description="A dialog is named by its `[wrDialogTitle]`. One that shows none, such as an image viewer, takes its name from `ariaLabel`. `WrDrawerManager.open()` and `<wr-drawer>` take the same option."
+  >
+    <ngwr-doc-code [code]="snippets.ariaLabel" language="typescript" />
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
     title="Initial focus"
     description="`autoFocus` decides where focus goes on open. The default is `'dialog'`: the panel itself, with no ring, so the first Tab reaches the first control. Focus never stays behind the backdrop."
   >

@@ -206,6 +206,7 @@ export class WrDrawerManager {
         () => {
           const titleEl = host.querySelector<HTMLElement>('[wrDrawerTitle], [wr-drawer-title]');
           wrSetAttribute(host, 'aria-labelledby', titleEl?.id);
+          wrSetAttribute(host, 'aria-label', titleEl ? null : options.ariaLabel);
         },
         { injector: this.parentInjector }
       );

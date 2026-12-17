@@ -200,6 +200,7 @@ export class WrDialog {
         () => {
           const titleEl = host.querySelector<HTMLElement>('[wrDialogTitle], [wr-dialog-title]');
           wrSetAttribute(host, 'aria-labelledby', titleEl?.id);
+          wrSetAttribute(host, 'aria-label', titleEl ? null : options.ariaLabel);
           tabTitle?.set((titleEl?.textContent ?? '').replace(/\s+/g, ' ').trim());
           if (role !== 'alertdialog') return;
           const contentEl = host.querySelector<HTMLElement>('[wrDialogContent], [wr-dialog-content]');
