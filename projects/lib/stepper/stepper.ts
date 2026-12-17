@@ -187,7 +187,7 @@ export class WrStepper implements WrStepperContext {
   goTo(index: number): void {
     const last = this.steps().length - 1;
     if (last < 0) return;
-    const clamped = Number.isFinite(index) ? Math.min(Math.max(0, Math.floor(index)), last) : 0;
+    const clamped = Number.isNaN(index) ? 0 : Math.min(Math.max(0, Math.floor(index)), last);
     if (!this.controlled()) this.active.set(clamped);
     else if (clamped !== this.active()) this.activeRequest.emit(clamped);
   }

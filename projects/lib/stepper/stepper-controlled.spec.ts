@@ -146,6 +146,16 @@ describe('WrStepper controlled', () => {
     expect(host().changes).toEqual([]);
   });
 
+  it('requests the last step for Infinity, the first for NaN and -Infinity', () => {
+    host().active.set(1);
+    fixture.detectChanges();
+    host().stepper().goTo(Number.POSITIVE_INFINITY);
+    host().stepper().goTo(Number.NaN);
+    host().stepper().goTo(Number.NEGATIVE_INFINITY);
+
+    expect(host().requests).toEqual([2, 0, 0]);
+  });
+
   it('writes the step itself once it is no longer controlled', () => {
     host().controlled.set(false);
     fixture.detectChanges();
