@@ -157,6 +157,13 @@ export class WrDrawer {
   readonly closeLabel = input<string | null>(null);
 
   /**
+   * Accessible name for a drawer that shows no title, written as `aria-label` on the
+   * panel. A `[wrDrawerTitle]` in the content wins: the panel is then named by it
+   * through `aria-labelledby` and carries no `aria-label`.
+   */
+  readonly ariaLabel = input<string | null>(null);
+
+  /**
    * Extra CSS classes for the drawer's panel — the box that slides in.
    *
    * On the panel rather than on the CDK pane, because that is the element
@@ -293,6 +300,7 @@ export class WrDrawer {
 
     const titleEl = host.querySelector<HTMLElement>('[wrDrawerTitle], [wr-drawer-title]');
     wrSetAttribute(host, 'aria-labelledby', titleEl?.id);
+    wrSetAttribute(host, 'aria-label', titleEl ? null : this.ariaLabel());
   }
 
   private positionStrategy(pos: WrDrawerPosition): GlobalPositionStrategy {

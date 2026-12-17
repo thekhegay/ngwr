@@ -403,11 +403,13 @@ $toast-colors: (
   }
 
   // The bar holds exactly when the countdown does: while the pointer or focus is
-  // in the toast, or anywhere in the region — see `WrToastHost.syncHold`.
+  // in the toast, or anywhere in the region, or the tab is in the background —
+  // see `WrToastHost.syncHold`.
   &:hover &__progress,
   &:focus-within &__progress,
   .wr-toast-host:hover &__progress,
-  .wr-toast-host:focus-within &__progress {
+  .wr-toast-host:focus-within &__progress,
+  .wr-toast-host--page-hidden &__progress {
     animation-play-state: paused;
   }
 

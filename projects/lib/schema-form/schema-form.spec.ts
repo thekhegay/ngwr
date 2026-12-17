@@ -180,6 +180,29 @@ describe('WrSchemaForm', () => {
     expect(el.querySelectorAll('.wr-form-field__required')).toHaveLength(2);
   });
 
+  it('writes the autocomplete token a spec names on its input, and none otherwise', () => {
+    interface Signup {
+      readonly email: string;
+      readonly nickname: string;
+    }
+    @Component({ imports: [WrSchemaForm], template: `<wr-schema-form [field]="f" />` })
+    class SignupHost {
+      readonly f = form(
+        signal<Signup>({ email: '', nickname: '' }),
+        schema<Signup>(path => {
+          metadata(path.email, WR_FIELD, () => ({ kind: 'input', type: 'email', autocomplete: 'email' }));
+          metadata(path.nickname, WR_FIELD, () => ({ kind: 'input' }));
+        })
+      );
+    }
+    TestBed.resetTestingModule();
+    const fixture = TestBed.createComponent(SignupHost);
+    fixture.detectChanges();
+    const inputs = [...(fixture.nativeElement as HTMLElement).querySelectorAll('input')];
+
+    expect(inputs.map(input => input.getAttribute('autocomplete'))).toEqual(['email', null]);
+  });
+
   it('lays a field out across the columns it asked for, clamped to the form', () => {
     const { fixture, el } = mount();
     const cells = [...el.querySelectorAll<HTMLElement>('.wr-schema-form__field')];

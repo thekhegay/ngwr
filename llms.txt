@@ -604,8 +604,8 @@ https://ngwr.dev/reference/utils/wr-typeahead
   Many are families: `WrTableHarness` + row / cell / header-cell / column
   chooser, `WrSchemaFormHarness` + section / field / array, `WrTreeHarness`
   + node, `WrCascaderHarness` + column / option, `WrCommandPaletteHarness` +
-  group / item, `WrRadioGroupHarness` + radio, `WrSliderHarness` + thumb,
-  `WrInputOtpHarness` + box, `WrRatingHarness` + item, `WrContextMenuHarness` +
+  group / item, `WrRadioGroupHarness` + radio, `WrCheckboxGroupHarness` +
+  checkbox, `WrSliderHarness` + thumb, `WrInputOtpHarness` + box, `WrRatingHarness` + item, `WrContextMenuHarness` +
   item (submenus included), `WrMentionHarness` + option, `WrTransferHarness` +
   pane / item.
   A unit test has no layout, so anything a mouse would drag (slider, rating,

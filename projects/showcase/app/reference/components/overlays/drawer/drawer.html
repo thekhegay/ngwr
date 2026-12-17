@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Drawer"
-  updated="17.4.0"
+  updated="17.5.0"
   description="A side panel that slides in from any edge of the screen."
   [keywords]="['drawer', 'wr-drawer', 'panel', 'overlay', 'sheet']"
   [labels]="['Component', 'Service', 'Directives', 'CDK Overlay']"
@@ -172,6 +172,13 @@
     description="A global toast paints over an open drawer. `toasts: 'below'` keeps the stack under this one and its backdrop until it closes."
   >
     <ngwr-doc-code [code]="snippets.toastsBelow" language="angular-ts" />
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="State in the query string"
+    description="A drawer opened from code closes on every URL change. `closeOnNavigation: 'path'` keeps it open while only the query string or the fragment changes, and closes it when the path does. `WrDialog` and `WrTour` take the same value."
+  >
+    <ngwr-doc-code [code]="snippets.closeOnPath" language="typescript" />
   </ngwr-doc-section>
 
   <ngwr-doc-section title="Service API">

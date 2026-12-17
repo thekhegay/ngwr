@@ -82,7 +82,7 @@ tour.isLast(); // no step after this one`,
     {
       name: 'start(steps, options?)',
       description:
-        'Begin a tour. Restarts if one is running; a no-op under SSR. `options.autoFocus` is where focus goes when a card opens: `"dialog"` (default, the card itself), `"first-tabbable"` (Next) or `false`.',
+        'Begin a tour. Restarts if one is running; a no-op under SSR. `options.autoFocus` is where focus goes when a card opens: `"dialog"` (default, the card itself), `"first-tabbable"` (Next) or `false`. `options.closeOnNavigation` ends the tour on a URL change: `true` (default), `"path"` for a path change only, or `false`.',
       type: '(steps: readonly WrTourStep[], options?: WrTourOptions) => void',
       default: '—',
       sub: true,

@@ -24,7 +24,7 @@ import {
   signal,
   untracked,
 } from '@angular/core';
-import { AbstractControl, NgControl, type ValidationErrors } from '@angular/forms';
+import { AbstractControl, NgControl, type ValidationErrors, Validators } from '@angular/forms';
 
 import { EMPTY, type Subscription } from 'rxjs';
 
@@ -34,6 +34,10 @@ import { wrCheckStyles } from 'ngwr/utils';
 import { WR_FORM_FIELD, type WrFormFieldContext } from './tokens';
 
 let uid = 0;
+
+// The reference itself: `hasValidator()` compares by identity.
+// eslint-disable-next-line @typescript-eslint/unbound-method
+const REQUIRED = Validators.required;
 
 /**
  * Error keys already reported on the server. Every prerendered route and every
@@ -204,8 +208,17 @@ export class WrFormField implements WrFormFieldContext, AfterContentChecked {
   /** Hint text shown below the control. Hidden when an error is visible. */
   readonly hint = input<string>('');
 
-  /** Show a `*` next to the label and set `aria-required` on the projected control. @default false */
-  readonly required = input(false, { transform: coerceBooleanProperty });
+  /**
+   * Show a `*` next to the label and set `aria-required` on the projected control.
+   * Left unset, the field reads it from the bound control: a Signal Forms
+   * `required()` rule or `Validators.required` on a reactive control. A value
+   * set here wins, `false` included.
+   */
+  readonly requiredInput = input<boolean | null, unknown>(null, {
+    // eslint-disable-next-line @angular-eslint/no-input-rename -- `required` is the resolved signal below
+    alias: 'required',
+    transform: (value: unknown) => (value == null ? null : coerceBooleanProperty(value)),
+  });
 
   /**
    * Show an "optional" marker next to the label — the word comes from
@@ -278,6 +291,7 @@ export class WrFormField implements WrFormFieldContext, AfterContentChecked {
     readonly errors: ValidationErrors | null;
     readonly touched: boolean;
     readonly dirty: boolean;
+    readonly required: boolean;
   } | null = null;
 
   /**
@@ -313,9 +327,13 @@ export class WrFormField implements WrFormFieldContext, AfterContentChecked {
       return;
     }
     const { errors, touched, dirty } = control;
+    // `setValidators()` emits nothing either.
+    const required = control.hasValidator(REQUIRED);
     const seen = this.seen;
-    if (seen?.errors === errors && seen.touched === touched && seen.dirty === dirty) return;
-    this.seen = { errors, touched, dirty };
+    if (seen?.errors === errors && seen.touched === touched && seen.dirty === dirty && seen.required === required) {
+      return;
+    }
+    this.seen = { errors, touched, dirty, required };
     // The first sighting is only the baseline: `errors` reads `ngControl()`, so the
     // message already recomputed when the control appeared.
     if (seen) this.revision.update(n => n + 1);
@@ -331,6 +349,18 @@ export class WrFormField implements WrFormFieldContext, AfterContentChecked {
     });
     inject(DestroyRef).onDestroy(() => sub?.unsubscribe());
   }
+
+  /**
+   * Whether the field is required: the `required` input when it is set, else what
+   * the bound control says. The Signal Forms interop control answers
+   * `hasValidator(Validators.required)` from the field's own `required()` state.
+   */
+  readonly required = computed<boolean>(() => {
+    const explicit = this.requiredInput();
+    if (explicit !== null) return explicit;
+    this.revision();
+    return this.ngControl()?.control?.hasValidator(REQUIRED) ?? false;
+  });
 
   protected readonly errors = computed(() => {
     this.revision();

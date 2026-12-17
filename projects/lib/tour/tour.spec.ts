@@ -377,6 +377,34 @@ describe('WrTour', () => {
     expect(spotlight()).toBeNull();
   });
 
+  it("under 'path' runs on through a query or fragment change and ends when the path changes", () => {
+    const location = TestBed.inject(Location);
+    location.go('/list');
+    tour.start(STEPS, { closeOnNavigation: 'path' });
+    sync();
+
+    location.go('/list', 'step=2');
+    location.go('/list#top');
+    sync();
+    expect(tour.active()).toBe(true);
+    expect(popup()).not.toBeNull();
+
+    location.go('/elsewhere');
+    sync();
+    expect(tour.active()).toBe(false);
+    expect(popup()).toBeNull();
+  });
+
+  it('stays through a navigation when told not to close on it', () => {
+    tour.start(STEPS, { closeOnNavigation: false });
+    sync();
+
+    TestBed.inject(Location).go('/elsewhere');
+    sync();
+
+    expect(tour.active()).toBe(true);
+  });
+
   it('stops watching the URL once the tour is over', async () => {
     tour.start(STEPS);
     sync();

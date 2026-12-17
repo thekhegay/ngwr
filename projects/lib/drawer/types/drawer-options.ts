@@ -62,9 +62,12 @@ export interface WrDrawerOptions<D = unknown> {
    * focus trap and the page-wide scroll block over whatever page the app
    * navigates to. Turn it off only for a drawer that OWNS the navigation (a
    * filter panel that keeps its state in the query string).
+   * `'path'` closes only when the path changes, so a drawer that writes its state
+   * to the query string or the fragment stays open and still closes on a real
+   * page change.
    * @default true
    */
-  readonly closeOnNavigation?: boolean;
+  readonly closeOnNavigation?: boolean | 'path';
   /**
    * Render a dismiss (×) button in the panel's top-right corner. Set `false`
    * when the content supplies its own close affordance. @default true
@@ -72,6 +75,12 @@ export interface WrDrawerOptions<D = unknown> {
   readonly closable?: boolean;
   /** Accessible name for the dismiss button. Falls back to the `drawer.close` catalog key. */
   readonly closeLabel?: string;
+  /**
+   * Accessible name for a drawer that shows no title, written as `aria-label` on the
+   * panel. A `[wrDrawerTitle]` in the content wins: the panel is then named by it
+   * through `aria-labelledby` and carries no `aria-label`.
+   */
+  readonly ariaLabel?: string;
   /** Extra CSS class(es) added to the panel. */
   /**
    * Extra CSS classes for the panel. A space-separated string works as well as

@@ -86,6 +86,12 @@ export interface WrFieldSpec {
   /** Native `type` for `kind: 'input'` — `email`, `password`, `url`, `tel`. */
   readonly type?: string;
   /**
+   * For `input`: the native `autocomplete` token, e.g. `'email'`,
+   * `'new-password'` or `'postal-code'`. It tells the browser which saved value
+   * to offer, and it is what WCAG 1.3.5 asks of a field about the user.
+   */
+  readonly autocomplete?: string;
+  /**
    * Granularity for `number` and `slider`. The BOUNDS are deliberately absent:
    * Angular refuses a `[min]` or `[max]` binding on a `[formField]`-bound
    * control outright (NG8022), because the field owns them — write `min(path.x,
@@ -105,6 +111,19 @@ export interface WrFieldSpec {
    * grid.
    */
   readonly section?: string | WrFieldSection;
+  /**
+   * For `date`: what the picker picks, as `mode` on `<wr-date-picker>`. A
+   * period mode holds the period's first day.
+   * @default 'date'
+   */
+  readonly mode?: 'date' | 'time' | 'datetime' | 'week' | 'month' | 'quarter' | 'year';
+  /**
+   * For `date`: what the field holds, as `valueFormat` on `<wr-date-picker>`.
+   * `'day'` is a `YYYY-MM-DD` string, `'date'` a `Date`. `time` and `datetime`
+   * hold an instant and always keep a `Date`.
+   * @default 'date'
+   */
+  readonly valueFormat?: 'date' | 'day';
   /** For `file`: accept several files, so the field holds `File[]` rather than `File | null`. */
   readonly multiple?: boolean;
   /** For `file`: the native `accept` list, e.g. `'image/*,.pdf'`. */

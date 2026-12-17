@@ -48,6 +48,7 @@ export {
   wrNoteFocusReturn,
   wrFocusFirstInvalid,
   wrWatchDragCancel,
+  wrWatchNavigation,
   wrWatchContent,
   wrSetAttribute,
 } from './dom';

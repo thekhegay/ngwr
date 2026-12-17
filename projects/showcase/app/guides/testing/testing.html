@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Testing"
-  updated="17.4.0"
+  updated="17.5.0"
   description="Drive ngwr components from your specs with Angular CDK test harnesses."
   [keywords]="['testing', 'harness', 'cdk', 'vitest', 'jest', 'TestbedHarnessEnvironment', 'spec']"
 >
@@ -106,6 +106,8 @@
 
   <ngwr-doc-section title="Checkbox" description="`ngwr/checkbox/testing`">
     <ngwr-doc-api [rows]="checkboxApi" />
+    <p><code>WrCheckboxGroupHarness</code>, for <code>&lt;wr-checkbox-group&gt;</code>:</p>
+    <ngwr-doc-api [rows]="checkboxGroupApi" />
   </ngwr-doc-section>
 
   <ngwr-doc-section title="Switch" description="`ngwr/switch/testing`">
@@ -399,6 +401,11 @@
   <ngwr-doc-section title="Breadcrumbs" description="`ngwr/breadcrumbs/testing`">
     <ngwr-doc-code [code]="snippets.breadcrumbs" language="typescript" />
     <ngwr-doc-api [rows]="breadcrumbsApi" />
+  </ngwr-doc-section>
+
+  <ngwr-doc-section title="Anchor" description="`ngwr/anchor/testing`">
+    <ngwr-doc-code [code]="snippets.anchor" language="typescript" />
+    <ngwr-doc-api [rows]="anchorApi" />
   </ngwr-doc-section>
 
   <ngwr-doc-section title="Schema form" description="`ngwr/schema-form/testing`">

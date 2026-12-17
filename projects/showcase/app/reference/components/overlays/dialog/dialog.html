@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Dialog"
-  updated="17.4.0"
+  updated="17.5.0"
   description="Open any component as a modal dialog and await its result."
   [keywords]="[
     'dialog',
@@ -329,6 +329,13 @@
     description="A ✕ is shown by default. `closable: false` hides it, `closeLabel` renames it."
   >
     <ngwr-doc-code [code]="snippets.closeButton" language="typescript" />
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="A dialog with no title"
+    description="A dialog is named by its `[wrDialogTitle]`. One that shows none, such as an image viewer, takes its name from `ariaLabel`. `WrDrawerManager.open()` and `<wr-drawer>` take the same option."
+  >
+    <ngwr-doc-code [code]="snippets.ariaLabel" language="typescript" />
   </ngwr-doc-section>
 
   <ngwr-doc-section

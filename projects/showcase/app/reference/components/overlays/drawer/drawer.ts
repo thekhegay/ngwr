@@ -92,6 +92,9 @@ export default class DrawerPageComponent {
     }
   }
 }`,
+    closeOnPath: `// FiltersComponent writes each filter with router.navigate([], { queryParams }).
+this.drawers.open(FiltersComponent, { closeOnNavigation: 'path' });`,
+
     toastsBelow: `this.drawers.open(FiltersComponent, { toasts: 'below' });
 
 // <wr-drawer [(open)]="open" toasts="below">…</wr-drawer>`,
@@ -187,6 +190,13 @@ export class ChatComponent {
       default: 'null',
     },
     {
+      name: 'ariaLabel',
+      description:
+        'Accessible name for a drawer with no `[wrDrawerTitle]`, set as `aria-label` on the panel. A title wins.',
+      type: 'string | null',
+      default: 'null',
+    },
+    {
       name: 'toasts',
       description: "`'below'` keeps the global toast stack under the drawer while it is open.",
       type: "'above' | 'below'",
@@ -214,8 +224,9 @@ export class ChatComponent {
     { name: 'data', description: 'Payload exposed to the content via WR_DRAWER_DATA.', type: 'D', default: '—' },
     {
       name: 'closeOnNavigation',
-      description: 'Close the drawer when the router navigates.',
-      type: 'boolean',
+      description:
+        "Close the drawer when the URL changes. `'path'` closes it only when the path changes, not the query string or the fragment.",
+      type: "boolean | 'path'",
       default: 'true',
     },
     {
@@ -257,6 +268,13 @@ export class ChatComponent {
     {
       name: 'closeLabel',
       description: 'Accessible name for the dismiss button. Falls back to the drawer.close catalog key.',
+      type: 'string',
+      default: '—',
+    },
+    {
+      name: 'ariaLabel',
+      description:
+        'Accessible name for a drawer with no `[wrDrawerTitle]`, set as `aria-label` on the panel. A title wins.',
       type: 'string',
       default: '—',
     },

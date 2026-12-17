@@ -650,6 +650,22 @@ describe('WrColorPicker', () => {
       expect(value().toLowerCase()).toBe('#e88615ff');
     });
 
+    it('takes the coarse brightness step on PageUp and PageDown, and the saturation ends on Home and End', () => {
+      expect(key(sv(), 'PageDown')).toBe(true);
+      expect(sv().getAttribute('aria-label')).toBe('Saturation and brightness, 100% and 90%');
+
+      key(sv(), 'PageUp');
+      key(sv(), 'PageUp');
+      expect(sv().getAttribute('aria-label')).toBe('Saturation and brightness, 100% and 100%');
+
+      expect(key(sv(), 'Home')).toBe(true);
+      expect(sv().getAttribute('aria-label')).toBe('Saturation and brightness, 0% and 100%');
+      expect(value().toLowerCase()).toBe('#ffffffff');
+
+      expect(key(sv(), 'End')).toBe(true);
+      expect(sv().getAttribute('aria-label')).toBe('Saturation and brightness, 100% and 100%');
+    });
+
     it('stops at the ends rather than wrapping round', () => {
       key(sv(), 'ArrowRight');
       key(sv(), 'ArrowUp');
@@ -659,7 +675,7 @@ describe('WrColorPicker', () => {
 
     it('leaves keys it does not act on to the page', () => {
       expect(key(hue(), 'Tab')).toBe(false);
-      expect(key(sv(), 'PageDown')).toBe(false);
+      expect(key(sv(), 'Enter')).toBe(false);
       expect(hue().getAttribute('aria-valuenow')).toBe('32');
     });
 
@@ -907,6 +923,16 @@ describe('WrColorPicker under a reading direction', () => {
     key(hue(), 'ArrowUp');
 
     expect(hue().getAttribute('aria-valuenow')).toBe('33');
+  });
+
+  it('keeps Home and End on the canvas unmirrored, like its arrows: the picture does not flip', () => {
+    mount('rtl');
+
+    key(sv(), 'Home');
+    expect(sv().getAttribute('aria-label')).toMatch(/, 0% and /);
+
+    key(sv(), 'End');
+    expect(sv().getAttribute('aria-label')).toMatch(/, 100% and /);
   });
 });
 

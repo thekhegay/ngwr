@@ -37,7 +37,7 @@ class Host {
 @Component({
   imports: [WrDrawer, WrDrawerTitle],
   template: `
-    <wr-drawer [(open)]="open">
+    <wr-drawer [(open)]="open" [ariaLabel]="ariaLabel()">
       @if (showTitle()) {
         @if (long()) {
           <h2 wrDrawerTitle>Advanced filters</h2>
@@ -53,6 +53,7 @@ class TitleHost {
   readonly open = signal(false);
   readonly showTitle = signal(true);
   readonly long = signal(false);
+  readonly ariaLabel = signal<string | null>(null);
 }
 
 /**
@@ -110,6 +111,25 @@ describe('WrDrawer', () => {
     // role and `aria-modal` a screen reader keeps reading the page behind it.
     expect(panel()!.getAttribute('role')).toBe('dialog');
     expect(panel()!.getAttribute('aria-modal')).toBe('true');
+  });
+
+  it('names a drawer with no title by ariaLabel, and lets a title win', async () => {
+    TestBed.resetTestingModule();
+    const titled = TestBed.createComponent(TitleHost);
+    titled.componentInstance.ariaLabel.set('Filters');
+    titled.componentInstance.showTitle.set(false);
+    titled.componentInstance.open.set(true);
+    await titled.whenStable();
+
+    expect(panel()!.getAttribute('aria-label')).toBe('Filters');
+    expect(panel()!.hasAttribute('aria-labelledby')).toBe(false);
+
+    titled.componentInstance.showTitle.set(true);
+    await titled.whenStable();
+    expect(panel()!.hasAttribute('aria-label')).toBe(false);
+    expect(panel()!.getAttribute('aria-labelledby')).toBeTruthy();
+
+    titled.destroy();
   });
 
   it('names the dialog from whichever title is in the panel right now', async () => {

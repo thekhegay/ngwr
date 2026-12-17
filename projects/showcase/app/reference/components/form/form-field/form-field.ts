@@ -78,14 +78,19 @@ export default class FormFieldPage {
   <input wrInput [formControl]="bio" placeholder="A short tagline" />
 </wr-form-field>`,
 
-    requiredPair: `<!-- Validators.required on the control, required on the field. -->
-<wr-form-field label="Email" required>
+    requiredPair: `<!-- The control has Validators.required: the asterisk and aria-required follow it. -->
+<wr-form-field label="Email">
   <input wrInput formControlName="email" type="email" />
 </wr-form-field>
 
-<!-- Or read it off the control; requiredValidator is Validators.required. -->
-<wr-form-field label="Email" [required]="form.controls.email.hasValidator(requiredValidator)">
+<!-- The input wins, false included. -->
+<wr-form-field label="Email" [required]="false">
   <input wrInput formControlName="email" type="email" />
+</wr-form-field>
+
+<!-- No rule on the control: the input draws the asterisk alone. -->
+<wr-form-field label="Nickname" required>
+  <input wrInput formControlName="nickname" />
 </wr-form-field>`,
     auto: `<!-- Messages come from validation.required, .minlength and .min in your catalog. -->
 <wr-form-field label="Handle" required>
@@ -161,7 +166,13 @@ export class Signup {
       type: 'string',
       default: "''",
     },
-    { name: 'required', description: 'Show a red `*` next to the label.', type: 'boolean', default: 'false' },
+    {
+      name: 'required',
+      description:
+        'Show a red `*` next to the label and set `aria-required` on the control. Unset, it follows the `required` rule of the bound control.',
+      type: 'boolean | null',
+      default: 'null',
+    },
     {
       name: 'optional',
       description: 'Show `(optional)` next to the label. Ignored if `required` is on.',

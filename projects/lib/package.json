@@ -117,6 +117,9 @@
       "sass": "./anchor/styles/_index.scss",
       "default": "./anchor/public-api.ts"
     },
+    "./anchor/testing": {
+      "default": "./anchor/testing/public-api.ts"
+    },
     "./animations/aurora": {
       "sass": "./animations/aurora/styles/_index.scss",
       "default": "./animations/aurora/public-api.ts"
