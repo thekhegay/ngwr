@@ -124,7 +124,8 @@ The heap is printed and fails only on a near-linear climb above `HEAP_SLOPE`.
 Times are printed and never compared. A `clocked` fixture animates on its own,
 so its counts follow the clock and are not compared either, nor are those of
 any step that waited on a CSS or Web animation or asked for more than two
-frames: a runner draws a different number of frames than a laptop. `--update`
+frames: a runner draws a different number of frames than a laptop. The
+report ranks those animated steps apart, by time per frame. `--update`
 re-records, `--only=<regex>` narrows, `--dist` reuses `dist/bench`, and
 `--channel=chrome` (or `NGWR_PERF_CHANNEL`) drives the installed Chrome where
 Playwright's Chromium is absent. A leftover names its source as the bench app

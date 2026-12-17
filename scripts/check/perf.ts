@@ -108,6 +108,8 @@ interface Cost {
   readonly nodes: number;
   /** The step waited on an animation, so its layout and style counts follow the clock. */
   readonly clocked: boolean;
+  /** Frames the app asked for while the step ran. */
+  readonly frames: number;
 }
 
 /** The counts taken after one cycle, the fixture destroyed and the GC run. */
@@ -191,7 +193,12 @@ async function measured(
       bench.longTasks();
       const clocked =
         what === 'mount' ? await bench.mount(arg) : what === 'step' ? await bench.step(arg) : await bench.unmount();
-      return { longTasks: bench.longTasks().length, nodes: bench.page().nodes, clocked };
+      return {
+        longTasks: bench.longTasks().length,
+        nodes: bench.page().nodes,
+        clocked: clocked.animated,
+        frames: clocked.frames,
+      };
     },
     [action, name] as const
   );
@@ -224,6 +231,7 @@ function medianCost(costs: readonly Cost[]): Cost {
     longTasks: of('longTasks'),
     nodes: of('nodes'),
     clocked: costs.some(cost => cost.clocked),
+    frames: of('frames'),
   };
 }
 
@@ -377,9 +385,14 @@ function ms(value: number): string {
   return `${value.toFixed(1)}ms`;
 }
 
+/** Milliseconds of work per frame the step saw, at least one frame. */
+function perFrame(cost: Cost): number {
+  return total(cost) / Math.max(cost.frames, 1);
+}
+
 function costLine(cost: Cost): string {
   const long = cost.longTasks > 0 ? `, ${cost.longTasks} long task(s)` : '';
-  const clocked = cost.clocked ? ', animated' : '';
+  const clocked = cost.clocked ? `, animated, ${cost.frames} frames, ${perFrame(cost).toFixed(2)} ms/frame` : '';
   return (
     `script ${ms(cost.script)}, layout ${ms(cost.layout)} (${cost.layouts}), ` +
     `style ${ms(cost.style)} (${cost.styles}), ${cost.nodes} elements${long}${clocked}`
@@ -412,15 +425,21 @@ function ranking(results: readonly Result[]): void {
     }))
     .sort((a, b) => b.spent - a.spent)
     .slice(0, 10);
-  const steps = results
-    .flatMap(result => [...result.costs].map(([label, cost]) => ({ name: `${result.fixture.name} ${label}`, cost })))
-    .sort((a, b) => total(b.cost) - total(a.cost))
-    .slice(0, 10);
+  const steps = results.flatMap(result =>
+    [...result.costs].map(([label, cost]) => ({ name: `${result.fixture.name} ${label}`, cost }))
+  );
+
+  const plain = steps.filter(entry => !entry.cost.clocked);
+  const animated = steps.filter(entry => entry.cost.clocked);
 
   info('\nMost expensive fixtures (script, layout and style over one cycle):');
   for (const entry of fixtures) info(`  ${ms(entry.spent).padStart(9)}  ${entry.name}`);
-  info('\nMost expensive steps:');
-  for (const entry of steps) info(`  ${ms(total(entry.cost)).padStart(9)}  ${entry.name}: ${costLine(entry.cost)}`);
+  info('\nMost expensive steps (not animated):');
+  for (const entry of plain.sort((a, b) => total(b.cost) - total(a.cost)).slice(0, 10))
+    info(`  ${ms(total(entry.cost)).padStart(9)}  ${entry.name}: ${costLine(entry.cost)}`);
+  info('\nMost expensive animated steps, by time per frame:');
+  for (const entry of animated.sort((a, b) => perFrame(b.cost) - perFrame(a.cost)).slice(0, 10))
+    info(`  ${`${perFrame(entry.cost).toFixed(2)}ms`.padStart(9)}  ${entry.name}: ${costLine(entry.cost)}`);
 }
 
 function toBaseline(results: readonly Result[]): Baseline {

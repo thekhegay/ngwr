@@ -27,16 +27,22 @@ interface BenchFixtureInfo {
   readonly clocked: boolean;
 }
 
+/** How a call came to rest: whether it waited on an animation, and how many frames the app asked for. */
+interface BenchRest {
+  readonly animated: boolean;
+  readonly frames: number;
+}
+
 /**
  * `window.ngwrBench`, the runner's whole view of the app. `mount`, `step` and
- * `unmount` resolve to whether the call waited on an animation, so that how
- * many frames it saw, and its layout and style counts, follow the clock.
+ * `unmount` resolve to how the call came to rest, so that how many frames it
+ * saw, and its layout and style counts, follow the clock.
  */
 interface BenchDriver {
   fixtures(): BenchFixtureInfo[];
-  mount(name: string): Promise<boolean>;
-  step(name: string): Promise<boolean>;
-  unmount(): Promise<boolean>;
+  mount(name: string): Promise<BenchRest>;
+  step(name: string): Promise<BenchRest>;
+  unmount(): Promise<BenchRest>;
   tracked(): BenchTracked;
   page(): BenchPageState;
   longTasks(): number[];
@@ -67,7 +73,7 @@ function animating(): boolean {
  * Resolves to whether an animation ran: a CSS or Web animation, or the app
  * asking for frame after frame.
  */
-async function settle(app: ApplicationRef): Promise<boolean> {
+async function settle(app: ApplicationRef): Promise<BenchRest> {
   const deadline = performance.now() + SETTLE_LIMIT;
   let animated = false;
   await frame();
@@ -82,7 +88,8 @@ async function settle(app: ApplicationRef): Promise<boolean> {
   await app.whenStable();
   await frame();
   await frame();
-  return animated || takeFrames() > ONE_OFF_FRAMES;
+  const frames = takeFrames();
+  return { animated: animated || frames > ONE_OFF_FRAMES, frames };
 }
 
 /**
@@ -156,4 +163,4 @@ function createDriver(app: ApplicationRef, outlet: ViewContainerRef, registry: r
 }
 
 export { createDriver };
-export type { BenchDriver, BenchElementState, BenchFixtureInfo, BenchPageState };
+export type { BenchDriver, BenchElementState, BenchRest, BenchFixtureInfo, BenchPageState };
