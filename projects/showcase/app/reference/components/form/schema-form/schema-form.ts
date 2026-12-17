@@ -106,12 +106,13 @@ export default class SchemaFormPage {
     this.model,
     schema<Signup>(path => {
       required(path.fullName, { message: 'Enter your name.' });
-      metadata(path.fullName, WR_FIELD, () => ({ kind: 'input', placeholder: 'Ada Lovelace' }));
+      metadata(path.fullName, WR_FIELD, () => ({ kind: 'input', autocomplete: 'name', placeholder: 'Ada Lovelace' }));
 
       required(path.workEmail, { message: 'Enter a work email for the invoice.' });
       metadata(path.workEmail, WR_FIELD, () => ({
         kind: 'input',
         type: 'email',
+        autocomplete: 'email',
         label: 'Work email',
         hint: 'We only use it for the invoice.',
       }));
@@ -355,6 +356,7 @@ interface WrFieldSpec {
   hint?: string;
   options?: readonly WrFieldOption[];
   type?: string;
+  autocomplete?: string;
   step?: number;
   span?: number;
   section?: string | WrFieldSection;
@@ -414,6 +416,14 @@ interface WrFieldSection {
       description: "Native `type` for `kind: 'input'` — `email`, `password`, `url`, `tel`.",
       type: 'string',
       default: "'text'",
+      sub: true,
+    },
+    {
+      name: 'autocomplete',
+      description:
+        'For `input`: the native `autocomplete` token, such as `email`, `new-password` or `postal-code`, so the browser offers the saved value.',
+      type: 'string',
+      default: '—',
       sub: true,
     },
     {
@@ -521,12 +531,13 @@ interface Signup {
 
 const signupSchema = schema<Signup>(path => {
   required(path.fullName, { message: 'Enter your name.' });
-  metadata(path.fullName, WR_FIELD, () => ({ kind: 'input', placeholder: 'Ada Lovelace' }));
+  metadata(path.fullName, WR_FIELD, () => ({ kind: 'input', autocomplete: 'name', placeholder: 'Ada Lovelace' }));
 
   required(path.workEmail, { message: 'Enter a work email for the invoice.' });
   metadata(path.workEmail, WR_FIELD, () => ({
     kind: 'input',
     type: 'email',
+    autocomplete: 'email',
     label: 'Work email',
     hint: 'We only use it for the invoice.',
   }));

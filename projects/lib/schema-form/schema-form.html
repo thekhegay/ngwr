@@ -158,6 +158,7 @@
                 wrInput
                 [formField]="f.field"
                 [type]="f.spec.type ?? 'text'"
+                [attr.autocomplete]="f.spec.autocomplete ?? null"
                 [placeholder]="f.spec.placeholder ?? ''"
               />
             }
