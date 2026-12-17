@@ -500,6 +500,7 @@ export const API = {
   WrContextMenu: [
     { name: "wrContextMenu", description: "Menu to open. Pass a `<wr-context-menu>` template reference.", type: "WrContextMenuPanel", required: true },
     { name: "wrContextMenuAutoFocus", description: "Focus the first item when the menu opens. Off, focus stays on the element that had it, and while the menu is open ArrowDown / ArrowUp anywhere on the page walk into it at its first / last item; a letter jumps to the item it starts. Closing hands focus back only when it was inside. Prefixed because the directive sits on your own element, where an `autoFocus` attribute would also be the native `autofocus`.", type: "boolean", default: "false" },
+    { name: "wrContextMenuDisabled", description: "Turns the menu off: a right click, the menu key and a long press are left to the browser, so its own menu shows, and an open menu closes. The host carries `wr-context-menu-host--disabled` meanwhile.", type: "boolean", default: "false" },
   ],
   // <wr-context-menu-item>
   WrContextMenuItem: [
@@ -716,6 +717,7 @@ export const API = {
     { name: "keepOpen", description: "Keep the drawer open while `true`: Escape, a backdrop click, the dismiss button and every `[wrDrawerClose]` inside do nothing, so an answer that arrives late still has a drawer to show its error in. The dismiss button is `disabled` meanwhile and a `[wrDrawerClose]` host is marked `aria-disabled`. Setting `open` to `false` yourself still closes it. A drawer opened by `WrDrawerManager` takes `WrDrawerRef.keepOpenWhile()` instead.", type: "boolean", default: "false" },
     { name: "closable", description: "Show a dismiss (×) button in the panel's top-right corner. Set `false` when the projected content supplies its own close affordance.", type: "boolean", default: "true" },
     { name: "closeLabel", description: "Accessible name for the dismiss button. Falls back to `drawer.close`.", type: "string | null", default: "null" },
+    { name: "ariaLabel", description: "Accessible name for a drawer that shows no title, written as `aria-label` on the panel. A `[wrDrawerTitle]` in the content wins: the panel is then named by it through `aria-labelledby` and carries no `aria-label`.", type: "string | null", default: "null" },
     { name: "panelClass", description: "Extra CSS classes for the drawer's panel — the box that slides in. On the panel rather than on the CDK pane, because that is the element `WrDrawerManager.open({ panelClass })` styles too: there the content IS the pane, so one name has to mean the same surface on both paths.", type: "WrClassInput", default: "null" },
     { name: "toasts", description: "Where the global toast stack paints while the drawer is open. `'below'` keeps it under the drawer and its backdrop. Read when the drawer opens.", type: "'above' | 'below'", default: "'above'" },
     { name: "autoFocus", description: "Where focus goes when the drawer opens: `'dialog'` focuses the panel itself with no ring so the first Tab reaches the first control, `'first-tabbable'` focuses the first tabbable element, `false` moves nothing. An element marked `cdkFocusInitial` wins in every mode. Read when the drawer opens.", type: "WrDrawerAutoFocus", default: "'dialog'" },
@@ -875,7 +877,7 @@ export const API = {
   WrFormField: [
     { name: "label", description: "Label text shown above the control.", type: "string", default: "''" },
     { name: "hint", description: "Hint text shown below the control. Hidden when an error is visible.", type: "string", default: "''" },
-    { name: "required", description: "Show a `*` next to the label and set `aria-required` on the projected control.", type: "boolean", default: "false" },
+    { name: "required", description: "Show a `*` next to the label and set `aria-required` on the projected control. Left unset, the field reads it from the bound control: a Signal Forms `required()` rule or `Validators.required` on a reactive control. A value set here wins, `false` included.", type: "boolean | null", default: "null" },
     { name: "optional", description: "Show an \"optional\" marker next to the label — the word comes from `optionalLabel`. Mutually exclusive with `required`.", type: "boolean", default: "false" },
     { name: "optionalLabel", description: "Word inside the optional marker's parentheses. Falls back to `form.optional`, then `'optional'`. The parentheses are the template's, so no locale has to repeat punctuation.", type: "string | null", default: "null" },
     { name: "controlId", description: "Force a specific id on the label's `for` attribute. Auto-generated otherwise, and adopted by the projected `wrInput` unless that element already carries an `id` of its own.", type: "string", default: "`wr-form-field-${++uid}`" },

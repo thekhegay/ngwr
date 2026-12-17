@@ -485,3 +485,29 @@ describe('WrContextMenuHarness — a separator the consumer wrote', () => {
     expect(await menu.getItemTexts()).toEqual(['Apple', 'Banana', 'Cherry']);
   });
 });
+
+@Component({
+  imports: [WrContextMenu, WrContextMenuPanel, WrContextMenuItem],
+  template: `
+    <div [wrContextMenu]="menu">On</div>
+    <div [wrContextMenu]="menu" wrContextMenuDisabled>Off</div>
+    <wr-context-menu #menu><wr-context-menu-item>Cut</wr-context-menu-item></wr-context-menu>
+  `,
+})
+class DisabledHost {}
+
+describe('WrContextMenuHarness — a disabled target', () => {
+  it('reports it, and a right click opens nothing', async () => {
+    TestBed.resetTestingModule();
+    const fixture = TestBed.createComponent(DisabledHost);
+    fixture.detectChanges();
+    const [on, off] = await TestbedHarnessEnvironment.loader(fixture).getAllHarnesses(WrContextMenuHarness);
+
+    expect(await on.isDisabled()).toBe(false);
+    expect(await off.isDisabled()).toBe(true);
+
+    await off.rightClick();
+    expect(await off.isOpen()).toBe(false);
+    fixture.destroy();
+  });
+});

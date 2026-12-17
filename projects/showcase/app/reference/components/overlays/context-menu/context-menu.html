@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Context Menu"
-  updated="16.5.0"
+  updated="17.5.0"
   description="A right-click menu for any element."
   [keywords]="['context menu', 'right click', 'menu', 'submenu', 'wr-context-menu']"
   [labels]="['Overlay']"
@@ -95,6 +95,33 @@
           Delete
           <wr-kbd size="sm" class="ngwr-cm-kbd">⌫</wr-kbd>
         </wr-context-menu-item>
+      </wr-context-menu>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Turning it off"
+    description="While `wrContextMenuDisabled` is on, a right-click, a long press and the Menu key go to the browser: its own menu shows and nothing opens. Use it for a row the user may not act on."
+  >
+    <ngwr-doc-snippet [code]="snippets.disabled">
+      <div class="ngwr-demo-pair">
+        <div>
+          <p class="ngwr-demo-pair__caption">On</p>
+          <div [wrContextMenu]="offMenu" class="ngwr-cm-demo" tabindex="0">Right-click here</div>
+        </div>
+        <div>
+          <p class="ngwr-demo-pair__caption">
+            <code>wrContextMenuDisabled</code>
+          </p>
+          <div [wrContextMenu]="offMenu" wrContextMenuDisabled class="ngwr-cm-demo" tabindex="0">
+            The browser's menu
+          </div>
+        </div>
+      </div>
+
+      <wr-context-menu #offMenu>
+        <wr-context-menu-item icon="copy" (click)="pick('copy')">Copy</wr-context-menu-item>
+        <wr-context-menu-item icon="trash" (click)="pick('delete')">Delete</wr-context-menu-item>
       </wr-context-menu>
     </ngwr-doc-snippet>
   </ngwr-doc-section>

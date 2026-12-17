@@ -268,6 +268,10 @@ because it is guidance rather than a plan.
   sent to a name with no outlet in the page is kept, capped the same way, and
   its countdown starts when the outlet mounts; `dismissAll()` with no name is
   the global stack only, because the global "Close all" button calls it.
+- Toast countdowns hold while the tab is hidden (`document.visibilityState`),
+  the same hold as the pointer and focus and with no switch, like them: a toast
+  nobody can see does not count down. `WrToastHost` feeds it, so an outlet's
+  arrivals past the cap wait in the queue meanwhile, as under the pointer.
 - A `show()` with a `key` already in its stack REPLACES that toast's options
   through `update()`, where `update()` itself merges: an option the repeat
   leaves out goes back to its default, so a title or `duration: 0` from the

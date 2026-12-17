@@ -118,11 +118,9 @@ export class WrFormFieldHarness extends ContentContainerComponentHarness {
    *
    * Read from the host's `wr-form-field--required` modifier, not from the `*`:
    * that marker is `aria-hidden="true"` decoration, and it is only rendered when
-   * there is a label to hang it on — the modifier is set either way. Note what
-   * this does NOT mean: the field forwards nothing to the projected control, so
-   * `required` here is the field's own visual state. What announces the constraint
-   * is the forms layer — a `required` rule writes the native `required` attribute
-   * onto the control — and the two are set independently, so a field can carry the
+   * there is a label to hang it on — the modifier is set either way. It is `true`
+   * for a field whose bound control carries a `required` rule too, unless the
+   * field's own `required` input says otherwise, and a field can still carry the
    * `*` with no validator behind it.
    */
   async isRequired(): Promise<boolean> {

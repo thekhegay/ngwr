@@ -46,4 +46,12 @@ export interface WrTourOptions {
    * @default 'dialog'
    */
   readonly autoFocus?: WrOverlayAutoFocus;
+  /**
+   * When `true`, the tour ends as soon as the URL changes. `'path'` ends it only
+   * when the path changes, so a step that writes the query string or the fragment
+   * keeps the tour running. `false` leaves the tour over whatever page the app
+   * navigates to.
+   * @default true
+   */
+  readonly closeOnNavigation?: boolean | 'path';
 }

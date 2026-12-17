@@ -104,9 +104,17 @@ const EXPECTED_TYPE: Partial<Record<WrFieldSpec['kind'], string>> = {
   array: 'array',
 };
 
-/** `typeof`, with the one distinction it does not make and three kinds depend on. */
+/** `typeof`, with the two distinctions it does not make and the kinds depend on. */
 function typeOf(value: unknown): string {
-  return Array.isArray(value) ? 'array' : typeof value;
+  if (Array.isArray(value)) return 'array';
+  return value instanceof Date ? 'date' : typeof value;
+}
+
+/** What the field's control writes: a `date` field follows its `valueFormat`, which only a day mode honours. */
+function expectedType(spec: WrFieldSpec): string | undefined {
+  if (spec.kind !== 'date') return EXPECTED_TYPE[spec.kind];
+  const instant = spec.mode === 'time' || spec.mode === 'datetime';
+  return spec.valueFormat === 'day' && !instant ? 'string' : 'date';
 }
 
 /** The track list of a grid of `columns` equal columns. */
@@ -177,7 +185,7 @@ function warnOnUndrawnGroup(key: string, group: unknown): void {
  * and is left alone.
  */
 function warnOnKindMismatch(f: WrRenderedField): void {
-  const expected = EXPECTED_TYPE[f.spec.kind];
+  const expected = expectedType(f.spec);
   const value = f.field().value();
   if (!expected || value === null || value === undefined || value === '') return;
   if (typeOf(value) === expected) return;

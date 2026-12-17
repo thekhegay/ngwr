@@ -104,6 +104,8 @@ export class EditUserComponent {
 }`,
     closeButton: `dialog.open(EditUserComponent, { closable: false });
 dialog.open(EditUserComponent, { closeLabel: 'Discard changes' });`,
+    ariaLabel: `// PhotoViewer renders an image and no [wrDialogTitle].
+dialog.open(PhotoViewer, { ariaLabel: 'Photo viewer' });`,
     lifetime: `@Component({...})
 export class MyComponent {
   private readonly dialog = inject(WrDialog);
@@ -544,8 +546,9 @@ export const routes: Routes = [
     { name: 'closeOnEscape', description: 'Close on Escape.', type: 'boolean', default: 'true', sub: true },
     {
       name: 'closeOnNavigation',
-      description: 'Close when the URL changes.',
-      type: 'boolean',
+      description:
+        "Close when the URL changes. `'path'` closes only when the path changes, not the query string or the fragment.",
+      type: "boolean | 'path'",
       default: 'true',
       sub: true,
     },
@@ -559,6 +562,14 @@ export const routes: Routes = [
     {
       name: 'closeLabel',
       description: 'Accessible name for the dismiss button. Falls back to the dialog.close catalog key.',
+      type: 'string',
+      default: '—',
+      sub: true,
+    },
+    {
+      name: 'ariaLabel',
+      description:
+        'Accessible name for a dialog with no `[wrDialogTitle]`, set as `aria-label` on the panel. A title wins.',
       type: 'string',
       default: '—',
       sub: true,

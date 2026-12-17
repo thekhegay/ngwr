@@ -21,7 +21,7 @@ import {
   wrFocusOverlay,
   wrFollowDirection,
 } from 'ngwr/overlay';
-import { wrIsComposing, wrSetAttribute, wrToClassList } from 'ngwr/utils';
+import { wrIsComposing, wrSetAttribute, wrToClassList, wrWatchNavigation } from 'ngwr/utils';
 
 import { drawerHasFocus, focusIsLost } from './drawer-focus';
 import { WrDrawerRef } from './drawer-ref';
@@ -177,8 +177,9 @@ export class WrDrawerManager {
         }
       });
     }
-    if (options.closeOnNavigation !== false) {
-      this.watchNavigation(overlayRef, drawerRef);
+    const onNavigation = options.closeOnNavigation ?? true;
+    if (onNavigation !== false) {
+      this.watchNavigation(overlayRef, drawerRef, onNavigation);
     }
 
     if (this.isBrowser) {
@@ -205,6 +206,7 @@ export class WrDrawerManager {
         () => {
           const titleEl = host.querySelector<HTMLElement>('[wrDrawerTitle], [wr-drawer-title]');
           wrSetAttribute(host, 'aria-labelledby', titleEl?.id);
+          wrSetAttribute(host, 'aria-label', titleEl ? null : options.ariaLabel);
         },
         { injector: this.parentInjector }
       );
@@ -238,8 +240,8 @@ export class WrDrawerManager {
    * than disposing the overlay behind the ref's back, which would never emit
    * `closed`, never destroy the focus trap, and leave `awaitClose()` pending.
    */
-  private watchNavigation<C, R>(overlayRef: OverlayRef, drawerRef: WrDrawerRef<C, R>): void {
-    const stopWatching = this.location.onUrlChange(() => drawerRef.close());
+  private watchNavigation<C, R>(overlayRef: OverlayRef, drawerRef: WrDrawerRef<C, R>, mode: true | 'path'): void {
+    const stopWatching = wrWatchNavigation(this.location, mode, () => drawerRef.close());
     // Unhooked a microtask late, because `Location` notifies its listeners with
     // a `forEach` and unregistering splices the array it is iterating: removing
     // ours synchronously from inside the notification would shift the next entry

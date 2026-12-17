@@ -846,6 +846,14 @@ it('walks focus without moving the selection', async () => {
   await trail.clickItem('Docs');
 });`,
 
+    anchor: `it('marks the section it was sent to', async () => {
+  const toc = await loader.getHarness(WrAnchorHarness);
+  expect(await toc.getLinkLabels()).toEqual(['Introduction', 'Usage']);
+
+  await toc.clickLink('Usage');
+  expect(await toc.getActiveLabel()).toBe('Usage');
+});`,
+
     schemaForm: `it('asks for a work address', async () => {
   const form = await loader.getHarness(WrSchemaFormHarness);
 
@@ -933,6 +941,30 @@ export class MyWidgetHarness extends ComponentHarness {
       type: 'Promise<void>',
     },
     { name: 'focus() / isFocused()', description: 'Focus.', type: 'Promise<void> | Promise<boolean>' },
+  ];
+
+  protected readonly checkboxGroupApi: readonly DocApiRow[] = [
+    {
+      name: 'getCheckboxes(filters?) / getCheckboxLabels()',
+      description: "The group's own boxes. Filters: `label`, `checkboxValue`, `checked`, `disabled`.",
+      type: 'Promise<…>',
+    },
+    { name: 'getCheckedLabels()', description: 'Labels of the ticked boxes, in DOM order.', type: 'Promise<string[]>' },
+    {
+      name: 'getCheckedValues()',
+      description: 'The `checkboxValue` of each ticked box, in DOM order. `null` for one that is not a primitive.',
+      type: 'Promise<(string | null)[]>',
+    },
+    {
+      name: 'check(filters) / uncheck(filters)',
+      description: 'The first match. Throws when nothing matches or the box does not move.',
+      type: 'Promise<void>',
+    },
+    {
+      name: 'isDisabled() / isInvalid()',
+      description: '`isDisabled()` is true when every box is disabled. `isInvalid()` reads `aria-invalid`.',
+      type: 'Promise<boolean>',
+    },
   ];
 
   protected readonly switchApi: readonly DocApiRow[] = [
@@ -2190,6 +2222,7 @@ export class MyWidgetHarness extends ComponentHarness {
       type: 'Promise<void>',
     },
     { name: 'isOpen()', description: "From the target's `aria-controls`.", type: 'Promise<boolean>' },
+    { name: 'isDisabled()', description: 'Whether `wrContextMenuDisabled` is on.', type: 'Promise<boolean>' },
     {
       name: 'getFocusedItemText()',
       description: 'Where the roving focus is, or `null`.',
@@ -3122,6 +3155,24 @@ export class MyWidgetHarness extends ComponentHarness {
       name: 'getLabel() / isDisabled() / focus() / isFocused()',
       description: '`open()` and `close()` throw on a disabled toggle.',
       type: 'Promise<…>',
+    },
+  ];
+
+  protected readonly anchorApi: readonly DocApiRow[] = [
+    {
+      name: 'getLinkLabels() / getActiveLabel()',
+      description: 'Every link, nested ones included, and the one marked `aria-current`. Filter: `label`.',
+      type: 'Promise<string[]> | Promise<string | null>',
+    },
+    {
+      name: 'clickLink(label)',
+      description: 'Scrolls to the section and makes the link active. Throws when no link matches.',
+      type: 'Promise<void>',
+    },
+    {
+      name: 'getTargetId(label) / getLabel()',
+      description: 'The section id a link points at, and the `aria-label` of the navigation.',
+      type: 'Promise<string> | Promise<string | null>',
     },
   ];
 

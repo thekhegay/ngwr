@@ -47,6 +47,7 @@ import {
   wrToClassList,
   wrCheckStyles,
   wrRestoreFocus,
+  wrWatchNavigation,
   type WrClassInput,
 } from 'ngwr/utils';
 
@@ -810,11 +811,7 @@ export class WrPopover implements AfterViewInit {
   private watchNavigation(): void {
     const location = this.location;
     if (!location) return;
-    const pathOf = (url: string): string => url.split(/[?#]/, 1)[0];
-    const from = pathOf(location.path());
-    this.stopWatchingNavigation = location.onUrlChange(() => {
-      if (pathOf(location.path()) !== from) this.openState.set(false);
-    });
+    this.stopWatchingNavigation = wrWatchNavigation(location, 'path', () => this.openState.set(false));
   }
 
   /**

@@ -172,6 +172,23 @@ describe('WrDialog', () => {
     expect(panel()!.getAttribute('aria-labelledby')).toBe('my-title');
   });
 
+  it('names a dialog with no title by ariaLabel, and lets a title win', async () => {
+    const ref = fixture.componentInstance.dialog.open<LateTitle>(LateTitle, { ariaLabel: 'Photo viewer' });
+    await settle();
+
+    expect(panel()!.getAttribute('aria-label')).toBe('Photo viewer');
+    expect(panel()!.hasAttribute('aria-labelledby')).toBe(false);
+
+    ref.componentRef!.instance.showTitle.set(true);
+    await settle();
+    expect(panel()!.hasAttribute('aria-label')).toBe(false);
+    expect(panel()!.getAttribute('aria-labelledby')).toBeTruthy();
+
+    ref.componentRef!.instance.showTitle.set(false);
+    await settle();
+    expect(panel()!.getAttribute('aria-label')).toBe('Photo viewer');
+  });
+
   it('names the dialog from whichever title is in the panel right now', async () => {
     // The title belongs to the caller's component, so it can arrive late (an
     // async load behind an `@if`) or go away again while the dialog stays open.
@@ -613,6 +630,24 @@ describe('WrDialog', () => {
       await settle();
 
       expect(panel()).not.toBeNull();
+    });
+
+    it("under 'path' stays for a query or fragment change and closes when the path changes", async () => {
+      const location = TestBed.inject(Location);
+      location.go('/list');
+      await open({ closeOnNavigation: 'path' });
+
+      location.go('/list', 'page=2');
+      await settle();
+      expect(panel()).not.toBeNull();
+
+      location.go('/list#top');
+      await settle();
+      expect(panel()).not.toBeNull();
+
+      location.go('/elsewhere');
+      await settle();
+      expect(panel()).toBeNull();
     });
   });
 

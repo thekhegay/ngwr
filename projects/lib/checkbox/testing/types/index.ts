@@ -1,1 +1,1 @@
-export type { WrCheckboxHarnessFilters } from './wr-checkbox-harness-filters';
+export type { WrCheckboxGroupHarnessFilters, WrCheckboxHarnessFilters } from './wr-checkbox-harness-filters';

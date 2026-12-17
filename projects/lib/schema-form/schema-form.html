@@ -124,7 +124,13 @@
               <wr-segmented [formField]="f.field" [options]="f.spec.options ?? []" />
             }
             @case ('date') {
-              <wr-date-picker [formField]="f.field" [placeholder]="f.spec.placeholder ?? ''" [ariaLabel]="f.label" />
+              <wr-date-picker
+                [formField]="f.field"
+                [mode]="f.spec.mode ?? 'date'"
+                [valueFormat]="f.spec.valueFormat ?? 'date'"
+                [placeholder]="f.spec.placeholder ?? ''"
+                [ariaLabel]="f.label"
+              />
             }
             @case ('daterange') {
               <!-- The picker names its two inputs "Range start" and "Range end";
@@ -152,6 +158,7 @@
                 wrInput
                 [formField]="f.field"
                 [type]="f.spec.type ?? 'text'"
+                [attr.autocomplete]="f.spec.autocomplete ?? null"
                 [placeholder]="f.spec.placeholder ?? ''"
               />
             }

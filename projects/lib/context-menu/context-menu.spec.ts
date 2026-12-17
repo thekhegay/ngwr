@@ -18,7 +18,7 @@ import { WrContextMenuPanel } from './context-menu-panel';
          example and every showcase demo ship: jsdom refuses focus() on one,
          exactly as a browser does, so the close has to make it focusable itself.
          The button is the control a Shift+F10 open comes from. -->
-    <div class="target" [wrContextMenu]="menu">
+    <div class="target" [wrContextMenu]="menu" [wrContextMenuDisabled]="off()">
       Right-click me
       <button class="child" type="button">Open</button>
     </div>
@@ -38,6 +38,7 @@ import { WrContextMenuPanel } from './context-menu-panel';
 class Host {
   readonly picked = signal<string | null>(null);
   readonly copyDisabled = signal(false);
+  readonly off = signal(false);
 }
 
 /** The opt-in: the first item takes focus as the menu opens. */
@@ -220,6 +221,61 @@ describe('WrContextMenu', () => {
     fixture.detectChanges();
 
     expect(event.defaultPrevented).toBe(true);
+  });
+
+  describe('wrContextMenuDisabled', () => {
+    it('leaves the right click to the browser and opens nothing', () => {
+      fixture.componentInstance.off.set(true);
+      fixture.detectChanges();
+
+      const event = new MouseEvent('contextmenu', { bubbles: true, cancelable: true });
+      target().dispatchEvent(event);
+      fixture.detectChanges();
+
+      expect(event.defaultPrevented).toBe(false);
+      expect(menus()).toHaveLength(0);
+      expect(target().classList.contains('wr-context-menu-host--disabled')).toBe(true);
+    });
+
+    it('does not open on a long press, which opens it otherwise', () => {
+      vi.useFakeTimers();
+      try {
+        const hold = (): void => {
+          const down = new Event('pointerdown', { bubbles: true });
+          Object.assign(down, { pointerType: 'touch', isPrimary: true, clientX: 0, clientY: 0, pageX: 0, pageY: 0 });
+          target().dispatchEvent(down);
+          vi.advanceTimersByTime(2000);
+          fixture.detectChanges();
+        };
+
+        fixture.componentInstance.off.set(true);
+        fixture.detectChanges();
+        hold();
+        expect(menus()).toHaveLength(0);
+
+        fixture.componentInstance.off.set(false);
+        fixture.detectChanges();
+        hold();
+        expect(menus()).toHaveLength(1);
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
+    it('closes an open menu, and opens again once it is back on', () => {
+      rightClick();
+      expect(target().getAttribute('aria-controls')).not.toBeNull();
+
+      fixture.componentInstance.off.set(true);
+      fixture.detectChanges();
+      expect(target().getAttribute('aria-controls')).toBeNull();
+
+      fixture.componentInstance.off.set(false);
+      fixture.detectChanges();
+      expect(target().classList.contains('wr-context-menu-host--disabled')).toBe(false);
+      rightClick();
+      expect(target().getAttribute('aria-controls')).not.toBeNull();
+    });
   });
 
   it('builds a menu that owns menuitems', () => {
