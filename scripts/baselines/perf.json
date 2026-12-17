@@ -2366,6 +2366,55 @@
       "nodes": 14
     }
   },
+  "other/pull-to-refresh": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 37
+    },
+    "start": {
+      "layouts": 0,
+      "styles": 0,
+      "nodes": 37
+    },
+    "pull": {
+      "layouts": 1,
+      "styles": 3,
+      "nodes": 41
+    },
+    "release": {
+      "layouts": 2,
+      "styles": 7,
+      "nodes": 37
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 14
+    }
+  },
+  "other/qr": {
+    "mount": {
+      "layouts": 1,
+      "styles": 3,
+      "nodes": 19
+    },
+    "change": {
+      "layouts": 0,
+      "styles": 1,
+      "nodes": 19
+    },
+    "changeLevel": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 19
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 14
+    }
+  },
   "other/resizable": {
     "mount": {
       "layouts": 1,
@@ -2471,6 +2520,38 @@
     "unmount": {
       "layouts": 1,
       "styles": 1,
+      "nodes": 14
+    }
+  },
+  "other/storage": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 17
+    },
+    "write": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 17
+    },
+    "writeAgain": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 17
+    },
+    "otherTab": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 17
+    },
+    "removedElsewhere": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 17
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
       "nodes": 14
     }
   },
@@ -2997,6 +3078,28 @@
       "nodes": 16
     }
   },
+  "overlays/select-search-virtual": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 23
+    },
+    "type": {
+      "layouts": 4,
+      "styles": 9,
+      "nodes": 43
+    },
+    "pick": {
+      "layouts": 2,
+      "styles": 2,
+      "nodes": 23
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 16
+    }
+  },
   "overlays/select-single": {
     "mount": {
       "layouts": 1,
@@ -3167,6 +3270,43 @@
       "layouts": 1,
       "styles": 5,
       "nodes": 20
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 17
+    }
+  },
+  "overlays/window-taskbar": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 21
+    },
+    "open": {
+      "layouts": 3,
+      "styles": 7,
+      "nodes": 51
+    },
+    "minimise": {
+      "layouts": 1,
+      "styles": 4,
+      "nodes": 50
+    },
+    "restore": {
+      "layouts": 2,
+      "styles": 5,
+      "nodes": 51
+    },
+    "resize": {
+      "layouts": 0,
+      "styles": 0,
+      "nodes": 51
+    },
+    "close": {
+      "layouts": 1,
+      "styles": 6,
+      "nodes": 21
     },
     "unmount": {
       "layouts": 1,
