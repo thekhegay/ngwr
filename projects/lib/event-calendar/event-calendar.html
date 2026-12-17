@@ -164,7 +164,7 @@
         [style.--wr-event-calendar-lanes]="allDayLanes()"
       >
         <div role="rowheader" class="wr-event-calendar__gutter">{{ resolvedAllDayLabel() }}</div>
-        @for (cell of allDayCells(); track cell.key; let c = $index) {
+        @for (cell of allDayCells(); track $index; let c = $index) {
           <div
             role="gridcell"
             class="wr-event-calendar__cell wr-event-calendar__cell--allday"
@@ -188,7 +188,7 @@
     @for (row of rows(); track row.key) {
       <div role="row" class="wr-event-calendar__row" [class.wr-event-calendar__row--major]="row.major">
         <div role="rowheader" class="wr-event-calendar__gutter">{{ row.label }}</div>
-        @for (cell of row.cells; track cell.key; let c = $index) {
+        @for (cell of row.cells; track $index; let c = $index) {
           <div
             role="gridcell"
             class="wr-event-calendar__cell wr-event-calendar__cell--slot"
