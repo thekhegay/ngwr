@@ -15,10 +15,13 @@ import { WrHotkeyBinding } from 'ngwr/hotkey';
 import { WrImageCropper } from 'ngwr/image-cropper';
 import { WrLoadingBar, WrLoadingBarComponent } from 'ngwr/loading-bar';
 import { WrProgress, type WrProgressMark } from 'ngwr/progress';
+import { WrPullToRefresh } from 'ngwr/pull-to-refresh';
+import { WrQr } from 'ngwr/qr';
 import { WrResizable } from 'ngwr/resizable';
 import { WrScrollFollow } from 'ngwr/scroll';
 import { WrSpeedDial, type WrSpeedDialAction } from 'ngwr/speed-dial';
 import { WrStatisticCountdown } from 'ngwr/statistic';
+import { WrStorage } from 'ngwr/storage';
 import { WrToolbar } from 'ngwr/toolbar';
 
 import { click, drag, press, q, scroll, type } from '../dom';
@@ -382,6 +385,55 @@ class Hotkey {
   readonly scoped = signal(0);
 }
 
+@Component({
+  selector: 'bench-pull-to-refresh',
+  imports: [WrPullToRefresh],
+  template: `
+    <wr-pull-to-refresh style="height: 12rem" [refreshing]="refreshing()" (refresh)="reload()">
+      @for (row of rows; track row) {
+        <div style="padding: 0.5rem 1rem">Notification {{ row }}</div>
+      }
+    </wr-pull-to-refresh>
+  `,
+})
+class PullToRefresh {
+  protected readonly rows = Array.from({ length: 20 }, (_, index) => index + 1);
+  protected readonly refreshing = signal(false);
+
+  protected reload(): void {
+    this.refreshing.set(true);
+    window.setTimeout(() => this.refreshing.set(false), 300);
+  }
+}
+
+const STORAGE_KEY = 'bench-storage-visits';
+
+@Component({
+  selector: 'bench-storage',
+  imports: [WrButton],
+  template: ` <button wr-btn type="button" (click)="visits.set(visits() + 1)">Visits: {{ visits() }}</button> `,
+})
+class Storage {
+  protected readonly visits = inject(WrStorage).signal(STORAGE_KEY, 0);
+}
+
+@Component({
+  selector: 'bench-qr',
+  imports: [WrQr],
+  template: `<wr-qr [value]="value()" [level]="level()" [size]="180" />`,
+})
+class Qr {
+  readonly value = signal('https://ngwr.dev/docs/installation');
+  readonly level = signal<'L' | 'M' | 'Q' | 'H'>('M');
+}
+
+/** A touch event with the fields the component reads: the browser builds no `Touch` without a target. */
+function touch(target: Element, type: string, y: number): void {
+  const event = new Event(type, { bubbles: true, cancelable: true });
+  Object.assign(event, { touches: type === 'touchend' ? [] : [{ clientY: y }] });
+  target.dispatchEvent(event);
+}
+
 export const OTHER_FIXTURES: readonly BenchFixture[] = [
   fixture('other/affix', Affix, {
     scroll: (_, host) => scroll(q(host, '.bench-box'), 400),
@@ -506,5 +558,31 @@ export const OTHER_FIXTURES: readonly BenchFixture[] = [
   fixture('other/hotkey', Hotkey, {
     global: () => press('g', document.body),
     scoped: (_, host) => press('s', q(host, '[tabindex]')),
+  }),
+  fixture('other/pull-to-refresh', PullToRefresh, {
+    start: (_, host) => touch(q(host, 'wr-pull-to-refresh'), 'touchstart', 0),
+    pull: (_, host) => {
+      const box = q(host, 'wr-pull-to-refresh');
+      for (const y of [40, 90, 140, 200]) touch(box, 'touchmove', y);
+    },
+    release: (_, host) => touch(q(host, 'wr-pull-to-refresh'), 'touchend', 200),
+  }),
+  fixture('other/storage', Storage, {
+    write: (_, host) => click(q(host, 'button')),
+    writeAgain: (_, host) => click(q(host, 'button')),
+    otherTab: () => {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ v: 41 }));
+      window.dispatchEvent(new StorageEvent('storage', { key: STORAGE_KEY, storageArea: localStorage }));
+    },
+    removedElsewhere: () => {
+      localStorage.removeItem(STORAGE_KEY);
+      window.dispatchEvent(
+        new StorageEvent('storage', { key: STORAGE_KEY, newValue: null, storageArea: localStorage })
+      );
+    },
+  }),
+  fixture('other/qr', Qr, {
+    change: instance => instance.value.set('https://ngwr.dev/reference/components/qr'),
+    changeLevel: instance => instance.level.set('H'),
   }),
 ];

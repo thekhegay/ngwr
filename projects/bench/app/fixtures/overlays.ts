@@ -17,7 +17,7 @@ import { WrPopover, WrTooltip } from 'ngwr/popover';
 import { WrSelect } from 'ngwr/select';
 import { WrToast } from 'ngwr/toast';
 import { WrTour } from 'ngwr/tour';
-import { WrWindowManager } from 'ngwr/window';
+import { WrWindowManager, WrWindowTaskbar } from 'ngwr/window';
 
 import { options, people } from '../data';
 import { clear, click, hover, inOverlay, press, q, rightClick, type, unhover } from '../dom';
@@ -156,6 +156,26 @@ class SelectSingle {
   />`,
 })
 class SelectSearch {
+  protected readonly options = OPTIONS;
+  protected readonly label = optionLabel;
+  protected readonly id = optionValue;
+  protected readonly value = signal<number | readonly number[] | null>(null);
+}
+
+@Component({
+  selector: 'bench-select-search-virtual',
+  imports: [WrSelect],
+  template: `<wr-select
+    mode="search"
+    virtualScroll
+    placeholder="Find a person"
+    [options]="options"
+    [displayWith]="label"
+    [valueWith]="id"
+    [(value)]="value"
+  />`,
+})
+class SelectSearchVirtual {
   protected readonly options = OPTIONS;
   protected readonly label = optionLabel;
   protected readonly id = optionValue;
@@ -376,6 +396,29 @@ class FloatingWindow {
 }
 
 @Component({
+  selector: 'bench-window-taskbar',
+  imports: [WrButton, WrWindowTaskbar],
+  template: `
+    <button wr-btn type="button" (click)="open()">Open notes</button>
+    <wr-window-taskbar />
+  `,
+})
+class WindowTaskbar {
+  private readonly windows = inject(WrWindowManager);
+
+  protected open(): void {
+    this.windows.open(WindowBody, {
+      title: 'Notes',
+      x: 80,
+      y: 60,
+      width: 480,
+      height: 320,
+      showMinimize: true,
+    });
+  }
+}
+
+@Component({
   selector: 'bench-toast',
   imports: [WrButton],
   template: `<button wr-btn type="button" (click)="show()">Show toasts</button>`,
@@ -499,6 +542,10 @@ export const OVERLAY_FIXTURES: readonly BenchFixture[] = [
     type: (_, host) => type(q<HTMLInputElement>(host, '.wr-select__search-input'), 'mira'),
     pick: () => click(inOverlay('[role="option"]')),
   }),
+  fixture('overlays/select-search-virtual', SelectSearchVirtual, {
+    type: (_, host) => type(q<HTMLInputElement>(host, '.wr-select__search-input'), 'mira'),
+    pick: () => click(inOverlay('[role="option"]')),
+  }),
   fixture('overlays/select-multi', SelectMulti, {
     open: (_, host) => click(q(host, '.wr-select__trigger')),
     pickFirst: () => click(optionAt(0)),
@@ -566,6 +613,13 @@ export const OVERLAY_FIXTURES: readonly BenchFixture[] = [
   }),
   fixture('overlays/window', FloatingWindow, {
     open: (_, host) => click(q(host, 'button')),
+    close: () => click(q(document, '.wr-window__chrome-action--close')),
+  }),
+  fixture('overlays/window-taskbar', WindowTaskbar, {
+    open: (_, host) => click(q(host, 'button')),
+    minimise: () => click(q(document, '.wr-window__chrome-action--minimize')),
+    restore: () => click(q(document, '.wr-window-taskbar__tab-restore')),
+    resize: () => window.dispatchEvent(new Event('resize')),
     close: () => click(q(document, '.wr-window__chrome-action--close')),
   }),
   fixture('overlays/toast', Toast, {
