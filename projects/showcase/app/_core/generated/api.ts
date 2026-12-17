@@ -500,6 +500,7 @@ export const API = {
   WrContextMenu: [
     { name: "wrContextMenu", description: "Menu to open. Pass a `<wr-context-menu>` template reference.", type: "WrContextMenuPanel", required: true },
     { name: "wrContextMenuAutoFocus", description: "Focus the first item when the menu opens. Off, focus stays on the element that had it, and while the menu is open ArrowDown / ArrowUp anywhere on the page walk into it at its first / last item; a letter jumps to the item it starts. Closing hands focus back only when it was inside. Prefixed because the directive sits on your own element, where an `autoFocus` attribute would also be the native `autofocus`.", type: "boolean", default: "false" },
+    { name: "wrContextMenuDisabled", description: "Turns the menu off: a right click, the menu key and a long press are left to the browser, so its own menu shows, and an open menu closes. The host carries `wr-context-menu-host--disabled` meanwhile.", type: "boolean", default: "false" },
   ],
   // <wr-context-menu-item>
   WrContextMenuItem: [

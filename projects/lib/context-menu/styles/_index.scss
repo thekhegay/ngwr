@@ -189,9 +189,10 @@
 
 // Touch long-press opens the menu; suppress the native iOS callout + text
 // selection on coarse pointers so the hold isn't fought by the magnifier /
-// selection UI. Desktop selection inside the host stays intact.
+// selection UI. Desktop selection inside the host stays intact. A disabled host
+// hands the long press back to the browser, callout and selection with it.
 @media (pointer: coarse) {
-  .wr-context-menu-host {
+  .wr-context-menu-host:where(:not(.wr-context-menu-host--disabled)) {
     -webkit-touch-callout: none;
     user-select: none;
   }

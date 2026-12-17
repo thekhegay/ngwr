@@ -15,7 +15,18 @@ import {
   ScrollStrategyOptions,
 } from '@angular/cdk/overlay';
 import { TemplatePortal } from '@angular/cdk/portal';
-import { DestroyRef, Directive, ElementRef, Injector, ViewContainerRef, inject, input, signal } from '@angular/core';
+import {
+  DestroyRef,
+  Directive,
+  ElementRef,
+  Injector,
+  ViewContainerRef,
+  effect,
+  inject,
+  input,
+  signal,
+  untracked,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import type { Subscription } from 'rxjs';
@@ -102,6 +113,7 @@ function pointerOrigin(pageX: number, pageY: number): FlexibleConnectedPositionS
   exportAs: 'wrContextMenuTrigger',
   host: {
     class: 'wr-context-menu-host',
+    '[class.wr-context-menu-host--disabled]': 'disabled()',
     '[attr.aria-controls]': 'openMenuId()',
     '(contextmenu)': 'onContextMenu($event)',
     '(pointerdown)': 'onPointerDown($event)',
@@ -126,6 +138,15 @@ export class WrContextMenu {
    * @default false
    */
   readonly autoFocus = input(false, { alias: 'wrContextMenuAutoFocus', transform: coerceBooleanProperty });
+
+  /**
+   * Turns the menu off: a right click, the menu key and a long press are left to
+   * the browser, so its own menu shows, and an open menu closes. The host
+   * carries `wr-context-menu-host--disabled` meanwhile.
+   *
+   * @default false
+   */
+  readonly disabled = input(false, { alias: 'wrContextMenuDisabled', transform: coerceBooleanProperty });
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly focusMonitor = inject(FocusMonitor);
@@ -267,10 +288,18 @@ export class WrContextMenu {
       }
       this.closingPanes.clear();
     });
+    effect(() => {
+      if (!this.disabled()) return;
+      untracked(() => {
+        this.cancelPress();
+        this.closeOverlay();
+      });
+    });
   }
 
   /** @internal Right-click handler — opens at the pointer (or re-positions if already open). */
   protected onContextMenu(event: MouseEvent): void {
+    if (this.disabled()) return;
     event.preventDefault();
     // Some touch browsers (Android Chrome) fire a synthetic `contextmenu`
     // right after a long-press has already opened the menu — swallow it so it
@@ -293,7 +322,7 @@ export class WrContextMenu {
    * open is cancelled on movement (> tolerance), on scroll, and on early lift.
    */
   protected onPointerDown(event: PointerEvent): void {
-    if (event.pointerType === 'mouse' || !event.isPrimary || this.pressTimer !== null) return;
+    if (this.disabled() || event.pointerType === 'mouse' || !event.isPrimary || this.pressTimer !== null) return;
     this.pressX = event.clientX;
     this.pressY = event.clientY;
     this.pressPageX = event.pageX;

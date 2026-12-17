@@ -111,6 +111,11 @@ export class WrContextMenuHarness extends ContentContainerComponentHarness {
     return (await (await this.host()).getAttribute('aria-controls')) !== null;
   }
 
+  /** Whether `wrContextMenuDisabled` is on: a right click then shows the browser's menu and opens nothing. */
+  async isDisabled(): Promise<boolean> {
+    return (await this.host()).hasClass('wr-context-menu-host--disabled');
+  }
+
   /** The role the menu announces — `menu`. Throws while no menu is open. */
   async getMenuRole(): Promise<string | null> {
     return (await this.menu()).getAttribute('role');

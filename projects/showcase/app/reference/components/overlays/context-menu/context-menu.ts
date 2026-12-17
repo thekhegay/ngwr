@@ -53,6 +53,13 @@ export default class ContextMenuPageComponent {
   <wr-context-menu-item icon="trash" (click)="remove()">Delete</wr-context-menu-item>
 </wr-context-menu>`,
 
+    disabled: `<tr [wrContextMenu]="menu" [wrContextMenuDisabled]="row.readonly" tabindex="0">…</tr>
+
+<wr-context-menu #menu>
+  <wr-context-menu-item icon="copy" (click)="copy()">Copy</wr-context-menu-item>
+  <wr-context-menu-item icon="trash" (click)="remove()">Delete</wr-context-menu-item>
+</wr-context-menu>`,
+
     divider: `<wr-context-menu #menu>
   <wr-context-menu-item icon="copy" (click)="copy()">Copy</wr-context-menu-item>
   <wr-context-menu-item icon="document" (click)="paste()">Paste</wr-context-menu-item>
@@ -124,6 +131,12 @@ export default class ContextMenuPageComponent {
       type: 'boolean',
       default: 'false',
       description: 'Focus the first item when the menu opens. Off, focus stays where it was and ArrowDown walks in.',
+    },
+    {
+      name: 'wrContextMenuDisabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Leave the right-click to the browser and open nothing. Closes an open menu.',
     },
   ];
 

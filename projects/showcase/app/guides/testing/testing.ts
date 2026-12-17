@@ -2190,6 +2190,7 @@ export class MyWidgetHarness extends ComponentHarness {
       type: 'Promise<void>',
     },
     { name: 'isOpen()', description: "From the target's `aria-controls`.", type: 'Promise<boolean>' },
+    { name: 'isDisabled()', description: 'Whether `wrContextMenuDisabled` is on.', type: 'Promise<boolean>' },
     {
       name: 'getFocusedItemText()',
       description: 'Where the roving focus is, or `null`.',
