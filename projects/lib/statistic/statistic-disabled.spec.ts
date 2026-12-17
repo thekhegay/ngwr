@@ -49,6 +49,24 @@ class OwnAttrsHost {
 
 @Component({
   imports: [WrStatistic],
+  template: `
+    <wr-statistic
+      label="Open"
+      [value]="4"
+      [animate]="false"
+      [attr.aria-disabled]="aria()"
+      [pressed]="false"
+      [disabled]="disabled()"
+    />
+  `,
+})
+class BoundAriaHost {
+  readonly aria = signal('false');
+  readonly disabled = signal(false);
+}
+
+@Component({
+  imports: [WrStatistic],
   template: `<wr-statistic label="Bare" [value]="1" [animate]="false" [pressed]="false" disabled />`,
 })
 class BareHost {}
@@ -219,5 +237,28 @@ describe('WrStatistic, disabled, and the attributes of its consumer', () => {
     fixture.detectChanges();
     await fixture.whenStable();
     expect(el.getAttribute('aria-disabled')).toBe('mixed');
+  });
+
+  it('gives back the aria-disabled the consumer bound while the card was disabled', async () => {
+    const fixture = TestBed.createComponent(BoundAriaHost);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const el = (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('wr-statistic')!;
+
+    fixture.componentInstance.disabled.set(true);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(el.getAttribute('aria-disabled')).toBe('true');
+
+    fixture.componentInstance.aria.set('mixed');
+    fixture.detectChanges();
+    await new Promise<void>(resolve => setTimeout(resolve));
+    expect(el.getAttribute('aria-disabled')).toBe('true');
+
+    fixture.componentInstance.disabled.set(false);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(el.getAttribute('aria-disabled')).toBe('mixed');
+    fixture.destroy();
   });
 });
