@@ -242,6 +242,10 @@
   >
     <ngwr-doc-code [code]="snippets.scope" language="typescript" />
     <p>
+      Since v17.5 the countdowns hold while the tab is in the background, so a toast raised by a request that finished
+      there is still on screen when the user comes back.
+    </p>
+    <p>
       <code>withToast()</code> in a route's <code>providers</code> is ignored: set it at bootstrap, or pass the value
       per call.
     </p>

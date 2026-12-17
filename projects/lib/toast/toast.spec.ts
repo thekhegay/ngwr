@@ -296,6 +296,57 @@ describe('WrToast', () => {
       expect(items()[1].querySelector('.wr-toast__progress')).toBeNull();
     });
 
+    describe('while the tab is hidden', () => {
+      const setVisibility = (state: 'hidden' | 'visible'): void => {
+        Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => state });
+        document.dispatchEvent(new Event('visibilitychange'));
+      };
+
+      afterEach(() => {
+        Reflect.deleteProperty(document, 'visibilityState');
+      });
+
+      it('holds the countdown and the bar, and resumes with what was left', () => {
+        toast.show({ message: 'One', duration: 1000 });
+        tick();
+
+        vi.advanceTimersByTime(500);
+        setVisibility('hidden');
+        tick();
+        expect(host()?.classList.contains('wr-toast-host--page-hidden')).toBe(true);
+
+        vi.advanceTimersByTime(60_000);
+        tick();
+        expect(items()).toHaveLength(1);
+
+        setVisibility('visible');
+        tick();
+        expect(host()?.classList.contains('wr-toast-host--page-hidden')).toBe(false);
+        vi.advanceTimersByTime(499);
+        tick();
+        expect(items()).toHaveLength(1);
+
+        vi.advanceTimersByTime(1);
+        tick();
+        expect(items()).toHaveLength(0);
+      });
+
+      it('keeps a toast raised in the background until the user is back', () => {
+        setVisibility('hidden');
+        toast.show({ message: 'Saved', duration: 1000 });
+        tick();
+
+        vi.advanceTimersByTime(60_000);
+        tick();
+        expect(messages()).toEqual(['Saved']);
+
+        setVisibility('visible');
+        vi.advanceTimersByTime(1000);
+        tick();
+        expect(items()).toHaveLength(0);
+      });
+    });
+
     it('pauses the countdown while the pointer rests on a toast', () => {
       toast.show({ message: 'One', duration: 1000 });
       tick();

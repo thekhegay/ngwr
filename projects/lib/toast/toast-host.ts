@@ -6,6 +6,7 @@
  */
 
 import { FocusMonitor } from '@angular/cdk/a11y';
+import { DOCUMENT } from '@angular/common';
 import {
   Component,
   DestroyRef,
@@ -86,6 +87,7 @@ type ActiveToast = WrToastOptions & {
     '(mouseleave)': 'onMouseLeave()',
     '(focusin)': 'onFocusIn($event)',
     '(focusout)': 'onFocusOut($event)',
+    '(document:visibilitychange)': 'syncPageHidden()',
   },
   imports: [WrToastItem],
 })
@@ -143,6 +145,9 @@ export class WrToastHost {
   /** Focus is somewhere inside the host — keyboard equivalent of hovering, and
    * the only way a keyboard user can reach the "Close all" button. */
   private readonly focusWithin = signal(false);
+  /** The tab is in the background: nobody can read the stack. */
+  private readonly pageHidden = signal(false);
+  private readonly document = inject(DOCUMENT);
 
   private readonly focusMonitor = inject(FocusMonitor);
   private readonly destroyRef = inject(DestroyRef);
@@ -201,6 +206,22 @@ export class WrToastHost {
       if (front) this.frontObserver.observe(front);
       else this.frontHeight.set(null);
     });
+
+    // A host created in a background tab starts held. After the render, when
+    // the owner listens to `holdChange`.
+    afterNextRender(() => this.syncPageHidden());
+  }
+
+  /**
+   * Hold the countdowns while the tab is hidden, so a toast raised by a
+   * background request is still there when the user comes back. Always on, like
+   * the pointer and focus holds: a toast nobody can see does not count down.
+   *
+   * @internal
+   */
+  protected syncPageHidden(): void {
+    this.pageHidden.set(this.document.visibilityState === 'hidden');
+    this.syncHold();
   }
 
   /** @internal */
@@ -333,7 +354,7 @@ export class WrToastHost {
    * `:hover` / `:focus-within` in the stylesheet) agree.
    */
   private syncHold(): void {
-    const held = this.hovered() || this.focusWithin();
+    const held = this.hovered() || this.focusWithin() || this.pageHidden();
     if (held === this.held) return;
     this.held = held;
     this.holdChange.emit(held);
@@ -367,6 +388,7 @@ export class WrToastHost {
   protected readonly classes = computed(() => {
     const parts = ['wr-toast-host', `wr-toast-host--${this.position()}`, `wr-toast-host--${this.mode()}`];
     if (this.mode() === 'stack' && this.expanded()) parts.push('wr-toast-host--expanded');
+    if (this.pageHidden()) parts.push('wr-toast-host--page-hidden');
     return parts.join(' ');
   });
 
