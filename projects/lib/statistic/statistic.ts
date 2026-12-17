@@ -207,6 +207,8 @@ export class WrStatistic {
     };
     inject(DestroyRef).onDestroy(stopWatching);
     const restoreAria = (): void => {
+      // A consumer write the observer has not delivered yet is still the latest value.
+      if (watcher?.takeRecords().length) ariaBefore = el.getAttribute('aria-disabled');
       stopWatching();
       if (ariaBefore === null) renderer.removeAttribute(el, 'aria-disabled');
       else renderer.setAttribute(el, 'aria-disabled', ariaBefore);

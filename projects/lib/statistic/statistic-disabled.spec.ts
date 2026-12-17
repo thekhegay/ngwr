@@ -261,4 +261,22 @@ describe('WrStatistic, disabled, and the attributes of its consumer', () => {
     expect(el.getAttribute('aria-disabled')).toBe('mixed');
     fixture.destroy();
   });
+
+  it('gives back a consumer value bound in the same pass that re-enables the card', async () => {
+    const fixture = TestBed.createComponent(BoundAriaHost);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const el = (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('wr-statistic')!;
+
+    fixture.componentInstance.disabled.set(true);
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    fixture.componentInstance.aria.set('mixed');
+    fixture.componentInstance.disabled.set(false);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(el.getAttribute('aria-disabled')).toBe('mixed');
+    fixture.destroy();
+  });
 });
