@@ -68,6 +68,14 @@ describe('WrKnob', () => {
     return event;
   };
 
+  it('leaves modifier + arrow to the browser', () => {
+    for (const init of [{ altKey: true }, { ctrlKey: true }, { metaKey: true }]) {
+      const before = value();
+      expect(press('ArrowRight', init).defaultPrevented).toBe(false);
+      expect(value()).toBe(before);
+    }
+  });
+
   /**
    * jsdom has no PointerEvent and no pointer capture, so the drag is driven with
    * a MouseEvent carrying the same `clientX` / `clientY` the handler reads, and
@@ -121,6 +129,19 @@ describe('WrKnob', () => {
     expect(surface().getAttribute('aria-valuemax')).toBe('100');
     expect(surface().getAttribute('aria-valuenow')).toBe('0');
     expect(surface().getAttribute('tabindex')).toBe('0');
+  });
+
+  it('shows the minimum when a form reset writes null', () => {
+    fixture.componentInstance.min.set(10);
+    fixture.componentInstance.volume.set(60);
+    fixture.detectChanges();
+    expect(surface().getAttribute('aria-valuenow')).toBe('60');
+
+    fixture.componentInstance.volume.set(null as unknown as number);
+    fixture.detectChanges();
+
+    expect(surface().getAttribute('aria-valuenow')).toBe('10');
+    expect(fixture.componentInstance.volume()).toBeNull();
   });
 
   it('names itself even when the consumer says nothing', () => {

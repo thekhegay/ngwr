@@ -14,6 +14,13 @@ describe('wrSeparatorKeyMove', () => {
     expect(wrSeparatorKeyMove(key('ArrowRight'), 'block', false)).toBeNull();
   });
 
+  it('leaves modifier + arrow to the browser', () => {
+    for (const init of [{ altKey: true }, { ctrlKey: true }, { metaKey: true }]) {
+      const event = new KeyboardEvent('keydown', { key: 'ArrowRight', ...init });
+      expect(wrSeparatorKeyMove(event, 'inline', false)).toBeNull();
+    }
+  });
+
   it('mirrors the inline arrows under RTL and never the block ones', () => {
     expect(wrSeparatorKeyMove(key('ArrowRight'), 'inline', true)).toBe(-1);
     expect(wrSeparatorKeyMove(key('ArrowLeft'), 'inline', true)).toBe(1);

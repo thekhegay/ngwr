@@ -67,6 +67,23 @@ class Host {
   readonly profile = form(this.model, profileSchema);
 }
 
+const requiredSchema = schema<{ agree: boolean; notify: boolean; news: boolean }>(path => {
+  required(path.agree, { message: 'Accept the terms.' });
+  required(path.notify, { message: 'Pick one.' });
+  metadata(path.agree, WR_FIELD, () => ({ kind: 'checkbox', label: 'I agree' }));
+  metadata(path.notify, WR_FIELD, () => ({ kind: 'switch', label: 'Notify me' }));
+  metadata(path.news, WR_FIELD, () => ({ kind: 'checkbox', label: 'News' }));
+});
+
+@Component({
+  imports: [WrSchemaForm],
+  template: `<wr-schema-form [field]="profile" />`,
+})
+class RequiredHost {
+  readonly model = signal({ agree: false, notify: false, news: false });
+  readonly profile = form(this.model, requiredSchema);
+}
+
 function mount(): { fixture: ReturnType<typeof TestBed.createComponent<Host>>; el: HTMLElement } {
   const fixture = TestBed.createComponent(Host);
   fixture.detectChanges();
@@ -147,6 +164,20 @@ describe('WrSchemaForm', () => {
     expect(el.querySelector('wr-checkbox')?.textContent?.trim()).toBe('I agree to the terms');
     // No spec label, so the key fallback applies inside the control too.
     expect(el.querySelector('wr-switch')?.textContent?.trim()).toBe('Notify');
+  });
+
+  it('marks a required checkbox and switch with the field star, hidden from assistive tech', () => {
+    const fixture = TestBed.createComponent(RequiredHost);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+
+    for (const tag of ['wr-checkbox', 'wr-switch']) {
+      const star = el.querySelector(`${tag} .wr-form-field__required`);
+      expect(star?.textContent?.trim()).toBe('*');
+      expect(star?.getAttribute('aria-hidden')).toBe('true');
+    }
+    // The optional one carries none.
+    expect(el.querySelectorAll('.wr-form-field__required')).toHaveLength(2);
   });
 
   it('lays a field out across the columns it asked for, clamped to the form', () => {

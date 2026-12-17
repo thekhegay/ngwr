@@ -113,6 +113,13 @@ describe('WrColorPicker', () => {
     expect(hexField().value).toBe('#000000');
   });
 
+  it('treats a null written by a classic form reset as empty', () => {
+    fixture.componentInstance.value.set(null as unknown as string);
+    fixture.detectChanges();
+
+    expect(hexField().value).toBe('#000000');
+  });
+
   describe('the format it emits', () => {
     it('writes hex by default', () => {
       drag(hue(), 0);
@@ -547,6 +554,15 @@ describe('WrColorPicker', () => {
       fixture.detectChanges();
       return event.defaultPrevented;
     };
+
+    it('leaves modifier + arrow to the browser', () => {
+      for (const init of [{ altKey: true }, { ctrlKey: true }, { metaKey: true }]) {
+        const before = hue().getAttribute('aria-valuenow');
+        expect(key(hue(), 'ArrowRight', init)).toBe(false);
+        expect(key(sv(), 'ArrowRight', init)).toBe(false);
+        expect(hue().getAttribute('aria-valuenow')).toBe(before);
+      }
+    });
 
     it('publishes the hue bar as a named slider with a value', () => {
       expect(hue().getAttribute('role')).toBe('slider');

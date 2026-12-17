@@ -252,8 +252,14 @@ export class WrTour {
   }
 
   private resolve(step: WrTourStep): HTMLElement | null {
-    if (typeof step.target !== 'string') return step.target.isConnected ? step.target : null;
-    return this.document.querySelector<HTMLElement>(step.target);
+    const target =
+      typeof step.target === 'string' ? this.document.querySelector<HTMLElement>(step.target) : step.target;
+    return target?.isConnected && this.isRendered(target) ? target : null;
+  }
+
+  /** A target under `display: none`, `[hidden]` or a closed region has no box to light up. */
+  private isRendered(target: HTMLElement): boolean {
+    return typeof target.checkVisibility === 'function' ? target.checkVisibility() : true;
   }
 
   private openStep(step: WrTourStep, hadFocus: boolean): void {
@@ -374,7 +380,7 @@ export class WrTour {
     if (!el) return;
     // The target left the page while its step was shown. Its selector may match a
     // new element, so the step is resolved again, and skipped only without one.
-    if (!target.isConnected) {
+    if (!target.isConnected || !this.isRendered(target)) {
       this.goTo(this.cursor(), 1);
       return;
     }

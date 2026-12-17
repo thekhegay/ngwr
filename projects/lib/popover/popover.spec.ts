@@ -1,5 +1,6 @@
 import { FocusMonitor, type FocusOrigin } from '@angular/cdk/a11y';
 import { type Direction, Directionality } from '@angular/cdk/bidi';
+import { Location } from '@angular/common';
 import { Component, signal, viewChild, viewChildren } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
@@ -350,6 +351,25 @@ describe('WrPopover', () => {
       // with focus nowhere near the trigger.
       press('Escape');
 
+      expect(popoverPane()).toBeNull();
+      expect(trigger('click').getAttribute('aria-expanded')).toBe('false');
+    });
+
+    it('closes when the route changes, and stays for a query or fragment change', () => {
+      const location = TestBed.inject(Location);
+      location.go('/list');
+      open();
+
+      location.go('/list', 'page=2');
+      fixture.detectChanges();
+      expect(popoverPane()).not.toBeNull();
+
+      location.go('/list#top');
+      fixture.detectChanges();
+      expect(popoverPane()).not.toBeNull();
+
+      location.go('/elsewhere');
+      fixture.detectChanges();
       expect(popoverPane()).toBeNull();
       expect(trigger('click').getAttribute('aria-expanded')).toBe('false');
     });

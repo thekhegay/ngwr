@@ -10,7 +10,7 @@ import { Directionality } from '@angular/cdk/bidi';
 import { coerceBooleanProperty } from '@angular/cdk/coercion';
 import { type FlexibleConnectedPositionStrategy, type OverlayRef, ScrollStrategyOptions } from '@angular/cdk/overlay';
 import { ComponentPortal, TemplatePortal } from '@angular/cdk/portal';
-import { isPlatformServer } from '@angular/common';
+import { isPlatformServer, Location } from '@angular/common';
 import type { AfterViewInit, ComponentRef, TemplateRef } from '@angular/core';
 import {
   DestroyRef,
@@ -284,6 +284,7 @@ export class WrPopover implements AfterViewInit {
   private readonly scrollStrategies = inject(ScrollStrategyOptions);
   private readonly destroyRef = inject(DestroyRef);
   private readonly injector = inject(Injector);
+  private readonly location = inject(Location, { optional: true });
 
   private readonly openState = signal(false);
 
@@ -317,6 +318,7 @@ export class WrPopover implements AfterViewInit {
    * click popover's open does: `wrPopoverAutoFocus` applies and Tab walks in.
    */
   private openedByKeyboard = false;
+  private stopWatchingNavigation: (() => void) | null = null;
   private showTimer: ReturnType<typeof setTimeout> | null = null;
   private hideTimer: ReturnType<typeof setTimeout> | null = null;
   /** The `aria-label` this directive wrote on a host that had no name. */
@@ -771,6 +773,11 @@ export class WrPopover implements AfterViewInit {
     }
     this.overlayRef.overlayElement.id = this.panelId;
 
+    // A click or keyboard popover is a page-level panel: a link inside it that
+    // changes the route must not leave it over the new page. A query or fragment
+    // change keeps it, since a filter popover writes those itself.
+    if (!tooltip && (this.trigger() === 'click' || this.openedByKeyboard)) this.watchNavigation();
+
     this.outsideClick
       .outsidePointerEvents(this.overlayRef)
       .pipe(takeUntilDestroyed(this.destroyRef))
@@ -800,6 +807,16 @@ export class WrPopover implements AfterViewInit {
     this.opened.emit();
   }
 
+  private watchNavigation(): void {
+    const location = this.location;
+    if (!location) return;
+    const pathOf = (url: string): string => url.split(/[?#]/, 1)[0];
+    const from = pathOf(location.path());
+    this.stopWatchingNavigation = location.onUrlChange(() => {
+      if (pathOf(location.path()) !== from) this.openState.set(false);
+    });
+  }
+
   /**
    * Tear the overlay down, and tell the host — unless the host is going away
    * with it.
@@ -818,6 +835,11 @@ export class WrPopover implements AfterViewInit {
    */
   private closeOverlay(notify = true): void {
     if (!this.overlayRef) return;
+    const stopWatching = this.stopWatchingNavigation;
+    this.stopWatchingNavigation = null;
+    // A microtask late: `Location` notifies with a `forEach`, and unregistering
+    // from inside it would skip the next listener.
+    if (stopWatching) queueMicrotask(stopWatching);
     if (this.isTooltip() || this.trigger() === 'hover') {
       this.overlayRef.overlayElement.removeEventListener('mouseenter', this.onOverlayEnter);
       this.overlayRef.overlayElement.removeEventListener('mouseleave', this.onOverlayLeave);

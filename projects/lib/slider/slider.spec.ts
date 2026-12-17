@@ -112,6 +112,14 @@ describe('WrSlider', () => {
     expect((thumb() as HTMLButtonElement).disabled).toBe(false);
   });
 
+  it('shows the minimum, and leaves the model alone, when a form reset writes null', () => {
+    fixture.componentInstance.amount.set(null as unknown as number);
+    fixture.detectChanges();
+
+    expect(thumb().getAttribute('aria-valuenow')).toBe('0');
+    expect(fixture.componentInstance.amount()).toBeNull();
+  });
+
   it('moves aria-valuenow with the value', () => {
     fixture.componentInstance.amount.set(75);
     fixture.detectChanges();
@@ -338,6 +346,14 @@ describe('WrSlider', () => {
     });
 
     afterEach(() => range.destroy());
+
+    it('puts both thumbs at their bounds when a form reset writes null', () => {
+      range.componentInstance.span.set(null as unknown as [number, number]);
+      range.detectChanges();
+
+      expect(thumbs().map(t => t.getAttribute('aria-valuenow'))).toEqual(['0', '100']);
+      expect(range.componentInstance.span()).toBeNull();
+    });
 
     it('gives each end its own thumb, named and bounded by the other', () => {
       expect(thumbs()).toHaveLength(2);

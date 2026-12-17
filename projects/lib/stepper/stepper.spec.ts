@@ -161,6 +161,22 @@ describe('WrStepper', () => {
     expect(active()).toBe(0);
   });
 
+  it('sends goTo(Infinity) to the last step and the other non-finite values to the first', () => {
+    const stepper = fixture.componentInstance.stepper();
+    stepper.goTo(Number.POSITIVE_INFINITY);
+    fixture.detectChanges();
+    expect(active()).toBe(2);
+
+    stepper.goTo(Number.NaN);
+    fixture.detectChanges();
+    expect(active()).toBe(0);
+
+    stepper.goTo(2);
+    stepper.goTo(Number.NEGATIVE_INFINITY);
+    fixture.detectChanges();
+    expect(active()).toBe(0);
+  });
+
   /**
    * `goTo` was the only clamp, so everything the suite above exercises was
    * already in range. These two reach `active` the way a host does — through the
