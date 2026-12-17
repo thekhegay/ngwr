@@ -72,6 +72,11 @@
       </div>
     </ngwr-doc-snippet>
     <p>Every second save in this demo fails.</p>
+    <p>
+      <code>activeRequest</code> carries only the step asked for, whether a header click, <code>next()</code> or
+      <code>prev()</code> asked. Compare it with the step you hold to tell the direction:
+      <code>next &gt; step()</code> is a move forward, so validate or save there and let a move back through.
+    </p>
   </ngwr-doc-section>
 
   <ngwr-doc-section
