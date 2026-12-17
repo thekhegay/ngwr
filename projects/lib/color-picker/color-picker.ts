@@ -397,7 +397,8 @@ export class WrColorPicker implements FormValueControl<string> {
     // string back into the HSV source of truth. Our own emits are skipped via
     // `lastEmitted` so dragging keeps its continuous (unquantised) values.
     effect(() => {
-      const value = this.value();
+      // A classic form `reset()` writes null into the model.
+      const value = this.value() ?? '';
       // Released on every run, matched or not, so the NEXT write of the same
       // string, which can only come from outside, is honoured.
       const ours = value === this.lastEmitted;

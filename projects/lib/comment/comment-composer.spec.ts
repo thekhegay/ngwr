@@ -126,6 +126,16 @@ describe('WrCommentComposer', () => {
     expect(sendButton().disabled).toBe(false);
   });
 
+  it('treats a null written by a classic form reset as an empty draft', () => {
+    type('hello');
+    fixture.componentInstance.draft.set(null as unknown as string);
+    fixture.detectChanges();
+
+    expect(sendButton().disabled).toBe(true);
+    expect(() => fixture.componentInstance.composer().submit()).not.toThrow();
+    expect(fixture.componentInstance.sent).toEqual([]);
+  });
+
   it('sends the trimmed text on Enter, clears the field first and swallows the keystroke', () => {
     type('  hello there \n');
     const event = press();

@@ -113,6 +113,13 @@ describe('WrColorPicker', () => {
     expect(hexField().value).toBe('#000000');
   });
 
+  it('treats a null written by a classic form reset as empty', () => {
+    fixture.componentInstance.value.set(null as unknown as string);
+    fixture.detectChanges();
+
+    expect(hexField().value).toBe('#000000');
+  });
+
   describe('the format it emits', () => {
     it('writes hex by default', () => {
       drag(hue(), 0);

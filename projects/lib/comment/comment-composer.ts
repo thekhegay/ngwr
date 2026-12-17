@@ -153,9 +153,12 @@ export class WrCommentComposer implements FormValueControl<string> {
 
   protected readonly resolvedSendLabel = useI18nText(this.sendLabel, 'comment.send', 'Send');
 
+  /** The trimmed draft. A classic form `reset()` writes null into the model. */
+  private readonly text = computed(() => (this.value() ?? '').trim());
+
   /** Whether a send would go through right now. */
   protected readonly canSend = computed(
-    () => this.value().trim() !== '' && !this.disabled() && !this.readonly() && !this.sending()
+    () => this.text() !== '' && !this.disabled() && !this.readonly() && !this.sending()
   );
 
   protected readonly classes = computed(() => {
@@ -180,7 +183,7 @@ export class WrCommentComposer implements FormValueControl<string> {
    */
   submit(): void {
     if (!this.canSend()) return;
-    const text = this.value().trim();
+    const text = this.text();
     const hadFocus = this.host.nativeElement.contains(this.host.nativeElement.ownerDocument.activeElement);
     if (this.clearOnSend()) this.value.set('');
     this.send.emit(text);
