@@ -145,6 +145,28 @@ describe('WrTour', () => {
     expect(progress()).toBe('Step 3 of 3');
   });
 
+  it('skips a step whose target is in the page but not rendered', () => {
+    // jsdom has no layout, so `checkVisibility` is stood in for what a browser answers.
+    const hide = (selector: string): void => {
+      document.querySelector<HTMLElement>(selector)!.checkVisibility = () => false;
+    };
+    hide('#two');
+    tour.start([STEPS[0], STEPS[1], { target: '#opener', content: 'Last' }]);
+    sync();
+    expect(actionLabels()).toEqual(['Skip tour', 'Next']);
+
+    tour.next();
+    sync();
+    expect(tour.index()).toBe(2);
+    expect(progress()).toBe('Step 3 of 3');
+
+    // Hidden while its own step is shown: skipped on the next re-measure, and the tour ends past it.
+    hide('#opener');
+    window.dispatchEvent(new Event('resize'));
+    sync();
+    expect(tour.active()).toBe(false);
+  });
+
   it('moves on when the target leaves the page during its step, and ends past the last', () => {
     tour.start(STEPS);
     sync();
