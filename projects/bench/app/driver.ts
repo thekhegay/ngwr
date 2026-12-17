@@ -76,6 +76,7 @@ function animating(): boolean {
 async function settle(app: ApplicationRef): Promise<BenchRest> {
   const deadline = performance.now() + SETTLE_LIMIT;
   let animated = false;
+  let drawn = 0;
   await frame();
   await app.whenStable();
   await frame();
@@ -83,13 +84,15 @@ async function settle(app: ApplicationRef): Promise<BenchRest> {
     const moving = animating();
     animated ||= moving;
     if (!moving && !hasShortTimeout()) break;
-    await new Promise(resolve => native.setTimeout(resolve, 16));
+    if (moving) drawn++;
+    await frame();
   }
   await app.whenStable();
   await frame();
   await frame();
-  const frames = takeFrames();
-  return { animated: animated || frames > ONE_OFF_FRAMES, frames };
+  const requested = takeFrames();
+  // A CSS animation asks the app for no frame, so the frames waited through count too.
+  return { animated: animated || requested > ONE_OFF_FRAMES, frames: Math.max(requested, drawn) };
 }
 
 /**

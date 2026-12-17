@@ -3293,19 +3293,19 @@
       "styles": 4,
       "nodes": 50
     },
-    "restore": {
-      "layouts": 2,
-      "styles": 5,
-      "nodes": 51
-    },
     "resize": {
       "layouts": 0,
       "styles": 0,
+      "nodes": 50
+    },
+    "restore": {
+      "layouts": 2,
+      "styles": 6,
       "nodes": 51
     },
     "close": {
       "layouts": 1,
-      "styles": 6,
+      "styles": 5,
       "nodes": 21
     },
     "unmount": {
