@@ -92,6 +92,9 @@ export default class DrawerPageComponent {
     }
   }
 }`,
+    closeOnPath: `// FiltersComponent writes each filter with router.navigate([], { queryParams }).
+this.drawers.open(FiltersComponent, { closeOnNavigation: 'path' });`,
+
     toastsBelow: `this.drawers.open(FiltersComponent, { toasts: 'below' });
 
 // <wr-drawer [(open)]="open" toasts="below">…</wr-drawer>`,
@@ -214,8 +217,9 @@ export class ChatComponent {
     { name: 'data', description: 'Payload exposed to the content via WR_DRAWER_DATA.', type: 'D', default: '—' },
     {
       name: 'closeOnNavigation',
-      description: 'Close the drawer when the router navigates.',
-      type: 'boolean',
+      description:
+        "Close the drawer when the URL changes. `'path'` closes it only when the path changes, not the query string or the fragment.",
+      type: "boolean | 'path'",
       default: 'true',
     },
     {

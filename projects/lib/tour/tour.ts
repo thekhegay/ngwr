@@ -23,7 +23,7 @@ import {
 } from '@angular/core';
 
 import { WR_OVERLAY, type WrOverlayAutoFocus, wrFocusOverlay, wrFollowDirection, wrMirrorOffsets } from 'ngwr/overlay';
-import { wrIsComposing, wrRestoreFocus, wrToClassList } from 'ngwr/utils';
+import { wrIsComposing, wrRestoreFocus, wrToClassList, wrWatchNavigation } from 'ngwr/utils';
 
 import { WR_TOUR_STEP, WrTourPopup } from './tour-popup';
 import type { WrTourOptions, WrTourPlacement, WrTourStep } from './types';
@@ -168,7 +168,10 @@ export class WrTour {
     // corner, its 9999px shadow dimming the whole new page, and focus trapped in
     // a card about the page the user had left. `onUrlChange` rather than
     // `subscribe()`, which hears popstate alone and misses `router.navigate()`.
-    this.stopWatchingUrl = this.location.onUrlChange(() => this.stop());
+    const onNavigation = options.closeOnNavigation ?? true;
+    if (onNavigation !== false) {
+      this.stopWatchingUrl = wrWatchNavigation(this.location, onNavigation, () => this.stop());
+    }
     this.goTo(0, 1);
   }
 

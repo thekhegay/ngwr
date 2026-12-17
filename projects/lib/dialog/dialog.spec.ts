@@ -614,6 +614,24 @@ describe('WrDialog', () => {
 
       expect(panel()).not.toBeNull();
     });
+
+    it("under 'path' stays for a query or fragment change and closes when the path changes", async () => {
+      const location = TestBed.inject(Location);
+      location.go('/list');
+      await open({ closeOnNavigation: 'path' });
+
+      location.go('/list', 'page=2');
+      await settle();
+      expect(panel()).not.toBeNull();
+
+      location.go('/list#top');
+      await settle();
+      expect(panel()).not.toBeNull();
+
+      location.go('/elsewhere');
+      await settle();
+      expect(panel()).toBeNull();
+    });
   });
 
   it('stacks two dialogs, and closing the top one leaves the other open', async () => {

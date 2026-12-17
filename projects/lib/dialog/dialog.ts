@@ -33,7 +33,7 @@ import {
   wrFocusOverlay,
   wrFollowDirection,
 } from 'ngwr/overlay';
-import { wrIsComposing, wrSetAttribute, wrToClassList } from 'ngwr/utils';
+import { wrIsComposing, wrSetAttribute, wrToClassList, wrWatchNavigation } from 'ngwr/utils';
 
 import { WrDialogConfirm } from './confirm/dialog-confirm';
 import type { WrDialogConfirmData } from './confirm/dialog-confirm-data';
@@ -165,8 +165,9 @@ export class WrDialog {
         }
       });
     }
-    if (options.closeOnNavigation !== false) {
-      this.watchNavigation(overlayRef, dialogRef);
+    const onNavigation = options.closeOnNavigation ?? true;
+    if (onNavigation !== false) {
+      this.watchNavigation(overlayRef, dialogRef, onNavigation);
     }
 
     if (this.isBrowser) {
@@ -321,8 +322,8 @@ export class WrDialog {
    * emit `closed`, never destroy the focus trap, and leave `awaitClose()`
    * pending forever.
    */
-  private watchNavigation<C, R>(overlayRef: OverlayRef, dialogRef: WrDialogRef<C, R>): void {
-    const stopWatching = this.location.onUrlChange(() => dialogRef.close());
+  private watchNavigation<C, R>(overlayRef: OverlayRef, dialogRef: WrDialogRef<C, R>, mode: true | 'path'): void {
+    const stopWatching = wrWatchNavigation(this.location, mode, () => dialogRef.close());
     // Unhooked a microtask late, because `Location` notifies its listeners with
     // a `forEach` and unregistering splices the array it is iterating: removing
     // ours synchronously from inside the notification would shift the next entry

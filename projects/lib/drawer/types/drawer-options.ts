@@ -62,9 +62,12 @@ export interface WrDrawerOptions<D = unknown> {
    * focus trap and the page-wide scroll block over whatever page the app
    * navigates to. Turn it off only for a drawer that OWNS the navigation (a
    * filter panel that keeps its state in the query string).
+   * `'path'` closes only when the path changes, so a drawer that writes its state
+   * to the query string or the fragment stays open and still closes on a real
+   * page change.
    * @default true
    */
-  readonly closeOnNavigation?: boolean;
+  readonly closeOnNavigation?: boolean | 'path';
   /**
    * Render a dismiss (×) button in the panel's top-right corner. Set `false`
    * when the content supplies its own close affordance. @default true

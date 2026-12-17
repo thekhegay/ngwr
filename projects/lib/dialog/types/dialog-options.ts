@@ -45,9 +45,12 @@ export interface WrDialogOptions<D = unknown> {
    * it was opened on, so turning this off leaves the pane, its backdrop and its
    * focus trap over whatever page the app navigates to. Turn it off only for a
    * dialog that OWNS the navigation (a wizard that keeps its step in the URL).
+   * `'path'` closes only when the path changes, so a dialog that writes its state
+   * to the query string or the fragment stays open and still closes on a real
+   * page change.
    * @default true
    */
-  readonly closeOnNavigation?: boolean;
+  readonly closeOnNavigation?: boolean | 'path';
   /**
    * Render a dismiss (×) button in the panel's top-right corner. Set `false`
    * when the content supplies its own close affordance, or when the dialog must

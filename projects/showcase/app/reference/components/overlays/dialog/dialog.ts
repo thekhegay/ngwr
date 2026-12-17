@@ -544,8 +544,9 @@ export const routes: Routes = [
     { name: 'closeOnEscape', description: 'Close on Escape.', type: 'boolean', default: 'true', sub: true },
     {
       name: 'closeOnNavigation',
-      description: 'Close when the URL changes.',
-      type: 'boolean',
+      description:
+        "Close when the URL changes. `'path'` closes only when the path changes, not the query string or the fragment.",
+      type: "boolean | 'path'",
       default: 'true',
       sub: true,
     },

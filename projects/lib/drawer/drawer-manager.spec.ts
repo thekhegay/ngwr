@@ -193,6 +193,25 @@ describe('WrDrawerManager', () => {
 
       expect(panel()).not.toBeNull();
     });
+
+    it("under 'path' stays for a query or fragment change and closes when the path changes", async () => {
+      const drawers = setup(false);
+      const location = TestBed.inject(Location);
+      location.go('/list');
+      drawers.open(Panel, { closeOnNavigation: 'path' });
+
+      location.go('/list', 'page=2');
+      await Promise.resolve();
+      expect(panel()).not.toBeNull();
+
+      location.go('/list#top');
+      await Promise.resolve();
+      expect(panel()).not.toBeNull();
+
+      location.go('/elsewhere');
+      await Promise.resolve();
+      expect(panel()).toBeNull();
+    });
   });
 });
 
