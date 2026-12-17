@@ -131,6 +131,19 @@ describe('WrKnob', () => {
     expect(surface().getAttribute('tabindex')).toBe('0');
   });
 
+  it('shows the minimum when a form reset writes null', () => {
+    fixture.componentInstance.min.set(10);
+    fixture.componentInstance.volume.set(60);
+    fixture.detectChanges();
+    expect(surface().getAttribute('aria-valuenow')).toBe('60');
+
+    fixture.componentInstance.volume.set(null as unknown as number);
+    fixture.detectChanges();
+
+    expect(surface().getAttribute('aria-valuenow')).toBe('10');
+    expect(fixture.componentInstance.volume()).toBeNull();
+  });
+
   it('names itself even when the consumer says nothing', () => {
     // No `provideWrI18n()` here, which is the default shape of a consuming app:
     // `useI18nText` has to reach the component's own English fallback.

@@ -399,6 +399,14 @@ export class WrSlider implements FormValueControl<WrSliderValue> {
         return;
       }
 
+      if (v == null) {
+        // A classic form `reset()` writes null: show the bounds, leave the model be.
+        this.low.set(this.minValue());
+        this.high.set(this.maxValue());
+        this.highSeeded = true;
+        return;
+      }
+
       if (typeof v !== 'number') return;
       const lo = this.clampToBounds(v);
       this.low.set(lo);
