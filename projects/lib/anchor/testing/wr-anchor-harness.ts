@@ -5,7 +5,6 @@
  * found in the LICENSE file at https://github.com/thekhegay/ngwr/blob/main/LICENSE
  */
 
-
 import { ComponentHarness, HarnessPredicate, type TestElement } from '@angular/cdk/testing';
 
 import type { WrAnchorHarnessFilters } from './types';

@@ -5,7 +5,6 @@
  * found in the LICENSE file at https://github.com/thekhegay/ngwr/blob/main/LICENSE
  */
 
-
 import type { BaseHarnessFilters } from '@angular/cdk/testing';
 
 /** Narrows which `<wr-anchor>` a harness query matches. */
