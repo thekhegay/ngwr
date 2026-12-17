@@ -8,6 +8,7 @@
 import { coerceBooleanProperty, coerceNumberProperty } from '@angular/cdk/coercion';
 import {
   Component,
+  DestroyRef,
   ElementRef,
   LOCALE_ID,
   Renderer2,
@@ -193,7 +194,22 @@ export class WrStatistic {
     let marked = false;
     // The consumer's `aria-disabled` at the moment the card overwrote it.
     let ariaBefore: string | null = null;
+    // Watches the attribute while the card holds it, so a value the consumer binds in
+    // the meantime is the one given back. The card's own writes are drained from the queue.
+    let watcher: MutationObserver | null = null;
+    const stopWatching = (): void => {
+      watcher?.disconnect();
+      watcher = null;
+    };
+    const markAria = (): void => {
+      renderer.setAttribute(el, 'aria-disabled', 'true');
+      watcher?.takeRecords();
+    };
+    inject(DestroyRef).onDestroy(stopWatching);
     const restoreAria = (): void => {
+      // A consumer write the observer has not delivered yet is still the latest value.
+      if (watcher?.takeRecords().length) ariaBefore = el.getAttribute('aria-disabled');
+      stopWatching();
       if (ariaBefore === null) renderer.removeAttribute(el, 'aria-disabled');
       else renderer.setAttribute(el, 'aria-disabled', ariaBefore);
     };
@@ -237,7 +253,14 @@ export class WrStatistic {
       }
       if (off && !marked) {
         ariaBefore = el.getAttribute('aria-disabled');
-        renderer.setAttribute(el, 'aria-disabled', 'true');
+        if (typeof MutationObserver !== 'undefined') {
+          watcher = new MutationObserver(() => {
+            ariaBefore = el.getAttribute('aria-disabled');
+            markAria();
+          });
+          watcher.observe(el, { attributes: true, attributeFilter: ['aria-disabled'] });
+        }
+        markAria();
       } else if (!off && marked) restoreAria();
       marked = off;
     });

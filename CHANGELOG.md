@@ -1,5 +1,24 @@
 # Changelog
 
+## [17.4.1](https://github.com/thekhegay/ngwr/compare/v17.4.0...v17.4.1) (2026-12-17)
+
+### Bug Fixes
+
+* **forms:** read null from a classic form reset as empty text ([df39e7f](https://github.com/thekhegay/ngwr/commit/df39e7f128ae308c4819a2f13befa22a6b4f933f))
+* **forms:** show min in slider and knob when the model is null ([a3460b8](https://github.com/thekhegay/ngwr/commit/a3460b89bcbc15bcd9483b73565411c8c37a6f22))
+* **keyboard:** leave modifier plus arrow to the browser in five more controls ([510a136](https://github.com/thekhegay/ngwr/commit/510a136e14706119b8502dbcfb16c9982bd59ec2))
+* **popover:** close a click popover when the route path changes ([32af4b0](https://github.com/thekhegay/ngwr/commit/32af4b09647fb9916ab7cc96c00402d990120578))
+* **schema-form:** draw the required star on a checkbox and switch ([2f00f79](https://github.com/thekhegay/ngwr/commit/2f00f792dbce91b80cddedbc647b86d1acd48203))
+* **statistic:** keep a consumer write that lands as the card re-enables ([3d8e4da](https://github.com/thekhegay/ngwr/commit/3d8e4da77f5803d75e1056dd41eda8f761eaa339))
+* **statistic:** keep the aria-disabled a consumer binds while disabled ([b1957b0](https://github.com/thekhegay/ngwr/commit/b1957b00bb8869e6d3e9ac8c0428dd6b45d0ebb3))
+* **stepper:** jump to the last step again on an infinite index ([1001194](https://github.com/thekhegay/ngwr/commit/1001194fd727a43755a64c2753ffe2a9b02ea6ec))
+* **tour:** skip a step whose target is not rendered ([fb53670](https://github.com/thekhegay/ngwr/commit/fb53670c03187f4f668345ca2553f88eb81d8228))
+
+### Performance Improvements
+
+* **event-calendar:** keep slot cells when the week or day steps ([598c443](https://github.com/thekhegay/ngwr/commit/598c443ea479b4fe9c92862d17f073ea0daae66d))
+* **transfer:** read staged rows from a set instead of scanning ([f782644](https://github.com/thekhegay/ngwr/commit/f782644bb71273080ed31a88ae7c4442e2e4c24b))
+
 ## [17.4.0](https://github.com/thekhegay/ngwr/compare/v17.3.0...v17.4.0) (2026-12-15)
 
 ### Features
