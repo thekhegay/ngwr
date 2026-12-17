@@ -618,8 +618,8 @@ export const OVERLAY_FIXTURES: readonly BenchFixture[] = [
   fixture('overlays/window-taskbar', WindowTaskbar, {
     open: (_, host) => click(q(host, 'button')),
     minimise: () => click(q(document, '.wr-window__chrome-action--minimize')),
-    restore: () => click(q(document, '.wr-window-taskbar__tab-restore')),
     resize: () => window.dispatchEvent(new Event('resize')),
+    restore: () => click(q(document, '.wr-window-taskbar__tab-restore')),
     close: () => click(q(document, '.wr-window__chrome-action--close')),
   }),
   fixture('overlays/toast', Toast, {
