@@ -21,7 +21,7 @@ import {
 import type { FormValueControl } from '@angular/forms/signals';
 
 import { useFormFieldAria } from 'ngwr/form';
-import { wrCheckStyles } from 'ngwr/utils';
+import { wrCheckStyles, wrHostAriaLabel } from 'ngwr/utils';
 
 import { WR_CHECKBOX_GROUP } from './tokens';
 import type { WrCheckboxGroupContext } from './types';
@@ -62,7 +62,6 @@ import type { WrCheckboxGroupContext } from './types';
     // the group announced no name at all. Same call `wr-radio-group` and
     // `wr-rating` already make.
     '[attr.aria-labelledby]': 'labelledBy()',
-    '[attr.aria-label]': 'hostAriaLabel()',
     '[attr.aria-invalid]': 'fieldAria.ariaInvalid()',
     '[attr.aria-describedby]': 'fieldAria.describedBy()',
   },
@@ -77,6 +76,7 @@ import type { WrCheckboxGroupContext } from './types';
 export class WrCheckboxGroup implements FormValueControl<unknown[]>, WrCheckboxGroupContext {
   constructor() {
     if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('checkbox');
+    wrHostAriaLabel(() => (this.ownLabelledBy ? null : this.ariaLabel()));
   }
 
   /**
@@ -113,11 +113,6 @@ export class WrCheckboxGroup implements FormValueControl<unknown[]>, WrCheckboxG
    * wins — the same precedence `[ariaLabel]` has everywhere else.
    */
   private readonly ownLabelledBy = inject(new HostAttributeToken('aria-labelledby'), { optional: true });
-  private readonly ownAriaLabel = inject(new HostAttributeToken('aria-label'), { optional: true });
-  /** `ariaLabel` unless the author's `aria-labelledby` names it, else the author's own `aria-label`. */
-  protected readonly hostAriaLabel = computed(
-    () => (this.ownLabelledBy ? null : this.ariaLabel()) ?? this.ownAriaLabel
-  );
 
   /** The surrounding field's label, unless the author named the control. */
   protected readonly labelledBy = computed(
