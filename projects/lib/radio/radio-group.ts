@@ -74,6 +74,7 @@ import type { WrRadioGroupContext } from './types';
     // would delete a hand-written `aria-labelledby` on every group that is
     // not inside a field, which is most of them.
     '[attr.aria-labelledby]': 'labelledBy()',
+    '[attr.aria-label]': 'hostAriaLabel()',
     '[attr.aria-invalid]': 'fieldAria.ariaInvalid()',
     '[attr.aria-required]': 'fieldAria.ariaRequired()',
     '[attr.aria-describedby]': 'fieldAria.describedBy()',
@@ -155,10 +156,24 @@ export class WrRadioGroup<T = unknown, V = T> implements FormValueControl<V | nu
    * constructor-time `getAttribute` would not.
    */
   private readonly ownLabelledBy = inject(new HostAttributeToken('aria-labelledby'), { optional: true });
+  private readonly ownAriaLabel = inject(new HostAttributeToken('aria-label'), { optional: true });
+  /** `ariaLabel` unless the author's `aria-labelledby` names it, else the author's own `aria-label`. */
+  protected readonly hostAriaLabel = computed(
+    () => (this.ownLabelledBy ? null : this.ariaLabel()) ?? this.ownAriaLabel
+  );
 
   protected readonly fieldAria = useFormFieldAria();
 
-  protected readonly labelledBy = computed(() => this.ownLabelledBy ?? this.fieldAria.labelledBy());
+  protected readonly labelledBy = computed(
+    () => this.ownLabelledBy ?? (this.ariaLabel() ? null : this.fieldAria.labelledBy())
+  );
+
+  /**
+   * Accessible name of the group, for one with no visible label. An
+   * `aria-labelledby` on the element wins over it, and it wins over the label
+   * of a surrounding `<wr-form-field>`.
+   */
+  readonly ariaLabel = input<string | null>(null);
 
   /** The selected radio's value. Bound by `[formField]`, or two-way via `[(value)]`. */
   readonly value = model<V | null>(null);

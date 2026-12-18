@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="File Upload"
-  updated="17.0.0"
+  updated="17.8.0"
   description="Pick files by dropping them on a zone or browsing."
   [keywords]="['file', 'upload', 'drop zone', 'wr-file-upload']"
   [labels]="['Signal Forms']"
@@ -113,6 +113,10 @@
 
   <ngwr-doc-section title="Accessibility">
     <ul>
+      <li>
+        The drop zone is named by its visible copy. <code>ariaLabel</code> is read before that copy, the way a
+        <code>wr-form-field</code> label is.
+      </li>
       <li>
         Each row's remove button is named after its file, "Remove report.pdf", from the
         <code>fileUpload.removeFile</code> catalog key. <code>removeFileLabel</code> overrides it, and its
