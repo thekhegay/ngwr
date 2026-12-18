@@ -334,8 +334,8 @@ describe('WrCalendar header and chip keys', () => {
   const host = (): HTMLElement => root().querySelector<HTMLElement>('wr-calendar')!;
   const ring = (): string | undefined => root().querySelector('.wr-calendar__day--focused')?.textContent?.trim();
 
-  const press = async (el: Element, key: string): Promise<KeyboardEvent> => {
-    const event = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true });
+  const press = async (el: Element, key: string, init: KeyboardEventInit = {}): Promise<KeyboardEvent> => {
+    const event = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true, ...init });
     el.dispatchEvent(event);
     await fixture.whenStable();
     return event;
@@ -381,6 +381,30 @@ describe('WrCalendar header and chip keys', () => {
 
     expect(event.defaultPrevented).toBe(false);
     expect(fixture.componentInstance.date()).toBeNull();
+  });
+
+  it('leaves modifier + arrow and Ctrl + paging keys to the browser', async () => {
+    const before = ring();
+    for (const init of [{ altKey: true }, { ctrlKey: true }, { metaKey: true }]) {
+      expect((await press(host(), 'ArrowRight', init)).defaultPrevented).toBe(false);
+    }
+    for (const key of ['PageUp', 'PageDown', 'Home', 'End']) {
+      expect((await press(host(), key, { ctrlKey: true })).defaultPrevented).toBe(false);
+      expect((await press(host(), key, { metaKey: true })).defaultPrevented).toBe(false);
+    }
+    expect(ring()).toBe(before);
+    expect((await press(host(), 'PageDown', { shiftKey: true })).defaultPrevented).toBe(true);
+  });
+
+  it('leaves modifier + arrow to the browser on a month chip', async () => {
+    root().querySelector<HTMLButtonElement>('.wr-calendar__label')!.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const chip = root().querySelectorAll<HTMLButtonElement>('.wr-calendar__months .wr-calendar__chip')[2];
+
+    for (const init of [{ altKey: true }, { ctrlKey: true }, { metaKey: true }]) {
+      expect((await press(chip, 'ArrowRight', init)).defaultPrevented).toBe(false);
+    }
   });
 
   it('still drives the grid from keys sent to the host element', async () => {
