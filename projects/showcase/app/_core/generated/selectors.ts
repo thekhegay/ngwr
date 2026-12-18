@@ -14,7 +14,7 @@
  * entry means the class is not exported from any `public-api.ts` — fix it
  * there, not here. The scan is `scripts/lib/build-selector-map.ts`.
  *
- * 217 of 232 declarations are mapped: 0 carry no selector and
+ * 219 of 234 declarations are mapped: 0 carry no selector and
  * 15 are internal classes no entry point publishes. A deliberate subset,
  * not a lossy one — the generator throws rather than skipping what it cannot read.
  */
@@ -121,6 +121,7 @@ export const SELECTORS = {
     "wr-list-item": { symbol: "WrListItem", path: "ngwr/list" },
     "wr-load-state": { symbol: "WrLoadState", path: "ngwr/load-state" },
     "wr-loading-bar": { symbol: "WrLoadingBarComponent", path: "ngwr/loading-bar" },
+    "wr-locale-switch": { symbol: "WrLocaleSwitch", path: "ngwr/locale-switch" },
     "wr-marquee": { symbol: "WrMarquee", path: "ngwr/animations/marquee" },
     "wr-mention-panel": { symbol: "WrMentionPanel", path: "ngwr/mention" },
     "wr-meter-group": { symbol: "WrMeterGroup", path: "ngwr/charts/meter-group" },
@@ -172,6 +173,7 @@ export const SELECTORS = {
     "wr-tabs": { symbol: "WrTabs", path: "ngwr/tabs" },
     "wr-tag": { symbol: "WrTag", path: "ngwr/badge" },
     "wr-textarea": { symbol: "WrTextarea", path: "ngwr/textarea" },
+    "wr-theme-switch": { symbol: "WrThemeSwitch", path: "ngwr/theme-switch" },
     "wr-thread-lines": { symbol: "WrThreadLines", path: "ngwr/animations/thread-lines" },
     "wr-timeline": { symbol: "WrTimeline", path: "ngwr/timeline" },
     "wr-timeline-item": { symbol: "WrTimelineItem", path: "ngwr/timeline" },
@@ -359,6 +361,7 @@ export const STYLE_ENTRY_POINTS: readonly string[] = [
   "ngwr/list",
   "ngwr/load-state",
   "ngwr/loading-bar",
+  "ngwr/locale-switch",
   "ngwr/mention",
   "ngwr/page-header",
   "ngwr/pagination",
@@ -388,6 +391,7 @@ export const STYLE_ENTRY_POINTS: readonly string[] = [
   "ngwr/tabs",
   "ngwr/textarea",
   "ngwr/theme",
+  "ngwr/theme-switch",
   "ngwr/timeline",
   "ngwr/toast",
   "ngwr/toolbar",

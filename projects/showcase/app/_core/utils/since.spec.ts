@@ -290,6 +290,8 @@ describe('the surfaces that draw it', () => {
       'Treemap Chart',
       'Bullet Chart',
       'Candlestick Chart',
+      'Locale Switch',
+      'Theme Switch',
       'Graph',
       'Comment',
       'Copy Value',

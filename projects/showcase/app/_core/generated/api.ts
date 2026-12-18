@@ -1181,6 +1181,13 @@ export const API = {
   WrLoadStateContent: [
     { name: "wrLoadStateContentOf", description: "The resource the template draws, for the type checker: nothing reads it at runtime. Bind the same resource as the wrapper's `[resource]`.", type: "Resource<T | undefined> | null | undefined", default: "undefined" },
   ],
+  // <wr-locale-switch>
+  WrLocaleSwitch: [
+    { name: "labels", description: "Text of a segment by locale, in place of the language's own name. A locale it does not name keeps that name.", type: "Readonly<Record<string, string>>", default: "{}" },
+    { name: "size", description: "Control size, on the `--wr-control-*` contract.", type: "WrSegmentedSize", default: "'md'" },
+    { name: "block", description: "Stretch the strip to the width of its parent.", type: "boolean", default: "false" },
+    { name: "ariaLabel", description: "Accessible name of the strip. Falls back to `localeSwitch.label`, then `'Language'`.", type: "string | null", default: "null" },
+  ],
   // <wr-marquee>
   WrMarquee: [
     { name: "items", description: "The links, in the order they pass.", type: "readonly WrMarqueeItem[]", required: true },
@@ -1869,6 +1876,17 @@ export const API = {
     { name: "disabled", description: "Disable the textarea. Bound automatically from the field's disabled state when used with `[formField]`.", type: "boolean", default: "false" },
     { name: "value", description: "The edited text. Bound by `[formField]`, or two-way via `[(value)]`.", type: "string", default: "''" },
     { name: "(touch)", description: "Emitted on blur, and by the clear (×) button, so a bound field can mark itself touched.", type: "void" },
+  ],
+  // <wr-theme-switch>
+  WrThemeSwitch: [
+    { name: "variant", description: "A strip of choices, or one icon button that flips light and dark.", type: "WrThemeSwitchVariant", default: "'segmented'" },
+    { name: "auto", description: "Add a third segment that follows the system. The strip then shows the stored mode, not the theme on screen. The toggle ignores it.", type: "boolean", default: "false" },
+    { name: "size", description: "Control size, on the `--wr-control-*` contract.", type: "WrSegmentedSize", default: "'md'" },
+    { name: "block", description: "Stretch the strip to the width of its parent. The toggle ignores it.", type: "boolean", default: "false" },
+    { name: "ariaLabel", description: "Accessible name. Falls back to `themeSwitch.label` ('Theme') for the strip and `themeSwitch.toggle` ('Dark theme') for the toggle.", type: "string | null", default: "null" },
+    { name: "lightLabel", description: "Text of the light segment. Falls back to `themeSwitch.light`, then `'Light'`.", type: "string | null", default: "null" },
+    { name: "darkLabel", description: "Text of the dark segment. Falls back to `themeSwitch.dark`, then `'Dark'`.", type: "string | null", default: "null" },
+    { name: "autoLabel", description: "Text of the system segment. Falls back to `themeSwitch.auto`, then `'System'`.", type: "string | null", default: "null" },
   ],
   // <wr-thread-lines>
   WrThreadLines: [

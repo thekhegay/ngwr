@@ -610,4 +610,14 @@ export const wrRu: WrI18nCatalog = {
     '5xx': 'Ошибка на сервере. Повторите позже. Код ошибки: {{status}}.',
     unknown: 'Что-то пошло не так. Повторите позже.',
   },
+  themeSwitch: {
+    label: 'Тема',
+    light: 'Светлая',
+    dark: 'Тёмная',
+    auto: 'Системная',
+    toggle: 'Тёмная тема',
+  },
+  localeSwitch: {
+    label: 'Язык',
+  },
 };

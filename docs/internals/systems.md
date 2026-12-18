@@ -136,6 +136,13 @@ one component folder. Reach for them instead of hand-rolling:
   app that wants another value binds it, or wraps the component in its own. One
   thing is not that pattern and stays: the `*Label` inputs, which `useI18nText`
   fills from the catalog (see Strings & i18n).
+- **Theme and locale switches** (`ngwr/theme-switch`, `ngwr/locale-switch`) —
+  `<wr-theme-switch>` and `<wr-locale-switch>`, each a `wr-segmented` over
+  `WrTheme` / `WrI18n`. They are entry points of their own, so `ngwr/theme` and
+  `ngwr/i18n` do not pull in `ngwr/segmented`. The theme strip shows `resolved()`,
+  or `mode()` with `auto`; its `toggle` variant picks the icon in CSS through
+  `light-dark()`, since a prerendered page knows the colour scheme before the
+  app does. Locale names come from `Intl.DisplayNames` in the locale itself.
 - **Density** (`ngwr/density`) — `provideWr(withDensity())`, the `[wrDensity]`
   directive, `WrDensity` service; values sm / md / lg / touch
   drive the `--wr-density-*` multipliers. The feature also creates `WrDensity`

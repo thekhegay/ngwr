@@ -614,4 +614,14 @@ export const wrIt: WrI18nCatalog = {
     '5xx': 'Errore del server. Riprova più tardi. Codice errore: {{status}}.',
     unknown: 'Qualcosa è andato storto. Riprova più tardi.',
   },
+  themeSwitch: {
+    label: 'Tema',
+    light: 'Chiaro',
+    dark: 'Scuro',
+    auto: 'Sistema',
+    toggle: 'Tema scuro',
+  },
+  localeSwitch: {
+    label: 'Lingua',
+  },
 };

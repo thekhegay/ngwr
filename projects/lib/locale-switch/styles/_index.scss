@@ -1,0 +1,13 @@
+@use '../../theme/styles' as theme;
+@use '../../segmented/styles' as segmented-styles; // WrSegmented
+
+@include theme.loaded('locale-switch');
+
+.wr-locale-switch {
+  display: inline-flex;
+  vertical-align: middle;
+
+  &--block {
+    display: flex;
+  }
+}

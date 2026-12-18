@@ -591,4 +591,14 @@ export const wrZh: WrI18nCatalog = {
     '5xx': '服务器出错。请稍后重试。错误代码：{{status}}。',
     unknown: '出了点问题。请稍后重试。',
   },
+  themeSwitch: {
+    label: '主题',
+    light: '浅色',
+    dark: '深色',
+    auto: '跟随系统',
+    toggle: '深色主题',
+  },
+  localeSwitch: {
+    label: '语言',
+  },
 };

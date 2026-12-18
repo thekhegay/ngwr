@@ -329,6 +329,9 @@ export const INSTALL = {
   "reference/components/load-state": [
       { path: "ngwr/load-state", symbols: ["WrLoadState", "WrLoadStateContent", "WrLoadStateEmpty", "WrLoadStateError", "WrLoadStateLoading"], declarables: ["WrLoadState", "WrLoadStateContent", "WrLoadStateEmpty", "WrLoadStateError", "WrLoadStateLoading"], styled: true },
   ],
+  "reference/components/locale-switch": [
+      { path: "ngwr/locale-switch", symbols: ["WrLocaleSwitch"], declarables: ["WrLocaleSwitch"], styled: true },
+  ],
   "reference/components/mention": [
       { path: "ngwr/mention", symbols: ["WrMention"], declarables: ["WrMention"], styled: true },
   ],
@@ -412,6 +415,9 @@ export const INSTALL = {
   ],
   "reference/components/textarea": [
       { path: "ngwr/textarea", symbols: ["WrTextarea"], declarables: ["WrTextarea"], styled: true },
+  ],
+  "reference/components/theme-switch": [
+      { path: "ngwr/theme-switch", symbols: ["WrThemeSwitch"], declarables: ["WrThemeSwitch"], styled: true },
   ],
   "reference/components/timeline": [
       { path: "ngwr/timeline", symbols: ["WrTimeline", "WrTimelineItem"], declarables: ["WrTimeline", "WrTimelineItem"], styled: true },

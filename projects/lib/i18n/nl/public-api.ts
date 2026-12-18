@@ -611,4 +611,14 @@ export const wrNl: WrI18nCatalog = {
     '5xx': 'Serverfout. Probeer het later opnieuw. Foutcode: {{status}}.',
     unknown: 'Er is iets misgegaan. Probeer het later opnieuw.',
   },
+  themeSwitch: {
+    label: 'Thema',
+    light: 'Licht',
+    dark: 'Donker',
+    auto: 'Systeem',
+    toggle: 'Donker thema',
+  },
+  localeSwitch: {
+    label: 'Taal',
+  },
 };

@@ -601,4 +601,14 @@ export const wrPt: WrI18nCatalog = {
     '5xx': 'Erro do servidor. Tente novamente mais tarde. Código de erro: {{status}}.',
     unknown: 'Algo correu mal. Tente novamente mais tarde.',
   },
+  themeSwitch: {
+    label: 'Tema',
+    light: 'Claro',
+    dark: 'Escuro',
+    auto: 'Sistema',
+    toggle: 'Tema escuro',
+  },
+  localeSwitch: {
+    label: 'Idioma',
+  },
 };

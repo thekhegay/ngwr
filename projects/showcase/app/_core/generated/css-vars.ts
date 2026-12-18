@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2502 hook(s) across 122 page(s). A property is here only when the
+ * 2509 hook(s) across 123 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 85 declaration(s) are one component setting
@@ -2728,6 +2728,18 @@ export const CSS_VARS = {
       { name: "--wr-textarea-resize-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-textarea" },
       { name: "--wr-textarea-resize-hover-color", default: "var(--wr-color-on-surface)", scope: ".wr-textarea" },
       { name: "--wr-textarea-ring", default: "transparent", scope: ".wr-textarea", overrides: 1 },
+    ],
+  },
+  "reference/components/theme-switch": {
+    subpath: "ngwr/theme-switch",
+    vars: [
+      { name: "--wr-theme-switch-icon-size", default: "var(--wr-icon-size-md)", scope: ".wr-theme-switch", overrides: 2 },
+      { name: "--wr-theme-switch-toggle-box", default: "var(--wr-control-line-height-md)", scope: ".wr-theme-switch", overrides: 2 },
+      { name: "--wr-theme-switch-toggle-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-theme-switch" },
+      { name: "--wr-theme-switch-toggle-hover-bg", default: "var(--wr-color-hover)", scope: ".wr-theme-switch" },
+      { name: "--wr-theme-switch-toggle-hover-color", default: "var(--wr-color-on-surface)", scope: ".wr-theme-switch" },
+      { name: "--wr-theme-switch-toggle-padding", default: "var(--wr-control-padding-y-md)", scope: ".wr-theme-switch", overrides: 2 },
+      { name: "--wr-theme-switch-toggle-radius", default: "var(--wr-control-radius-md)", scope: ".wr-theme-switch", overrides: 2 },
     ],
   },
   "reference/components/timeline": {

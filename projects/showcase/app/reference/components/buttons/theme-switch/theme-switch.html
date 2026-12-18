@@ -1,0 +1,59 @@
+<ngwr-doc-page
+  title="Theme Switch"
+  since="17.7.0"
+  description="A ready-made light and dark switch over `WrTheme`."
+  [keywords]="['theme switch', 'dark mode', 'light', 'dark', 'toggle', 'wr-theme-switch']"
+  [labels]="['Component']"
+>
+  <ngwr-doc-overview><ngwr-theme-switch-preview /></ngwr-doc-overview>
+
+  <ngwr-doc-section
+    title="Basic"
+    description="Two segments that set the theme. The strip marks the theme on screen, so a stored `auto` still shows one of them."
+  >
+    <ngwr-doc-snippet [code]="snippets.basic">
+      <wr-theme-switch />
+    </ngwr-doc-snippet>
+    <p>It needs no wiring: the choice goes to <code>WrTheme</code>, which stores it.</p>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="With the system choice"
+    description="`auto` adds a third segment that follows the system. The strip then marks the stored mode."
+  >
+    <ngwr-doc-snippet [code]="snippets.auto">
+      <wr-theme-switch auto />
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Toggle"
+    description='`variant="toggle"` is one icon button for a header. A press flips light and dark.'
+  >
+    <ngwr-doc-snippet [code]="snippets.toggle">
+      <div style="display: flex; gap: var(--wr-space-md); align-items: center">
+        <wr-theme-switch variant="toggle" size="sm" />
+        <wr-theme-switch variant="toggle" />
+        <wr-theme-switch variant="toggle" size="lg" />
+      </div>
+    </ngwr-doc-snippet>
+    <p>
+      The button is named “Dark theme” and carries <code>aria-pressed</code>. CSS picks its icon from the colour scheme
+      of the page, so a prerendered page shows the right one before the app starts.
+    </p>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Labels"
+    description="The inputs override one instance. The `themeSwitch.*` catalog keys change them all, and the texts follow the locale."
+  >
+    <ngwr-doc-snippet [code]="snippets.labels">
+      <wr-theme-switch lightLabel="Day" darkLabel="Night" ariaLabel="Colours" />
+    </ngwr-doc-snippet>
+    <ngwr-doc-code [code]="snippets.i18n" language="typescript" />
+  </ngwr-doc-section>
+
+  <ngwr-doc-section title="API">
+    <ngwr-doc-api [rows]="api" />
+  </ngwr-doc-section>
+</ngwr-doc-page>

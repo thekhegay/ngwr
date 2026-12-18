@@ -596,4 +596,14 @@ export const wrHi: WrI18nCatalog = {
     '5xx': 'सर्वर में त्रुटि हुई। बाद में फिर से कोशिश करें। त्रुटि कोड: {{status}}।',
     unknown: 'कुछ गड़बड़ हो गई। बाद में फिर से कोशिश करें।',
   },
+  themeSwitch: {
+    label: 'थीम',
+    light: 'हल्की',
+    dark: 'गहरी',
+    auto: 'सिस्टम',
+    toggle: 'गहरी थीम',
+  },
+  localeSwitch: {
+    label: 'भाषा',
+  },
 };

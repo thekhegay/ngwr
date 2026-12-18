@@ -600,4 +600,14 @@ export const wrZhTw: WrI18nCatalog = {
     '5xx': '伺服器發生錯誤。請稍後再試。錯誤代碼：{{status}}。',
     unknown: '發生問題。請稍後再試。',
   },
+  themeSwitch: {
+    label: '主題',
+    light: '淺色',
+    dark: '深色',
+    auto: '跟隨系統',
+    toggle: '深色主題',
+  },
+  localeSwitch: {
+    label: '語言',
+  },
 };

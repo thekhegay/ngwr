@@ -597,4 +597,14 @@ export const wrId: WrI18nCatalog = {
     '5xx': 'Server gagal. Coba lagi nanti. Kode kesalahan: {{status}}.',
     unknown: 'Terjadi kesalahan. Coba lagi nanti.',
   },
+  themeSwitch: {
+    label: 'Tema',
+    light: 'Terang',
+    dark: 'Gelap',
+    auto: 'Sistem',
+    toggle: 'Tema gelap',
+  },
+  localeSwitch: {
+    label: 'Bahasa',
+  },
 };
