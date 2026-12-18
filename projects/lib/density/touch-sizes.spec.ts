@@ -79,4 +79,21 @@ describe('touch sizes', { timeout: COMPILE_TIMEOUT }, () => {
       'flex-direction: column;'
     );
   });
+
+  it.each([
+    ['calendar', '.wr-calendar__nav'],
+    ['calendar', '.wr-calendar__day'],
+    ['calendar', '.wr-calendar__label'],
+    ['calendar', '.wr-calendar__today'],
+    ['calendar', '.wr-calendar__chip'],
+    ['input-number', '.wr-input-number__step'],
+    ['tabs', '.wr-tabs__tab'],
+    ['segmented', '.wr-segmented__option'],
+    ['checkbox', '.wr-checkbox__label'],
+    ['radio', '.wr-radio__label'],
+    ['switch', '.wr-switch__label'],
+    ['button', '.wr-btn'],
+  ])('%s: %s does not zoom on a double tap', (entry, selector) => {
+    expect(rules(entry, selector).join(' ')).toContain('touch-action: manipulation;');
+  });
 });

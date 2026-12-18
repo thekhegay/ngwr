@@ -124,6 +124,7 @@
     justify-content: center;
     color: var(--wr-input-number-step-color);
     cursor: pointer;
+    touch-action: manipulation;
     outline: 0;
     transition:
       color var(--wr-transition-base),

@@ -114,6 +114,7 @@
     line-height: var(--wr-tabs-line-height);
     border-bottom: 2px solid transparent;
     cursor: pointer;
+    touch-action: manipulation;
     white-space: nowrap;
     transition:
       color var(--wr-transition-base),

@@ -167,6 +167,7 @@
     color: var(--wr-segmented-color);
     font: inherit;
     cursor: pointer;
+    touch-action: manipulation;
     transition: color var(--wr-transition-base);
 
     &:hover:not(:disabled):not(.wr-segmented__option--selected) {
