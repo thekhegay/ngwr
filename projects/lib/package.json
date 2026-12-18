@@ -743,6 +743,9 @@
       "sass": "./page-header/styles/_index.scss",
       "default": "./page-header/public-api.ts"
     },
+    "./page-header/testing": {
+      "default": "./page-header/testing/public-api.ts"
+    },
     "./pagination": {
       "sass": "./pagination/styles/_index.scss",
       "default": "./pagination/public-api.ts"
@@ -848,6 +851,9 @@
       "sass": "./skeleton/styles/_index.scss",
       "default": "./skeleton/public-api.ts"
     },
+    "./skeleton/testing": {
+      "default": "./skeleton/testing/public-api.ts"
+    },
     "./slider": {
       "sass": "./slider/styles/_index.scss",
       "default": "./slider/public-api.ts"
@@ -938,6 +944,9 @@
     "./timeline": {
       "sass": "./timeline/styles/_index.scss",
       "default": "./timeline/public-api.ts"
+    },
+    "./timeline/testing": {
+      "default": "./timeline/testing/public-api.ts"
     },
     "./toast": {
       "sass": "./toast/styles/_index.scss",

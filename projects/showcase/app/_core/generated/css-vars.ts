@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2499 hook(s) across 122 page(s). A property is here only when the
+ * 2501 hook(s) across 122 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 85 declaration(s) are one component setting
@@ -1459,6 +1459,8 @@ export const CSS_VARS = {
       { name: "--wr-drawer-content-line-height", default: "var(--wr-text-base-leading)", scope: ".wr-drawer__content" },
       { name: "--wr-drawer-content-padding-x", default: "var(--wr-space-xl)", scope: ".wr-drawer__content" },
       { name: "--wr-drawer-content-padding-y", default: "var(--wr-space-lg)", scope: ".wr-drawer__content" },
+      { name: "--wr-drawer-dock-shadow", default: "none", scope: ".wr-drawer__panel--docked", base: false },
+      { name: "--wr-drawer-dock-top", default: "0px", scope: ".wr-drawer__panel--docked", base: false },
       { name: "--wr-drawer-font-family", default: "var(--wr-font-family-base)", scope: ".wr-drawer__panel" },
       { name: "--wr-drawer-footer-border", default: "var(--wr-border-base)", scope: ".wr-drawer__footer" },
       { name: "--wr-drawer-footer-gap", default: "var(--wr-space-sm)", scope: ".wr-drawer__footer" },

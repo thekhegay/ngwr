@@ -1,9 +1,17 @@
 <ngwr-doc-page
   title="Virtual Scroll"
   description="A long list of same-height rows that renders only the rows on screen."
-  [keywords]="['virtual-scroll', 'wr-virtual-scroll', 'cdk-virtual-scroll-viewport', 'list', 'performance']"
+  [keywords]="[
+    'virtual-scroll',
+    'wr-virtual-scroll',
+    'cdk-virtual-scroll-viewport',
+    'list',
+    'performance',
+    'infinite scroll',
+    'load more',
+  ]"
   [labels]="['Component']"
-  updated="17.0.0"
+  updated="17.6.0"
 >
   <ngwr-doc-overview><ngwr-virtual-scroll-preview /></ngwr-doc-overview>
 
@@ -55,6 +63,43 @@
           </div>
         </ng-template>
       </wr-virtual-scroll>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Loading pages"
+    description="`(nearEnd)` fires when the rendered rows come within `nearEndThreshold` items of the end, once per item count: append the next page there. A page too short to push the end out of the window asks for the next one. `(rangeChange)` carries `{ start, end, total }` for a position line."
+  >
+    <ngwr-doc-snippet [files]="pagesFiles">
+      <div style="display: flex; flex-direction: column; gap: 0.5rem; width: 100%">
+        <wr-virtual-scroll
+          [items]="feed()"
+          [itemSize]="32"
+          [height]="256"
+          (rangeChange)="range.set($event)"
+          (nearEnd)="loadPage()"
+          class="ngwr-demo-frame ngwr-demo-frame--outlined"
+        >
+          <ng-template let-row>
+            <div
+              style="
+                height: 32px;
+                padding: 0 1rem;
+                border-bottom: 1px solid var(--wr-border-base);
+                line-height: 32px;
+                font-variant-numeric: tabular-nums;
+              "
+            >
+              {{ row.label }}
+            </div>
+          </ng-template>
+        </wr-virtual-scroll>
+        @if (range(); as r) {
+          <small style="color: var(--wr-color-on-surface-muted)">
+            Rendered {{ r.start + 1 }} to {{ r.end }} of {{ r.total }} loaded, {{ feedTotal }} in all
+          </small>
+        }
+      </div>
     </ngwr-doc-snippet>
   </ngwr-doc-section>
 

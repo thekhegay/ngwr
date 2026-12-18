@@ -462,6 +462,7 @@ export const INSTALL = {
   ],
   "reference/directives/in-view": [
       { path: "ngwr/directives", symbols: ["WrInView"], declarables: ["WrInView"], styled: false },
+      { path: "ngwr/skeleton", symbols: ["WrSkeleton"], declarables: ["WrSkeleton"], styled: true },
   ],
   "reference/directives/typography": [
       { path: "ngwr/typography", symbols: ["WrTypography"], declarables: ["WrTypography"], styled: true },
@@ -543,6 +544,9 @@ export const INSTALL = {
   "reference/utils/wr-decimal": [
       { path: "ngwr/input-number", symbols: ["WrInputNumber"], declarables: ["WrInputNumber"], styled: true },
       { path: "ngwr/utils", symbols: ["wrDecimalAdd"], declarables: [], styled: false },
+  ],
+  "reference/utils/wr-element-size": [
+      { path: "ngwr/utils", symbols: ["wrElementSize"], declarables: [], styled: false },
   ],
   "reference/utils/wr-is-safe-css-value": [
       { path: "ngwr/utils", symbols: ["wrIsSafeCssValue"], declarables: [], styled: false },

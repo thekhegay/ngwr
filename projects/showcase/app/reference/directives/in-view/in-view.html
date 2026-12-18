@@ -1,8 +1,19 @@
 <ngwr-doc-page
   title="wrInView"
   since="16.7.0"
+  updated="17.6.0"
   description="Emit when an element enters or leaves the viewport."
-  [keywords]="['wrInView', 'in view', 'viewport', 'visible', 'intersection', 'observer', 'directive']"
+  [keywords]="[
+    'wrInView',
+    'in view',
+    'viewport',
+    'visible',
+    'intersection',
+    'observer',
+    'directive',
+    'load more',
+    'infinite scroll',
+  ]"
   [labels]="['Directive']"
 >
   <ngwr-doc-section
@@ -18,6 +29,29 @@
         </p>
         <p class="ngwr-demo-scroll__row">Scroll up</p>
         <p class="ngwr-demo-scroll__row">Scroll up</p>
+      </div>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Load more"
+    description="Put a `wr-skeleton` after the rows and load a page when it shows. The event fires on a change only, so a short page that leaves the skeleton on screen would stop the list. Bind `wrInViewKey` to the row count: when it changes and the skeleton still shows, `true` fires again."
+  >
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.loadMore },
+        { label: 'TS', language: 'angular-ts', code: snippets.loadMoreTs },
+      ]"
+    >
+      <div class="ngwr-demo-scroll" tabindex="0">
+        @for (row of rows(); track row) {
+          <p class="ngwr-demo-scroll__row">Row {{ row }}</p>
+        }
+        @if (rows().length < total) {
+          <div class="ngwr-demo-scroll__row">
+            <wr-skeleton (wrInView)="$event && loadMore()" [wrInViewKey]="rows().length" />
+          </div>
+        }
       </div>
     </ngwr-doc-snippet>
   </ngwr-doc-section>

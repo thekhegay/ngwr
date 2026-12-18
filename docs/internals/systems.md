@@ -142,7 +142,8 @@ one component folder. Reach for them instead of hand-rolling:
 - **Breakpoints** (SCSS) — the mixin API via `@use 'ngwr/breakpoints'`
   (`media-up` / `media-down`). v15 removed the TypeScript service with
   `ngwr/media`: nothing in the library read it, and an app wanting a breakpoint
-  signal uses the CDK's `BreakpointObserver` or `matchMedia` itself.
+  signal calls `WrPlatform.media(query)` (17.6): one cached signal and one
+  listener per query string, `false` on the server.
 
 - **Date adapters** (`ngwr/date`) — `WrDateAdapter` powers the calendar, the
   event calendar and every date-picker mode, and since v15 it needs no provider:
@@ -276,7 +277,9 @@ one component folder. Reach for them instead of hand-rolling:
   OPTIONAL peer.
 - **Shared code — don't reinvent these.** `ngwr/utils` (`coercion` incl.
   `wrNumAttr` for input transforms; plus `dom`, `guards`, `id`, `keyboard`,
-  `css-size`, `css-value`, `fn`, `math` incl. `wrDecimal` and its `Add` /
+  `css-size`, `css-value`, `fn`, `wrElementSize` (17.6: an element's content
+  box as a signal from one `ResizeObserver`, the shape for a NEW observer site;
+  the existing ones were left as they are), `math` incl. `wrDecimal` and its `Add` /
   `Subtract` / `Multiply` / `Divide` / `Compare` / `Round` siblings, the one
   `BigInt` decimal core `wr-table` summaries and `wr-input-number`'s
   `mode="decimal"` both run on, `log`), `ngwr/pipes` (`wrDate`, `wrBytes`,
@@ -448,7 +451,11 @@ one component folder. Reach for them instead of hand-rolling:
   use hand-rolled spacer-row windowing and switch to `aria-activedescendant`
   while virtual. `ngwr/virtual-scroll` is a _separate_ public component wrapping
   `cdk-virtual-scroll-viewport`; the three above deliberately don't use it (the
-  CDK viewport can't host `<tr>` / role-owned list children). Cascader is
+  CDK viewport can't host `<tr>` / role-owned list children). It alone reports
+  where the user is (17.6): `(rangeChange)` with the CDK's rendered range and
+  the item count, and `(nearEnd)`, once per `items().length`, read in an
+  `afterRenderEffect` so a new `items` and the range computed for it arrive
+  together. Cascader is
   deferred: its roving tab stop moves REAL focus between options rather than
   through `aria-activedescendant`, so a windowed column would unrender the
   focused element. Mention is excluded (capped at `maxResults` ≈ 8).

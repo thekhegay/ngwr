@@ -206,6 +206,18 @@ $stage-panel-width: min(16rem, 60%);
   }
 }
 
+// A row a docked panel stands in (a drawer with `dockAt`): `__main` takes what
+// the panel leaves.
+.ngwr-demo-split {
+  display: flex;
+  width: 100%;
+
+  &__main {
+    flex: 1 1 0;
+    min-inline-size: 0;
+  }
+}
+
 // A picture of an open overlay, drawn in place from the library's own classes
 // and carrying `inert` and `aria-hidden="true"`: at rest, so no enter animation,
 // which the library declares at a higher specificity than a demo class has.

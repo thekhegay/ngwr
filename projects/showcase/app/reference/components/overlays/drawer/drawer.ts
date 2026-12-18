@@ -1,7 +1,9 @@
-import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
 
 import { WrButton } from 'ngwr/button';
 import { WrDrawerClose, WrDrawer, WrDrawerContent, WrDrawerFooter, WrDrawerManager, WrDrawerTitle } from 'ngwr/drawer';
+import { WrList, WrListItem } from 'ngwr/list';
+import { WrPlatform } from 'ngwr/platform';
 import { WrSegmented, type WrSegmentedOption } from 'ngwr/segmented';
 
 import { type ChatData, ChatDrawerComponent } from './chat-drawer';
@@ -25,6 +27,8 @@ import {
     DocOverviewComponent,
     WrButton,
     WrSegmented,
+    WrList,
+    WrListItem,
     WrDrawer,
     WrDrawerTitle,
     WrDrawerContent,
@@ -43,6 +47,14 @@ export default class DrawerPageComponent {
   protected readonly open = signal(false);
   protected readonly panelOpen = signal(false);
   protected readonly position = signal<'left' | 'right' | 'top' | 'bottom'>('right');
+  protected readonly phone = inject(WrPlatform).media('(max-width: 48rem)');
+  protected readonly orders = [
+    { id: 4821, client: 'Aster Logistics', total: '$1,240.00', status: 'Packed, leaves Friday' },
+    { id: 4822, client: 'Birch & Co', total: '$310.50', status: 'Waiting for payment' },
+    { id: 4823, client: 'Cedar Freight', total: '$2,075.00', status: 'Delivered' },
+  ] as const;
+  protected readonly orderId = signal<number | null>(null);
+  protected readonly order = computed(() => this.orders.find(order => order.id === this.orderId()) ?? null);
   protected readonly lastResult = signal<string>('—');
   protected readonly savingOpen = signal(false);
   protected readonly saving = signal(false);
@@ -62,6 +74,39 @@ export default class DrawerPageComponent {
   }
 
   protected readonly snippets = {
+    docked: `<div class="orders">
+  <wr-list class="orders__list">
+    @for (order of orders; track order.id) {
+      <wr-list-item interactive (click)="orderId.set(order.id)">{{ order.client }}</wr-list-item>
+    }
+  </wr-list>
+
+  <wr-drawer
+    [open]="order() !== null"
+    (openChange)="orderId.set(null)"
+    dockAt="(min-width: 80rem)"
+    [hasBackdrop]="phone()"
+    [width]="phone() ? '100vw' : '18rem'"
+  >
+    <h2 wrDrawerTitle>Order {{ order()?.id }}</h2>
+    <div wrDrawerContent>…</div>
+  </wr-drawer>
+</div>`,
+    dockedTs: `import { WrPlatform } from 'ngwr/platform';
+
+export class Orders {
+  protected readonly phone = inject(WrPlatform).media('(max-width: 48rem)');
+  protected readonly orderId = signal<number | null>(null);
+  protected readonly order = computed(() => this.orders.find(order => order.id === this.orderId()) ?? null);
+}`,
+    dockedScss: `.orders {
+  display: flex;
+}
+
+.orders__list {
+  flex: 1 1 0;
+  min-inline-size: 0;
+}`,
     keepOpen: `<wr-drawer [(open)]="open" [keepOpen]="saving()">
   <h2 wrDrawerTitle>Rename folder</h2>
   <div wrDrawerContent>
@@ -167,6 +212,13 @@ export class ChatComponent {
       description: 'Show the dimming backdrop and make the drawer modal. `false` gives a non-modal panel.',
       type: 'boolean',
       default: 'true',
+    },
+    {
+      name: 'dockAt',
+      description:
+        'A media query. While it matches, an open `left` or `right` drawer is a column in the page where the element stands, not an overlay.',
+      type: 'string | null',
+      default: 'null',
     },
     { name: 'closeOnBackdropClick', description: 'Close when backdrop is clicked.', type: 'boolean', default: 'true' },
     { name: 'closeOnEscape', description: 'Close on Escape.', type: 'boolean', default: 'true' },

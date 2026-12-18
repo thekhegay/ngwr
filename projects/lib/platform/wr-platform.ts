@@ -31,6 +31,7 @@ const RETURN_AFTER = 60_000;
  * - `userAgent`: `navigator.userAgent` or `null` on the server.
  * - `prefersDark`: signal mirroring `(prefers-color-scheme: dark)`.
  * - `prefersReducedMotion`: signal mirroring `(prefers-reduced-motion: reduce)`.
+ * - `media()`: a live signal for any media query; `false` on the server.
  * - `pageVisible`: signal following `visibilitychange`; `true` on the server.
  * - `online`: signal following `online` / `offline`; `true` on the server.
  * - `onReturn()`: a callback for the page becoming visible after a real absence.
@@ -60,8 +61,11 @@ export class WrPlatform {
   // Above `pageVisible`, whose initializer sets it when the page boots hidden.
   private hiddenSince: number | null = null;
 
-  readonly prefersDark: Signal<boolean> = this.mediaSignal('(prefers-color-scheme: dark)');
-  readonly prefersReducedMotion: Signal<boolean> = this.mediaSignal('(prefers-reduced-motion: reduce)');
+  // Above the two preference signals, which read through it.
+  private readonly mediaSignals = new Map<string, Signal<boolean>>();
+
+  readonly prefersDark: Signal<boolean> = this.media('(prefers-color-scheme: dark)');
+  readonly prefersReducedMotion: Signal<boolean> = this.media('(prefers-reduced-motion: reduce)');
 
   /** Whether the page is visible: `document.visibilityState` is not `hidden`. `true` on the server. */
   readonly pageVisible: Signal<boolean> = this.visibilitySignal();
@@ -98,6 +102,31 @@ export class WrPlatform {
     };
     owner.onDestroy(stop);
     return stop;
+  }
+
+  /**
+   * Whether the document matches a media query, as a live signal. `false` on
+   * the server and where `matchMedia` is missing.
+   *
+   * One signal and one listener per distinct query string for the life of
+   * the service: a call in every instance of a component adds nothing. The
+   * string is the key, so keep a query in a constant.
+   *
+   * @example
+   * ```ts
+   * protected readonly wide = inject(WrPlatform).media('(min-width: 48rem)');
+   * ```
+   *
+   * @param query - A media query, as `matchMedia` takes it.
+   * @returns A read-only signal, shared by every call with the same string.
+   */
+  media(query: string): Signal<boolean> {
+    let sig = this.mediaSignals.get(query);
+    if (!sig) {
+      sig = this.mediaSignal(query);
+      this.mediaSignals.set(query, sig);
+    }
+    return sig;
   }
 
   private mediaSignal(query: string): Signal<boolean> {

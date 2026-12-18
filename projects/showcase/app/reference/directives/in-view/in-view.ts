@@ -1,6 +1,7 @@
 import { Component, signal } from '@angular/core';
 
 import { WrInView } from 'ngwr/directives';
+import { WrSkeleton } from 'ngwr/skeleton';
 
 import {
   DocApiComponent,
@@ -15,15 +16,45 @@ import {
 @Component({
   selector: 'ngwr-in-view-page',
   templateUrl: './in-view.html',
-  imports: [WrInView, DocPageComponent, DocSectionComponent, DocSnippetComponent, DocApiComponent, DocSeeAlsoComponent],
+  imports: [
+    WrInView,
+    WrSkeleton,
+    DocPageComponent,
+    DocSectionComponent,
+    DocSnippetComponent,
+    DocApiComponent,
+    DocSeeAlsoComponent,
+  ],
 })
 export default class InViewPage {
   protected readonly seen = signal(false);
+
+  protected readonly total = 30;
+  protected readonly rows = signal<readonly number[]>([]);
+
+  protected loadMore(): void {
+    const from = this.rows().length;
+    this.rows.update(rows => [...rows, ...Array.from({ length: 3 }, (_, i) => from + i + 1)]);
+  }
 
   protected readonly snippets = {
     usage: `<section (wrInView)="seen.set($event)" [wrInViewThreshold]="0.5">…</section>
 
 <img wrInViewOnce (wrInView)="track()" src="hero.webp" alt="" />`,
+    loadMore: `@for (row of rows(); track row) {
+  <p>Row {{ row }}</p>
+}
+@if (rows().length < total) {
+  <wr-skeleton (wrInView)="$event && loadMore()" [wrInViewKey]="rows().length" />
+}`,
+    loadMoreTs: `protected readonly total = 30;
+protected readonly rows = signal<readonly number[]>([]);
+
+// Three rows a page: less than the box holds, so the skeleton stays on screen.
+protected loadMore(): void {
+  const from = this.rows().length;
+  this.rows.update(rows => [...rows, ...Array.from({ length: 3 }, (_, i) => from + i + 1)]);
+}`,
   };
 
   protected readonly api: readonly DocApiRow[] = [
@@ -43,6 +74,13 @@ export default class InViewPage {
       description: 'Stop watching after the first entry.',
       type: 'boolean',
       default: 'false',
+    },
+    {
+      name: '[wrInViewKey]',
+      description:
+        'Ask again when this value changes: a host still in view fires `true` once more after the next render. Out of view it does nothing.',
+      type: 'unknown',
+      default: 'undefined',
     },
   ];
 

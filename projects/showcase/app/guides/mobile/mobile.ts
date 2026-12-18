@@ -48,19 +48,12 @@ provideWr(withDensity({ defaultDensity: 'touch' }));
     flex-direction: row;
   }
 }`,
-    media: `import { BreakpointObserver } from '@angular/cdk/layout';
-import { inject } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { map } from 'rxjs';
+    media: `import { inject } from '@angular/core';
+import { WrPlatform } from 'ngwr/platform';
 
 export class Toolbar {
-  private readonly breakpoints = inject(BreakpointObserver);
-
-  // 768px is the \`md\` breakpoint in ngwr/breakpoints.
-  protected readonly isMd = toSignal(
-    this.breakpoints.observe('(min-width: 768px)').pipe(map(state => state.matches)),
-    { initialValue: false }
-  );
+  // 48rem is the \`md\` breakpoint in ngwr/breakpoints. Live, false on the server.
+  protected readonly isMd = inject(WrPlatform).media('(min-width: 48rem)');
 }`,
   };
 }

@@ -1,0 +1,59 @@
+<ngwr-doc-page
+  title="wrElementSize"
+  since="17.6.0"
+  description="The size of an element as a signal, from one `ResizeObserver` that stops with its injection context."
+  [keywords]="['wrElementSize', 'ResizeObserver', 'resize', 'size', 'width', 'height', 'signal', 'utils']"
+  [labels]="['Util']"
+>
+  <ngwr-doc-section
+    title="Usage"
+    description="Pass an element or its `ElementRef`, in an injection context. The signal holds the content box: no padding, no border, not rounded. A report with the same size sets nothing."
+  >
+    <ngwr-doc-snippet [code]="snippet" language="angular-ts">
+      <div style="display: flex; flex-direction: column; gap: 0.5rem; width: 100%">
+        <ngwr-size-box />
+        <small style="color: var(--wr-color-on-surface-muted)">Drag the corner of the box.</small>
+      </div>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section title="Rules">
+    <div class="ngwr-table">
+      <table>
+        <thead>
+          <tr>
+            <th>When</th>
+            <th>The signal holds</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Before the first report</th>
+            <td><code>0 × 0</code>. The observer reports before the first paint.</td>
+          </tr>
+          <tr>
+            <th scope="row">On the server</th>
+            <td><code>0 × 0</code>, and no observer is made.</td>
+          </tr>
+          <tr>
+            <th scope="row">An inline element</th>
+            <td>
+              <code>0 × 0</code>: an inline box has no content box to report. A component host is inline until it sets a
+              <code>display</code>.
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">After the context is destroyed</th>
+            <td>The last size. The observer is disconnected.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section title="API">
+    <ngwr-doc-api [rows]="api" />
+  </ngwr-doc-section>
+
+  <ngwr-doc-see-also [links]="related" />
+</ngwr-doc-page>

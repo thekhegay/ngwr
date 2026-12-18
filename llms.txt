@@ -559,9 +559,8 @@ https://ngwr.dev/reference/utils/wr-typeahead
   nothing from it. Two calls are NOT no-ops there and ship an overlay into a
   cached page: `WrToast.show()` and `WrDialog.open()` (`WrTour.start()` is the
   one that returns early) — guard them with `afterNextRender` or `WrPlatform`'s
-  `isBrowser`. A breakpoint signal has no viewport to measure (ngwr ships none
-  since v15 removed `ngwr/media`; the CDK's `BreakpointObserver` answers `false`
-  until hydration): reflow with the `responsive` container-query modifiers
+  `isBrowser`. A breakpoint signal has no viewport to measure
+  (`WrPlatform.media(query)` answers `false` until hydration): reflow with the `responsive` container-query modifiers
   rather than a template branch. The scheme needs
   nothing on the server when it follows the OS, since that is CSS; a visitor
   who CHOSE light or dark has that choice in `localStorage`, which a server
@@ -575,7 +574,8 @@ https://ngwr.dev/reference/utils/wr-typeahead
   vibration feedback.
 - **Large datasets** — `virtualScroll` is an opt-in input on `wr-table`,
   `wr-tree` and `wr-select` (search mode), alongside the standalone
-  `wr-virtual-scroll` wrapper.
+  `wr-virtual-scroll` wrapper, whose `(nearEnd)` output asks for the next
+  page of a feed and `(rangeChange)` reports the rendered range.
 - **Testing** — CDK component harnesses ship beside the components they drive, at
   `ngwr/<entry>/testing` (`ngwr/select/testing`, `ngwr/charts/bar-chart/testing`).
   Every control, every overlay and every chart has one: the form controls
@@ -587,8 +587,8 @@ https://ngwr.dev/reference/utils/wr-typeahead
   `cascader`, `mention`), the data views (`table`, `tree`, `graph`,
   `sortable-list`), the navigation and disclosure set (`tabs`, `stepper`,
   `carousel`, `pagination`, `collapse`, `transfer`, `sidebar`, `breadcrumbs`,
-  `burger`), and `alert`, `load-state`, `comment`, `compare`, `copy-value`,
-  `date-stamp`, `resizable`, `pull-to-refresh`, `splitter`, `speed-dial`,
+  `burger`), and `alert`, `skeleton`, `timeline`, `page-header`, `load-state`,
+  `comment`, `compare`, `copy-value`, `date-stamp`, `resizable`, `pull-to-refresh`, `splitter`, `speed-dial`,
   `lightbox`, `tour`, `calendar`, `event-calendar`, `window` and
   `image-cropper`. `WrCalendarDayHarness` ships under two entry points, since a
   date picker's popup IS a calendar. The animation effects and
@@ -607,7 +607,7 @@ https://ngwr.dev/reference/utils/wr-typeahead
   group / item, `WrRadioGroupHarness` + radio, `WrCheckboxGroupHarness` +
   checkbox, `WrSliderHarness` + thumb, `WrInputOtpHarness` + box, `WrRatingHarness` + item, `WrContextMenuHarness` +
   item (submenus included), `WrMentionHarness` + option, `WrTransferHarness` +
-  pane / item.
+  pane / item, `WrTimelineHarness` + item.
   A unit test has no layout, so anything a mouse would drag (slider, rating,
   file-upload's drop zone) is driven by the KEYBOARD or by real events, never by
   coordinates. Guide: https://ngwr.dev/guides/testing

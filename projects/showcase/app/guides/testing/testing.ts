@@ -786,6 +786,30 @@ it('walks focus without moving the selection', async () => {
   expect(await folders.getSelection()).toEqual(['Sent']);
 });`,
 
+    skeleton: `it('shows placeholders until the rows arrive', async () => {
+  expect(await loader.getAllHarnesses(WrSkeletonHarness)).toHaveLength(3);
+
+  request.flush(rows);
+  expect(await loader.hasHarness(WrSkeletonHarness)).toBe(false);
+});`,
+
+    timeline: `it('lists the order history in order', async () => {
+  const history = await loader.getHarness(WrTimelineHarness);
+  expect(await history.getItemTitles()).toEqual(['Ordered', 'Paid', 'Shipped']);
+
+  const [shipped] = await history.getItems({ title: 'Shipped' });
+  expect(await shipped.getTime()).toBe('12 May');
+  expect(await shipped.getText()).toContain('Tracking number');
+});`,
+
+    pageHeader: `it('goes back from the order page', async () => {
+  const header = await loader.getHarness(WrPageHeaderHarness);
+  expect(await header.getTitle()).toBe('Order 1042');
+  expect(await header.getActionLabels()).toEqual(['Back', 'Save']);
+
+  await header.clickAction('Back');
+});`,
+
     backTop: `it('goes back to the top', async () => {
   const toTop = vi.spyOn(TestBed.inject(WrScroll), 'toTop');
   Object.defineProperty(window, 'scrollY', { value: 800, configurable: true });
@@ -1380,6 +1404,11 @@ export class MyWidgetHarness extends ComponentHarness {
       name: 'hasBackdrop() / clickBackdrop()',
       description: "This drawer's backdrop.",
       type: 'Promise<boolean> | Promise<void>',
+    },
+    {
+      name: 'isDocked()',
+      description: 'Whether it is drawn in the page (`dockAt`), not as an overlay.',
+      type: 'Promise<boolean>',
     },
     { name: 'isFocusTrapped()', description: 'Whether focus is inside the drawer.', type: 'Promise<boolean>' },
   ];
@@ -3058,6 +3087,43 @@ export class MyWidgetHarness extends ComponentHarness {
       name: 'click()',
       description: 'Throws while the button is hidden. Spy on `WrScroll.toTop` to see the request.',
       type: 'Promise<void>',
+    },
+  ];
+
+  protected readonly skeletonApi: readonly DocApiRow[] = [
+    {
+      name: 'isAnimated() / getLineCount() / isBusy()',
+      description:
+        '`WrSkeletonHarness`. Presence is `loader.hasHarness()`. `isAnimated()` is the `animated` input, not motion on screen. Filter: `animated`.',
+      type: 'Promise<boolean> | Promise<number> | Promise<boolean>',
+    },
+  ];
+
+  protected readonly timelineApi: readonly DocApiRow[] = [
+    {
+      name: 'getItems(filters?) / getItemTitles() / getOrientation()',
+      description: '`WrTimelineHarness`. Its own items only, in DOM order. Filter: `itemTitle`.',
+      type: "Promise<WrTimelineItemHarness[]> | Promise<(string | null)[]> | Promise<'vertical' | 'horizontal'>",
+    },
+    {
+      name: 'Item: getTitle() / getTime() / getText() / getColor()',
+      description:
+        '`WrTimelineItemHarness`. Title and time are `null` when the item has none. `getText()` is the projected body. Filters: `title`, `text`.',
+      type: 'Promise<string | null> | Promise<string> | Promise<WrTimelineColor>',
+    },
+  ];
+
+  protected readonly pageHeaderApi: readonly DocApiRow[] = [
+    {
+      name: 'getTitle() / getSubtitle()',
+      description: '`WrPageHeaderHarness`. `null` when the header has none. Filter: `title`.',
+      type: 'Promise<string | null>',
+    },
+    {
+      name: 'getActionLabels() / clickAction(text)',
+      description:
+        'The buttons and links in `[wrPageHeaderActions]`, a Back button included. `clickAction()` throws when no action has that text.',
+      type: 'Promise<string[]> | Promise<void>',
     },
   ];
 

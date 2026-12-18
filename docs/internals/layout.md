@@ -29,6 +29,7 @@ A pnpm + Angular CLI monorepo with four projects:
   the data views (`table`, `tree`, `graph`, `sortable-list`, `list`), the navigation / disclosure set (`tabs`,
   `stepper`, `carousel`, `pagination`, `collapse`, `transfer`, `sidebar`, `bottom-nav`, `breadcrumbs`, `burger`), `splitter`,
   `resizable`, `compare`, `alert`, `empty`, `result`, `statistic`, `badge` (the tag), `back-top`,
+  `skeleton`, `timeline`, `page-header`,
   `pull-to-refresh`, `speed-dial`, `load-state`, `copy-value`, `date-stamp`,
   `lightbox`, `tour`, `calendar`, `event-calendar`, `window`, `image-cropper`
   and **every chart** — each at
