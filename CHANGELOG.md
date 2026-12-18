@@ -1,5 +1,23 @@
 # Changelog
 
+## [17.6.0](https://github.com/thekhegay/ngwr/compare/v17.5.1...v17.6.0) (2026-12-18)
+
+### Features
+
+* **directives:** fire in view again when its key changes ([ac303b3](https://github.com/thekhegay/ngwr/commit/ac303b3c611aab33b5572cf682ed8a19aeb2f14e))
+* **drawer:** dock beside the content at a media query ([9a91fa2](https://github.com/thekhegay/ngwr/commit/9a91fa2cece22f8dc992123a2d2ff959c69b5efb))
+* **drawer:** find and drive a docked drawer in the harness ([2f7655b](https://github.com/thekhegay/ngwr/commit/2f7655b4075f21082e98508524b862a43e4bcce1))
+* **platform:** add a public media query signal ([6757d5f](https://github.com/thekhegay/ngwr/commit/6757d5fcd017b2cc1e6d3ec506a11f7dffccf3de))
+* **testing:** harnesses for skeleton, timeline and page header ([1b52d74](https://github.com/thekhegay/ngwr/commit/1b52d7483c36435ee2137ef7e632f70cfb7b92b6))
+* **utils:** add an element size signal ([ee0fe0f](https://github.com/thekhegay/ngwr/commit/ee0fe0feca7843050db1cf1d2fdd6f7a64b3fd3a))
+* **virtual-scroll:** report the rendered range and the near end ([7426936](https://github.com/thekhegay/ngwr/commit/74269364f6e85ef69ddd110fc0d2338b9b3d1358))
+
+### Bug Fixes
+
+* **drawer:** read the focused element only in the browser ([c9d0bf4](https://github.com/thekhegay/ngwr/commit/c9d0bf4422ade74096c8ad211f5f06a861ba8b69))
+* **scripts:** let the quality scan pass a spec made only of it.each ([25dae4f](https://github.com/thekhegay/ngwr/commit/25dae4f10e59659ac9835047c2124c918c891861))
+* **scripts:** read a hyphen as no default in the api docs check ([1e022fa](https://github.com/thekhegay/ngwr/commit/1e022fabe3d7ed92d8df80db366875e5898ff043))
+
 ## [17.5.1](https://github.com/thekhegay/ngwr/compare/v17.5.0...v17.5.1) (2026-12-18)
 
 ### Bug Fixes
