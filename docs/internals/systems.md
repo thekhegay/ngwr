@@ -38,7 +38,7 @@ one component folder. Reach for them instead of hand-rolling:
   opt-in and is gone: an app that never called it shared NG-ZORRO's container,
   which is the collision that decided it. **A new overlay injects `WR_OVERLAY`,
   never CDK's `Overlay`** — CDK's lands it in the shared container, and nothing
-  fails to say so. Overlays always float: v15 deleted the responsive bottom
+  fails to say so. **Service-opened content injects from the root.** `WrDialog`, `WrDrawerManager` and `WrWindowManager` create the content under the root `EnvironmentInjector`, so a service from a route's or a component's `providers` is not available inside `dialog.open(Comp)`: pass it through `data`, or provide it at the root. Overlays always float: v15 deleted the responsive bottom
   sheet (`provideWrResponsiveOverlays()`, `wrPresentAsSheet` and the
   `responsive` switch on five overlays) for the reason the Mobile primitives
   bullet gives, and a sheet on a phone is a bottom `wr-drawer` the app opens

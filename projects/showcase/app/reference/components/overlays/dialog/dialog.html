@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Dialog"
-  updated="17.7.0"
+  updated="17.8.0"
   description="Open any component as a modal dialog and await its result."
   [keywords]="[
     'dialog',
@@ -237,6 +237,13 @@
     description="Inject `WrDialogRef` and call `close(result)`; `[wrDialogClose]` does the same on click."
   >
     <ngwr-doc-code [code]="snippets.selfClose" language="angular-ts" />
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="What the content can inject"
+    description="The content is created under the root injector, so a service from a route's or a component's `providers` is not there. Pass it through `data`, or provide it at the root. A drawer from `WrDrawerManager` and a window work the same way."
+  >
+    <ngwr-doc-code [code]="snippets.injects" language="angular-ts" />
   </ngwr-doc-section>
 
   <ngwr-doc-section

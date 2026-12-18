@@ -107,6 +107,24 @@ export class EditUserComponent {
     this.ref.close(true);
   }
 }`,
+    injects: `import { WR_DIALOG_DATA, WrDialog } from 'ngwr/dialog';
+
+// OrdersStore comes from the route's providers: the page has it.
+@Component({...})
+export class OrdersPage {
+  private readonly dialog = inject(WrDialog);
+  private readonly store = inject(OrdersStore);
+
+  edit(): void {
+    this.dialog.open(EditOrder, { data: { store: this.store } });
+  }
+}
+
+// inject(OrdersStore) would throw here.
+@Component({...})
+export class EditOrder {
+  private readonly store = inject<EditOrderData>(WR_DIALOG_DATA).store;
+}`,
     closeButton: `dialog.open(EditUserComponent, { closable: false });
 dialog.open(EditUserComponent, { closeLabel: 'Discard changes' });`,
     ariaLabel: `// PhotoViewer renders an image and no [wrDialogTitle].
