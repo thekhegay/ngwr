@@ -686,7 +686,7 @@ function documentedMembers(rows: readonly PageRow[], requireDefault = false): st
 
 /**
  * The spellings of "this input carries no value", which the Default column
- * renders as one thing: an em dash.
+ * renders as one thing: an em dash. A plain hyphen counts too, since new text uses no em dash.
  *
  * `undefined` is on the list because it is what `input<T | undefined>(undefined)`
  * puts in the source's own default slot, and `null` because it is the same
@@ -694,7 +694,7 @@ function documentedMembers(rows: readonly PageRow[], requireDefault = false): st
  * either the token or the dash has told the reader the same true thing. Widening
  * past those three would start excusing prose, which is the next entry down.
  */
-const NOTHING: ReadonlySet<string> = new Set(['', '—', 'null', 'undefined']);
+const NOTHING: ReadonlySet<string> = new Set(['', '—', '-', 'null', 'undefined']);
 
 /**
  * A default whose printed form IS its value.
