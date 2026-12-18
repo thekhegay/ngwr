@@ -144,6 +144,31 @@ guess gets backwards.
   `wrFormatNumber`, `wrFormatPlural`, `wrFormatList`, `wrFormatRelativeTime` and `wrFormatDuration`) and
   `ngwr/validators` already exist.
 
+## Before you write it by hand
+
+Apps on ngwr keep writing these, and each one already ships.
+
+- A chat or log that stays at the bottom, with a "stick" flag and
+  `scrollTop = scrollHeight`: `wrScrollFollow` on the scroll container,
+  `import { WrScrollFollow } from 'ngwr/scroll'`. It also holds the place
+  when older rows load at the top.
+- A `formatFileSize` helper: `wrFormatBytes(size)` in TypeScript or the
+  `wrBytes` pipe, `import { wrFormatBytes, WrBytes } from 'ngwr/pipes'`.
+- `navigator.clipboard.writeText` and a toast:
+  `await inject(WrClipboard).write(text)` resolves `true` when it copied,
+  `import { WrClipboard } from 'ngwr/clipboard'`. On a button,
+  `[wrCopyToClipboard]` from `ngwr/directives`.
+- `online` and `offline` listeners on `window`:
+  `inject(WrPlatform).online`, a signal,
+  `import { WrPlatform } from 'ngwr/platform'`. Its `media(query)` is a
+  live signal for a breakpoint.
+- SCSS that puts form fields side by side: `<form wrForm columns="2">`, and
+  `wrFormSpan` on a field that takes the whole row,
+  `import { WrForm, WrFormSpan } from 'ngwr/form'`.
+- An `@if` chain or a state component for loading, error and empty:
+  `<wr-load-state [resource]="items">` or `[status]`,
+  `import { WrLoadState } from 'ngwr/load-state'`.
+
 ## Setting a component up
 
 ```bash
