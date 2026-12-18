@@ -205,6 +205,7 @@ export const UPDATED = {
   "reference/components/window": "17.3.0",
   "reference/directives/autofocus": "16.6.0",
   "reference/directives/copy-to-clipboard": "16.1.0",
+  "reference/directives/in-view": "17.6.0",
   "reference/directives/typography": "17.0.0",
   "reference/interfaces/catalog": "15.1.0",
   "reference/interfaces/common": "17.3.0",

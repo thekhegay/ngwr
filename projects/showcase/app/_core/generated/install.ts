@@ -462,6 +462,7 @@ export const INSTALL = {
   ],
   "reference/directives/in-view": [
       { path: "ngwr/directives", symbols: ["WrInView"], declarables: ["WrInView"], styled: false },
+      { path: "ngwr/skeleton", symbols: ["WrSkeleton"], declarables: ["WrSkeleton"], styled: true },
   ],
   "reference/directives/typography": [
       { path: "ngwr/typography", symbols: ["WrTypography"], declarables: ["WrTypography"], styled: true },
