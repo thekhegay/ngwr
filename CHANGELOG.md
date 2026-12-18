@@ -1,5 +1,28 @@
 # Changelog
 
+## [17.5.1](https://github.com/thekhegay/ngwr/compare/v17.5.0...v17.5.1) (2026-12-18)
+
+### Bug Fixes
+
+* **a11y:** draw selected states in forced colors ([af75d71](https://github.com/thekhegay/ngwr/commit/af75d71833954521ba57dbfa82f4d744e5d59656))
+* **a11y:** keep focus, thin tracks and vertical tabs drawn in forced colors ([8e3102e](https://github.com/thekhegay/ngwr/commit/8e3102e4f6127800532641ed5cb77af620eb071b))
+* **back-top:** re-check visibility when the threshold changes ([dc858f6](https://github.com/thekhegay/ngwr/commit/dc858f6cd8e4e995253fc6fb68ac2d29689bbb67))
+* **color-picker:** read an unparseable alpha as no colour ([1fb39ea](https://github.com/thekhegay/ngwr/commit/1fb39eaf42b56f3441b05c1604922fa0e2e1eb98))
+* **color-picker:** read an unparseable channel as no colour ([7b409f2](https://github.com/thekhegay/ngwr/commit/7b409f2426eb86df52b304a5155653198c6da117))
+* **form:** keep the editor frame red in an invalid field ([9c8ac69](https://github.com/thekhegay/ngwr/commit/9c8ac697dbce892d04185f8484d06f0a6d34a2fa))
+* **input-otp:** complete and split a code by its cells, not its code units ([6cc45f8](https://github.com/thekhegay/ngwr/commit/6cc45f82fd659e0773b79dc31bf3ceeb0c68d94e))
+* **input-otp:** keep a pasted emoji whole in text mode ([2ca3349](https://github.com/thekhegay/ngwr/commit/2ca3349394006ddbf5201ff25204bfa7c5f251ef))
+* **keyboard:** leave modifier plus arrow to the browser in three more controls ([41f18d3](https://github.com/thekhegay/ngwr/commit/41f18d32e8feac536d99866310cca0a10b04e51d))
+* **pull-to-refresh:** leave a scrolled nested scroller to scroll back up ([19db4b0](https://github.com/thekhegay/ngwr/commit/19db4b05fe26f88bd19a9c940857fedbcfec69ec))
+* **schema-form:** check a field's type again when its value changes ([9693e92](https://github.com/thekhegay/ngwr/commit/9693e92e2ffcfcf5e7abac609b8ef33c23eb9502))
+* **schema-form:** stop the dev checks tracking field values ([ccf093d](https://github.com/thekhegay/ngwr/commit/ccf093d5f64e33fd903ef7bc55fff0ead7084f99))
+
+### Performance Improvements
+
+* **command-palette:** index each row once instead of scanning the list ([5cc0850](https://github.com/thekhegay/ngwr/commit/5cc085098540a970fda7405ac8e603953dd3931e))
+* **list:** read multiple selection from a set ([2561d2b](https://github.com/thekhegay/ngwr/commit/2561d2b139d31cc06eacdffc9e630e86ba4dcae9))
+* **tag:** watch the label only while the tag is closable ([0e9448b](https://github.com/thekhegay/ngwr/commit/0e9448b7dc8c32a2f7f8deef07dd275c808e5ecf))
+
 ## [17.5.0](https://github.com/thekhegay/ngwr/compare/v17.4.1...v17.5.0) (2026-12-17)
 
 ### Features
