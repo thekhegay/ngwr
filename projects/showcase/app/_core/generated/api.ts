@@ -868,7 +868,7 @@ export const API = {
   // <[wrForm]>
   WrForm: [
     { name: "inline", description: "Lay the fields out in a wrapping row, aligned on their bottom edge. `columns` is ignored.", type: "boolean", default: "false" },
-    { name: "columns", description: "How many equal columns a row holds. Below a form width of `30rem` every field takes a full row.", type: "number", default: "1" },
+    { name: "columns", description: "How many equal columns a row holds. On a screen narrower than `30rem` every field takes a full row.", type: "number", default: "1" },
   ],
   // <wr-form-error>
   WrFormError: [
