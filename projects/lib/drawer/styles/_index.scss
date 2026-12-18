@@ -17,6 +17,18 @@
   outline: none;
 }
 
+// Docked (`dockAt`): the host is a column in the page flow, and its panel
+// sticks to the top of the viewport while the page scrolls beside it.
+.wr-drawer--docked {
+  display: block;
+  flex: none;
+  max-width: 100%;
+}
+
+.wr-drawer--docked:focus {
+  outline: none;
+}
+
 // Horizontal drawers stretch full-height. The height moved off the CDK inline
 // style so it can use `dvh`; the panel's `height: 100%` then fills it.
 .wr-drawer-overlay--left,
@@ -131,6 +143,30 @@
   &--bottom {
     animation: wr-drawer-slide-bottom var(--wr-duration-slow) var(--wr-overlay-ease);
     border-top: 1px solid var(--wr-drawer-panel-border);
+  }
+
+  // In the page flow the column mirrors with the row it stands in, so the edge
+  // facing the content is logical here, unlike the overlay's physical one.
+  &--docked {
+    // Room for a sticky header above the panel.
+    --wr-drawer-dock-top: 0px;
+    --wr-drawer-dock-shadow: none;
+
+    position: sticky !important;
+    inset-block-start: var(--wr-drawer-dock-top);
+    height: auto;
+    // As tall as the row it stands in, up to the viewport.
+    min-height: min(100%, calc(100dvh - var(--wr-drawer-dock-top)));
+    max-height: calc(100dvh - var(--wr-drawer-dock-top));
+    border: 0;
+    box-shadow: var(--wr-drawer-dock-shadow);
+    animation: none;
+  }
+  &--docked.wr-drawer__panel--right {
+    border-inline-start: 1px solid var(--wr-drawer-panel-border);
+  }
+  &--docked.wr-drawer__panel--left {
+    border-inline-end: 1px solid var(--wr-drawer-panel-border);
   }
 
   // Rounded leading corners

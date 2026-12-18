@@ -622,3 +622,122 @@ describe('WrDrawerHarness — two drawers open at once', () => {
     expect((await rootLoader.getAllHarnesses(WrDrawerHarness)).length).toBe(1);
   });
 });
+
+@Component({
+  imports: [WrDrawer, WrDrawerContent, WrDrawerTitle],
+  template: `
+    <wr-drawer [(open)]="open" [position]="position()" dockAt="(min-width: 75rem)">
+      <h2 wrDrawerTitle>Order 4821</h2>
+      <div wrDrawerContent>Shipped on Monday.</div>
+    </wr-drawer>
+  `,
+})
+class DockHost {
+  readonly open = signal(false);
+  readonly position = signal<WrDrawerPosition>('right');
+}
+
+/** A docked drawer has no overlay: the `<wr-drawer>` host carries the role and holds the panel. */
+describe('WrDrawerHarness — docked <wr-drawer>', () => {
+  let fixture: ReturnType<typeof TestBed.createComponent<DockHost>>;
+  let rootLoader: ReturnType<typeof TestbedHarnessEnvironment.documentRootLoader>;
+
+  const open = async (): Promise<WrDrawerHarness> => {
+    fixture.componentInstance.open.set(true);
+    await fixture.whenStable();
+    return rootLoader.getHarness(WrDrawerHarness);
+  };
+
+  beforeEach(() => {
+    stubLayout();
+    vi.stubGlobal('matchMedia', () => ({
+      matches: true,
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined,
+    }));
+    vi.spyOn(window, 'scroll').mockImplementation(() => undefined);
+
+    TestBed.resetTestingModule();
+    fixture = TestBed.createComponent(DockHost);
+    fixture.detectChanges();
+    rootLoader = TestbedHarnessEnvironment.documentRootLoader(fixture);
+  });
+
+  afterEach(() => {
+    fixture.destroy();
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
+
+  it('is found only while open, filtered by title and position', async () => {
+    expect(await rootLoader.getHarnessOrNull(WrDrawerHarness)).toBeNull();
+
+    const drawer = await open();
+
+    expect(await drawer.isOpen()).toBe(true);
+    expect(await drawer.isDocked()).toBe(true);
+    expect(await drawer.getTitleText()).toBe('Order 4821');
+    expect(await drawer.getContentText()).toBe('Shipped on Monday.');
+    expect(
+      await rootLoader.getHarnessOrNull(WrDrawerHarness.with({ title: 'Order 4821', position: 'right' }))
+    ).not.toBeNull();
+    expect(await rootLoader.getHarnessOrNull(WrDrawerHarness.with({ title: 'Other' }))).toBeNull();
+    expect(await rootLoader.getHarnessOrNull(WrDrawerHarness.with({ position: 'left' }))).toBeNull();
+  });
+
+  it('reads the side off the panel', async () => {
+    fixture.componentInstance.position.set('left');
+    const drawer = await open();
+
+    expect(await drawer.getPosition()).toBe('left');
+    expect(await drawer.isSheet()).toBe(false);
+  });
+
+  it('is a non-modal landmark named by its title, with no backdrop', async () => {
+    const drawer = await open();
+
+    expect(await drawer.getRole()).toBe('complementary');
+    expect(await drawer.isModal()).toBe(false);
+    expect(await drawer.hasBackdrop()).toBe(false);
+    expect(await drawer.isLabelledByTitle()).toBe(true);
+  });
+
+  it('closes through the dismiss button and reports closed on a held harness', async () => {
+    const drawer = await open();
+
+    await drawer.close();
+    await fixture.whenStable();
+
+    expect(fixture.componentInstance.open()).toBe(false);
+    expect(await drawer.isOpen()).toBe(false);
+    expect(await drawer.isDocked()).toBe(false);
+    expect(await rootLoader.getHarnessOrNull(WrDrawerHarness)).toBeNull();
+  });
+
+  it('closes on Escape', async () => {
+    const drawer = await open();
+
+    await drawer.sendEscape();
+    await fixture.whenStable();
+
+    expect(fixture.componentInstance.open()).toBe(false);
+    expect(await drawer.isOpen()).toBe(false);
+  });
+
+  it('reports an overlay drawer as not docked', async () => {
+    vi.stubGlobal('matchMedia', () => ({
+      matches: false,
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined,
+    }));
+    TestBed.resetTestingModule();
+    fixture = TestBed.createComponent(DockHost);
+    fixture.detectChanges();
+    rootLoader = TestbedHarnessEnvironment.documentRootLoader(fixture);
+
+    const drawer = await open();
+
+    expect(await drawer.isDocked()).toBe(false);
+    expect(await drawer.isModal()).toBe(true);
+  });
+});
