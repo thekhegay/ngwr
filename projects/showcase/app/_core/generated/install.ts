@@ -545,6 +545,9 @@ export const INSTALL = {
       { path: "ngwr/input-number", symbols: ["WrInputNumber"], declarables: ["WrInputNumber"], styled: true },
       { path: "ngwr/utils", symbols: ["wrDecimalAdd"], declarables: [], styled: false },
   ],
+  "reference/utils/wr-element-size": [
+      { path: "ngwr/utils", symbols: ["wrElementSize"], declarables: [], styled: false },
+  ],
   "reference/utils/wr-is-safe-css-value": [
       { path: "ngwr/utils", symbols: ["wrIsSafeCssValue"], declarables: [], styled: false },
   ],

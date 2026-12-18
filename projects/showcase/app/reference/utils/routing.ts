@@ -49,6 +49,7 @@ export default [
   { path: utils.wrAction.path, loadComponent: () => import('./wr-action/wr-action') },
   { path: utils.wrDecimal.path, loadComponent: () => import('./wr-decimal/wr-decimal') },
   { path: utils.wrDownloadBlob.path, loadComponent: () => import('./wr-download-blob/wr-download-blob') },
+  { path: utils.wrElementSize.path, loadComponent: () => import('./wr-element-size/wr-element-size') },
   { path: utils.wrInitials.path, loadComponent: () => import('./wr-initials/wr-initials') },
   { path: utils.wrSlug.path, loadComponent: () => import('./wr-slug/wr-slug') },
   { path: utils.wrPoll.path, loadComponent: () => import('./wr-poll/wr-poll') },

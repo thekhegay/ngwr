@@ -81,6 +81,7 @@ export const SINCE = {
   "reference/utils/wr-action": "15.5.0",
   "reference/utils/wr-decimal": "15.5.0",
   "reference/utils/wr-download-blob": "15.5.0",
+  "reference/utils/wr-element-size": "17.6.0",
   "reference/utils/wr-feature": "15.0.0",
   "reference/utils/wr-focus-first-invalid": "16.6.0",
   "reference/utils/wr-http-error-text": "16.6.0",

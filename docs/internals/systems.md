@@ -277,7 +277,9 @@ one component folder. Reach for them instead of hand-rolling:
   OPTIONAL peer.
 - **Shared code — don't reinvent these.** `ngwr/utils` (`coercion` incl.
   `wrNumAttr` for input transforms; plus `dom`, `guards`, `id`, `keyboard`,
-  `css-size`, `css-value`, `fn`, `math` incl. `wrDecimal` and its `Add` /
+  `css-size`, `css-value`, `fn`, `wrElementSize` (17.6: an element's content
+  box as a signal from one `ResizeObserver`, the shape for a NEW observer site;
+  the existing ones were left as they are), `math` incl. `wrDecimal` and its `Add` /
   `Subtract` / `Multiply` / `Divide` / `Compare` / `Round` siblings, the one
   `BigInt` decimal core `wr-table` summaries and `wr-input-number`'s
   `mode="decimal"` both run on, `log`), `ngwr/pipes` (`wrDate`, `wrBytes`,
