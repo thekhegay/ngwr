@@ -1405,6 +1405,11 @@ export class MyWidgetHarness extends ComponentHarness {
       description: "This drawer's backdrop.",
       type: 'Promise<boolean> | Promise<void>',
     },
+    {
+      name: 'isDocked()',
+      description: 'Whether it is drawn in the page (`dockAt`), not as an overlay.',
+      type: 'Promise<boolean>',
+    },
     { name: 'isFocusTrapped()', description: 'Whether focus is inside the drawer.', type: 'Promise<boolean>' },
   ];
 

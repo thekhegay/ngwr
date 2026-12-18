@@ -47,8 +47,11 @@ const POSITIONS: readonly WrDrawerPosition[] = ['left', 'right', 'top', 'bottom'
  * @see https://ngwr.dev/guides/testing
  */
 export class WrDrawerHarness extends ContentContainerComponentHarness {
-  /** The overlay pane both flavours create. A closed drawer has none. */
-  static hostSelector = '.wr-drawer-overlay';
+  /**
+   * The overlay pane both flavours create, or the `<wr-drawer>` host itself while
+   * it is docked (`dockAt`). A closed drawer has neither.
+   */
+  static hostSelector = '.wr-drawer-overlay, wr-drawer.wr-drawer--docked';
 
   /** Build a predicate that narrows the query — drawers can be stacked. */
   static with(options: WrDrawerHarnessFilters = {}): HarnessPredicate<WrDrawerHarness> {
@@ -73,9 +76,16 @@ export class WrDrawerHarness extends ContentContainerComponentHarness {
    * Attachment is the test, not a class: disposal takes the pane out of the
    * document along with its wrapper, so the `body` ancestor in the selector is what
    * distinguishes a live panel from the detached element a stale harness holds.
+   * A docked drawer stays in the page when it closes, so there the `--docked`
+   * class is the test.
    */
   async isOpen(): Promise<boolean> {
-    return (await this.host()).matchesSelector('body .wr-drawer-overlay');
+    return (await this.host()).matchesSelector('body .wr-drawer-overlay, body wr-drawer.wr-drawer--docked');
+  }
+
+  /** Whether the drawer is drawn in the page beside the content (`dockAt` matches) rather than as an overlay. */
+  async isDocked(): Promise<boolean> {
+    return (await this.host()).hasClass('wr-drawer--docked');
   }
 
   /** The `[wrDrawerTitle]` text, or `null` when the drawer has no title. */
@@ -99,14 +109,16 @@ export class WrDrawerHarness extends ContentContainerComponentHarness {
    * The edge the drawer is attached to.
    *
    * Read from the overlay's own side modifier, which both flavours set and consumer
-   * CSS targets. It is a real mode axis rather than a style flag: left/right size
+   * CSS targets, or from the panel's side modifier while docked. It is a real mode axis rather than a style flag: left/right size
    * themselves from `width` and stretch full-height, top/bottom span the viewport
    * and size themselves from `height` / `maxHeight`.
    */
   async getPosition(): Promise<WrDrawerPosition> {
-    const host = await this.host();
+    const docked = await this.isDocked();
+    const element = docked ? await this.panel() : await this.host();
+    const prefix = docked ? 'wr-drawer__panel' : 'wr-drawer-overlay';
     for (const position of POSITIONS) {
-      if (await host.hasClass(`wr-drawer-overlay--${position}`)) return position;
+      if (await element.hasClass(`${prefix}--${position}`)) return position;
     }
     throw new Error(
       'WrDrawerHarness.getPosition(): this overlay carries no `wr-drawer-overlay--<side>` class. ' +
@@ -150,6 +162,7 @@ export class WrDrawerHarness extends ContentContainerComponentHarness {
 
   /** Whether the drawer is marked `aria-modal` — the promise the backdrop and focus trap make. */
   async isModal(): Promise<boolean> {
+    if (await this.isDocked()) return false;
     return (await (await this.host()).getAttribute('aria-modal')) === 'true';
   }
 
@@ -236,6 +249,7 @@ export class WrDrawerHarness extends ContentContainerComponentHarness {
 
   /** Whether the drawer dims the page behind it (`hasBackdrop`, the default). */
   async hasBackdrop(): Promise<boolean> {
+    if (await this.isDocked()) return false;
     return (await this.backdrop()) !== null;
   }
 
