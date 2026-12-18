@@ -1645,7 +1645,7 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     background: transparent;
     color: var(--wr-table-filter-search-color);
     font: inherit;
-    font-size: var(--wr-table-filter-search-font-size);
+    font-size: max(var(--wr-table-filter-search-font-size), var(--wr-density-field-font-min, 0px));
 
     // Written, where it used to be left to the browser: Chromium's own #757575
     // is one grey for both themes, 4.60:1 on white and 4.08:1 on the dark

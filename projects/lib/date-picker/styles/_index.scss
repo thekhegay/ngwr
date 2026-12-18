@@ -386,7 +386,7 @@
     border-radius: var(--wr-time-picker-input-radius);
     color: var(--wr-time-picker-color);
     font-family: var(--wr-time-picker-font-family);
-    font-size: var(--wr-time-picker-input-font-size);
+    font-size: max(var(--wr-time-picker-input-font-size), var(--wr-density-field-font-min, 0px));
     line-height: var(--wr-time-picker-input-line-height);
     font-weight: var(--wr-time-picker-input-font-weight);
     text-align: center;

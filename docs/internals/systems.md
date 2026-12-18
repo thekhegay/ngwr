@@ -517,7 +517,10 @@ enlarges the controls that read the multipliers — **thirteen stylesheets**, no
 control: `button`, `input`, `textarea`, `select`, `list`, `table`, `badge/_tag`,
 `editor` (its text padding and its tools), plus `cascader` and `tree`, which only joined when a sweep found their triggers
 frozen at the `md` height in every tier, and `segmented`, `tabs` and `pagination`, which stood taller than the fields beside them. A component with fixed geometry does not
-move. `--wr-density-text` is published for consumers with **no `var()` reader
+move. `touch` also sets `--wr-density-field-font-min` to 16px, the floor a field
+reads its text size through (`max(<hook>, var(--wr-density-field-font-min, 0px))`):
+iPhone Safari zooms the page on focus below it. The line-height hook is not
+touched, so a field stays as tall as the button beside it. `--wr-density-text` is published for consumers with **no `var()` reader
 anywhere in the library**; `--wr-density-gap` is published for them too, and its
 only readers inside the library are the gaps a layout component puts between the
 controls projected into it — the controls themselves do not grow with it.

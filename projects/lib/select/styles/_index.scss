@@ -180,7 +180,7 @@
     padding: calc(var(--wr-select-padding-y) * var(--wr-density-y, 1))
       calc(var(--wr-select-padding-x) * var(--wr-density-x, 1));
     font-family: var(--wr-select-font-family);
-    font-size: var(--wr-select-font-size);
+    font-size: max(var(--wr-select-font-size), var(--wr-density-field-font-min, 0px));
     line-height: var(--wr-select-line-height);
     cursor: pointer;
     text-align: start;
@@ -328,7 +328,7 @@
     background: transparent;
     color: inherit;
     font: inherit;
-    font-size: var(--wr-select-font-size);
+    font-size: max(var(--wr-select-font-size), var(--wr-density-field-font-min, 0px));
     line-height: var(--wr-select-line-height);
 
     &::placeholder {
@@ -364,7 +364,7 @@
     background: transparent;
     color: inherit;
     font: inherit;
-    font-size: var(--wr-select-font-size);
+    font-size: max(var(--wr-select-font-size), var(--wr-density-field-font-min, 0px));
     line-height: var(--wr-select-line-height);
 
     &::placeholder {
