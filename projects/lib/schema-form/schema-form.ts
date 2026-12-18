@@ -17,6 +17,7 @@ import {
   input,
   isDevMode,
   output,
+  untracked,
 } from '@angular/core';
 import { FormField, type Field, type FieldState, type FieldTree, isFieldTree } from '@angular/forms/signals';
 
@@ -349,7 +350,8 @@ export class WrSchemaForm<T extends object> {
       const field = child as Field<never>;
       const spec = field().metadata(WR_FIELD)?.();
       if (!spec) {
-        if (isDevMode()) warnOnUndrawnGroup(key, child);
+        // Untracked: the check reads values, and a keystroke must not rebuild the cells.
+        if (isDevMode()) untracked(() => warnOnUndrawnGroup(key, child));
         continue;
       }
 
@@ -413,7 +415,7 @@ export class WrSchemaForm<T extends object> {
       section.fields.push(rendered);
     }
 
-    if (isDevMode()) all.forEach(f => warnOnKindMismatch(f));
+    if (isDevMode()) untracked(() => all.forEach(f => warnOnKindMismatch(f)));
     return out;
   });
 

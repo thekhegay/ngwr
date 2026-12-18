@@ -246,4 +246,35 @@ describe('WrSchemaForm kinds', () => {
     expect(warn.mock.calls[0][0]).toContain(`which writes a array, but the field holds a string`);
     warn.mockRestore();
   });
+
+  it('does not warn again when another field is edited', () => {
+    TestBed.resetTestingModule();
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+
+    interface Wrong {
+      readonly name: string;
+      readonly roles: string;
+    }
+    @Component({ imports: [WrSchemaForm], template: `<wr-schema-form [field]="f" />` })
+    class WrongHost {
+      readonly model = signal<Wrong>({ name: 'Ada', roles: 'admin' });
+      readonly f = form(
+        this.model,
+        schema<Wrong>(path => {
+          metadata(path.name, WR_FIELD, () => ({ kind: 'input' }));
+          metadata(path.roles, WR_FIELD, () => ({ kind: 'multiselect' }));
+        })
+      );
+    }
+
+    const fixture = TestBed.createComponent(WrongHost);
+    fixture.detectChanges();
+    expect(warn).toHaveBeenCalledOnce();
+
+    fixture.componentInstance.model.update(m => ({ ...m, name: 'Grace' }));
+    fixture.detectChanges();
+
+    expect(warn).toHaveBeenCalledOnce();
+    warn.mockRestore();
+  });
 });
