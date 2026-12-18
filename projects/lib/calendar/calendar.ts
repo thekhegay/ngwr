@@ -1055,6 +1055,13 @@ export class WrCalendar implements FormValueControl<WrCalendarValue> {
   protected onKeyDown(event: KeyboardEvent): void {
     if (this.disabled()) return;
 
+    // Alt, Ctrl and Meta with an arrow belong to the browser (history, word jumps),
+    // and Ctrl or Meta with a paging key to its tab switching. Shift + PageUp and
+    // PageDown stay: they are the year step.
+    const chord = event.altKey || event.ctrlKey || event.metaKey;
+    if (event.key.startsWith('Arrow') && chord) return;
+    if ((event.ctrlKey || event.metaKey) && ['PageUp', 'PageDown', 'Home', 'End'].includes(event.key)) return;
+
     // The listener sits on the HOST, which also wraps the nav header — so
     // without this every key aimed at a `‹` button drove the day grid instead,
     // and the `preventDefault()` below cancelled the button's own activation:

@@ -84,6 +84,24 @@ describe('WrPullToRefresh', () => {
     vi.restoreAllMocks();
   });
 
+  it('does not pull while a nested scroller is scrolled down', () => {
+    const row = host().querySelector<HTMLElement>('.row')!;
+    Object.defineProperty(row, 'scrollTop', { value: 50, configurable: true });
+    const send = (type: string, y: number): Event => {
+      const event = touch(type, y);
+      row.dispatchEvent(event);
+      fixture.detectChanges();
+      return event;
+    };
+
+    send('touchstart', 0);
+    const move = send('touchmove', 200);
+
+    expect(move.defaultPrevented).toBe(false);
+    expect(content().style.transform).toBe('');
+    expect(indicator()).toBeNull();
+  });
+
   it('shows nothing at rest', () => {
     expect(indicator()).toBeNull();
     expect(content().style.transform).toBe('');

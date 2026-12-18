@@ -267,6 +267,15 @@ export class WrCommandPalette {
     this.buckets().flatMap(bucket => bucket.items)
   );
 
+  /** Each item's flat index, the first one winning as `indexOf` did. */
+  private readonly flatIndex = computed(() => {
+    const map = new Map<WrCommandItem, number>();
+    this.filtered().forEach((item, i) => {
+      if (!map.has(item)) map.set(item, i);
+    });
+    return map;
+  });
+
   constructor() {
     if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('command-palette');
     // The settled query, for a host-driven search. `debounce(() => timer(...))`
@@ -470,13 +479,13 @@ export class WrCommandPalette {
   }
 
   protected onItemHover(item: WrCommandItem): void {
-    const i = this.filtered().indexOf(item);
+    const i = this.indexOf(item);
     if (i >= 0) this.activeIndex.set(i);
   }
 
   /** Flat index of an item within the filtered list — for highlight checks. */
   protected indexOf(item: WrCommandItem): number {
-    return this.filtered().indexOf(item);
+    return this.flatIndex().get(item) ?? -1;
   }
 
   // Public API

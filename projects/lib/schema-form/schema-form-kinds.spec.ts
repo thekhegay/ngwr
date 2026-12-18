@@ -246,4 +246,65 @@ describe('WrSchemaForm kinds', () => {
     expect(warn.mock.calls[0][0]).toContain(`which writes a array, but the field holds a string`);
     warn.mockRestore();
   });
+
+  it('does not warn again when another field is edited', () => {
+    TestBed.resetTestingModule();
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+
+    interface Wrong {
+      readonly name: string;
+      readonly roles: string;
+    }
+    @Component({ imports: [WrSchemaForm], template: `<wr-schema-form [field]="f" />` })
+    class WrongHost {
+      readonly model = signal<Wrong>({ name: 'Ada', roles: 'admin' });
+      readonly f = form(
+        this.model,
+        schema<Wrong>(path => {
+          metadata(path.name, WR_FIELD, () => ({ kind: 'input' }));
+          metadata(path.roles, WR_FIELD, () => ({ kind: 'multiselect' }));
+        })
+      );
+    }
+
+    const fixture = TestBed.createComponent(WrongHost);
+    fixture.detectChanges();
+    expect(warn).toHaveBeenCalledOnce();
+
+    fixture.componentInstance.model.update(m => ({ ...m, name: 'Grace' }));
+    fixture.detectChanges();
+
+    expect(warn).toHaveBeenCalledOnce();
+    warn.mockRestore();
+  });
+
+  it('warns once a field that started empty takes the wrong type', () => {
+    TestBed.resetTestingModule();
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+
+    interface Later {
+      readonly count: number | string | null;
+    }
+    @Component({ imports: [WrSchemaForm], template: `<wr-schema-form [field]="f" />` })
+    class LaterHost {
+      readonly model = signal<Later>({ count: null });
+      readonly f = form(
+        this.model,
+        schema<Later>(path => metadata(path.count, WR_FIELD, () => ({ kind: 'number' })))
+      );
+    }
+
+    const fixture = TestBed.createComponent(LaterHost);
+    fixture.detectChanges();
+    expect(warn).not.toHaveBeenCalled();
+
+    fixture.componentInstance.model.set({ count: '7' });
+    fixture.detectChanges();
+    expect(warn).toHaveBeenCalledOnce();
+
+    fixture.componentInstance.model.set({ count: '8' });
+    fixture.detectChanges();
+    expect(warn).toHaveBeenCalledOnce();
+    warn.mockRestore();
+  });
 });

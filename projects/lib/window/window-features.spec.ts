@@ -638,6 +638,21 @@ describe('WrWindow features', () => {
       expect(document.activeElement).toBe(buttons()[0]);
     });
 
+    it('leaves modifier + arrow to the browser', () => {
+      manager.open(Body, { id: 'a', title: 'A', os: 'windows', autoFocus: false });
+      manager.open(Body, { id: 'b', title: 'B', os: 'windows', autoFocus: false });
+      TestBed.tick();
+      const buttons = [...document.querySelectorAll<HTMLElement>('.wr-window-taskbar__rail button')];
+      buttons[0].focus();
+
+      for (const init of [{ altKey: true }, { ctrlKey: true }, { metaKey: true }]) {
+        const event = new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true, ...init });
+        buttons[0].dispatchEvent(event);
+        expect(event.defaultPrevented).toBe(false);
+        expect(document.activeElement).toBe(buttons[0]);
+      }
+    });
+
     it('asks for a visible ring on the tab an arrow moves to', () => {
       manager.open(Body, { id: 'a', title: 'A', os: 'windows', autoFocus: false });
       manager.open(Body, { id: 'b', title: 'B', os: 'windows', autoFocus: false });

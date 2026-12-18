@@ -243,6 +243,19 @@ describe('WrEventCalendar', () => {
       expect(document.activeElement).toBe(cellAt(11));
     });
 
+    it('leaves modifier + arrow to the browser', () => {
+      const target = cellAt(10);
+      target.focus();
+      fixture.detectChanges();
+
+      for (const init of [{ altKey: true }, { ctrlKey: true }, { metaKey: true }]) {
+        const event = new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true, ...init });
+        target.dispatchEvent(event);
+        expect(event.defaultPrevented).toBe(false);
+        expect(document.activeElement).toBe(target);
+      }
+    });
+
     it('asks for a visible ring on the cell an arrow moves to', () => {
       const target = cellAt(10);
       target.focus();

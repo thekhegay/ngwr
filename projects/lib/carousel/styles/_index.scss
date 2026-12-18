@@ -204,6 +204,12 @@
       background var(--wr-transition-base);
     padding: 0;
 
+    // The ring above is a shadow, which forced colors drops.
+    @media (forced-colors: active) {
+      box-sizing: border-box;
+      border: 1px solid ButtonText;
+    }
+
     // The hit area: half the gap to each side and 24px tall, so a press beside
     // the 8px dot still lands, and two neighbours' areas meet without overlapping.
     &::after {
@@ -216,6 +222,10 @@
       width: 1.25rem;
       border-radius: var(--wr-carousel-dot-active-radius);
       background: var(--wr-carousel-dot-active-bg);
+
+      @media (forced-colors: active) {
+        background: Highlight;
+      }
     }
   }
 }

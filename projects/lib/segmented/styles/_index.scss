@@ -104,11 +104,20 @@
     @include theme.smooth-br(var(--wr-segmented-thumb-radius));
     box-shadow: var(--wr-segmented-thumb-shadow);
     pointer-events: none;
+
+    @media (forced-colors: active) {
+      background: Highlight;
+    }
     // Animate slides, but only after first paint — see `&--mounted` below.
   }
 
   &--mounted &__thumb {
     transition: transform 0.25s var(--wr-ease-out);
+
+    // The selected label turns HighlightText at once: a sliding fill would leave it unreadable.
+    @media (forced-colors: active) {
+      transition: none;
+    }
   }
 
   // A direction flip mirrors the strip, which moves the thumb's slot by the whole
@@ -170,6 +179,10 @@
 
     &--selected {
       color: var(--wr-segmented-selected-color);
+
+      @media (forced-colors: active) {
+        color: HighlightText;
+      }
     }
 
     &:disabled {

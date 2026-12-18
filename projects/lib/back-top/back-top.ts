@@ -6,7 +6,18 @@
  */
 
 import { coerceNumberProperty } from '@angular/cdk/coercion';
-import { Component, DestroyRef, NgZone, ViewEncapsulation, computed, inject, input, signal } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  NgZone,
+  ViewEncapsulation,
+  computed,
+  effect,
+  inject,
+  input,
+  signal,
+  untracked,
+} from '@angular/core';
 
 import { useI18nText } from 'ngwr/i18n';
 import { WrPlatform } from 'ngwr/platform';
@@ -90,6 +101,18 @@ export class WrBackTop {
     // instead of painting it in place. That first paint is the contract.
     handler();
     this.destroyRef.onDestroy(() => window.removeEventListener('scroll', handler));
+
+    // A new threshold re-runs the check without waiting for the next scroll. The
+    // first run is the one above, so it is skipped.
+    let first = true;
+    effect(() => {
+      this.visibilityThreshold();
+      if (first) {
+        first = false;
+        return;
+      }
+      untracked(handler);
+    });
   }
 
   protected onClick(): void {

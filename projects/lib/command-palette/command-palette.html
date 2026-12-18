@@ -58,12 +58,13 @@
               </div>
             }
             @for (item of bucket.items; track item.id) {
+              @let index = indexOf(item);
               <div
                 class="wr-command-palette__option"
                 role="option"
-                [attr.id]="optionId(indexOf(item))"
-                [class.wr-command-palette__option--active]="indexOf(item) === activeIndex()"
-                [attr.aria-selected]="indexOf(item) === activeIndex()"
+                [attr.id]="optionId(index)"
+                [class.wr-command-palette__option--active]="index === activeIndex()"
+                [attr.aria-selected]="index === activeIndex()"
                 (mouseenter)="onItemHover(item)"
                 (mousedown)="onItemClick(item, $event)"
               >
