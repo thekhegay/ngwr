@@ -3,6 +3,7 @@ import { Component, inject, signal } from '@angular/core';
 import { WrButton } from 'ngwr/button';
 import { WrCheckbox } from 'ngwr/checkbox';
 import { WrSegmented, type WrSegmentedOption } from 'ngwr/segmented';
+import { WrOption, WrSelect } from 'ngwr/select';
 import { WrToast, type WrToastMode, WrToastOutlet, type WrToastPosition, type WrToastType } from 'ngwr/toast';
 
 import ToastPreview from './toast.preview';
@@ -29,6 +30,8 @@ type Intent = Exclude<WrToastType, 'loading'>;
     WrButton,
     WrCheckbox,
     WrSegmented,
+    WrSelect,
+    WrOption,
     WrToastOutlet,
     DocPageComponent,
     DocSectionComponent,
@@ -63,11 +66,6 @@ export default class ToastPageComponent {
     { value: 'bottom-start', label: 'Bottom start' },
     { value: 'bottom', label: 'Bottom' },
     { value: 'bottom-end', label: 'Bottom end' },
-  ];
-
-  protected readonly positionRows: readonly (readonly WrSegmentedOption<WrToastPosition>[])[] = [
-    this.positionOptions.slice(0, 3),
-    this.positionOptions.slice(3),
   ];
 
   protected readonly snippets = {
