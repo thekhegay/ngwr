@@ -13,6 +13,7 @@ import {
   ViewEncapsulation,
   afterNextRender,
   computed,
+  effect,
   inject,
   input,
   isDevMode,
@@ -185,11 +186,14 @@ function warnOnUndrawnGroup(key: string, group: unknown): void {
  * value is the only evidence available, so an empty or nullish one says nothing
  * and is left alone.
  */
-function warnOnKindMismatch(f: WrRenderedField): void {
+function warnOnKindMismatch(f: WrRenderedField, warned: Set<string>): void {
   const expected = expectedType(f.spec);
   const value = f.field().value();
   if (!expected || value === null || value === undefined || value === '') return;
   if (typeOf(value) === expected) return;
+  const seen = `${f.key}:${typeOf(value)}`;
+  if (warned.has(seen)) return;
+  warned.add(seen);
 
   // eslint-disable-next-line no-console -- dev-mode validation
   console.warn(
@@ -282,6 +286,15 @@ function warnOnKindMismatch(f: WrRenderedField): void {
 export class WrSchemaForm<T extends object> {
   constructor() {
     if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('schema-form');
+    // Outside `cells`, so a value change re-checks without rebuilding the cells; once per field and type.
+    if (isDevMode()) {
+      const warned = new Set<string>();
+      effect(() => {
+        for (const cell of this.cells()) {
+          for (const f of cell.section?.fields ?? (cell.field ? [cell.field] : [])) warnOnKindMismatch(f, warned);
+        }
+      });
+    }
   }
 
   // Generic, rather than `FieldTree<Record<string, unknown>>`, because a model
@@ -368,7 +381,6 @@ export class WrSchemaForm<T extends object> {
 
     const out: WrRenderedCell[] = [];
     const sections = new Map<string, WrRenderedSection>();
-    const all: WrRenderedField[] = [];
 
     for (const { key, field, spec, title } of described) {
       const grid = title === null ? columns : Math.max(1, Math.round(stated.get(title)?.columns ?? columns));
@@ -391,7 +403,6 @@ export class WrSchemaForm<T extends object> {
               })
             : NO_ITEMS,
       };
-      all.push(rendered);
 
       if (title === null) {
         out.push({ key, field: rendered });
@@ -415,7 +426,6 @@ export class WrSchemaForm<T extends object> {
       section.fields.push(rendered);
     }
 
-    if (isDevMode()) untracked(() => all.forEach(f => warnOnKindMismatch(f)));
     return out;
   });
 

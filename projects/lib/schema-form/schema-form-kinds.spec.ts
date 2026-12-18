@@ -277,4 +277,34 @@ describe('WrSchemaForm kinds', () => {
     expect(warn).toHaveBeenCalledOnce();
     warn.mockRestore();
   });
+
+  it('warns once a field that started empty takes the wrong type', () => {
+    TestBed.resetTestingModule();
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+
+    interface Later {
+      readonly count: number | string | null;
+    }
+    @Component({ imports: [WrSchemaForm], template: `<wr-schema-form [field]="f" />` })
+    class LaterHost {
+      readonly model = signal<Later>({ count: null });
+      readonly f = form(
+        this.model,
+        schema<Later>(path => metadata(path.count, WR_FIELD, () => ({ kind: 'number' })))
+      );
+    }
+
+    const fixture = TestBed.createComponent(LaterHost);
+    fixture.detectChanges();
+    expect(warn).not.toHaveBeenCalled();
+
+    fixture.componentInstance.model.set({ count: '7' });
+    fixture.detectChanges();
+    expect(warn).toHaveBeenCalledOnce();
+
+    fixture.componentInstance.model.set({ count: '8' });
+    fixture.detectChanges();
+    expect(warn).toHaveBeenCalledOnce();
+    warn.mockRestore();
+  });
 });
