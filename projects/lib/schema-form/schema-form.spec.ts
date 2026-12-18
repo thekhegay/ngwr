@@ -12,6 +12,8 @@ import { disabled, form, hidden, max, metadata, min, required, schema } from '@a
 import { WR_FIELD } from 'ngwr/form';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { compileSass } from '../spec-sass';
+
 import { WrSchemaForm } from './schema-form';
 
 interface Profile {
@@ -214,6 +216,26 @@ describe('WrSchemaForm', () => {
     fixture.componentInstance.columns.set(1);
     fixture.detectChanges();
     expect(el.querySelector<HTMLElement>('.wr-schema-form__field:nth-child(2)')!.style.gridColumn).toBe('span 1');
+  });
+
+  it('queries its own width only while it has columns to drop', () => {
+    const { fixture, el } = mount();
+    const host = el.querySelector('wr-schema-form')!;
+    expect(host.classList.contains('wr-schema-form--columns')).toBe(true);
+
+    fixture.componentInstance.columns.set(1);
+    fixture.detectChanges();
+    expect(host.classList.contains('wr-schema-form--columns')).toBe(false);
+  });
+
+  it('gives every field a full row in a narrow form', () => {
+    const css = compileSass(`@use 'schema-form/styles';`).replace(/\/\*[\s\S]*?\*\//g, '');
+    expect(css).toMatch(/\.wr-schema-form--columns\s*\{\s*container: wr-schema-form\s*\/\s*inline-size/);
+    const narrow = /@container wr-schema-form \(max-width: 30rem\)\s*\{([^}]*\{[^}]*\})/.exec(css)?.[1] ?? '';
+    expect(narrow).toContain('.wr-schema-form--columns .wr-schema-form__field');
+    expect(narrow).toContain('.wr-schema-form--columns .wr-schema-form__array');
+    // Over the inline span the component writes.
+    expect(narrow).toMatch(/grid-column: 1\s*\/\s*-1\s*!important/);
   });
 
   it('carries the options a spec lists, disabled state included', () => {

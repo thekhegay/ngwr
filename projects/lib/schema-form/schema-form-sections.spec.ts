@@ -58,6 +58,12 @@ class Host {
   readonly user = form(this.model, userSchema);
 }
 
+@Component({
+  imports: [WrSchemaForm],
+  template: `<wr-schema-form [field]="user" />`,
+})
+class SingleColumnHost extends Host {}
+
 describe('WrSchemaForm sections', () => {
   let fixture: ReturnType<typeof TestBed.createComponent<Host>>;
   let el: HTMLElement;
@@ -110,6 +116,15 @@ describe('WrSchemaForm sections', () => {
     // The form has two columns, the section three: the span of five stops at three.
     expect(cells.map(cell => cell.style.gridColumn)).toEqual(['span 1', 'span 3', 'span 1']);
     expect(el.querySelector<HTMLElement>('wr-schema-form')!.style.gridTemplateColumns).toMatch(/^repeat\(2,/);
+  });
+
+  it('counts a section with columns of its own as columns to drop', () => {
+    TestBed.resetTestingModule();
+    const single = TestBed.createComponent(SingleColumnHost);
+    single.detectChanges();
+    const host = (single.nativeElement as HTMLElement).querySelector('wr-schema-form')!;
+    expect(host.classList.contains('wr-schema-form--columns')).toBe(true);
+    single.destroy();
   });
 
   it('takes the columns of the form when it states none, and draws no description', async () => {
