@@ -17,7 +17,7 @@ describe('WrTable size', () => {
   @Component({
     imports: [WrTable],
     template: `
-      <wr-table class="bound" [columns]="columns" [items]="items" [size]="size()" />
+      <wr-table class="bound" [columns]="columns" [items]="items" [size]="size()" reorderable />
       <wr-table class="plain" [columns]="columns" [items]="items" />
       <wr-table class="static" size="sm" [columns]="columns" [items]="items" />
     `,
