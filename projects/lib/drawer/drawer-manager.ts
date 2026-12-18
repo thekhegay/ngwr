@@ -34,7 +34,7 @@ const DEFAULT_HEIGHT = '16rem';
 const BACKDROP_CLASS = 'wr-drawer-backdrop';
 
 /**
- * Opens drawer components in an isolated NGWR overlay — the programmatic
+ * Opens drawer components in an isolated ngwr overlay — the programmatic
  * counterpart to `<wr-drawer [(open)]="…">`.
  *
  * Use the component when the drawer is part of a template and its open state
@@ -42,7 +42,7 @@ const BACKDROP_CLASS = 'wr-drawer-backdrop';
  * the markup (opening a chat panel from a toolbar action, from an effect, from
  * a route guard) or when you need the close result.
  *
- * Uses `WR_OVERLAY`, so drawers render into NGWR's own overlay container
+ * Uses `WR_OVERLAY`, so drawers render into ngwr's own overlay container
  * and never collide with other CDK consumers (Material, NG-ZORRO, etc.).
  *
  * @example

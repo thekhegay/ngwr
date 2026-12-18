@@ -36,7 +36,7 @@
     padding: 0;
     text-align: center;
     font-family: var(--wr-input-otp-cell-font-family);
-    font-size: var(--wr-input-otp-font);
+    font-size: max(var(--wr-input-otp-font), var(--wr-density-field-font-min, 0px));
     font-weight: var(--wr-input-otp-cell-font-weight);
     line-height: var(--wr-input-otp-cell-line-height);
     color: var(--wr-input-otp-color);

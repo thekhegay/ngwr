@@ -7,7 +7,7 @@
 
 import { ConfigurableFocusTrapFactory } from '@angular/cdk/a11y';
 import { Directionality } from '@angular/cdk/bidi';
-import type { OverlayRef } from '@angular/cdk/overlay';
+import type { OverlayRef, OverlaySizeConfig, PositionStrategy } from '@angular/cdk/overlay';
 import { ComponentPortal, type ComponentType } from '@angular/cdk/portal';
 import { Location, isPlatformBrowser } from '@angular/common';
 import {
@@ -18,8 +18,10 @@ import {
   PLATFORM_ID,
   type WritableSignal,
   afterEveryRender,
+  effect,
   inject,
   signal,
+  untracked,
 } from '@angular/core';
 
 import { WR_BUTTON_SIZE } from 'ngwr/button';
@@ -33,6 +35,7 @@ import {
   wrFocusOverlay,
   wrFollowDirection,
 } from 'ngwr/overlay';
+import { WrPlatform } from 'ngwr/platform';
 import { wrIsComposing, wrSetAttribute, wrToClassList, wrWatchNavigation } from 'ngwr/utils';
 
 import { WrDialogConfirm } from './confirm/dialog-confirm';
@@ -49,11 +52,12 @@ import type {
 
 const DEFAULT_PANEL_CLASS = 'wr-dialog-panel';
 const DEFAULT_BACKDROP_CLASS = 'wr-dialog-backdrop';
+const SHEET_CLASS = 'wr-dialog-panel--sheet';
 
 /**
- * Opens dialog components in an isolated NGWR overlay.
+ * Opens dialog components in an isolated ngwr overlay.
  *
- * Uses `WR_OVERLAY`, so dialogs render into NGWR's own overlay container
+ * Uses `WR_OVERLAY`, so dialogs render into ngwr's own overlay container
  * and never collide with other CDK consumers (Material, NG-ZORRO, etc.).
  *
  * @example
@@ -96,8 +100,12 @@ export class WrDialog {
     options: WrDialogOptions<D>,
     size: WrDialogSize | undefined
   ): WrDialogRef<C, R> {
+    const sheetAt = options.sheetAt === undefined ? this.defaults.sheetAt : options.sheetAt;
+    // Resolved only for a dialog that asks: constructing `WrPlatform` attaches listeners.
+    const sheet = sheetAt ? this.parentInjector.get(WrPlatform).media(sheetAt) : null;
+    const asSheet = sheet ? untracked(sheet) : false;
     const overlayRef: OverlayRef = this.overlay.create({
-      positionStrategy: this.overlay.position().global().centerHorizontally().centerVertically(),
+      positionStrategy: this.positionOf(asSheet),
       scrollStrategy: this.scrollBlock.strategy(),
       hasBackdrop: true,
       backdropClass: DEFAULT_BACKDROP_CLASS,
@@ -106,12 +114,9 @@ export class WrDialog {
         size ? `${DEFAULT_PANEL_CLASS}--${size}` : false,
         options.panelClass
       ),
-      width: options.width,
-      minWidth: options.minWidth,
-      maxWidth: options.maxWidth,
-      height: options.height,
-      maxHeight: options.maxHeight,
+      ...this.sizeOf(options, asSheet),
     });
+    if (sheet) this.followSheet(overlayRef, sheet, asSheet, options);
 
     // The CDK captures the direction as a string at create and never looks
     // again, so an app that flips while a dialog is up leaves the panel behind.
@@ -287,6 +292,40 @@ export class WrDialog {
     if (!this.isBrowser) return;
     const { title, message, okLabel, intent, ...rest } = options;
     await this.ask(rest, { title, message, confirmLabel: okLabel, intent, alert: true });
+  }
+
+  private positionOf(sheet: boolean): PositionStrategy {
+    const position = this.overlay.position().global().centerHorizontally();
+    return sheet ? position.bottom('0') : position.centerVertically();
+  }
+
+  /** A sheet spans the viewport, so the width options wait for the centred box. */
+  private sizeOf(options: WrDialogOptions, sheet: boolean): OverlaySizeConfig {
+    const { width, minWidth, maxWidth, height, maxHeight } = options;
+    return sheet
+      ? { width: '100%', minWidth: undefined, maxWidth: '100%', height, maxHeight }
+      : { width, minWidth, maxWidth, height, maxHeight };
+  }
+
+  /** Move an open dialog between the centred box and the bottom sheet as `sheet` flips. */
+  private followSheet(overlayRef: OverlayRef, sheet: () => boolean, shown: boolean, options: WrDialogOptions): void {
+    const panel = overlayRef.overlayElement;
+    panel.classList.toggle(SHEET_CLASS, shown);
+    const watcher = effect(
+      () => {
+        const next = sheet();
+        if (next === shown) return;
+        shown = next;
+        // The class swaps the enter animation, which would replay on a dialog already open.
+        panel.style.animation = 'none';
+        panel.classList.toggle(SHEET_CLASS, next);
+        // Size first: the strategy reads it to decide whether the pane is flush.
+        overlayRef.updateSize(this.sizeOf(options, next));
+        overlayRef.updatePositionStrategy(this.positionOf(next));
+      },
+      { injector: this.parentInjector }
+    );
+    overlayRef.detachments().subscribe(() => watcher.destroy());
   }
 
   private autoFocusOf(options: WrDialogOptions): WrDialogAutoFocus {

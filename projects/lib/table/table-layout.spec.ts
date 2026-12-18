@@ -84,6 +84,19 @@ describe('WrTable layout', () => {
     expect(cols()).toEqual(['80px', '200px', '']);
   });
 
+  it('floors the table at its declared widths plus room for the column without one', async () => {
+    const floor = (): string => table().style.getPropertyValue('--wr-table-fixed-min-width');
+    expect(floor()).toBe('');
+
+    fixture.componentInstance.layout.set('fixed');
+    await settle();
+    expect(floor()).toBe('calc(280px + 1 * 8rem)');
+
+    // Every column has a width once one is dragged: nothing is left to crush.
+    await drag(100, 160);
+    expect(floor()).toBe('');
+  });
+
   it('cuts only the column that asks for it', async () => {
     fixture.componentInstance.layout.set('fixed');
     await settle();
@@ -129,11 +142,23 @@ describe('the table layout stylesheet', () => {
     expect(declarations('.wr-table__table--layout-fixed .wr-table__th')).toMatch(/white-space: normal/);
   });
 
-  it('lets a header title shrink and wrap under a fixed layout only', () => {
+  it('reads the floor the component writes, and drops it for the cards', () => {
+    expect(declarations('.wr-table__table--layout-fixed')).toMatch(/min-width: var\(--wr-table-fixed-min-width, 0\)/);
+    expect(declarations('.wr-table--responsive .wr-table__table')).toMatch(/min-width: 0/);
+  });
+
+  it('lets a header title shrink below its longest word under a fixed layout only', () => {
     const fixed = declarations('.wr-table__table--layout-fixed .wr-table__title');
     expect(fixed).toMatch(/flex: 0 1 auto/);
     expect(fixed).toMatch(/min-width: 0/);
-    expect(declarations('.wr-table__title')).toMatch(/flex: 0 0 auto/);
+    expect(declarations('.wr-table__title')).not.toMatch(/min-width/);
+  });
+
+  it('keeps a header on one line unless its hook says otherwise', () => {
+    expect(declarations('.wr-table')).toMatch(/--wr-table-head-white-space: nowrap/);
+    expect(declarations('.wr-table__th')).toMatch(/white-space: var\(--wr-table-head-white-space\)/);
+    // A title that could not shrink would spill into the next column once the header wraps.
+    expect(declarations('.wr-table__title')).toMatch(/flex: 0 1 auto/);
   });
 
   it('keeps the one-line cut on a truncated cell', () => {

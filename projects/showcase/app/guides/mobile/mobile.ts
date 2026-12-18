@@ -16,20 +16,17 @@ interface Reflow {
 export default class MobilePageComponent {
   protected readonly reflows: readonly Reflow[] = [
     { component: 'wr-descriptions', narrow: 'Columns stack.' },
-    { component: 'wr-stepper', narrow: 'Turns vertical.' },
+    { component: 'wr-stepper', narrow: 'Turns vertical. No flag needed.' },
     { component: 'wr-page-header', narrow: 'Actions move below the title.' },
-    { component: 'wr-toolbar', narrow: 'Wraps.' },
-    { component: 'wr-pagination', narrow: 'Collapses to current / total.' },
+    { component: 'wr-toolbar', narrow: 'Wraps. No flag needed.' },
+    { component: 'wr-pagination', narrow: 'Collapses to current / total. No flag needed.' },
     { component: 'wr-table', narrow: 'Rows become labelled cards.' },
     { component: 'wr-tabs', narrow: 'Scrolls with an edge fade. No flag needed.' },
   ];
 
   protected readonly snippets = {
     containerQuery: `<wr-descriptions responsive inline bordered>…</wr-descriptions>
-<wr-stepper responsive>…</wr-stepper>
 <wr-page-header responsive title="Settings">…</wr-page-header>
-<wr-toolbar responsive>…</wr-toolbar>
-<wr-pagination responsive [(page)]="page" [total]="200" />
 <wr-table responsive [columns]="cols" [items]="rows" />`,
     density: `import { provideWr } from 'ngwr';
 import { withDensity } from 'ngwr/density';

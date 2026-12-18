@@ -119,7 +119,7 @@ root barrel for components: the root `ngwr` exports only `provideWr()`.
 | `ngwr/dialog` | `import { WrDialog, WrDialogClose, WrDialogContent, WrDialogFooter, WrDialogTitle } from 'ngwr/dialog'` | `[wrDialogClose]` `[wrDialogContent]` `[wrDialogFooter]` `[wrDialogTitle]` |
 | `ngwr/dialog/router` | `import { wrUnsavedChangesGuard } from 'ngwr/dialog/router'` | — |
 | `ngwr/dialog/testing` | `import { WrDialogHarness } from 'ngwr/dialog/testing'` | — |
-| `ngwr/directives` | `import { WrAutofocus } from 'ngwr/directives'` | `[wrAutofocus]` `textarea[wrAutosize]` `[wrClickOutside]` `[wrCopyToClipboard]` `[wrFitText]` `[wrInView]` |
+| `ngwr/directives` | `import { WrAutofocus } from 'ngwr/directives'` | `[wrAutofocus]` `textarea[wrAutosize]` `[wrClickOutside]` `[wrCopyToClipboard]` `[wrFitText]` `[wrInView]` `[wrSlotOutlet]` `[wrSlot]` |
 | `ngwr/divider` | `import { WrDivider } from 'ngwr/divider'` | `wr-divider` |
 | `ngwr/drawer` | `import { WrDrawer } from 'ngwr/drawer'` | `[wrDrawerClose]` `[wrDrawerContent]` `[wrDrawerFooter]` `[wrDrawerTitle]` `wr-drawer` |
 | `ngwr/drawer/testing` | `import { WrDrawerHarness } from 'ngwr/drawer/testing'` | — |
@@ -183,6 +183,7 @@ root barrel for components: the root `ngwr` exports only `provideWr()`.
 | `ngwr/load-state/testing` | `import { WrLoadStateHarness } from 'ngwr/load-state/testing'` | — |
 | `ngwr/loading-bar` | `import { WrLoadingBarComponent } from 'ngwr/loading-bar'` | `wr-loading-bar` |
 | `ngwr/loading-bar/router` | `import { provideWrLoadingBarRouter } from 'ngwr/loading-bar/router'` | — |
+| `ngwr/locale-switch` | `import { WrLocaleSwitch } from 'ngwr/locale-switch'` | `wr-locale-switch` |
 | `ngwr/mention` | `import { WrMention } from 'ngwr/mention'` | `wr-mention-panel` `[wrMention]` |
 | `ngwr/mention/testing` | `import { WrMentionHarness } from 'ngwr/mention/testing'` | — |
 | `ngwr/meta` | `import { WrMeta, WrMetaBinding } from 'ngwr/meta'` | `[wrMeta]` |
@@ -245,6 +246,7 @@ root barrel for components: the root `ngwr` exports only `provideWr()`.
 | `ngwr/textarea` | `import { WrTextarea } from 'ngwr/textarea'` | `wr-textarea` |
 | `ngwr/textarea/testing` | `import { WrTextareaHarness } from 'ngwr/textarea/testing'` | — |
 | `ngwr/theme` | `import { WrTheme } from 'ngwr/theme'` | — |
+| `ngwr/theme-switch` | `import { WrThemeSwitch } from 'ngwr/theme-switch'` | `wr-theme-switch` |
 | `ngwr/timeline` | `import { WrTimeline } from 'ngwr/timeline'` | `wr-timeline-item` `wr-timeline` |
 | `ngwr/timeline/testing` | `import { WrTimelineHarness } from 'ngwr/timeline/testing'` | — |
 | `ngwr/toast` | `import { WrToast, WrToastOutlet } from 'ngwr/toast'` | `wr-toast-outlet` |

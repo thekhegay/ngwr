@@ -622,4 +622,14 @@ export const wrTr: WrI18nCatalog = {
     '5xx': 'Sunucu hatası. Daha sonra tekrar deneyin. Hata kodu: {{status}}.',
     unknown: 'Bir şeyler ters gitti. Daha sonra tekrar deneyin.',
   },
+  themeSwitch: {
+    label: 'Tema',
+    light: 'Açık',
+    dark: 'Koyu',
+    auto: 'Sistem',
+    toggle: 'Koyu tema',
+  },
+  localeSwitch: {
+    label: 'Dil',
+  },
 };

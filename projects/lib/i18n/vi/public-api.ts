@@ -614,4 +614,14 @@ export const wrVi: WrI18nCatalog = {
     '5xx': 'Máy chủ gặp lỗi. Hãy thử lại sau. Mã lỗi: {{status}}.',
     unknown: 'Đã xảy ra lỗi. Hãy thử lại sau.',
   },
+  themeSwitch: {
+    label: 'Giao diện',
+    light: 'Sáng',
+    dark: 'Tối',
+    auto: 'Hệ thống',
+    toggle: 'Giao diện tối',
+  },
+  localeSwitch: {
+    label: 'Ngôn ngữ',
+  },
 };

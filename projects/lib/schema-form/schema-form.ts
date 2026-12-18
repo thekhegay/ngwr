@@ -68,6 +68,8 @@ interface WrRenderedSection {
   readonly id: string;
   readonly title: string;
   readonly description: string;
+  /** Columns of the section's own grid. */
+  readonly columns: number;
   /** `grid-template-columns` of the section's own grid. */
   readonly template: string;
   readonly fields: WrRenderedField[];
@@ -280,6 +282,7 @@ function warnOnKindMismatch(f: WrRenderedField, warned: Set<string>): void {
   ],
   host: {
     class: 'wr-schema-form',
+    '[class.wr-schema-form--columns]': 'multiColumn()',
     '[style.grid-template-columns]': 'template()',
   },
 })
@@ -310,6 +313,8 @@ export class WrSchemaForm<T extends object> {
 
   /**
    * Grid columns. A field spans one of them unless its spec says otherwise.
+   * Below a form width of `30rem` every field takes a full row, in a section
+   * with its own `columns` too.
    * @default 1
    */
   readonly columns = input(1, { transform: wrNumAttr(1) });
@@ -341,6 +346,15 @@ export class WrSchemaForm<T extends object> {
    * would be one nobody could use.
    */
   protected readonly template = computed(() => tracks(this.columns()));
+
+  /**
+   * Whether any grid here has more than one column: only then does the form
+   * query its own width, since `inline-size` containment leaves it no width in
+   * a shrink-to-fit parent.
+   */
+  protected readonly multiColumn = computed(
+    () => this.columns() > 1 || this.cells().some(cell => (cell.section?.columns ?? 1) > 1)
+  );
 
   /**
    * The described fields, in the model's key order, with the fields of a
@@ -416,6 +430,7 @@ export class WrSchemaForm<T extends object> {
           id: `${this.uid}-section-${sections.size}`,
           title,
           description: stated.get(title)?.description ?? '',
+          columns: grid,
           template: tracks(grid),
           fields,
           visible: computed(() => fields.some(each => !each.field().hidden())),

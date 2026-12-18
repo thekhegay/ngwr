@@ -138,7 +138,7 @@ async save(next: number): Promise<void> {
       name: 'responsive',
       description: 'Turn vertical when the stepper itself is narrow.',
       type: 'boolean',
-      default: 'false',
+      default: 'true',
     },
     {
       name: 'optionalLabel',

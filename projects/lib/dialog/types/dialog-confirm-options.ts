@@ -22,6 +22,7 @@ export type WrDialogMessageOptions = Pick<
   | 'tabTitle'
   | 'autoFocus'
   | 'toasts'
+  | 'sheetAt'
 >;
 
 /** The meaning a `confirm()` or an `alert()` dialog shows as an icon before its title. */

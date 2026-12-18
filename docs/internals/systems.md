@@ -105,10 +105,14 @@ one component folder. Reach for them instead of hand-rolling:
   reports "No test suite found" for the file itself. It stays out of the
   package through `tsconfig.lib.json`'s `exclude`, which `package.spec.ts`
   READS rather than restating, so the two cannot disagree.
-  What no assertion covers is the thing most likely to be wrong: there is no
-  plural machinery anywhere here, so a count has to be worded correctly for
-  every value in languages with three or six plural forms, and only English
-  morphology makes that mechanically visible. **Since v14 there is ONE locale
+  What no assertion covers is the thing most likely to be wrong: the built-in
+  catalogs use no plural forms, so a count in them has to be worded correctly
+  for every value in languages with three or six plural forms, and only English
+  morphology makes that mechanically visible. An app's own entry can be an
+  object of plural categories (`one` / `few` / `many` / `other`): with a numeric
+  `count` param `WrI18n.t` picks the form through `Intl.PluralRules` of the
+  active locale and falls back to `other`. A lookup that ends on an object with
+  no numeric `count` is a miss, as before. **Since v14 there is ONE locale
   source and it is Angular's
   `LOCALE_ID`** — `WrI18n`'s `defaultLocale` and `availableLocales`, and
   `WR_DATE_LOCALE` on the date side, all resolve through it rather than through
@@ -132,6 +136,20 @@ one component folder. Reach for them instead of hand-rolling:
   app that wants another value binds it, or wraps the component in its own. One
   thing is not that pattern and stays: the `*Label` inputs, which `useI18nText`
   fills from the catalog (see Strings & i18n).
+- **Theme and locale switches** (`ngwr/theme-switch`, `ngwr/locale-switch`) —
+  `<wr-theme-switch>` and `<wr-locale-switch>`, each a `wr-segmented` over
+  `WrTheme` / `WrI18n`. They are entry points of their own, so `ngwr/theme` and
+  `ngwr/i18n` do not pull in `ngwr/segmented`. The theme strip shows `resolved()`,
+  or `mode()` with `auto`; its `toggle` variant picks the icon in CSS through
+  `light-dark()`, since a prerendered page knows the colour scheme before the
+  app does. Locale names come from `Intl.DisplayNames` in the locale itself.
+- **Shell slots** (`ngwr/directives`) — `*wrSlot="name"` on a template in a
+  routed screen, `wrSlotOutlet="name"` where the shell draws it, `WrSlots`
+  between them. The service keeps every live template of a name and shows the
+  last, so a screen that is destroyed after the next one registered removes only
+  its own. It lives in `ngwr/directives`, not `ngwr/layout`: that entry has a
+  sheet, and `theme/loaded.spec.ts` would make the outlet warn in a shell that
+  draws its own header.
 - **Density** (`ngwr/density`) — `provideWr(withDensity())`, the `[wrDensity]`
   directive, `WrDensity` service; values sm / md / lg / touch
   drive the `--wr-density-*` multipliers. The feature also creates `WrDensity`
@@ -511,13 +529,17 @@ one component folder. Reach for them instead of hand-rolling:
   needs the keyboard inset reads `window.visualViewport` itself.
 
 **Responsive / touch.** Adaptive components take a `responsive` opt-in modifier
-(container-query reflow). Touch ergonomics use the `touch-target` SCSS mixin
+(container-query reflow). On `wr-stepper`, `wr-toolbar` and `wr-pagination` it
+defaults to `true`, since a phone-wide row breaks them; `false` turns it off. Touch ergonomics use the `touch-target` SCSS mixin
 (≥44px hit area gated `@media (pointer: coarse)`); the `touch` density preset
 enlarges the controls that read the multipliers — **thirteen stylesheets**, not every
 control: `button`, `input`, `textarea`, `select`, `list`, `table`, `badge/_tag`,
 `editor` (its text padding and its tools), plus `cascader` and `tree`, which only joined when a sweep found their triggers
 frozen at the `md` height in every tier, and `segmented`, `tabs` and `pagination`, which stood taller than the fields beside them. A component with fixed geometry does not
-move. `--wr-density-text` is published for consumers with **no `var()` reader
+move. `touch` also sets `--wr-density-field-font-min` to 16px, the floor a field
+reads its text size through (`max(<hook>, var(--wr-density-field-font-min, 0px))`):
+iPhone Safari zooms the page on focus below it. The line-height hook is not
+touched, so a field stays as tall as the button beside it. `--wr-density-text` is published for consumers with **no `var()` reader
 anywhere in the library**; `--wr-density-gap` is published for them too, and its
 only readers inside the library are the gaps a layout component puts between the
 controls projected into it — the controls themselves do not grow with it.

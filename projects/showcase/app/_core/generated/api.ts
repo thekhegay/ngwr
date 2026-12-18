@@ -388,7 +388,7 @@ export const API = {
     { name: "disabled", description: "Disable the checkbox. Bound automatically from the field's disabled state when used with `[formField]`.", type: "boolean", default: "false" },
     { name: "readonly", description: "Refuse edits while staying focusable and submittable. Bound automatically from the field's readonly state when used with `[formField]`. A native `<input type=\"checkbox\">` ignores the `readonly` attribute, so this cancels the click's activation behaviour instead — which covers Space too, since a checkbox turns Space into a click — and mirrors the state as `aria-readonly`, which role `checkbox` supports.", type: "boolean", default: "false" },
     { name: "size", description: "Control size — shares the `--wr-control-*` contract.", type: "WrCheckboxSize", default: "'md'" },
-    { name: "icon", description: "Optional icon name rendered inside the box when checked, in place of the default checkmark. Use any registered NGWR icon.", type: "WrIconName | null", default: "null" },
+    { name: "icon", description: "Optional icon name rendered inside the box when checked, in place of the default checkmark. Use any registered ngwr icon.", type: "WrIconName | null", default: "null" },
     { name: "indeterminate", description: "Show the indeterminate (\"mixed\") state — a dash instead of a check. Visual only and controlled: set it yourself for a parent \"select all\" whose children are partly checked, and clear it on the next toggle. Takes visual precedence over `checked`; the native input reports `aria-checked=\"mixed\"`. A click the host does not answer still toggles `checked` underneath, and the dash and the mixed state both stay until the binding turns `false`.", type: "boolean", default: "false" },
   ],
   // <wr-checkbox-group>
@@ -1181,6 +1181,13 @@ export const API = {
   WrLoadStateContent: [
     { name: "wrLoadStateContentOf", description: "The resource the template draws, for the type checker: nothing reads it at runtime. Bind the same resource as the wrapper's `[resource]`.", type: "Resource<T | undefined> | null | undefined", default: "undefined" },
   ],
+  // <wr-locale-switch>
+  WrLocaleSwitch: [
+    { name: "labels", description: "Text of a segment by locale, in place of the language's own name. A locale it does not name keeps that name.", type: "Readonly<Record<string, string>>", default: "{}" },
+    { name: "size", description: "Control size, on the `--wr-control-*` contract.", type: "WrSegmentedSize", default: "'md'" },
+    { name: "block", description: "Stretch the strip to the width of its parent.", type: "boolean", default: "false" },
+    { name: "ariaLabel", description: "Accessible name of the strip. Falls back to `localeSwitch.label`, then `'Language'`.", type: "string | null", default: "null" },
+  ],
   // <wr-marquee>
   WrMarquee: [
     { name: "items", description: "The links, in the order they pass.", type: "readonly WrMarqueeItem[]", required: true },
@@ -1266,10 +1273,10 @@ export const API = {
     { name: "size", description: "Size variant — cascades to every internal button.", type: "WrPaginationSize", default: "'md'" },
     { name: "shape", description: "Cell corner treatment.", type: "WrPaginationShape", default: "'rounded'" },
     { name: "disabled", description: "Disable interaction.", type: "boolean", default: "false" },
-    { name: "responsive", description: "Collapse to a compact `‹ page / total ›` pager when the control's own box is too narrow for the full numbered strip (a container query on its own width, not the viewport).", type: "boolean", default: "false" },
+    { name: "responsive", description: "Collapse to a compact `‹ page / total ›` pager when the control's own box is too narrow for the full numbered strip (a container query on its own width, not the viewport). The pager fills its container's width for the query to read; `false` lets it shrink to its content.", type: "boolean", default: "true" },
     { name: "hideOnSinglePage", description: "Render nothing while everything fits on one page, an empty list included. The host stays in the DOM with `display: none`: no layout box, no tab stop, no landmark, and the total label goes with the strip. With `showSizeChanger` it hides only when the smallest size on offer also gives one page, so choosing a large size cannot remove the way back.", type: "boolean", default: "false" },
     { name: "showJumper", description: "Render a small field to type a page number into. It commits on Enter and on blur, clamps to the first and last page, ignores anything that is not a whole number, and clears itself afterwards.", type: "boolean", default: "false" },
-    { name: "jumpLabel", description: "Jump field aria-label. Falls back to `pagination.jump`.", type: "string | null", default: "null" },
+    { name: "jumpLabel", description: "Jump field label: shown before the field, and its accessible name. Falls back to `pagination.jump`.", type: "string | null", default: "null" },
     { name: "prevLabel", description: "Previous-page button aria-label. Falls back to `pagination.prev`.", type: "string | null", default: "null" },
     { name: "nextLabel", description: "Next-page button aria-label. Falls back to `pagination.next`.", type: "string | null", default: "null" },
     { name: "itemsPerPageLabel", description: "\"Items per page\" label. Falls back to `pagination.itemsPerPage`.", type: "string | null", default: "null" },
@@ -1372,7 +1379,7 @@ export const API = {
   WrRadio: [
     { name: "id", description: "Stable id used to associate the native input with its label. Lands on the inner `<input>`; the host never keeps it.", type: "string", default: "wrRandomId('wr-radio')" },
     { name: "value", description: "Value selected when this radio is checked.", type: "unknown", required: true },
-    { name: "icon", description: "Optional icon name rendered inside the dot when checked, in place of the default solid circle. Use any registered NGWR icon.", type: "WrIconName | null", default: "null" },
+    { name: "icon", description: "Optional icon name rendered inside the dot when checked, in place of the default solid circle. Use any registered ngwr icon.", type: "WrIconName | null", default: "null" },
     { name: "size", description: "Control size — shares the `--wr-control-*` contract. Set per option; the group has no `size`.", type: "WrRadioSize", default: "'md'" },
     { name: "disabled", description: "Disable just this option. The group can also be disabled as a whole via `<wr-radio-group disabled>`; either source disables this radio.", type: "boolean", default: "false" },
   ],
@@ -1486,7 +1493,7 @@ export const API = {
   // <wr-schema-form>
   WrSchemaForm: [
     { name: "field", description: "The form to draw — the value `form()` returned, or any object-valued field inside one.", type: "FieldTree<T>", required: true },
-    { name: "columns", description: "Grid columns. A field spans one of them unless its spec says otherwise.", type: "number", default: "1" },
+    { name: "columns", description: "Grid columns. A field spans one of them unless its spec says otherwise. Below a form width of `30rem` every field takes a full row, in a section with its own `columns` too.", type: "number", default: "1" },
     { name: "addLabel", description: "Text of the button that adds an item to a repeating group. Falls back to `common.add`.", type: "string | null", default: "null" },
     { name: "removeLabel", description: "Text of the button that removes one item of a repeating group. Falls back to `common.remove`.", type: "string | null", default: "null" },
     { name: "(rejected)", description: "Fires when a `kind: 'file'` field refuses files past its `accept`, `maxSize` or `maxFiles`, once per refusal, with the field's key, the field itself and the refused files with their reasons. A field inside a repeating group reaches this output too, `field` telling its item from the others.", type: "WrSchemaFormRejection" },
@@ -1590,6 +1597,14 @@ export const API = {
     { name: "upperLabel", description: "Accessible name of the upper thumb in range mode. Falls back to `slider.upper`.", type: "string | null", default: "null" },
     { name: "value", description: "Current value. Bound by `[formField]`, or two-way via `[(value)]`. Shape follows `range`: a plain `number`, or `[low, high]` in range mode.", type: "WrSliderValue", default: "0" },
     { name: "(touch)", description: "Emitted on blur so a bound field can mark itself touched.", type: "void" },
+  ],
+  // <[wrSlot]>
+  WrSlot: [
+    { name: "wrSlot", description: "Name of the slot to fill.", type: "string", required: true },
+  ],
+  // <[wrSlotOutlet]>
+  WrSlotOutlet: [
+    { name: "wrSlotOutlet", description: "Name of the slot to draw.", type: "string", required: true },
   ],
   // <wr-sortable-list>
   WrSortableList: [
@@ -1698,7 +1713,7 @@ export const API = {
     { name: "(activeRequest)", description: "The step the user asked for. Emitted only while `controlled`, in place of the write to `active`.", type: "number" },
     { name: "orientation", description: "Layout direction.", type: "'horizontal' | 'vertical'", default: "'horizontal'" },
     { name: "linear", description: "Lock steps after the latest completed one.", type: "boolean", default: "false" },
-    { name: "responsive", description: "Drop a horizontal stepper to a vertical layout when its own box is too narrow for the row (a container query on its own width, not the viewport — so it adapts inside a narrow column or side panel). No effect when `orientation` is already `vertical`.", type: "boolean", default: "false" },
+    { name: "responsive", description: "Drop a horizontal stepper to a vertical layout when its own box is too narrow for the row (a container query on its own width, not the viewport — so it adapts inside a narrow column or side panel). No effect when `orientation` is already `vertical`.", type: "boolean", default: "true" },
     { name: "optionalLabel", description: "The word of the \"optional\" badge, which sits inside the header button's label and so is part of each optional step's accessible name. One input on the stepper covers every step. Falls back to `stepper.optional`, then `'optional'`.", type: "string | null", default: "null" },
     { name: "completedLabel", description: "The word a completed step's header button carries after its label, visually hidden: the check mark that replaces the number is `aria-hidden`. Falls back to `stepper.completed`, then `'completed'`.", type: "string | null", default: "null" },
     { name: "errorLabel", description: "The word a step with `status=\"error\"` carries after its label, visually hidden: the glyph that replaces the number is `aria-hidden`. Falls back to `stepper.error`, then `'error'`.", type: "string | null", default: "null" },
@@ -1782,7 +1797,7 @@ export const API = {
     { name: "viewportHeight", description: "Height of the scroll area when `virtualScroll` or `stickyHeader` is on — a number (px), any CSS length (`'70vh'`) or `'fill'`. A length is applied as `max-height` on `.wr-table__scroll` through `--wr-table-scroll-height` (a short table shrinks to fit; a long one caps and scrolls). `'fill'` takes the height the parent has left instead: the parent must be a flex column with a definite height (every flex ancestor up the chain needs `min-height: 0`), or a block with a definite height. The table then never shrinks below `--wr-table-scroll-min-height`. A numeric px value lets the server prerender the exact first window of a virtualized table.", type: "number | string", default: "480" },
     { name: "overscan", description: "Extra rows kept rendered above and below the viewport as scroll headroom.", type: "number", default: "6" },
     { name: "truncate", description: "`'tooltip'` cuts every body cell to one line with an ellipsis and shows a cut cell's full text in a tooltip on hover and focus; a cell that fits shows none. A column's own `truncate` wins, and `null` there turns it off for that column. A cell is cut only where its column cannot grow: give the column a `width`, or the table a fixed layout (`layout=\"fixed\"`, and a resized or virtualized one has it).", type: "WrTableTruncate | null", default: "null" },
-    { name: "layout", description: "How the columns are sized. `'auto'` lets the browser size each column to its content. `'fixed'` keeps every column at its `width`, shares what is left between the columns without one, and wraps the text of the header and body cells: sorting or paging never moves a column. A column's `truncate` still cuts its cells to one line. Resizing works in both; a virtualized table keeps its one-line rows.", type: "WrTableLayout", default: "'auto'" },
+    { name: "layout", description: "How the columns are sized. `'auto'` lets the browser size each column to its content. `'fixed'` keeps every column at its `width`, shares what is left between the columns without one, and wraps the text of the header and body cells: sorting or paging never moves a column. A column without a `width` keeps at least 8rem, and a box narrower than that scrolls. A column's `truncate` still cuts its cells to one line. Resizing works in both; a virtualized table keeps its one-line rows.", type: "WrTableLayout", default: "'auto'" },
     { name: "size", description: "How tightly the cells are padded. `'sm'` is the compact table: it sets `--wr-table-cell-padding-y` and `-x` tighter, for header, body and footer cells alike. The app's density still multiplies both, so `sm` is relative to it. Card mode keeps its own padding.", type: "WrTableSize", default: "'md'" },
     { name: "editable", description: "Vetoes the edit of single cells: called with the row and the column key, `false` keeps that cell read-only. Asked only for a column that has a `[wrTableEditCell]` template and does not say `editable: false`.", type: "WrTableEditable<T> | null", default: "null" },
     { name: "(cellEdit)", description: "Emits when a cell edit commits with a value other than the cell's own. The table does not write it: update the data behind `items` in the handler.", type: "WrTableCellEdit<T>" },
@@ -1870,6 +1885,17 @@ export const API = {
     { name: "value", description: "The edited text. Bound by `[formField]`, or two-way via `[(value)]`.", type: "string", default: "''" },
     { name: "(touch)", description: "Emitted on blur, and by the clear (×) button, so a bound field can mark itself touched.", type: "void" },
   ],
+  // <wr-theme-switch>
+  WrThemeSwitch: [
+    { name: "variant", description: "A strip of choices, or one icon button that flips light and dark.", type: "WrThemeSwitchVariant", default: "'segmented'" },
+    { name: "auto", description: "Add a third segment that follows the system. The strip then shows the stored mode, not the theme on screen. The toggle ignores it.", type: "boolean", default: "false" },
+    { name: "size", description: "Control size, on the `--wr-control-*` contract.", type: "WrSegmentedSize", default: "'md'" },
+    { name: "block", description: "Stretch the strip to the width of its parent. The toggle ignores it.", type: "boolean", default: "false" },
+    { name: "ariaLabel", description: "Accessible name. Falls back to `themeSwitch.label` ('Theme') for the strip and `themeSwitch.toggle` ('Dark theme') for the toggle.", type: "string | null", default: "null" },
+    { name: "lightLabel", description: "Text of the light segment. Falls back to `themeSwitch.light`, then `'Light'`.", type: "string | null", default: "null" },
+    { name: "darkLabel", description: "Text of the dark segment. Falls back to `themeSwitch.dark`, then `'Dark'`.", type: "string | null", default: "null" },
+    { name: "autoLabel", description: "Text of the system segment. Falls back to `themeSwitch.auto`, then `'System'`.", type: "string | null", default: "null" },
+  ],
   // <wr-thread-lines>
   WrThreadLines: [
     { name: "count", description: "How many strands the bundle has, 128 at most.", type: "number", default: "72" },
@@ -1904,7 +1930,7 @@ export const API = {
   ],
   // <wr-toolbar>
   WrToolbar: [
-    { name: "responsive", description: "Stack the zones vertically when the toolbar's own box is too narrow to fit them in a row (a container query on its own width, not the viewport — so it adapts inside a narrow column or split pane).", type: "boolean", default: "false" },
+    { name: "responsive", description: "Stack the zones vertically when the toolbar's own box is too narrow to fit them in a row (a container query on its own width, not the viewport — so it adapts inside a narrow column or split pane).", type: "boolean", default: "true" },
     { name: "arrowKeys", description: "Roving focus across the enabled controls of all zones, per the WAI-ARIA toolbar pattern: one tab stop, ArrowRight / ArrowLeft (mirrored under RTL) to step with wrapping, Home / End for the ends. Text fields, native radios and composite widgets (radiogroup, tablist, listbox, ...) are not part of that set: they keep their own tab stop and their own arrow keys, and the arrows skip over them. Tab still reaches every one of them.", type: "boolean", default: "false" },
   ],
   // <wr-transfer>

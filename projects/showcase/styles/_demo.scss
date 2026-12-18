@@ -1,3 +1,4 @@
+@use 'lib/styles/breakpoints' as bp;
 @use 'mixins' as site;
 
 // Two variants of one demo side by side, each under a short caption naming what
@@ -20,6 +21,15 @@
     color: var(--wr-color-on-surface-muted);
     font-size: var(--wr-text-sm);
   }
+}
+
+// A line of text under a demo's content. Full width so it breaks below the
+// content when the demo is a flex row, instead of floating beside it.
+.ngwr-demo-caption {
+  display: block;
+  flex-basis: 100%;
+  margin-top: var(--wr-space-sm);
+  color: var(--wr-color-on-surface-muted);
 }
 
 // Output lines of a pipe or function, one under the other, as the HTML tab
@@ -215,6 +225,45 @@ $stage-panel-width: min(16rem, 60%);
   &__main {
     flex: 1 1 0;
     min-inline-size: 0;
+  }
+}
+
+// A rail of links beside the content it points at (an anchor); under `sm` the
+// rail stacks above the content instead of leaving it a thin column.
+.ngwr-demo-rail {
+  display: flex;
+  gap: 2rem;
+  min-width: 0;
+  width: 100%;
+
+  &__rail {
+    flex: 0 0 12rem;
+    max-width: 45%;
+  }
+
+  &__rail--sticky {
+    position: sticky;
+    top: 5rem;
+    align-self: flex-start;
+  }
+
+  &__body {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  @include bp.media-down(sm) {
+    flex-direction: column;
+    gap: var(--wr-space-md);
+
+    > .ngwr-demo-rail__rail {
+      flex: none;
+      max-width: none;
+    }
+
+    > .ngwr-demo-rail__rail--sticky {
+      position: static;
+    }
   }
 }
 

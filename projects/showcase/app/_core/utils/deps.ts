@@ -78,3 +78,26 @@ export function relatedOf(url: string, taken: Iterable<string> = [], limit = Inf
   }
   return out;
 }
+
+/**
+ * Pages in the same sidebar group as a page (the folder its route sits in), the ones after it first, for a page whose
+ * curated and derived links leave fewer cards than a See also grid needs. Same exclusions as `relatedOf()`.
+ */
+export function siblingsOf(url: string, taken: Iterable<string> = [], limit = Infinity): readonly DocPageRef[] {
+  const route = pathOf(url);
+  const folder = route.slice(0, route.lastIndexOf('/') + 1);
+  const group = Object.keys(DOC_ROUTES).filter(r => r !== route && folder !== '' && r.startsWith(folder));
+  const after = group.filter(r => r > route);
+  const before = group.filter(r => r < route);
+  const seen = new Set([route, ...[...taken].map(t => landingOf(routeKey(t)))]);
+  const out: DocPageRef[] = [];
+  for (const candidate of [...after, ...before]) {
+    if (out.length >= limit) break;
+    if (candidate.slice(folder.length).includes('/')) continue;
+    const page = pageOfRoute(candidate);
+    if (!page || seen.has(page.route)) continue;
+    seen.add(page.route);
+    out.push(page);
+  }
+  return out;
+}

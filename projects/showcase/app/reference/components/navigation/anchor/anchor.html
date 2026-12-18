@@ -11,11 +11,11 @@
     description="Pass `links` in document order; set `offset` to the height of a sticky header."
   >
     <ngwr-doc-snippet [code]="snippet">
-      <div style="display: flex; gap: 2rem; min-width: 0">
-        <div style="flex: 0 0 12rem; max-width: 45%; position: sticky; top: 5rem; align-self: flex-start">
+      <div class="ngwr-demo-rail">
+        <div class="ngwr-demo-rail__rail ngwr-demo-rail__rail--sticky">
           <wr-anchor [links]="links" [offset]="80" />
         </div>
-        <div style="flex: 1 1 auto; min-width: 0">
+        <div class="ngwr-demo-rail__body">
           <h3 id="anchor-intro" style="margin-top: 0">Introduction</h3>
           <p>Anchor watches the page scroll and highlights the closest section.</p>
           <div style="height: 22rem"></div>
@@ -38,16 +38,11 @@
     description="For targets inside a pane with its own scroll, pass that element as `container`. A click scrolls the pane, not the page; `null` follows the window."
   >
     <ngwr-doc-snippet [code]="containerSnippet">
-      <div style="display: flex; gap: 2rem; min-width: 0; width: 100%">
-        <div style="flex: 0 0 10rem; max-width: 40%">
+      <div class="ngwr-demo-rail">
+        <div class="ngwr-demo-rail__rail">
           <wr-anchor [links]="paneLinks" [container]="pane" />
         </div>
-        <div
-          #pane
-          class="ngwr-demo-scroll"
-          tabindex="0"
-          style="flex: 1 1 auto; min-width: 0; padding: var(--wr-space-lg)"
-        >
+        <div #pane class="ngwr-demo-scroll ngwr-demo-rail__body" tabindex="0" style="padding: var(--wr-space-lg)">
           <h3 id="anchor-pane-overview" style="margin-top: 0">Overview</h3>
           <p>The pane scrolls on its own, and the links follow it.</p>
           <div style="height: 14rem"></div>

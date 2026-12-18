@@ -8,9 +8,9 @@ import { docRichToText } from '../doc-rich/doc-rich';
 
 import type { DocSeeAlsoKind, DocSeeAlsoLink } from './types';
 
-import { relatedOf, routeKey } from '#core/utils';
+import { relatedOf, routeKey, siblingsOf } from '#core/utils';
 import { type DocPageRef, pageOfRoute } from '#core/utils/deps';
-import { SEE_ALSO_MAX, seeAlsoCount } from '#core/utils/related';
+import { SEE_ALSO_MAX, SEE_ALSO_MIN, seeAlsoCount } from '#core/utils/related';
 
 /**
  * A page's description as a card's one line: the `wrDocRich` forms reduced to their words, and the first sentence
@@ -68,7 +68,7 @@ export class DocSeeAlsoComponent {
 
   /**
    * The hand-picked links, then the curated `RELATED` for this route, then the pages it is built on or demoed with —
-   * each route once, cut to the count `seeAlsoCount()` gives, so the rows of the grid are full.
+   * each route once, then pages of the same sidebar group up to three cards, cut to the count `seeAlsoCount()` gives, so the rows of the grid are full.
    */
   protected readonly all = computed<readonly DocSeeAlsoLink[]>(() => {
     const seen = new Set<string>();
@@ -83,7 +83,13 @@ export class DocSeeAlsoComponent {
     const more = relatedOf(this.router.url, seen, SEE_ALSO_MAX - own.length).map(page =>
       filled({ title: page.title, url: [`/${page.route}`] }, page)
     );
-    const all = [...own, ...more];
+    const found = [...own, ...more];
+    const fill = siblingsOf(
+      this.router.url,
+      [...seen, ...more.map(link => routeKey(link.url.join('/')))],
+      SEE_ALSO_MIN - found.length
+    ).map(page => filled({ title: page.title, url: [`/${page.route}`] }, page));
+    const all = [...found, ...fill];
     return all.slice(0, seeAlsoCount(all.length));
   });
 

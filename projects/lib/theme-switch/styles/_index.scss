@@ -1,0 +1,86 @@
+@use '../../theme/styles' as theme;
+@use '../../segmented/styles' as segmented-styles; // WrSegmented
+
+@include theme.loaded('theme-switch');
+
+.wr-theme-switch {
+  --wr-theme-switch-toggle-color: var(--wr-color-on-surface-muted);
+  --wr-theme-switch-toggle-hover-color: var(--wr-color-on-surface);
+  --wr-theme-switch-toggle-hover-bg: var(--wr-color-hover);
+  --wr-theme-switch-toggle-radius: var(--wr-control-radius-md);
+  --wr-theme-switch-toggle-padding: var(--wr-control-padding-y-md);
+  // The square the icon is centred in, one line of a control tall, so the
+  // button is as tall as a field or a button of its size.
+  --wr-theme-switch-toggle-box: var(--wr-control-line-height-md);
+  --wr-theme-switch-icon-size: var(--wr-icon-size-md);
+
+  display: inline-flex;
+  vertical-align: middle;
+
+  &--block {
+    display: flex;
+  }
+
+  &--sm {
+    --wr-theme-switch-toggle-radius: var(--wr-control-radius-sm);
+    --wr-theme-switch-toggle-padding: var(--wr-control-padding-y-sm);
+    --wr-theme-switch-toggle-box: var(--wr-control-line-height-sm);
+    --wr-theme-switch-icon-size: var(--wr-icon-size-sm);
+  }
+
+  &--lg {
+    --wr-theme-switch-toggle-radius: var(--wr-control-radius-lg);
+    --wr-theme-switch-toggle-padding: var(--wr-control-padding-y-lg);
+    --wr-theme-switch-toggle-box: var(--wr-control-line-height-lg);
+    --wr-theme-switch-icon-size: var(--wr-icon-size-lg);
+  }
+
+  &__toggle {
+    --_color: var(--wr-theme-switch-toggle-color);
+
+    display: inline-grid;
+    place-items: center;
+    box-sizing: content-box;
+    inline-size: var(--wr-theme-switch-toggle-box);
+    block-size: var(--wr-theme-switch-toggle-box);
+    appearance: none;
+    margin: 0;
+    // The 1px stands for the border a field has.
+    padding: calc(var(--wr-theme-switch-toggle-padding) * var(--wr-density-y, 1) + 1px);
+    border: 0;
+    border-radius: var(--wr-theme-switch-toggle-radius);
+    background: transparent;
+    cursor: pointer;
+    transition: background-color var(--wr-transition-base);
+
+    @include theme.touch-target;
+
+    &:hover {
+      --_color: var(--wr-theme-switch-toggle-hover-color);
+
+      background: var(--wr-theme-switch-toggle-hover-bg);
+    }
+
+    &:focus-visible {
+      @include theme.focus-ring;
+    }
+  }
+
+  // Both icons share the cell, and the colour scheme the page is painted in
+  // makes one of them transparent: the app may not be awake yet on a
+  // prerendered page, and `color-scheme` is already right there.
+  &__icon {
+    grid-area: 1 / 1;
+    display: block;
+    width: var(--wr-theme-switch-icon-size);
+    height: var(--wr-theme-switch-icon-size);
+
+    &--moon {
+      color: light-dark(var(--_color), transparent);
+    }
+
+    &--sun {
+      color: light-dark(transparent, var(--_color));
+    }
+  }
+}

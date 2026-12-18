@@ -597,4 +597,14 @@ export const wrCs: WrI18nCatalog = {
     '5xx': 'Chyba serveru. Zkuste to později. Kód chyby: {{status}}.',
     unknown: 'Něco se pokazilo. Zkuste to později.',
   },
+  themeSwitch: {
+    label: 'Motiv',
+    light: 'Světlý',
+    dark: 'Tmavý',
+    auto: 'Systém',
+    toggle: 'Tmavý motiv',
+  },
+  localeSwitch: {
+    label: 'Jazyk',
+  },
 };

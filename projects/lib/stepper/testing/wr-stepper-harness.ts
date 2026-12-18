@@ -69,7 +69,7 @@ export class WrStepperHarness extends ComponentHarness {
    * laid itself out: a `responsive` horizontal stepper drops to the vertical layout
    * when its own box is too narrow, and that reflow is a container query — the class
    * never changes. No unit test can see the difference in any case, jsdom having no
-   * layout at all; assert the opt-in with {@link isResponsive} instead.
+   * layout at all; assert the switch with {@link isResponsive} instead.
    */
   async getOrientation(): Promise<'horizontal' | 'vertical'> {
     return (await (await this.host()).hasClass('wr-stepper--vertical')) ? 'vertical' : 'horizontal';

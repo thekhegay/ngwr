@@ -620,4 +620,14 @@ export const wrAr: WrI18nCatalog = {
     '5xx': 'حدث خطأ في الخادم. حاول لاحقًا. رمز الخطأ: {{status}}.',
     unknown: 'حدث خطأ ما. حاول لاحقًا.',
   },
+  themeSwitch: {
+    label: 'السمة',
+    light: 'فاتح',
+    dark: 'داكن',
+    auto: 'النظام',
+    toggle: 'السمة الداكنة',
+  },
+  localeSwitch: {
+    label: 'اللغة',
+  },
 };

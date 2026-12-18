@@ -120,9 +120,10 @@ export class WrPagination {
   /**
    * Collapse to a compact `‹ page / total ›` pager when the control's own box
    * is too narrow for the full numbered strip (a container query on its own
-   * width, not the viewport). @default false
+   * width, not the viewport). The pager fills its container's width for the
+   * query to read; `false` lets it shrink to its content. @default true
    */
-  readonly responsive = input(false, { transform: coerceBooleanProperty });
+  readonly responsive = input(true, { transform: coerceBooleanProperty });
 
   /**
    * Render nothing while everything fits on one page, an empty list included.
@@ -141,7 +142,7 @@ export class WrPagination {
    */
   readonly showJumper = input(false, { transform: coerceBooleanProperty });
 
-  /** Jump field aria-label. Falls back to `pagination.jump`. */
+  /** Jump field label: shown before the field, and its accessible name. Falls back to `pagination.jump`. */
   readonly jumpLabel = input<string | null>(null);
 
   /** Previous-page button aria-label. Falls back to `pagination.prev`. */

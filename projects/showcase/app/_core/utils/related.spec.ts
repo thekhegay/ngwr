@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { pageOfRoute } from './deps';
+import { pageOfRoute, siblingsOf } from './deps';
 import { RELATED, SEE_ALSO_MAX, seeAlsoCount } from './related';
 
 /**
@@ -32,12 +32,29 @@ describe('the See also card count', () => {
     expect(seeAlsoCount(4)).toBe(3);
   });
 
-  it('keeps five, a row of three over a row of two', () => {
-    expect(seeAlsoCount(5)).toBe(5);
+  it('shows three of five, never a short second row', () => {
+    expect(seeAlsoCount(5)).toBe(3);
   });
 
   it('caps at two full rows of three', () => {
     expect([6, 7, 8, 20].map(seeAlsoCount)).toEqual([6, 6, 6, 6]);
     expect(SEE_ALSO_MAX % 3).toBe(0);
+  });
+});
+
+describe('the See also fill', () => {
+  it('reaches three cards for a page with no links of its own', () => {
+    const fill = siblingsOf('/reference/utils/wr-action');
+
+    expect(fill.length).toBeGreaterThanOrEqual(3);
+    expect(fill.every(page => page.route.startsWith('reference/utils/'))).toBe(true);
+    expect(fill.map(page => page.route)).not.toContain('reference/utils/wr-action');
+  });
+
+  it('skips what the page already shows', () => {
+    const fill = siblingsOf('/reference/utils/wr-action', ['reference/utils/wr-decimal'], 3);
+
+    expect(fill).toHaveLength(3);
+    expect(fill.map(page => page.route)).not.toContain('reference/utils/wr-decimal');
   });
 });

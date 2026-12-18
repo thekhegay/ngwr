@@ -1,0 +1,69 @@
+<ngwr-doc-page
+  title="wrSlot"
+  since="17.7.0"
+  description="Let a routed screen fill a place in the shell around it, such as the actions in the header."
+  [keywords]="['wrSlot', 'wrSlotOutlet', 'slot', 'outlet', 'header actions', 'portal', 'directive']"
+  [labels]="['Directive']"
+>
+  <ngwr-doc-section
+    title="Usage"
+    description="A screen cannot project into the frame around its `router-outlet`. It puts `*wrSlot` on a template under a name, and the shell draws that template where `wrSlotOutlet` of the same name stands."
+  >
+    <ngwr-doc-snippet [code]="snippets.usage">
+      <wr-layout class="ngwr-demo-frame ngwr-demo-frame--outlined ngwr-demo-frame--clip" style="height: 14rem">
+        <wr-layout-header>
+          <strong>{{ screen() === 'orders' ? 'Orders' : 'Customers' }}</strong>
+          <span style="display: flex; gap: var(--wr-space-sm); margin-inline-start: auto">
+            <ng-container wrSlotOutlet="slot-demo-actions" />
+          </span>
+        </wr-layout-header>
+        <wr-layout-content>
+          <wr-segmented
+            aria-label="Screen"
+            size="sm"
+            [options]="screens"
+            [value]="screen()"
+            (valueChange)="open($event)"
+          />
+          @if (screen() === 'orders') {
+            <p>The orders screen. Created: {{ created() }}</p>
+            <ng-container *wrSlot="'slot-demo-actions'">
+              <button wr-btn type="button" size="sm" (click)="created.set(created() + 1)">New order</button>
+            </ng-container>
+          } @else {
+            <p>The customers screen.</p>
+            <ng-container *wrSlot="'slot-demo-actions'">
+              <button wr-btn type="button" size="sm" outlined>Import</button>
+              <button wr-btn type="button" size="sm">New customer</button>
+            </ng-container>
+          }
+        </wr-layout-content>
+      </wr-layout>
+    </ngwr-doc-snippet>
+    <p>
+      The template stays the screen's own: its bindings and handlers run in the screen. It leaves the slot when the
+      screen is destroyed.
+    </p>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Two screens, one slot"
+    description="The later template is shown. On navigation the next screen may register before the old one is destroyed, and the old one takes only its own template away."
+  >
+    <p>
+      A parent route and its child can fill the same slot: the child's template is shown, and the parent's comes back
+      when the child leaves.
+    </p>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Is the slot filled"
+    description="`WrSlots.template(name)` answers from the shell, to draw a divider only beside actions, say."
+  >
+    <ngwr-doc-code [code]="snippets.filled" language="typescript" />
+  </ngwr-doc-section>
+
+  <ngwr-doc-section title="API">
+    <ngwr-doc-api [rows]="api" />
+  </ngwr-doc-section>
+</ngwr-doc-page>

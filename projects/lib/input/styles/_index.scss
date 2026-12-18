@@ -47,7 +47,9 @@
   padding: max(0px, calc(var(--wr-input-padding-y) * var(--wr-density-y, 1) - var(--_border-extra)))
     max(0px, calc(var(--wr-input-padding-x) * var(--wr-density-x, 1) - var(--_border-extra)));
   font-family: var(--wr-input-font-family);
-  font-size: var(--wr-input-font-size);
+  // No field text under 16px in `touch` density: iPhone Safari zooms the page on
+  // focus below that, and stays zoomed. The line-height holds, so does the height.
+  font-size: max(var(--wr-input-font-size), var(--wr-density-field-font-min, 0px));
   line-height: var(--wr-input-line-height);
   transition:
     border-color var(--wr-transition-base),
@@ -57,10 +59,13 @@
   // than `text`, `search` 2px shorter), so the field states its own height.
   &:where(:not(textarea)) {
     box-sizing: border-box;
+    // A placeholder or an unfocused value longer than the field ends in an
+    // ellipsis, not mid-letter.
+    text-overflow: ellipsis;
     block-size: calc(
       var(--wr-input-line-height) + 2 *
-        max(0px, calc(var(--wr-input-padding-y) * var(--wr-density-y, 1) - var(--_border-extra))) +
-        2 * var(--wr-input-border-width)
+        max(0px, calc(var(--wr-input-padding-y) * var(--wr-density-y, 1) - var(--_border-extra))) + 2 *
+        var(--wr-input-border-width)
     );
   }
 

@@ -60,7 +60,7 @@ bootstrapApplication(AppComponent, {
 
     layout: `<!-- Right: one DOM on both sides -->
 <wr-table responsive [columns]="cols" [items]="rows" />
-<wr-pagination responsive [(page)]="page" [total]="total()" />
+<wr-pagination [(page)]="page" [total]="total()" />
 
 <!-- Wrong: the server always renders the narrow branch -->
 @if (isMd()) {

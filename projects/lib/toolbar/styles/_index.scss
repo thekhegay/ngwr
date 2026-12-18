@@ -33,7 +33,7 @@
   font-family: var(--wr-toolbar-font-family);
   color: var(--wr-toolbar-color);
 
-  // Opt-in (`responsive`): query the toolbar's own width so the zones stack
+  // `responsive`, on by default: query the toolbar's own width so the zones stack
   // when it's too narrow for a row. Already full-width, so containment is safe.
   // `flex-wrap` lives here (not in the `@container` below) because a container
   // query can't style the query container itself — only its descendants; wrap

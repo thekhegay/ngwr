@@ -34,6 +34,12 @@ class Host {
   readonly size = signal<WrPaginationSize>('sm');
 }
 
+@Component({
+  imports: [WrPagination],
+  template: `<wr-pagination [total]="95" />`,
+})
+class PlainHost {}
+
 /**
  * Pagination is arithmetic plus a navigation contract, and both halves fail
  * quietly. `aria-current="page"` is what tells a screen-reader user where they
@@ -335,6 +341,16 @@ describe('WrPagination', () => {
 
       expect(host().className).toContain('wr-pagination--responsive');
       expect(strip()).toBe(before);
+    });
+
+    it('is on unless told not to', () => {
+      const plain = TestBed.createComponent(PlainHost);
+      plain.detectChanges();
+      const el = (plain.nativeElement as HTMLElement).querySelector('wr-pagination')!;
+      expect(el.classList.contains('wr-pagination--responsive')).toBe(true);
+      plain.destroy();
+
+      expect(root().querySelector('wr-pagination')!.classList.contains('wr-pagination--responsive')).toBe(false);
     });
 
     it('leaves the compact pager to CSS, so the narrow layout still says where you are', () => {

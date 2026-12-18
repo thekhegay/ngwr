@@ -523,6 +523,11 @@ export const RELATED: Readonly<Record<string, readonly string[]>> = {
     'reference/components/mention',
     'reference/pipes/wr-date',
   ],
+  'reference/components/locale-switch': [
+    'reference/services/i18n',
+    'reference/components/theme-switch',
+    'reference/components/segmented',
+  ],
   'reference/components/mention': [
     'reference/components/textarea',
     'reference/components/select',
@@ -678,6 +683,11 @@ export const RELATED: Readonly<Record<string, readonly string[]>> = {
     'reference/components/form-field',
     'guides/forms',
   ],
+  'reference/components/theme-switch': [
+    'reference/services/theme',
+    'reference/components/locale-switch',
+    'reference/components/segmented',
+  ],
   'reference/components/timeline': [
     'reference/components/stepper',
     'reference/components/list',
@@ -753,6 +763,11 @@ export const RELATED: Readonly<Record<string, readonly string[]>> = {
   ],
   'reference/directives/fit-text': ['reference/components/badge', 'reference/directives/typography'],
   'reference/directives/in-view': ['animations/reveal', 'reference/components/counter'],
+  'reference/directives/slot': [
+    'reference/components/layout',
+    'reference/components/page-header',
+    'reference/components/toolbar',
+  ],
   'reference/directives/typography': [
     'guides/typography/overview',
     'guides/typography/styles',
@@ -1127,11 +1142,14 @@ export const RELATED: Readonly<Record<string, readonly string[]>> = {
 /** The most cards a See also grid shows: two full rows at three columns, three at two. */
 export const SEE_ALSO_MAX = 6;
 
+/** How many cards a See also grid shows: a full row of three or two full rows, never a short last row. */
+export const SEE_ALSO_MIN = 3;
+
 /**
- * How many of `available` cards a See also grid shows: `SEE_ALSO_MAX` at most, and three rather than four, which
- * would leave one card alone on the second row of three.
+ * How many of `available` cards a See also grid shows: six, three, or all of fewer than three, so the last row is
+ * never short.
  */
 export function seeAlsoCount(available: number): number {
-  const count = Math.min(Math.max(available, 0), SEE_ALSO_MAX);
-  return count === 4 ? 3 : count;
+  const n = Math.max(available, 0);
+  return n >= SEE_ALSO_MAX ? SEE_ALSO_MAX : n >= SEE_ALSO_MIN ? SEE_ALSO_MIN : n;
 }

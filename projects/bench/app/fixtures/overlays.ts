@@ -14,7 +14,7 @@ import { WrLightbox } from 'ngwr/lightbox';
 import { WrMention } from 'ngwr/mention';
 import { WrPopconfirm } from 'ngwr/popconfirm';
 import { WrPopover, WrTooltip } from 'ngwr/popover';
-import { WrSelect } from 'ngwr/select';
+import { WrOption, WrSelect } from 'ngwr/select';
 import { WrToast } from 'ngwr/toast';
 import { WrTour } from 'ngwr/tour';
 import { WrWindowManager, WrWindowTaskbar } from 'ngwr/window';
@@ -180,6 +180,27 @@ class SelectSearchVirtual {
   protected readonly label = optionLabel;
   protected readonly id = optionValue;
   protected readonly value = signal<number | readonly number[] | null>(null);
+}
+
+const PROJECTED = options(300);
+
+// Mounts empty: the driver's own mount runs outside what script time counts,
+// so creating the options is a step.
+@Component({
+  selector: 'bench-select-projected-search',
+  imports: [WrSelect, WrOption],
+  template: `@if (shown()) {
+    <wr-select mode="search" placeholder="Find a person" [(value)]="value">
+      @for (option of options; track option.value) {
+        <wr-option [value]="option.value">{{ option.label }}</wr-option>
+      }
+    </wr-select>
+  }`,
+})
+class SelectProjectedSearch {
+  protected readonly options = PROJECTED;
+  protected readonly value = signal<number | readonly number[] | null>(null);
+  readonly shown = signal(false);
 }
 
 @Component({
@@ -543,6 +564,12 @@ export const OVERLAY_FIXTURES: readonly BenchFixture[] = [
     pick: () => click(inOverlay('[role="option"]')),
   }),
   fixture('overlays/select-search-virtual', SelectSearchVirtual, {
+    type: (_, host) => type(q<HTMLInputElement>(host, '.wr-select__search-input'), 'mira'),
+    pick: () => click(inOverlay('[role="option"]')),
+  }),
+  fixture('overlays/select-projected-search', SelectProjectedSearch, {
+    render: bench => bench.shown.set(true),
+    open: (_, host) => q<HTMLInputElement>(host, '.wr-select__search-input').focus(),
     type: (_, host) => type(q<HTMLInputElement>(host, '.wr-select__search-input'), 'mira'),
     pick: () => click(inOverlay('[role="option"]')),
   }),

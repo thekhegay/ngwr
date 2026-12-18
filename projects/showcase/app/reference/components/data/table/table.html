@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Table"
-  updated="17.3.0"
+  updated="17.7.0"
   description="Rows of data with sorting, filtering, paging and custom cells."
   [keywords]="['table', 'wr-table', 'wrSortRows', 'wrReadField', 'sort']"
   [labels]="['Component', 'Directive']"
@@ -304,6 +304,10 @@
       <li>Columns without a <code>width</code> share what is left.</li>
       <li>A column's <code>truncate</code> still cuts its cells to one line: the role column here.</li>
       <li>Resizing works as before, and the cells keep wrapping. A virtualized table keeps its one-line rows.</li>
+      <li>
+        In the automatic layout a header stays on one line. <code>--wr-table-head-white-space: normal</code> lets it
+        wrap.
+      </li>
       <li>
         The table carries <code>.wr-table__table--layout-fixed</code>. <code>.wr-table__table--fixed</code> is the
         layout a resized <code>auto</code> table takes, which cuts every cell.

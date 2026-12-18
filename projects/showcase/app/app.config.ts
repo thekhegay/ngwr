@@ -85,8 +85,27 @@ export const appConfig: ApplicationConfig = {
     // validation copy is ours: ngwr ships none.
     provideWrI18nBaseCatalogs({ en: wrEn, ru: wrRu }),
     provideWrI18nStaticLoader({
-      en: { app: { title: 'ngwr i18n demo', hello: 'Hello, {{name}}!' }, validation: VALIDATION_EN },
-      ru: { app: { title: 'Демо ngwr i18n', hello: 'Привет, {{name}}!' }, validation: VALIDATION_RU },
+      en: {
+        app: {
+          title: 'ngwr i18n demo',
+          hello: 'Hello, {{name}}!',
+          files: { one: '{{count}} file', other: '{{count}} files' },
+        },
+        validation: VALIDATION_EN,
+      },
+      ru: {
+        app: {
+          title: 'Демо ngwr i18n',
+          hello: 'Привет, {{name}}!',
+          files: {
+            one: '{{count}} файл',
+            few: '{{count}} файла',
+            many: '{{count}} файлов',
+            other: '{{count}} файла',
+          },
+        },
+        validation: VALIDATION_RU,
+      },
     }),
   ],
 };

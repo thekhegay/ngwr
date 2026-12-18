@@ -242,6 +242,12 @@ let tableUid = 0;
 /** The grand-total context every `<tfoot>` summary is computed with. */
 const WR_TABLE_TOTAL_SCOPE: WrTableSummaryContext = { scope: 'total', group: null };
 
+/** The least a column with no `width` keeps under `layout="fixed"`. */
+const FIXED_COLUMN_FLOOR = '8rem';
+
+// `&__col--lead` in the stylesheet holds the same width: keep the two in step.
+const LEAD_COLUMN_WIDTH = '2.75rem';
+
 /** A formatted figure such as `-1,234.50`, which no spreadsheet evaluates as a formula. */
 const CSV_FIGURE = /^[+-]?[\d\s.,]+%?$/;
 
@@ -1982,6 +1988,24 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
     return this.displayColumns().map(({ key, column }) => resized.get(key) ?? column.width ?? null);
   });
 
+  /**
+   * Under `layout="fixed"`, the narrowest the table gets: the declared widths
+   * plus a floor for each column without one. A fixed table as wide as its box
+   * leaves such a column whatever the widths did not take, which on a phone is
+   * nothing; with this the scroll area scrolls instead.
+   */
+  protected readonly fixedMinWidth = computed<string | null>(() => {
+    if (this.layout() !== 'fixed') return null;
+    const widths = this.colWidths();
+    const floored = widths.filter(width => width === null).length;
+    if (floored === 0) return null;
+    const declared = widths.reduce<number>((sum, width) => sum + (width ?? 0), 0);
+    const lead = (this.rowSelection() ? 1 : 0) + (this.expandable() ? 1 : 0);
+    const parts = [`${declared}px`, `${floored} * ${FIXED_COLUMN_FLOOR}`];
+    if (lead > 0) parts.push(`${lead} * ${LEAD_COLUMN_WIDTH}`);
+    return `calc(${parts.join(' + ')})`;
+  });
+
   private readonly hasPins = computed<boolean>(() => this.displayColumns().some(c => c.column.pin));
 
   /**
@@ -2008,7 +2032,8 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
    * How the columns are sized. `'auto'` lets the browser size each column to
    * its content. `'fixed'` keeps every column at its `width`, shares what is
    * left between the columns without one, and wraps the text of the header and
-   * body cells: sorting or paging never moves a column. A column's
+   * body cells: sorting or paging never moves a column. A column without a
+   * `width` keeps at least 8rem, and a box narrower than that scrolls. A column's
    * `truncate` still cuts its cells to one line. Resizing works in both; a
    * virtualized table keeps its one-line rows.
    * @default 'auto'

@@ -174,7 +174,11 @@
   >
     <ngwr-doc-snippet [code]="snippets.position" language="angular-ts">
       <div style="display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap">
-        <wr-segmented [options]="positionOptions" [value]="position()" (valueChange)="onPositionChange($event)" />
+        <wr-select ariaLabel="Position" [value]="position()" (valueChange)="onPositionChange($event)">
+          @for (option of positionOptions; track option.value) {
+            <wr-option [value]="option.value">{{ option.label }}</wr-option>
+          }
+        </wr-select>
         <wr-btn (click)="firePosition()">Fire here</wr-btn>
       </div>
     </ngwr-doc-snippet>

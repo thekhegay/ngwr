@@ -14,9 +14,7 @@
         Copy "{{ clipboardText() }}"
       </button>
       @if (copied()) {
-        <small style="display: block; margin-top: 0.5rem; color: var(--wr-color-on-surface-muted)">
-          Last copied: {{ copied() }}
-        </small>
+        <small class="ngwr-demo-caption"> Last copied: {{ copied() }} </small>
       }
     </ngwr-doc-snippet>
   </ngwr-doc-section>

@@ -609,4 +609,14 @@ export const wrKo: WrI18nCatalog = {
     '5xx': '서버 오류가 발생했습니다. 나중에 다시 시도하세요. 오류 코드: {{status}}.',
     unknown: '문제가 발생했습니다. 나중에 다시 시도하세요.',
   },
+  themeSwitch: {
+    label: '테마',
+    light: '라이트',
+    dark: '다크',
+    auto: '시스템',
+    toggle: '다크 테마',
+  },
+  localeSwitch: {
+    label: '언어',
+  },
 };

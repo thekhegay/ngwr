@@ -16,5 +16,6 @@ export default [
   { path: directives.copyToClipboard.path, loadComponent: () => import('./copy-to-clipboard/copy-to-clipboard') },
   { path: directives.fitText.path, loadComponent: () => import('./fit-text/fit-text') },
   { path: directives.inView.path, loadComponent: () => import('./in-view/in-view') },
+  { path: directives.slot.path, loadComponent: () => import('./slot/slot') },
   { path: directives.typography.path, loadComponent: () => import('./typography/typography') },
 ] satisfies Routes;

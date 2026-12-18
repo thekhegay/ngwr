@@ -77,6 +77,17 @@ export interface WrDialogOptions<D = unknown> {
    * @default undefined, or what `withDialog()` sets for `open()`
    */
   readonly size?: WrDialogSize;
+  /**
+   * A media query. While it matches, the dialog is a sheet at the bottom edge
+   * of the viewport: full width, top corners rounded, sliding up, no taller
+   * than `--wr-dialog-sheet-max-block-size`. While it does not, it is the usual
+   * centred box. Crossing the breakpoint moves an open dialog between the two
+   * without closing it. A sheet ignores `width`, `minWidth` and `maxWidth`;
+   * `height` and `maxHeight` still apply. `null` turns off the app-wide
+   * default for one dialog. Nothing is a sheet on the server.
+   * @default undefined, or what `withDialog()` sets
+   */
+  readonly sheetAt?: string | null;
   /** Width applied to the panel — any valid CSS length. Wins over the width of a `size`. */
   readonly width?: string;
   /**

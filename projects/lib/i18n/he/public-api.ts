@@ -615,4 +615,14 @@ export const wrHe: WrI18nCatalog = {
     '5xx': 'שגיאת שרת. נסו שוב מאוחר יותר. קוד שגיאה: {{status}}.',
     unknown: 'משהו השתבש. נסו שוב מאוחר יותר.',
   },
+  themeSwitch: {
+    label: 'ערכת נושא',
+    light: 'בהיר',
+    dark: 'כהה',
+    auto: 'מערכת',
+    toggle: 'ערכת נושא כהה',
+  },
+  localeSwitch: {
+    label: 'שפה',
+  },
 };

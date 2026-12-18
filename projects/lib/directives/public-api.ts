@@ -4,3 +4,6 @@ export { WrClickOutside } from './click-outside';
 export { WrCopyToClipboard } from './copy-to-clipboard';
 export { WrFitText } from './fit-text';
 export { WrInView } from './in-view';
+export { WrSlot } from './slot';
+export { WrSlotOutlet } from './slot-outlet';
+export { WrSlots } from './slots';

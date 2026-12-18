@@ -25,6 +25,12 @@ class Host {
   readonly responsive = signal(false);
 }
 
+@Component({
+  imports: [WrToolbar],
+  template: `<wr-toolbar><span wrToolbarStart>back</span></wr-toolbar>`,
+})
+class PlainHost {}
+
 /**
  * Three named zones, each projected by attribute. The zones always render — the
  * stylesheet collapses the empty ones with `:empty`, which is why an unused zone
@@ -77,6 +83,16 @@ describe('WrToolbar', () => {
     fixture.componentInstance.responsive.set(true);
     fixture.detectChanges();
     expect(host().className).toContain('wr-toolbar--responsive');
+  });
+
+  it('stacks in a narrow box unless told not to', () => {
+    const plain = TestBed.createComponent(PlainHost);
+    plain.detectChanges();
+    const el = (plain.nativeElement as HTMLElement).querySelector('wr-toolbar')!;
+    expect(el.classList.contains('wr-toolbar--responsive')).toBe(true);
+    plain.destroy();
+
+    expect(host().classList.contains('wr-toolbar--responsive')).toBe(false);
   });
 });
 

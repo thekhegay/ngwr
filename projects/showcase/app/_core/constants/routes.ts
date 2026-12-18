@@ -239,6 +239,8 @@ export const ROUTES = {
       skeleton: { path: 'skeleton', title: 'Skeleton' },
       slider: { path: 'slider', title: 'Slider' },
       spinner: { path: 'spinner', title: 'Spinner' },
+      themeSwitch: { path: 'theme-switch', title: 'Theme Switch' },
+      localeSwitch: { path: 'locale-switch', title: 'Locale Switch' },
       stepper: { path: 'stepper', title: 'Stepper' },
       switch: { path: 'switch', title: 'Switch' },
       tabs: { path: 'tabs', title: 'Tabs' },
@@ -276,6 +278,7 @@ export const ROUTES = {
       },
       fitText: { path: 'fit-text', title: 'wrFitText' },
       inView: { path: 'in-view', title: 'wrInView' },
+      slot: { path: 'slot', title: 'wrSlot' },
       typography: { path: 'typography', title: 'wrTypography API' },
     },
     pipes: {
