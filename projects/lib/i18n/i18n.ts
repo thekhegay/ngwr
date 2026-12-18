@@ -44,7 +44,8 @@ function localeChain(locale: string): readonly string[] {
  * Walk a dotted path through a catalog tree. Returns string | null.
  *
  * A path that ends on an object is an entry with a form per plural category
- * when `count` is a number: the form of that count in `locale`, or `other`.
+ * when `count` is a number or a numeric string: the form of that count in
+ * `locale`, or `other`.
  *
  * @internal
  */
@@ -56,8 +57,10 @@ function walk(cat: WrI18nCatalog | null, key: string, count?: unknown, locale?: 
     node = node[part];
   }
   if (typeof node === 'string') return node;
-  if (node === undefined || typeof count !== 'number') return null;
-  const form = node[pluralCategory(count, locale)];
+  // A count read from an input or a route param arrives as a string.
+  const n = typeof count === 'string' && count.trim() !== '' ? Number(count) : count;
+  if (node === undefined || typeof n !== 'number' || Number.isNaN(n)) return null;
+  const form = node[pluralCategory(n, locale)];
   if (typeof form === 'string') return form;
   const other = node['other'];
   return typeof other === 'string' ? other : null;

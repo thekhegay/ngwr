@@ -310,10 +310,15 @@ describe('WrI18n plural forms', () => {
     expect(i18n.t('files.few', { count: 1 })).toBe('1 файла');
   });
 
+  it('reads a count that arrives as a numeric string', async () => {
+    const i18n = await setup();
+    expect(i18n.t('files', { count: '2' })).toBe('2 файла');
+  });
+
   it('still misses on an object entry with no count, or with no form to show', async () => {
     const i18n = await setup();
     expect(i18n.t('files')).toBe('files');
-    expect(i18n.t('files', { count: '2' })).toBe('files');
+    expect(i18n.t('files', { count: 'two' })).toBe('files');
     expect(i18n.t('nested', { count: 2 })).toBe('nested');
   });
 });
