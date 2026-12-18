@@ -183,9 +183,7 @@ describe('WrTable column drag cursor', () => {
   it('adds nothing when reorderable is off', () => {
     mount('ltr', false);
 
-    start(1);
-    move(1, 250);
-
+    expect(drags()).toHaveLength(0);
     expect(html.className).not.toContain('wr-table-dragging');
   });
 });

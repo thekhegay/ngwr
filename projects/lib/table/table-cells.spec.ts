@@ -77,9 +77,10 @@ describe('WrTable body cells', () => {
 
   const root = (): HTMLElement => fixture.nativeElement as HTMLElement;
 
-  /** The context each rendered template outlet was handed, in DOM order. */
+  /** The context each rendered body template outlet was handed, in DOM order. */
   function contexts(): unknown[] {
     return fixture.debugElement
+      .query(By.css('tbody'))
       .queryAllNodes(By.directive(NgTemplateOutlet))
       .map((node): unknown => node.injector.get(NgTemplateOutlet).ngTemplateOutletContext);
   }
