@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2509 hook(s) across 123 page(s). A property is here only when the
+ * 2510 hook(s) across 123 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 85 declaration(s) are one component setting
@@ -1420,6 +1420,7 @@ export const CSS_VARS = {
       { name: "--wr-dialog-panel-border", default: "var(--wr-border-subtle)", scope: ".wr-dialog-panel" },
       { name: "--wr-dialog-radius", default: "var(--wr-border-radius-lg)", scope: ".wr-dialog-panel" },
       { name: "--wr-dialog-shadow", default: "var(--wr-shadow-modal)", scope: ".wr-dialog-panel" },
+      { name: "--wr-dialog-sheet-max-block-size", default: "92dvh", scope: ".wr-dialog-panel" },
       { name: "--wr-dialog-title-color", default: "var(--wr-color-on-surface)", scope: ".wr-dialog-panel" },
       { name: "--wr-dialog-title-font-size", default: "var(--wr-text-lg)", scope: ".wr-dialog-panel", overrides: 2 },
       { name: "--wr-dialog-title-font-weight", default: "var(--wr-font-weight-semibold)", scope: ".wr-dialog-panel" },
