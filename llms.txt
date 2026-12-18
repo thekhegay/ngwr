@@ -587,8 +587,8 @@ https://ngwr.dev/reference/utils/wr-typeahead
   `cascader`, `mention`), the data views (`table`, `tree`, `graph`,
   `sortable-list`), the navigation and disclosure set (`tabs`, `stepper`,
   `carousel`, `pagination`, `collapse`, `transfer`, `sidebar`, `breadcrumbs`,
-  `burger`), and `alert`, `load-state`, `comment`, `compare`, `copy-value`,
-  `date-stamp`, `resizable`, `pull-to-refresh`, `splitter`, `speed-dial`,
+  `burger`), and `alert`, `skeleton`, `timeline`, `page-header`, `load-state`,
+  `comment`, `compare`, `copy-value`, `date-stamp`, `resizable`, `pull-to-refresh`, `splitter`, `speed-dial`,
   `lightbox`, `tour`, `calendar`, `event-calendar`, `window` and
   `image-cropper`. `WrCalendarDayHarness` ships under two entry points, since a
   date picker's popup IS a calendar. The animation effects and
@@ -607,7 +607,7 @@ https://ngwr.dev/reference/utils/wr-typeahead
   group / item, `WrRadioGroupHarness` + radio, `WrCheckboxGroupHarness` +
   checkbox, `WrSliderHarness` + thumb, `WrInputOtpHarness` + box, `WrRatingHarness` + item, `WrContextMenuHarness` +
   item (submenus included), `WrMentionHarness` + option, `WrTransferHarness` +
-  pane / item.
+  pane / item, `WrTimelineHarness` + item.
   A unit test has no layout, so anything a mouse would drag (slider, rating,
   file-upload's drop zone) is driven by the KEYBOARD or by real events, never by
   coordinates. Guide: https://ngwr.dev/guides/testing

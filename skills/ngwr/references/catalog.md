@@ -10,6 +10,7 @@ root barrel for components: the root `ngwr` exports only `provideWr()`.
 | `ngwr/alert` | `import { WrAlert } from 'ngwr/alert'` | `wr-alert` |
 | `ngwr/alert/testing` | `import { WrAlertHarness } from 'ngwr/alert/testing'` | — |
 | `ngwr/anchor` | `import { WrAnchor } from 'ngwr/anchor'` | `wr-anchor` |
+| `ngwr/anchor/testing` | `import { WrAnchorHarness } from 'ngwr/anchor/testing'` | — |
 | `ngwr/animations/aurora` | `import { WrAurora } from 'ngwr/animations/aurora'` | `wr-aurora` |
 | `ngwr/animations/blur-reveal` | `import { WrBlurReveal } from 'ngwr/animations/blur-reveal'` | `[wrBlurReveal]` |
 | `ngwr/animations/click-sparks` | `import { WrClickSparks } from 'ngwr/animations/click-sparks'` | `[wrClickSparks]` |
@@ -90,7 +91,7 @@ root barrel for components: the root `ngwr` exports only `provideWr()`.
 | `ngwr/charts/waterfall-chart` | `import { WrWaterfallChart } from 'ngwr/charts/waterfall-chart'` | `wr-waterfall-chart` |
 | `ngwr/charts/waterfall-chart/testing` | `import { WrWaterfallChartHarness } from 'ngwr/charts/waterfall-chart/testing'` | — |
 | `ngwr/checkbox` | `import { WrCheckbox } from 'ngwr/checkbox'` | `wr-checkbox-group` `wr-checkbox` |
-| `ngwr/checkbox/testing` | `import { WrCheckboxHarness } from 'ngwr/checkbox/testing'` | — |
+| `ngwr/checkbox/testing` | `import { WrCheckboxGroupHarness } from 'ngwr/checkbox/testing'` | — |
 | `ngwr/clipboard` | `import { WrClipboard } from 'ngwr/clipboard'` | — |
 | `ngwr/collapse` | `import { WrCollapse } from 'ngwr/collapse'` | `wr-accordion` `wr-collapse-group` `wr-collapse` |
 | `ngwr/collapse/testing` | `import { WrCollapseGroupHarness } from 'ngwr/collapse/testing'` | — |
@@ -187,6 +188,7 @@ root barrel for components: the root `ngwr` exports only `provideWr()`.
 | `ngwr/meta` | `import { WrMeta, WrMetaBinding } from 'ngwr/meta'` | `[wrMeta]` |
 | `ngwr/overlay` | `import { WrOverlayContainer } from 'ngwr/overlay'` | — |
 | `ngwr/page-header` | `import { WrPageHeader } from 'ngwr/page-header'` | `wr-page-header` |
+| `ngwr/page-header/testing` | `import { WrPageHeaderHarness } from 'ngwr/page-header/testing'` | — |
 | `ngwr/pagination` | `import { WrPagination } from 'ngwr/pagination'` | `wr-pagination` |
 | `ngwr/pagination/testing` | `import { WrPaginationHarness } from 'ngwr/pagination/testing'` | — |
 | `ngwr/pipes` | `import { WrBytes } from 'ngwr/pipes'` | — |
@@ -217,6 +219,7 @@ root barrel for components: the root `ngwr` exports only `provideWr()`.
 | `ngwr/sidebar` | `import { WrSidebar } from 'ngwr/sidebar'` | `wr-sidebar` |
 | `ngwr/sidebar/testing` | `import { WrSidebarGroupHarness } from 'ngwr/sidebar/testing'` | — |
 | `ngwr/skeleton` | `import { WrSkeleton } from 'ngwr/skeleton'` | `wr-skeleton` |
+| `ngwr/skeleton/testing` | `import { WrSkeletonHarness } from 'ngwr/skeleton/testing'` | — |
 | `ngwr/slider` | `import { WrSlider } from 'ngwr/slider'` | `wr-slider` |
 | `ngwr/slider/testing` | `import { WrSliderHarness } from 'ngwr/slider/testing'` | — |
 | `ngwr/sortable-list` | `import { WrSortableList } from 'ngwr/sortable-list'` | `[wrDragHandle]` `wr-sortable-item` `wr-sortable-list` |
@@ -243,6 +246,7 @@ root barrel for components: the root `ngwr` exports only `provideWr()`.
 | `ngwr/textarea/testing` | `import { WrTextareaHarness } from 'ngwr/textarea/testing'` | — |
 | `ngwr/theme` | `import { WrTheme } from 'ngwr/theme'` | — |
 | `ngwr/timeline` | `import { WrTimeline } from 'ngwr/timeline'` | `wr-timeline-item` `wr-timeline` |
+| `ngwr/timeline/testing` | `import { WrTimelineHarness } from 'ngwr/timeline/testing'` | — |
 | `ngwr/toast` | `import { WrToast, WrToastOutlet } from 'ngwr/toast'` | `wr-toast-outlet` |
 | `ngwr/toast/testing` | `import { WrToastHarness } from 'ngwr/toast/testing'` | — |
 | `ngwr/toolbar` | `import { WrToolbar } from 'ngwr/toolbar'` | `wr-toolbar` |
