@@ -88,13 +88,15 @@ import { WrButton } from 'ngwr/button';
   template: \`<wr-btn color="primary">Save</wr-btn>\`,
 })
 export class App {}`,
-    icons: `import { Check } from 'lucide';
+    icons: `import type { ApplicationConfig } from '@angular/core';
+import { Check } from 'lucide';
 import { wrLucideIcons, provideWrIcons } from 'ngwr/icon';
 
 export const appConfig: ApplicationConfig = {
   providers: [provideWrIcons(wrLucideIcons({ check: Check }))],
 };`,
-    configure: `import { provideWr } from 'ngwr';
+    configure: `import type { ApplicationConfig } from '@angular/core';
+import { provideWr } from 'ngwr';
 import { withDensity } from 'ngwr/density';
 import { withToast } from 'ngwr/toast';
 
