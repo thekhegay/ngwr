@@ -226,6 +226,19 @@ describe('parseColor', () => {
     expect(parseColor('rgba(0, 0, 0, 25%)')?.a).toBeCloseTo(0.25, 5);
   });
 
+  it('returns null for a channel or hue that is not a number', () => {
+    expect(parseColor('rgb(., 0, 0)')).toBeNull();
+    expect(parseColor('rgb(1.2.3, 0, 0)')).toBeNull();
+    expect(parseColor('hsl(., 50%, 50%)')).toBeNull();
+    expect(parseColor('hsl(10, 1..2%, 50%)')).toBeNull();
+  });
+
+  it('returns null for an alpha that is not a number', () => {
+    expect(parseColor('rgba(255, 0, 0, .)')).toBeNull();
+    expect(parseColor('hsla(0, 100%, 50%, 1..2%)')).toBeNull();
+    expect(parseColor('rgba(255, 0, 0, 50%)')?.a).toBeCloseTo(0.5, 5);
+  });
+
   it('clamps a channel that is out of range, the way CSS does', () => {
     expect(parseColor('rgb(300, -20, 0)')).toEqual({ r: 255, g: 0, b: 0, a: 1 });
     expect(parseColor('rgba(0, 0, 0, 4)')?.a).toBe(1);

@@ -131,9 +131,18 @@ export class WrPullToRefresh {
     if (event.touches.length > 1) return;
     const touch = event.touches[0];
     if (!touch) return;
-    // A pull only begins when the scroller is already at the top.
-    this.canPull = this.el.nativeElement.scrollTop <= 0;
+    // A pull only begins when the scroller is already at the top, and the finger is
+    // not on a nested scroller that still has room to scroll back up.
+    this.canPull = this.el.nativeElement.scrollTop <= 0 && !this.nestedScrolledDown(event.target);
     this.startY = touch.clientY;
+  }
+
+  private nestedScrolledDown(target: EventTarget | null): boolean {
+    const host = this.el.nativeElement;
+    for (let node = target instanceof Element ? target : null; node && node !== host; node = node.parentElement) {
+      if (node.scrollTop > 0) return true;
+    }
+    return false;
   }
 
   protected onTouchMove(event: TouchEvent): void {

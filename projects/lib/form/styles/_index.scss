@@ -176,6 +176,13 @@
     border-color: var(--wr-form-field-invalid-border);
   }
 
+  // The editor paints its frame from a hook it sets on its own element, and
+  // `--focused` sets it there too, so naming `.wr-editor` holds the error edge on
+  // focus. A flat editor has no frame to recolour.
+  &--invalid &__control .wr-editor:not(.wr-editor--flat) {
+    --wr-editor-border: var(--wr-form-field-invalid-border);
+  }
+
   // The three the rule above cannot reach, each for its own reason, and each
   // of which showed NOTHING in the error state — not a weak cue, none at all.
   //

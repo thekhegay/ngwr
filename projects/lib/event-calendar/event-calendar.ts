@@ -762,6 +762,9 @@ export class WrEventCalendar {
     // own their keys, so let anything originating in one bubble straight past.
     if (event.target !== event.currentTarget) return;
 
+    // Alt, Ctrl and Meta with an arrow belong to the browser (history, word jumps).
+    if (event.key.startsWith('Arrow') && (event.altKey || event.ctrlKey || event.metaKey)) return;
+
     const [day, minutes] = this.cursorCell();
     const columns = this.days().length;
     const rows = this.rows();

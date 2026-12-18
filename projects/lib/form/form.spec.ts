@@ -130,4 +130,12 @@ describe('the form layout sheet', { timeout: COMPILE_TIMEOUT }, () => {
       has(/@container wr-form \(max-width: 30rem\) \{ \.wr-form--columns > \* \{ grid-column: 1 ?\/ ?-1; \} \}/)
     ).toBe(true);
   });
+
+  it('points the editor frame at the invalid border, focused or not', () => {
+    expect(
+      has(
+        /\.wr-form-field--invalid \.wr-form-field__control \.wr-editor:not\(\.wr-editor--flat\) \{ --wr-editor-border: var\(--wr-form-field-invalid-border\); \}/
+      )
+    ).toBe(true);
+  });
 });

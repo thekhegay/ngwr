@@ -106,6 +106,21 @@ describe('WrTag closable', () => {
     expect(names()).toEqual(['Remove Angular', 'Remove Signals', 'Remove Forms']);
   });
 
+  it('names the button after the text of a tag that becomes closable later', async () => {
+    fixture.destroy();
+    TestBed.resetTestingModule();
+    fixture = TestBed.createComponent(Host);
+    fixture.componentInstance.closable.set(false);
+    document.body.appendChild(fixture.nativeElement);
+    await fixture.whenStable();
+    expect(buttons()).toEqual([]);
+
+    fixture.componentInstance.closable.set(true);
+    await fixture.whenStable();
+
+    expect(names()).toEqual(['Remove Angular', 'Remove Signals', 'Remove Forms']);
+  });
+
   it('follows the text when the parent rewrites it', async () => {
     fixture.componentInstance.topics.set(['Router']);
     await fixture.whenStable();

@@ -217,7 +217,7 @@ export class WrInputOtp implements FormValueControl<string> {
       untracked(() => {
         if (this.cells().join('') === v) return;
         const len = this.length();
-        const raw = v.slice(0, len);
+        const raw = [...v].slice(0, len);
         const next = Array.from({ length: len }, (_, i) => this.sanitiseChar(raw[i] ?? ''));
         this.cells.set(next);
         // A value cut or normalised (fullwidth digits, a rejected character) is
@@ -405,7 +405,7 @@ export class WrInputOtp implements FormValueControl<string> {
   private emitChange(): void {
     const code = this.cells().join('');
     this.value.set(code);
-    if (code.length === this.length() && code.split('').every(c => c.length === 1)) {
+    if (this.cells().every(c => c !== '')) {
       this.completed.emit(code);
     }
   }
@@ -422,7 +422,9 @@ export class WrInputOtp implements FormValueControl<string> {
   private sanitiseChar(c: string): string {
     if (!c) return '';
     // An IME writes fullwidth digits, which `\d` does not match.
-    const one = c.slice(0, 1).replace(/[\uff10-\uff19]/, d => String(d.charCodeAt(0) - 0xff10));
+    const one = String.fromCodePoint(c.codePointAt(0)!).replace(/[\uff10-\uff19]/, d =>
+      String(d.charCodeAt(0) - 0xff10)
+    );
     switch (this.mode()) {
       case 'numeric':
         return /\d/.test(one) ? one : '';

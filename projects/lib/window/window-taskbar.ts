@@ -341,6 +341,8 @@ export class WrWindowTaskbar {
     if (buttons.length === 0) return;
     const current = buttons.indexOf(event.target as HTMLButtonElement);
     if (current < 0) return;
+    // Alt, Ctrl and Meta with an arrow belong to the browser (history, word jumps).
+    if (event.key.startsWith('Arrow') && (event.altKey || event.ctrlKey || event.metaKey)) return;
     const rtl = this.dir?.value === 'rtl';
     let next: number;
     switch (event.key) {
