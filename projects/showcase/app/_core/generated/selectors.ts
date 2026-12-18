@@ -14,8 +14,8 @@
  * entry means the class is not exported from any `public-api.ts` — fix it
  * there, not here. The scan is `scripts/lib/build-selector-map.ts`.
  *
- * 221 of 236 declarations are mapped: 0 carry no selector and
- * 15 are internal classes no entry point publishes. A deliberate subset,
+ * 221 of 237 declarations are mapped: 0 carry no selector and
+ * 16 are internal classes no entry point publishes. A deliberate subset,
  * not a lossy one — the generator throws rather than skipping what it cannot read.
  */
 

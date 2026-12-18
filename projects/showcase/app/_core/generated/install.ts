@@ -565,6 +565,7 @@ export const INSTALL = {
   ],
   "reference/utils/wr-poll": [
       { path: "ngwr/platform", symbols: ["wrPoll"], declarables: [], styled: false },
+      { path: "ngwr/utils", symbols: ["wrResourceValue"], declarables: [], styled: false },
   ],
   "reference/utils/wr-query-param": [
       { path: "ngwr/button", symbols: ["WrButton"], declarables: ["WrButton"], styled: true },
