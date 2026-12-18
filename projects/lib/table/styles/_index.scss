@@ -52,7 +52,8 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
   // The padding of a header, body and footer cell at density 1, each multiplied
   // by `--wr-density-y` / `-x` where it is read. On the spacing scale, so a cell
   // lines up with the cards and fields around the table; the compact table is
-  // `size="sm"` (see `.wr-table--sm`).
+  // `size="sm"` (see `.wr-table--sm`). Each takes a length: `0px`, never a bare
+  // `0`, which makes the multiplied `padding` invalid and drops the whole cell.
   --wr-table-cell-padding-y: var(--wr-space-md);
   --wr-table-cell-padding-x: var(--wr-space-lg);
   // Head casing. The library renders column titles as the author wrote them —
