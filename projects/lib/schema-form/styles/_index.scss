@@ -47,15 +47,10 @@
   width: 100%;
 }
 
-// Already full-width, so the containment costs the form nothing.
-.wr-schema-form--columns {
-  container: wr-schema-form / inline-size;
-}
-
-// The way `[wrForm]` drops its columns: a container cannot restyle itself, so
-// the fields give up their column instead. `!important`, because the span is an
-// inline style.
-@container wr-schema-form (max-width: 30rem) {
+// A phone gives every field a full row. A viewport query, because containment
+// on the host would drop its intrinsic width and collapse the form in a flex row.
+// `!important`, because the span is an inline style.
+@media (max-width: 30rem) {
   .wr-schema-form--columns .wr-schema-form__field,
   .wr-schema-form--columns .wr-schema-form__array {
     grid-column: 1 / -1 !important;
