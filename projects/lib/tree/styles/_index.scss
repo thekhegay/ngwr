@@ -649,6 +649,8 @@
   --wr-tree-panel-padding: var(--wr-space-sm);
   --wr-tree-panel-bg: var(--wr-color-surface);
 
+  // Fill the pane, which is at least as wide as the trigger.
+  width: 100%;
   background: var(--wr-tree-panel-bg);
   border: 1px solid var(--wr-tree-panel-border);
   border-radius: var(--wr-tree-panel-radius);

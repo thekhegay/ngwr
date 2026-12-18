@@ -1911,10 +1911,15 @@ export class WrTree<TId = string> implements FormValueControl<unknown> {
       ])
       .withPush(true);
 
+    // The trigger's width is a floor, as it is for `wr-select`: a deep row may
+    // make the panel wider than a narrow trigger. A windowed list holds only
+    // the rows in view, so its panel keeps the trigger's width and does not
+    // change size as it scrolls.
+    const triggerWidth = this.host.nativeElement.getBoundingClientRect().width;
     this.overlayRef = this.overlay.create({
       positionStrategy,
       scrollStrategy: this.scrollStrategies.reposition(),
-      width: this.host.nativeElement.getBoundingClientRect().width,
+      ...(this.virtualized() ? { width: triggerWidth } : { minWidth: triggerWidth }),
       panelClass: wrToClassList('wr-tree-overlay', this.panelClass()),
     });
 

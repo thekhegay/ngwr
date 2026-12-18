@@ -1534,6 +1534,40 @@ describe('WrTree in overlay mode follows a direction flip while open', () => {
  * host's only element, so the spacer is the column's only other item. The
  * widths were measured in a real browser.
  */
+describe('WrTree overlay panel width', () => {
+  const open = (virtual: boolean): { pane: HTMLElement; done: () => void } => {
+    @Component({
+      imports: [WrTree],
+      template: `<wr-tree openOn="overlay" [nodes]="nodes" [virtualScroll]="virtual" />`,
+    })
+    class WidthHost {
+      readonly nodes = NODES;
+      readonly virtual = virtual;
+    }
+    const fixture = TestBed.createComponent(WidthHost);
+    fixture.detectChanges();
+    const host = (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('wr-tree')!;
+    // jsdom lays nothing out: hand the trigger a width to pass on.
+    host.getBoundingClientRect = () => ({ width: 120 }) as DOMRect;
+    host.querySelector<HTMLElement>('[role="combobox"]')!.click();
+    fixture.detectChanges();
+    return { pane: document.querySelector<HTMLElement>('.wr-tree-overlay')!, done: () => fixture.destroy() };
+  };
+
+  it('is at least as wide as the trigger and may grow past it', () => {
+    const { pane, done } = open(false);
+    expect(pane.style.minWidth).toBe('120px');
+    expect(pane.style.width).toBe('');
+    done();
+  });
+
+  it('keeps the trigger width while the list is windowed', () => {
+    const { pane, done } = open(true);
+    expect(pane.style.width).toBe('120px');
+    done();
+  });
+});
+
 describe('WrTree overlay trigger width floor', () => {
   it('renders the trigger as the combobox host’s only element', () => {
     const fixture = TestBed.createComponent(OverlayHost);
