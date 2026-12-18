@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2510 hook(s) across 123 page(s). A property is here only when the
+ * 2511 hook(s) across 123 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 85 declaration(s) are one component setting
@@ -2643,6 +2643,7 @@ export const CSS_VARS = {
       { name: "--wr-table-head-height", default: "2.5rem", scope: ".wr-table" },
       { name: "--wr-table-head-letter-spacing", default: "var(--wr-tracking-normal)", scope: ".wr-table" },
       { name: "--wr-table-head-transform", default: "none", scope: ".wr-table" },
+      { name: "--wr-table-head-white-space", default: "nowrap", scope: ".wr-table" },
       { name: "--wr-table-line-height", default: "var(--wr-text-sm-leading)", scope: ".wr-table" },
       { name: "--wr-table-loading-backdrop-filter", default: "var(--wr-overlay-backdrop-filter)", scope: ".wr-table" },
       { name: "--wr-table-loading-bar-color", default: "var(--wr-color-primary)", scope: ".wr-table" },
