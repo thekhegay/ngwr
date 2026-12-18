@@ -100,6 +100,45 @@ describe('platform services', () => {
       ]);
     });
 
+    describe('media()', () => {
+      const QUERY = '(min-width: 48rem)';
+
+      it('answers one signal and one listener for one query', () => {
+        const platform = setup();
+
+        expect(platform.media(QUERY)).toBe(platform.media(QUERY));
+        expect(listeners.get(QUERY)).toHaveLength(1);
+        expect(platform.media('(prefers-color-scheme: dark)')).toBe(platform.prefersDark);
+      });
+
+      it('starts on the current match and follows a change', () => {
+        stubMatchMedia({ [QUERY]: true });
+        const wide = setup().media(QUERY);
+        expect(wide()).toBe(true);
+
+        for (const fn of listeners.get(QUERY) ?? []) fn({ matches: false } as MediaQueryListEvent);
+
+        expect(wide()).toBe(false);
+      });
+
+      it('drops the listener of each query with the injector', () => {
+        setup().media(QUERY);
+        TestBed.resetTestingModule();
+
+        expect(removed).toBe(3);
+      });
+
+      it('answers false on the server without calling matchMedia', () => {
+        vi.stubGlobal('matchMedia', () => {
+          throw new Error('matchMedia must not be called during prerender');
+        });
+        const platform = setup('server');
+
+        expect(platform.media(QUERY)()).toBe(false);
+        expect(platform.media(QUERY)).toBe(platform.media(QUERY));
+      });
+    });
+
     describe('page state', () => {
       const setVisibility = (state: 'visible' | 'hidden'): void => {
         Object.defineProperty(document, 'visibilityState', { value: state, configurable: true });

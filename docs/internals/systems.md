@@ -142,7 +142,8 @@ one component folder. Reach for them instead of hand-rolling:
 - **Breakpoints** (SCSS) — the mixin API via `@use 'ngwr/breakpoints'`
   (`media-up` / `media-down`). v15 removed the TypeScript service with
   `ngwr/media`: nothing in the library read it, and an app wanting a breakpoint
-  signal uses the CDK's `BreakpointObserver` or `matchMedia` itself.
+  signal calls `WrPlatform.media(query)` (17.6): one cached signal and one
+  listener per query string, `false` on the server.
 
 - **Date adapters** (`ngwr/date`) — `WrDateAdapter` powers the calendar, the
   event calendar and every date-picker mode, and since v15 it needs no provider:
