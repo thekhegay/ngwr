@@ -549,6 +549,20 @@ describe('WrInputOtp under an IME', () => {
 
   afterEach(() => fixture.destroy());
 
+  it('keeps a pasted emoji whole in text mode', () => {
+    const box = boxes()[0];
+    box.focus();
+    const event = new Event('paste', { bubbles: true, cancelable: true });
+    Object.defineProperty(event, 'clipboardData', {
+      value: { getData: (type: string) => (type === 'text' || type === 'text/plain' ? 'a😀b' : '') },
+    });
+    box.dispatchEvent(event);
+    fixture.detectChanges();
+
+    expect(boxes().map(b => b.value)).toEqual(['a', '😀', 'b', '']);
+    expect(fixture.componentInstance.code()).toBe('a😀b');
+  });
+
   it('leaves the half-built reading in the box it is being composed in', () => {
     // The defect: the sanitiser ran on the intermediate text and wrote the result
     // straight back into the field, which aborts the conversion outright.

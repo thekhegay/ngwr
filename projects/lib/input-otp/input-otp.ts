@@ -422,7 +422,9 @@ export class WrInputOtp implements FormValueControl<string> {
   private sanitiseChar(c: string): string {
     if (!c) return '';
     // An IME writes fullwidth digits, which `\d` does not match.
-    const one = c.slice(0, 1).replace(/[\uff10-\uff19]/, d => String(d.charCodeAt(0) - 0xff10));
+    const one = String.fromCodePoint(c.codePointAt(0)!).replace(/[\uff10-\uff19]/, d =>
+      String(d.charCodeAt(0) - 0xff10)
+    );
     switch (this.mode()) {
       case 'numeric':
         return /\d/.test(one) ? one : '';
