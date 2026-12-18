@@ -25,18 +25,22 @@ const CASES: readonly [entry: string, selector: string, declaration: RegExp][] =
   ['segmented', '.wr-segmented__option--selected', /color: HighlightText/],
   ['carousel', '.wr-carousel__dot', /border: 1px solid ButtonText/],
   ['carousel', '.wr-carousel__dot--active', /background: Highlight/],
-  ['slider', '.wr-slider__track', /border: 1px solid CanvasText/],
+  ['slider', '.wr-slider__track', /outline: 1px solid CanvasText/],
   ['slider', '.wr-slider__fill', /background: Highlight/],
   ['sidebar', '.wr-sidebar__list .wr-sidebar__row--active::before', /background: Highlight/],
   ['tabs', '.wr-tabs__tab.wr-tabs__tab--active', /border-bottom-color: Highlight/],
+  ['tabs', '.wr-tabs--vertical .wr-tabs__tab.wr-tabs__tab--active', /border-inline-end-color: Highlight/],
+  ['segmented', '.wr-segmented--mounted .wr-segmented__thumb', /transition: none/],
   ['calendar', '.wr-calendar__day--selected', /background: Highlight/],
-  ['calendar', '.wr-calendar__day--today:not(.wr-calendar__day--selected)', /outline: 1px solid CanvasText/],
+  ['calendar', '.wr-calendar__day--today:not(.wr-calendar__day--selected):not(:focus-visible)', /outline: 1px solid CanvasText/],
 ];
 
 describe('selected states under forced colors', () => {
-  it.each(CASES)('%s redraws %s', (entry, selector, declaration) => {
-    const rule = forcedRules(entry).find(r => r.startsWith(`${selector}{`));
-    expect(rule, `no forced-colors rule for ${selector}`).toBeDefined();
-    expect(rule).toMatch(declaration);
-  });
+  for (const [entry, selector, declaration] of CASES) {
+    it(`${entry} redraws ${selector}`, () => {
+      const rule = forcedRules(entry).find(r => r.startsWith(`${selector}{`));
+      expect(rule, `no forced-colors rule for ${selector}`).toBeDefined();
+      expect(rule).toMatch(declaration);
+    });
+  }
 });

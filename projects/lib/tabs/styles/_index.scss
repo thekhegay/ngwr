@@ -189,6 +189,14 @@
     &--active {
       border-inline-end-color: var(--wr-tabs-indicator);
     }
+
+    @media (forced-colors: active) {
+      border-inline-end-color: Canvas;
+
+      &.wr-tabs__tab--active {
+        border-inline-end-color: Highlight;
+      }
+    }
   }
 
   &--vertical &__panel {
