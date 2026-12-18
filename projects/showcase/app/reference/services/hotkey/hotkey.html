@@ -30,9 +30,7 @@
           Press <wr-kbd chord="mod+/" /> anywhere on this page.
         </div>
         @if (lastHotkey()) {
-          <small style="display: block; margin-top: 0.5rem; color: var(--wr-color-on-surface-muted)">{{
-            lastHotkey()
-          }}</small>
+          <small class="ngwr-demo-caption">{{ lastHotkey() }}</small>
         }
       </div>
     </ngwr-doc-snippet>

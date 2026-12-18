@@ -222,6 +222,9 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
   // fixed column cannot grow around a long word.
   &__table--layout-fixed {
     table-layout: fixed;
+    // The component writes it: the declared widths plus a floor for each column
+    // without one, so the scroll area scrolls before that column is crushed.
+    min-width: var(--wr-table-fixed-min-width, 0);
   }
 
   &__table--layout-fixed &__th,
@@ -1351,6 +1354,11 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
   .wr-table--responsive .wr-table__tr,
   .wr-table--responsive .wr-table__td {
     display: block;
+  }
+
+  // Cards have no columns to hold a width for.
+  .wr-table--responsive .wr-table__table {
+    min-width: 0;
   }
 
   // No header to lie over: the bar takes its own strip above the cards.

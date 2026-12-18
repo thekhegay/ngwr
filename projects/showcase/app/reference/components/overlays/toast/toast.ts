@@ -3,6 +3,7 @@ import { Component, inject, signal } from '@angular/core';
 import { WrButton } from 'ngwr/button';
 import { WrCheckbox } from 'ngwr/checkbox';
 import { WrSegmented, type WrSegmentedOption } from 'ngwr/segmented';
+import { WrOption, WrSelect } from 'ngwr/select';
 import { WrToast, type WrToastMode, WrToastOutlet, type WrToastPosition, type WrToastType } from 'ngwr/toast';
 
 import ToastPreview from './toast.preview';
@@ -29,6 +30,8 @@ type Intent = Exclude<WrToastType, 'loading'>;
     WrButton,
     WrCheckbox,
     WrSegmented,
+    WrSelect,
+    WrOption,
     WrToastOutlet,
     DocPageComponent,
     DocSectionComponent,
@@ -449,8 +452,8 @@ ref.dismiss();`,
     });
   }
 
-  protected onPositionChange(value: WrToastPosition | null): void {
-    if (!value) return;
+  protected onPositionChange(value: WrToastPosition | readonly WrToastPosition[] | null): void {
+    if (typeof value !== 'string') return;
     this.position.set(value);
     this.toast.setPosition(value);
   }

@@ -6,7 +6,7 @@ import { WrPagination } from 'ngwr/pagination';
   selector: 'ngwr-pagination-preview',
   host: { class: 'ngwr-preview' },
   imports: [WrPagination],
-  template: `<wr-pagination [total]="120" [(page)]="page" />`,
+  template: `<wr-pagination align="center" [total]="120" [(page)]="page" />`,
 })
 export default class PaginationPreview {
   protected readonly page = signal(3);

@@ -213,7 +213,7 @@ export class WrCheckbox implements FormCheckboxControl {
 
   /**
    * Optional icon name rendered inside the box when checked, in place of the
-   * default checkmark. Use any registered NGWR icon.
+   * default checkmark. Use any registered ngwr icon.
    */
   readonly icon = input<WrIconName | null>(null);
 

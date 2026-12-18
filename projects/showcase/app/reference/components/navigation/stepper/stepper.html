@@ -3,7 +3,7 @@
   description="A multi-step flow with numbered headers."
   [keywords]="['stepper', 'wizard', 'wr-stepper']"
   [labels]="['Composite']"
-  updated="17.4.0"
+  updated="17.7.0"
 >
   <ngwr-doc-overview><ngwr-stepper-preview /></ngwr-doc-overview>
 
@@ -119,11 +119,11 @@
 
   <ngwr-doc-section
     title="Narrow container (container query)"
-    description="With `responsive`, a horizontal stepper turns vertical when it is narrow."
+    description='A horizontal stepper turns vertical when it is narrow. `[responsive]="false"` keeps the row.'
   >
-    <ngwr-doc-snippet code='<div style="width: 340px"><wr-stepper responsive>…</wr-stepper></div>'>
+    <ngwr-doc-snippet code='<div style="width: 340px"><wr-stepper>…</wr-stepper></div>'>
       <div style="width: 340px; max-width: 100%">
-        <wr-stepper responsive [(active)]="narrow">
+        <wr-stepper [(active)]="narrow">
           <wr-step label="Account">
             <p>Tell us about your account.</p>
           </wr-step>

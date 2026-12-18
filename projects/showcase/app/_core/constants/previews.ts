@@ -223,7 +223,7 @@ export const PREVIEWS: Readonly<Record<string, DocPreview>> = {
   },
   '/reference/components/toolbar': {
     load: () => import('../../reference/components/layout/toolbar/toolbar.preview'),
-    width: 480,
+    width: 560,
   },
   // Navigation
   '/reference/components/anchor': { load: () => import('../../reference/components/navigation/anchor/anchor.preview') },
@@ -247,7 +247,7 @@ export const PREVIEWS: Readonly<Record<string, DocPreview>> = {
   },
   '/reference/components/stepper': {
     load: () => import('../../reference/components/navigation/stepper/stepper.preview'),
-    width: 500,
+    width: 560,
   },
   '/reference/components/tabs': {
     load: () => import('../../reference/components/navigation/tabs/tabs.preview'),

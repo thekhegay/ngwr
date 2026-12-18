@@ -58,7 +58,7 @@ export class WrRadio {
 
   /**
    * Optional icon name rendered inside the dot when checked, in place of the
-   * default solid circle. Use any registered NGWR icon.
+   * default solid circle. Use any registered ngwr icon.
    */
   readonly icon = input<WrIconName | null>(null);
 

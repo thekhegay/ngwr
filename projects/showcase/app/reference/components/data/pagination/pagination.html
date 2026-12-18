@@ -3,7 +3,7 @@
   description="Page navigation for a long list."
   [keywords]="['pagination', 'wr-pagination']"
   [labels]="['Component']"
-  updated="17.2.0"
+  updated="17.7.0"
 >
   <ngwr-doc-overview><ngwr-pagination-preview /></ngwr-doc-overview>
 
@@ -58,11 +58,11 @@
 
   <ngwr-doc-section
     title="Narrow container (container query)"
-    description="With `responsive`, the strip turns into a compact pager when its own box is narrow."
+    description='The strip turns into a compact pager when its own box is narrow. `[responsive]="false"` keeps the numbers and lets the pager shrink to its content.'
   >
-    <ngwr-doc-snippet code='<div style="width: 260px"><wr-pagination responsive [total]="120" [(page)]="page" /></div>'>
+    <ngwr-doc-snippet code='<div style="width: 260px"><wr-pagination [total]="120" [(page)]="page" /></div>'>
       <div style="width: 260px; max-width: 100%">
-        <wr-pagination responsive [total]="120" [(page)]="page" />
+        <wr-pagination [total]="120" [(page)]="page" />
       </div>
     </ngwr-doc-snippet>
   </ngwr-doc-section>

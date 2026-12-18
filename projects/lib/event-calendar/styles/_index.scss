@@ -604,6 +604,26 @@
   }
 }
 
+// A timed chip in a narrow lane: overlapping events in a phone's week view get
+// lanes a few px wide. Under 6em the title takes its own line and ends in an
+// ellipsis, where wrapping stacked it a character per line. Under 3em nothing
+// readable fits, so the chip is its colour bar; its name stays in `aria-label`.
+// Before the height query, which wins for a chip that is short as well.
+@container wr-event-calendar-chip (width < 6em) {
+  .wr-event-calendar__chip-title {
+    flex: 1 1 100%;
+    min-width: 0;
+    white-space: nowrap;
+  }
+}
+
+@container wr-event-calendar-chip (width < 3em) {
+  .wr-event-calendar__chip-time,
+  .wr-event-calendar__chip-title {
+    display: none;
+  }
+}
+
 // A timed chip with room for ONE line: two of the chip's 1.2 line boxes are
 // 2.4em, and the query measures the content box. There the title stays on the
 // clock's line and ends in an ellipsis. Left to wrap, it dropped to a second

@@ -13,13 +13,13 @@ const CONTAINER_CLASS = 'wr-overlay-container';
 const PLATFORM_ATTR = 'data-wr-platform';
 
 /**
- * The overlay container every NGWR overlay renders into — a CDK
+ * The overlay container every ngwr overlay renders into — a CDK
  * `OverlayContainer` subclass that tags its element with
  * `.wr-overlay-container` in addition to CDK's own `.cdk-overlay-container`.
  *
  * It is what `WR_OVERLAY_CONTAINER` resolves to by default, and it is never
  * provided as CDK's root `OverlayContainer`: that one stays the element
- * Angular Material, NG-ZORRO and every other CDK consumer share, so NGWR's
+ * Angular Material, NG-ZORRO and every other CDK consumer share, so ngwr's
  * overlays sit in an element of their own. The class is the stable hook for
  * styling them, e.g.:
  *

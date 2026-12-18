@@ -130,19 +130,22 @@
     }
 
     @if (showJumper()) {
-      <input
-        #jump
-        wrInput
-        class="wr-pagination__jump"
-        type="text"
-        inputmode="numeric"
-        autocomplete="off"
-        [size]="size()"
-        [attr.aria-label]="resolvedJump()"
-        [disabled]="disabled()"
-        (keydown.enter)="$event.preventDefault(); commitJump(jump)"
-        (blur)="commitJump(jump)"
-      />
+      <label class="wr-pagination__jumper">
+        <span class="wr-pagination__jump-label">{{ resolvedJump() }}</span>
+        <input
+          #jump
+          wrInput
+          class="wr-pagination__jump"
+          type="text"
+          inputmode="numeric"
+          autocomplete="off"
+          [size]="size()"
+          [attr.aria-label]="resolvedJump()"
+          [disabled]="disabled()"
+          (keydown.enter)="$event.preventDefault(); commitJump(jump)"
+          (blur)="commitJump(jump)"
+        />
+      </label>
     }
   </div>
 }

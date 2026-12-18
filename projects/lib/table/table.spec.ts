@@ -2305,6 +2305,13 @@ describe('WrTable page size menu', () => {
     expect(host().classList).toContain('wr-pagination--lg');
   });
 
+  it('keeps the pager at the end of its strip', () => {
+    // The pager fills the strip so it can collapse when narrow, and aligns itself.
+    const fixture = mount();
+    const host = (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('wr-pagination')!;
+    expect(host.classList).toContain('wr-pagination--end');
+  });
+
   it('names the pager landmark with paginationLabel, and keeps the generic name without it', () => {
     const fixture = mount();
     const host = (): HTMLElement => (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('wr-pagination')!;

@@ -368,6 +368,12 @@ describe('WrWaterfallChart stylesheet on the chart theme', { timeout: COMPILE_TI
     );
   });
 
+  it('keeps a label clear of its neighbours inside its own band', () => {
+    const label = rule('.wr-waterfall-chart__label');
+    expect(label).toMatch(/padding-inline: var\(--wr-space-xs\)/);
+    expect(label).toMatch(/text-align: center/);
+  });
+
   it('names no palette or status colour of its own: the inputs carry the three', () => {
     const own = css().slice(css().indexOf('.wr-waterfall-chart {'));
     expect(own).not.toMatch(/--wr-color-(success|danger|primary)/);

@@ -1142,11 +1142,14 @@ export const RELATED: Readonly<Record<string, readonly string[]>> = {
 /** The most cards a See also grid shows: two full rows at three columns, three at two. */
 export const SEE_ALSO_MAX = 6;
 
+/** How many cards a See also grid shows: a full row of three or two full rows, never a short last row. */
+export const SEE_ALSO_MIN = 3;
+
 /**
- * How many of `available` cards a See also grid shows: `SEE_ALSO_MAX` at most, and three rather than four, which
- * would leave one card alone on the second row of three.
+ * How many of `available` cards a See also grid shows: six, three, or all of fewer than three, so the last row is
+ * never short.
  */
 export function seeAlsoCount(available: number): number {
-  const count = Math.min(Math.max(available, 0), SEE_ALSO_MAX);
-  return count === 4 ? 3 : count;
+  const n = Math.max(available, 0);
+  return n >= SEE_ALSO_MAX ? SEE_ALSO_MAX : n >= SEE_ALSO_MIN ? SEE_ALSO_MIN : n;
 }

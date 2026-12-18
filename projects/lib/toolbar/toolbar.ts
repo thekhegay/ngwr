@@ -94,9 +94,9 @@ export class WrToolbar {
   /**
    * Stack the zones vertically when the toolbar's own box is too narrow to fit
    * them in a row (a container query on its own width, not the viewport — so it
-   * adapts inside a narrow column or split pane). @default false
+   * adapts inside a narrow column or split pane). @default true
    */
-  readonly responsive = input(false, { transform: coerceBooleanProperty });
+  readonly responsive = input(true, { transform: coerceBooleanProperty });
 
   /**
    * Roving focus across the enabled controls of all zones, per the WAI-ARIA toolbar
