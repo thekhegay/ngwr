@@ -28,7 +28,7 @@ import { WrCheckbox } from 'ngwr/checkbox';
 import { WR_FORM_FIELD, useFormFieldAria } from 'ngwr/form';
 import { useI18nFormatter, useI18nText } from 'ngwr/i18n';
 import { WrInput } from 'ngwr/input';
-import { wrCheckStyles } from 'ngwr/utils';
+import { wrCheckStyles, wrHostAriaLabel } from 'ngwr/utils';
 
 import type { WrTransferItem, WrTransferSize } from './types';
 
@@ -91,7 +91,6 @@ interface PaneState {
     // See `wr-checkbox-group`: not labelable, so the field's label named
     // nothing and the composite announced only its inner parts.
     '[attr.aria-labelledby]': 'labelledBy()',
-    '[attr.aria-label]': 'hostAriaLabel()',
     '[attr.aria-invalid]': 'fieldAria.ariaInvalid()',
     '[attr.aria-describedby]': 'fieldAria.describedBy()',
   },
@@ -105,6 +104,7 @@ interface PaneState {
 export class WrTransfer implements FormValueControl<readonly unknown[]> {
   constructor() {
     if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('transfer');
+    wrHostAriaLabel(() => (this.ownLabelledBy ? null : this.ariaLabel()));
     if (typeof ngDevMode === 'undefined' || ngDevMode) effect(() => this.warnAboutOrphans(this.orphans()));
   }
 
@@ -151,11 +151,6 @@ export class WrTransfer implements FormValueControl<readonly unknown[]> {
    * wins — the same precedence `[ariaLabel]` has everywhere else.
    */
   private readonly ownLabelledBy = inject(new HostAttributeToken('aria-labelledby'), { optional: true });
-  private readonly ownAriaLabel = inject(new HostAttributeToken('aria-label'), { optional: true });
-  /** `ariaLabel` unless the author's `aria-labelledby` names it, else the author's own `aria-label`. */
-  protected readonly hostAriaLabel = computed(
-    () => (this.ownLabelledBy ? null : this.ariaLabel()) ?? this.ownAriaLabel
-  );
 
   /** The surrounding field's label, unless the author named the control. */
   protected readonly labelledBy = computed(

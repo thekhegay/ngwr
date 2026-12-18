@@ -26,7 +26,7 @@ import type { FormValueControl } from '@angular/forms/signals';
 
 import { WR_FORM_FIELD, useFormFieldAria } from 'ngwr/form';
 import { WrIcon } from 'ngwr/icon';
-import { wrCheckStyles } from 'ngwr/utils';
+import { wrCheckStyles, wrHostAriaLabel } from 'ngwr/utils';
 
 import type { WrSegmentedOption } from './types';
 
@@ -81,7 +81,6 @@ export type WrSegmentedSize = 'sm' | 'md' | 'lg';
     // while the field's own `for` landed on the FIRST segment, making a click
     // on the label select it.
     '[attr.aria-labelledby]': 'labelledBy()',
-    '[attr.aria-label]': 'hostAriaLabel()',
     '[attr.aria-describedby]': 'describedBy()',
     '[attr.aria-invalid]': 'ariaInvalid()',
     '(focusout)': 'onFocusOut($event)',
@@ -205,11 +204,6 @@ export class WrSegmented<T = unknown> implements FormValueControl<T | null> {
    * wins — the same precedence `[ariaLabel]` has everywhere else.
    */
   private readonly ownLabelledBy = inject(new HostAttributeToken('aria-labelledby'), { optional: true });
-  private readonly ownAriaLabel = inject(new HostAttributeToken('aria-label'), { optional: true });
-  /** `ariaLabel` unless the author's `aria-labelledby` names it, else the author's own `aria-label`. */
-  protected readonly hostAriaLabel = computed(
-    () => (this.ownLabelledBy ? null : this.ariaLabel()) ?? this.ownAriaLabel
-  );
 
   /** The surrounding field's label, unless the author named the control. */
   protected readonly labelledBy = computed(
@@ -254,6 +248,7 @@ export class WrSegmented<T = unknown> implements FormValueControl<T | null> {
 
   constructor() {
     if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('segmented');
+    wrHostAriaLabel(() => (this.ownLabelledBy ? null : this.ariaLabel()));
     afterNextRender(() => this.mounted.set(true));
 
     // `null` until the first run: an effect always runs once, and that run is not

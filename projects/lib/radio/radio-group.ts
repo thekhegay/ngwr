@@ -21,7 +21,7 @@ import {
 import type { FormValueControl } from '@angular/forms/signals';
 
 import { useFormFieldAria } from 'ngwr/form';
-import { wrRandomId, wrCheckStyles } from 'ngwr/utils';
+import { wrRandomId, wrCheckStyles, wrHostAriaLabel } from 'ngwr/utils';
 
 import { WrRadio } from './radio';
 import { WR_RADIO_GROUP } from './tokens';
@@ -74,7 +74,6 @@ import type { WrRadioGroupContext } from './types';
     // would delete a hand-written `aria-labelledby` on every group that is
     // not inside a field, which is most of them.
     '[attr.aria-labelledby]': 'labelledBy()',
-    '[attr.aria-label]': 'hostAriaLabel()',
     '[attr.aria-invalid]': 'fieldAria.ariaInvalid()',
     '[attr.aria-required]': 'fieldAria.ariaRequired()',
     '[attr.aria-describedby]': 'fieldAria.describedBy()',
@@ -90,6 +89,7 @@ import type { WrRadioGroupContext } from './types';
 export class WrRadioGroup<T = unknown, V = T> implements FormValueControl<V | null>, WrRadioGroupContext {
   constructor() {
     if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('radio');
+    wrHostAriaLabel(() => (this.ownLabelledBy ? null : this.ariaLabel()));
   }
 
   /**
@@ -156,11 +156,6 @@ export class WrRadioGroup<T = unknown, V = T> implements FormValueControl<V | nu
    * constructor-time `getAttribute` would not.
    */
   private readonly ownLabelledBy = inject(new HostAttributeToken('aria-labelledby'), { optional: true });
-  private readonly ownAriaLabel = inject(new HostAttributeToken('aria-label'), { optional: true });
-  /** `ariaLabel` unless the author's `aria-labelledby` names it, else the author's own `aria-label`. */
-  protected readonly hostAriaLabel = computed(
-    () => (this.ownLabelledBy ? null : this.ariaLabel()) ?? this.ownAriaLabel
-  );
 
   protected readonly fieldAria = useFormFieldAria();
 

@@ -31,7 +31,7 @@ import { WR_FORM_FIELD, useFormFieldAria } from 'ngwr/form';
 import { wrReadI18nText, useI18nFormatter } from 'ngwr/i18n';
 import { WrPopover } from 'ngwr/popover';
 import { WrSegmented, type WrSegmentedOption } from 'ngwr/segmented';
-import { wrClamp, wrCheckStyles } from 'ngwr/utils';
+import { wrClamp, wrCheckStyles, wrHostAriaLabel } from 'ngwr/utils';
 
 import {
   formatColor,
@@ -101,7 +101,6 @@ function fieldHex(rgb: WrRgb, withAlpha: boolean): string {
     // makes one directory over, for the same reason.
     role: 'group',
     '[attr.aria-labelledby]': 'labelledBy()',
-    '[attr.aria-label]': 'hostAriaLabel()',
     '[style.--wr-color-picker-hue]': 'hueCss()',
     '[style.--wr-color-picker-color]': 'opaqueCss()',
   },
@@ -149,11 +148,6 @@ export class WrColorPicker implements FormValueControl<string> {
    * wins — the same precedence `[ariaLabel]` has everywhere else.
    */
   private readonly ownLabelledBy = inject(new HostAttributeToken('aria-labelledby'), { optional: true });
-  private readonly ownAriaLabel = inject(new HostAttributeToken('aria-label'), { optional: true });
-  /** `ariaLabel` unless the author's `aria-labelledby` names it, else the author's own `aria-label`. */
-  protected readonly hostAriaLabel = computed(
-    () => (this.ownLabelledBy ? null : this.ariaLabel()) ?? this.ownAriaLabel
-  );
 
   /** The surrounding field's label, unless the author named the control. */
   protected readonly labelledBy = computed(
@@ -388,6 +382,7 @@ export class WrColorPicker implements FormValueControl<string> {
 
   constructor() {
     if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('color-picker');
+    wrHostAriaLabel(() => (this.ownLabelledBy ? null : this.ariaLabel()));
     // Native and delegated: one pair of listeners for the whole row, and no
     // change detection per `mouseover`.
     effect(onCleanup => {
