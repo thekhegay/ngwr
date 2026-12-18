@@ -330,7 +330,8 @@
     <ul>
       <li>
         The padding is two hooks, <code>--wr-table-cell-padding-y</code> and <code>--wr-table-cell-padding-x</code>. Set
-        them on <code>.wr-table</code> for a size of your own.
+        them on <code>.wr-table</code> for a size of your own. For none, write <code>0px</code>, never a bare
+        <code>0</code>: the density multiplies it, and a bare <code>0</code> drops the cell padding.
       </li>
       <li>The app's density multiplies both, so a compact table in a <code>sm</code> density is tighter again.</li>
       <li>The text size and card mode stay as they are.</li>

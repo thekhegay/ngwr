@@ -8,6 +8,8 @@ import { Subject } from 'rxjs';
 import { provideWrIcons, wrSvgIcon } from 'ngwr/icon';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { compileSass } from '../spec-sass';
+
 import { WrTabsRouting } from './router/tabs-routing';
 import { WrTab } from './tab';
 import { WrTabs } from './tabs';
@@ -1094,5 +1096,38 @@ describe('WrTabs orientation', () => {
     el.dispatchEvent(new Event('scroll'));
     fixture.detectChanges();
     expect(fades()).toEqual({ start: true, end: false });
+  });
+});
+
+@Component({
+  imports: [WrTabs, WrTab],
+  template: `
+    <wr-tabs>
+      <wr-tab title="One" key="one" />
+      <wr-tab title="Two" key="two" />
+    </wr-tabs>
+    <wr-tabs [keepMounted]="true">
+      <wr-tab title="Three" key="three" />
+    </wr-tabs>
+    <wr-tabs>
+      <wr-tab title="Four" key="four">Body</wr-tab>
+    </wr-tabs>
+  `,
+})
+class EmptyPanelHost {}
+
+describe('WrTabs with no tab content', () => {
+  it('hides a panel that renders nothing and keeps one that does', () => {
+    const style = document.createElement('style');
+    style.textContent = compileSass(`@use 'tabs/styles';`);
+    document.head.append(style);
+    try {
+      const fixture = TestBed.createComponent(EmptyPanelHost);
+      fixture.detectChanges();
+      const panels = [...(fixture.nativeElement as HTMLElement).querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+      expect(panels.map(p => getComputedStyle(p).display === 'none')).toEqual([true, true, false]);
+    } finally {
+      style.remove();
+    }
   });
 });
