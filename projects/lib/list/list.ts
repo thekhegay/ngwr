@@ -179,10 +179,15 @@ export class WrList implements FormValueControl<unknown>, WrListContext {
     this.tabStop()?.focus(options);
   }
 
+  /** The multiple-selection value as a set, so a row asks in constant time. */
+  private readonly selectedSet = computed<ReadonlySet<unknown>>(() => {
+    const current = this.value();
+    return new Set(this.selection() === 'multiple' && Array.isArray(current) ? current : []);
+  });
+
   /** @internal */
   isSelected(value: unknown): boolean {
-    const current = this.value();
-    return this.selection() === 'multiple' ? Array.isArray(current) && current.includes(value) : current === value;
+    return this.selection() === 'multiple' ? this.selectedSet().has(value) : this.value() === value;
   }
 
   /** @internal */
