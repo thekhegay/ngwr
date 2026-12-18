@@ -1,5 +1,42 @@
 # Changelog
 
+## [17.7.0](https://github.com/thekhegay/ngwr/compare/v17.6.1...v17.7.0) (2026-12-18)
+
+### Features
+
+* **density:** field text at 16px in touch density ([eb99edd](https://github.com/thekhegay/ngwr/commit/eb99eddbce14e6d3ac7bbf08f5ea41a4c43df386))
+* **dialog:** a bottom sheet while a media query matches ([8fb63f0](https://github.com/thekhegay/ngwr/commit/8fb63f04ec871fa58ef09f85512e19488e723cc6))
+* **directives:** a shell slot a routed screen fills ([6c302f8](https://github.com/thekhegay/ngwr/commit/6c302f83e71ad89662ed571128448f8b1b5dc6f6))
+* **i18n:** plural forms picked by the count param ([ff263d4](https://github.com/thekhegay/ngwr/commit/ff263d471437cad447461d5256f6735d6d92ee2c))
+* **stepper,toolbar,pagination:** reflow in a narrow box by default ([22b72ad](https://github.com/thekhegay/ngwr/commit/22b72ad947db03ba79b85a5ee11f9d35482c8580))
+* **table:** a hook that lets a header wrap ([75b94a8](https://github.com/thekhegay/ngwr/commit/75b94a8d00e2c8044b56f2bba4e0f41221f448d7))
+* **theme-switch:** ready-made theme and locale switches ([61d041f](https://github.com/thekhegay/ngwr/commit/61d041f55d2b6726792a92c1eda7c4fd220d5973))
+
+### Bug Fixes
+
+* **directives:** keep a slot's view while another slot changes ([60365ff](https://github.com/thekhegay/ngwr/commit/60365ff4b58dd83d2a68e95e3ca727c9a468d8a9))
+* **docs:** write the brand in lowercase ([5b1b77f](https://github.com/thekhegay/ngwr/commit/5b1b77fe1b22aa23f2d31952b9d0708ab0a4871b))
+* **event-calendar:** keep a chip in a narrow lane readable ([42304ef](https://github.com/thekhegay/ngwr/commit/42304ef7a84241a2383de55235bdb6fed9e79000))
+* **i18n:** read a plural count that arrives as a numeric string ([991d947](https://github.com/thekhegay/ngwr/commit/991d9473b9f47a52940d9c21f716b3acfe007437))
+* **input:** end overflowing text in an ellipsis ([3038464](https://github.com/thekhegay/ngwr/commit/3038464336f8967f485bc37bae3912f8aebcbbe5))
+* **pagination:** show the jump field label ([dbe7d67](https://github.com/thekhegay/ngwr/commit/dbe7d679b6a8a286e65d525e68b1c18445a74ea4))
+* **schema-form:** drop to one column in a narrow form ([7f2a28e](https://github.com/thekhegay/ngwr/commit/7f2a28e2a3fa2d7cb91adb0a070d22b3d991fbd4))
+* **schematics:** list the slot service as non-declarable ([62c6e68](https://github.com/thekhegay/ngwr/commit/62c6e6838b36264b2b27a8fd401a2b7acfdc18bd))
+* **table:** scroll a fixed layout before a column without a width is crushed ([460f541](https://github.com/thekhegay/ngwr/commit/460f541fb6a4b7a8cb3cf698777df1a1e0548618))
+* **tree:** keep a windowed panel at the trigger width before rows arrive ([f191fdd](https://github.com/thekhegay/ngwr/commit/f191fdd1658c536519974f7bbfd53d941723a047))
+* **tree:** let the combobox panel grow past a narrow trigger ([c83e6ae](https://github.com/thekhegay/ngwr/commit/c83e6aebe1abbf47cc46f33e18ba1a35ac533324))
+* **waterfall-chart:** keep ellipsised labels apart ([5cf4ccc](https://github.com/thekhegay/ngwr/commit/5cf4cccaa875fe8950893be8c3eb5ba386b09e6e))
+
+### Showcase
+
+* give every see also grid three or six cards ([9e95d77](https://github.com/thekhegay/ngwr/commit/9e95d778accefa3e478bdbc0eb8f2103f7c95d60))
+* keep demo captions under their content ([6a1e6a4](https://github.com/thekhegay/ngwr/commit/6a1e6a4618211346a0b1d2b1507f88a1e2ee73c3))
+* pick the toast position from a select ([96922eb](https://github.com/thekhegay/ngwr/commit/96922ebf94a08532bbd37c63e03771b28a7b1e9f))
+* read the toast position select's value type ([77b945e](https://github.com/thekhegay/ngwr/commit/77b945e1a4858cabcd6dacdd19b365859c875417))
+* split the toast position picker in two rows ([39529ac](https://github.com/thekhegay/ngwr/commit/39529acad089e1034aa5ee50ec5b8472e972f939))
+* stack the anchor demo rail on a phone ([14c01cb](https://github.com/thekhegay/ngwr/commit/14c01cbbf9046a2975ba17dfbbfe52e82ec846e5))
+* widen the graph dependency nodes ([bb50852](https://github.com/thekhegay/ngwr/commit/bb508521c0234e46668b3e5449fc2e320f56b4f2))
+
 ## [17.6.1](https://github.com/thekhegay/ngwr/compare/v17.6.0...v17.6.1) (2026-12-18)
 
 ### Bug Fixes
