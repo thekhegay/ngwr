@@ -470,6 +470,12 @@ export const INSTALL = {
       { path: "ngwr/directives", symbols: ["WrInView"], declarables: ["WrInView"], styled: false },
       { path: "ngwr/skeleton", symbols: ["WrSkeleton"], declarables: ["WrSkeleton"], styled: true },
   ],
+  "reference/directives/slot": [
+      { path: "ngwr/button", symbols: ["WrButton"], declarables: ["WrButton"], styled: true },
+      { path: "ngwr/directives", symbols: ["WrSlot", "WrSlotOutlet"], declarables: ["WrSlot", "WrSlotOutlet"], styled: false },
+      { path: "ngwr/layout", symbols: ["WrLayout", "WrLayoutContent", "WrLayoutHeader"], declarables: ["WrLayout", "WrLayoutContent", "WrLayoutHeader"], styled: true },
+      { path: "ngwr/segmented", symbols: ["WrSegmented"], declarables: ["WrSegmented"], styled: true },
+  ],
   "reference/directives/typography": [
       { path: "ngwr/typography", symbols: ["WrTypography"], declarables: ["WrTypography"], styled: true },
   ],

@@ -21,6 +21,7 @@ const OPTIONAL_ROUTES: readonly string[] = [
   'reference/directives/copy-to-clipboard',
   'reference/directives/fit-text',
   'reference/directives/in-view',
+  'reference/directives/slot',
   'reference/directives/typography',
   'reference/interfaces/common',
   'reference/pipes',

@@ -75,6 +75,7 @@ export const SINCE = {
   "reference/directives/busy": "17.0.0",
   "reference/directives/fit-text": "16.0.0",
   "reference/directives/in-view": "16.7.0",
+  "reference/directives/slot": "17.7.0",
   "reference/pipes/wr-duration": "15.4.0",
   "reference/pipes/wr-initials": "15.6.0",
   "reference/pipes/wr-list": "16.9.0",

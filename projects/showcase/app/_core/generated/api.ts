@@ -1598,6 +1598,14 @@ export const API = {
     { name: "value", description: "Current value. Bound by `[formField]`, or two-way via `[(value)]`. Shape follows `range`: a plain `number`, or `[low, high]` in range mode.", type: "WrSliderValue", default: "0" },
     { name: "(touch)", description: "Emitted on blur so a bound field can mark itself touched.", type: "void" },
   ],
+  // <[wrSlot]>
+  WrSlot: [
+    { name: "wrSlot", description: "Name of the slot to fill.", type: "string", required: true },
+  ],
+  // <[wrSlotOutlet]>
+  WrSlotOutlet: [
+    { name: "wrSlotOutlet", description: "Name of the slot to draw.", type: "string", required: true },
+  ],
   // <wr-sortable-list>
   WrSortableList: [
     { name: "items", description: "Items to render. Two-way — emits the reordered array on drop.", type: "T[]", required: true },

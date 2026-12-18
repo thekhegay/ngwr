@@ -763,6 +763,11 @@ export const RELATED: Readonly<Record<string, readonly string[]>> = {
   ],
   'reference/directives/fit-text': ['reference/components/badge', 'reference/directives/typography'],
   'reference/directives/in-view': ['animations/reveal', 'reference/components/counter'],
+  'reference/directives/slot': [
+    'reference/components/layout',
+    'reference/components/page-header',
+    'reference/components/toolbar',
+  ],
   'reference/directives/typography': [
     'guides/typography/overview',
     'guides/typography/styles',

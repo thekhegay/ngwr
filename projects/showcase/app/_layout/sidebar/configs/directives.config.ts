@@ -13,6 +13,7 @@ export const DIRECTIVES_GROUP: SidebarGroup = {
     wrLink(ROUTES.reference, ROUTES.reference.directives, ROUTES.reference.directives.copyToClipboard),
     wrLink(ROUTES.reference, ROUTES.reference.directives, ROUTES.reference.directives.fitText),
     wrLink(ROUTES.reference, ROUTES.reference.directives, ROUTES.reference.directives.inView),
+    wrLink(ROUTES.reference, ROUTES.reference.directives, ROUTES.reference.directives.slot),
     wrLink(ROUTES.reference, ROUTES.reference.directives, ROUTES.reference.directives.typography),
   ],
 };

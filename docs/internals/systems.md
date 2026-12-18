@@ -143,6 +143,13 @@ one component folder. Reach for them instead of hand-rolling:
   or `mode()` with `auto`; its `toggle` variant picks the icon in CSS through
   `light-dark()`, since a prerendered page knows the colour scheme before the
   app does. Locale names come from `Intl.DisplayNames` in the locale itself.
+- **Shell slots** (`ngwr/directives`) — `*wrSlot="name"` on a template in a
+  routed screen, `wrSlotOutlet="name"` where the shell draws it, `WrSlots`
+  between them. The service keeps every live template of a name and shows the
+  last, so a screen that is destroyed after the next one registered removes only
+  its own. It lives in `ngwr/directives`, not `ngwr/layout`: that entry has a
+  sheet, and `theme/loaded.spec.ts` would make the outlet warn in a shell that
+  draws its own header.
 - **Density** (`ngwr/density`) — `provideWr(withDensity())`, the `[wrDensity]`
   directive, `WrDensity` service; values sm / md / lg / touch
   drive the `--wr-density-*` multipliers. The feature also creates `WrDensity`

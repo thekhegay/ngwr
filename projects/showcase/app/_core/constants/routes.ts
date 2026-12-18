@@ -278,6 +278,7 @@ export const ROUTES = {
       },
       fitText: { path: 'fit-text', title: 'wrFitText' },
       inView: { path: 'in-view', title: 'wrInView' },
+      slot: { path: 'slot', title: 'wrSlot' },
       typography: { path: 'typography', title: 'wrTypography API' },
     },
     pipes: {

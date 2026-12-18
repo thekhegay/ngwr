@@ -303,6 +303,7 @@ describe('the surfaces that draw it', () => {
       'wrBusy',
       'wrFitText',
       'wrInView',
+      'wrSlot',
       'wrDuration',
       'wrInitials',
       'wrList',
