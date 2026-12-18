@@ -514,10 +514,11 @@ describe('WrInputOtp when `length` shrinks', () => {
 
 @Component({
   imports: [WrInputOtp],
-  template: `<wr-input-otp [(value)]="code" [length]="4" mode="text" />`,
+  template: `<wr-input-otp [(value)]="code" [length]="4" mode="text" (completed)="done.push($event)" />`,
 })
 class ImeHost {
   readonly code = signal('');
+  readonly done: string[] = [];
 }
 
 /**
@@ -561,6 +562,20 @@ describe('WrInputOtp under an IME', () => {
 
     expect(boxes().map(b => b.value)).toEqual(['a', '😀', 'b', '']);
     expect(fixture.componentInstance.code()).toBe('a😀b');
+  });
+
+  it('completes a code with an emoji once every cell is filled', () => {
+    fixture.componentInstance.code.set('a😀bc');
+    fixture.detectChanges();
+    expect(boxes().map(b => b.value)).toEqual(['a', '😀', 'b', 'c']);
+
+    const box = boxes()[3];
+    box.value = 'd';
+    box.dispatchEvent(new InputEvent('input', { data: 'd', inputType: 'insertText' }));
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.code()).toBe('a😀bd');
+    expect(fixture.componentInstance.done).toEqual(['a😀bd']);
   });
 
   it('leaves the half-built reading in the box it is being composed in', () => {

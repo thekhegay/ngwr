@@ -217,7 +217,7 @@ export class WrInputOtp implements FormValueControl<string> {
       untracked(() => {
         if (this.cells().join('') === v) return;
         const len = this.length();
-        const raw = v.slice(0, len);
+        const raw = [...v].slice(0, len);
         const next = Array.from({ length: len }, (_, i) => this.sanitiseChar(raw[i] ?? ''));
         this.cells.set(next);
         // A value cut or normalised (fullwidth digits, a rejected character) is
@@ -405,7 +405,7 @@ export class WrInputOtp implements FormValueControl<string> {
   private emitChange(): void {
     const code = this.cells().join('');
     this.value.set(code);
-    if (code.length === this.length() && code.split('').every(c => c.length === 1)) {
+    if (this.cells().every(c => c !== '')) {
       this.completed.emit(code);
     }
   }
