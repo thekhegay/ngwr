@@ -17,10 +17,7 @@
     align-items: var(--wr-form-inline-align);
   }
 
-  // `inline-size` containment drops the element to no width in a shrink-to-fit
-  // parent, so only the mode that queries its width takes it.
   &--columns {
-    container: wr-form / inline-size;
     width: 100%;
   }
 
@@ -31,8 +28,9 @@
   }
 }
 
-// A container cannot restyle itself, so the fields give up their column instead.
-@container wr-form (max-width: 30rem) {
+// A phone gives every field a full row. A viewport query, because containment
+// on the form would drop its intrinsic width and collapse it in a flex row.
+@media (max-width: 30rem) {
   .wr-form--columns > * {
     grid-column: 1 / -1;
   }
