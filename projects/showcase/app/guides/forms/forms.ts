@@ -115,12 +115,13 @@ export class AccountDialog {
   }
 
   protected async save(): Promise<void> {
+    const sent = this.model();
     const saved = await submit(this.account, async () => {
       // 'That email is taken.', or null when the server accepted it
-      const refusal = await this.api.save(this.model());
+      const refusal = await this.api.save(sent);
       return refusal ? [{ kind: 'server', fieldTree: this.account.email, message: refusal }] : undefined;
     });
-    if (saved) this.ref.close(this.model());
+    if (saved) this.ref.close(sent);
   }
 }`,
 
