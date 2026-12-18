@@ -1,5 +1,6 @@
 <ngwr-doc-page
   title="Interpolation"
+  updated="17.7.0"
   description="Fill placeholders in a translation with values."
   [keywords]="['i18n', 'translate', 'interpolation', 'placeholder', 'params']"
   [labels]="['Service']"
@@ -19,6 +20,34 @@
         <p wrTypography tone="muted">Locale: {{ locale() }}</p>
       </div>
     </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Plural forms"
+    description="Write the entry as an object of plural categories and pass `count`. The form comes from `Intl.PluralRules` of the active locale; a category the entry lacks reads `other`."
+  >
+    <ngwr-doc-code [code]="snippets.pluralCatalog" language="typescript" />
+    <ngwr-doc-snippet [code]="snippets.plural">
+      <div style="display: flex; flex-direction: column; gap: 0.75rem; align-items: flex-start">
+        <wr-segmented
+          aria-label="Locale"
+          size="sm"
+          [options]="localeOptions"
+          [value]="locale()"
+          (valueChange)="use($event)"
+        />
+        <div class="ngwr-demo-lines">
+          @for (count of counts; track count) {
+            <p>{{ 'app.files' | wrT: { count } }}</p>
+          }
+        </div>
+      </div>
+    </ngwr-doc-snippet>
+    <p>
+      The categories are <code>one</code>, <code>few</code>, <code>many</code> and <code>other</code>, plus
+      <code>zero</code> and <code>two</code> where the language has them. English needs <code>one</code> and
+      <code>other</code>. Without a numeric <code>count</code> the key is missing, as any object is.
+    </p>
   </ngwr-doc-section>
 
   <ngwr-doc-section

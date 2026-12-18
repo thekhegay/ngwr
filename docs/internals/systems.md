@@ -105,10 +105,14 @@ one component folder. Reach for them instead of hand-rolling:
   reports "No test suite found" for the file itself. It stays out of the
   package through `tsconfig.lib.json`'s `exclude`, which `package.spec.ts`
   READS rather than restating, so the two cannot disagree.
-  What no assertion covers is the thing most likely to be wrong: there is no
-  plural machinery anywhere here, so a count has to be worded correctly for
-  every value in languages with three or six plural forms, and only English
-  morphology makes that mechanically visible. **Since v14 there is ONE locale
+  What no assertion covers is the thing most likely to be wrong: the built-in
+  catalogs use no plural forms, so a count in them has to be worded correctly
+  for every value in languages with three or six plural forms, and only English
+  morphology makes that mechanically visible. An app's own entry can be an
+  object of plural categories (`one` / `few` / `many` / `other`): with a numeric
+  `count` param `WrI18n.t` picks the form through `Intl.PluralRules` of the
+  active locale and falls back to `other`. A lookup that ends on an object with
+  no numeric `count` is a miss, as before. **Since v14 there is ONE locale
   source and it is Angular's
   `LOCALE_ID`** — `WrI18n`'s `defaultLocale` and `availableLocales`, and
   `WR_DATE_LOCALE` on the date side, all resolve through it rather than through

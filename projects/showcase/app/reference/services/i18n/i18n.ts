@@ -84,7 +84,7 @@ const label = runInInjectionContext(injector, () => wrReadI18nText('x', 'X'));`,
     {
       name: 't(key, params?, scopeOrOptions?)',
       description:
-        'Translate once. The third argument is a scope or `{ scope, fallback }`. A missing key returns `fallback` as is, or the `missingHandler` result when there is none.',
+        'Translate once. The third argument is a scope or `{ scope, fallback }`. A missing key returns `fallback` as is, or the `missingHandler` result when there is none. An entry that is an object of plural categories gives the form for a numeric `count` param.',
       type: '(key: string, params?: WrI18nParams, scopeOrOptions?: string | WrI18nTranslateOptions) => string',
       default: '—',
     },

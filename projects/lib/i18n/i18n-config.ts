@@ -7,7 +7,12 @@
 
 import { InjectionToken, LOCALE_ID, inject } from '@angular/core';
 
-/** Translation catalog — flat or nested record of strings. */
+/**
+ * Translation catalog — flat or nested record of strings.
+ *
+ * An entry counted in the text is an object of plural categories, picked by the
+ * `count` param: `{ one: '{{count}} file', other: '{{count}} files' }`.
+ */
 export interface WrI18nCatalog {
   readonly [key: string]: string | WrI18nCatalog;
 }
