@@ -12,7 +12,6 @@ import {
   EnvironmentInjector,
   Renderer2,
   ViewEncapsulation,
-  afterEveryRender,
   afterNextRender,
   computed,
   effect,
@@ -27,7 +26,7 @@ import { useI18nFormatter, wrReadI18nText } from 'ngwr/i18n';
 import { WrIcon, type WrIconName } from 'ngwr/icon';
 import { WrSpinner } from 'ngwr/spinner';
 import type { WrColor } from 'ngwr/theme';
-import { wrCheckStyles, wrGetFocusableElements, wrWatchContent } from 'ngwr/utils';
+import { wrCheckStyles, wrGetFocusableElements } from 'ngwr/utils';
 
 import type { WrTagIconPosition, WrTagSize } from './types';
 
@@ -67,13 +66,19 @@ const TOGGLE_ATTRS = ['role', 'tabindex', 'aria-pressed', 'aria-disabled'] as co
 export class WrTag {
   constructor() {
     if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('badge');
+    afterNextRender(() => this.rendered.set(true));
     // The label is projected, so only the DOM knows it, and the parent can
-    // rewrite it without this component being checked.
-    afterEveryRender(
-      wrWatchContent(this.host.nativeElement, () => {
-        if (this.closable()) this.text.set(this.readText());
-      })
-    );
+    // rewrite it without this component being checked. Only a closable tag names
+    // its remove button from it, so only a closable tag watches.
+    effect(onCleanup => {
+      if (!this.rendered() || !this.closable()) return;
+      const sync = (): void => this.text.set(this.readText());
+      sync();
+      if (typeof MutationObserver === 'undefined') return;
+      const observer = new MutationObserver(sync);
+      observer.observe(this.host.nativeElement, { childList: true, characterData: true, subtree: true });
+      onCleanup(() => observer.disconnect());
+    });
 
     // Not host bindings: those would strip a consumer's own `[attr.role]`,
     // `[attr.tabindex]` or `[attr.aria-pressed]` from a plain tag.
@@ -228,6 +233,7 @@ export class WrTag {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly environment = inject(EnvironmentInjector);
 
+  private readonly rendered = signal(false);
   private readonly text = signal('');
   private readonly removeText = useI18nFormatter('tag.remove', 'Remove {{label}}');
   private readonly removeBare = wrReadI18nText('common.remove', 'Remove');
