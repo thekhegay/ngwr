@@ -90,9 +90,9 @@ export class WrStepper implements WrStepperContext {
    * Drop a horizontal stepper to a vertical layout when its own box is too
    * narrow for the row (a container query on its own width, not the
    * viewport — so it adapts inside a narrow column or side panel). No effect
-   * when `orientation` is already `vertical`. @default false
+   * when `orientation` is already `vertical`. @default true
    */
-  readonly responsive = input(false, { transform: coerceBooleanProperty });
+  readonly responsive = input(true, { transform: coerceBooleanProperty });
 
   protected readonly steps = contentChildren(WrStep);
 

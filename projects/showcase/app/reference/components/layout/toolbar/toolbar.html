@@ -3,7 +3,7 @@
   description="An action bar with start, center and end zones."
   [keywords]="['toolbar', 'wr-toolbar']"
   [labels]="['Composite']"
-  updated="16.9.0"
+  updated="17.7.0"
 >
   <ngwr-doc-overview><ngwr-toolbar-preview /></ngwr-doc-overview>
 
@@ -22,11 +22,11 @@
 
   <ngwr-doc-section
     title="Narrow container (container query)"
-    description="With `responsive`, the zones stack when the toolbar itself is narrow."
+    description='The zones stack when the toolbar itself is narrow. `[responsive]="false"` keeps the row.'
   >
-    <ngwr-doc-snippet code='<div style="width: 320px"><wr-toolbar responsive>…</wr-toolbar></div>'>
+    <ngwr-doc-snippet code='<div style="width: 320px"><wr-toolbar>…</wr-toolbar></div>'>
       <div style="width: 320px; max-width: 100%">
-        <wr-toolbar responsive>
+        <wr-toolbar>
           <div wrToolbarStart><strong>Items</strong></div>
           <div wrToolbarCenter>
             <wr-btn>Grid</wr-btn>

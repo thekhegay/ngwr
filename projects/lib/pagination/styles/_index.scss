@@ -58,7 +58,7 @@
     pointer-events: none;
   }
 
-  // Opt-in (`responsive`): query the control's own width so it collapses to a
+  // `responsive`, on by default: query the control's own width so it collapses to a
   // compact pager when narrow. `inline-size` containment drops content-based
   // sizing, so pin the box to its container's width.
   &--responsive {

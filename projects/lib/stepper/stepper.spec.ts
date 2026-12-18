@@ -322,6 +322,18 @@ describe('WrStepper', () => {
     expect(host().className).toContain('wr-stepper--responsive');
     expect(host().className).toContain('wr-stepper--vertical');
   });
+
+  it('reflows in a narrow box unless told not to', () => {
+    // A horizontal row in a phone-wide box breaks every label mid-word, so the
+    // narrow layout is the default and `[responsive]="false"` is the way out.
+    const plain = TestBed.createComponent(OptionalHost);
+    plain.detectChanges();
+    const el = (plain.nativeElement as HTMLElement).querySelector('wr-stepper')!;
+    expect(el.classList.contains('wr-stepper--responsive')).toBe(true);
+    plain.destroy();
+
+    expect(root().querySelector('wr-stepper')!.classList.contains('wr-stepper--responsive')).toBe(false);
+  });
 });
 
 /**

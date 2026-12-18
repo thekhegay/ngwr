@@ -35,7 +35,7 @@ $header-padding-block: 0.25rem;
   gap: var(--wr-stepper-gap);
   font-family: var(--wr-stepper-font-family);
 
-  // Opt-in (`responsive`): query the box's own width so a horizontal stepper
+  // `responsive`, on by default: query the box's own width so a horizontal stepper
   // can drop to vertical when its column is too narrow. The host is already
   // full-width, so containment is safe here.
   &--responsive {

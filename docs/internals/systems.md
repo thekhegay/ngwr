@@ -529,7 +529,8 @@ one component folder. Reach for them instead of hand-rolling:
   needs the keyboard inset reads `window.visualViewport` itself.
 
 **Responsive / touch.** Adaptive components take a `responsive` opt-in modifier
-(container-query reflow). Touch ergonomics use the `touch-target` SCSS mixin
+(container-query reflow). On `wr-stepper`, `wr-toolbar` and `wr-pagination` it
+defaults to `true`, since a phone-wide row breaks them; `false` turns it off. Touch ergonomics use the `touch-target` SCSS mixin
 (≥44px hit area gated `@media (pointer: coarse)`); the `touch` density preset
 enlarges the controls that read the multipliers — **thirteen stylesheets**, not every
 control: `button`, `input`, `textarea`, `select`, `list`, `table`, `badge/_tag`,

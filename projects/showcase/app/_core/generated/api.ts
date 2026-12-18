@@ -1273,7 +1273,7 @@ export const API = {
     { name: "size", description: "Size variant — cascades to every internal button.", type: "WrPaginationSize", default: "'md'" },
     { name: "shape", description: "Cell corner treatment.", type: "WrPaginationShape", default: "'rounded'" },
     { name: "disabled", description: "Disable interaction.", type: "boolean", default: "false" },
-    { name: "responsive", description: "Collapse to a compact `‹ page / total ›` pager when the control's own box is too narrow for the full numbered strip (a container query on its own width, not the viewport).", type: "boolean", default: "false" },
+    { name: "responsive", description: "Collapse to a compact `‹ page / total ›` pager when the control's own box is too narrow for the full numbered strip (a container query on its own width, not the viewport). The pager fills its container's width for the query to read; `false` lets it shrink to its content.", type: "boolean", default: "true" },
     { name: "hideOnSinglePage", description: "Render nothing while everything fits on one page, an empty list included. The host stays in the DOM with `display: none`: no layout box, no tab stop, no landmark, and the total label goes with the strip. With `showSizeChanger` it hides only when the smallest size on offer also gives one page, so choosing a large size cannot remove the way back.", type: "boolean", default: "false" },
     { name: "showJumper", description: "Render a small field to type a page number into. It commits on Enter and on blur, clamps to the first and last page, ignores anything that is not a whole number, and clears itself afterwards.", type: "boolean", default: "false" },
     { name: "jumpLabel", description: "Jump field aria-label. Falls back to `pagination.jump`.", type: "string | null", default: "null" },
@@ -1713,7 +1713,7 @@ export const API = {
     { name: "(activeRequest)", description: "The step the user asked for. Emitted only while `controlled`, in place of the write to `active`.", type: "number" },
     { name: "orientation", description: "Layout direction.", type: "'horizontal' | 'vertical'", default: "'horizontal'" },
     { name: "linear", description: "Lock steps after the latest completed one.", type: "boolean", default: "false" },
-    { name: "responsive", description: "Drop a horizontal stepper to a vertical layout when its own box is too narrow for the row (a container query on its own width, not the viewport — so it adapts inside a narrow column or side panel). No effect when `orientation` is already `vertical`.", type: "boolean", default: "false" },
+    { name: "responsive", description: "Drop a horizontal stepper to a vertical layout when its own box is too narrow for the row (a container query on its own width, not the viewport — so it adapts inside a narrow column or side panel). No effect when `orientation` is already `vertical`.", type: "boolean", default: "true" },
     { name: "optionalLabel", description: "The word of the \"optional\" badge, which sits inside the header button's label and so is part of each optional step's accessible name. One input on the stepper covers every step. Falls back to `stepper.optional`, then `'optional'`.", type: "string | null", default: "null" },
     { name: "completedLabel", description: "The word a completed step's header button carries after its label, visually hidden: the check mark that replaces the number is `aria-hidden`. Falls back to `stepper.completed`, then `'completed'`.", type: "string | null", default: "null" },
     { name: "errorLabel", description: "The word a step with `status=\"error\"` carries after its label, visually hidden: the glyph that replaces the number is `aria-hidden`. Falls back to `stepper.error`, then `'error'`.", type: "string | null", default: "null" },
@@ -1930,7 +1930,7 @@ export const API = {
   ],
   // <wr-toolbar>
   WrToolbar: [
-    { name: "responsive", description: "Stack the zones vertically when the toolbar's own box is too narrow to fit them in a row (a container query on its own width, not the viewport — so it adapts inside a narrow column or split pane).", type: "boolean", default: "false" },
+    { name: "responsive", description: "Stack the zones vertically when the toolbar's own box is too narrow to fit them in a row (a container query on its own width, not the viewport — so it adapts inside a narrow column or split pane).", type: "boolean", default: "true" },
     { name: "arrowKeys", description: "Roving focus across the enabled controls of all zones, per the WAI-ARIA toolbar pattern: one tab stop, ArrowRight / ArrowLeft (mirrored under RTL) to step with wrapping, Home / End for the ends. Text fields, native radios and composite widgets (radiogroup, tablist, listbox, ...) are not part of that set: they keep their own tab stop and their own arrow keys, and the arrows skip over them. Tab still reaches every one of them.", type: "boolean", default: "false" },
   ],
   // <wr-transfer>
