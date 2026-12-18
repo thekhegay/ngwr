@@ -163,6 +163,11 @@ export class WrInputNumber<M extends WrInputNumberMode = 'number'> implements Fo
   private readonly minValue = computed(() => (this.min() as number | undefined) ?? Number.NEGATIVE_INFINITY);
   private readonly maxValue = computed(() => (this.max() as number | undefined) ?? Number.POSITIVE_INFINITY);
 
+  /** Whole non-negative numbers need no decimal key or minus sign. */
+  protected readonly inputMode = computed(() =>
+    this.decimals() === 0 && this.minValue() >= 0 ? 'numeric' : 'decimal'
+  );
+
   /** Step used by stepper buttons + arrow keys. @default 1 */
   readonly step = input(1, { transform: (v: unknown): number => Math.max(0, coerceNumberProperty(v, 1)) });
 
