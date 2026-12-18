@@ -231,7 +231,10 @@ describe('WrSchemaForm', () => {
   it('gives every field a full row in a narrow form', () => {
     const css = compileSass(`@use 'schema-form/styles';`).replace(/\/\*[\s\S]*?\*\//g, '');
     expect(css).not.toMatch(/\.wr-schema-form--columns\s*\{[^}]*container/);
-    const narrow = /@media \(max-width: 30rem\)\s*\{([^}]*\{[^}]*\})/.exec(css)?.[1] ?? '';
+    const narrow =
+      [...css.matchAll(/@media \(max-width: 30rem\)\s*\{([^}]*\{[^}]*\})/g)]
+        .map(m => m[1])
+        .find(block => block.includes('.wr-schema-form')) ?? '';
     expect(narrow).toContain('.wr-schema-form--columns .wr-schema-form__field');
     expect(narrow).toContain('.wr-schema-form--columns .wr-schema-form__array');
     // Over the inline span the component writes.
