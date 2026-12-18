@@ -1,5 +1,12 @@
 # Changelog
 
+## [17.6.1](https://github.com/thekhegay/ngwr/compare/v17.6.0...v17.6.1) (2026-12-18)
+
+### Bug Fixes
+
+* **dialog:** wrap footer buttons that do not fit on one row ([d4cc7dd](https://github.com/thekhegay/ngwr/commit/d4cc7ddcc0661ebb2aa6574f0f7545def73bd7e9))
+* **tabs:** hide the panel of a tab with no content ([b0b394b](https://github.com/thekhegay/ngwr/commit/b0b394b32d998f742c917ace7453c7d4a7a5194d))
+
 ## [17.6.0](https://github.com/thekhegay/ngwr/compare/v17.5.1...v17.6.0) (2026-12-18)
 
 ### Features
