@@ -134,8 +134,7 @@ A pnpm + Angular CLI monorepo with four projects:
 `projects/lib/package.json`'s `exports` map.
 
 **A component with a `styleUrl` splits that one file in two, and the rule is
-mechanical: rules go in `styles/_rules.scss`, never in `_index.scss`.** Thirty-one
-components have a `styleUrl`, and a component stylesheet is its OWN Sass
+mechanical: rules go in `styles/_rules.scss`, never in `_index.scss`.** A component stylesheet is its OWN Sass
 compilation — `@use` deduplicates within one compilation, not across them — so a
 `_index.scss` that both `@use`s the theme and holds the rules inlines a second
 copy of `:root` and the box-sizing reset into the FESM bundle, at 35–42 kB
