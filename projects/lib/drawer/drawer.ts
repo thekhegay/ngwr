@@ -413,10 +413,11 @@ export class WrDrawer {
     }
 
     const moving = !!this.surface();
-    const active = this.isBrowser ? document.activeElement : null;
+    // `HTMLElement` is read only in the browser: the server has no such global.
+    const active = this.isBrowser && document.activeElement instanceof HTMLElement ? document.activeElement : null;
     // The focused element inside a drawer that moves: it moves along.
-    const kept = moving && active instanceof HTMLElement && this.surfaceHasFocus() ? active : null;
-    if (!moving) this.previouslyFocused = active instanceof HTMLElement ? active : null;
+    const kept = moving && active && this.surfaceHasFocus() ? active : null;
+    if (!moving) this.previouslyFocused = active;
 
     this.tearDown();
     if (dock) this.openDock();
