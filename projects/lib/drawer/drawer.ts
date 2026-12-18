@@ -14,14 +14,18 @@ import { isPlatformBrowser } from '@angular/common';
 import {
   Component,
   DestroyRef,
-  type ElementRef,
+  ElementRef,
+  type EmbeddedViewRef,
   EnvironmentInjector,
   Injector,
   PLATFORM_ID,
+  Renderer2,
   TemplateRef,
   ViewContainerRef,
   ViewEncapsulation,
   afterEveryRender,
+  afterNextRender,
+  computed,
   contentChild,
   effect,
   inject,
@@ -41,6 +45,7 @@ import {
   wrFollowDirection,
   wrHoldOverlayClose,
 } from 'ngwr/overlay';
+import { WrPlatform } from 'ngwr/platform';
 import {
   wrIsComposing,
   wrToClassList,
@@ -82,7 +87,11 @@ import type { WrDrawerAutoFocus, WrDrawerPosition } from './types';
   // binding through `style.setProperty`, which no CSP governs, while a real
   // `style="…"` attribute is refused under `style-src 'self'` — and this host
   // would then lay out an empty box in the middle of the content.
-  host: { '[style.display]': "'none'" },
+  host: {
+    class: 'wr-drawer',
+    '[class.wr-drawer--docked]': 'open() && docks()',
+    '[style.display]': "open() && docks() ? null : 'none'",
+  },
 })
 export class WrDrawer {
   /** Two-way bindable open state. */
@@ -126,7 +135,7 @@ export class WrDrawer {
    * `role="dialog"` without `aria-modal`. Focus still moves into it on open,
    * Escape closes it unless focus has moved on to the page, and on close
    * focus goes back to the opener unless the reader has moved on likewise.
-   * Read when the drawer opens. @default true
+   * A change while the drawer is open takes effect at once. @default true
    */
   readonly hasBackdrop = input(true, { transform: coerceBooleanProperty });
 
@@ -188,9 +197,30 @@ export class WrDrawer {
    */
   readonly autoFocus = input<WrDrawerAutoFocus>('dialog');
 
+  /**
+   * A media query. While it matches, an open drawer is drawn in the page
+   * instead of over it: the `<wr-drawer>` element becomes a column of `width`
+   * where it stands in your markup, beside its siblings, with no overlay, no
+   * backdrop, no focus trap and no scroll lock, and its panel sticks to the top
+   * of the viewport. While it does not match, the drawer is the usual overlay.
+   * Crossing the breakpoint moves an open drawer between the two without
+   * closing it.
+   *
+   * Docked, the element is a `complementary` landmark named by its title,
+   * Escape closes it while focus is inside, and focus moves in on open and
+   * back to the opener on close as it does for a drawer without a backdrop.
+   * Only `left` and `right` dock; `top` and `bottom` ignore it. Nothing docks
+   * on the server.
+   *
+   * @default null
+   */
+  readonly dockAt = input<string | null>(null);
+
   protected readonly resolvedCloseLabel = useI18nText(this.closeLabel, 'drawer.close', 'Close drawer');
 
   protected readonly panelTpl = viewChild.required(TemplateRef);
+
+  private readonly dockOutlet = viewChild.required('dock', { read: ViewContainerRef });
 
   private readonly closeButton = viewChild<ElementRef<HTMLButtonElement>>('closeButton');
 
@@ -215,8 +245,20 @@ export class WrDrawer {
     // Only when there is something to collide with: a closable drawer with a
     // title already clears the button, and an unclosable one has no button.
     if (this.closable() && !this.projectedTitle()) parts.push('wr-drawer__panel--untitled');
+    if (this.docks()) parts.push('wr-drawer__panel--docked');
     return wrToClassList(parts, this.panelClass()).join(' ');
   }
+
+  private readonly platform = inject(WrPlatform);
+  private readonly renderer = inject(Renderer2);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+
+  /** Whether an open drawer is drawn in the page rather than over it. */
+  protected readonly docks = computed(() => {
+    const query = this.dockAt();
+    const pos = this.position();
+    return !!query && (pos === 'left' || pos === 'right') && this.platform.media(query)();
+  });
 
   private readonly focusMonitor = inject(FocusMonitor);
   private readonly overlay = inject(WR_OVERLAY);
@@ -249,6 +291,8 @@ export class WrDrawer {
   private readonly dir = inject(EnvironmentInjector).get(Directionality, null);
 
   private overlayRef: OverlayRef | null = null;
+  private dockView: EmbeddedViewRef<unknown> | null = null;
+  private stopDockKeys: (() => void) | null = null;
   private focusTrap: FocusTrap | null = null;
   private previouslyFocused: HTMLElement | null = null;
   /** Whether the open panel is modal — `hasBackdrop` as it was when it opened. */
@@ -260,19 +304,19 @@ export class WrDrawer {
     if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('drawer');
     effect(() => {
       if (this.open()) {
-        this.openOverlay();
+        this.show();
       } else {
-        this.closeOverlay();
+        this.close();
       }
     });
     // Written here, not bound: focus has to leave the button before it is disabled.
     effect(() => {
       const held = this.keepOpen();
       const button = this.closeButton()?.nativeElement;
-      if (button) wrHoldOverlayClose(button, this.overlayRef?.overlayElement ?? null, held);
+      if (button) wrHoldOverlayClose(button, this.surface(), held);
     });
     afterEveryRender(() => this.syncLabel());
-    this.destroyRef.onDestroy(() => this.closeOverlay());
+    this.destroyRef.onDestroy(() => this.close());
   }
 
   /**
@@ -295,7 +339,7 @@ export class WrDrawer {
    * so. A missing title clears the attribute for the same reason.
    */
   private syncLabel(): void {
-    const host = this.overlayRef?.overlayElement;
+    const host = this.surface();
     if (!host) return;
 
     const titleEl = host.querySelector<HTMLElement>('[wrDrawerTitle], [wr-drawer-title]');
@@ -339,15 +383,88 @@ export class WrDrawer {
     ref.updateSize(this.size(pos));
   }
 
-  private openOverlay(): void {
-    if (this.overlayRef) {
+  /** The element that carries the role, the name and the focus: the overlay pane, or the host when docked. */
+  private surface(): HTMLElement | null {
+    return this.overlayRef?.overlayElement ?? (this.dockView ? this.host : null);
+  }
+
+  private surfaceHasFocus(): boolean {
+    const active = this.isBrowser ? document.activeElement : null;
+    return !!active && !!this.surface()?.contains(active);
+  }
+
+  /**
+   * Draw the open drawer where its inputs say, or carry them over to the one
+   * already drawn. A drawer that is open in the other form, or with the other
+   * `hasBackdrop`, is built again around the same projected content: the CDK
+   * reads the backdrop once, in `create()`.
+   */
+  private show(): void {
+    const dock = this.docks();
+    const modal = this.hasBackdrop();
+
+    if (dock && this.dockView) {
+      this.syncDock();
+      return;
+    }
+    if (!dock && this.overlayRef && this.modal === modal) {
       this.syncOverlay(this.overlayRef);
       return;
     }
 
+    const moving = !!this.surface();
+    const active = this.isBrowser ? document.activeElement : null;
+    // The focused element inside a drawer that moves: it moves along.
+    const kept = moving && active instanceof HTMLElement && this.surfaceHasFocus() ? active : null;
+    if (!moving) this.previouslyFocused = active instanceof HTMLElement ? active : null;
+
+    this.tearDown();
+    if (dock) this.openDock();
+    else this.openOverlay(modal, moving);
+
+    const surface = this.surface();
+    if (!this.isBrowser || !surface || !this.focusTrap) return;
+    if (!moving) {
+      wrFocusOverlay(surface, this.focusTrap, this.autoFocus(), this.injector);
+      return;
+    }
+    // The page behind a modal is inert, so focus cannot stay out there.
+    if (!kept && (dock || !modal)) return;
+    const trap = this.focusTrap;
+    afterNextRender(
+      () => {
+        if (kept && surface.contains(kept)) kept.focus({ preventScroll: true });
+        else if (surface.isConnected) wrFocusOverlay(surface, trap, this.autoFocus() || 'dialog', this.injector);
+      },
+      { injector: this.injector }
+    );
+  }
+
+  private openDock(): void {
+    this.dockView = this.dockOutlet().createEmbeddedView(this.panelTpl());
+    this.syncDock();
+    this.host.setAttribute('role', 'complementary');
+    if (!this.isBrowser) return;
+
+    this.focusTrap = this.plainFocusTrapFactory.create(this.host, true);
+    // On the document, after the overlays' own dispatcher on `<body>`: an Escape
+    // that closed a select opened from inside the panel arrives here prevented.
+    this.stopDockKeys = this.renderer.listen('document', 'keydown', (event: KeyboardEvent) => {
+      if (event.key !== 'Escape' || event.defaultPrevented || wrIsComposing(event)) return;
+      if (!untracked(this.closeOnEscape) || !(event.target instanceof Node) || !this.host.contains(event.target))
+        return;
+      event.preventDefault();
+      this.dismiss();
+    });
+  }
+
+  private syncDock(): void {
+    this.host.style.setProperty('width', this.width());
+  }
+
+  private openOverlay(modal: boolean, moving: boolean): void {
     const pos = this.position();
     this.side = pos;
-    const modal = this.hasBackdrop();
     this.modal = modal;
 
     this.overlayRef = this.overlay.create({
@@ -380,25 +497,20 @@ export class WrDrawer {
     // the whole point, since the direction inside the drawer really did change.
     wrFollowDirection(this.overlayRef, this.dir, this.injector);
 
-    if (this.isBrowser) {
-      // Read before the attach, which makes the page behind a modal inert.
-      const active = document.activeElement;
-      this.previouslyFocused = active instanceof HTMLElement ? active : null;
-    }
-
     const portal = new TemplatePortal(this.panelTpl(), this.vcr);
     this.overlayRef.attach(portal);
     this.overlayRef.detachments().subscribe(this.order.add(this.overlayRef.hostElement, this.toasts()));
 
     if (this.isBrowser) {
       const host = this.overlayRef.overlayElement;
+      // A drawer that was open already does not slide in a second time.
+      if (moving) host.querySelector<HTMLElement>('.wr-drawer__panel')?.style.setProperty('animation', 'none');
       host.setAttribute('role', 'dialog');
       if (modal) host.setAttribute('aria-modal', 'true');
       // Non-modal: a trap with no anchors and no inert strategy, which only
       // moves focus in — `cdkFocusInitial` honoured the same way — and then
       // lets Tab carry on out into the page.
       this.focusTrap = modal ? this.focusTrapFactory.create(host) : this.plainFocusTrapFactory.create(host, true);
-      wrFocusOverlay(host, this.focusTrap, this.autoFocus(), this.injector);
     }
 
     if (this.closeOnBackdropClick()) {
@@ -421,16 +533,29 @@ export class WrDrawer {
     }
   }
 
-  private closeOverlay(): void {
-    if (!this.overlayRef) return;
+  /** Take the drawer out of wherever it is drawn. Focus is the caller's. */
+  private tearDown(): void {
     this.focusTrap?.destroy();
     this.focusTrap = null;
+    this.overlayRef?.dispose();
+    this.overlayRef = null;
+    if (!this.dockView) return;
+
+    this.stopDockKeys?.();
+    this.stopDockKeys = null;
+    if (!this.dockView.destroyed) this.dockView.destroy();
+    this.dockView = null;
+    for (const name of ['role', 'aria-labelledby', 'aria-label', 'tabindex']) this.host.removeAttribute(name);
+    this.host.style.removeProperty('width');
+  }
+
+  private close(): void {
+    if (!this.surface()) return;
     const restore = this.previouslyFocused;
     this.previouslyFocused = null;
-    // Read before disposal, which takes the focused element out of the page.
-    const returnFocus = this.modal || drawerHasFocus(this.overlayRef) || focusIsLost();
-    this.overlayRef.dispose();
-    this.overlayRef = null;
+    // Read before the teardown, which takes the focused element out of the page.
+    const returnFocus = (this.overlayRef !== null && this.modal) || this.surfaceHasFocus() || focusIsLost();
+    this.tearDown();
     if (returnFocus && restore && typeof restore.focus === 'function') {
       wrRestoreFocus(restore, this.focusMonitor);
     }

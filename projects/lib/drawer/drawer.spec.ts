@@ -677,23 +677,22 @@ describe('WrDrawer follows its size and side while it is open', () => {
     expect(pane().style.height).toBe('');
   });
 
-  it('still reads hasBackdrop on the next open only', async () => {
+  it('drops and restores the backdrop while it is open', async () => {
     await openAt('right');
     expect(backdrop()).not.toBeNull();
 
     host.hasBackdrop.set(false);
     await fixture.whenStable();
 
-    expect(backdrop()).not.toBeNull();
-    expect(pane().getAttribute('aria-modal')).toBe('true');
-
-    host.open.set(false);
-    await fixture.whenStable();
-    host.open.set(true);
-    await fixture.whenStable();
-
+    expect(host.open()).toBe(true);
     expect(backdrop()).toBeNull();
     expect(pane().hasAttribute('aria-modal')).toBe(false);
+
+    host.hasBackdrop.set(true);
+    await fixture.whenStable();
+
+    expect(backdrop()).not.toBeNull();
+    expect(pane().getAttribute('aria-modal')).toBe('true');
   });
 });
 

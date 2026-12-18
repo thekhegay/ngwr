@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Drawer"
-  updated="17.5.0"
+  updated="17.6.0"
   description="A side panel that slides in from any edge of the screen."
   [keywords]="['drawer', 'wr-drawer', 'panel', 'overlay', 'sheet']"
   [labels]="['Component', 'Service', 'Directives', 'CDK Overlay']"
@@ -48,6 +48,83 @@
         </p>
       </div>
     </wr-drawer>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Docked beside the content"
+    description="`dockAt` takes a media query. While it matches, an open drawer is a column in the page, where `<wr-drawer>` stands in your markup. The rest of the time it slides over."
+  >
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.docked },
+        { label: 'TS', language: 'angular-ts', code: snippets.dockedTs },
+        { label: 'SCSS', language: 'scss', code: snippets.dockedScss },
+      ]"
+    >
+      <div class="ngwr-demo-split">
+        <wr-list class="ngwr-demo-split__main" bordered>
+          @for (order of orders; track order.id) {
+            <wr-list-item interactive (click)="orderId.set(order.id)">{{ order.client }}</wr-list-item>
+          }
+        </wr-list>
+
+        <wr-drawer
+          [open]="order() !== null"
+          (openChange)="orderId.set(null)"
+          dockAt="(min-width: 80rem)"
+          [hasBackdrop]="phone()"
+          [width]="phone() ? '100vw' : '18rem'"
+        >
+          <h2 wrDrawerTitle>Order {{ order()?.id }}</h2>
+          <div wrDrawerContent>
+            <p style="margin: 0">{{ order()?.client }}, {{ order()?.total }}</p>
+            <p style="margin: 0; color: var(--wr-color-on-surface-muted); font-size: 0.875rem">
+              {{ order()?.status }}
+            </p>
+          </div>
+        </wr-drawer>
+      </div>
+    </ngwr-doc-snippet>
+
+    <p>
+      Pick a row, then resize the window. The demo draws one drawer three ways, and an open one moves between them
+      without closing:
+    </p>
+    <div class="ngwr-table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Window</th>
+            <th scope="col">The drawer</th>
+            <th scope="col">Set by</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Wide</th>
+            <td>A column beside the list, which narrows and keeps working</td>
+            <td><code>dockAt</code></td>
+          </tr>
+          <tr>
+            <th scope="row">Tablet</th>
+            <td>Slides over the page with no backdrop</td>
+            <td><code>[hasBackdrop]="false"</code></td>
+          </tr>
+          <tr>
+            <th scope="row">Phone</th>
+            <td>Full width and modal</td>
+            <td><code>width="100vw"</code>, <code>[hasBackdrop]="true"</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Docked, the drawer has no overlay, backdrop, focus trap or scroll lock. The element is a
+      <code>complementary</code> landmark named by its title, and the panel sticks to the top of the viewport:
+      <code>--wr-drawer-dock-top</code> leaves room for a sticky header. Escape closes it while focus is inside. Focus
+      moves in on open and back to the row on close. Only <code>left</code> and <code>right</code> dock, and nothing
+      docks on the server. <code>hasBackdrop</code> and <code>width</code> apply at once to an open drawer.
+    </p>
   </ngwr-doc-section>
 
   <ngwr-doc-section
