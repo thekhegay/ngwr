@@ -93,6 +93,8 @@
     input {
       flex: 1 1 auto;
       min-width: 0;
+      // A placeholder longer than the field ends in an ellipsis.
+      text-overflow: ellipsis;
       appearance: none;
       background: transparent;
       border: 0;
