@@ -14,8 +14,8 @@
     <ngwr-doc-install packages="lucide" />
     <ngwr-doc-code [code]="snippets.register" language="angular-ts" />
     <p>
-      Register in the application config. A component-level registration is not seen by content a service opens (dialog,
-      toast, drawer, window).
+      Register in the application config. A registration on the component that opens a dialog, toast, drawer or window
+      is not seen by the content it opens: register those icons at the root, or on the opened component.
     </p>
   </ngwr-doc-section>
 
