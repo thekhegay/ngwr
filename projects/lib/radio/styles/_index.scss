@@ -91,6 +91,27 @@
     }
   }
 
+  // The `touch-target` halo by hand, on `::before`: `::after` is the dot. 2rem
+  // for the reason the checkbox gives.
+  @media (pointer: coarse) {
+    &__dot {
+      position: relative;
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        // rtl-ok: centred with the physical `translate(-50%, -50%)` below.
+        left: 50%;
+        width: 100%;
+        height: 100%;
+        min-width: 2rem;
+        min-height: 2rem;
+        transform: translate(-50%, -50%);
+      }
+    }
+  }
+
   &__label:hover &__dot {
     --wr-radio-border: var(--wr-color-primary);
   }

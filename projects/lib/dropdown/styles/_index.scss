@@ -168,7 +168,7 @@ $arrow-gap: 0.5rem;
   appearance: none;
   background: transparent;
   border: 0;
-  padding: var(--wr-dropdown-item-padding-y) var(--wr-dropdown-item-padding-x);
+  padding: calc(var(--wr-dropdown-item-padding-y) * var(--wr-density-y, 1)) var(--wr-dropdown-item-padding-x);
   border-radius: var(--wr-dropdown-item-radius);
   color: var(--wr-dropdown-item-color);
   font: inherit;

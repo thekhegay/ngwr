@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Density"
-  updated="17.7.0"
+  updated="17.8.0"
   description="Make every control tighter or roomier with one setting."
   [keywords]="['density', 'compact', 'comfortable', 'touch', 'spacing', 'data-wr-density']"
   [labels]="['Tokens']"
@@ -15,7 +15,7 @@
 
   <ngwr-doc-section
     title="Touch on a phone"
-    description="`defaultDensity: 'auto'` is `touch` under `(pointer: coarse)` and `md` otherwise. It is read once at boot, a server renders `md`, and a stored choice still wins. In `touch` the text of a field is at least 16px, so iPhone Safari does not zoom the page on focus; the field keeps its height."
+    description="`defaultDensity: 'auto'` is `touch` under `(pointer: coarse)` and `md` otherwise. It is read once at boot, a server renders `md`, and a stored choice still wins. In `touch` the text of a field is at least 16px, so iPhone Safari does not zoom the page on focus; the field keeps its height. The calendar gets 44px day cells and month arrows, and the number field's steppers stand side by side."
   >
     <ngwr-doc-code [code]="snippets.auto" language="angular-ts" />
   </ngwr-doc-section>

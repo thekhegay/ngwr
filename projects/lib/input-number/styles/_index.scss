@@ -201,4 +201,26 @@
   &--disabled {
     opacity: var(--wr-disabled-opacity);
   }
+
+  // Touch density: the halves stand side by side, so each is as tall as the
+  // field instead of half of it. The field keeps its height.
+  :where([data-wr-density='touch']) & &__steppers.wr-input-group__affix {
+    flex-direction: row;
+  }
+
+  :where([data-wr-density='touch']) & &__step {
+    min-width: 2.25rem;
+  }
+
+  // In a row the pill's end cap is the second half alone.
+  :where([data-wr-density='touch']) &--rounded &__step,
+  :where([data-wr-density='touch']) &:where([rounded]:not([rounded='false'])) &__step {
+    &:first-child {
+      border-start-end-radius: 0;
+    }
+
+    &:last-child {
+      border-start-end-radius: var(--wr-input-number-step-cap-radius);
+    }
+  }
 }
