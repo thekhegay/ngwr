@@ -163,7 +163,8 @@ function specFacts(entryPoints: readonly string[]): SpecFacts {
     // `it(` call; string bodies and regex literals too, so a `/['"]/` cannot open
     // a string that swallows the real calls after it.
     const src = stripTs(readFileSync(full, 'utf8'));
-    if (PARAMETERISED.test(src)) {
+    const parameterised = PARAMETERISED.test(src);
+    if (parameterised) {
       approximations.push(`${rel} uses a parameterised test form (it.each / it.for) — one call site, several cases.`);
     }
 
@@ -202,7 +203,8 @@ function specFacts(entryPoints: readonly string[]): SpecFacts {
       }
     }
 
-    if (inFile === 0 && !delegated) {
+    // A spec made only of `it.each` rows has no plain call site and is not empty.
+    if (inFile === 0 && !delegated && !parameterised) {
       throw new Error(`${rel} declares no test cases — either the file is empty or \`stripTs\` swallowed it.`);
     }
     cases += inFile;
