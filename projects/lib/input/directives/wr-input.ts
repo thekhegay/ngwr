@@ -14,7 +14,7 @@ import { wrCheckStyles } from 'ngwr/utils';
 import type { WrInputSize } from '../types';
 
 /**
- * Applies NGWR input styling to a native `<input>` element.
+ * Applies ngwr input styling to a native `<input>` element.
  *
  * Because this is an attribute directive on the real `<input>` (not a wrapper
  * component), any other directive that targets `input` — `[(ngModel)]`,

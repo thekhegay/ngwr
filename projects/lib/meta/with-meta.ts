@@ -28,9 +28,9 @@ import type { WrMetaConfig } from './types';
  *   providers: [
  *     provideWr(
  *       withMeta({
- *         titleTemplate: '{{ title }} · NGWR',
+ *         titleTemplate: '{{ title }} · ngwr',
  *         description: 'Angular UI components library',
- *         og: { siteName: 'NGWR', type: 'website' },
+ *         og: { siteName: 'ngwr', type: 'website' },
  *         twitter: { card: 'summary_large_image', creator: '@thekhegay' },
  *       }),
  *     ),

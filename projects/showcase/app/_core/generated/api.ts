@@ -388,7 +388,7 @@ export const API = {
     { name: "disabled", description: "Disable the checkbox. Bound automatically from the field's disabled state when used with `[formField]`.", type: "boolean", default: "false" },
     { name: "readonly", description: "Refuse edits while staying focusable and submittable. Bound automatically from the field's readonly state when used with `[formField]`. A native `<input type=\"checkbox\">` ignores the `readonly` attribute, so this cancels the click's activation behaviour instead — which covers Space too, since a checkbox turns Space into a click — and mirrors the state as `aria-readonly`, which role `checkbox` supports.", type: "boolean", default: "false" },
     { name: "size", description: "Control size — shares the `--wr-control-*` contract.", type: "WrCheckboxSize", default: "'md'" },
-    { name: "icon", description: "Optional icon name rendered inside the box when checked, in place of the default checkmark. Use any registered NGWR icon.", type: "WrIconName | null", default: "null" },
+    { name: "icon", description: "Optional icon name rendered inside the box when checked, in place of the default checkmark. Use any registered ngwr icon.", type: "WrIconName | null", default: "null" },
     { name: "indeterminate", description: "Show the indeterminate (\"mixed\") state — a dash instead of a check. Visual only and controlled: set it yourself for a parent \"select all\" whose children are partly checked, and clear it on the next toggle. Takes visual precedence over `checked`; the native input reports `aria-checked=\"mixed\"`. A click the host does not answer still toggles `checked` underneath, and the dash and the mixed state both stay until the binding turns `false`.", type: "boolean", default: "false" },
   ],
   // <wr-checkbox-group>
@@ -1379,7 +1379,7 @@ export const API = {
   WrRadio: [
     { name: "id", description: "Stable id used to associate the native input with its label. Lands on the inner `<input>`; the host never keeps it.", type: "string", default: "wrRandomId('wr-radio')" },
     { name: "value", description: "Value selected when this radio is checked.", type: "unknown", required: true },
-    { name: "icon", description: "Optional icon name rendered inside the dot when checked, in place of the default solid circle. Use any registered NGWR icon.", type: "WrIconName | null", default: "null" },
+    { name: "icon", description: "Optional icon name rendered inside the dot when checked, in place of the default solid circle. Use any registered ngwr icon.", type: "WrIconName | null", default: "null" },
     { name: "size", description: "Control size — shares the `--wr-control-*` contract. Set per option; the group has no `size`.", type: "WrRadioSize", default: "'md'" },
     { name: "disabled", description: "Disable just this option. The group can also be disabled as a whole via `<wr-radio-group disabled>`; either source disables this radio.", type: "boolean", default: "false" },
   ],

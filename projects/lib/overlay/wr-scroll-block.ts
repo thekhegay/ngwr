@@ -13,7 +13,7 @@ import { DOCUMENT, DestroyRef, PLATFORM_ID, Service, inject } from '@angular/cor
 const KEEP = '.cdk-overlay-container, [aria-live], [role="status"], [role="alert"], [role="log"]';
 
 /**
- * Page lock shared by every modal NGWR overlay: the scroll, and the content
+ * Page lock shared by every modal ngwr overlay: the scroll, and the content
  * behind the modal, which is `inert` while any holder is enabled. That is what
  * `aria-modal="true"` promises, and a screen reader in browse mode does not
  * take the attribute's word for it.

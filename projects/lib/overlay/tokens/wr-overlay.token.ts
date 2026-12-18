@@ -11,11 +11,11 @@ import { EnvironmentInjector, InjectionToken, Injector, inject } from '@angular/
 import { WR_OVERLAY_CONTAINER } from './wr-overlay-container.token';
 
 /**
- * Injection token for the CDK `Overlay` service NGWR components should
+ * Injection token for the CDK `Overlay` service ngwr components should
  * use to open panels.
  *
  * Isolated by default: a fresh `Overlay` bound to `WR_OVERLAY_CONTAINER`
- * rather than CDK's root one, so NGWR overlays never share a DOM root — and
+ * rather than CDK's root one, so ngwr overlays never share a DOM root — and
  * with it z-index, styles and lifecycle — with Angular Material, NG-ZORRO or
  * any other CDK consumer. CDK's root `Overlay` and `OverlayContainer` are
  * left untouched, so those libraries keep theirs.

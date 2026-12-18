@@ -55,9 +55,9 @@ const DEFAULT_BACKDROP_CLASS = 'wr-dialog-backdrop';
 const SHEET_CLASS = 'wr-dialog-panel--sheet';
 
 /**
- * Opens dialog components in an isolated NGWR overlay.
+ * Opens dialog components in an isolated ngwr overlay.
  *
- * Uses `WR_OVERLAY`, so dialogs render into NGWR's own overlay container
+ * Uses `WR_OVERLAY`, so dialogs render into ngwr's own overlay container
  * and never collide with other CDK consumers (Material, NG-ZORRO, etc.).
  *
  * @example
