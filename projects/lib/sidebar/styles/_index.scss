@@ -293,6 +293,10 @@
       inset-inline-start: calc(-1 * (var(--wr-sidebar-guide-gap) + var(--wr-sidebar-guide-width)));
       inline-size: var(--wr-sidebar-guide-width);
       background: var(--wr-sidebar-row-active-indicator);
+
+      @media (forced-colors: active) {
+        background: Highlight;
+      }
     }
   }
 

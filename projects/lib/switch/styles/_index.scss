@@ -62,6 +62,13 @@
     background: var(--wr-switch-bg);
     border-radius: var(--wr-switch-track-radius);
     transition: background var(--wr-transition-base);
+
+    // Forced colors replaces both fills and drops the shadow, so the track needs an
+    // edge of its own. An outline, not a border, keeps the thumb offsets exact.
+    @media (forced-colors: active) {
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
+    }
   }
 
   &__thumb {
@@ -74,6 +81,10 @@
     background: var(--wr-switch-thumb);
     border-radius: 50%;
     box-shadow: var(--wr-switch-thumb-shadow);
+
+    @media (forced-colors: active) {
+      background: CanvasText;
+    }
     // Follows the property above — a `transition: left` would no longer name the
     // property that moves, and the thumb would snap instead of glide.
     transition: inset-inline-start var(--wr-transition-base);
@@ -111,6 +122,16 @@
 
   &--checked {
     --wr-switch-bg: var(--wr-switch-bg-checked);
+
+    @media (forced-colors: active) {
+      .wr-switch__track {
+        background: Highlight;
+      }
+
+      .wr-switch__thumb {
+        background: HighlightText;
+      }
+    }
 
     .wr-switch__thumb {
       inset-inline-start: calc(

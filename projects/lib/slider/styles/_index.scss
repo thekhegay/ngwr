@@ -60,6 +60,11 @@
     background: var(--wr-slider-track);
     cursor: pointer;
     touch-action: none;
+
+    @media (forced-colors: active) {
+      box-sizing: border-box;
+      border: 1px solid CanvasText;
+    }
   }
 
   &__fill {
@@ -69,6 +74,10 @@
     background: var(--wr-slider-fill);
     border-radius: var(--wr-slider-track-radius);
     pointer-events: none;
+
+    @media (forced-colors: active) {
+      background: Highlight;
+    }
   }
 
   // A ring centred on its value the way the thumb is, mirrored the same way.

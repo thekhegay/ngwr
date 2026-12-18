@@ -84,6 +84,10 @@
       background: var(--wr-radio-dot);
       transform: scale(0);
       transition: transform var(--wr-transition-base);
+
+      @media (forced-colors: active) {
+        background: Highlight;
+      }
     }
   }
 

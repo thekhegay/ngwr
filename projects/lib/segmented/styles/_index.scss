@@ -104,6 +104,10 @@
     @include theme.smooth-br(var(--wr-segmented-thumb-radius));
     box-shadow: var(--wr-segmented-thumb-shadow);
     pointer-events: none;
+
+    @media (forced-colors: active) {
+      background: Highlight;
+    }
     // Animate slides, but only after first paint — see `&--mounted` below.
   }
 
@@ -170,6 +174,10 @@
 
     &--selected {
       color: var(--wr-segmented-selected-color);
+
+      @media (forced-colors: active) {
+        color: HighlightText;
+      }
     }
 
     &:disabled {

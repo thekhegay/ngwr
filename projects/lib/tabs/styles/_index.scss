@@ -128,6 +128,16 @@
       border-bottom-color: var(--wr-tabs-indicator);
     }
 
+    // A transparent border is still drawn in forced colors, so the resting
+    // underline takes the canvas and only the active tab keeps a visible one.
+    @media (forced-colors: active) {
+      border-bottom-color: Canvas;
+
+      &.wr-tabs__tab--active {
+        border-bottom-color: Highlight;
+      }
+    }
+
     &--disabled,
     &:disabled {
       opacity: var(--wr-disabled-opacity);
