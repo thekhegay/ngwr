@@ -5,7 +5,7 @@
  * found in the LICENSE file at https://github.com/thekhegay/ngwr/blob/main/LICENSE
  */
 
-import { Directive, ViewContainerRef, effect, inject, input, untracked } from '@angular/core';
+import { Directive, ViewContainerRef, computed, effect, inject, input, untracked } from '@angular/core';
 
 import { WrSlots } from './slots';
 
@@ -29,8 +29,12 @@ export class WrSlotOutlet {
     const slots = inject(WrSlots);
     const container = inject(ViewContainerRef);
 
+    // Every slot shares one signal: without this, a change to another slot
+    // would rebuild this view and drop its focus and typed text.
+    const shown = computed(() => slots.template(this.name()));
+
     effect(() => {
-      const template = slots.template(this.name());
+      const template = shown();
       untracked(() => {
         container.clear();
         if (template) container.createEmbeddedView(template);

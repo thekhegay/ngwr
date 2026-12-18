@@ -27,9 +27,16 @@ class ScreenB {
   readonly name = signal('actions');
 }
 
+@Component({
+  selector: 'wr-spec-screen-c',
+  imports: [WrSlot],
+  template: `<ng-container *wrSlot="'side'"><span>C</span></ng-container>`,
+})
+class ScreenC {}
+
 /** A shell with the outlet in its header, and the screens under it as a router would hold them. */
 @Component({
-  imports: [WrSlotOutlet, ScreenA, ScreenB],
+  imports: [WrSlotOutlet, ScreenA, ScreenB, ScreenC],
   template: `
     <header><ng-container wrSlotOutlet="actions" /></header>
     <aside><ng-container wrSlotOutlet="side" /></aside>
@@ -40,12 +47,16 @@ class ScreenB {
       @if (b()) {
         <wr-spec-screen-b />
       }
+      @if (c()) {
+        <wr-spec-screen-c />
+      }
     </main>
   `,
 })
 class Shell {
   readonly a = signal(true);
   readonly b = signal(false);
+  readonly c = signal(false);
   readonly slots = inject(WrSlots);
 }
 
@@ -86,6 +97,18 @@ describe('WrSlot and WrSlotOutlet', () => {
     fixture.componentInstance.a.set(false);
     await fixture.whenStable();
     expect(text(fixture, 'header')).toBe('B');
+  });
+
+  it('keeps the view of a slot while another slot changes', async () => {
+    const fixture = await render();
+    const host = fixture.nativeElement as HTMLElement;
+    const button = host.querySelector('header button');
+
+    fixture.componentInstance.c.set(true);
+    await fixture.whenStable();
+
+    expect(text(fixture, 'aside')).toBe('C');
+    expect(host.querySelector('header button')).toBe(button);
   });
 
   it('clears the outlet when the screen on show is destroyed', async () => {
