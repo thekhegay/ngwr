@@ -32,6 +32,11 @@
   color: var(--wr-color-on-surface-muted);
 }
 
+// A line of text over a field in a demo dialog's content.
+.ngwr-demo-dialog-text {
+  margin: 0 0 var(--wr-space-md);
+}
+
 // Output lines of a pipe or function, one under the other, as the HTML tab
 // beside them writes them.
 .ngwr-demo-lines {
