@@ -449,7 +449,11 @@ one component folder. Reach for them instead of hand-rolling:
   use hand-rolled spacer-row windowing and switch to `aria-activedescendant`
   while virtual. `ngwr/virtual-scroll` is a _separate_ public component wrapping
   `cdk-virtual-scroll-viewport`; the three above deliberately don't use it (the
-  CDK viewport can't host `<tr>` / role-owned list children). Cascader is
+  CDK viewport can't host `<tr>` / role-owned list children). It alone reports
+  where the user is (17.6): `(rangeChange)` with the CDK's rendered range and
+  the item count, and `(nearEnd)`, once per `items().length`, read in an
+  `afterRenderEffect` so a new `items` and the range computed for it arrive
+  together. Cascader is
   deferred: its roving tab stop moves REAL focus between options rather than
   through `aria-activedescendant`, so a windowed column would unrender the
   focused element. Mention is excluded (capped at `maxResults` ≈ 8).

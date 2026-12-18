@@ -574,7 +574,8 @@ https://ngwr.dev/reference/utils/wr-typeahead
   vibration feedback.
 - **Large datasets** — `virtualScroll` is an opt-in input on `wr-table`,
   `wr-tree` and `wr-select` (search mode), alongside the standalone
-  `wr-virtual-scroll` wrapper.
+  `wr-virtual-scroll` wrapper, whose `(nearEnd)` output asks for the next
+  page of a feed and `(rangeChange)` reports the rendered range.
 - **Testing** — CDK component harnesses ship beside the components they drive, at
   `ngwr/<entry>/testing` (`ngwr/select/testing`, `ngwr/charts/bar-chart/testing`).
   Every control, every overlay and every chart has one: the form controls
