@@ -61,9 +61,9 @@
     cursor: pointer;
     touch-action: none;
 
+    // An outline takes no room from the fill, which a 2px track has none of.
     @media (forced-colors: active) {
-      box-sizing: border-box;
-      border: 1px solid CanvasText;
+      outline: 1px solid CanvasText;
     }
   }
 

@@ -246,10 +246,12 @@
       color: var(--wr-calendar-accent-ink);
       font-weight: var(--wr-calendar-day-font-weight);
 
-      // The ring is a shadow, which forced colors drops.
+      // The ring is a shadow, which forced colors drops. The focus ring wins while focused.
       @media (forced-colors: active) {
-        outline: 1px solid CanvasText;
-        outline-offset: -1px;
+        &:not(:focus-visible) {
+          outline: 1px solid CanvasText;
+          outline-offset: -1px;
+        }
       }
     }
 

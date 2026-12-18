@@ -29,9 +29,9 @@ function alphaOf(raw: string | undefined): number {
   return Number.isFinite(value) ? wrClamp(value, 0, 1) : 1;
 }
 
-/** The patterns accept `.` and `1.2.3`, which are not numbers. */
-function allNumbers(...raws: string[]): boolean {
-  return raws.every(raw => Number.isFinite(Number(raw)));
+/** The patterns accept `.` and `1.2.3`, which are not numbers. An absent alpha passes. */
+function allNumbers(...raws: (string | undefined)[]): boolean {
+  return raws.every(raw => raw === undefined || Number.isFinite(Number(raw.replace(/%$/, ''))));
 }
 
 function channel(raw: string): number {
@@ -58,13 +58,13 @@ export function parseColor(input: string): WrRgb | null {
 
   const rgb = RGB_RE.exec(value);
   if (rgb) {
-    if (!allNumbers(rgb[1], rgb[2], rgb[3])) return null;
+    if (!allNumbers(rgb[1], rgb[2], rgb[3], rgb[4])) return null;
     return { r: channel(rgb[1]), g: channel(rgb[2]), b: channel(rgb[3]), a: alphaOf(rgb[4]) };
   }
 
   const hsl = HSL_RE.exec(value);
   if (hsl) {
-    if (!allNumbers(hsl[1], hsl[2], hsl[3])) return null;
+    if (!allNumbers(hsl[1], hsl[2], hsl[3], hsl[4])) return null;
     return wrHslToRgb({
       // Normalised here rather than trusted downstream: `wrHslToRgb` happens to
       // absorb one negative turn inside `hueToChannel`, which is an internal
