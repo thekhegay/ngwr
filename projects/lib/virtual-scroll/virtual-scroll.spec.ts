@@ -8,6 +8,7 @@ import { Subject } from 'rxjs';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import type { WrVirtualScrollRange } from './types';
 import { WrVirtualScroll } from './virtual-scroll';
 
 @Component({
@@ -34,6 +35,28 @@ class Host {
   readonly orientation = signal<'vertical' | 'horizontal'>('vertical');
   readonly minBuffer = signal<number | undefined>(undefined);
   readonly maxBuffer = signal<number | undefined>(undefined);
+}
+
+@Component({
+  imports: [WrVirtualScroll],
+  template: `
+    <wr-virtual-scroll
+      [items]="items()"
+      [nearEndThreshold]="threshold()"
+      (rangeChange)="ranges.push($event)"
+      (nearEnd)="nearEnds.push($event)"
+    >
+      <ng-template let-item
+        ><div class="row">{{ item }}</div></ng-template
+      >
+    </wr-virtual-scroll>
+  `,
+})
+class RangeHost {
+  readonly items = signal<readonly number[]>(Array.from({ length: 1000 }, (_, i) => i));
+  readonly threshold = signal(5);
+  readonly ranges: WrVirtualScrollRange[] = [];
+  readonly nearEnds: WrVirtualScrollRange[] = [];
 }
 
 /**
@@ -286,6 +309,110 @@ describe('WrVirtualScroll', () => {
       await settle();
 
       expect(rows().length).toBeGreaterThan(before);
+    });
+  });
+
+  /**
+   * Where the window sits is the CDK's and measured, so the range is set on the
+   * CDK viewport by hand, as a scroll would. What is ours is what the outputs
+   * say about it.
+   */
+  describe('range outputs', () => {
+    let ranged: ReturnType<typeof TestBed.createComponent<RangeHost>>;
+    let host: RangeHost;
+
+    const settle = async (): Promise<void> => {
+      for (let i = 0; i < 3; i++) {
+        await new Promise(resolve => setTimeout(resolve, 20));
+        ranged.detectChanges();
+        await ranged.whenStable();
+      }
+    };
+    const mountRanged = async (set: (host: RangeHost) => void = () => undefined): Promise<void> => {
+      ranged = TestBed.createComponent(RangeHost);
+      host = ranged.componentInstance;
+      set(host);
+      ranged.detectChanges();
+      await settle();
+    };
+    const render = async (start: number, end: number): Promise<void> => {
+      ranged.debugElement
+        .query(By.directive(CdkVirtualScrollViewport))
+        .injector.get(CdkVirtualScrollViewport)
+        .setRenderedRange({ start, end });
+      await settle();
+    };
+
+    afterEach(() => ranged.destroy());
+
+    it('reports the rendered range with the item count', async () => {
+      await mountRanged();
+      const first = host.ranges.at(-1)!;
+      expect([first.start, first.total]).toEqual([0, 1000]);
+      expect(first.end).toBe((ranged.nativeElement as HTMLElement).querySelectorAll('.row').length);
+
+      await render(40, 70);
+      expect(host.ranges.at(-1)).toEqual({ start: 40, end: 70, total: 1000 });
+    });
+
+    it('reports once per change, and a new count as a change', async () => {
+      await mountRanged();
+      await render(40, 70);
+      const before = host.ranges.length;
+
+      await render(40, 70);
+      expect(host.ranges).toHaveLength(before);
+
+      host.items.set(Array.from({ length: 2000 }, (_, i) => i));
+      await settle();
+      expect(host.ranges.length).toBeGreaterThan(before);
+      expect(host.ranges.at(-1)!.total).toBe(2000);
+    });
+
+    it('fires nearEnd once when the range comes within the threshold of the end', async () => {
+      await mountRanged();
+      await render(970, 994);
+      expect(host.nearEnds).toEqual([]);
+
+      await render(971, 995);
+      expect(host.nearEnds).toEqual([{ start: 971, end: 995, total: 1000 }]);
+
+      await render(976, 1000);
+      await render(900, 930);
+      await render(976, 1000);
+      expect(host.nearEnds).toHaveLength(1);
+    });
+
+    it('fires nearEnd again only after the count changed', async () => {
+      await mountRanged();
+      await render(976, 1000);
+      expect(host.nearEnds).toHaveLength(1);
+
+      host.items.update(items => [...items, ...Array.from({ length: 100 }, (_, i) => 1000 + i)]);
+      await settle();
+      await render(976, 1000);
+      expect(host.nearEnds).toHaveLength(1);
+
+      await render(1076, 1100);
+      expect(host.nearEnds.map(range => range.total)).toEqual([1000, 1100]);
+    });
+
+    it('reads the threshold from its input', async () => {
+      await mountRanged(h => h.threshold.set(50));
+      await render(900, 949);
+      expect(host.nearEnds).toEqual([]);
+
+      await render(900, 950);
+      expect(host.nearEnds).toHaveLength(1);
+    });
+
+    it('fires nearEnd at once for a list the window already holds, never for an empty one', async () => {
+      await mountRanged(h => h.items.set([1, 2, 3]));
+      expect(host.nearEnds).toEqual([{ start: 0, end: 3, total: 3 }]);
+      ranged.destroy();
+
+      await mountRanged(h => h.items.set([]));
+      expect(host.nearEnds).toEqual([]);
     });
   });
 });

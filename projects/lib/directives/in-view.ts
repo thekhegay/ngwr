@@ -6,7 +6,19 @@
  */
 
 import { coerceBooleanProperty, coerceNumberProperty } from '@angular/cdk/coercion';
-import { DestroyRef, Directive, ElementRef, Service, afterNextRender, inject, input, output } from '@angular/core';
+import {
+  DestroyRef,
+  Directive,
+  ElementRef,
+  Injector,
+  Service,
+  afterNextRender,
+  effect,
+  inject,
+  input,
+  output,
+  untracked,
+} from '@angular/core';
 
 type ViewCallback = (inView: boolean) => void;
 
@@ -75,14 +87,16 @@ export class WrInViewObserver {
  *
  * `(wrInView)` carries `true` on entering and `false` on leaving, and only on a
  * change: an element that starts out of view emits nothing until it shows up.
- * `wrInViewOnce` stops after the first entry. Every instance with the same
- * `wrInViewThreshold` shares one `IntersectionObserver`. Nothing is observed on
- * the server.
+ * `wrInViewOnce` stops after the first entry. `wrInViewKey` asks again when its
+ * value changes, for a load-more sentinel that stays on screen after a short
+ * page. Every instance with the same `wrInViewThreshold` shares one
+ * `IntersectionObserver`. Nothing is observed on the server.
  *
  * @example
  * ```html
  * <section (wrInView)="seen.set($event)" [wrInViewThreshold]="0.5"> … </section>
  * <img wrInViewOnce (wrInView)="load()" />
+ * <wr-skeleton (wrInView)="$event && loadMore()" [wrInViewKey]="rows().length" />
  * ```
  */
 @Directive({ selector: '[wrInView]' })
@@ -102,28 +116,70 @@ export class WrInView {
   /** Stop watching after the first entry. Bare `wrInViewOnce` is on. */
   readonly wrInViewOnce = input(false, { transform: coerceBooleanProperty });
 
+  /**
+   * Ask again when this value changes. If the host is in view at that moment,
+   * it is measured again after the next render: `(wrInView)` fires `true` once
+   * more if it still shows, `false` if the new content pushed it out. A change
+   * while the host is out of view does nothing. Bind what grows with each page,
+   * such as `rows().length`, on a load-more sentinel.
+   *
+   * @default undefined
+   */
+  readonly wrInViewKey = input<unknown>(undefined);
+
   private readonly el = inject<ElementRef<Element>>(ElementRef);
   private readonly pool = inject(WrInViewObserver);
 
   constructor() {
     const destroyRef = inject(DestroyRef);
+    const injector = inject(Injector);
 
-    afterNextRender(() => {
-      if (typeof IntersectionObserver === 'undefined') return;
-
-      let stop: (() => void) | null = null;
-      const unwatch = (): void => {
-        stop?.();
-        stop = null;
-      };
-      let last = false;
-      stop = this.pool.observe(this.el.nativeElement, this.wrInViewThreshold(), inView => {
-        if (inView === last) return;
+    let stop: (() => void) | null = null;
+    let last = false;
+    let again = false;
+    let threshold = 0;
+    const unwatch = (): void => {
+      stop?.();
+      stop = null;
+    };
+    const watch = (): void => {
+      stop = this.pool.observe(this.el.nativeElement, threshold, inView => {
+        const repeat = again && inView;
+        again = false;
+        if (inView === last && !repeat) return;
         last = inView;
         this.wrInView.emit(inView);
         if (inView && this.wrInViewOnce()) unwatch();
       });
+    };
+
+    afterNextRender(() => {
+      if (typeof IntersectionObserver === 'undefined') return;
+      threshold = this.wrInViewThreshold();
+      watch();
       destroyRef.onDestroy(unwatch);
+    });
+
+    let first = true;
+    effect(() => {
+      this.wrInViewKey();
+      if (first) {
+        first = false;
+        return;
+      }
+      untracked(() =>
+        afterNextRender(
+          () => {
+            if (!stop || !last) return;
+            // A host observed anew is reported once more, with where it is now:
+            // `last` may be stale, the observer answers a frame after the render.
+            unwatch();
+            again = true;
+            watch();
+          },
+          { injector }
+        )
+      );
     });
   }
 }

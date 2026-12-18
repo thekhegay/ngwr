@@ -349,6 +349,7 @@ export const ROUTES = {
       wrAction: { path: 'wr-action', title: 'wrAction' },
       wrDecimal: { path: 'wr-decimal', title: 'wrDecimal' },
       wrDownloadBlob: { path: 'wr-download-blob', title: 'wrDownloadBlob' },
+      wrElementSize: { path: 'wr-element-size', title: 'wrElementSize' },
       wrInitials: { path: 'wr-initials', title: 'wrInitials' },
       wrSlug: { path: 'wr-slug', title: 'wrSlug' },
       wrPoll: { path: 'wr-poll', title: 'wrPoll' },

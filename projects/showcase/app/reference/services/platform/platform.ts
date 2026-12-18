@@ -28,6 +28,7 @@ export default class PlatformServicePageComponent {
   protected readonly isBrowser = this.platformService.isBrowser;
   protected readonly pageVisible = this.platformService.pageVisible;
   protected readonly online = this.platformService.online;
+  protected readonly wide = this.platformService.media('(min-width: 48rem)');
 
   protected readonly snippets = {
     usage: `private readonly platform = inject(WrPlatform);
@@ -38,6 +39,17 @@ if (this.platform.isBrowser) {
 
 protected readonly dark = this.platform.prefersDark; // Signal<boolean>
 protected readonly reduce = this.platform.prefersReducedMotion; // Signal<boolean>`,
+    media: `const WIDE = '(min-width: 48rem)';
+
+export class Shell {
+  // Signal<boolean>: live, false on the server
+  protected readonly wide = inject(WrPlatform).media(WIDE);
+}`,
+    mediaHtml: `@if (wide()) {
+  <app-side-nav />
+} @else {
+  <app-bottom-nav />
+}`,
     pageState: `private readonly platform = inject(WrPlatform);
 readonly orders = httpResource<Order[]>(() => '/api/orders');
 
@@ -74,6 +86,13 @@ this.haptics.supported; // false on the server and in iOS Safari`,
       description: 'Signal mirroring `(prefers-reduced-motion: reduce)`.',
       type: 'Signal<boolean>',
       default: '—',
+    },
+    {
+      name: 'media(query)',
+      description:
+        'Live signal for any media query. `false` on the server. One signal and one listener per query string, shared by every caller.',
+      type: '(query: string) => Signal<boolean>',
+      default: '-',
     },
     {
       name: 'pageVisible',

@@ -313,6 +313,7 @@ describe('the surfaces that draw it', () => {
       'wrAction',
       'wrDecimal',
       'wrDownloadBlob',
+      'wrElementSize',
       'wrInitials',
       'wrSlug',
       'wrPoll',

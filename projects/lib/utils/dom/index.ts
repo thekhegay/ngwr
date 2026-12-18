@@ -1,6 +1,8 @@
 export { wrCheckStyles } from './check-styles';
 export { wrContentDispositionFileName } from './content-disposition-file-name';
 export { wrDownloadBlob } from './download-blob';
+export { wrElementSize } from './element-size';
+export type { WrElementSize } from './element-size';
 export { wrFileNameForType } from './file-name-for-type';
 export { wrGetRootFontSize } from './get-root-font-size';
 export {

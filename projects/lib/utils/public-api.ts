@@ -43,6 +43,7 @@ export {
   wrCheckStyles,
   wrContentDispositionFileName,
   wrDownloadBlob,
+  wrElementSize,
   wrFileNameForType,
   wrRestoreFocus,
   wrNoteFocusReturn,
@@ -52,7 +53,7 @@ export {
   wrWatchContent,
   wrSetAttribute,
 } from './dom';
-export type { WrWatchColorSchemeOptions, WrColorScheme, WrFocusFirstInvalidOptions } from './dom';
+export type { WrWatchColorSchemeOptions, WrColorScheme, WrElementSize, WrFocusFirstInvalidOptions } from './dom';
 
 // ID
 export { wrRandomId } from './id';

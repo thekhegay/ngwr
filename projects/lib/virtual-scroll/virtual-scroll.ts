@@ -6,19 +6,27 @@
  */
 
 import { coerceNumberProperty } from '@angular/cdk/coercion';
+import type { ListRange } from '@angular/cdk/collections';
 import { CdkVirtualScrollViewport, ScrollingModule } from '@angular/cdk/scrolling';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
+  DestroyRef,
   TemplateRef,
   type TrackByFunction,
   ViewEncapsulation,
   afterRenderEffect,
   computed,
   contentChild,
+  inject,
   input,
+  output,
+  signal,
+  untracked,
   viewChild,
 } from '@angular/core';
+
+import type { WrVirtualScrollRange } from './types';
 
 /**
  * Fixed-size virtual scroll viewport.
@@ -97,6 +105,31 @@ export class WrVirtualScroll<T = unknown> {
    */
   readonly trackBy = input<TrackByFunction<T>>((_, item) => item);
 
+  /**
+   * How many items from the end `(nearEnd)` fires at: when the rendered range
+   * ends within this many items of the last one.
+   * @default 5
+   */
+  readonly nearEndThreshold = input(5, {
+    transform: (v: unknown): number => Math.max(0, coerceNumberProperty(v, 5)),
+  });
+
+  /**
+   * Fires when the rendered range or the item count changes, with
+   * `{ start, end, total }`. The range is what the viewport holds in the DOM,
+   * buffer included, and `end` is exclusive. Nothing fires before the viewport
+   * has measured itself.
+   */
+  readonly rangeChange = output<WrVirtualScrollRange>();
+
+  /**
+   * Fires when the rendered range comes within `nearEndThreshold` items of the
+   * end, once per `items().length`: load the next page here. It fires again
+   * only after the count changes, so a page that still leaves the end in the
+   * window asks for the next one. An empty list never fires.
+   */
+  readonly nearEnd = output<WrVirtualScrollRange>();
+
   protected readonly rowTemplate = contentChild.required(TemplateRef<{ $implicit: T; index: number }>);
 
   protected readonly viewport = viewChild.required(CdkVirtualScrollViewport);
@@ -141,6 +174,38 @@ export class WrVirtualScroll<T = unknown> {
       const viewport = this.viewport();
       if (applied !== null && applied !== box) viewport.checkViewportSize();
       applied = box;
+    });
+
+    // After the render, so a new `items` and the range the CDK computed for it
+    // are read together.
+    const rendered = signal<ListRange | null>(null);
+    let subscribed = false;
+    const destroyRef = inject(DestroyRef);
+    let reported: WrVirtualScrollRange | null = null;
+    let nearEndFor: number | null = null;
+    afterRenderEffect(() => {
+      if (!subscribed) {
+        subscribed = true;
+        const subscription = this.viewport().renderedRangeStream.subscribe(next => rendered.set(next));
+        destroyRef.onDestroy(() => subscription.unsubscribe());
+      }
+      const total = this.items().length;
+      const threshold = this.nearEndThreshold();
+      const range = rendered();
+      if (!range) return;
+
+      const end = Math.min(range.end, total);
+      const next: WrVirtualScrollRange = { start: Math.min(range.start, end), end, total };
+      untracked(() => {
+        if (reported?.start !== next.start || reported.end !== next.end || reported.total !== next.total) {
+          reported = next;
+          this.rangeChange.emit(next);
+        }
+        if (total > 0 && nearEndFor !== total && end >= total - threshold) {
+          nearEndFor = total;
+          this.nearEnd.emit(next);
+        }
+      });
     });
   }
 
