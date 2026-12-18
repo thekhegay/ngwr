@@ -336,6 +336,7 @@
 
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: var(--wr-drawer-footer-gap);
     padding: var(--wr-drawer-footer-padding-y) var(--wr-drawer-footer-padding-x);
     border-top: 1px solid var(--wr-drawer-footer-border);
