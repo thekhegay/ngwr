@@ -91,11 +91,9 @@ export class App {}`,
     icons: `import { Check } from 'lucide';
 import { wrLucideIcons, provideWrIcons } from 'ngwr/icon';
 
-@Component({
+export const appConfig: ApplicationConfig = {
   providers: [provideWrIcons(wrLucideIcons({ check: Check }))],
-  template: \`<wr-btn icon="check">Save</wr-btn>\`,
-})
-export class App {}`,
+};`,
     configure: `import { provideWr } from 'ngwr';
 import { withDensity } from 'ngwr/density';
 import { withToast } from 'ngwr/toast';

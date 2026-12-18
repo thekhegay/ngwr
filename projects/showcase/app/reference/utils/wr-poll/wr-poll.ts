@@ -1,6 +1,7 @@
 import { Component, computed, resource } from '@angular/core';
 
 import { wrPoll } from 'ngwr/platform';
+import { wrResourceValue } from 'ngwr/utils';
 
 import {
   DocApiComponent,

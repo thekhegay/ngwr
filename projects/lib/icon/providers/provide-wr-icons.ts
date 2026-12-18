@@ -18,7 +18,9 @@ import { validateIcon } from '../utils';
  * Can be called multiple times — each call adds to the registry.
  * Works at both the application root and at the component level,
  * so a feature module or a single component can bring its own icons
- * without polluting the global config.
+ * without polluting the global config. A component-level registration is not
+ * seen by content a service opens (dialog, toast, drawer, window): register
+ * those icons in the application config.
  *
  * In dev mode, each icon is validated for common issues (missing
  * `viewBox`, malformed root). Validation is dropped from production
