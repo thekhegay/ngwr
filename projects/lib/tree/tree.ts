@@ -1919,7 +1919,7 @@ export class WrTree<TId = string> implements FormValueControl<unknown> {
     this.overlayRef = this.overlay.create({
       positionStrategy,
       scrollStrategy: this.scrollStrategies.reposition(),
-      ...(this.virtualized() ? { width: triggerWidth } : { minWidth: triggerWidth }),
+      ...(this.virtualScroll() ? { width: triggerWidth } : { minWidth: triggerWidth }),
       panelClass: wrToClassList('wr-tree-overlay', this.panelClass()),
     });
 

@@ -1535,13 +1535,13 @@ describe('WrTree in overlay mode follows a direction flip while open', () => {
  * widths were measured in a real browser.
  */
 describe('WrTree overlay panel width', () => {
-  const open = (virtual: boolean): { pane: HTMLElement; done: () => void } => {
+  const open = (virtual: boolean, nodes: typeof NODES = NODES): { pane: HTMLElement; done: () => void } => {
     @Component({
       imports: [WrTree],
       template: `<wr-tree openOn="overlay" [nodes]="nodes" [virtualScroll]="virtual" />`,
     })
     class WidthHost {
-      readonly nodes = NODES;
+      readonly nodes = nodes;
       readonly virtual = virtual;
     }
     const fixture = TestBed.createComponent(WidthHost);
@@ -1563,6 +1563,12 @@ describe('WrTree overlay panel width', () => {
 
   it('keeps the trigger width while the list is windowed', () => {
     const { pane, done } = open(true);
+    expect(pane.style.width).toBe('120px');
+    done();
+  });
+
+  it('keeps the trigger width for a windowed list that opens before its rows arrive', () => {
+    const { pane, done } = open(true, []);
     expect(pane.style.width).toBe('120px');
     done();
   });
