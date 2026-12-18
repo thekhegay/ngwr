@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Forms"
-  updated="16.7.0"
+  updated="17.8.0"
   description="Bind ngwr controls to any Angular form and show their errors."
   [keywords]="[
     'signal forms',
@@ -159,6 +159,25 @@
       for the render that draws the errors. See
       <a routerLink="/reference/utils/wr-focus-first-invalid">wrFocusFirstInvalid</a>.
     </p>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="A server refusal under its field"
+    description="Return the errors from the `submit()` action. Each lands on its `fieldTree`, and `<wr-form-field>` shows its `message`."
+  >
+    <ngwr-doc-code [code]="snippets.serverError" language="angular-ts" />
+
+    <ul>
+      <li><code>submit()</code> resolves <code>false</code> when the action returns an error.</li>
+      <li>
+        The error stays until the value of its field changes. Until then the form is invalid, and
+        <code>submit()</code> does not call the action again, so return only what the user fixes by editing that field.
+      </li>
+      <li>
+        In a dialog, <code>keepOpenWhile()</code> on the form's <code>submitting</code> signal holds it open while the
+        request runs.
+      </li>
+    </ul>
   </ngwr-doc-section>
 
   <ngwr-doc-section
