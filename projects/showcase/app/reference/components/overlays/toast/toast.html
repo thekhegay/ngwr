@@ -174,7 +174,11 @@
   >
     <ngwr-doc-snippet [code]="snippets.position" language="angular-ts">
       <div style="display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap">
-        <wr-segmented [options]="positionOptions" [value]="position()" (valueChange)="onPositionChange($event)" />
+        <div style="display: flex; flex-direction: column; gap: var(--wr-space-sm)">
+          @for (row of positionRows; track $index) {
+            <wr-segmented [options]="row" [value]="position()" (valueChange)="onPositionChange($event)" />
+          }
+        </div>
         <wr-btn (click)="firePosition()">Fire here</wr-btn>
       </div>
     </ngwr-doc-snippet>

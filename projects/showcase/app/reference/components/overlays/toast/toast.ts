@@ -65,6 +65,11 @@ export default class ToastPageComponent {
     { value: 'bottom-end', label: 'Bottom end' },
   ];
 
+  protected readonly positionRows: readonly (readonly WrSegmentedOption<WrToastPosition>[])[] = [
+    this.positionOptions.slice(0, 3),
+    this.positionOptions.slice(3),
+  ];
+
   protected readonly snippets = {
     config: `import { bootstrapApplication } from '@angular/platform-browser';
 import { provideWr } from 'ngwr';
