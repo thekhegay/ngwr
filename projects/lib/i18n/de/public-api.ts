@@ -618,4 +618,14 @@ export const wrDe: WrI18nCatalog = {
     '5xx': 'Serverfehler. Bitte später erneut versuchen. Fehlercode: {{status}}.',
     unknown: 'Etwas ist schiefgelaufen. Bitte später erneut versuchen.',
   },
+  themeSwitch: {
+    label: 'Design',
+    light: 'Hell',
+    dark: 'Dunkel',
+    auto: 'Automatisch',
+    toggle: 'Dunkles Design',
+  },
+  localeSwitch: {
+    label: 'Sprache',
+  },
 };

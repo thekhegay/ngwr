@@ -40,15 +40,46 @@ function localeChain(locale: string): readonly string[] {
   return chain;
 }
 
-/** Walk a dotted path through a catalog tree. Returns string | null. @internal */
-function walk(cat: WrI18nCatalog | null, key: string): string | null {
+/**
+ * Walk a dotted path through a catalog tree. Returns string | null.
+ *
+ * A path that ends on an object is an entry with a form per plural category
+ * when `count` is a number or a numeric string: the form of that count in
+ * `locale`, or `other`.
+ *
+ * @internal
+ */
+function walk(cat: WrI18nCatalog | null, key: string, count?: unknown, locale?: string): string | null {
   if (!cat) return null;
   let node: string | WrI18nCatalog | undefined = cat;
   for (const part of key.split('.')) {
     if (node === undefined || typeof node === 'string') return null;
     node = node[part];
   }
-  return typeof node === 'string' ? node : null;
+  if (typeof node === 'string') return node;
+  // A count read from an input or a route param arrives as a string.
+  const n = typeof count === 'string' && count.trim() !== '' ? Number(count) : count;
+  if (node === undefined || typeof n !== 'number' || Number.isNaN(n)) return null;
+  const form = node[pluralCategory(n, locale)];
+  if (typeof form === 'string') return form;
+  const other = node['other'];
+  return typeof other === 'string' ? other : null;
+}
+
+const pluralRules = new Map<string, Intl.PluralRules | null>();
+
+/** The CLDR plural category of `count` in `locale`; `other` where the locale has no rules. */
+function pluralCategory(count: number, locale = ''): string {
+  let rules = pluralRules.get(locale);
+  if (rules === undefined) {
+    try {
+      rules = new Intl.PluralRules(locale || undefined);
+    } catch {
+      rules = null;
+    }
+    pluralRules.set(locale, rules);
+  }
+  return rules?.select(count) ?? 'other';
 }
 
 /** A param as text: a `Date` as the short local date, an array joined, anything else as JSON. */
@@ -150,6 +181,7 @@ export function wrInterpolate(template: string, params: WrI18nParams | undefined
  * i18n.use('ru');                                  // switch locale
  * i18n.t('cart.checkout');                         // → 'Оформить заказ'
  * i18n.t('greeting', { name: 'Ada' });             // → 'Hello, Ada!'
+ * i18n.t('files', { count: 2 });                   // → '2 файла', from { one, few, many, other }
  * i18n.t(`types.${type}`, undefined, { fallback: type }); // → type, when no key
  *
  * effect(() => console.log(i18n.translate('hi')())); // re-runs on locale change
@@ -258,6 +290,11 @@ export class WrI18n {
    * a missing key returns it as is, not interpolated, and `missingHandler` is
    * not called: for a key built from a server value that may have no
    * translation.
+   *
+   * An entry may be an object of plural categories (`one`, `few`, `many`,
+   * `other`, and `zero` / `two` where the language has them). With a numeric
+   * `count` param the call picks the form of that count in the active locale
+   * through `Intl.PluralRules`, and `other` when the catalog lacks that form.
    */
   t(key: string, params?: WrI18nParams, scopeOrOptions?: string | WrI18nTranslateOptions): string {
     // Read revision so callers inside computed/effect re-run on updates.
@@ -267,16 +304,17 @@ export class WrI18n {
     const scope = options?.scope;
 
     const chain = localeChain(lc);
+    const count = params?.['count'];
     let hit: string | null = null;
     for (const candidate of chain) {
-      if (scope) hit = walk(this.catalogs.get(cacheKey(candidate, scope)) ?? null, key);
-      hit ??= walk(this.catalogs.get(cacheKey(candidate, null)) ?? null, key);
+      if (scope) hit = walk(this.catalogs.get(cacheKey(candidate, scope)) ?? null, key, count, lc);
+      hit ??= walk(this.catalogs.get(cacheKey(candidate, null)) ?? null, key, count, lc);
       if (hit !== null) break;
     }
     // Base catalogs are the floor: consulted only once the loader's own catalogs
     // have missed, so an app's keys always win, but ngwr's built-in strings are
     // still there when the app's catalog doesn't carry them.
-    hit ??= this.walkBase(chain, key);
+    hit ??= this.walkBase(chain, key, count);
 
     if (hit === null) {
       // Fire a background load so a future read can resolve it.
@@ -297,10 +335,10 @@ export class WrI18n {
    * Look a key up in the registered base catalogs, later contributions first so
    * a feature can shadow an earlier one.
    */
-  private walkBase(chain: readonly string[], key: string): string | null {
+  private walkBase(chain: readonly string[], key: string, count?: unknown): string | null {
     for (const locale of chain) {
       for (let i = this.baseCatalogs.length - 1; i >= 0; i--) {
-        const hit = walk(this.baseCatalogs[i][locale] ?? null, key);
+        const hit = walk(this.baseCatalogs[i][locale] ?? null, key, count, chain[0]);
         if (hit !== null) return hit;
       }
     }

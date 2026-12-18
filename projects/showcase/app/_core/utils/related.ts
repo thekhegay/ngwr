@@ -523,6 +523,11 @@ export const RELATED: Readonly<Record<string, readonly string[]>> = {
     'reference/components/mention',
     'reference/pipes/wr-date',
   ],
+  'reference/components/locale-switch': [
+    'reference/services/i18n',
+    'reference/components/theme-switch',
+    'reference/components/segmented',
+  ],
   'reference/components/mention': [
     'reference/components/textarea',
     'reference/components/select',
@@ -678,6 +683,11 @@ export const RELATED: Readonly<Record<string, readonly string[]>> = {
     'reference/components/form-field',
     'guides/forms',
   ],
+  'reference/components/theme-switch': [
+    'reference/services/theme',
+    'reference/components/locale-switch',
+    'reference/components/segmented',
+  ],
   'reference/components/timeline': [
     'reference/components/stepper',
     'reference/components/list',
@@ -753,6 +763,11 @@ export const RELATED: Readonly<Record<string, readonly string[]>> = {
   ],
   'reference/directives/fit-text': ['reference/components/badge', 'reference/directives/typography'],
   'reference/directives/in-view': ['animations/reveal', 'reference/components/counter'],
+  'reference/directives/slot': [
+    'reference/components/layout',
+    'reference/components/page-header',
+    'reference/components/toolbar',
+  ],
   'reference/directives/typography': [
     'guides/typography/overview',
     'guides/typography/styles',

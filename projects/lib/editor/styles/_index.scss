@@ -216,7 +216,7 @@
     padding: calc(var(--wr-editor-padding-y) * var(--wr-density-y, 1))
       calc(var(--wr-editor-padding-x) * var(--wr-density-x, 1));
     font-family: var(--wr-editor-font-family);
-    font-size: var(--wr-editor-font-size);
+    font-size: max(var(--wr-editor-font-size), var(--wr-density-field-font-min, 0px));
     line-height: var(--wr-editor-line-height);
     text-align: start;
     outline: 0;

@@ -19,6 +19,8 @@
   // `-y` / `-x` are the padding multipliers.
   --wr-density-text: 1;
   --wr-density-gap: 1;
+  // The floor under the text of a field. Only `touch` raises it.
+  --wr-density-field-font-min: 0px;
 }
 
 [data-wr-density='sm'] {
@@ -26,6 +28,7 @@
   --wr-density-x: 0.85;
   --wr-density-text: 0.95;
   --wr-density-gap: 0.8;
+  --wr-density-field-font-min: 0px;
 }
 
 [data-wr-density='md'] {
@@ -33,6 +36,7 @@
   --wr-density-x: 1;
   --wr-density-text: 1;
   --wr-density-gap: 1;
+  --wr-density-field-font-min: 0px;
 }
 
 [data-wr-density='lg'] {
@@ -40,14 +44,18 @@
   --wr-density-x: 1.15;
   --wr-density-text: 1.05;
   --wr-density-gap: 1.15;
+  --wr-density-field-font-min: 0px;
 }
 
 // `touch` — finger-friendly. Leans on vertical padding (taller controls, ~44px
 // targets) and gap (so adjacent controls don't crowd a fingertip); text stays
-// at reading size since touch is about hit area, not legibility.
+// at reading size since touch is about hit area, not legibility. A field is the
+// exception: iPhone Safari zooms the page when a focused field's text is under
+// 16px, so its text has that floor. In px, since the threshold is.
 [data-wr-density='touch'] {
   --wr-density-y: 1.7;
   --wr-density-x: 1.25;
   --wr-density-text: 1;
   --wr-density-gap: 1.5;
+  --wr-density-field-font-min: 16px;
 }

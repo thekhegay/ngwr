@@ -247,6 +247,82 @@ describe('WrI18n', () => {
  * the runtime locale beats `LOCALE_ID`, and `navigator.language` is not
  * consulted at all. These pin the two halves this service owns.
  */
+describe('WrI18n plural forms', () => {
+  beforeEach(() => localStorage.clear());
+
+  const setup = async (): Promise<WrI18n> => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideWrI18n({ defaultLocale: 'ru', availableLocales: ['ru', 'en'] }),
+        provideWrI18nStaticLoader({
+          ru: {
+            files: {
+              one: '{{count}} файл',
+              few: '{{count}} файла',
+              many: '{{count}} файлов',
+              other: '{{count}} файла',
+            },
+            rows: { one: '{{count}} строка', other: '{{count}} строк' },
+            nested: { deep: 'Глубоко' },
+            title: 'Файлы',
+          },
+          en: { files: { one: '{{count}} file', other: '{{count}} files' } },
+        }),
+      ],
+    });
+    const i18n = TestBed.inject(WrI18n);
+    TestBed.tick();
+    await Promise.resolve();
+    await Promise.resolve();
+    TestBed.tick();
+    return i18n;
+  };
+
+  it('picks the Russian form of the count', async () => {
+    const i18n = await setup();
+    expect(i18n.t('files', { count: 1 })).toBe('1 файл');
+    expect(i18n.t('files', { count: 2 })).toBe('2 файла');
+    expect(i18n.t('files', { count: 5 })).toBe('5 файлов');
+    expect(i18n.t('files', { count: 21 })).toBe('21 файл');
+    expect(i18n.t('files', { count: 1.5 })).toBe('1.5 файла');
+  });
+
+  it('picks the English form of the count after a switch', async () => {
+    const i18n = await setup();
+    i18n.use('en');
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(i18n.t('files', { count: 1 })).toBe('1 file');
+    expect(i18n.t('files', { count: 0 })).toBe('0 files');
+    expect(i18n.t('files', { count: 5 })).toBe('5 files');
+  });
+
+  it('falls back to `other` when the catalog lacks the form', async () => {
+    const i18n = await setup();
+    expect(i18n.t('rows', { count: 1 })).toBe('1 строка');
+    expect(i18n.t('rows', { count: 3 })).toBe('3 строк');
+    expect(i18n.t('rows', { count: 7 })).toBe('7 строк');
+  });
+
+  it('leaves a plain string entry as it was, whatever the count', async () => {
+    const i18n = await setup();
+    expect(i18n.t('title', { count: 3 })).toBe('Файлы');
+    expect(i18n.t('files.few', { count: 1 })).toBe('1 файла');
+  });
+
+  it('reads a count that arrives as a numeric string', async () => {
+    const i18n = await setup();
+    expect(i18n.t('files', { count: '2' })).toBe('2 файла');
+  });
+
+  it('still misses on an object entry with no count, or with no form to show', async () => {
+    const i18n = await setup();
+    expect(i18n.t('files')).toBe('files');
+    expect(i18n.t('files', { count: 'two' })).toBe('files');
+    expect(i18n.t('nested', { count: 2 })).toBe('nested');
+  });
+});
+
 describe('WrI18n locale precedence', () => {
   beforeEach(() => localStorage.clear());
   afterEach(() => TestBed.resetTestingModule());

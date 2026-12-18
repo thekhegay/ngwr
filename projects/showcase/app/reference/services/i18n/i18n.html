@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="WrI18n"
-  updated="16.1.0"
+  updated="17.7.0"
   description="Translate strings at runtime and switch the locale without a reload."
   [keywords]="['i18n', 'translation', 'locale', 'transloco', 'wr-i18n', 'service']"
   [labels]="['Service']"
@@ -85,6 +85,8 @@
     <ngwr-doc-code [code]="snippets.injectionContext" language="typescript" />
     <p>Call the signal in the template: a read at construction freezes the English fallback.</p>
     <p>
+      For a text that counts something, see
+      <a class="ngwr-doc-link" routerLink="/guides/translations/interpolation" fragment="plural-forms">plural forms</a>.
       For a key built from a server value, pass <code>{{ '{' }} fallback {{ '}' }}</code> as the third argument: see
       <a class="ngwr-doc-link" routerLink="/guides/translations/usage" fragment="a-key-that-may-be-missing"
         >a key that may be missing</a

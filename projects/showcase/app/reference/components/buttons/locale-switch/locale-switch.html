@@ -1,0 +1,36 @@
+<ngwr-doc-page
+  title="Locale Switch"
+  since="17.7.0"
+  description="A ready-made language switch over `WrI18n`."
+  [keywords]="['locale switch', 'language switch', 'language', 'i18n', 'wr-locale-switch']"
+  [labels]="['Component']"
+>
+  <ngwr-doc-overview><ngwr-locale-switch-preview /></ngwr-doc-overview>
+
+  <ngwr-doc-section
+    title="Basic"
+    description="One segment per locale of `availableLocales`. A press calls `WrI18n.use()`, which stores the choice."
+  >
+    <ngwr-doc-snippet [code]="snippets.basic">
+      <wr-locale-switch />
+    </ngwr-doc-snippet>
+    <ngwr-doc-code [code]="snippets.setup" language="typescript" />
+    <p>
+      Each language is named in itself through <code>Intl.DisplayNames</code>, so the names need no translation. The
+      switch moves text and dates; numbers follow <code>LOCALE_ID</code>.
+    </p>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Own labels"
+    description="`labels` replaces a name by locale, with a short code for a header, say. A locale it does not name keeps its own name."
+  >
+    <ngwr-doc-snippet [code]="snippets.labels">
+      <wr-locale-switch size="sm" [labels]="shortLabels" />
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section title="API">
+    <ngwr-doc-api [rows]="api" />
+  </ngwr-doc-section>
+</ngwr-doc-page>

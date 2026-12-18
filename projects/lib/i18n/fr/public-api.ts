@@ -619,4 +619,14 @@ export const wrFr: WrI18nCatalog = {
     '5xx': "Erreur du serveur. Réessayez plus tard. Code d'erreur : {{status}}.",
     unknown: "Une erreur s'est produite. Réessayez plus tard.",
   },
+  themeSwitch: {
+    label: 'Thème',
+    light: 'Clair',
+    dark: 'Sombre',
+    auto: 'Système',
+    toggle: 'Thème sombre',
+  },
+  localeSwitch: {
+    label: 'Langue',
+  },
 };

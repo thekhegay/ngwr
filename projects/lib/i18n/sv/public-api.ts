@@ -596,4 +596,14 @@ export const wrSv: WrI18nCatalog = {
     '5xx': 'Serverfel. Försök igen senare. Felkod: {{status}}.',
     unknown: 'Något gick fel. Försök igen senare.',
   },
+  themeSwitch: {
+    label: 'Tema',
+    light: 'Ljust',
+    dark: 'Mörkt',
+    auto: 'Automatiskt',
+    toggle: 'Mörkt tema',
+  },
+  localeSwitch: {
+    label: 'Språk',
+  },
 };

@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Dialog"
-  updated="17.5.0"
+  updated="17.7.0"
   description="Open any component as a modal dialog and await its result."
   [keywords]="[
     'dialog',
@@ -103,6 +103,27 @@
       the footer stays on the panel's edge. A <code>size</code> in <code>withDialog()</code> applies to
       <code>open()</code>, never to <code>confirm()</code> or <code>alert()</code>, which take <code>size</code> per
       call.
+    </p>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Bottom sheet on a phone"
+    description="`sheetAt` takes a media query. While it matches, the dialog is a sheet on the bottom edge, as wide as the screen. The rest of the time it is the centred box."
+  >
+    <ngwr-doc-snippet [code]="snippets.sheet" language="typescript">
+      <wr-btn (click)="openSheet()">Open</wr-btn>
+      <span style="color: var(--wr-color-on-surface-muted); font-size: 0.875rem; align-self: center">
+        A sheet under 40rem. Narrow the window while it is open.
+      </span>
+    </ngwr-doc-snippet>
+
+    <p>
+      Crossing the breakpoint moves an open dialog between the two without closing it. A sheet ignores
+      <code>width</code>, <code>minWidth</code> and <code>maxWidth</code>; <code>height</code> and
+      <code>maxHeight</code> still apply. It is no taller than <code>--wr-dialog-sheet-max-block-size</code>, 92dvh by
+      default, and the content scrolls. In <code>withDialog()</code> it applies to <code>open()</code>,
+      <code>confirm()</code> and <code>alert()</code>; <code>sheetAt: null</code> on one call keeps that dialog centred.
+      While the query matches, the panel has the <code>wr-dialog-panel--sheet</code> class.
     </p>
   </ngwr-doc-section>
 

@@ -3056,6 +3056,38 @@
       "nodes": 16
     }
   },
+  "overlays/select-projected-search": {
+    "mount": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 17
+    },
+    "render": {
+      "layouts": 1,
+      "styles": 1,
+      "nodes": 23
+    },
+    "open": {
+      "layouts": 3,
+      "styles": 10,
+      "nodes": 326
+    },
+    "type": {
+      "layouts": 2,
+      "styles": 2,
+      "nodes": 326
+    },
+    "pick": {
+      "layouts": 2,
+      "styles": 4,
+      "nodes": 23
+    },
+    "unmount": {
+      "layouts": 1,
+      "styles": 2,
+      "nodes": 16
+    }
+  },
   "overlays/select-search": {
     "mount": {
       "layouts": 1,

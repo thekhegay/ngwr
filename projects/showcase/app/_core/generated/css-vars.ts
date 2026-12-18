@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2501 hook(s) across 122 page(s). A property is here only when the
+ * 2511 hook(s) across 123 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 85 declaration(s) are one component setting
@@ -1420,6 +1420,7 @@ export const CSS_VARS = {
       { name: "--wr-dialog-panel-border", default: "var(--wr-border-subtle)", scope: ".wr-dialog-panel" },
       { name: "--wr-dialog-radius", default: "var(--wr-border-radius-lg)", scope: ".wr-dialog-panel" },
       { name: "--wr-dialog-shadow", default: "var(--wr-shadow-modal)", scope: ".wr-dialog-panel" },
+      { name: "--wr-dialog-sheet-max-block-size", default: "92dvh", scope: ".wr-dialog-panel" },
       { name: "--wr-dialog-title-color", default: "var(--wr-color-on-surface)", scope: ".wr-dialog-panel" },
       { name: "--wr-dialog-title-font-size", default: "var(--wr-text-lg)", scope: ".wr-dialog-panel", overrides: 2 },
       { name: "--wr-dialog-title-font-weight", default: "var(--wr-font-weight-semibold)", scope: ".wr-dialog-panel" },
@@ -2642,6 +2643,7 @@ export const CSS_VARS = {
       { name: "--wr-table-head-height", default: "2.5rem", scope: ".wr-table" },
       { name: "--wr-table-head-letter-spacing", default: "var(--wr-tracking-normal)", scope: ".wr-table" },
       { name: "--wr-table-head-transform", default: "none", scope: ".wr-table" },
+      { name: "--wr-table-head-white-space", default: "nowrap", scope: ".wr-table" },
       { name: "--wr-table-line-height", default: "var(--wr-text-sm-leading)", scope: ".wr-table" },
       { name: "--wr-table-loading-backdrop-filter", default: "var(--wr-overlay-backdrop-filter)", scope: ".wr-table" },
       { name: "--wr-table-loading-bar-color", default: "var(--wr-color-primary)", scope: ".wr-table" },
@@ -2728,6 +2730,18 @@ export const CSS_VARS = {
       { name: "--wr-textarea-resize-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-textarea" },
       { name: "--wr-textarea-resize-hover-color", default: "var(--wr-color-on-surface)", scope: ".wr-textarea" },
       { name: "--wr-textarea-ring", default: "transparent", scope: ".wr-textarea", overrides: 1 },
+    ],
+  },
+  "reference/components/theme-switch": {
+    subpath: "ngwr/theme-switch",
+    vars: [
+      { name: "--wr-theme-switch-icon-size", default: "var(--wr-icon-size-md)", scope: ".wr-theme-switch", overrides: 2 },
+      { name: "--wr-theme-switch-toggle-box", default: "var(--wr-control-line-height-md)", scope: ".wr-theme-switch", overrides: 2 },
+      { name: "--wr-theme-switch-toggle-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-theme-switch" },
+      { name: "--wr-theme-switch-toggle-hover-bg", default: "var(--wr-color-hover)", scope: ".wr-theme-switch" },
+      { name: "--wr-theme-switch-toggle-hover-color", default: "var(--wr-color-on-surface)", scope: ".wr-theme-switch" },
+      { name: "--wr-theme-switch-toggle-padding", default: "var(--wr-control-padding-y-md)", scope: ".wr-theme-switch", overrides: 2 },
+      { name: "--wr-theme-switch-toggle-radius", default: "var(--wr-control-radius-md)", scope: ".wr-theme-switch", overrides: 2 },
     ],
   },
   "reference/components/timeline": {
@@ -3075,6 +3089,7 @@ export const CSS_VARS = {
   "reference/services/density": {
     subpath: "ngwr/density",
     vars: [
+      { name: "--wr-density-field-font-min", default: "0px", scope: ":root", overrides: 4 },
       { name: "--wr-density-gap", default: "1", scope: ":root", overrides: 4 },
       { name: "--wr-density-x", default: "1", scope: ":root", overrides: 4 },
       { name: "--wr-density-y", default: "1", scope: ":root", overrides: 4 },

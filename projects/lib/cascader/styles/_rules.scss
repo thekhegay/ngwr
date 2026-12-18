@@ -139,7 +139,7 @@
     padding: calc(var(--wr-cascader-padding-y) * var(--wr-density-y, 1))
       calc(var(--wr-cascader-padding-x) * var(--wr-density-x, 1));
     font-family: var(--wr-cascader-font-family);
-    font-size: var(--wr-cascader-font-size);
+    font-size: max(var(--wr-cascader-font-size), var(--wr-density-field-font-min, 0px));
     line-height: var(--wr-cascader-line-height);
     cursor: pointer;
     text-align: start;

@@ -142,7 +142,7 @@
     margin: 0;
     color: inherit;
     font-family: var(--wr-textarea-font-family);
-    font-size: var(--wr-textarea-font-size);
+    font-size: max(var(--wr-textarea-font-size), var(--wr-density-field-font-min, 0px));
     line-height: var(--wr-textarea-line-height);
     padding: calc(var(--wr-textarea-padding-y) * var(--wr-density-y, 1))
       calc(var(--wr-textarea-padding-x) * var(--wr-density-x, 1));

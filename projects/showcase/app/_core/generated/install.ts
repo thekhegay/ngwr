@@ -329,6 +329,9 @@ export const INSTALL = {
   "reference/components/load-state": [
       { path: "ngwr/load-state", symbols: ["WrLoadState", "WrLoadStateContent", "WrLoadStateEmpty", "WrLoadStateError", "WrLoadStateLoading"], declarables: ["WrLoadState", "WrLoadStateContent", "WrLoadStateEmpty", "WrLoadStateError", "WrLoadStateLoading"], styled: true },
   ],
+  "reference/components/locale-switch": [
+      { path: "ngwr/locale-switch", symbols: ["WrLocaleSwitch"], declarables: ["WrLocaleSwitch"], styled: true },
+  ],
   "reference/components/mention": [
       { path: "ngwr/mention", symbols: ["WrMention"], declarables: ["WrMention"], styled: true },
   ],
@@ -413,6 +416,9 @@ export const INSTALL = {
   "reference/components/textarea": [
       { path: "ngwr/textarea", symbols: ["WrTextarea"], declarables: ["WrTextarea"], styled: true },
   ],
+  "reference/components/theme-switch": [
+      { path: "ngwr/theme-switch", symbols: ["WrThemeSwitch"], declarables: ["WrThemeSwitch"], styled: true },
+  ],
   "reference/components/timeline": [
       { path: "ngwr/timeline", symbols: ["WrTimeline", "WrTimelineItem"], declarables: ["WrTimeline", "WrTimelineItem"], styled: true },
   ],
@@ -463,6 +469,12 @@ export const INSTALL = {
   "reference/directives/in-view": [
       { path: "ngwr/directives", symbols: ["WrInView"], declarables: ["WrInView"], styled: false },
       { path: "ngwr/skeleton", symbols: ["WrSkeleton"], declarables: ["WrSkeleton"], styled: true },
+  ],
+  "reference/directives/slot": [
+      { path: "ngwr/button", symbols: ["WrButton"], declarables: ["WrButton"], styled: true },
+      { path: "ngwr/directives", symbols: ["WrSlot", "WrSlotOutlet"], declarables: ["WrSlot", "WrSlotOutlet"], styled: false },
+      { path: "ngwr/layout", symbols: ["WrLayout", "WrLayoutContent", "WrLayoutHeader"], declarables: ["WrLayout", "WrLayoutContent", "WrLayoutHeader"], styled: true },
+      { path: "ngwr/segmented", symbols: ["WrSegmented"], declarables: ["WrSegmented"], styled: true },
   ],
   "reference/directives/typography": [
       { path: "ngwr/typography", symbols: ["WrTypography"], declarables: ["WrTypography"], styled: true },

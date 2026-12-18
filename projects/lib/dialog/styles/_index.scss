@@ -80,6 +80,7 @@
   --wr-dialog-width-sm: 28rem;
   --wr-dialog-width-md: 40rem;
   --wr-dialog-width-lg: 56rem;
+  --wr-dialog-sheet-max-block-size: 92dvh;
   --wr-dialog-padding-y: var(--wr-space-lg);
   // One step down from `--wr-space-xl`. The conversion rounded the old 20px up
   // to 24 and the panel read too roomy; 16 is the nearest step the other way
@@ -181,6 +182,20 @@
     --wr-dialog-close-font-size: var(--wr-text-lg);
     --wr-dialog-footer-gap: var(--wr-space-md);
     --wr-dialog-intent-size: 1.5rem;
+  }
+
+  // `sheetAt` while its query matches: the panel lies on the bottom edge, the
+  // way a `wr-drawer` at `position="bottom"` does.
+  &--sheet {
+    border-inline: 0;
+    border-block-end: 0;
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    animation-name: wr-dialog-sheet-enter;
+  }
+  &--sheet.cdk-overlay-pane {
+    max-height: var(--wr-dialog-sheet-max-block-size);
   }
 
   // The component the service mounts sits BETWEEN this panel and the dialog's
@@ -362,5 +377,14 @@
   to {
     opacity: 1;
     transform: scale(1);
+  }
+}
+
+@keyframes wr-dialog-sheet-enter {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
   }
 }

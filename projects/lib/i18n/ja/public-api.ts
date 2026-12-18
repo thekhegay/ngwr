@@ -601,4 +601,14 @@ export const wrJa: WrI18nCatalog = {
     '5xx': 'サーバーでエラーが発生しました。後でもう一度お試しください。エラーコード: {{status}}',
     unknown: '問題が発生しました。後でもう一度お試しください。',
   },
+  themeSwitch: {
+    label: 'テーマ',
+    light: 'ライト',
+    dark: 'ダーク',
+    auto: 'システム',
+    toggle: 'ダークテーマ',
+  },
+  localeSwitch: {
+    label: '言語',
+  },
 };

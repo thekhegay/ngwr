@@ -620,4 +620,14 @@ export const wrPl: WrI18nCatalog = {
     '5xx': 'Błąd serwera. Spróbuj ponownie później. Kod błędu: {{status}}.',
     unknown: 'Coś poszło nie tak. Spróbuj ponownie później.',
   },
+  themeSwitch: {
+    label: 'Motyw',
+    light: 'Jasny',
+    dark: 'Ciemny',
+    auto: 'Systemowy',
+    toggle: 'Ciemny motyw',
+  },
+  localeSwitch: {
+    label: 'Język',
+  },
 };

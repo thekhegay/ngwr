@@ -618,4 +618,14 @@ export const wrUk: WrI18nCatalog = {
     '5xx': 'Помилка на сервері. Повторіть пізніше. Код помилки: {{status}}.',
     unknown: 'Щось пішло не так. Повторіть пізніше.',
   },
+  themeSwitch: {
+    label: 'Тема',
+    light: 'Світла',
+    dark: 'Темна',
+    auto: 'Системна',
+    toggle: 'Темна тема',
+  },
+  localeSwitch: {
+    label: 'Мова',
+  },
 };

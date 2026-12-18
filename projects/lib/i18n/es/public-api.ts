@@ -597,4 +597,14 @@ export const wrEs: WrI18nCatalog = {
     '5xx': 'Error del servidor. Inténtalo más tarde. Código de error: {{status}}.',
     unknown: 'Algo salió mal. Inténtalo más tarde.',
   },
+  themeSwitch: {
+    label: 'Tema',
+    light: 'Claro',
+    dark: 'Oscuro',
+    auto: 'Sistema',
+    toggle: 'Tema oscuro',
+  },
+  localeSwitch: {
+    label: 'Idioma',
+  },
 };

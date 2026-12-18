@@ -66,6 +66,8 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
   // capitals and looks wrong on sentence case.
   --wr-table-head-transform: none;
   --wr-table-head-letter-spacing: var(--wr-tracking-normal);
+  // `normal` lets a long header wrap in the automatic layout.
+  --wr-table-head-white-space: nowrap;
   // The ink of the pinned group's separating shadow, published as a hook
   // because it has to be raised for the dark canvas and the geometry cannot
   // come from `--wr-shadow-*` — the offset leans per direction, so the two
@@ -195,7 +197,7 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     font-size: var(--wr-table-head-font-size);
     letter-spacing: var(--wr-table-head-letter-spacing);
     text-transform: var(--wr-table-head-transform);
-    white-space: nowrap;
+    white-space: var(--wr-table-head-white-space);
   }
 
   // --- Column resizing ------------------------------------------------------
@@ -678,8 +680,11 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     }
   }
 
+  // Shrinkable, so a header under `--wr-table-head-white-space: normal` wraps
+  // instead of spilling into the next column. On one line its minimum is the
+  // whole line, so nothing shrinks.
   &__title {
-    flex: 0 0 auto;
+    flex: 0 1 auto;
   }
 
   &__sort-btn {
@@ -1646,7 +1651,7 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     background: transparent;
     color: var(--wr-table-filter-search-color);
     font: inherit;
-    font-size: var(--wr-table-filter-search-font-size);
+    font-size: max(var(--wr-table-filter-search-font-size), var(--wr-density-field-font-min, 0px));
 
     // Written, where it used to be left to the browser: Chromium's own #757575
     // is one grey for both themes, 4.60:1 on white and 4.08:1 on the dark

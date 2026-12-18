@@ -739,4 +739,14 @@ export const wrEn: WrI18nCatalog = {
     '5xx': 'The server failed. Try again later. Error code: {{status}}.',
     unknown: 'Something went wrong. Try again later.',
   },
+  themeSwitch: {
+    label: 'Theme',
+    light: 'Light',
+    dark: 'Dark',
+    auto: 'System',
+    toggle: 'Dark theme',
+  },
+  localeSwitch: {
+    label: 'Language',
+  },
 };

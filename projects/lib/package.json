@@ -726,6 +726,10 @@
     "./loading-bar/router": {
       "default": "./loading-bar/router/public-api.ts"
     },
+    "./locale-switch": {
+      "sass": "./locale-switch/styles/_index.scss",
+      "default": "./locale-switch/public-api.ts"
+    },
     "./mention": {
       "sass": "./mention/styles/_index.scss",
       "default": "./mention/public-api.ts"
@@ -940,6 +944,10 @@
     "./theme": {
       "sass": "./theme/_index.scss",
       "default": "./theme/public-api.ts"
+    },
+    "./theme-switch": {
+      "sass": "./theme-switch/styles/_index.scss",
+      "default": "./theme-switch/public-api.ts"
     },
     "./timeline": {
       "sass": "./timeline/styles/_index.scss",

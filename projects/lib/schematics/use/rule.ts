@@ -55,6 +55,7 @@ const NON_DECLARABLE: Readonly<Record<string, string>> = {
   WrPlatform: 'a service',
   WrScroll: 'a service',
   WrScrollBlock: 'a service',
+  WrSlots: 'a service',
   WrStorage: 'a service',
   WrTheme: 'a service',
   WrToast: 'a service',
