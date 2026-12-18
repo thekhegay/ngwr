@@ -19,7 +19,8 @@
   // `-y` / `-x` are the padding multipliers.
   --wr-density-text: 1;
   --wr-density-gap: 1;
-  // The floor under the text of a field. Only `touch` raises it.
+  // The floor under the text of a field. `touch` raises it, and so does a coarse
+  // pointer at any density (below).
   --wr-density-field-font-min: 0px;
 }
 
@@ -58,4 +59,13 @@
   --wr-density-text: 1;
   --wr-density-gap: 1.5;
   --wr-density-field-font-min: 16px;
+}
+
+// A phone zooms on a 14px field whatever the density, so the floor follows the
+// pointer too. Last, and as specific as the presets, so it wins over their 0px.
+@media (pointer: coarse) {
+  :root,
+  [data-wr-density] {
+    --wr-density-field-font-min: 16px;
+  }
 }
