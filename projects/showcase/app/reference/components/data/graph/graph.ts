@@ -403,7 +403,7 @@ export class Team {
     {
       label: 'HTML',
       language: 'angular-html',
-      code: `<wr-graph [nodes]="nodes" [edges]="edges" [nodeWidth]="208" [nodeHeight]="52" ariaLabel="Dependencies">
+      code: `<wr-graph [nodes]="nodes" [edges]="edges" [nodeWidth]="184" [nodeHeight]="52" ariaLabel="Dependencies">
   <ng-template wrGraphNode let-node>
     <div class="package">
       <code class="package__name">{{ node.label }}</code>
@@ -436,8 +436,11 @@ import { WrGraph, WrGraphNodeTemplate, type WrGraphEdge, type WrGraphNode } from
       border-radius: var(--wr-border-radius-base);
     }
     .package__name {
+      overflow: hidden;
       font-family: var(--wr-font-family-mono);
       font-size: var(--wr-text-sm);
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     .package__version {
       font-size: var(--wr-text-xs);
@@ -654,7 +657,7 @@ export class ServiceMap {
 <wr-btn size="sm" (click)="picked.set(null)">Clear</wr-btn>
 <span>Selected: {{ picked() ?? 'none' }}</span>
 
-<wr-graph selectable [nodes]="nodes" [edges]="edges" [nodeWidth]="208" ariaLabel="Dependencies" [(selected)]="picked" />`,
+<wr-graph selectable [nodes]="nodes" [edges]="edges" [nodeWidth]="184" ariaLabel="Dependencies" [(selected)]="picked" />`,
     },
     {
       label: 'TS',

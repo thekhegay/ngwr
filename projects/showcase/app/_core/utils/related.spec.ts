@@ -58,3 +58,14 @@ describe('the See also fill', () => {
     expect(fill.map(page => page.route)).not.toContain('reference/utils/wr-decimal');
   });
 });
+
+describe('the icon set pages', () => {
+  it('have a page entry and reach three cards', () => {
+    for (const route of ['icons/lucide', 'icons/feather']) {
+      expect(pageOfRoute(route)).not.toBeNull();
+      const curated = RELATED[route] ?? [];
+      const fill = siblingsOf(`/${route}`, [...curated], 3 - curated.length);
+      expect(curated.length + fill.length).toBeGreaterThanOrEqual(3);
+    }
+  });
+});

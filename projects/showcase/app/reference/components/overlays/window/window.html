@@ -21,7 +21,7 @@
     <ngwr-doc-snippet [code]="snippets.basic" language="angular-ts">
       <wr-btn (click)="openBasic()">Open window</wr-btn>
       @if (lastProgrammaticResult(); as result) {
-        <small style="display: block; margin-top: 0.75rem; color: var(--wr-color-on-surface-muted)">
+        <small class="ngwr-demo-caption">
           afterClosed() resolved with: <code>{{ result }}</code>
         </small>
       }
