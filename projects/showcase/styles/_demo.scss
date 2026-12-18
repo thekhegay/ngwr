@@ -22,6 +22,15 @@
   }
 }
 
+// A line of text under a demo's content. Full width so it breaks below the
+// content when the demo is a flex row, instead of floating beside it.
+.ngwr-demo-caption {
+  display: block;
+  flex-basis: 100%;
+  margin-top: var(--wr-space-sm);
+  color: var(--wr-color-on-surface-muted);
+}
+
 // Output lines of a pipe or function, one under the other, as the HTML tab
 // beside them writes them.
 .ngwr-demo-lines {
