@@ -106,6 +106,17 @@ describe('WrBackTop', () => {
     expect(host().className).toContain('wr-back-top--visible');
   });
 
+  it('re-checks the page when the threshold changes without a scroll', () => {
+    Object.defineProperty(window, 'scrollY', { value: 300, configurable: true });
+    fixture.componentInstance.threshold.set(100);
+    fixture.detectChanges();
+    expect(host().className).toContain('wr-back-top--visible');
+
+    fixture.componentInstance.threshold.set(500);
+    fixture.detectChanges();
+    expect(host().className).not.toContain('wr-back-top--visible');
+  });
+
   it('is already visible when the page loads part way down', () => {
     Object.defineProperty(window, 'scrollY', { value: 900, configurable: true });
     mount();
