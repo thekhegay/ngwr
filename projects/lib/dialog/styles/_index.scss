@@ -305,6 +305,7 @@
   &__footer {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: var(--wr-dialog-footer-gap);
     padding: calc(var(--wr-dialog-padding-y) * 0.75) var(--wr-dialog-padding-x);
     border-top: 1px solid var(--wr-dialog-border);
