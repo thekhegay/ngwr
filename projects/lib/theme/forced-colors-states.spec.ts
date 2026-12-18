@@ -32,7 +32,11 @@ const CASES: readonly [entry: string, selector: string, declaration: RegExp][] =
   ['tabs', '.wr-tabs--vertical .wr-tabs__tab.wr-tabs__tab--active', /border-inline-end-color: Highlight/],
   ['segmented', '.wr-segmented--mounted .wr-segmented__thumb', /transition: none/],
   ['calendar', '.wr-calendar__day--selected', /background: Highlight/],
-  ['calendar', '.wr-calendar__day--today:not(.wr-calendar__day--selected):not(:focus-visible)', /outline: 1px solid CanvasText/],
+  [
+    'calendar',
+    '.wr-calendar__day--today:not(.wr-calendar__day--selected):not(:focus-visible)',
+    /outline: 1px solid CanvasText/,
+  ],
 ];
 
 describe('selected states under forced colors', () => {
