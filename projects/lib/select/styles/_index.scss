@@ -221,7 +221,8 @@
 
   // The host states sit in `:where()`, which keeps this under the (0,3,0) an
   // invalid form field paints its error edge at.
-  :where(&:not(#{&}--disabled, #{&}--readonly, #{&}--open)) &__trigger:hover:where(:not(:focus-visible, :focus-within)) {
+  :where(&:not(#{&}--disabled, #{&}--readonly, #{&}--open))
+    &__trigger:hover:where(:not(:focus-visible, :focus-within)) {
     border-color: var(--wr-select-border-hover);
   }
 
@@ -608,7 +609,8 @@
     gap: var(--wr-option-inline-gap, 0.5rem);
     margin-block-start: calc(-1 * var(--wr-select-panel-padding));
     margin-inline: calc(-1 * var(--wr-select-panel-padding));
-    padding-block: calc(var(--wr-option-padding-y) + var(--wr-select-panel-padding)) var(--wr-option-padding-y);
+    padding-block: calc(var(--wr-option-padding-y) * var(--wr-density-y, 1) + var(--wr-select-panel-padding))
+      calc(var(--wr-option-padding-y) * var(--wr-density-y, 1));
     padding-inline: calc(var(--wr-option-padding-x) + var(--wr-select-panel-padding));
     background-color: var(--wr-select-panel-bg);
     box-shadow: 0 1px 0 var(--wr-select-panel-border);
@@ -687,7 +689,7 @@
   display: flex;
   align-items: center;
   gap: var(--wr-option-inline-gap, 0.5rem);
-  padding: var(--wr-option-padding-y) var(--wr-option-padding-x);
+  padding: calc(var(--wr-option-padding-y) * var(--wr-density-y, 1)) var(--wr-option-padding-x);
   border-radius: var(--wr-option-radius);
   color: var(--wr-option-color);
   font-size: var(--wr-option-font-size);

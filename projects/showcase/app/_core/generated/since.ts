@@ -128,7 +128,7 @@ export const UPDATED = {
   "guides/testing": "17.6.0",
   "guides/theming": "17.0.0",
   "guides/tokens/colors": "17.0.0",
-  "guides/tokens/density": "17.7.0",
+  "guides/tokens/density": "17.8.0",
   "guides/tokens/motion": "17.0.0",
   "guides/tokens/sizing": "15.0.0",
   "guides/tokens/typography": "15.0.0",

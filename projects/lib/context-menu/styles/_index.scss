@@ -104,7 +104,7 @@
   align-items: center;
   gap: var(--wr-context-menu-item-gap);
   width: 100%;
-  padding: var(--wr-context-menu-item-padding-y) var(--wr-context-menu-item-padding-x);
+  padding: calc(var(--wr-context-menu-item-padding-y) * var(--wr-density-y, 1)) var(--wr-context-menu-item-padding-x);
   border-radius: var(--wr-context-menu-item-radius);
   color: var(--wr-context-menu-item-color);
   font-size: var(--wr-context-menu-item-font-size);
