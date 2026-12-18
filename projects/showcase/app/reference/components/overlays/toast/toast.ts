@@ -452,8 +452,8 @@ ref.dismiss();`,
     });
   }
 
-  protected onPositionChange(value: WrToastPosition | null): void {
-    if (!value) return;
+  protected onPositionChange(value: WrToastPosition | readonly WrToastPosition[] | null): void {
+    if (typeof value !== 'string') return;
     this.position.set(value);
     this.toast.setPosition(value);
   }
