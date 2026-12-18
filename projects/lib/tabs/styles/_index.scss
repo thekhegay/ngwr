@@ -158,6 +158,11 @@
 
   &__panel {
     padding-top: var(--wr-tabs-panel-padding-top);
+
+    // A strip used as a filter has no content: no gap, no empty tab stop.
+    &:empty {
+      display: none;
+    }
   }
 
   // Vertical: the strip is a column at the inline start, the panel sits beside it.
