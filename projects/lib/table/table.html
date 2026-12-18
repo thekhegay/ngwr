@@ -75,6 +75,7 @@
     class="wr-table__table"
     [class.wr-table__table--fixed]="clippedLayout()"
     [class.wr-table__table--layout-fixed]="layout() === 'fixed'"
+    [style.--wr-table-fixed-min-width]="fixedMinWidth()"
     [style.--wr-table-row-h.px]="rowHeightVar()"
     [attr.aria-rowcount]="
       virtualized() ? renderRows().length + headRows() + (hasSummary() && items()?.length ? 1 : 0) : null
