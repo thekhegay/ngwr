@@ -100,16 +100,16 @@ export class ScheduleComponent {
 }`;
 
   protected readonly typeRows: readonly DocApiRow[] = [
-    {
-      name: 'ariaLabel',
-      description: 'Accessible name, read instead of `label`. An icon-only option falls back to `value`.',
-      type: 'string',
-      default: '—',
-    },
     { name: 'WrSegmentedOption', description: 'One entry in the track.', type: 'interface' },
     { name: 'value', description: 'Model value when this segment is picked.', type: 'T', required: true, sub: true },
     { name: 'label', description: 'Visible text; omit for icon-only segments.', type: 'string', sub: true },
     { name: 'icon', description: 'Leading icon.', type: 'WrIconName', sub: true },
     { name: 'disabled', description: 'Disable this segment.', type: 'boolean', default: 'false', sub: true },
+    {
+      name: 'ariaLabel',
+      description: 'Accessible name, read instead of `label`. An icon-only option falls back to `value`.',
+      type: 'string',
+      sub: true,
+    },
   ];
 }
