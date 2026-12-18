@@ -138,7 +138,8 @@ it('builds up a multi selection', async () => {
   expect(await menu.isOpen()).toBe(false);   // picking closes the menu
 });`,
 
-    datePicker: `// The template: <wr-date-picker format="dd.MM.yyyy" [(value)]="departure" />
+    datePicker: `// The template: <wr-date-picker format="dd.MM.yyyy" [min]="earliest" [(value)]="departure" />
+// with departure = signal(new Date(2025, 0, 15)) and earliest = new Date(2025, 0, 10).
 // Pin the locale your assertions are written in.
 TestBed.configureTestingModule({
   providers: [provideWr(withDates({ locale: 'en-US' }))],
