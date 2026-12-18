@@ -81,6 +81,7 @@ export type WrSegmentedSize = 'sm' | 'md' | 'lg';
     // while the field's own `for` landed on the FIRST segment, making a click
     // on the label select it.
     '[attr.aria-labelledby]': 'labelledBy()',
+    '[attr.aria-label]': 'hostAriaLabel()',
     '[attr.aria-describedby]': 'describedBy()',
     '[attr.aria-invalid]': 'ariaInvalid()',
     '(focusout)': 'onFocusOut($event)',
@@ -204,9 +205,23 @@ export class WrSegmented<T = unknown> implements FormValueControl<T | null> {
    * wins — the same precedence `[ariaLabel]` has everywhere else.
    */
   private readonly ownLabelledBy = inject(new HostAttributeToken('aria-labelledby'), { optional: true });
+  private readonly ownAriaLabel = inject(new HostAttributeToken('aria-label'), { optional: true });
+  /** `ariaLabel` unless the author's `aria-labelledby` names it, else the author's own `aria-label`. */
+  protected readonly hostAriaLabel = computed(
+    () => (this.ownLabelledBy ? null : this.ariaLabel()) ?? this.ownAriaLabel
+  );
 
   /** The surrounding field's label, unless the author named the control. */
-  protected readonly labelledBy = computed(() => this.ownLabelledBy ?? this.fieldAria.labelledBy());
+  protected readonly labelledBy = computed(
+    () => this.ownLabelledBy ?? (this.ariaLabel() ? null : this.fieldAria.labelledBy())
+  );
+
+  /**
+   * Accessible name of the strip, for one with no visible label. An
+   * `aria-labelledby` on the element wins over it, and it wins over the label
+   * of a surrounding `<wr-form-field>`.
+   */
+  readonly ariaLabel = input<string | null>(null);
 
   protected readonly describedBy = this.fieldAria.describedBy;
   protected readonly ariaInvalid = this.fieldAria.ariaInvalid;

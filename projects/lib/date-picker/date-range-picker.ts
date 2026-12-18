@@ -152,6 +152,12 @@ export class WrDateRangePicker implements FormValueControl<WrDateRange | null> {
   /** Placeholder for the end input. */
   readonly endPlaceholder = input<string>('');
 
+  /**
+   * Accessible name of the pair of fields, which become a `role="group"` under
+   * it. Each field keeps its own "Range start" / "Range end" name.
+   */
+  readonly ariaLabel = input<string | null>(null);
+
   /** Glyph rendered between the two inputs. @default '–' */
   readonly separator = input<string>('–');
 

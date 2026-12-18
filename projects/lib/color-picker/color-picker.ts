@@ -101,6 +101,7 @@ function fieldHex(rgb: WrRgb, withAlpha: boolean): string {
     // makes one directory over, for the same reason.
     role: 'group',
     '[attr.aria-labelledby]': 'labelledBy()',
+    '[attr.aria-label]': 'hostAriaLabel()',
     '[style.--wr-color-picker-hue]': 'hueCss()',
     '[style.--wr-color-picker-color]': 'opaqueCss()',
   },
@@ -148,9 +149,23 @@ export class WrColorPicker implements FormValueControl<string> {
    * wins — the same precedence `[ariaLabel]` has everywhere else.
    */
   private readonly ownLabelledBy = inject(new HostAttributeToken('aria-labelledby'), { optional: true });
+  private readonly ownAriaLabel = inject(new HostAttributeToken('aria-label'), { optional: true });
+  /** `ariaLabel` unless the author's `aria-labelledby` names it, else the author's own `aria-label`. */
+  protected readonly hostAriaLabel = computed(
+    () => (this.ownLabelledBy ? null : this.ariaLabel()) ?? this.ownAriaLabel
+  );
 
   /** The surrounding field's label, unless the author named the control. */
-  protected readonly labelledBy = computed(() => this.ownLabelledBy ?? this.fieldAria.labelledBy());
+  protected readonly labelledBy = computed(
+    () => this.ownLabelledBy ?? (this.ariaLabel() ? null : this.fieldAria.labelledBy())
+  );
+
+  /**
+   * Accessible name of the picker, for one with no visible label. An
+   * `aria-labelledby` on the element wins over it, and it wins over the label
+   * of a surrounding `<wr-form-field>`.
+   */
+  readonly ariaLabel = input<string | null>(null);
 
   /**
    * Format the control writes into `value`. See {@link WrColorFormat} — all
