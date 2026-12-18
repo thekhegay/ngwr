@@ -3089,7 +3089,7 @@ export const CSS_VARS = {
   "reference/services/density": {
     subpath: "ngwr/density",
     vars: [
-      { name: "--wr-density-field-font-min", default: "0px", scope: ":root", overrides: 4 },
+      { name: "--wr-density-field-font-min", default: "0px", scope: ":root", overrides: 5 },
       { name: "--wr-density-gap", default: "1", scope: ":root", overrides: 4 },
       { name: "--wr-density-x", default: "1", scope: ":root", overrides: 4 },
       { name: "--wr-density-y", default: "1", scope: ":root", overrides: 4 },

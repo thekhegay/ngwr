@@ -538,7 +538,7 @@ control: `button`, `input`, `textarea`, `select` (the trigger and the `.wr-optio
 frozen at the `md` height in every tier, `segmented`, `tabs` and `pagination`, which stood taller than the fields beside them, and the menu rows of `dropdown` and `context-menu`. A component with fixed geometry does not
 move, with two exceptions keyed on `:where([data-wr-density='touch'])` itself, since the multiplier would shrink them under `sm`: `calendar` raises its cell and its month arrows to 2.75rem and its width to 21rem, and `input-number` lays its two steppers in a row, each as tall as the field. `checkbox`, `radio` and `switch` keep their size and take a 2rem `touch-target` halo, not 44px: stacked in a group they stand 28px apart, and a taller halo would lie over the box above. `touch` also sets `--wr-density-field-font-min` to 16px, the floor a field
 reads its text size through (`max(<hook>, var(--wr-density-field-font-min, 0px))`):
-iPhone Safari zooms the page on focus below it. The line-height hook is not
+iPhone Safari zooms the page on focus below it. The density sheet sets the same floor under `@media (pointer: coarse)` at every density, since an app can call `withDensity()` and never pick `touch`. The line-height hook is not
 touched, so a field stays as tall as the button beside it. `--wr-density-text` is published for consumers with **no `var()` reader
 anywhere in the library**; `--wr-density-gap` is published for them too, and its
 only readers inside the library are the gaps a layout component puts between the

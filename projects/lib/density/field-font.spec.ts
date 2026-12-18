@@ -45,11 +45,21 @@ const FIELDS: [entry: string, selector: string, hook: string][] = [
 ];
 
 describe('field text in touch density', { timeout: COMPILE_TIMEOUT }, () => {
-  it('raises the floor to 16px in touch only', () => {
+  it('raises the floor to 16px in touch only, for a fine pointer', () => {
     expect(declared('density', '[data-wr-density=touch]', FLOOR)).toBe('16px');
-    for (const selector of [':root', '[data-wr-density=sm]', '[data-wr-density=md]', '[data-wr-density=lg]']) {
+    for (const selector of ['[data-wr-density=sm]', '[data-wr-density=md]', '[data-wr-density=lg]']) {
       expect(declared('density', selector, FLOOR), selector).toBe('0px');
     }
+    expect(sheet('density').split('@media')[0]).toMatch(/:root\s*\{[^}]*--wr-density-field-font-min: 0px;/);
+  });
+
+  it('raises the floor to 16px for a coarse pointer at any density', () => {
+    const css = sheet('density').replace(/\s+/g, ' ');
+    const coarse = '@media (pointer: coarse) { :root, [data-wr-density] { --wr-density-field-font-min: 16px; } }';
+
+    expect(css).toContain(coarse);
+    // After every preset, or their 0px would win at the same specificity.
+    expect(css.indexOf(coarse)).toBeGreaterThan(css.lastIndexOf('[data-wr-density=touch] {'));
   });
 
   it.each(FIELDS)('%s: %s reads its size through the floor', (entry, selector, hook) => {
