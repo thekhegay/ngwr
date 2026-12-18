@@ -50,6 +50,13 @@ describe('WrPagination jumper', () => {
     expect(field()!.value).toBe('');
   });
 
+  it('shows the name as a label that wraps the field', () => {
+    const { field } = setup();
+    const label = field()!.closest('label')!;
+    expect(label.querySelector('.wr-pagination__jump-label')!.textContent.trim()).toBe('Go to page');
+    expect(field()!.labels![0]).toBe(label);
+  });
+
   it('cancels the Enter keydown so an enclosing form is not submitted', () => {
     const { fixture, field } = setup();
     field()!.value = '4';

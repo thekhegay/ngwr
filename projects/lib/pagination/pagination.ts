@@ -142,7 +142,7 @@ export class WrPagination {
    */
   readonly showJumper = input(false, { transform: coerceBooleanProperty });
 
-  /** Jump field aria-label. Falls back to `pagination.jump`. */
+  /** Jump field label: shown before the field, and its accessible name. Falls back to `pagination.jump`. */
   readonly jumpLabel = input<string | null>(null);
 
   /** Previous-page button aria-label. Falls back to `pagination.prev`. */

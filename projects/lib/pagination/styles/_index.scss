@@ -173,6 +173,17 @@
     }
   }
 
+  // The jump field and its visible label, in the total's text style.
+  &__jumper {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--wr-space-sm);
+    color: var(--wr-pagination-total-color);
+    font-family: var(--wr-pagination-font-family);
+    font-size: var(--wr-pagination-total-font-size);
+    white-space: nowrap;
+  }
+
   &__jump {
     width: var(--wr-pagination-jump-width);
     padding-block: 0;
