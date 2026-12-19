@@ -23,6 +23,8 @@
   --wr-textarea-font-family: var(--wr-font-family-base);
   --wr-textarea-font-size: var(--wr-text-sm);
   --wr-textarea-line-height: var(--wr-control-line-height-md);
+  // The line follows the field's text floor, so 16px text on a phone never sits on a shorter line.
+  --_line: max(var(--wr-textarea-line-height), calc(var(--wr-density-field-font-min, 0px) * 1.25));
   --wr-textarea-clear-radius: var(--wr-border-radius-pill);
   --wr-textarea-actions-color: var(--wr-color-on-surface-muted);
   --wr-textarea-clear-hover-bg: color-mix(in srgb, var(--wr-color-on-surface) 6%, transparent);
@@ -143,7 +145,7 @@
     color: inherit;
     font-family: var(--wr-textarea-font-family);
     font-size: max(var(--wr-textarea-font-size), var(--wr-density-field-font-min, 0px));
-    line-height: var(--wr-textarea-line-height);
+    line-height: var(--_line);
     padding: calc(var(--wr-textarea-padding-y) * var(--wr-density-y, 1))
       calc(var(--wr-textarea-padding-x) * var(--wr-density-x, 1));
     // Native grip removed — we draw our own corner grip (&__resize) instead.
@@ -184,7 +186,7 @@
     align-items: center;
     gap: var(--wr-space-xs);
     // One line of the field's own text tall, so both centre on the first line.
-    height: var(--wr-textarea-line-height);
+    height: var(--_line);
     color: var(--wr-textarea-actions-color);
     font-size: var(--wr-textarea-font-size);
   }

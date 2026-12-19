@@ -16,6 +16,8 @@
   --wr-select-padding-x: var(--wr-control-padding-x-md);
   --wr-select-font-size: var(--wr-control-font-size-md);
   --wr-select-line-height: var(--wr-control-line-height-md);
+  // The line follows the field's text floor, so 16px text on a phone never sits on a shorter line.
+  --_line: max(var(--wr-select-line-height), calc(var(--wr-density-field-font-min, 0px) * 1.25));
   --wr-select-font-family: var(--wr-font-family-base);
   --wr-select-trigger-gap: var(--wr-space-sm);
   // A `<wr-icon>` in the trigger's leading visual, on the icon scale by the size.
@@ -181,7 +183,7 @@
       calc(var(--wr-select-padding-x) * var(--wr-density-x, 1));
     font-family: var(--wr-select-font-family);
     font-size: max(var(--wr-select-font-size), var(--wr-density-field-font-min, 0px));
-    line-height: var(--wr-select-line-height);
+    line-height: var(--_line);
     cursor: pointer;
     text-align: start;
     transition: border-color var(--wr-transition-base);
@@ -208,7 +210,7 @@
     &::before {
       content: '';
       flex: 0 0 0;
-      min-height: var(--wr-select-line-height);
+      min-height: var(--_line);
       // A pseudo-element with `content` IS a flex item, so the trigger's own
       // `gap` was applied between it and the real first child — a zero-width
       // box still gets spaced from its neighbour. Every trigger in the catalog
@@ -281,7 +283,7 @@
       calc(var(--wr-select-padding-x) * var(--wr-density-x, 1));
     // Empty / single chip-row floor = single-mode height
     // (line-height + 2×padding-y + 2×1px border), so every size + density lines up.
-    min-height: calc(var(--wr-select-line-height) + var(--wr-select-padding-y) * var(--wr-density-y, 1) * 2 + 2px);
+    min-height: calc(var(--_line) + var(--wr-select-padding-y) * var(--wr-density-y, 1) * 2 + 2px);
   }
 
   // Search-mode trigger: inline text input + chevron + clear
@@ -330,7 +332,7 @@
     color: inherit;
     font: inherit;
     font-size: max(var(--wr-select-font-size), var(--wr-density-field-font-min, 0px));
-    line-height: var(--wr-select-line-height);
+    line-height: var(--_line);
 
     &::placeholder {
       color: var(--wr-select-placeholder);
@@ -366,7 +368,7 @@
     color: inherit;
     font: inherit;
     font-size: max(var(--wr-select-font-size), var(--wr-density-field-font-min, 0px));
-    line-height: var(--wr-select-line-height);
+    line-height: var(--_line);
 
     &::placeholder {
       color: var(--wr-select-placeholder);

@@ -65,4 +65,24 @@ describe('field text in touch density', { timeout: COMPILE_TIMEOUT }, () => {
   it.each(FIELDS)('%s: %s reads its size through the floor', (entry, selector, hook) => {
     expect(declared(entry, selector, 'font-size')).toBe(`max(var(${hook}), var(${FLOOR}, 0px))`);
   });
+
+  /** entry, the selector declaring the private line, the selector drawing it, the hook the line comes from. */
+  const LINES: [entry: string, host: string, drawn: string, hook: string][] = [
+    ['input', '.wr-input', '.wr-input', '--wr-input-line-height'],
+    ['textarea', '.wr-textarea', '.wr-textarea__native', '--wr-textarea-line-height'],
+    ['select', '.wr-select', '.wr-select__trigger', '--wr-select-line-height'],
+    ['select', '.wr-select', '.wr-select__search-input', '--wr-select-line-height'],
+    ['select', '.wr-select', '.wr-select__tag-input', '--wr-select-line-height'],
+    ['cascader', '.wr-cascader', '.wr-cascader__trigger', '--wr-cascader-line-height'],
+    ['date-picker', '.wr-time-picker__input', '.wr-time-picker__input', '--wr-time-picker-input-line-height'],
+  ];
+
+  it.each(LINES)('%s: %s keeps %s at 1.25 of the floor', (entry, host, drawn, hook) => {
+    expect(declared(entry, host, '--_line')).toBe(`max(var(${hook}), calc(var(${FLOOR}, 0px) * 1.25))`);
+    expect(declared(entry, drawn, 'line-height')).toBe('var(--_line)');
+  });
+
+  it('sizes the input from the same line', () => {
+    expect(sheet('input')).toMatch(/block-size:\s*calc\(\s*var\(--_line\) \+/);
+  });
 });
