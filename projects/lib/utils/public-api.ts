@@ -80,7 +80,7 @@ export type { WrKey, WrTypeahead, WrTypeaheadItem, WrTypeaheadOptions } from './
 export { wrBadgeError, wrBadgeLog, wrBadgeWarn } from './log';
 
 // Text
-export { wrInitials, wrSlug } from './text';
+export { wrFoldSearchText, wrInitials, wrSlug } from './text';
 export type { WrInitialsOptions, WrInitialsOrder, WrInitialsStyle, WrSlugOptions } from './text';
 
 // Locale

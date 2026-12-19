@@ -59,6 +59,7 @@ import {
   wrDecimalCompare,
   wrDecimalDivide,
   wrDownloadBlob,
+  wrFoldSearchText,
   wrIsComposing,
   wrIsPrintableKey,
   wrWatchDragCancel,
@@ -70,7 +71,7 @@ import { WrTableEditCell } from './table-edit-cell';
 import { WrTableExpand } from './table-expand';
 import { WrTableFilter, markFilterSelectionChanged } from './table-filter';
 import { WrTableGroupHeader } from './table-group-header';
-import { foldSearchText, plainSearchText } from './table-search';
+import { plainSearchText } from './table-search';
 import { WrTableSelectionBar } from './table-selection-bar';
 import { WrTableSort } from './table-sort';
 import { WR_TABLE_ROUTING } from './tokens';
@@ -479,7 +480,7 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
     readonly kids: ReadonlyMap<Record<string, unknown>, readonly Record<string, unknown>[]> | null;
   }>(() => {
     const source = this.source();
-    const query = foldSearchText((this.search() ?? '').trim());
+    const query = wrFoldSearchText((this.search() ?? '').trim());
     if (!source || !query || this.total() !== null) return { rows: source, kids: null };
     const { cols, folded } = this.searchColumns();
     const matches = (row: Record<string, unknown>): boolean => {
@@ -491,7 +492,7 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
         const cached = texts[i];
         if (cached !== undefined) return cached.includes(query);
         const shown = c.column.format ? c.column.format(value, row as T) : plainSearchText(value);
-        const text = foldSearchText(shown);
+        const text = wrFoldSearchText(shown);
         texts[i] = text;
         return text.includes(query);
       });
