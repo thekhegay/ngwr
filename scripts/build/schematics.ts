@@ -59,6 +59,7 @@ const ASSETS = [
   ['component-style/schema.json', 'component-style/schema.json'],
   ['page/schema.json', 'page/schema.json'],
   ['eject/schema.json', 'eject/schema.json'],
+  ['value-input/schema.json', 'value-input/schema.json'],
 ] as const;
 
 requireBuiltLib('build:schematics');
