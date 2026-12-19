@@ -77,7 +77,7 @@ export { WR_KEYS, WR_KEY_LABELS, wrHasModifier, wrIsComposing, wrIsPrintableKey,
 export type { WrKey, WrTypeahead, WrTypeaheadItem, WrTypeaheadOptions } from './keyboard';
 
 // Log
-export { wrBadgeError, wrBadgeLog, wrBadgeWarn } from './log';
+export { wrBadgeError, wrBadgeLog, wrBadgeWarn, wrWarnObjectOptions } from './log';
 
 // Text
 export { wrFoldSearchText, wrInitials, wrSlug } from './text';

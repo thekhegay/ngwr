@@ -64,6 +64,7 @@ import {
   wrIsComposing,
   wrToClassList,
   wrFoldSearchText,
+  wrWarnObjectOptions,
   wrCheckStyles,
   wrGetFocusableElements,
   wrIsTabStop,
@@ -110,6 +111,8 @@ function sameWindow(
 ): boolean {
   return a.start === b.start && a.end === b.end && a.padTop === b.padTop && a.padBottom === b.padBottom;
 }
+
+const DEFAULT_DISPLAY = (item: unknown): string => String(item);
 
 function searchLabelOf(option: WrSelectOptionRegistration): string {
   return option.searchLabel ? option.searchLabel() : wrFoldSearchText(option.label());
@@ -451,7 +454,7 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
    * Maps an `[options]` item to its label: on its row, on the trigger when it is
    * selected, on its chip in multi mode. @default String
    */
-  readonly displayWith = input<(item: T) => string>((item: T) => String(item));
+  readonly displayWith = input<(item: T) => string>(DEFAULT_DISPLAY);
 
   /**
    * Maps an `[options]` item, or a `[loader]` result, to the value the model
@@ -1865,7 +1868,22 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
   private overlayRef: OverlayRef | null = null;
 
   constructor() {
-    if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('select');
+    if (typeof ngDevMode === 'undefined' || ngDevMode) {
+      wrCheckStyles('select');
+      const warned = new Set<string>();
+      effect(() =>
+        wrWarnObjectOptions(
+          'wr-select',
+          {
+            options: this.options(),
+            defaultDisplay: this.displayWith() === DEFAULT_DISPLAY,
+            hasValueWith: this.valueWith() !== null,
+            value: this.value(),
+          },
+          warned
+        )
+      );
+    }
     // A component destroyed while the panel is open takes its overlay with it.
     // Without this the pane stays in the CDK container forever.
     this.destroyRef.onDestroy(() => {

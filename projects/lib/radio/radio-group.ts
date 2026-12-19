@@ -12,6 +12,7 @@ import {
   HostAttributeToken,
   ViewEncapsulation,
   computed,
+  effect,
   forwardRef,
   inject,
   input,
@@ -21,11 +22,13 @@ import {
 import type { FormValueControl } from '@angular/forms/signals';
 
 import { useFormFieldAria } from 'ngwr/form';
-import { wrRandomId, wrCheckStyles, wrHostAriaLabel } from 'ngwr/utils';
+import { wrRandomId, wrCheckStyles, wrHostAriaLabel, wrWarnObjectOptions } from 'ngwr/utils';
 
 import { WrRadio } from './radio';
 import { WR_RADIO_GROUP } from './tokens';
 import type { WrRadioGroupContext } from './types';
+
+const DEFAULT_DISPLAY = (item: unknown): string => String(item);
 
 /**
  * Hosts a group of `<wr-radio>` children as a single-value selection.
@@ -88,7 +91,22 @@ import type { WrRadioGroupContext } from './types';
 })
 export class WrRadioGroup<T = unknown, V = T> implements FormValueControl<V | null>, WrRadioGroupContext {
   constructor() {
-    if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('radio');
+    if (typeof ngDevMode === 'undefined' || ngDevMode) {
+      wrCheckStyles('radio');
+      const warned = new Set<string>();
+      effect(() =>
+        wrWarnObjectOptions(
+          'wr-radio-group',
+          {
+            options: this.options(),
+            defaultDisplay: this.displayWith() === DEFAULT_DISPLAY,
+            hasValueWith: this.valueWith() !== null,
+            value: this.value(),
+          },
+          warned
+        )
+      );
+    }
     wrHostAriaLabel(() => (this.ownLabelledBy ? null : this.ariaLabel()));
   }
 
@@ -111,7 +129,7 @@ export class WrRadioGroup<T = unknown, V = T> implements FormValueControl<V | nu
   readonly options = input<readonly T[]>([]);
 
   /** Maps an `[options]` item to its label. @default String */
-  readonly displayWith = input<(item: T) => string>((item: T) => String(item));
+  readonly displayWith = input<(item: T) => string>(DEFAULT_DISPLAY);
 
   /**
    * Maps an `[options]` item to the value the model holds, so a list of objects
