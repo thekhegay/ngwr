@@ -1016,6 +1016,7 @@ export const API = {
   ],
   // <input[wrInput], textarea[wrInput]>
   WrInput: [
+    { name: "(valueInput)", description: "The field's text on every `input` event, typed as a string. A typed replacement for `(input)=\"q.set($any($event.target).value)\"`. An output only: the directive holds no `value`, so `[formField]` and `[(ngModel)]` keep binding to the native element.", type: "string" },
     { name: "size", description: "Control size.", type: "WrInputSize", default: "'md'" },
     { name: "rounded", description: "Pill-shaped corners.", type: "boolean", default: "false" },
   ],

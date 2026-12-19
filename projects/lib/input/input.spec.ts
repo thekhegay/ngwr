@@ -1,5 +1,6 @@
 import { Component, signal, viewChild } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { FormField, form } from '@angular/forms/signals';
 
 import { WrFormField } from 'ngwr/form';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -324,5 +325,56 @@ describe('WrInput emits a modifier for every documented size', () => {
     fixture.detectChanges();
     if (size === 'md') expect(el().className).not.toMatch(/wr-input--(sm|lg)/);
     else expect(el().classList).toContain(`wr-input--${size}`);
+  });
+});
+
+@Component({
+  imports: [FormField, WrInput],
+  template: `
+    <input wrInput [formField]="f.name" (valueInput)="typed.push($event)" />
+    <textarea wrInput (valueInput)="typed.push($event)"></textarea>
+  `,
+})
+class ValueInputHost {
+  readonly model = signal({ name: 'Ada' });
+  readonly f = form(this.model);
+  readonly typed: string[] = [];
+}
+
+describe('WrInput valueInput', () => {
+  let fixture: ReturnType<typeof TestBed.createComponent<ValueInputHost>>;
+
+  const type = (el: HTMLInputElement | HTMLTextAreaElement, text: string): void => {
+    el.value = text;
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+    fixture.detectChanges();
+  };
+
+  beforeEach(() => {
+    TestBed.resetTestingModule();
+    fixture = TestBed.createComponent(ValueInputHost);
+    fixture.detectChanges();
+  });
+
+  afterEach(() => fixture.destroy());
+
+  it('emits the typed string on every input event, from an input and a textarea', () => {
+    const root = fixture.nativeElement as HTMLElement;
+    type(root.querySelector('input')!, 'Ada L');
+    type(root.querySelector('textarea')!, 'notes');
+
+    expect(fixture.componentInstance.typed).toEqual(['Ada L', 'notes']);
+  });
+
+  it('leaves [formField] bound to the native element', () => {
+    const input = (fixture.nativeElement as HTMLElement).querySelector('input')!;
+    expect(input.value).toBe('Ada');
+
+    type(input, 'Grace');
+    expect(fixture.componentInstance.model().name).toBe('Grace');
+
+    fixture.componentInstance.model.set({ name: 'Linus' });
+    fixture.detectChanges();
+    expect(input.value).toBe('Linus');
   });
 });

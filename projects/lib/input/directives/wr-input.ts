@@ -6,7 +6,7 @@
  */
 
 import { coerceBooleanProperty } from '@angular/cdk/coercion';
-import { Directive, ElementRef, computed, inject, input } from '@angular/core';
+import { Directive, ElementRef, computed, inject, input, output } from '@angular/core';
 
 import { WR_FORM_FIELD, useFormFieldAria } from 'ngwr/form';
 import { wrCheckStyles } from 'ngwr/utils';
@@ -43,6 +43,7 @@ import type { WrInputSize } from '../types';
     '[attr.aria-invalid]': 'ariaInvalid()',
     '[attr.aria-describedby]': 'describedBy()',
     '[attr.aria-required]': 'ariaRequired()',
+    '(input)': 'onInput()',
   },
 })
 export class WrInput {
@@ -87,6 +88,23 @@ export class WrInput {
   private readonly fieldAria = useFormFieldAria();
   protected readonly describedBy = this.fieldAria.describedBy;
   protected readonly ariaInvalid = this.fieldAria.ariaInvalid;
+
+  /**
+   * The field's text on every `input` event, typed as a string. A typed
+   * replacement for `(input)="q.set($any($event.target).value)"`. An output
+   * only: the directive holds no `value`, so `[formField]` and `[(ngModel)]`
+   * keep binding to the native element.
+   *
+   * @example
+   * ```html
+   * <input wrInput (valueInput)="query.set($event)" />
+   * ```
+   */
+  readonly valueInput = output<string>();
+
+  protected onInput(): void {
+    this.valueInput.emit((this.host.nativeElement as HTMLInputElement).value);
+  }
 
   /** The element's own `aria-required`, read once: a hand-written one wins over the field's. */
   private readonly ownAriaRequired = this.host.nativeElement.getAttribute('aria-required');

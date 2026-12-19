@@ -42,6 +42,7 @@ import {
 })
 export default class InputComponent {
   protected readonly text = signal('Hello world');
+  protected readonly typed = signal('');
   protected readonly amount = signal(0);
   protected readonly password = signal('');
   protected readonly query = signal('ngwr');
@@ -54,6 +55,8 @@ export default class InputComponent {
 
   protected readonly snippets = {
     basic: `<input wrInput placeholder="Type here…" [(ngModel)]="text" />`,
+
+    valueInput: `<input wrInput placeholder="Type here…" (valueInput)="query.set($event)" />`,
 
     types: `<input wrInput type="email" placeholder="you@example.com" />
 <input wrInput type="number" placeholder="0" />
@@ -138,6 +141,12 @@ export class MyForm {}`,
     },
     { name: 'size', description: 'Control size.', type: `'sm' | 'md' | 'lg'`, default: `'md'` },
     { name: 'rounded', description: 'Pill-shaped corners.', type: 'boolean', default: 'false' },
+    {
+      name: '(valueInput)',
+      description: 'The field text on every `input` event, typed as a string.',
+      type: 'string',
+      default: '—',
+    },
   ];
 
   protected readonly groupApi: readonly DocApiRow[] = [
