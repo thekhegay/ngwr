@@ -242,6 +242,7 @@ ng add ngwr                                          # prompts, installs peers, 
 ng g ngwr:use WrSelect --path src/app/some.ts        # adds the import AND the @Component entry
 ng g ngwr:provider icons                             # splices a provider into bootstrap
 ng g ngwr:eject select                               # copies the component's source into src/app/ngwr/select
+ng g ngwr:value-input                                # (input)="x($any($event.target).value)" on wrInput to (valueInput)="x($event)"
 \`\`\`
 
 \`--path\` is a NAMED option on \`ngwr:use\`; only the symbol is positional, and
