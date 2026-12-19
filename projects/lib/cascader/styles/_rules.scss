@@ -371,6 +371,11 @@
     }
   }
 
+  .wr-cascader__empty {
+    padding: var(--wr-cascader-opt-py) var(--wr-cascader-opt-px);
+    color: var(--wr-cascader-opt-disabled-color);
+  }
+
   .wr-cascader__opt-label {
     flex: 1 1 auto;
     overflow: hidden;
