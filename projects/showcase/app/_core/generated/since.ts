@@ -247,6 +247,7 @@ export const UPDATED = {
   "reference/utils/wr-keys": "16.0.0",
   "reference/utils/wr-noop": "16.0.0",
   "reference/utils/wr-num-attr": "16.0.0",
+  "reference/utils/wr-query-param": "17.9.0",
   "reference/utils/wr-random-id": "16.0.0",
   "reference/utils/wr-resolve-css-color": "16.0.0",
   "reference/utils/wr-resolve-css-size": "16.0.0",

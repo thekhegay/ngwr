@@ -33,11 +33,7 @@ import {
 })
 export default class WrQueryParamPage {
   protected readonly q = wrQueryParam('q', { replaceUrl: true });
-  protected readonly page = wrQueryParam<number>('page', {
-    default: 1,
-    parse: raw => Number(raw) || 1,
-    serialize: String,
-  });
+  protected readonly page = wrQueryParam('page', { integer: true, min: 1 });
 
   protected search(event: Event): void {
     this.q.set((event.target as HTMLInputElement).value);
@@ -58,9 +54,16 @@ export default class WrQueryParamPage {
 })
 export class Orders {
   readonly q = wrQueryParam('q', { replaceUrl: true });
-  readonly page = wrQueryParam<number>('page', { default: 1, parse: raw => Number(raw) || 1, serialize: String });
+  readonly page = wrQueryParam('page', { integer: true, min: 1 });
   readonly orders = httpResource<Order[]>(() => \`/api/orders?q=\${this.q()}&page=\${this.page()}\`);
 }`;
+
+  protected readonly presetSnippet = `// One of a list: anything else in the address reads as the default.
+readonly sort = wrQueryParam('sort', { oneOf: ['asc', 'desc'], default: 'asc' });
+readonly size = wrQueryParam('size', { oneOf: [10, 20, 50], default: 10 });
+
+// A whole number: not a number, below min or above max reads as the default.
+readonly page = wrQueryParam('page', { integer: true, min: 1 });`;
 
   protected readonly typedSnippet = `readonly tags = wrQueryParam<string[]>('tags', {
   default: [],
@@ -68,14 +71,11 @@ export class Orders {
   serialize: tags => tags.join(','),
 });
 
-readonly sort = wrQueryParam<'asc' | 'desc'>('sort', {
-  default: 'asc',
-  parse: raw => (raw === 'desc' ? 'desc' : 'asc'),
-  serialize: String,
-});
+// A string, a number or a boolean needs no serialize: it is String.
+readonly on = wrQueryParam<boolean>('on', { default: false, parse: raw => raw === 'true' });
 
-// Refused by the compiler: a number needs parse and serialize.
-readonly page = wrQueryParam<number>('page', { default: 1 });`;
+// Refused by the compiler: a number needs a parse.
+readonly count = wrQueryParam<number>('count', { default: 1 });`;
 
   protected readonly api: readonly DocApiRow[] = [
     {
@@ -88,8 +88,22 @@ readonly page = wrQueryParam<number>('page', { default: 1 });`;
     {
       name: 'wrQueryParam<T>(name, options)',
       description:
-        'The typed form: `options.default`, `options.parse` and `options.serialize` are required. A `parse` that throws reads as `default`. `serialize` is called once for `default`, so a value that serializes like it is left out of the address too.',
+        'The typed form: `options.default` and `options.parse` are required, and `options.serialize` too unless `T` is a string, a number or a boolean, where it is `String`. A `parse` that throws reads as `default`. `serialize` is called once for `default`, so a value that serializes like it is left out of the address too.',
       type: '<T>(name: string, options: WrQueryParamOptions<T>) => WritableSignal<T>',
+      default: '-',
+    },
+    {
+      name: 'wrQueryParam(name, { oneOf, default })',
+      description:
+        'The preset of a fixed list. The address reads as the listed value it spells, anything else as `default`. A number matches the digits that spell it. No `parse` or `serialize`.',
+      type: '<T extends string | number>(name: string, options: WrQueryParamOneOfOptions<T>) => WritableSignal<T>',
+      default: '-',
+    },
+    {
+      name: 'wrQueryParam(name, { integer, min, max, default })',
+      description:
+        'The preset of a whole number, such as a page. `min` is 0 unless given, and `default` is `min` unless given. Not a number, a fraction, or out of range reads as `default`.',
+      type: '(name: string, options: WrQueryParamIntegerOptions) => WritableSignal<number>',
       default: '-',
     },
     {
@@ -100,8 +114,21 @@ readonly page = wrQueryParam<number>('page', { default: 1 });`;
     },
     {
       name: 'WrQueryParamOptions<T>',
-      description: '`default`, `parse`, `serialize` and `replaceUrl`.',
+      description:
+        '`default`, `parse`, `serialize` and `replaceUrl`. `serialize` is optional for a string, a number or a boolean.',
       type: '{ default: T; parse: (raw: string) => T; serialize: (value: T) => string; replaceUrl?: boolean }',
+      default: '-',
+    },
+    {
+      name: 'WrQueryParamOneOfOptions<T>',
+      description: '`oneOf`, `default` and `replaceUrl`.',
+      type: '{ oneOf: readonly T[]; default: T; replaceUrl?: boolean }',
+      default: '-',
+    },
+    {
+      name: 'WrQueryParamIntegerOptions',
+      description: '`integer: true`, `min`, `max`, `default` and `replaceUrl`.',
+      type: '{ integer: true; min?: number; max?: number; default?: number; replaceUrl?: boolean }',
       default: '-',
     },
   ];
