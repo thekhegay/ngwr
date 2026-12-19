@@ -1,5 +1,21 @@
 # Changelog
 
+## [17.9.0](https://github.com/thekhegay/ngwr/compare/v17.8.1...v17.9.0) (2026-12-19)
+
+### Features
+
+* **input:** typed text output on the input directive ([d28e6e8](https://github.com/thekhegay/ngwr/commit/d28e6e8ba2f52392ab2762b957649f9d44a179d3))
+* **select:** dev warning for object options with no label function ([21310c8](https://github.com/thekhegay/ngwr/commit/21310c82ef916685eef8a8cfd670e3cc684f48a4))
+* **select:** error state for a host-driven search ([0c875a7](https://github.com/thekhegay/ngwr/commit/0c875a71d8ec4cd46efc2a73a304398ade72c1d6))
+* **table:** error state with retry ([57d9fb3](https://github.com/thekhegay/ngwr/commit/57d9fb3e68745ee02727aeeade4f975c49ee2b3f))
+* **utils:** a typed group of query params in one signal ([4c1fa54](https://github.com/thekhegay/ngwr/commit/4c1fa54e0c768447c46ba1e63e1ab37dd188702b))
+* **utils:** one accent-folding search across filters ([7f5434b](https://github.com/thekhegay/ngwr/commit/7f5434bbd5728d4c032eb53eb97179db8dfc5408))
+* **utils:** one-of and integer presets on the query param signal ([446dc11](https://github.com/thekhegay/ngwr/commit/446dc11e35a2070bfd77f9e51fe58a6f5d45b28c))
+
+### Performance Improvements
+
+* **utils:** keep folded search texts between keystrokes ([89a6193](https://github.com/thekhegay/ngwr/commit/89a61932f4651df9f2dd6085c7fb5f6aaf0505eb))
+
 ## [17.8.1](https://github.com/thekhegay/ngwr/compare/v17.8.0...v17.8.1) (2026-12-19)
 
 ### Bug Fixes
