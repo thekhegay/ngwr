@@ -409,6 +409,7 @@ export const DOC_ROUTES: Readonly<
   "guides/overlay": {"title":"Overlay","kind":"Guide","labels":["Core"],"description":"Style ngwr's floating panels and control where focus goes."},
   "guides/scrollbar": {"title":"Scrollbar","kind":"Guide","labels":["Core"],"description":"A thumb and nothing else, in the theme's colours. Opt in for the page or for one block."},
   "guides/ssr": {"title":"Server-side rendering","kind":"Guide","labels":["Core"],"description":"Prerender and hydrate an ngwr app without mismatches."},
+  "guides/state-in-the-address": {"title":"State in the address","kind":"Guide","labels":["Guide"],"description":"Keep the tab, the page, the sort and the filters in the query string, so a reload, Back and a shared link land on the same screen."},
   "guides/testing": {"title":"Testing","kind":"Guide","labels":[],"description":"Drive ngwr components from your specs with Angular CDK test harnesses."},
   "guides/theming": {"title":"Theming","kind":"Guide","labels":["Core"],"description":"Load the theme, switch light and dark, and rebrand the palette."},
   "guides/tokens/colors": {"title":"Colors","kind":"Guide","labels":["Tokens","Reference"],"description":"The `--wr-color-*` tokens, and which one to use for fills, text and borders."},

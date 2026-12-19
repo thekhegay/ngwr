@@ -1,0 +1,97 @@
+<ngwr-doc-page
+  title="State in the address"
+  since="17.9.0"
+  description="Keep the tab, the page, the sort and the filters in the query string, so a reload, Back and a shared link land on the same screen."
+  [keywords]="[
+    'query params',
+    'url state',
+    'router',
+    'tabs',
+    'pagination',
+    'sort',
+    'filters',
+    'filter bar',
+    'replaceUrl',
+    'wrQueryParam',
+    'wrQueryParams',
+  ]"
+  [labels]="['Guide']"
+>
+  <ngwr-doc-section
+    title="A signal for each parameter"
+    description="`wrQueryParam` is a writable signal linked to one query parameter. Every control with a two-way `model()` binds to it as it binds to any signal."
+  />
+
+  <ngwr-doc-section title="Tabs" description="`[(active)]` takes the signal.">
+    <ngwr-doc-code [code]="snippets.tabs" language="angular-ts" />
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Pagination"
+    description="`[(page)]` takes a whole number. The `integer` preset reads anything else as the default."
+  >
+    <ngwr-doc-code [code]="snippets.page" language="angular-ts" />
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Table sort"
+    description="`[(sort)]` is a list of `{ key, direction }`. The address needs a text for it, so write `parse` and `serialize`."
+  >
+    <ngwr-doc-code [code]="snippets.sort" language="angular-ts" />
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="A filter bar"
+    description="`wrQueryParams` holds the filters as one object. A `patch` writes what it names in one navigation, and `resets` sends the page back to 1 when a filter changes."
+  >
+    <ngwr-doc-code [code]="snippets.filters" language="angular-ts" />
+
+    <ul>
+      <li>An absent parameter reads as its default, and writing the default removes it from the address.</li>
+      <li>Other parameters of the address and the fragment survive every write.</li>
+      <li>Back and Forward move every signal to the address they land on.</li>
+    </ul>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Push or replace"
+    description="Each write pushes a history entry unless the signal sets `replaceUrl`."
+  >
+    <div class="ngwr-table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">State</th>
+            <th scope="col">Entry</th>
+            <th scope="col">Why</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Text typed in a search box</th>
+            <td><code>replaceUrl</code></td>
+            <td>One keystroke is not a place Back should return to.</td>
+          </tr>
+          <tr>
+            <th scope="row">Tab, page, sort</th>
+            <td>Push</td>
+            <td>Back returns to the tab, the page or the order the user left.</td>
+          </tr>
+          <tr>
+            <th scope="row">A filter chosen from a list</th>
+            <td>Push, or <code>replaceUrl</code> to taste</td>
+            <td>Push when Back should undo the filter.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      One navigation carries every write of a task. It replaces only when every write asked to. See
+      <a routerLink="/reference/utils/wr-query-param">wrQueryParam</a> and
+      <a routerLink="/reference/utils/wr-query-params">wrQueryParams</a>.
+    </p>
+  </ngwr-doc-section>
+
+  <ngwr-doc-see-also [links]="related" />
+</ngwr-doc-page>

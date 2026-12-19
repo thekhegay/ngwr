@@ -124,6 +124,7 @@ export const ROUTES = {
     scrollbar: { path: 'scrollbar', title: 'Scrollbar' },
     grid: { path: 'grid', title: 'Grid' },
     forms: { path: 'forms', title: 'Forms' },
+    stateInTheAddress: { path: 'state-in-the-address', title: 'State in the address' },
     overlay: { path: 'overlay', title: 'Overlay' },
     mobile: { path: 'mobile', title: 'Mobile & responsive' },
     keyboard: { path: 'keyboard', title: 'Keyboard' },

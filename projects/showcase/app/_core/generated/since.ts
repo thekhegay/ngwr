@@ -62,6 +62,7 @@ export const SINCE = {
   "charts/waterfall-chart": "15.1.0",
   "guides/eject": "16.4.0",
   "guides/scrollbar": "15.7.0",
+  "guides/state-in-the-address": "17.9.0",
   "reference/components/bottom-nav": "17.2.0",
   "reference/components/comment": "15.5.0",
   "reference/components/copy-value": "16.0.0",
