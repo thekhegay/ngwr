@@ -648,7 +648,9 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
    * The load for the query on screen failed. Keyed by the query, so a keystroke
    * takes the error down at once, rather than when its debounced load starts.
    */
-  protected readonly loadFailed = computed(() => this.error() || this.failedQuery() === this.searchQuery());
+  protected readonly loadFailed = computed(
+    () => (this.error() && !this.loader()) || this.failedQuery() === this.searchQuery()
+  );
 
   /** Asks the loader pipeline to run the current query again. */
   private readonly retryRequests = new Subject<void>();
