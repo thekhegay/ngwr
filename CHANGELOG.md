@@ -1,5 +1,15 @@
 # Changelog
 
+## [17.10.0](https://github.com/thekhegay/ngwr/compare/v17.9.0...v17.10.0) (2026-12-19)
+
+### Features
+
+* **schematics:** value-input codemod for the typed input event ([c33a82a](https://github.com/thekhegay/ngwr/commit/c33a82ada6477d98e7e8d0972b53c33fd9dc2011))
+
+### Bug Fixes
+
+* **schematics:** value-input leaves other hosts and written values alone ([74ffcd1](https://github.com/thekhegay/ngwr/commit/74ffcd1f72e45723c715aec213d2211be4e3df5c))
+
 ## [17.9.0](https://github.com/thekhegay/ngwr/compare/v17.8.1...v17.9.0) (2026-12-19)
 
 ### Features
