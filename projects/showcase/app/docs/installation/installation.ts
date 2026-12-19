@@ -68,6 +68,10 @@ export default class InstallationPageComponent {
       command: 'ng g ngwr:eject <entry>',
       does: "Copies a component's source into the app, where ng update no longer reaches it",
     },
+    {
+      command: 'ng g ngwr:value-input',
+      does: 'Moves (input) handlers on wrInput elements to (valueInput), and lists what it left alone',
+    },
     { command: `ng update ${NGWR_PACKAGE}`, does: 'Updates from any earlier major and runs its migrations' },
   ];
 

@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Input"
-  updated="17.9.0"
+  updated="17.10.0"
   description="A directive that styles a native `<input>` or `<textarea>`."
   [keywords]="['input', 'wrInput', 'mask', 'ngx-mask', 'text']"
   [labels]="['Directive', 'a11y']"
@@ -16,7 +16,7 @@
 
   <ngwr-doc-section
     title="Typed text event"
-    description="`(valueInput)` emits the field's text as a string on every `input` event, with no `$any($event.target)`. It is an output only, so `[formField]` and `[(ngModel)]` keep binding to the native element."
+    description="`(valueInput)` emits the field's text as a string on every `input` event, with no `$any($event.target)`. It is an output only, so `[formField]` and `[(ngModel)]` keep binding to the native element. Run `ng generate ngwr:value-input` to move an app's `(input)` handlers over."
   >
     <ngwr-doc-snippet [code]="snippets.valueInput">
       <input wrInput placeholder="Type here…" (valueInput)="typed.set($event)" />
