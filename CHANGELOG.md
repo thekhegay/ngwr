@@ -1,5 +1,19 @@
 # Changelog
 
+## [17.8.0](https://github.com/thekhegay/ngwr/compare/v17.7.1...v17.8.0) (2026-12-19)
+
+### Features
+
+* aria label input on the group controls that dropped it ([900fedf](https://github.com/thekhegay/ngwr/commit/900fedfc5a4c0d91b4ed773b493c0262ea8a565f))
+* **density:** 16px field text floor under a coarse pointer at any density ([96f8e11](https://github.com/thekhegay/ngwr/commit/96f8e1166f246fd86aa23a57131403d6df2a061b))
+* no double-tap zoom on calendar, stepper, tab, segment and label taps ([7239035](https://github.com/thekhegay/ngwr/commit/723903505d12e2315276348d75930b4b9d7937ed))
+* touch sizes for the calendar, menu rows, small controls and steppers ([7591eea](https://github.com/thekhegay/ngwr/commit/7591eeaa60ac115e9a1b4fd54ee2d8735e81c030))
+
+### Bug Fixes
+
+* **form:** keep a multi-column form width in a flex row ([e260dd4](https://github.com/thekhegay/ngwr/commit/e260dd455418b58c09f15de9eb92e7c1b26fb120))
+* keep a bound aria-label of the author on the group controls ([44b7446](https://github.com/thekhegay/ngwr/commit/44b7446ded7b677f6b09b1494ad919632fc0f482))
+
 ## [17.7.1](https://github.com/thekhegay/ngwr/compare/v17.7.0...v17.7.1) (2026-12-19)
 
 ### Bug Fixes
