@@ -125,6 +125,64 @@ export class AccountDialog {
   }
 }`,
 
+    saves: `import { Component, effect, inject, signal, untracked } from '@angular/core';
+import { FormField, disabled, form, required, submit } from '@angular/forms/signals';
+import { WrAlert } from 'ngwr/alert';
+import { WrButton } from 'ngwr/button';
+import { WrDialogRef } from 'ngwr/dialog';
+import { WrFormField } from 'ngwr/form';
+import { WrInput } from 'ngwr/input';
+import { wrAction } from 'ngwr/utils/async';
+
+@Component({
+  imports: [FormField, WrAlert, WrButton, WrFormField, WrInput],
+  template: \`
+    <wr-form-field label="Name" required>
+      <input wrInput [formField]="profile.name" />
+    </wr-form-field>
+    <button wr-btn type="button" [loading]="save.loading()" (click)="send()">Save</button>
+    @if (save.status() === 'success') {
+      <wr-alert type="success">Saved</wr-alert>
+    }
+  \`,
+})
+export class ProfileDialog {
+  private readonly api = inject(ProfileApi);
+  private readonly ref = inject(WrDialogRef);
+  private readonly model = signal({ name: '' });
+
+  // Resolves the server's refusal, or null when it accepted the save.
+  protected readonly save = wrAction((profile: Profile) => this.api.save(profile));
+
+  protected readonly profile = form(this.model, path => {
+    required(path.name, { message: 'Enter a name.' });
+    disabled(path, () => this.save.loading());
+  });
+
+  constructor() {
+    this.ref.keepOpenWhile(this.profile().submitting);
+
+    // A new edit puts the form back to its resting state.
+    effect(() => {
+      this.model();
+      untracked(() => {
+        if (this.save.status() === 'success') this.save.reset();
+      });
+    });
+  }
+
+  protected async send(): Promise<void> {
+    const sent = this.model();
+    await submit(this.profile, async () => {
+      const refusal = await this.save.run(sent);
+      if (this.save.status() === 'error') {
+        return { kind: 'server', fieldTree: this.profile, message: 'Could not save. Try again.' };
+      }
+      return refusal ? [{ kind: 'server', fieldTree: this.profile.name, message: refusal }] : undefined;
+    });
+  }
+}`,
+
     catalog: `// app.config.ts: one message per error key, for every field
 provideWrI18nStaticLoader({
   en: {
