@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Command Palette"
-  updated="15.0.0"
+  updated="17.9.0"
   description="A ⌘K search box that finds and runs your app's actions."
   [keywords]="['command palette', 'cmd-k', 'spotlight', 'wr-command-palette']"
   [labels]="['Component']"
@@ -42,7 +42,7 @@
 
   <ngwr-doc-section
     title="Backed by a server"
-    description="Fetch on `(searchChange)` and feed the result into `[items]`. `serverSearch` turns off the built-in filter; `[loading]` shows “Searching…”."
+    description="Fetch on `(searchChange)` and feed the result into `[items]`. `serverSearch` turns off the built-in filter; `[loading]` shows “Searching…” and `[error]` “Could not load”."
   >
     <ngwr-doc-code [code]="snippets.server" language="angular-html" />
   </ngwr-doc-section>

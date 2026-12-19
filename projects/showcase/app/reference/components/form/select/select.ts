@@ -342,8 +342,11 @@ search: WrSelectSearchLoader<Country> = (query, { signal }) =>
   placeholder="Search a country"
   [options]="results()"
   [loading]="pending()"
+  [error]="failed()"
+  retryable
   [(value)]="picked"
   (searchChange)="onSearch($event)"
+  (searchRetry)="onSearch(query())"
 />`,
     serverSearchTs: `// Debounced by [debounceMs]; emits '' when the field is cleared.
 onSearch(query: string): void {
