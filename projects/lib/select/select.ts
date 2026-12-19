@@ -63,6 +63,7 @@ import {
   WR_LIVE_LOCALE,
   wrIsComposing,
   wrToClassList,
+  wrFoldSearchText,
   wrCheckStyles,
   wrGetFocusableElements,
   wrIsTabStop,
@@ -111,7 +112,7 @@ function sameWindow(
 }
 
 function searchLabelOf(option: WrSelectOptionRegistration): string {
-  return option.searchLabel ? option.searchLabel() : option.label().toLowerCase();
+  return option.searchLabel ? option.searchLabel() : wrFoldSearchText(option.label());
 }
 
 /** Orders two registrations as their hosts sit in the document; 0 when it cannot tell. */
@@ -1113,7 +1114,7 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
   /** Lowercased labels of `dynamicOptions()`, by index: a query reads them, and never `displayWith`. */
   private readonly dynamicSearchLabels = computed<readonly string[]>(() => {
     const label = this.displayWith();
-    return this.dynamicOptions().map(it => label(it).toLowerCase());
+    return this.dynamicOptions().map(it => wrFoldSearchText(label(it)));
   });
 
   // --- Virtual scroll (data-array path) --------------------------------------
@@ -1143,7 +1144,7 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
   protected readonly filteredDynamicOptions = computed<readonly T[]>(() => {
     const items = this.dynamicOptions();
     if (!this.clientFilter()) return items;
-    const q = this.searchQuery().trim().toLowerCase();
+    const q = wrFoldSearchText(this.searchQuery().trim());
     if (!q) return items;
     const labels = this.dynamicSearchLabels();
     return items.filter((_, i) => labels[i].includes(q));
@@ -1310,7 +1311,7 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
     this.registryVersion();
     const list = this.registrations;
     if (!this.isSearchable() || !this.clientFilter()) return list.size;
-    const q = this.searchQuery().trim().toLowerCase();
+    const q = wrFoldSearchText(this.searchQuery().trim());
     if (!q) return list.size;
     let count = 0;
     for (const o of list.values()) {
@@ -1509,7 +1510,7 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
   /** Search mode: is this option hidden by the current query? @internal */
   private isOptionHidden(option: WrSelectOptionRegistration): boolean {
     if (!this.isSearchable() || !this.clientFilter()) return false;
-    const q = this.searchQuery().trim().toLowerCase();
+    const q = wrFoldSearchText(this.searchQuery().trim());
     if (!q) return false;
     return !searchLabelOf(option).includes(q);
   }

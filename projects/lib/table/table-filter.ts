@@ -9,7 +9,7 @@ import { Component, ViewEncapsulation, computed, input, output, signal } from '@
 
 import { WrDropdown, WrDropdownMenu } from 'ngwr/dropdown';
 import { useI18nFormatter, useI18nText } from 'ngwr/i18n';
-import { wrIsComposing, wrCheckStyles } from 'ngwr/utils';
+import { wrIsComposing, wrCheckStyles, wrFoldSearchText } from 'ngwr/utils';
 
 import type { WrTableFilterItem } from './types';
 
@@ -102,10 +102,10 @@ export class WrTableFilter {
 
   /** Filtered + selection-tracked view of items. */
   protected readonly visible = computed<WrTableFilterItem[]>(() => {
-    const q = this.query().trim().toLowerCase();
+    const q = wrFoldSearchText(this.query().trim());
     const all = this.items();
     if (!q) return [...all];
-    return all.filter(i => i.title.toLowerCase().includes(q));
+    return all.filter(i => wrFoldSearchText(i.title).includes(q));
   });
 
   protected readonly selectedCount = computed(() => {

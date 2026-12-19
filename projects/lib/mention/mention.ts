@@ -32,7 +32,7 @@ import {
 
 import { wrReadI18nText, useI18nFormatter } from 'ngwr/i18n';
 import { WR_OVERLAY, wrFollowDirection } from 'ngwr/overlay';
-import { wrIsComposing, wrToClassList, wrCheckStyles, type WrClassInput } from 'ngwr/utils';
+import { wrIsComposing, wrToClassList, wrCheckStyles, wrFoldSearchText, type WrClassInput } from 'ngwr/utils';
 
 import { getCaretCoordinates } from './caret';
 import { WrMentionPanel, wrMentionOptionId } from './mention-panel';
@@ -470,8 +470,8 @@ export class WrMention<T extends WrMentionItem = WrMentionItem> {
     const display = this.displayWith();
     if (!query) return items;
     if (custom) return items.filter(item => custom(query, item));
-    const q = query.toLowerCase();
-    return items.filter(item => display(item).toLowerCase().includes(q));
+    const q = wrFoldSearchText(query);
+    return items.filter(item => wrFoldSearchText(display(item)).includes(q));
   }
 
   private setActive(i: number): void {
