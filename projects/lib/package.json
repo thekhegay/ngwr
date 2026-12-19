@@ -1,6 +1,6 @@
 {
   "name": "ngwr",
-  "version": "17.7.1",
+  "version": "17.8.0",
   "bin": {
     "ngwr-mcp": "mcp/server.js"
   },
