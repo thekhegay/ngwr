@@ -81,6 +81,18 @@ describe('ng g ngwr:value-input', () => {
     expect(warn.filter(line => line.startsWith('  src/'))).toHaveLength(2);
   });
 
+  it('leaves a wrInput on another element and a handler that writes the value, and says why', () => {
+    const source = [
+      '<div wrInput (input)="go($any($event.target).value)"></div>',
+      '<input wrInput (input)="$any($event.target).value = trim($any($event.target).value)" />',
+    ].join('\n');
+    const { tree, warn } = run({ '/src/a.html': source });
+
+    expect(read(tree, '/src/a.html')).toBe(source);
+    expect(warn.join('\n')).toContain('attaches only to');
+    expect(warn.join('\n')).toContain('writes');
+  });
+
   it('never touches an element without wrInput', () => {
     const source = [
       '<input (input)="go($any($event.target).value)" />',

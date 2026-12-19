@@ -29,6 +29,7 @@ interface Rewrite {
 const OPEN_TAG = /<([A-Za-z][\w:-]*)((?:"[^"]*"|'[^']*'|[^>"'])*)>/g;
 const ATTRIBUTE = /([^\s=<>"'/]+)(?:\s*=\s*("[^"]*"|'[^']*'|[^\s>"']+))?/g;
 const TARGET_VALUE = /\$any\(\s*\$event\.target\s*\)\.value(?![\w$])/g;
+const ASSIGNED_VALUE = /\$any\(\s*\$event\.target\s*\)\.value\s*=(?!=)/;
 
 const IGNORE_DIRS = new Set(['node_modules', 'dist', '.git', '.cache', '.angular', 'coverage', '.next', '.nuxt']);
 
@@ -56,6 +57,10 @@ function rewriteValueInput(template: string): Rewrite {
 
     const skip = (reason: string): void => void skipped.push({ offset: input.start, reason });
 
+    if (!/^(input|textarea)$/i.test(tag[1])) {
+      skip('`wrInput` attaches only to `<input>` and `<textarea>`');
+      continue;
+    }
     if (attrs.some(attr => attr.name === '(valueInput)')) {
       skip('the element already has `(valueInput)`');
       continue;
@@ -69,6 +74,10 @@ function rewriteValueInput(template: string): Rewrite {
     const next = handler.replace(TARGET_VALUE, '$event');
     if (next === handler) {
       skip('the handler does not read `$any($event.target).value`');
+      continue;
+    }
+    if (ASSIGNED_VALUE.test(handler)) {
+      skip('the handler writes `$any($event.target).value`');
       continue;
     }
     if (handler.replace(TARGET_VALUE, '').includes('$event')) {
