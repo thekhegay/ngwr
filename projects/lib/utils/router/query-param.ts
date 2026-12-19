@@ -26,7 +26,14 @@ import {
   Router,
 } from '@angular/router';
 
-import type { WrQueryParamOptions, WrQueryParamStringOptions } from './types';
+import type {
+  WrQueryParamIntegerOptions,
+  WrQueryParamOneOfOptions,
+  WrQueryParamOptions,
+  WrQueryParamPrimitiveOptions,
+  WrQueryParamSpec,
+  WrQueryParamStringOptions,
+} from './types';
 
 /** One signal following one parameter. */
 interface Follower {
@@ -136,12 +143,104 @@ class WrQueryParams {
   }
 }
 
+/** What a group of parameters needs of one besides its signal. */
+interface QueryParamHandle {
+  readonly sig: WritableSignal<unknown>;
+  readonly fallback: unknown;
+  /** The address form of a value, `null` for the default. */
+  readonly encode: (value: unknown) => string | null;
+}
+
+interface Resolved {
+  readonly fallback: unknown;
+  readonly parse: (raw: string) => unknown;
+  readonly serialize: (value: unknown) => string;
+}
+
+function resolve(options: WrQueryParamSpec): Resolved {
+  if ('parse' in options) {
+    return {
+      fallback: options.default,
+      parse: options.parse as (raw: string) => unknown,
+      serialize: (options.serialize ?? String) as (value: unknown) => string,
+    };
+  }
+  if ('oneOf' in options) {
+    const { oneOf, default: fallback } = options;
+    return {
+      fallback,
+      parse: raw => oneOf.find(value => String(value) === raw) ?? fallback,
+      serialize: String,
+    };
+  }
+  if ('integer' in options) {
+    const min = options.min ?? 0;
+    const max = options.max ?? Infinity;
+    const fallback = options.default ?? min;
+    return {
+      fallback,
+      parse: raw => {
+        const value = /^[+-]?\d+$/.test(raw) ? Number(raw) : NaN;
+        return Number.isSafeInteger(value) && value >= min && value <= max ? value : fallback;
+      },
+      serialize: String,
+    };
+  }
+  return { fallback: options.default ?? '', parse: raw => raw, serialize: value => value as string };
+}
+
+/** The signal behind `wrQueryParam`; needs an injection context. */
+function createParam(name: string, options: WrQueryParamSpec): QueryParamHandle {
+  const params = inject(WrQueryParams);
+  const { fallback, parse, serialize } = resolve(options);
+  const replaceUrl = options.replaceUrl ?? false;
+
+  let fallbackRaw: string | undefined;
+  try {
+    fallbackRaw = serialize(fallback);
+  } catch {
+    fallbackRaw = undefined;
+  }
+
+  const decode = (raw: string | null): unknown => {
+    if (raw === null) return fallback;
+    try {
+      return parse(raw);
+    } catch {
+      return fallback;
+    }
+  };
+  const encode = (value: unknown): string | null => {
+    if (Object.is(value, fallback)) return null;
+    const raw = serialize(value);
+    return raw === fallbackRaw ? null : raw;
+  };
+
+  const raw = params.raw(name);
+  const sig = signal<unknown>(decode(raw));
+  const write = sig.set.bind(sig);
+  const follower: Follower = { name, raw, decode, write };
+
+  sig.set = value => {
+    const next = encode(value);
+    follower.raw = next;
+    write(value);
+    params.write(follower, next, replaceUrl);
+  };
+  sig.update = fn => sig.set(fn(untracked(sig)));
+
+  inject(DestroyRef).onDestroy(params.follow(follower));
+  return { sig, fallback, encode };
+}
+
 /**
  * A writable signal linked to one query parameter.
  *
  * ```ts
  * readonly q = wrQueryParam('q');
  * readonly page = wrQueryParam<number>('page', { default: 1, parse: raw => Number(raw) || 1, serialize: String });
+ * readonly sort = wrQueryParam('sort', { oneOf: ['asc', 'desc'], default: 'asc' });
+ * readonly size = wrQueryParam('size', { integer: true, min: 1, default: 20 });
  * ```
  *
  * - **Reads** follow the address: Back, Forward and any navigation that
@@ -159,9 +258,13 @@ class WrQueryParams {
  *   it produced. A navigation of this signal's own that is cancelled, fails
  *   or is superseded leaves the address as it was, and the signal reads it
  *   again: a lost write is read back, never kept.
- * - **A string needs no options.** Any other `T` needs `default`, `parse` and
- *   `serialize`. The address is user input: a `parse` that throws reads as
+ * - **A string needs no options.** Any other `T` needs `default` and `parse`,
+ *   and `serialize` unless `T` is a string, a number or a boolean, where it is
+ *   `String`. The address is user input: a `parse` that throws reads as
  *   `default`, and what else it cannot read is for it to decide.
+ * - **Presets.** `oneOf` holds one of a list, anything else reading as
+ *   `default`; `integer` with `min` and `max` holds a whole number in range.
+ *   Neither needs `parse` or `serialize`.
  * - **Lifetime.** Needs an injection context and follows the address until that
  *   context is destroyed. A write already made is navigated all the same,
  *   unless it was waiting for the navigation that destroyed the context: the
@@ -173,59 +276,29 @@ class WrQueryParams {
  * Lives in `ngwr/utils/router`, since `@angular/router` is an optional peer.
  *
  * @param name - The parameter's name in the address.
- * @param options - `default` and `replaceUrl`, plus `parse` and `serialize` for a type other than `string`.
+ * @param options - `default` and `replaceUrl`, plus `parse` and `serialize` for a type other than `string`, or the `oneOf` or `integer` preset.
  * @returns The signal.
  */
 export function wrQueryParam(name: string, options?: WrQueryParamStringOptions): WritableSignal<string>;
+// eslint-disable-next-line no-redeclare -- an overload for the preset of a fixed list
+export function wrQueryParam<const T extends string | number>(
+  name: string,
+  options: WrQueryParamOneOfOptions<T>
+): WritableSignal<T>;
+// eslint-disable-next-line no-redeclare -- an overload for the preset of an integer
+export function wrQueryParam(name: string, options: WrQueryParamIntegerOptions): WritableSignal<number>;
 // eslint-disable-next-line no-redeclare -- an overload, so `T` is inferred from `parse`
 export function wrQueryParam<T>(name: string, options: WrQueryParamOptions<T>): WritableSignal<T>;
-// eslint-disable-next-line no-redeclare -- the implementation behind the two overloads
-export function wrQueryParam<T>(
+// eslint-disable-next-line no-redeclare -- an overload where `serialize` is `String`
+export function wrQueryParam<T extends string | number | boolean>(
   name: string,
-  options: WrQueryParamStringOptions | WrQueryParamOptions<T> = {}
-): WritableSignal<T> {
+  options: WrQueryParamPrimitiveOptions<T>
+): WritableSignal<T>;
+// eslint-disable-next-line no-redeclare -- the implementation behind the overloads
+export function wrQueryParam(name: string, options: WrQueryParamSpec = {}): WritableSignal<unknown> {
   assertInInjectionContext(wrQueryParam);
-  const params = inject(WrQueryParams);
-  const typed = 'parse' in options ? options : null;
-  const fallback = (typed ? typed.default : (options.default ?? '')) as T;
-  const parse = typed ? typed.parse : (raw: string): T => raw as T;
-  const serialize = typed ? typed.serialize : (value: T): string => value as string;
-  const replaceUrl = options.replaceUrl ?? false;
-
-  let fallbackRaw: string | undefined;
-  try {
-    fallbackRaw = serialize(fallback);
-  } catch {
-    fallbackRaw = undefined;
-  }
-
-  const decode = (raw: string | null): T => {
-    if (raw === null) return fallback;
-    try {
-      return parse(raw);
-    } catch {
-      return fallback;
-    }
-  };
-  const encode = (value: T): string | null => {
-    if (Object.is(value, fallback)) return null;
-    const raw = serialize(value);
-    return raw === fallbackRaw ? null : raw;
-  };
-
-  const raw = params.raw(name);
-  const sig = signal<T>(decode(raw));
-  const write = sig.set.bind(sig);
-  const follower: Follower = { name, raw, decode, write: write as (value: unknown) => void };
-
-  sig.set = value => {
-    const next = encode(value);
-    follower.raw = next;
-    write(value);
-    params.write(follower, next, replaceUrl);
-  };
-  sig.update = fn => sig.set(fn(untracked(sig)));
-
-  inject(DestroyRef).onDestroy(params.follow(follower));
-  return sig;
+  return createParam(name, options).sig;
 }
+
+export { createParam };
+export type { QueryParamHandle };

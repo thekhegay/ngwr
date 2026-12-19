@@ -1,6 +1,7 @@
 <ngwr-doc-page
   title="wrQueryParam"
   since="15.5.0"
+  updated="17.9.0"
   description="A writable signal linked to one query parameter: follows the address, writes it on set, one navigation per task, the default left out."
   [keywords]="[
     'wrQueryParam',
@@ -35,8 +36,15 @@
   </ngwr-doc-section>
 
   <ngwr-doc-section
+    title="Presets"
+    description="The two parameters every list screen has need no `parse` or `serialize`. `oneOf` holds one of a list, `integer` a whole number in range. What the address holds outside them reads as the default."
+  >
+    <ngwr-doc-code [code]="presetSnippet" language="angular-ts" />
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
     title="A typed parameter"
-    description="A string needs no options. Any other type needs `default`, `parse` and `serialize`, and the compiler refuses one without them. The address is user input: a `parse` that throws reads as `default`."
+    description="A string needs no options. Any other type needs `default` and `parse`, and `serialize` unless it is a string, a number or a boolean. The compiler refuses one without them. The address is user input: a `parse` that throws reads as `default`."
   >
     <ngwr-doc-code [code]="typedSnippet" language="angular-ts" />
   </ngwr-doc-section>

@@ -7,4 +7,11 @@
 
 export { wrQueryParam } from './query-param';
 export { withRenderOnNavigation } from './render-on-navigation';
-export type { WrQueryParamOptions, WrQueryParamStringOptions } from './types';
+export type {
+  WrQueryParamIntegerOptions,
+  WrQueryParamOneOfOptions,
+  WrQueryParamOptions,
+  WrQueryParamPrimitiveOptions,
+  WrQueryParamSpec,
+  WrQueryParamStringOptions,
+} from './types';
