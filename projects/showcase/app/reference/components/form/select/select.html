@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Select"
-  updated="17.3.0"
+  updated="17.9.0"
   description="Pick one or several values from a list, with search and free-text tags."
   [keywords]="['select', 'wr-select', 'wr-option', 'overlay']"
   [labels]="['Component', 'CDK Overlay']"
@@ -309,7 +309,7 @@
 
   <ngwr-doc-section
     title="Server-side search"
-    description="Fetch on `(searchChange)`, pass the results to `[options]` and `[loading]`, and add `serverSearch` to turn off the local filter."
+    description="Fetch on `(searchChange)`, pass the results to `[options]` and `[loading]`, and add `serverSearch` to turn off the local filter. When the request fails, set `[error]` for the error row; with `retryable`, its button emits `(searchRetry)`."
   >
     <ngwr-doc-snippet
       [files]="[

@@ -558,6 +558,22 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
    */
   readonly retryable = input(false, { transform: coerceBooleanProperty });
 
+  /**
+   * Search mode: the host's own search failed. Shows the error row in place of
+   * "no results", for a select fed through `(searchChange)` and `[options]`
+   * (a `[loader]` reports its own failures). Clear it when the host searches
+   * again. With `retryable`, the row's button emits {@link searchRetry}.
+   *
+   * @default false
+   */
+  readonly error = input(false, { transform: coerceBooleanProperty });
+
+  /**
+   * Search mode: the error row's retry was pressed on a select with no
+   * `[loader]`. Run the search again for the current query.
+   */
+  readonly searchRetry = output<void>();
+
   /** Search mode: label of the retry action on the error row. Falls back to `select.retry`. */
   readonly retryText = input<string | null>(null);
 
@@ -628,7 +644,7 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
    * The load for the query on screen failed. Keyed by the query, so a keystroke
    * takes the error down at once, rather than when its debounced load starts.
    */
-  protected readonly loadFailed = computed(() => this.failedQuery() === this.searchQuery());
+  protected readonly loadFailed = computed(() => this.error() || this.failedQuery() === this.searchQuery());
 
   /** Asks the loader pipeline to run the current query again. */
   private readonly retryRequests = new Subject<void>();
@@ -2054,6 +2070,10 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
   /** Runs the loader again for the query that failed, unless a retry is already in flight. @internal */
   private retryLoad(): void {
     if (this.retrying()) return;
+    if (!this.loader()) {
+      this.searchRetry.emit();
+      return;
+    }
     this.retryRequests.next();
   }
 
