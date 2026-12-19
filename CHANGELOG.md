@@ -1,5 +1,13 @@
 # Changelog
 
+## [17.8.1](https://github.com/thekhegay/ngwr/compare/v17.8.0...v17.8.1) (2026-12-19)
+
+### Bug Fixes
+
+* **cascader:** keep the no options row out of the option harness ([e732230](https://github.com/thekhegay/ngwr/commit/e73223009d20840f35cfed38b84f532acb0099ff))
+* **density:** field line follows the 16px text floor on a phone ([85ce529](https://github.com/thekhegay/ngwr/commit/85ce52991e675f26c70eb0d56c585474e817c22e))
+* **select:** say there are no options in an empty panel ([901040b](https://github.com/thekhegay/ngwr/commit/901040bf7b99b71cdeec4100fa37be9a089dfee0))
+
 ## [17.8.0](https://github.com/thekhegay/ngwr/compare/v17.7.1...v17.8.0) (2026-12-19)
 
 ### Features
