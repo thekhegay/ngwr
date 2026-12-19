@@ -1868,8 +1868,8 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
   private overlayRef: OverlayRef | null = null;
 
   constructor() {
+    if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('select');
     if (typeof ngDevMode === 'undefined' || ngDevMode) {
-      wrCheckStyles('select');
       const warned = new Set<string>();
       effect(() =>
         wrWarnObjectOptions(

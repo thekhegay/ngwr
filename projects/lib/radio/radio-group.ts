@@ -91,8 +91,8 @@ const DEFAULT_DISPLAY = (item: unknown): string => String(item);
 })
 export class WrRadioGroup<T = unknown, V = T> implements FormValueControl<V | null>, WrRadioGroupContext {
   constructor() {
+    if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('radio');
     if (typeof ngDevMode === 'undefined' || ngDevMode) {
-      wrCheckStyles('radio');
       const warned = new Set<string>();
       effect(() =>
         wrWarnObjectOptions(
