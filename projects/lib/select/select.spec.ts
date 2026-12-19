@@ -3948,3 +3948,40 @@ describe('WrSelect open and close from code', () => {
     expect([before.opened(), before.closed()]).toEqual([1, 0]);
   });
 });
+
+@Component({
+  imports: [WrSelect],
+  template: `<wr-select ariaLabel="City" [options]="[]" [loading]="loading()" />`,
+})
+class NoOptionsHost {
+  readonly loading = signal(false);
+}
+
+describe('WrSelect with no options', () => {
+  let fixture: ReturnType<typeof TestBed.createComponent<NoOptionsHost>>;
+
+  const emptyRow = (): HTMLElement | null => document.querySelector<HTMLElement>('.wr-select-panel__empty');
+
+  beforeEach(() => {
+    TestBed.resetTestingModule();
+    fixture = TestBed.createComponent(NoOptionsHost);
+    fixture.detectChanges();
+    (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('[role="combobox"]')!.click();
+    fixture.detectChanges();
+  });
+
+  afterEach(() => fixture.destroy());
+
+  it('says so instead of opening an empty box', () => {
+    expect(emptyRow()!.textContent.trim()).toBe('No options');
+    expect(emptyRow()!.getAttribute('role')).toBe('option');
+  });
+
+  it('shows the loading row, not the empty one, while loading', () => {
+    fixture.componentInstance.loading.set(true);
+    fixture.detectChanges();
+
+    expect(emptyRow()).toBeNull();
+    expect(document.querySelector('.wr-select-panel__loading')).not.toBeNull();
+  });
+});

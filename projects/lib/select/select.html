@@ -547,6 +547,12 @@
       </div>
     }
 
+    @if (hasNoOptions()) {
+      <div class="wr-select-panel__empty" role="option" aria-selected="false" aria-disabled="true">
+        {{ resolvedNoOptions() }}
+      </div>
+    }
+
     <!-- A failed load, in place of "no results". An option for the same reason as
          that row. While it offers a retry it is the option that runs the loader
          again: the field's aria-activedescendant names it, Enter there reaches it,
