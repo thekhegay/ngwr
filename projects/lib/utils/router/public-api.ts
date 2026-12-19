@@ -6,6 +6,8 @@
  */
 
 export { wrQueryParam } from './query-param';
+export { wrQueryParams } from './query-params';
+export type { WrQueryParamsRef } from './query-params';
 export { withRenderOnNavigation } from './render-on-navigation';
 export type {
   WrQueryParamIntegerOptions,
@@ -13,5 +15,8 @@ export type {
   WrQueryParamOptions,
   WrQueryParamPrimitiveOptions,
   WrQueryParamSpec,
+  WrQueryParamSpecValue,
   WrQueryParamStringOptions,
+  WrQueryParamsOptions,
+  WrQueryParamsValue,
 } from './types';

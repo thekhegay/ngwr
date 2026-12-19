@@ -580,6 +580,7 @@ export const DOC_ROUTES: Readonly<
   "reference/utils/wr-num-attr": {"title":"wrNumAttr","kind":"Util","labels":["Util"],"description":"Input transform that coerces a bound value to a number, with a fallback."},
   "reference/utils/wr-poll": {"title":"wrPoll","kind":"Util","labels":["Util"],"description":"Reloads a resource on an interval: one timer shared across the app, paused while the page is hidden, a loading resource skipped on its turn."},
   "reference/utils/wr-query-param": {"title":"wrQueryParam","kind":"Util","labels":["Util"],"description":"A writable signal linked to one query parameter: follows the address, writes it on set, one navigation per task, the default left out."},
+  "reference/utils/wr-query-params": {"title":"wrQueryParams","kind":"Util","labels":["Util"],"description":"Several query parameters as one object: a filter bar in the address, written in one navigation, with the page set back when a filter changes."},
   "reference/utils/wr-random-id": {"title":"wrRandomId","kind":"Util","labels":["Util"],"description":"Short prefixed random id, for `<label for>` and `aria-describedby` pairs."},
   "reference/utils/wr-resolve-css-color": {"title":"wrResolveCssColor","kind":"Util","labels":["Util"],"description":"Resolves a CSS colour, such as a `var()` or `light-dark()`, to a value a canvas can paint with."},
   "reference/utils/wr-resolve-css-size": {"title":"wrResolveCssSize","kind":"Util","labels":["Util"],"description":"Turns a size into a CSS value and, when it can, a pixel number."},

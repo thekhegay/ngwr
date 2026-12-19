@@ -572,6 +572,12 @@ export const INSTALL = {
       { path: "ngwr/pagination", symbols: ["WrPagination"], declarables: ["WrPagination"], styled: true },
       { path: "ngwr/utils/router", symbols: ["wrQueryParam"], declarables: [], styled: false },
   ],
+  "reference/utils/wr-query-params": [
+      { path: "ngwr/button", symbols: ["WrButton"], declarables: ["WrButton"], styled: true },
+      { path: "ngwr/input", symbols: ["WrInput"], declarables: ["WrInput"], styled: true },
+      { path: "ngwr/pagination", symbols: ["WrPagination"], declarables: ["WrPagination"], styled: true },
+      { path: "ngwr/utils/router", symbols: ["wrQueryParams"], declarables: [], styled: false },
+  ],
   "reference/utils/wr-slug": [
       { path: "ngwr/utils", symbols: ["wrSlug"], declarables: [], styled: false },
   ],

@@ -100,7 +100,7 @@ interface WrQueryParamIntegerOptions extends Pick<WrQueryParamStringOptions, 're
   readonly default?: number;
 }
 
-/** Every shape of options one parameter of a group takes. */
+/** Every shape of options one parameter of a {@link wrQueryParams} group takes. */
 type WrQueryParamSpec =
   | WrQueryParamStringOptions
   | WrQueryParamOneOfOptions<string | number>
@@ -109,11 +109,37 @@ type WrQueryParamSpec =
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   | WrQueryParamOptions<any>;
 
+/** The value one parameter of a {@link wrQueryParams} group holds, read off its options. */
+type WrQueryParamSpecValue<S> = S extends { readonly parse: (raw: string) => infer T }
+  ? T
+  : S extends { readonly oneOf: readonly (infer T)[] }
+    ? T
+    : S extends { readonly integer: true }
+      ? number
+      : string;
+
+/** The object a {@link wrQueryParams} group holds. */
+type WrQueryParamsValue<S extends Readonly<Record<string, WrQueryParamSpec>>> = {
+  readonly [K in keyof S]: WrQueryParamSpecValue<S[K]>;
+};
+
+/** Options of a {@link wrQueryParams} group. */
+interface WrQueryParamsOptions<K extends string = string> extends Pick<WrQueryParamStringOptions, 'replaceUrl'> {
+  /**
+   * Keys set back to their default whenever a `patch` changes another key
+   * and does not name them itself: the page number of a filter bar.
+   */
+  readonly resets?: readonly K[];
+}
+
 export type {
   WrQueryParamIntegerOptions,
   WrQueryParamOneOfOptions,
   WrQueryParamOptions,
   WrQueryParamPrimitiveOptions,
   WrQueryParamSpec,
+  WrQueryParamSpecValue,
   WrQueryParamStringOptions,
+  WrQueryParamsOptions,
+  WrQueryParamsValue,
 };

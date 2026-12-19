@@ -321,6 +321,7 @@ describe('the surfaces that draw it', () => {
       'wrSlug',
       'wrPoll',
       'wrQueryParam',
+      'wrQueryParams',
       'withRenderOnNavigation',
       'wrFeature',
       'WR_LIVE_LOCALE',
