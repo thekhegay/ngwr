@@ -47,6 +47,7 @@ export const GUIDES_SIDEBAR: readonly SidebarGroup[] = [
   wrLink(ROUTES.guides, ROUTES.guides.grid),
   // Cross-cutting subsystems users typically meet later.
   wrLink(ROUTES.guides, ROUTES.guides.forms),
+  wrLink(ROUTES.guides, ROUTES.guides.stateInTheAddress),
   wrLink(ROUTES.guides, ROUTES.guides.overlay),
   wrLink(ROUTES.guides, ROUTES.guides.mobile),
   {

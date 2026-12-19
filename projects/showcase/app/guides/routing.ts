@@ -22,6 +22,10 @@ export default [
   { path: guides.scrollbar.path, loadComponent: () => import('./scrollbar/scrollbar') },
   { path: guides.grid.path, loadComponent: () => import('./grid/grid') },
   { path: guides.forms.path, loadComponent: () => import('./forms/forms') },
+  {
+    path: guides.stateInTheAddress.path,
+    loadComponent: () => import('./state-in-the-address/state-in-the-address'),
+  },
   { path: guides.overlay.path, loadComponent: () => import('./overlay/overlay') },
   { path: guides.mobile.path, loadComponent: () => import('./mobile/mobile') },
   { path: guides.keyboard.path, loadComponent: () => import('./keyboard/keyboard') },

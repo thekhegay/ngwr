@@ -152,6 +152,14 @@ export const RELATED: Readonly<Record<string, readonly string[]>> = {
     'reference/components/toast',
     'guides/csp',
   ],
+  'guides/state-in-the-address': [
+    'reference/utils/wr-query-params',
+    'reference/utils/wr-query-param',
+    'reference/components/tabs',
+    'reference/components/pagination',
+    'reference/components/table',
+    'reference/components/select',
+  ],
   'guides/testing': ['guides/overlay', 'guides/forms', 'guides/translations/overview'],
   'guides/theming': [
     'reference/services/theme',
@@ -543,6 +551,7 @@ export const RELATED: Readonly<Record<string, readonly string[]>> = {
     'guides/mobile',
   ],
   'reference/components/pagination': [
+    'guides/state-in-the-address',
     'reference/components/table',
     'reference/components/list',
     'reference/components/virtual-scroll',
@@ -592,10 +601,10 @@ export const RELATED: Readonly<Record<string, readonly string[]>> = {
     'guides/forms',
   ],
   'reference/components/select': [
+    'guides/state-in-the-address',
     'reference/components/cascader',
     'reference/components/tree',
     'reference/components/transfer',
-    'reference/components/radio',
     'reference/components/form-field',
     'guides/forms',
   ],
@@ -663,14 +672,15 @@ export const RELATED: Readonly<Record<string, readonly string[]>> = {
     'guides/forms',
   ],
   'reference/components/table': [
+    'guides/state-in-the-address',
     'reference/components/tree',
     'reference/components/sortable-list',
-    'reference/components/date-stamp',
     'reference/components/descriptions',
     'reference/utils/wr-download-blob',
     'guides/mobile',
   ],
   'reference/components/tabs': [
+    'guides/state-in-the-address',
     'reference/components/segmented',
     'reference/components/collapse',
     'reference/components/stepper',

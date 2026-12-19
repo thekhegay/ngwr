@@ -326,6 +326,7 @@ describe('the surfaces that draw it', () => {
       'wrFeature',
       'WR_LIVE_LOCALE',
       'Scrollbar',
+      'State in the address',
       'Eject a component',
     ]);
   });
