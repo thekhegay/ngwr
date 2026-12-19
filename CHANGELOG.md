@@ -1,5 +1,23 @@
 # Changelog
 
+## [17.7.1](https://github.com/thekhegay/ngwr/compare/v17.7.0...v17.7.1) (2026-12-19)
+
+### Bug Fixes
+
+* **command-palette:** end a long placeholder in an ellipsis ([cdf05fb](https://github.com/thekhegay/ngwr/commit/cdf05fbbc77718a16c8fd161cdf837a58cf235af))
+* **drawer:** keep a side drawer footer above the home indicator ([5492bbe](https://github.com/thekhegay/ngwr/commit/5492bbe026279c5188c8663a252665c1f4a43dba))
+* **input-number:** an integer keypad for whole non-negative numbers ([e4e05b3](https://github.com/thekhegay/ngwr/commit/e4e05b3c606dec3fee4cbf8d458af845ba6a3e3a))
+* **schema-form:** keep a multi-column form width in a flex row ([0a5ab86](https://github.com/thekhegay/ngwr/commit/0a5ab8645afd2c26680bd462aeaa37700bf2ee38))
+
+### Performance Improvements
+
+* **table:** attach column drag only when columns can be reordered ([dbde123](https://github.com/thekhegay/ngwr/commit/dbde123056fc10a48c47aa220fbb4f4bd14de219))
+
+### Showcase
+
+* graph, pagination, see also and caption touch-ups ([dd565a6](https://github.com/thekhegay/ngwr/commit/dd565a61138491db7543849e75a1fa7d917c4645))
+* truncate long package names in the live graph ([ccebf4a](https://github.com/thekhegay/ngwr/commit/ccebf4a95ab256fd849a6b1f6ee41db41115dfe5))
+
 ## [17.7.0](https://github.com/thekhegay/ngwr/compare/v17.6.1...v17.7.0) (2026-12-18)
 
 ### Features
