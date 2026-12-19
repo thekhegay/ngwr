@@ -63,6 +63,8 @@ import {
   WR_LIVE_LOCALE,
   wrIsComposing,
   wrToClassList,
+  wrFoldSearchText,
+  wrWarnObjectOptions,
   wrCheckStyles,
   wrGetFocusableElements,
   wrIsTabStop,
@@ -110,8 +112,10 @@ function sameWindow(
   return a.start === b.start && a.end === b.end && a.padTop === b.padTop && a.padBottom === b.padBottom;
 }
 
+const DEFAULT_DISPLAY = (item: unknown): string => String(item);
+
 function searchLabelOf(option: WrSelectOptionRegistration): string {
-  return option.searchLabel ? option.searchLabel() : option.label().toLowerCase();
+  return option.searchLabel ? option.searchLabel() : wrFoldSearchText(option.label());
 }
 
 /** Orders two registrations as their hosts sit in the document; 0 when it cannot tell. */
@@ -450,7 +454,7 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
    * Maps an `[options]` item to its label: on its row, on the trigger when it is
    * selected, on its chip in multi mode. @default String
    */
-  readonly displayWith = input<(item: T) => string>((item: T) => String(item));
+  readonly displayWith = input<(item: T) => string>(DEFAULT_DISPLAY);
 
   /**
    * Maps an `[options]` item, or a `[loader]` result, to the value the model
@@ -558,6 +562,22 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
    */
   readonly retryable = input(false, { transform: coerceBooleanProperty });
 
+  /**
+   * Search mode: the host's own search failed. Shows the error row in place of
+   * "no results", for a select fed through `(searchChange)` and `[options]`
+   * (a `[loader]` reports its own failures). Clear it when the host searches
+   * again. With `retryable`, the row's button emits {@link searchRetry}.
+   *
+   * @default false
+   */
+  readonly error = input(false, { transform: coerceBooleanProperty });
+
+  /**
+   * Search mode: the error row's retry was pressed on a select with no
+   * `[loader]`. Run the search again for the current query.
+   */
+  readonly searchRetry = output<void>();
+
   /** Search mode: label of the retry action on the error row. Falls back to `select.retry`. */
   readonly retryText = input<string | null>(null);
 
@@ -628,7 +648,9 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
    * The load for the query on screen failed. Keyed by the query, so a keystroke
    * takes the error down at once, rather than when its debounced load starts.
    */
-  protected readonly loadFailed = computed(() => this.failedQuery() === this.searchQuery());
+  protected readonly loadFailed = computed(
+    () => (this.error() && !this.loader()) || this.failedQuery() === this.searchQuery()
+  );
 
   /** Asks the loader pipeline to run the current query again. */
   private readonly retryRequests = new Subject<void>();
@@ -1097,7 +1119,7 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
   /** Lowercased labels of `dynamicOptions()`, by index: a query reads them, and never `displayWith`. */
   private readonly dynamicSearchLabels = computed<readonly string[]>(() => {
     const label = this.displayWith();
-    return this.dynamicOptions().map(it => label(it).toLowerCase());
+    return this.dynamicOptions().map(it => wrFoldSearchText(label(it)));
   });
 
   // --- Virtual scroll (data-array path) --------------------------------------
@@ -1127,7 +1149,7 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
   protected readonly filteredDynamicOptions = computed<readonly T[]>(() => {
     const items = this.dynamicOptions();
     if (!this.clientFilter()) return items;
-    const q = this.searchQuery().trim().toLowerCase();
+    const q = wrFoldSearchText(this.searchQuery().trim());
     if (!q) return items;
     const labels = this.dynamicSearchLabels();
     return items.filter((_, i) => labels[i].includes(q));
@@ -1294,7 +1316,7 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
     this.registryVersion();
     const list = this.registrations;
     if (!this.isSearchable() || !this.clientFilter()) return list.size;
-    const q = this.searchQuery().trim().toLowerCase();
+    const q = wrFoldSearchText(this.searchQuery().trim());
     if (!q) return list.size;
     let count = 0;
     for (const o of list.values()) {
@@ -1493,7 +1515,7 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
   /** Search mode: is this option hidden by the current query? @internal */
   private isOptionHidden(option: WrSelectOptionRegistration): boolean {
     if (!this.isSearchable() || !this.clientFilter()) return false;
-    const q = this.searchQuery().trim().toLowerCase();
+    const q = wrFoldSearchText(this.searchQuery().trim());
     if (!q) return false;
     return !searchLabelOf(option).includes(q);
   }
@@ -1849,6 +1871,21 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
 
   constructor() {
     if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('select');
+    if (typeof ngDevMode === 'undefined' || ngDevMode) {
+      const warned = new Set<string>();
+      effect(() =>
+        wrWarnObjectOptions(
+          'wr-select',
+          {
+            options: this.options(),
+            defaultDisplay: this.displayWith() === DEFAULT_DISPLAY,
+            hasValueWith: this.valueWith() !== null,
+            value: this.value(),
+          },
+          warned
+        )
+      );
+    }
     // A component destroyed while the panel is open takes its overlay with it.
     // Without this the pane stays in the CDK container forever.
     this.destroyRef.onDestroy(() => {
@@ -2054,6 +2091,10 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
   /** Runs the loader again for the query that failed, unless a retry is already in flight. @internal */
   private retryLoad(): void {
     if (this.retrying()) return;
+    if (!this.loader()) {
+      this.searchRetry.emit();
+      return;
+    }
     this.retryRequests.next();
   }
 

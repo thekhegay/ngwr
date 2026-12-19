@@ -1,5 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 
 import { WrButton } from 'ngwr/button';
 import { WrDialog, type WrDialogIntent, type WrDialogSize } from 'ngwr/dialog';
@@ -33,6 +33,7 @@ const UNSAVED_GUARD = wrUnsavedChangesGuard({
   selector: 'ngwr-dialog-page',
   templateUrl: './dialog.html',
   imports: [
+    RouterLink,
     DialogPreview,
     DocOverviewComponent,
     WrButton,

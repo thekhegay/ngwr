@@ -59,6 +59,7 @@ import {
   wrDecimalCompare,
   wrDecimalDivide,
   wrDownloadBlob,
+  wrFoldSearchText,
   wrIsComposing,
   wrIsPrintableKey,
   wrWatchDragCancel,
@@ -70,7 +71,7 @@ import { WrTableEditCell } from './table-edit-cell';
 import { WrTableExpand } from './table-expand';
 import { WrTableFilter, markFilterSelectionChanged } from './table-filter';
 import { WrTableGroupHeader } from './table-group-header';
-import { foldSearchText, plainSearchText } from './table-search';
+import { plainSearchText } from './table-search';
 import { WrTableSelectionBar } from './table-selection-bar';
 import { WrTableSort } from './table-sort';
 import { WR_TABLE_ROUTING } from './tokens';
@@ -479,7 +480,7 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
     readonly kids: ReadonlyMap<Record<string, unknown>, readonly Record<string, unknown>[]> | null;
   }>(() => {
     const source = this.source();
-    const query = foldSearchText((this.search() ?? '').trim());
+    const query = wrFoldSearchText((this.search() ?? '').trim());
     if (!source || !query || this.total() !== null) return { rows: source, kids: null };
     const { cols, folded } = this.searchColumns();
     const matches = (row: Record<string, unknown>): boolean => {
@@ -491,7 +492,7 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
         const cached = texts[i];
         if (cached !== undefined) return cached.includes(query);
         const shown = c.column.format ? c.column.format(value, row as T) : plainSearchText(value);
-        const text = foldSearchText(shown);
+        const text = wrFoldSearchText(shown);
         texts[i] = text;
         return text.includes(query);
       });
@@ -729,6 +730,21 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
   /** Text shown when there are no rows. Falls back to `table.empty`. */
   readonly emptyLabel = input<string | null>(null);
 
+  /**
+   * Show a failed load in the empty row, header kept, instead of the empty text.
+   * `loading` wins over it, and rows already on screen stay. @default false
+   */
+  readonly error = input(false, { transform: coerceBooleanProperty });
+
+  /** Text of the failure. Falls back to `loadState.failed`. */
+  readonly errorLabel = input<string | null>(null);
+
+  /** Text of the retry button. Falls back to `loadState.retry`. */
+  readonly retryLabel = input<string | null>(null);
+
+  /** Emitted when the retry button of the error row is pressed. */
+  readonly retry = output<void>();
+
   /** Accessible name of a column's sort button. Falls back to `table.sort`. */
   readonly sortLabel = input<string | null>(null);
 
@@ -776,6 +792,8 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
   /** Text of the column chooser's button and name of its panel. Falls back to `table.columns`. */
   readonly columnsLabel = input<string | null>(null);
 
+  protected readonly resolvedErrorLabel = useI18nText(this.errorLabel, 'loadState.failed', 'Could not load');
+  protected readonly resolvedRetryLabel = useI18nText(this.retryLabel, 'loadState.retry', 'Try again');
   protected readonly resolvedEmptyLabel = useI18nText(this.emptyLabel, 'table.empty', 'No data');
   /**
    * The loading overlay was a bare spinner in a `<div>` — a busy state with no

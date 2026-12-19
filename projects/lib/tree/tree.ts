@@ -42,7 +42,14 @@ import { useI18nFormatter, useI18nText, wrReadI18nText } from 'ngwr/i18n';
 import { WR_OVERLAY, WrOutsideClick, wrFollowDirection } from 'ngwr/overlay';
 import { WrMark } from 'ngwr/pipes';
 import { WrSpinner } from 'ngwr/spinner';
-import { WR_LIVE_LOCALE, wrToClassList, wrCheckStyles, wrTypeahead, type WrClassInput } from 'ngwr/utils';
+import {
+  WR_LIVE_LOCALE,
+  wrToClassList,
+  wrCheckStyles,
+  wrFoldSearchText,
+  wrTypeahead,
+  type WrClassInput,
+} from 'ngwr/utils';
 
 import { treeRowSpans, treeStickyChain } from './sticky-chain';
 import type {
@@ -607,9 +614,9 @@ export class WrTree<TId = string> implements FormValueControl<unknown> {
     if (!query) return null;
     const lazy = this.lazy();
     const custom = this.filterFn();
-    const needle = query.toLowerCase();
+    const needle = wrFoldSearchText(query);
     const matches = (node: WrTreeNode<TId>): boolean =>
-      custom ? custom(node, query) : node.label.toLowerCase().includes(needle);
+      custom ? custom(node, query) : wrFoldSearchText(node.label).includes(needle);
     const visible = new Set<TId>();
     const opened = new Set<TId>();
     const walk = (list: readonly WrTreeNode<TId>[]): boolean => {

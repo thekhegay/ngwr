@@ -25,7 +25,7 @@ import {
   viewChild,
 } from '@angular/core';
 
-import { wrCheckStyles, wrWatchContent } from 'ngwr/utils';
+import { wrCheckStyles, wrFoldSearchText, wrWatchContent } from 'ngwr/utils';
 
 import { WrOptionLeading } from './option-leading';
 import { WR_SELECT } from './tokens';
@@ -160,7 +160,7 @@ export class WrOption {
     return explicit !== null && explicit !== '' ? explicit : this.labelText();
   });
 
-  private readonly searchLabel: Signal<string> = computed(() => this.resolvedLabel().toLowerCase());
+  private readonly searchLabel: Signal<string> = computed(() => wrFoldSearchText(this.resolvedLabel()));
 
   /**
    * @internal — true when this option is currently selected. Works for
@@ -194,7 +194,7 @@ export class WrOption {
   protected readonly hidden = computed(() => {
     const parent = this.parent;
     if (!parent?.isSearchable() || !parent.clientFilter()) return false;
-    const q = parent.searchQuery().trim().toLowerCase();
+    const q = wrFoldSearchText(parent.searchQuery().trim());
     if (!q) return false;
     return !this.searchLabel().includes(q);
   });

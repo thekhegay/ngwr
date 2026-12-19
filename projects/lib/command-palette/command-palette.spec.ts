@@ -617,6 +617,7 @@ describe('WrCommandPalette backed by a server', () => {
         [(query)]="query"
         [serverSearch]="serverSearch()"
         [loading]="loading()"
+        [error]="error()"
         [debounceMs]="debounceMs()"
         (searchChange)="searches.push($event)"
       />
@@ -628,6 +629,7 @@ describe('WrCommandPalette backed by a server', () => {
     readonly query = signal('');
     readonly serverSearch = signal(true);
     readonly loading = signal(false);
+    readonly error = signal(false);
     readonly debounceMs = signal(0);
     readonly searches: string[] = [];
   }
@@ -698,6 +700,24 @@ describe('WrCommandPalette backed by a server', () => {
     expect(status()!.textContent.trim()).toBe('Searching…');
 
     fixture.componentInstance.loading.set(false);
+    fixture.detectChanges();
+    expect(status()!.textContent.trim()).toBe('No results');
+  });
+
+  it('says the search failed rather than "No results", and yields to loading', () => {
+    fixture.componentInstance.items.set([]);
+    fixture.componentInstance.error.set(true);
+    fixture.detectChanges();
+    type('zzzz');
+
+    expect(status()!.textContent.trim()).toBe('Could not load');
+
+    fixture.componentInstance.loading.set(true);
+    fixture.detectChanges();
+    expect(status()!.textContent.trim()).toBe('Searching…');
+
+    fixture.componentInstance.loading.set(false);
+    fixture.componentInstance.error.set(false);
     fixture.detectChanges();
     expect(status()!.textContent.trim()).toBe('No results');
   });

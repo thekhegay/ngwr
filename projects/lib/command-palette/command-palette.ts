@@ -33,7 +33,7 @@ import { WrHotkey, type WrHotkeyHandle, type WrHotkeySpec } from 'ngwr/hotkey';
 import { wrReadI18nText, useI18nText } from 'ngwr/i18n';
 import { WrIcon } from 'ngwr/icon';
 import { WR_OVERLAY_CONTAINER, WrScrollBlock } from 'ngwr/overlay';
-import { wrIsComposing, wrCheckStyles, wrRestoreFocus } from 'ngwr/utils';
+import { wrIsComposing, wrCheckStyles, wrFoldSearchText, wrRestoreFocus } from 'ngwr/utils';
 
 import type { WrCommandItem } from './types';
 
@@ -53,11 +53,11 @@ function bucketize(items: readonly WrCommandItem[]): readonly Bucket[] {
 
 function matches(item: WrCommandItem, query: string): boolean {
   if (!query) return true;
-  const q = query.toLowerCase();
-  if (item.label.toLowerCase().includes(q)) return true;
-  if (item.description?.toLowerCase().includes(q)) return true;
-  if (item.group?.toLowerCase().includes(q)) return true;
-  if (item.keywords?.some(k => k.toLowerCase().includes(q))) return true;
+  const q = wrFoldSearchText(query);
+  if (wrFoldSearchText(item.label).includes(q)) return true;
+  if (item.description && wrFoldSearchText(item.description).includes(q)) return true;
+  if (item.group && wrFoldSearchText(item.group).includes(q)) return true;
+  if (item.keywords?.some(k => wrFoldSearchText(k).includes(q))) return true;
   return false;
 }
 
@@ -110,12 +110,19 @@ export class WrCommandPalette {
    */
   readonly loadingText = input<string | null>(null);
 
+  /**
+   * Overrides the `loadState.failed` catalog string, shown while {@link error}
+   * is true.
+   */
+  readonly errorText = input<string | null>(null);
+
   protected readonly resolvedPlaceholder = useI18nText(
     this.placeholder,
     'commandPalette.placeholder',
     'Type a command or search…'
   );
   protected readonly resolvedEmpty = useI18nText(this.emptyText, 'commandPalette.noResults', 'No results');
+  protected readonly resolvedError = useI18nText(this.errorText, 'loadState.failed', 'Could not load');
   protected readonly resolvedLoading = useI18nText(this.loadingText, 'commandPalette.loading', 'Searching…');
 
   /**
@@ -160,6 +167,14 @@ export class WrCommandPalette {
    * keystroke and its answer is stating something false. @default false
    */
   readonly loading = input(false, { transform: coerceBooleanProperty });
+
+  /**
+   * The host-driven search failed. Swaps the empty row for {@link errorText}
+   * ("Could not load"), so an outage does not read as "No results".
+   * {@link loading} wins over it. Clear it when the host searches again.
+   * @default false
+   */
+  readonly error = input(false, { transform: coerceBooleanProperty });
 
   /**
    * How long the query must settle before {@link searchChange} fires, in ms.

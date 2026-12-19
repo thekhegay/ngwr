@@ -402,3 +402,90 @@ describe('wrQueryParam on the server', () => {
     expect(starts).toBe(before);
   });
 });
+
+describe('wrQueryParam presets', () => {
+  let router: Router;
+
+  const create = <T>(fn: () => WritableSignal<T>): WritableSignal<T> => TestBed.runInInjectionContext(fn);
+
+  beforeEach(() => {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter(ROUTES, withRouterConfig({ resolveNavigationPromiseOnError: true })),
+        provideLocationMocks(),
+      ],
+    });
+    router = TestBed.inject(Router);
+  });
+
+  afterEach(() => TestBed.resetTestingModule());
+
+  it('oneOf reads a listed value, anything else as the default', async () => {
+    const sort = (): WritableSignal<'asc' | 'desc'> =>
+      create(() => wrQueryParam('sort', { oneOf: ['asc', 'desc'], default: 'asc' }));
+
+    await router.navigateByUrl('/page?sort=desc');
+    expect(sort()()).toBe('desc');
+    await router.navigateByUrl('/page?sort=sideways');
+    expect(sort()()).toBe('asc');
+    await router.navigateByUrl('/page');
+    expect(sort()()).toBe('asc');
+  });
+
+  it('oneOf writes the value as it is spelled and drops the default', async () => {
+    await router.navigateByUrl('/page');
+    const size = create(() => wrQueryParam('size', { oneOf: [10, 20, 50], default: 10 }));
+
+    size.set(50);
+    await settle();
+    expect(router.url).toBe('/page?size=50');
+    expect(size()).toBe(50);
+
+    await router.navigateByUrl('/page?size=20');
+    expect(size()).toBe(20);
+
+    size.set(10);
+    await settle();
+    expect(router.url).toBe('/page');
+  });
+
+  it('integer reads a whole number in range, anything else as the default', async () => {
+    const page = (): WritableSignal<number> =>
+      create(() => wrQueryParam('page', { integer: true, min: 1, max: 9, default: 1 }));
+
+    await router.navigateByUrl('/page?page=4');
+    expect(page()()).toBe(4);
+    for (const bad of ['0', '10', '2.5', 'x', '', '-3']) {
+      await router.navigateByUrl(`/page?page=${bad}`);
+      expect(page()()).toBe(1);
+    }
+  });
+
+  it('integer takes the minimum as its default, and writes the address', async () => {
+    await router.navigateByUrl('/page');
+    const page = create(() => wrQueryParam('page', { integer: true, min: 1 }));
+    expect(page()).toBe(1);
+
+    page.set(3);
+    await settle();
+    expect(router.url).toBe('/page?page=3');
+
+    page.set(1);
+    await settle();
+    expect(router.url).toBe('/page');
+  });
+
+  it('serialize is String for a number or a boolean', async () => {
+    await router.navigateByUrl('/page?n=7&on=true');
+    const n = create(() => wrQueryParam<number>('n', { default: 1, parse: Number }));
+    const on = create(() => wrQueryParam<boolean>('on', { default: false, parse: raw => raw === 'true' }));
+    expect(n()).toBe(7);
+    expect(on()).toBe(true);
+
+    n.set(8);
+    on.set(false);
+    await settle();
+    expect(router.url).toBe('/page?n=8');
+  });
+});

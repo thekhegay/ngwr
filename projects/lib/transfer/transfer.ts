@@ -28,7 +28,7 @@ import { WrCheckbox } from 'ngwr/checkbox';
 import { WR_FORM_FIELD, useFormFieldAria } from 'ngwr/form';
 import { useI18nFormatter, useI18nText } from 'ngwr/i18n';
 import { WrInput } from 'ngwr/input';
-import { wrCheckStyles, wrHostAriaLabel } from 'ngwr/utils';
+import { wrCheckStyles, wrFoldSearchText, wrHostAriaLabel } from 'ngwr/utils';
 
 import type { WrTransferItem, WrTransferSize } from './types';
 
@@ -470,8 +470,8 @@ export class WrTransfer implements FormValueControl<readonly unknown[]> {
 
   /** Filter, then derive the header state from what survived. */
   private pane(rows: readonly WrTransferItem[], query: string, checked: readonly unknown[]): PaneState {
-    const q = query.trim().toLowerCase();
-    const visible = q ? rows.filter(item => item.label.toLowerCase().includes(q)) : rows;
+    const q = wrFoldSearchText(query.trim());
+    const visible = q ? rows.filter(item => wrFoldSearchText(item.label).includes(q)) : rows;
     const enabled = visible.filter(item => !item.disabled);
     const staged = new Set(checked);
     const shown = enabled.filter(item => staged.has(item.value)).map(item => item.value);

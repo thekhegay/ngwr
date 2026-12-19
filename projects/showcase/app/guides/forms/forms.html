@@ -181,6 +181,36 @@
   </ngwr-doc-section>
 
   <ngwr-doc-section
+    title="A form that saves"
+    description="Hold the save in `wrAction` instead of a `saving` signal of your own. It is single-flight, so a second click joins the run in flight, and it keeps the last error for the template."
+  >
+    <ngwr-doc-code [code]="snippets.saves" language="angular-ts" />
+
+    <ul>
+      <li>
+        <code>disabled(path, () => save.loading())</code> on the form's root path disables every field while the request
+        runs.
+      </li>
+      <li>
+        <code>reset()</code> sends the action back to idle. Calling it from an effect on the model clears "Saved" on the
+        next edit, and only then.
+      </li>
+      <li>
+        A rejected request leaves <code>status()</code> at <code>'error'</code>. Return it from the action as an error
+        on the form, so <code>submit()</code> resolves <code>false</code> and the server's own refusals still land under
+        their fields, as above.
+      </li>
+      <li>
+        In a dialog, <code>keepOpenWhile(form().submitting)</code> holds it for the whole action. Without
+        <code>submit()</code>, hold it on <code>save.loading</code>. A dialog that never calls it drops the server's
+        error when Escape or the backdrop closes it mid-save. See
+        <a routerLink="/reference/components/dialog">Dialog</a> and
+        <a routerLink="/reference/utils/wr-action">wrAction</a>.
+      </li>
+    </ul>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
     title="Draw a form from its schema"
     description="Describe each field with `WR_FIELD` next to its rules, and `<wr-schema-form>` draws it."
   >
