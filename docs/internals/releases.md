@@ -105,6 +105,14 @@ into `next` merges with nothing checked.
 the SHAPE of the break rather than its size: a codemod runs when the new form
 means what the old one meant in the same place — a name, a path — and is refused
 when repairing the break needs a value only the app knows.**
+
+**A codemod that `ng update` runs on its own rewrites code only on a major**,
+because a minor that needs one is a major in disguise. An optional codemod, run
+by hand as `ng generate ngwr:<name>`, may ship in any minor when a new feature
+replaces a pattern apps write by hand in several places. It never runs from
+`ng update`, it rewrites only what it can prove has the same meaning, and it
+prints what it left alone. `ngwr:value-input` is the first.
+
 `schematics/migrations/` holds **v7, v8, v9, v12, v13, v14, v15, v16 and v17**, and every gap in
 that sequence is a position rather than an oversight:
 

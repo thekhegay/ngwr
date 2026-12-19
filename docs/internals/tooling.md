@@ -47,6 +47,10 @@ The lib ships an `ng` schematics suite — source in `projects/lib/schematics/`
   `withDates()` are not offered: each carries a value only the app knows.
 - `ng g ngwr:icon-set` / `ngwr:component-style` / `ngwr:page` — icon barrel /
   per-component `@use` / starter pages.
+- `ng g ngwr:value-input [--path dir]` — an optional codemod, never run by
+  `ng update` (see the codemod rule in releases.md): rewrites `(input)="x($any($event.target).value)"`
+  on an element with `wrInput` to `(valueInput)="x($event)"`, only when `$event`
+  has no other use in the handler, and lists every binding it left alone.
 - `ng g ngwr:eject <entry>` — copies one component's source into the app
   (`--path`, default `src/app/ngwr/<entry>`), a generator only: nothing runs on
   `ng update`, and the copy is out of its reach from then on. The tarball ships
