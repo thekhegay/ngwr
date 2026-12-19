@@ -54,6 +54,7 @@ export default [
   { path: utils.wrSlug.path, loadComponent: () => import('./wr-slug/wr-slug') },
   { path: utils.wrPoll.path, loadComponent: () => import('./wr-poll/wr-poll') },
   { path: utils.wrQueryParam.path, loadComponent: () => import('./wr-query-param/wr-query-param') },
+  { path: utils.wrQueryParams.path, loadComponent: () => import('./wr-query-params/wr-query-params') },
   {
     path: utils.withRenderOnNavigation.path,
     loadComponent: () => import('./with-render-on-navigation/with-render-on-navigation'),

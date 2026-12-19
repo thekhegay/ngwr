@@ -1,0 +1,79 @@
+<ngwr-doc-page
+  title="wrQueryParams"
+  since="17.9.0"
+  description="Several query parameters as one object: a filter bar in the address, written in one navigation, with the page set back when a filter changes."
+  [keywords]="[
+    'wrQueryParams',
+    'query params',
+    'query string',
+    'url state',
+    'router',
+    'signal',
+    'filters',
+    'filter bar',
+    'pagination',
+    'patch',
+    'utils',
+  ]"
+  [labels]="['Util']"
+>
+  <ngwr-doc-section
+    title="Usage"
+    description="Each key takes the options `wrQueryParam` takes, presets included, and reads and writes its own parameter. `patch` writes the keys it names in one navigation. Other parameters of the address, and the fragment, survive it. Needs an injection context. Lives in `ngwr/utils/router`."
+  >
+    <ngwr-doc-snippet [code]="snippet" language="angular-ts">
+      <div style="display: flex; flex-direction: column; gap: 0.75rem; align-items: flex-start">
+        <input wrInput type="search" placeholder="Search" [value]="filters().q" (input)="search($event)" />
+        <div style="display: flex; gap: 0.5rem">
+          @for (status of statuses; track status) {
+            <button wr-btn type="button" (click)="filters.patch({ status })">{{ status }}</button>
+          }
+        </div>
+        <wr-pagination [total]="120" [page]="filters().page" (pageChange)="filters.patch({ page: $event })" />
+        <p style="margin: 0; font-size: 0.875rem; color: var(--wr-color-on-surface-muted)">
+          Pick a status on page 3: the page goes back to 1, in the same navigation.
+        </p>
+      </div>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section title="Rules">
+    <div class="ngwr-table">
+      <table>
+        <thead>
+          <tr>
+            <th>When</th>
+            <th>What happens</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">A patch names several keys</th>
+            <td>One navigation carries them all. A patch that changes nothing navigates nothing.</td>
+          </tr>
+          <tr>
+            <th scope="row">A key in <code>resets</code></th>
+            <td>
+              Set back to its default when the patch changes another key and does not name it. A patch that names it
+              keeps its value.
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">A parameter the object does not list</th>
+            <td>Kept as it is. The group never drops a parameter it does not own.</td>
+          </tr>
+          <tr>
+            <th scope="row">Back, Forward, a link</th>
+            <td>Every key reads the address again, as a lone <code>wrQueryParam</code> does.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section title="API">
+    <ngwr-doc-api [rows]="api" />
+  </ngwr-doc-section>
+
+  <ngwr-doc-see-also [links]="related" />
+</ngwr-doc-page>

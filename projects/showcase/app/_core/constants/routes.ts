@@ -357,6 +357,7 @@ export const ROUTES = {
       wrSlug: { path: 'wr-slug', title: 'wrSlug' },
       wrPoll: { path: 'wr-poll', title: 'wrPoll' },
       wrQueryParam: { path: 'wr-query-param', title: 'wrQueryParam' },
+      wrQueryParams: { path: 'wr-query-params', title: 'wrQueryParams' },
       withRenderOnNavigation: { path: 'with-render-on-navigation', title: 'withRenderOnNavigation' },
       wrFeature: { path: 'wr-feature', title: 'wrFeature' },
       wrIsSafeCssValue: { path: 'wr-is-safe-css-value', title: 'wrIsSafeCssValue' },

@@ -92,6 +92,7 @@ export const SINCE = {
   "reference/utils/wr-live-locale": "16.1.0",
   "reference/utils/wr-poll": "15.5.0",
   "reference/utils/wr-query-param": "15.5.0",
+  "reference/utils/wr-query-params": "17.9.0",
   "reference/utils/wr-resolve-css-color": "15.0.0",
   "reference/utils/wr-slug": "16.9.0",
   "reference/utils/wr-to-class-list": "14.11.0",
