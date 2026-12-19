@@ -897,6 +897,13 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     inset-inline-start: 0;
     box-sizing: border-box;
     padding: var(--wr-table-empty-padding);
+
+    &--error {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--wr-space-sm);
+    }
   }
 
   &__pager {

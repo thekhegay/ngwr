@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Table"
-  updated="17.7.0"
+  updated="17.9.0"
   description="Rows of data with sorting, filtering, paging and custom cells."
   [keywords]="['table', 'wr-table', 'wrSortRows', 'wrReadField', 'sort']"
   [labels]="['Component', 'Directive']"
@@ -344,9 +344,22 @@
 
   <ngwr-doc-section
     title="Loading, empty — and error"
-    description="`[loading]` shows a spinner and `emptyLabel` the empty text. There is no error input: show a `<wr-alert>` beside the table."
+    description="`[loading]` shows a spinner and `emptyLabel` the empty text. `[error]` puts a failure with a retry button in the empty row, header kept. `loading` wins over it and rows on screen stay."
   >
-    <ngwr-doc-code [code]="snippets.states" language="angular-html" />
+    <ngwr-doc-snippet [code]="snippets.states">
+      <div style="width: 100%">
+        <wr-table [columns]="columns" [items]="[]" [error]="failed()" (retry)="failed.set(false)" />
+        <div style="display: flex; gap: 0.5rem; margin-top: 0.75rem">
+          <wr-btn size="sm" outlined (click)="failed.set(true)">Fail</wr-btn>
+        </div>
+      </div>
+    </ngwr-doc-snippet>
+    <ul>
+      <li>
+        <code>errorLabel</code> and <code>retryLabel</code> fall back to the <code>loadState</code> texts, and the row
+        is announced as a status.
+      </li>
+    </ul>
   </ngwr-doc-section>
 
   <ngwr-doc-section

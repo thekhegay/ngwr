@@ -729,6 +729,21 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
   /** Text shown when there are no rows. Falls back to `table.empty`. */
   readonly emptyLabel = input<string | null>(null);
 
+  /**
+   * Show a failed load in the empty row, header kept, instead of the empty text.
+   * `loading` wins over it, and rows already on screen stay. @default false
+   */
+  readonly error = input(false, { transform: coerceBooleanProperty });
+
+  /** Text of the failure. Falls back to `loadState.failed`. */
+  readonly errorLabel = input<string | null>(null);
+
+  /** Text of the retry button. Falls back to `loadState.retry`. */
+  readonly retryLabel = input<string | null>(null);
+
+  /** Emitted when the retry button of the error row is pressed. */
+  readonly retry = output<void>();
+
   /** Accessible name of a column's sort button. Falls back to `table.sort`. */
   readonly sortLabel = input<string | null>(null);
 
@@ -776,6 +791,8 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
   /** Text of the column chooser's button and name of its panel. Falls back to `table.columns`. */
   readonly columnsLabel = input<string | null>(null);
 
+  protected readonly resolvedErrorLabel = useI18nText(this.errorLabel, 'loadState.failed', 'Could not load');
+  protected readonly resolvedRetryLabel = useI18nText(this.retryLabel, 'loadState.retry', 'Try again');
   protected readonly resolvedEmptyLabel = useI18nText(this.emptyLabel, 'table.empty', 'No data');
   /**
    * The loading overlay was a bare spinner in a `<div>` — a busy state with no

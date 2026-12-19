@@ -307,6 +307,7 @@ export default class TablePageComponent {
   protected readonly loadMode = signal<WrTableLoadingMode>('auto');
   protected readonly loadRows = signal<readonly Row[]>(RAW_ROWS);
   protected readonly refreshing = signal(false);
+  protected readonly failed = signal(false);
 
   protected refresh(): void {
     this.refreshing.set(true);
@@ -665,11 +666,15 @@ const columns: WrTableColumns<Invoice> = {
 </wr-table>`,
     states: `<wr-table [columns]="columns" [items]="rows()" [loading]="loading()" emptyLabel="No users yet" />
 
-<!-- An error goes beside the table. -->
-@if (error(); as message) {
-  <wr-alert type="danger" title="Could not load users" [message]="message" />
-}
-<wr-table [columns]="columns" [items]="rows()" [loading]="loading()" />`,
+<!-- A failed load shows in the empty row, with a retry button. -->
+<wr-table
+  [columns]="columns"
+  [items]="rows()"
+  [loading]="loading()"
+  [error]="failed()"
+  errorLabel="Could not load users"
+  (retry)="load()"
+/>`,
     rowLink: `<!-- imports: [WrTable, WrTableCell] from 'ngwr/table', WrTableRouting from 'ngwr/table/router', WrCopyValue from 'ngwr/copy-value' -->
 <wr-table wrTableRouting [columns]="columns" [items]="pages" [rowLink]="pageLink">
   <!-- A button in a cell stays a button: it copies, and the row does not open. -->

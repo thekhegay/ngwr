@@ -582,7 +582,18 @@
       @if (!loading() && !renderRows().length) {
         <tr>
           <td class="wr-table__empty" [attr.colspan]="totalCols()">
-            <div class="wr-table__empty-label" [style.inline-size.px]="emptyWidth()">{{ resolvedEmptyLabel() }}</div>
+            @if (error()) {
+              <div
+                class="wr-table__empty-label wr-table__empty-label--error"
+                [style.inline-size.px]="emptyWidth()"
+                role="status"
+              >
+                <span>{{ resolvedErrorLabel() }}</span>
+                <button wr-btn type="button" size="sm" (click)="retry.emit()">{{ resolvedRetryLabel() }}</button>
+              </div>
+            } @else {
+              <div class="wr-table__empty-label" [style.inline-size.px]="emptyWidth()">{{ resolvedEmptyLabel() }}</div>
+            }
           </td>
         </tr>
       }
