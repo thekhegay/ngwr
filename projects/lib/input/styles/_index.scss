@@ -28,6 +28,8 @@
   --wr-input-font-family: var(--wr-font-family-base);
   --wr-input-font-size: var(--wr-control-font-size-md);
   --wr-input-line-height: var(--wr-control-line-height-md);
+  // The line follows the field's text floor, so 16px text on a phone never sits on a shorter line.
+  --_line: max(var(--wr-input-line-height), calc(var(--wr-density-field-font-min, 0px) * 1.25));
   // What the border takes over 1px, given back by the padding so a thicker border
   // grows inward and the content box stays put. Private, so a group can zero it
   // whatever a consumer sets the hook to.
@@ -50,7 +52,7 @@
   // No field text under 16px in `touch` density: iPhone Safari zooms the page on
   // focus below that, and stays zoomed. The line-height holds, so does the height.
   font-size: max(var(--wr-input-font-size), var(--wr-density-field-font-min, 0px));
-  line-height: var(--wr-input-line-height);
+  line-height: var(--_line);
   transition:
     border-color var(--wr-transition-base),
     background var(--wr-transition-base);
@@ -63,8 +65,7 @@
     // ellipsis, not mid-letter.
     text-overflow: ellipsis;
     block-size: calc(
-      var(--wr-input-line-height) + 2 *
-        max(0px, calc(var(--wr-input-padding-y) * var(--wr-density-y, 1) - var(--_border-extra))) + 2 *
+      var(--_line) + 2 * max(0px, calc(var(--wr-input-padding-y) * var(--wr-density-y, 1) - var(--_border-extra))) + 2 *
         var(--wr-input-border-width)
     );
   }
