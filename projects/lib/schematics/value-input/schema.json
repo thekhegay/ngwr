@@ -1,0 +1,13 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "$id": "ngwr-value-input",
+  "title": "ngwr value-input",
+  "type": "object",
+  "properties": {
+    "path": {
+      "type": "string",
+      "format": "path",
+      "description": "Folder to rewrite, from the workspace root. Defaults to the whole workspace."
+    }
+  }
+}
