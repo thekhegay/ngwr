@@ -156,15 +156,77 @@
           }
         </tr>
       }
-      <tr
-        cdkDropList
-        cdkDropListOrientation="horizontal"
-        [cdkDropListSortPredicate]="sortPredicate"
-        (cdkDropListDropped)="onColumnDrop($event)"
-        (cdkDropListSorted)="onColumnListSorted($event)"
-        (cdkDropListEntered)="onColumnListEntered()"
-        (cdkDropListExited)="onColumnListExited()"
-      >
+      @if (reorderable()) {
+        <tr
+          cdkDropList
+          cdkDropListOrientation="horizontal"
+          [cdkDropListSortPredicate]="sortPredicate"
+          (cdkDropListDropped)="onColumnDrop($event)"
+          (cdkDropListSorted)="onColumnListSorted($event)"
+          (cdkDropListEntered)="onColumnListEntered()"
+          (cdkDropListExited)="onColumnListExited()"
+        >
+          <ng-container [ngTemplateOutlet]="headLead" />
+          <!-- `inert` under the selection bar: a control the bar covers takes no
+               focus and no click. The select-all cell stays out from under it. -->
+          @for (col of cellColumns(); track col.key) {
+            <!-- The click is a pointer shortcut for the sort button, which stays
+                 the one control and the keyboard path. -->
+            <th
+              #thCell
+              (click)="onHeaderClick($event, col.key, col.column.sortable)"
+              cdkDrag
+              [cdkDragPreviewClass]="size() === 'sm' ? 'wr-table__th--preview-sm' : ''"
+              [attr.inert]="selectionBar() ? '' : null"
+              [cdkDragDisabled]="!reorderable() || col.pinned"
+              (cdkDragStarted)="onColumnDragStart($event)"
+              (cdkDragMoved)="onColumnDragMoved($event)"
+              (cdkDragEnded)="onColumnDragEnd()"
+              [class]="col.thClass"
+              [attr.aria-sort]="ariaSortFor(col.key, col.column.sortable)"
+              [attr.aria-label]="col.column.title ? null : (col.column.headerHint ?? null)"
+              [class.wr-table__th--sortable]="col.column.sortable"
+              [class.wr-table__th--draggable]="reorderable() && !col.pinned"
+              [class.wr-table__th--pin-left]="col.pinLeft"
+              [class.wr-table__th--pin-right]="col.pinRight"
+              [class.wr-table__th--pin-edge-left]="col.edgeLeft"
+              [class.wr-table__th--pin-edge-right]="col.edgeRight"
+              [style.inset-inline-start.px]="col.start"
+              [style.inset-inline-end.px]="col.end"
+            >
+              <ng-container [ngTemplateOutlet]="headContent" [ngTemplateOutletContext]="{ col, th: thCell }" />
+            </th>
+          }
+        </tr>
+      } @else {
+        <tr>
+          <ng-container [ngTemplateOutlet]="headLead" />
+          <!-- `inert` under the selection bar: a control the bar covers takes no
+               focus and no click. The select-all cell stays out from under it. -->
+          @for (col of cellColumns(); track col.key) {
+            <!-- The click is a pointer shortcut for the sort button, which stays
+                 the one control and the keyboard path. -->
+            <th
+              #thCell
+              (click)="onHeaderClick($event, col.key, col.column.sortable)"
+              [attr.inert]="selectionBar() ? '' : null"
+              [class]="col.thClass"
+              [attr.aria-sort]="ariaSortFor(col.key, col.column.sortable)"
+              [attr.aria-label]="col.column.title ? null : (col.column.headerHint ?? null)"
+              [class.wr-table__th--sortable]="col.column.sortable"
+              [class.wr-table__th--pin-left]="col.pinLeft"
+              [class.wr-table__th--pin-right]="col.pinRight"
+              [class.wr-table__th--pin-edge-left]="col.edgeLeft"
+              [class.wr-table__th--pin-edge-right]="col.edgeRight"
+              [style.inset-inline-start.px]="col.start"
+              [style.inset-inline-end.px]="col.end"
+            >
+              <ng-container [ngTemplateOutlet]="headContent" [ngTemplateOutletContext]="{ col, th: thCell }" />
+            </th>
+          }
+        </tr>
+      }
+      <ng-template #headLead>
         @if (rowSelection()) {
           <th class="wr-table__th wr-table__th--select">
             @if (rowSelection() === 'multiple') {
@@ -188,82 +250,55 @@
         @if (expandable()) {
           <th class="wr-table__th wr-table__th--expand"></th>
         }
-        <!-- `inert` under the selection bar: a control the bar covers takes no
-             focus and no click. The select-all cell stays out from under it. -->
-        @for (col of cellColumns(); track col.key) {
-          <!-- The click is a pointer shortcut for the sort button, which stays
-               the one control and the keyboard path. -->
-          <th
-            #thCell
-            (click)="onHeaderClick($event, col.key, col.column.sortable)"
-            cdkDrag
-            [cdkDragPreviewClass]="size() === 'sm' ? 'wr-table__th--preview-sm' : ''"
-            [attr.inert]="selectionBar() ? '' : null"
-            [cdkDragDisabled]="!reorderable() || col.pinned"
-            (cdkDragStarted)="onColumnDragStart($event)"
-            (cdkDragMoved)="onColumnDragMoved($event)"
-            (cdkDragEnded)="onColumnDragEnd()"
-            [class]="col.thClass"
-            [attr.aria-sort]="ariaSortFor(col.key, col.column.sortable)"
-            [attr.aria-label]="col.column.title ? null : (col.column.headerHint ?? null)"
-            [class.wr-table__th--sortable]="col.column.sortable"
-            [class.wr-table__th--draggable]="reorderable() && !col.pinned"
-            [class.wr-table__th--pin-left]="col.pinLeft"
-            [class.wr-table__th--pin-right]="col.pinRight"
-            [class.wr-table__th--pin-edge-left]="col.edgeLeft"
-            [class.wr-table__th--pin-edge-right]="col.edgeRight"
-            [style.inset-inline-start.px]="col.start"
-            [style.inset-inline-end.px]="col.end"
-          >
-            <div class="wr-table__th-inner">
-              <span class="wr-table__title">{{ col.column.title }}</span>
+      </ng-template>
+      <ng-template #headContent let-col="col" let-th="th">
+        <div class="wr-table__th-inner">
+          <span class="wr-table__title">{{ col.column.title }}</span>
 
-              @if (col.column.sortable) {
-                <button
-                  type="button"
-                  class="wr-table__sort-btn"
-                  [attr.aria-label]="sortLabelFor(headerName(col.column))"
-                  (click)="cycleSort(col.key)"
-                >
-                  <wr-table-sort [direction]="directionFor(col.key)" />
-                </button>
-                <!-- A column's place in a multi-column sort. Drawn, because only the
+          @if (col.column.sortable) {
+            <button
+              type="button"
+              class="wr-table__sort-btn"
+              [attr.aria-label]="sortLabelFor(headerName(col.column))"
+              (click)="cycleSort(col.key)"
+            >
+              <wr-table-sort [direction]="directionFor(col.key)" />
+            </button>
+            <!-- A column's place in a multi-column sort. Drawn, because only the
                      primary key announces `aria-sort` (see ariaSortFor). Beside the
                      button rather than in it: inside, the digit is visible text the
                      button's name ("Sort Role") does not contain, which is a WCAG
                      2.5.3 label-in-name failure. Hidden, so the column header's own
                      name stays its title. -->
-                @if (sortOrderFor(col.key); as order) {
-                  <span class="wr-table__sort-order" aria-hidden="true">{{ order }}</span>
-                }
-              }
-
-              @if (col.column.filterItems; as filterItems) {
-                @if (filterItems.length) {
-                  <wr-table-filter
-                    [items]="filterItems"
-                    [column]="headerName(col.column)"
-                    (selectionChange)="onFilter(col.key, $event)"
-                  />
-                }
-              }
-            </div>
-
-            @if (col.column.resizable) {
-              <span
-                class="wr-table__resize-handle"
-                aria-hidden="true"
-                (pointerdown)="onResizeStart($event, col.key, thCell)"
-                (pointermove)="onResizeMove($event)"
-                (pointerup)="onResizeEnd($event)"
-                (pointercancel)="onResizeEnd($event)"
-                (mousedown)="$event.stopPropagation()"
-                (touchstart)="$event.stopPropagation()"
-              ></span>
+            @if (sortOrderFor(col.key); as order) {
+              <span class="wr-table__sort-order" aria-hidden="true">{{ order }}</span>
             }
-          </th>
+          }
+
+          @if (col.column.filterItems; as filterItems) {
+            @if (filterItems.length) {
+              <wr-table-filter
+                [items]="filterItems"
+                [column]="headerName(col.column)"
+                (selectionChange)="onFilter(col.key, $event)"
+              />
+            }
+          }
+        </div>
+
+        @if (col.column.resizable) {
+          <span
+            class="wr-table__resize-handle"
+            aria-hidden="true"
+            (pointerdown)="onResizeStart($event, col.key, th)"
+            (pointermove)="onResizeMove($event)"
+            (pointerup)="onResizeEnd($event)"
+            (pointercancel)="onResizeEnd($event)"
+            (mousedown)="$event.stopPropagation()"
+            (touchstart)="$event.stopPropagation()"
+          ></span>
         }
-      </tr>
+      </ng-template>
     </thead>
 
     <!-- One delegated listener for `rowClick`, which is pointer only by contract:

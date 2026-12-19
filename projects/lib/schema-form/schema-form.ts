@@ -313,8 +313,8 @@ export class WrSchemaForm<T extends object> {
 
   /**
    * Grid columns. A field spans one of them unless its spec says otherwise.
-   * Below a form width of `30rem` every field takes a full row, in a section
-   * with its own `columns` too.
+   * On a screen narrower than `30rem` every field takes a full row, in a
+   * section with its own `columns` too.
    * @default 1
    */
   readonly columns = input(1, { transform: wrNumAttr(1) });

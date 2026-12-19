@@ -186,6 +186,22 @@ function pageTitle(dir: string): string | null {
   return null;
 }
 
+/**
+ * A page with no template of its own (an icon set built on the shared browser)
+ * states its title and the first sentence of its description in a `SPEC`.
+ */
+function specPage(dir: string): { title: string; description: string | null } | null {
+  for (const f of readdirSync(dir)) {
+    if (!f.endsWith('.ts') || f.endsWith('.spec.ts')) continue;
+    const src = readFileSync(join(dir, f), 'utf8');
+    const title = /\n\s*title: '([^']+)'/.exec(src)?.[1];
+    if (!title) continue;
+    const description = /description: \w+ =>\s*`([^`$]+?)\s*(?:\$\{|`)/.exec(src)?.[1]?.trim() ?? null;
+    return { title, description };
+  }
+  return null;
+}
+
 /** The static `[labels]="['A', 'B']"` on a page's `<ngwr-doc-page>`, or `[]`. */
 function pageLabels(dir: string): string[] {
   for (const f of readdirSync(dir)) {
@@ -319,12 +335,13 @@ async function main(): Promise<void> {
     if (route.includes(':') || route === '') continue;
     const kind = kindOf(route);
     const title = pageTitle(abs);
-    if (title) {
+    const spec = title ? null : specPage(abs);
+    if (title ?? spec) {
       routePages.set(route, {
-        title,
+        title: (title ?? spec?.title)!,
         kind: routeKindOf(route),
-        labels: pageLabels(abs),
-        description: pageDescription(abs),
+        labels: title ? pageLabels(abs) : [],
+        description: title ? pageDescription(abs) : (spec?.description ?? null),
       });
     }
     if (kind) importsByRoute.set(route, pageImports(abs, all));

@@ -29,6 +29,7 @@ export default class WrPollPage {
 
   protected readonly snippet = `import { httpResource } from '@angular/common/http';
 import { wrPoll } from 'ngwr/platform';
+import { wrResourceValue } from 'ngwr/utils';
 
 @Component({
   template: \`<wr-table [items]="rows()" [loading]="orders.isLoading()" />\`,

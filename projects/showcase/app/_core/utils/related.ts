@@ -268,6 +268,7 @@ export const RELATED: Readonly<Record<string, readonly string[]>> = {
     'guides/tokens/sizing',
   ],
 
+  'icons/feather': ['icons/overview', 'icons/lucide', 'reference/components/icon'],
   'icons/lucide': ['icons/overview', 'reference/components/icon'],
   'icons/overview': ['reference/components/icon', 'icons/lucide'],
 
