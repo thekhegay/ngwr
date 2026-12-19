@@ -33,6 +33,11 @@
       "factory": "./eject/index#default",
       "schema": "./eject/schema.json"
     },
+    "value-input": {
+      "description": "Optional codemod: move `(input)` handlers on `wrInput` elements that read `$any($event.target).value` to `(valueInput)` and `$event`. Lists every binding it leaves alone.",
+      "factory": "./value-input/index#default",
+      "schema": "./value-input/schema.json"
+    },
     "page": {
       "description": "Scaffold a starter page (form / table / dashboard) wired up with ngwr components.",
       "factory": "./page/index#default",
