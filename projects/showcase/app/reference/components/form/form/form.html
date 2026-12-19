@@ -92,7 +92,7 @@
           <tr>
             <th scope="row">Columns</th>
             <td><code>wrForm columns="2"</code></td>
-            <td>Rows of equal columns. One column once the form is narrower than <code>30rem</code>.</td>
+            <td>Rows of equal columns. One column on a screen narrower than <code>30rem</code>.</td>
           </tr>
         </tbody>
       </table>
@@ -121,7 +121,7 @@
 
   <ngwr-doc-section
     title="Columns"
-    description="`wrFormSpan` stretches a field over the whole row, or over two columns with a value of `2`. The width that counts is the form's own, not the viewport's."
+    description="`wrFormSpan` stretches a field over the whole row, or over two columns with a value of `2`. On a screen narrower than `30rem` every field takes a full row."
   >
     <ngwr-doc-snippet [code]="snippets.columns">
       <div wrForm columns="2">

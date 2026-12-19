@@ -35,6 +35,7 @@
     align-items: center;
     gap: var(--wr-switch-label-gap);
     cursor: pointer;
+    touch-action: manipulation;
     user-select: none;
   }
 
@@ -62,6 +63,8 @@
     background: var(--wr-switch-bg);
     border-radius: var(--wr-switch-track-radius);
     transition: background var(--wr-transition-base);
+    // 2rem for the reason the checkbox gives: switches stack in a column too.
+    @include theme.touch-target($size: 2rem, $positioned: true);
 
     // Forced colors replaces both fills and drops the shadow, so the track needs an
     // edge of its own. An outline, not a border, keeps the thumb offsets exact.

@@ -85,6 +85,46 @@ protected async save(): Promise<void> {
   if (!sent) void wrFocusFirstInvalid(this.formEl().nativeElement, { injector: this.injector });
 }`,
 
+    serverError: `import { Component, inject, signal } from '@angular/core';
+import { FormField, form, required, submit } from '@angular/forms/signals';
+import { WrButton } from 'ngwr/button';
+import { WrDialogRef } from 'ngwr/dialog';
+import { WrFormField } from 'ngwr/form';
+import { WrInput } from 'ngwr/input';
+
+@Component({
+  imports: [FormField, WrButton, WrFormField, WrInput],
+  template: \`
+    <wr-form-field label="Email" required>
+      <input wrInput [formField]="account.email" />
+    </wr-form-field>
+    <button wr-btn type="button" (click)="save()">Save</button>
+  \`,
+})
+export class AccountDialog {
+  private readonly api = inject(AccountApi);
+  private readonly ref = inject(WrDialogRef);
+  private readonly model = signal({ email: '' });
+
+  protected readonly account = form(this.model, path => {
+    required(path.email, { message: 'Enter an email.' });
+  });
+
+  constructor() {
+    this.ref.keepOpenWhile(this.account().submitting);
+  }
+
+  protected async save(): Promise<void> {
+    const sent = this.model();
+    const saved = await submit(this.account, async () => {
+      // 'That email is taken.', or null when the server accepted it
+      const refusal = await this.api.save(sent);
+      return refusal ? [{ kind: 'server', fieldTree: this.account.email, message: refusal }] : undefined;
+    });
+    if (saved) this.ref.close(sent);
+  }
+}`,
+
     catalog: `// app.config.ts: one message per error key, for every field
 provideWrI18nStaticLoader({
   en: {

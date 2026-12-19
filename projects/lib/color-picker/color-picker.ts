@@ -31,7 +31,7 @@ import { WR_FORM_FIELD, useFormFieldAria } from 'ngwr/form';
 import { wrReadI18nText, useI18nFormatter } from 'ngwr/i18n';
 import { WrPopover } from 'ngwr/popover';
 import { WrSegmented, type WrSegmentedOption } from 'ngwr/segmented';
-import { wrClamp, wrCheckStyles } from 'ngwr/utils';
+import { wrClamp, wrCheckStyles, wrHostAriaLabel } from 'ngwr/utils';
 
 import {
   formatColor,
@@ -150,7 +150,16 @@ export class WrColorPicker implements FormValueControl<string> {
   private readonly ownLabelledBy = inject(new HostAttributeToken('aria-labelledby'), { optional: true });
 
   /** The surrounding field's label, unless the author named the control. */
-  protected readonly labelledBy = computed(() => this.ownLabelledBy ?? this.fieldAria.labelledBy());
+  protected readonly labelledBy = computed(
+    () => this.ownLabelledBy ?? (this.ariaLabel() ? null : this.fieldAria.labelledBy())
+  );
+
+  /**
+   * Accessible name of the picker, for one with no visible label. An
+   * `aria-labelledby` on the element wins over it, and it wins over the label
+   * of a surrounding `<wr-form-field>`.
+   */
+  readonly ariaLabel = input<string | null>(null);
 
   /**
    * Format the control writes into `value`. See {@link WrColorFormat} — all
@@ -373,6 +382,7 @@ export class WrColorPicker implements FormValueControl<string> {
 
   constructor() {
     if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('color-picker');
+    wrHostAriaLabel(() => (this.ownLabelledBy ? null : this.ariaLabel()));
     // Native and delegated: one pair of listeners for the whole row, and no
     // change detection per `mouseover`.
     effect(onCleanup => {

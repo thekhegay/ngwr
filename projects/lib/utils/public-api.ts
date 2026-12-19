@@ -52,6 +52,7 @@ export {
   wrWatchNavigation,
   wrWatchContent,
   wrSetAttribute,
+  wrHostAriaLabel,
 } from './dom';
 export type { WrWatchColorSchemeOptions, WrColorScheme, WrElementSize, WrFocusFirstInvalidOptions } from './dom';
 

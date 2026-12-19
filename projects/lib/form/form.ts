@@ -13,7 +13,7 @@ import { wrCheckStyles } from 'ngwr/utils';
 /**
  * Lays out the fields of a form: a column with a gap by default, a wrapping
  * row with `inline`, or rows of `columns` equal columns that fall back to one
- * column when the form itself is narrow.
+ * column on a narrow screen.
  *
  * @example
  * ```html
@@ -49,8 +49,8 @@ export class WrForm {
   readonly inline = input(false, { transform: coerceBooleanProperty });
 
   /**
-   * How many equal columns a row holds. Below a form width of `30rem` every
-   * field takes a full row.
+   * How many equal columns a row holds. On a screen narrower than `30rem`
+   * every field takes a full row.
    *
    * @default 1
    */

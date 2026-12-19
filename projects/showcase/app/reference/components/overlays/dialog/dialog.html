@@ -240,6 +240,13 @@
   </ngwr-doc-section>
 
   <ngwr-doc-section
+    title="What the content can inject"
+    description="The content is created under the root injector, so a service from a route's or a component's `providers` is not there. Pass it through `data`, or provide it at the root. A drawer from `WrDrawerManager` and a window work the same way."
+  >
+    <ngwr-doc-code [code]="snippets.injects" language="angular-ts" />
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
     title="Lifetime"
     description="A dialog outlives the component that opened it. It closes on navigation; anything else is yours to close."
   >

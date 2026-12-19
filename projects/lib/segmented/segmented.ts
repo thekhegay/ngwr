@@ -26,7 +26,7 @@ import type { FormValueControl } from '@angular/forms/signals';
 
 import { WR_FORM_FIELD, useFormFieldAria } from 'ngwr/form';
 import { WrIcon } from 'ngwr/icon';
-import { wrCheckStyles } from 'ngwr/utils';
+import { wrCheckStyles, wrHostAriaLabel } from 'ngwr/utils';
 
 import type { WrSegmentedOption } from './types';
 
@@ -206,7 +206,16 @@ export class WrSegmented<T = unknown> implements FormValueControl<T | null> {
   private readonly ownLabelledBy = inject(new HostAttributeToken('aria-labelledby'), { optional: true });
 
   /** The surrounding field's label, unless the author named the control. */
-  protected readonly labelledBy = computed(() => this.ownLabelledBy ?? this.fieldAria.labelledBy());
+  protected readonly labelledBy = computed(
+    () => this.ownLabelledBy ?? (this.ariaLabel() ? null : this.fieldAria.labelledBy())
+  );
+
+  /**
+   * Accessible name of the strip, for one with no visible label. An
+   * `aria-labelledby` on the element wins over it, and it wins over the label
+   * of a surrounding `<wr-form-field>`.
+   */
+  readonly ariaLabel = input<string | null>(null);
 
   protected readonly describedBy = this.fieldAria.describedBy;
   protected readonly ariaInvalid = this.fieldAria.ariaInvalid;
@@ -239,6 +248,7 @@ export class WrSegmented<T = unknown> implements FormValueControl<T | null> {
 
   constructor() {
     if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('segmented');
+    wrHostAriaLabel(() => (this.ownLabelledBy ? null : this.ariaLabel()));
     afterNextRender(() => this.mounted.set(true));
 
     // `null` until the first run: an effect always runs once, and that run is not

@@ -21,7 +21,7 @@ import {
 import type { FormValueControl } from '@angular/forms/signals';
 
 import { useFormFieldAria } from 'ngwr/form';
-import { wrCheckStyles } from 'ngwr/utils';
+import { wrCheckStyles, wrHostAriaLabel } from 'ngwr/utils';
 
 import { WR_CHECKBOX_GROUP } from './tokens';
 import type { WrCheckboxGroupContext } from './types';
@@ -76,6 +76,7 @@ import type { WrCheckboxGroupContext } from './types';
 export class WrCheckboxGroup implements FormValueControl<unknown[]>, WrCheckboxGroupContext {
   constructor() {
     if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('checkbox');
+    wrHostAriaLabel(() => (this.ownLabelledBy ? null : this.ariaLabel()));
   }
 
   /**
@@ -114,7 +115,16 @@ export class WrCheckboxGroup implements FormValueControl<unknown[]>, WrCheckboxG
   private readonly ownLabelledBy = inject(new HostAttributeToken('aria-labelledby'), { optional: true });
 
   /** The surrounding field's label, unless the author named the control. */
-  protected readonly labelledBy = computed(() => this.ownLabelledBy ?? this.fieldAria.labelledBy());
+  protected readonly labelledBy = computed(
+    () => this.ownLabelledBy ?? (this.ariaLabel() ? null : this.fieldAria.labelledBy())
+  );
+
+  /**
+   * Accessible name of the group, for one with no visible label. An
+   * `aria-labelledby` on the element wins over it, and it wins over the label
+   * of a surrounding `<wr-form-field>`.
+   */
+  readonly ariaLabel = input<string | null>(null);
 
   /** The checked items' values. Bound by `[formField]`, or two-way via `[(value)]`. */
   readonly value = model<unknown[]>([]);

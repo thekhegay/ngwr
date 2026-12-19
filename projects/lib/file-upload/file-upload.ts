@@ -223,8 +223,20 @@ export class WrFileUpload implements FormValueControl<File | readonly File[] | n
    * "Click to browse" matching nothing. `null` while `dropZoneLabel` overrides.
    */
   protected readonly labelledBy = computed(() =>
-    this.dropZoneLabel() ? null : [this.fieldAria.labelledBy(), this.hintId].filter(Boolean).join(' ')
+    this.dropZoneLabel()
+      ? null
+      : [this.ariaLabel() ? this.zoneNameId : this.fieldAria.labelledBy(), this.hintId].filter(Boolean).join(' ')
   );
+
+  /** id of the hidden element that holds `ariaLabel`. @internal */
+  protected readonly zoneNameId = wrRandomId('wr-file-upload-zone-name');
+
+  /**
+   * Accessible name of the drop zone, read before its visible copy the way the
+   * label of a surrounding `<wr-form-field>` is, and in place of that label.
+   * `dropZoneLabel` replaces the whole name instead.
+   */
+  readonly ariaLabel = input<string | null>(null);
 
   /** The `dropZoneLabel` override, or `null` so the visible copy names the zone. */
   protected readonly zoneName = computed(() => {

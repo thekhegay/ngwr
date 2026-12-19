@@ -915,7 +915,7 @@ export const CSS_VARS = {
       { name: "--wr-calendar-bg", default: "var(--wr-color-surface)", scope: ".wr-calendar" },
       { name: "--wr-calendar-body-gap", default: "var(--wr-space-sm)", scope: ".wr-calendar" },
       { name: "--wr-calendar-border", default: "var(--wr-border-base)", scope: ".wr-calendar" },
-      { name: "--wr-calendar-cell-size", default: "2rem", scope: ".wr-calendar" },
+      { name: "--wr-calendar-cell-size", default: "2rem", scope: ".wr-calendar", overrides: 1 },
       { name: "--wr-calendar-chip-font-size", default: "var(--wr-text-sm)", scope: ".wr-calendar" },
       { name: "--wr-calendar-chip-font-weight", default: "var(--wr-font-weight-semibold)", scope: ".wr-calendar" },
       { name: "--wr-calendar-color", default: "var(--wr-color-on-surface)", scope: ".wr-calendar" },
@@ -940,7 +940,7 @@ export const CSS_VARS = {
       { name: "--wr-calendar-weekday-font-weight", default: "var(--wr-font-weight-semibold)", scope: ".wr-calendar" },
       { name: "--wr-calendar-weekday-letter-spacing", default: "var(--wr-tracking-wider)", scope: ".wr-calendar" },
       { name: "--wr-calendar-weekday-line-height", default: "var(--wr-text-base-leading)", scope: ".wr-calendar" },
-      { name: "--wr-calendar-width", default: "17rem", scope: ".wr-calendar" },
+      { name: "--wr-calendar-width", default: "17rem", scope: ".wr-calendar", overrides: 1 },
       { name: "--wr-calendar-years-gap", default: "var(--wr-space-xs)", scope: ".wr-calendar" },
     ],
   },
@@ -3089,7 +3089,7 @@ export const CSS_VARS = {
   "reference/services/density": {
     subpath: "ngwr/density",
     vars: [
-      { name: "--wr-density-field-font-min", default: "0px", scope: ":root", overrides: 4 },
+      { name: "--wr-density-field-font-min", default: "0px", scope: ":root", overrides: 5 },
       { name: "--wr-density-gap", default: "1", scope: ":root", overrides: 4 },
       { name: "--wr-density-x", default: "1", scope: ":root", overrides: 4 },
       { name: "--wr-density-y", default: "1", scope: ":root", overrides: 4 },

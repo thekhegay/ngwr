@@ -1,3 +1,7 @@
+<!-- `hidden` content still names what points at it through `aria-labelledby`. -->
+@if (ariaLabel(); as name) {
+  <span hidden [id]="zoneNameId">{{ name }}</span>
+}
 <div
   #zone
   class="wr-file-upload__zone"

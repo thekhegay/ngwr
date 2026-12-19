@@ -395,6 +395,7 @@ export const API = {
   WrCheckboxGroup: [
     { name: "disabled", description: "Disable every child checkbox. Bound automatically from the field's disabled state when used with `[formField]`.", type: "boolean", default: "false" },
     { name: "readonly", description: "Refuse edits on every child while they stay focusable and the value still submits. Bound automatically from the field's readonly state when used with `[formField]`. No `aria-readonly` on the host: role `group` does not support it (the state is not global), so each child box mirrors its own instead.", type: "boolean", default: "false" },
+    { name: "ariaLabel", description: "Accessible name of the group, for one with no visible label. An `aria-labelledby` on the element wins over it, and it wins over the label of a surrounding `<wr-form-field>`.", type: "string | null", default: "null" },
     { name: "value", description: "The checked items' values. Bound by `[formField]`, or two-way via `[(value)]`.", type: "unknown[]", default: "[]" },
     { name: "(touch)", description: "Emitted when a child toggles so a bound field can mark itself touched.", type: "void" },
   ],
@@ -425,6 +426,7 @@ export const API = {
     { name: "alpha", description: "Render the alpha slider and emit 8-digit hex / `rgba()`.", type: "boolean", default: "true" },
     { name: "disabled", description: "Disable interaction.", type: "boolean", default: "false" },
     { name: "readonly", description: "Refuse changes while every surface stays focusable and the colour still submits. Bound automatically from the field's readonly state when used with `[formField]`. The two sliders keep their tab stop and keep announcing `aria-valuenow` — they simply do not move — the hex / channel fields take the native `readonly` attribute, and the swatches go inert. Switching TABS still works: that changes which notation is displayed, not the colour. `aria-readonly` is mirrored on the sliders, which support it; the saturation surface is a `role=\"group\"`, which does not, so it carries nothing.", type: "boolean", default: "false" },
+    { name: "ariaLabel", description: "Accessible name of the picker, for one with no visible label. An `aria-labelledby` on the element wins over it, and it wins over the label of a surrounding `<wr-form-field>`.", type: "string | null", default: "null" },
     { name: "format", description: "Format the control writes into `value`. See {@link WrColorFormat} — all three are accepted on the way in whichever one is set.", type: "WrColorFormat", default: "'hex'" },
     { name: "swatches", description: "Preset hex colours rendered as a clickable row beneath the inputs. Empty = no row. An entry is a colour string, or `{ value, label }` to give its button a name: a bare string announces itself, `#3366ff`.", type: "readonly WrColorPickerSwatch[]", default: "[]" },
     { name: "size", description: "Panel size: its width, padding, the saturation surface and the thumbs. The preset buttons follow the width. The format tabs and the channel fields keep their size.", type: "WrColorPickerSize", default: "'md'" },
@@ -592,6 +594,7 @@ export const API = {
     { name: "format", description: "Format used for both display and parsing, on both ends. When `null` (default), it is derived from `mode` (`shortDate` / `shortDateTime`), with the hour cycle of `timeFormat` and the seconds of `showSeconds` (`shortDateTime24hSeconds`, …). Pass a named key or raw token string to override. A period mode writes the period when this is `null`.", type: "WrDateFormat | string | null", default: "null" },
     { name: "startPlaceholder", description: "Placeholder for the start input.", type: "string", default: "''" },
     { name: "endPlaceholder", description: "Placeholder for the end input.", type: "string", default: "''" },
+    { name: "ariaLabel", description: "Accessible name of the pair of fields, which become a `role=\"group\"` under it. Each field keeps its own \"Range start\" / \"Range end\" name.", type: "string | null", default: "null" },
     { name: "separator", description: "Glyph rendered between the two inputs.", type: "string", default: "'–'" },
     { name: "minDate", description: "Min selectable date, applied to both ends.", type: "Date | null", default: "null" },
     { name: "maxDate", description: "Max selectable date, applied to both ends.", type: "Date | null", default: "null" },
@@ -818,6 +821,7 @@ export const API = {
     { name: "stored", description: "Files that already live on a server, listed before the picked ones with the same look: name, size when known, a link when `url` is set, and a remove button. They are not part of `value`, so a form value stays the `File`s the user picked. Removing one does not change this input: `(storedRemove)` emits the descriptor and the app drops it from the list it passes in. In multiple mode they count toward `maxFiles`. In single mode a pick does not replace them: the app clears its own list when it takes the new file. A `required` rule on the control sees `value` only, so an edit form whose file is stored validates against its own list instead.", type: "readonly WrStoredFile[]", default: "[]" },
     { name: "previews", description: "Show a thumbnail beside each image file. The thumbnail is an object URL, revoked when its file leaves the list or the component is destroyed. Browser only: nothing is created on the server.", type: "boolean", default: "false" },
     { name: "acceptPaste", description: "Take files pasted with Ctrl/Cmd+V while the drop zone has focus. They go through the same `accept`, `maxSize` and `maxFiles` rules as a drop. A paste that carries no file is left alone.", type: "boolean", default: "false" },
+    { name: "ariaLabel", description: "Accessible name of the drop zone, read before its visible copy the way the label of a surrounding `<wr-form-field>` is, and in place of that label. `dropZoneLabel` replaces the whole name instead.", type: "string | null", default: "null" },
     { name: "pickLabel", description: "Primary call-to-action label. Falls back to `fileUpload.browse`.", type: "string | null", default: "null" },
     { name: "dropLabel", description: "Secondary instruction below the CTA. Falls back to `fileUpload.dropZone`.", type: "string | null", default: "null" },
     { name: "dropZoneLabel", description: "Overrides the drop zone's accessible name. Unset, the zone is named by its visible copy, after the field's label inside a `<wr-form-field>`. An override must contain that copy, or speech input cannot reach the control (WCAG 2.5.3).", type: "string | null", default: "null" },
@@ -868,7 +872,7 @@ export const API = {
   // <[wrForm]>
   WrForm: [
     { name: "inline", description: "Lay the fields out in a wrapping row, aligned on their bottom edge. `columns` is ignored.", type: "boolean", default: "false" },
-    { name: "columns", description: "How many equal columns a row holds. Below a form width of `30rem` every field takes a full row.", type: "number", default: "1" },
+    { name: "columns", description: "How many equal columns a row holds. On a screen narrower than `30rem` every field takes a full row.", type: "number", default: "1" },
   ],
   // <wr-form-error>
   WrFormError: [
@@ -1391,6 +1395,7 @@ export const API = {
     { name: "valueWith", description: "Maps an `[options]` item to the value the model holds, so a list of objects can bind an id. Values are compared with `===`. Without it an item is its own value.", type: "((item: T) => V) | null", default: "null" },
     { name: "disabled", description: "Disable the whole group. Bound automatically from the field's disabled state when used with `[formField]`.", type: "boolean", default: "false" },
     { name: "readonly", description: "Refuse selection changes while every option stays focusable and the value still submits. Bound automatically from the field's readonly state when used with `[formField]`. Native radios ignore the `readonly` attribute, so the group cancels the activation instead and mirrors the state as `aria-readonly`, which role `radiogroup` supports.", type: "boolean", default: "false" },
+    { name: "ariaLabel", description: "Accessible name of the group, for one with no visible label. An `aria-labelledby` on the element wins over it, and it wins over the label of a surrounding `<wr-form-field>`.", type: "string | null", default: "null" },
     { name: "value", description: "The selected radio's value. Bound by `[formField]`, or two-way via `[(value)]`.", type: "V | null", default: "null" },
     { name: "(touch)", description: "Emitted on blur from any child so a bound field can mark itself touched.", type: "void" },
   ],
@@ -1512,6 +1517,7 @@ export const API = {
     { name: "readonly", description: "Refuse changes while every segment stays focusable and the value still submits. Bound automatically from the field's readonly state when used with `[formField]`. NOTHING is mirrored into ARIA here, deliberately: the strip is a `role=\"group\"` of `aria-pressed` buttons, and ARIA defines `aria-readonly` for neither role — it is a state of `checkbox` / `radiogroup` / `textbox` and their kin, and it is not global. `aria-disabled` is the only attribute that would apply to a button, and it says the wrong thing: these segments are still focusable and the value still submits. So the state is honest in the DOM (`wr-segmented--readonly`) and silent in the accessibility tree rather than announced with a word that means something else.", type: "boolean", default: "false" },
     { name: "size", description: "Control size — shares the `--wr-control-*` contract.", type: "WrSegmentedSize", default: "'md'" },
     { name: "block", description: "Stretch the strip to fill its parent's width, shared equally by the segments.", type: "boolean", default: "false" },
+    { name: "ariaLabel", description: "Accessible name of the strip, for one with no visible label. An `aria-labelledby` on the element wins over it, and it wins over the label of a surrounding `<wr-form-field>`.", type: "string | null", default: "null" },
   ],
   // <wr-select>
   WrSelect: [
@@ -1940,6 +1946,7 @@ export const API = {
     { name: "(touch)", description: "Emitted on blur / commit so a bound field marks itself touched.", type: "void" },
     { name: "disabled", description: "Disable the whole control.", type: "boolean", default: "false" },
     { name: "readonly", description: "Refuse changes to the value while both panes stay focusable and readable. Bound automatically from the field's readonly state when used with `[formField]`. The move buttons go inert and the row checkboxes go read-only; SEARCH keeps working, because filtering a pane changes what is shown and not what is chosen. No `aria-readonly` on the host: role `group` does not support the state, so each row's checkbox mirrors its own instead.", type: "boolean", default: "false" },
+    { name: "ariaLabel", description: "Accessible name of the two lists, for one with no visible label. An `aria-labelledby` on the element wins over it, and it wins over the label of a surrounding `<wr-form-field>`.", type: "string | null", default: "null" },
     { name: "size", description: "Control size: the panes, the headings, the rows and the move buttons. Row text is 12, 14 and 16px. The checkboxes, search boxes and buttons inside are `sm` controls at `sm` and `md`, and `md` controls at `lg`.", type: "WrTransferSize", default: "'md'" },
     { name: "searchable", description: "Show a filter box above each pane.", type: "boolean", default: "false" },
     { name: "sourceTitle", description: "Heading above the left pane. Falls back to `transfer.source`.", type: "string | null", default: "null" },

@@ -38,7 +38,7 @@ one component folder. Reach for them instead of hand-rolling:
   opt-in and is gone: an app that never called it shared NG-ZORRO's container,
   which is the collision that decided it. **A new overlay injects `WR_OVERLAY`,
   never CDK's `Overlay`** — CDK's lands it in the shared container, and nothing
-  fails to say so. Overlays always float: v15 deleted the responsive bottom
+  fails to say so. **Service-opened content injects from the root.** `WrDialog`, `WrDrawerManager` and `WrWindowManager` create the content under the root `EnvironmentInjector`, so a service from a route's or a component's `providers` is not available inside `dialog.open(Comp)`: pass it through `data`, or provide it at the root. Overlays always float: v15 deleted the responsive bottom
   sheet (`provideWrResponsiveOverlays()`, `wrPresentAsSheet` and the
   `responsive` switch on five overlays) for the reason the Mobile primitives
   bullet gives, and a sheet on a phone is a bottom `wr-drawer` the app opens
@@ -532,13 +532,13 @@ one component folder. Reach for them instead of hand-rolling:
 (container-query reflow). On `wr-stepper`, `wr-toolbar` and `wr-pagination` it
 defaults to `true`, since a phone-wide row breaks them; `false` turns it off. Touch ergonomics use the `touch-target` SCSS mixin
 (≥44px hit area gated `@media (pointer: coarse)`); the `touch` density preset
-enlarges the controls that read the multipliers — **thirteen stylesheets**, not every
-control: `button`, `input`, `textarea`, `select`, `list`, `table`, `badge/_tag`,
+enlarges the controls that read the multipliers, not every
+control: `button`, `input`, `textarea`, `select` (the trigger and the `.wr-option` rows), `list`, `table`, `badge/_tag`,
 `editor` (its text padding and its tools), plus `cascader` and `tree`, which only joined when a sweep found their triggers
-frozen at the `md` height in every tier, and `segmented`, `tabs` and `pagination`, which stood taller than the fields beside them. A component with fixed geometry does not
-move. `touch` also sets `--wr-density-field-font-min` to 16px, the floor a field
+frozen at the `md` height in every tier, `segmented`, `tabs` and `pagination`, which stood taller than the fields beside them, and the menu rows of `dropdown` and `context-menu`. A component with fixed geometry does not
+move, with two exceptions keyed on `:where([data-wr-density='touch'])` itself, since the multiplier would shrink them under `sm`: `calendar` raises its cell and its month arrows to 2.75rem and its width to 21rem, and `input-number` lays its two steppers in a row, each as tall as the field. `checkbox`, `radio` and `switch` keep their size and take a 2rem `touch-target` halo, not 44px: stacked in a group they stand 28px apart, and a taller halo would lie over the box above. `touch` also sets `--wr-density-field-font-min` to 16px, the floor a field
 reads its text size through (`max(<hook>, var(--wr-density-field-font-min, 0px))`):
-iPhone Safari zooms the page on focus below it. The line-height hook is not
+iPhone Safari zooms the page on focus below it. The density sheet sets the same floor under `@media (pointer: coarse)` at every density, since an app can call `withDensity()` and never pick `touch`. The line-height hook is not
 touched, so a field stays as tall as the button beside it. `--wr-density-text` is published for consumers with **no `var()` reader
 anywhere in the library**; `--wr-density-gap` is published for them too, and its
 only readers inside the library are the gaps a layout component puts between the

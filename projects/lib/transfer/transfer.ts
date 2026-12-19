@@ -28,7 +28,7 @@ import { WrCheckbox } from 'ngwr/checkbox';
 import { WR_FORM_FIELD, useFormFieldAria } from 'ngwr/form';
 import { useI18nFormatter, useI18nText } from 'ngwr/i18n';
 import { WrInput } from 'ngwr/input';
-import { wrCheckStyles } from 'ngwr/utils';
+import { wrCheckStyles, wrHostAriaLabel } from 'ngwr/utils';
 
 import type { WrTransferItem, WrTransferSize } from './types';
 
@@ -104,6 +104,7 @@ interface PaneState {
 export class WrTransfer implements FormValueControl<readonly unknown[]> {
   constructor() {
     if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('transfer');
+    wrHostAriaLabel(() => (this.ownLabelledBy ? null : this.ariaLabel()));
     if (typeof ngDevMode === 'undefined' || ngDevMode) effect(() => this.warnAboutOrphans(this.orphans()));
   }
 
@@ -152,7 +153,16 @@ export class WrTransfer implements FormValueControl<readonly unknown[]> {
   private readonly ownLabelledBy = inject(new HostAttributeToken('aria-labelledby'), { optional: true });
 
   /** The surrounding field's label, unless the author named the control. */
-  protected readonly labelledBy = computed(() => this.ownLabelledBy ?? this.fieldAria.labelledBy());
+  protected readonly labelledBy = computed(
+    () => this.ownLabelledBy ?? (this.ariaLabel() ? null : this.fieldAria.labelledBy())
+  );
+
+  /**
+   * Accessible name of the two lists, for one with no visible label. An
+   * `aria-labelledby` on the element wins over it, and it wins over the label
+   * of a surrounding `<wr-form-field>`.
+   */
+  readonly ariaLabel = input<string | null>(null);
 
   /**
    * Control size: the panes, the headings, the rows and the move buttons. Row

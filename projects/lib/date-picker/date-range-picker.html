@@ -1,4 +1,4 @@
-<wr-input-group [rounded]="rounded()">
+<wr-input-group [rounded]="rounded()" [attr.role]="ariaLabel() ? 'group' : null" [attr.aria-label]="ariaLabel()">
   <input
     #startInput
     wrInput

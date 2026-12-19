@@ -21,7 +21,7 @@ import {
 import type { FormValueControl } from '@angular/forms/signals';
 
 import { useFormFieldAria } from 'ngwr/form';
-import { wrRandomId, wrCheckStyles } from 'ngwr/utils';
+import { wrRandomId, wrCheckStyles, wrHostAriaLabel } from 'ngwr/utils';
 
 import { WrRadio } from './radio';
 import { WR_RADIO_GROUP } from './tokens';
@@ -89,6 +89,7 @@ import type { WrRadioGroupContext } from './types';
 export class WrRadioGroup<T = unknown, V = T> implements FormValueControl<V | null>, WrRadioGroupContext {
   constructor() {
     if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('radio');
+    wrHostAriaLabel(() => (this.ownLabelledBy ? null : this.ariaLabel()));
   }
 
   /**
@@ -158,7 +159,16 @@ export class WrRadioGroup<T = unknown, V = T> implements FormValueControl<V | nu
 
   protected readonly fieldAria = useFormFieldAria();
 
-  protected readonly labelledBy = computed(() => this.ownLabelledBy ?? this.fieldAria.labelledBy());
+  protected readonly labelledBy = computed(
+    () => this.ownLabelledBy ?? (this.ariaLabel() ? null : this.fieldAria.labelledBy())
+  );
+
+  /**
+   * Accessible name of the group, for one with no visible label. An
+   * `aria-labelledby` on the element wins over it, and it wins over the label
+   * of a surrounding `<wr-form-field>`.
+   */
+  readonly ariaLabel = input<string | null>(null);
 
   /** The selected radio's value. Bound by `[formField]`, or two-way via `[(value)]`. */
   readonly value = model<V | null>(null);

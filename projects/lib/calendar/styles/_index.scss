@@ -75,6 +75,7 @@
     line-height: var(--wr-calendar-label-line-height);
     border-radius: var(--wr-calendar-day-radius);
     cursor: pointer;
+    touch-action: manipulation;
     transition:
       background var(--wr-transition-base),
       color var(--wr-transition-base);
@@ -106,6 +107,7 @@
     line-height: var(--wr-calendar-cell-size);
     border-radius: var(--wr-calendar-day-radius);
     cursor: pointer;
+    touch-action: manipulation;
     transition:
       background var(--wr-transition-base),
       color var(--wr-transition-base);
@@ -138,6 +140,7 @@
     color: var(--wr-calendar-muted);
     line-height: 1;
     cursor: pointer;
+    touch-action: manipulation;
     transition:
       background var(--wr-transition-base),
       color var(--wr-transition-base);
@@ -220,6 +223,7 @@
     color: var(--wr-calendar-color);
     border-radius: var(--wr-calendar-day-radius);
     cursor: pointer;
+    touch-action: manipulation;
     transition:
       background var(--wr-transition-base),
       color var(--wr-transition-base);
@@ -330,6 +334,7 @@
     color: var(--wr-calendar-color);
     border-radius: var(--wr-calendar-day-radius);
     cursor: pointer;
+    touch-action: manipulation;
     transition:
       background var(--wr-transition-base),
       color var(--wr-transition-base);
@@ -386,5 +391,17 @@
   // Still focusable and browsable, so only the cue changes: a day no longer picks.
   &--readonly &__day:not(:disabled) {
     cursor: default;
+  }
+
+  // Touch density: day cells and month arrows a finger can hit, 44px each way.
+  // `:where()` adds no specificity, so a consumer's own hook still wins.
+  :where([data-wr-density='touch']) & {
+    --wr-calendar-width: 21rem;
+    --wr-calendar-cell-size: 2.75rem;
+  }
+
+  :where([data-wr-density='touch']) &__nav {
+    width: 2.75rem;
+    height: 2.75rem;
   }
 }

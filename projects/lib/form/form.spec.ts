@@ -120,15 +120,13 @@ describe('the form layout sheet', { timeout: COMPILE_TIMEOUT }, () => {
     expect(has('grid-column: var(--wr-form-span);')).toBe(true);
   });
 
-  it('makes only the columns mode a query container', () => {
-    expect(has(/\.wr-form--columns \{ container: wr-form ?\/ ?inline-size; width: 100%; \}/)).toBe(true);
-    expect(css.match(/container:/g)).toHaveLength(1);
+  it('takes no containment, which would collapse the form in a flex row', () => {
+    expect(has(/\bcontainer(-type|-name)?:/)).toBe(false);
+    expect(has('@container')).toBe(false);
   });
 
-  it('gives every field a full row once the form is narrow', () => {
-    expect(
-      has(/@container wr-form \(max-width: 30rem\) \{ \.wr-form--columns > \* \{ grid-column: 1 ?\/ ?-1; \} \}/)
-    ).toBe(true);
+  it('gives every field a full row on a narrow screen', () => {
+    expect(has(/@media \(max-width: 30rem\) \{ \.wr-form--columns > \* \{ grid-column: 1 ?\/ ?-1; \} \}/)).toBe(true);
   });
 
   it('points the editor frame at the invalid border, focused or not', () => {

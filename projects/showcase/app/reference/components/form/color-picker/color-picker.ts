@@ -154,6 +154,13 @@ const back = wrToHex(rgb!, true);         // '#3969e2ff'`,
       default: "'md'",
     },
     {
+      name: 'ariaLabel',
+      description:
+        'Accessible name of the picker, for one with no visible label. An `aria-labelledby` on the element wins over it, and it wins over the label of a surrounding `<wr-form-field>`.',
+      type: 'string | null',
+      default: 'null',
+    },
+    {
       name: '(touch)',
       description: 'Emitted on blur, so a bound signal-forms field can mark itself touched.',
       type: 'void',
