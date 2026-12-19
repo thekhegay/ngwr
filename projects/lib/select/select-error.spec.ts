@@ -25,6 +25,14 @@ class Host {
   retries = 0;
 }
 
+@Component({
+  imports: [WrSelect],
+  template: `<wr-select mode="search" ariaLabel="City" [loader]="load" [error]="true" />`,
+})
+class LoaderHost {
+  readonly load = (): Promise<readonly string[]> => Promise.resolve([]);
+}
+
 describe('WrSelect error for a host-driven search', () => {
   let fixture: ComponentFixture<Host>;
 
@@ -71,5 +79,19 @@ describe('WrSelect error for a host-driven search', () => {
   it('offers no retry without retryable', () => {
     expect(errorRow()!.querySelector('.wr-select-panel__retry')).toBeNull();
     expect(fixture.componentInstance.retries).toBe(0);
+  });
+});
+
+describe('WrSelect error beside a loader', () => {
+  afterEach(() => TestBed.resetTestingModule());
+
+  it('leaves the error row to the loader', () => {
+    const fixture = TestBed.createComponent(LoaderHost);
+    fixture.detectChanges();
+    (fixture.nativeElement as HTMLElement).querySelector<HTMLInputElement>('.wr-select__search-input')!.click();
+    fixture.detectChanges();
+
+    expect(document.querySelector('.wr-select-panel__error')).toBeNull();
+    fixture.destroy();
   });
 });
