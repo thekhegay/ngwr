@@ -110,6 +110,8 @@ export class WrCascader<T = string> implements FormValueControl<unknown> {
 
   protected readonly resolvedClearLabel = useI18nText(this.clearLabel, 'select.clearSelection', 'Clear selection');
 
+  protected readonly resolvedNoOptions = useI18nText(signal<string | null>(null), 'select.empty', 'No options');
+
   /** Root-level options. Each may have `children` for deeper levels. */
   readonly options = input.required<readonly WrCascaderOption<T>[]>();
 

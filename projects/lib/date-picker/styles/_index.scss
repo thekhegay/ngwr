@@ -373,6 +373,8 @@
     --wr-time-picker-input-radius: var(--wr-border-radius-sm);
     --wr-time-picker-input-font-size: var(--wr-text-sm);
     --wr-time-picker-input-line-height: var(--wr-text-sm-leading);
+    // The line follows the field's text floor, so 16px text on a phone never sits on a shorter line.
+    --_line: max(var(--wr-time-picker-input-line-height), calc(var(--wr-density-field-font-min, 0px) * 1.25));
     --wr-time-picker-input-font-weight: var(--wr-font-weight-semibold);
     --wr-time-picker-input-border-focus: var(--wr-color-primary);
     --wr-time-picker-input-disabled-bg: var(--wr-color-fill);
@@ -387,7 +389,7 @@
     color: var(--wr-time-picker-color);
     font-family: var(--wr-time-picker-font-family);
     font-size: max(var(--wr-time-picker-input-font-size), var(--wr-density-field-font-min, 0px));
-    line-height: var(--wr-time-picker-input-line-height);
+    line-height: var(--_line);
     font-weight: var(--wr-time-picker-input-font-weight);
     text-align: center;
     outline: 0;

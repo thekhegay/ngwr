@@ -568,6 +568,7 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
   readonly resultsText = input<string | null>(null);
 
   protected readonly resolvedNoResults = useI18nText(this.noResultsText, 'select.noResults', 'No results');
+  protected readonly resolvedNoOptions = useI18nText(signal<string | null>(null), 'select.empty', 'No options');
   protected readonly resolvedLoading = useI18nText(this.loadingText, 'select.loading', 'Loading…');
   protected readonly resolvedLoadError = useI18nText(this.loadErrorText, 'select.loadError', 'Could not load results');
   protected readonly resolvedRetry = useI18nText(this.retryText, 'select.retry', 'Try again');
@@ -1319,6 +1320,11 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
     if (this.searchQuery().trim().length < this.minChars()) return false;
     return this.visibleCount() === 0;
   });
+
+  /** Plain mode: an open panel with no options at all says so instead of drawing an empty box. */
+  protected readonly hasNoOptions = computed(
+    () => !this.isSearchable() && this.isOpen() && !this.isLoading() && this.visibleCount() === 0
+  );
 
   /**
    * Search mode: what the open panel has to say to someone who cannot see it.

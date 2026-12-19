@@ -503,6 +503,16 @@ describe('WrCascader', () => {
   });
 
   describe('columns', () => {
+    it('says there are no options when the list is empty', () => {
+      fixture.componentInstance.options.set([]);
+      fixture.detectChanges();
+      open();
+
+      expect(columns()).toHaveLength(1);
+      expect(optionsIn(0).map(o => o.textContent.trim())).toEqual(['No options']);
+      expect(optionsIn(0)[0].getAttribute('aria-disabled')).toBe('true');
+    });
+
     it('opens with the roots in a single column', () => {
       open();
 

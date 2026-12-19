@@ -24,6 +24,8 @@
   --wr-cascader-font-family: var(--wr-font-family-base);
   --wr-cascader-font-size: var(--wr-control-font-size-md);
   --wr-cascader-line-height: var(--wr-control-line-height-md);
+  // The line follows the field's text floor, so 16px text on a phone never sits on a shorter line.
+  --_line: max(var(--wr-cascader-line-height), calc(var(--wr-density-field-font-min, 0px) * 1.25));
   --wr-cascader-clear-radius: var(--wr-border-radius-pill);
   // Trigger width floor, the same contract as `--wr-select-min-width`. Despite
   // the name it is a DEFAULT width rather than a minimum: an explicit `width`,
@@ -140,7 +142,7 @@
       calc(var(--wr-cascader-padding-x) * var(--wr-density-x, 1));
     font-family: var(--wr-cascader-font-family);
     font-size: max(var(--wr-cascader-font-size), var(--wr-density-field-font-min, 0px));
-    line-height: var(--wr-cascader-line-height);
+    line-height: var(--_line);
     cursor: pointer;
     text-align: start;
     transition: border-color var(--wr-transition-base);
@@ -369,6 +371,11 @@
         background: transparent;
       }
     }
+  }
+
+  .wr-cascader__empty {
+    padding: var(--wr-cascader-opt-py) var(--wr-cascader-opt-px);
+    color: var(--wr-cascader-opt-disabled-color);
   }
 
   .wr-cascader__opt-label {

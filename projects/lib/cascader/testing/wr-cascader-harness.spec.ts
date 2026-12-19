@@ -75,6 +75,12 @@ class TwoHost {
   readonly sizes = SIZES;
 }
 
+@Component({
+  imports: [WrCascader],
+  template: `<wr-cascader ariaLabel="Place" [options]="[]" />`,
+})
+class EmptyHost {}
+
 /**
  * The panel is a template portal in the overlay container, so none of the columns
  * this spec reads are reachable from the fixture — which is why the harness scopes
@@ -538,5 +544,19 @@ describe('WrCascaderHarness — two on one page', () => {
 
     const closed = await loader.getAllHarnesses(WrCascaderHarness.with({ open: false }));
     expect(await Promise.all(closed.map(cascader => cascader.getPlaceholder()))).toEqual(['Pick a place']);
+  });
+});
+
+describe('WrCascaderHarness with no options', () => {
+  afterEach(() => TestBed.resetTestingModule());
+
+  it('reads no options from the "No options" row', async () => {
+    const fixture = TestBed.createComponent(EmptyHost);
+    fixture.detectChanges();
+    const cascader = await TestbedHarnessEnvironment.loader(fixture).getHarness(WrCascaderHarness);
+    await cascader.open();
+
+    expect(await cascader.getColumnLabels()).toEqual([[]]);
+    fixture.destroy();
   });
 });

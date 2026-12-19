@@ -162,6 +162,12 @@
               </svg>
             }
           </li>
+        } @empty {
+          @if (colIndex === 0) {
+            <li class="wr-cascader__empty" role="treeitem" aria-selected="false" aria-disabled="true">
+              {{ resolvedNoOptions() }}
+            </li>
+          }
         }
       </ul>
     }
