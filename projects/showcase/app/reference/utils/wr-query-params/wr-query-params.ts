@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
 
-import { WrButton } from 'ngwr/button';
 import { WrInput } from 'ngwr/input';
 import { WrPagination } from 'ngwr/pagination';
+import { WrSegmented, type WrSegmentedOption } from 'ngwr/segmented';
 import { wrQueryParams } from 'ngwr/utils/router';
 
 import {
@@ -24,13 +24,17 @@ import {
     DocSnippetComponent,
     DocApiComponent,
     DocSeeAlsoComponent,
-    WrButton,
     WrInput,
     WrPagination,
+    WrSegmented,
   ],
 })
 export default class WrQueryParamsPage {
-  protected readonly statuses = ['all', 'open', 'done'] as const;
+  protected readonly statuses: readonly WrSegmentedOption<'all' | 'open' | 'done'>[] = [
+    { value: 'all', label: 'All' },
+    { value: 'open', label: 'Open' },
+    { value: 'done', label: 'Done' },
+  ];
   protected readonly filters = wrQueryParams(
     {
       q: {},
@@ -40,23 +44,26 @@ export default class WrQueryParamsPage {
     { resets: ['page'], replaceUrl: true }
   );
 
-  protected search(event: Event): void {
-    this.filters.patch({ q: (event.target as HTMLInputElement).value });
-  }
-
   protected readonly snippet = `import { wrQueryParams } from 'ngwr/utils/router';
 
 @Component({
   template: \`
-    <input wrInput type="search" [value]="filters().q" (input)="filters.patch({ q: $any($event.target).value })" />
-    @for (status of statuses; track status) {
-      <button wr-btn type="button" (click)="filters.patch({ status })">{{ status }}</button>
-    }
+    <input wrInput type="search" [value]="filters().q" (valueInput)="filters.patch({ q: $event })" />
+    <wr-segmented
+      ariaLabel="Status"
+      [options]="statuses"
+      [value]="filters().status"
+      (valueChange)="filters.patch({ status: $event ?? 'all' })"
+    />
     <wr-pagination [total]="total()" [page]="filters().page" (pageChange)="filters.patch({ page: $event })" />
   \`,
 })
 export class Orders {
-  readonly statuses = ['all', 'open', 'done'] as const;
+  readonly statuses: readonly WrSegmentedOption<'all' | 'open' | 'done'>[] = [
+    { value: 'all', label: 'All' },
+    { value: 'open', label: 'Open' },
+    { value: 'done', label: 'Done' },
+  ];
   readonly filters = wrQueryParams(
     {
       q: {},
