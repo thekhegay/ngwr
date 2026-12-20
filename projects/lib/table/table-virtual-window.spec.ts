@@ -66,6 +66,28 @@ describe('WrTable virtual window', () => {
     rowClass.mockClear();
   });
 
+  it('windows the first render even when the box is measured before its height cap applies', async () => {
+    fixture.destroy();
+    const clientHeight = Object.getOwnPropertyDescriptor(Element.prototype, 'clientHeight');
+    // The box reports its full content height until the cap is on it.
+    Object.defineProperty(HTMLElement.prototype, 'clientHeight', {
+      configurable: true,
+      get(this: HTMLElement) {
+        return this.style.getPropertyValue('--wr-table-scroll-height') ? 200 : 56 * 100;
+      },
+    });
+    try {
+      fixture = TestBed.createComponent(Host);
+      fixture.detectChanges();
+      await fixture.whenStable();
+      fixture.detectChanges();
+      expect(labels().length).toBeLessThan(20);
+    } finally {
+      if (clientHeight) Object.defineProperty(Element.prototype, 'clientHeight', clientHeight);
+      delete (HTMLElement.prototype as { clientHeight?: number }).clientHeight;
+    }
+  });
+
   it('does not re-render while a scroll stays inside one row, and does on a new row', async () => {
     await scrollTo(10);
     rowClass.mockClear();

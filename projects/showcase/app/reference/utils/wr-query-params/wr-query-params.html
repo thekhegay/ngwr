@@ -23,12 +23,19 @@
   >
     <ngwr-doc-snippet [code]="snippet" language="angular-ts">
       <div style="display: flex; flex-direction: column; gap: 0.75rem; align-items: flex-start">
-        <input wrInput type="search" placeholder="Search" [value]="filters().q" (input)="search($event)" />
-        <div style="display: flex; gap: 0.5rem">
-          @for (status of statuses; track status) {
-            <button wr-btn type="button" (click)="filters.patch({ status })">{{ status }}</button>
-          }
-        </div>
+        <input
+          wrInput
+          type="search"
+          placeholder="Search"
+          [value]="filters().q"
+          (valueInput)="filters.patch({ q: $event })"
+        />
+        <wr-segmented
+          ariaLabel="Status"
+          [options]="statuses"
+          [value]="filters().status"
+          (valueChange)="filters.patch({ status: $event ?? 'all' })"
+        />
         <wr-pagination [total]="120" [page]="filters().page" (pageChange)="filters.patch({ page: $event })" />
         <p style="margin: 0; font-size: 0.875rem; color: var(--wr-color-on-surface-muted)">
           Pick a status on page 3: the page goes back to 1, in the same navigation.
