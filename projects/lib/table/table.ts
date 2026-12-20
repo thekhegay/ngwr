@@ -1740,10 +1740,12 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
         });
       };
       el.addEventListener('scroll', onScroll, { passive: true });
-      this.viewportPx.set(el.clientHeight);
-      const ro =
-        typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => this.viewportPx.set(el.clientHeight)) : null;
-      ro?.observe(el);
+      // Measured after the render, never here: the box may not wear its height
+      // cap yet, and its full content height would window every row at once.
+      const measure = (): void => this.viewportPx.set(el.clientHeight);
+      const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null;
+      if (ro) ro.observe(el);
+      else afterNextRender(measure, { injector: this.injector });
       onCleanup(() => {
         el.removeEventListener('scroll', onScroll);
         if (raf) cancelAnimationFrame(raf);
