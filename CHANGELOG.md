@@ -1,5 +1,11 @@
 # Changelog
 
+## [17.10.1](https://github.com/thekhegay/ngwr/compare/v17.10.0...v17.10.1) (2026-12-20)
+
+### Bug Fixes
+
+* **table:** virtual window measures its box after the render ([2c66fc3](https://github.com/thekhegay/ngwr/commit/2c66fc35508926f5a089025b4695d6cb8e3c98aa))
+
 ## [17.10.0](https://github.com/thekhegay/ngwr/compare/v17.9.0...v17.10.0) (2026-12-19)
 
 ### Features
