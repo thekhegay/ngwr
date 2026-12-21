@@ -184,11 +184,19 @@ describe('ramsive theme', { timeout: COMPILE_TIMEOUT }, () => {
     for (const [property, value] of declarations(rule.body)) root.set(property, value);
   }
 
-  /** What the theme sets on `selector`, written without the scope. */
+  /** A field: its block, what marks it disabled or read-only, and its focus. */
+  const FIELDS: [selector: string, block: string, locked: string, focus: string | null][] = [
+    ['.wr-input', 'input', ':disabled, [readonly]', ':focus'],
+    ['.wr-input-group', 'input-group', ':has(> .wr-input:disabled), :has(> .wr-input[readonly])', ':focus-within'],
+    ['.wr-textarea', 'textarea', '.wr-textarea--disabled, .wr-textarea--readonly', '.wr-textarea--focused'],
+    ['.wr-select', 'select', '.wr-select--disabled, .wr-select--readonly', null],
+  ];
+
+  /** What the theme sets on `selector`, written without the scope, outside any at-rule. */
   const themeOf = (selector: string): Map<string, string> => {
     const map = new Map<string, string>();
     for (const rule of themed) {
-      if (rule.selector !== `${SCOPE} ${selector}`) continue;
+      if (rule.media || rule.selector !== `${SCOPE} ${selector}`) continue;
       for (const [property, value] of declarations(rule.body)) map.set(property, value);
     }
     return map;
@@ -288,19 +296,13 @@ describe('ramsive theme', { timeout: COMPILE_TIMEOUT }, () => {
   });
 
   it('turns a field into an inset well, and back to the surface on focus', () => {
-    const fields: [selector: string, block: string, focus: string][] = [
-      ['.wr-input', 'input', '.wr-input:focus'],
-      ['.wr-input-group', 'input-group', '.wr-input-group:focus-within'],
-      ['.wr-textarea', 'textarea', '.wr-textarea.wr-textarea--focused'],
-    ];
-    for (const [selector, block, focus] of fields) {
+    for (const [selector, block, , focus] of FIELDS) {
+      if (focus === null) continue;
       const rest = themeOf(selector);
-      expect(rest.get(`--wr-${block}-bg`), selector).toBe('var(--wr-ramsive-inset)');
       expect(rest.get(`--wr-${block}-border`), selector).toBe('transparent');
       expect(rest.get(`--wr-${block}-shadow`), selector).toBe('var(--wr-ramsive-shadow-inset)');
 
-      const focused = themeOf(focus);
-      expect(focused.get(`--wr-${block}-bg`), focus).toBe('var(--wr-color-surface)');
+      const focused = themeOf(`${selector}${focus}`);
       expect(focused.get(`--wr-${block}-border`), focus).toBe('var(--wr-color-primary)');
       expect(focused.get(`--wr-${block}-shadow`), focus).toBe(
         `0 0 0 var(--wr-focus-field-halo-width) var(--wr-${block}-ring)`
@@ -310,14 +312,71 @@ describe('ramsive theme', { timeout: COMPILE_TIMEOUT }, () => {
     expect(themeOf('.wr-input-otp').get('--wr-input-otp-shadow')).toBe('var(--wr-ramsive-shadow-inset)');
   });
 
+  it('fills only an editable field, so a disabled or read-only one keeps its own fill', () => {
+    for (const [selector, block, locked, focus] of FIELDS) {
+      const hook = `--wr-${block}-bg`;
+      const setters = themed.filter(rule => declarations(rule.body).has(hook));
+      expect(setters.length, hook).toBeGreaterThan(0);
+      for (const rule of setters) {
+        expect(rule.selector.startsWith(`${SCOPE} ${selector}:not(${locked})`), rule.selector).toBe(true);
+      }
+      expect(themeOf(`${selector}:not(${locked})`).get(hook), selector).toBe('var(--wr-ramsive-inset)');
+      if (focus !== null) {
+        expect(themeOf(`${selector}:not(${locked})${focus}`).get(hook), selector).toBe('var(--wr-color-surface)');
+      }
+    }
+  });
+
+  it('keeps the danger edge of a focused invalid group, above its primary focus edge', () => {
+    const weight = (selector: string): number => (selector.match(/[.[]|:(?!not|is|where|has)/g) ?? []).length;
+    const focus = `${SCOPE} .wr-input-group:focus-within`;
+    const invalid = [
+      `${SCOPE} .wr-form-field--invalid .wr-form-field__control .wr-input-group`,
+      `${SCOPE} .wr-date-picker.wr-date-picker--invalid .wr-input-group`,
+      `${SCOPE} .wr-date-range-picker.wr-date-range-picker--invalid .wr-input-group`,
+    ];
+    for (const selector of invalid) {
+      const rule = themed.find(r => selectors(r.selector).includes(selector));
+      expect(rule, selector).toBeDefined();
+      expect(declarations(rule?.body ?? '').get('--wr-input-group-border'), selector).toMatch(/danger|invalid-border/);
+      expect(weight(selector), selector).toBeGreaterThan(weight(focus));
+    }
+    expect(themeOf('.wr-input-group:focus-within').get('--wr-input-group-shadow')).toBe(
+      '0 0 0 var(--wr-focus-field-halo-width) var(--wr-input-group-ring)'
+    );
+  });
+
+  it('gives every borderless control its border back under prefers-contrast: more', () => {
+    const more = themed.filter(rule => rule.media && rule.selector !== SCOPE);
+    const rest = themed.filter(rule => !rule.media);
+    const hooks = [
+      '--wr-input-border',
+      '--wr-input-group-border',
+      '--wr-textarea-border',
+      '--wr-select-border',
+      '--wr-checkbox-border',
+      '--wr-radio-border',
+    ];
+    for (const hook of hooks) {
+      const erased = rest.filter(rule => declarations(rule.body).get(hook) === 'transparent');
+      expect(erased.length, hook).toBeGreaterThan(0);
+      for (const rule of erased) {
+        // The same selector, so the same weight: later in the sheet it wins the
+        // rest state and still loses to the focus and invalid rules.
+        const restored = more.find(r => r.selector === rule.selector);
+        expect(restored, `${hook} under more contrast`).toBeDefined();
+        expect(declarations(restored?.body ?? '').get(hook), hook).toBe('var(--wr-border-base)');
+        expect(themed.indexOf(restored as Rule), hook).toBeGreaterThan(themed.indexOf(rule));
+      }
+    }
+  });
+
   it('keeps the danger edge of an invalid field', () => {
     expect(themeOf('.wr-form-item--error .wr-input:not(:focus)').get('--wr-input-border')).toBe(
       'var(--wr-color-danger)'
     );
     expect(
-      themeOf('.wr-form-field--invalid .wr-form-field__control .wr-input-group:not(:focus-within)').get(
-        '--wr-input-group-border'
-      )
+      themeOf('.wr-form-field--invalid .wr-form-field__control .wr-input-group').get('--wr-input-group-border')
     ).toBe('var(--wr-form-field-invalid-border)');
   });
 
@@ -408,11 +467,16 @@ describe('ramsive theme', { timeout: COMPILE_TIMEOUT }, () => {
     for (const rule of rules(strip(compileSass("@use 'card/styles/rules';")))) {
       for (const property of declarations(rule.body).keys()) known.add(property);
     }
-    for (const rule of themed) for (const property of declarations(rule.body).keys()) known.add(property);
+    // The theme's own private values are the only names it may introduce.
+    for (const rule of themed) {
+      for (const property of declarations(rule.body).keys()) {
+        if (property.startsWith('--wr-ramsive-')) known.add(property);
+      }
+    }
 
     for (const rule of themed) {
       for (const [property, value] of declarations(rule.body)) {
-        if (!property.startsWith('--wr-ramsive-')) expect(known.has(property), `${property} is no hook`).toBe(true);
+        expect(known.has(property), `${property} is no hook`).toBe(true);
         for (const [, name] of value.matchAll(/var\((--wr-[\w-]+)/g)) {
           expect(known.has(name), `${rule.selector} reads ${name}`).toBe(true);
         }
