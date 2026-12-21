@@ -58,7 +58,13 @@ function declarations(body: string): Map<string, string> {
   for (const part of body.split(';')) {
     const at = part.indexOf(':');
     if (at === -1) continue;
-    map.set(part.slice(0, at).trim(), part.slice(at + 1).trim().replace(/\s+/g, ' '));
+    map.set(
+      part.slice(0, at).trim(),
+      part
+        .slice(at + 1)
+        .trim()
+        .replace(/\s+/g, ' ')
+    );
   }
   return map;
 }
@@ -154,15 +160,16 @@ describe('theme hooks', { timeout: COMPILE_TIMEOUT }, () => {
   it('keeps the squircle a button draws where the browser has one', () => {
     expect(declared('button', '.wr-btn').get('--wr-btn-corner-shape')).toBe('squircle');
     const supported = sheet('button').filter(rule => rule.media && rule.selector === '.wr-btn');
-    expect(supported.map(rule => declarations(rule.body).get('corner-shape'))).toContain(
-      'var(--wr-btn-corner-shape)'
-    );
+    expect(supported.map(rule => declarations(rule.body).get('corner-shape'))).toContain('var(--wr-btn-corner-shape)');
   });
 
   it('sets no hook outside its base rule, so no state moves', () => {
     for (const [entry, , hook] of HOOKS) {
       const setters = sheet(entry).filter(rule => declarations(rule.body).has(hook));
-      expect(setters.map(rule => rule.selector), hook).toHaveLength(1);
+      expect(
+        setters.map(rule => rule.selector),
+        hook
+      ).toHaveLength(1);
     }
   });
 });
@@ -199,10 +206,12 @@ describe('ramsive theme', { timeout: COMPILE_TIMEOUT }, () => {
     for (const rule of themed) {
       for (const part of selectors(rule.selector)) expect(part.startsWith(SCOPE), rule.selector).toBe(true);
     }
-    // Everything else in the compilation is the token layer the sheet loads.
+    // Everything else in the compilation is the token layer the sheet loads,
+    // and the marker that says this sheet is loaded.
     const tokens = rules(strip(compileSass("@use 'theme/styles';"))).map(rule => rule.selector);
-    const unscoped = all.filter(rule => !rule.selector.includes('data-wr-theme')).map(rule => rule.selector);
-    expect(unscoped).toEqual(tokens);
+    const unscoped = all.filter(rule => !rule.selector.includes('data-wr-theme'));
+    expect(unscoped.map(rule => rule.selector)).toEqual([...tokens, ':root']);
+    expect([...declarations(unscoped.at(-1)?.body ?? '')]).toEqual([['--wr-loaded-themes-ramsive', '1']]);
   });
 
   it('writes custom properties only', () => {
@@ -263,7 +272,9 @@ describe('ramsive theme', { timeout: COMPILE_TIMEOUT }, () => {
       expect(fill.get('--wr-ramsive-fill-dark')).toBe(`var(--wr-color-${name}-dark)`);
       expect(fill.get('--wr-ramsive-fill-darker')).toBe(`var(--wr-color-${name}-darker)`);
     }
-    const filled = themed.find(rule => rule.selector.startsWith(`${SCOPE} .wr-btn:is(.wr-btn--primary, [color=primary], `));
+    const filled = themed.find(rule =>
+      rule.selector.startsWith(`${SCOPE} .wr-btn:is(.wr-btn--primary, [color=primary], `)
+    );
     expect(declarations(filled?.body ?? '').get('--wr-btn-bg')).toBe(
       'linear-gradient(var(--wr-ramsive-fill), var(--wr-ramsive-fill-dark)) border-box'
     );

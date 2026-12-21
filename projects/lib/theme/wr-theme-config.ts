@@ -7,6 +7,9 @@
 
 import { InjectionToken } from '@angular/core';
 
+/** What a theme name may hold: it lands in an attribute and in storage. */
+const THEME_NAME = /^[a-z0-9][a-z0-9-]*$/i;
+
 /** Mode the user explicitly selected. `auto` follows `prefers-color-scheme`. */
 export type WrThemeMode = 'light' | 'dark' | 'auto';
 
@@ -60,9 +63,6 @@ export const DEFAULT_WR_THEME_CONFIG: WrThemeConfig = {
   defaultName: null,
   nameStorageKey: 'wr-theme-name',
 };
-
-/** What a theme name may hold: it lands in an attribute and in storage. */
-const THEME_NAME = /^[a-z0-9][a-z0-9-]*$/i;
 
 /** Whether `value` can name a theme. */
 export function isThemeName(value: unknown): value is WrThemeName {
