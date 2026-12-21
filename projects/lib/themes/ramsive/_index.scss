@@ -13,6 +13,7 @@
 @use 'sass:list';
 @use 'sass:string';
 @use '../../theme/styles' as theme;
+@include theme.loaded('themes/ramsive');
 
 $scope: ":root[data-wr-theme='ramsive']";
 
@@ -25,10 +26,7 @@ $scope: ":root[data-wr-theme='ramsive']";
   // Material: a raised key, its pressed state and an inset well.
   --wr-ramsive-key-top: light-dark(#ffffff, var(--wr-color-gray-4));
   --wr-ramsive-key-bottom: light-dark(#f1f0ec, var(--wr-color-gray-3));
-  --wr-ramsive-key-hover: light-dark(
-    #e9e7e2,
-    color-mix(in srgb, var(--wr-color-gray-3), var(--wr-color-gray-4))
-  );
+  --wr-ramsive-key-hover: light-dark(#e9e7e2, color-mix(in srgb, var(--wr-color-gray-3), var(--wr-color-gray-4)));
   --wr-ramsive-key-pressed: light-dark(#e6e4df, var(--wr-color-gray-2));
   --wr-ramsive-key: linear-gradient(var(--wr-ramsive-key-top), var(--wr-ramsive-key-bottom)) border-box;
   --wr-ramsive-edge: light-dark(rgb(0 0 0 / 13%), rgb(0 0 0 / 70%));
@@ -40,7 +38,7 @@ $scope: ":root[data-wr-theme='ramsive']";
     inset 0 1px 3px light-dark(rgb(0 0 0 / 16%), rgb(0 0 0 / 55%)), 0 0 0 0.5px var(--wr-ramsive-edge);
   --wr-ramsive-shadow-inset:
     inset 0 1px 2px light-dark(rgb(0 0 0 / 7%), rgb(0 0 0 / 45%)),
-    inset 0 0 0 0.5px light-dark(rgb(0 0 0 / 9%), rgb(255 255 255 / 6%));
+    inset 0 0 0 0.5px light-dark(rgb(0 0 0 / 9%), rgb(255 255 255 / 22%));
   // A knob stays light in both schemes.
   --wr-ramsive-knob: linear-gradient(#fff, #ecebe7) border-box;
   --wr-ramsive-shadow-knob: 0 0 0 0.5px rgb(0 0 0 / 18%), 0 1px 3px rgb(0 0 0 / 22%), inset 0 1px 0 #fff;
@@ -119,8 +117,7 @@ $colored: ();
 
   &:active {
     --wr-btn-bg: var(--wr-ramsive-fill-darker);
-    --wr-btn-shadow:
-      inset 0 1px 3px rgb(0 0 0 / 32%), 0 0 0 0.5px color-mix(in srgb, var(--wr-ramsive-fill) 70%, #000);
+    --wr-btn-shadow: inset 0 1px 3px rgb(0 0 0 / 32%), 0 0 0 0.5px color-mix(in srgb, var(--wr-ramsive-fill) 70%, #000);
   }
 }
 
@@ -238,6 +235,11 @@ $colored: ();
 
 // Choices. Unchecked is an inset well; checked is the primary fill with a lit
 // top edge.
+// The wider control radius would turn the small box into a circle, a radio.
+#{$scope} .wr-checkbox {
+  --wr-checkbox-radius: 5px;
+}
+
 #{$scope} .wr-checkbox:not(.wr-checkbox--checked, .wr-checkbox--indeterminate) {
   --wr-checkbox-bg: var(--wr-ramsive-inset);
   --wr-checkbox-border: transparent;
