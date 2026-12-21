@@ -23,6 +23,7 @@
   --wr-input-border-width: 1px;
   --wr-input-radius: var(--wr-control-radius-md);
   --wr-input-ring: transparent;
+  --wr-input-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-input-ring);
   --wr-input-padding-y: var(--wr-control-padding-y-md);
   --wr-input-padding-x: var(--wr-control-padding-x-md);
   --wr-input-font-family: var(--wr-font-family-base);
@@ -43,7 +44,7 @@
   color: var(--wr-input-color);
   border: var(--wr-input-border-width) solid var(--wr-input-border);
   @include theme.smooth-br(var(--wr-input-radius));
-  box-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-input-ring);
+  box-shadow: var(--wr-input-shadow);
   outline: 0;
   margin: 0;
   padding: max(0px, calc(var(--wr-input-padding-y) * var(--wr-density-y, 1) - var(--_border-extra)))
@@ -144,6 +145,7 @@
   --wr-input-group-border: var(--wr-border-base);
   --wr-input-group-border-hover: var(--wr-border-strong);
   --wr-input-group-ring: transparent;
+  --wr-input-group-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-input-group-ring);
   --wr-input-group-affix: var(--wr-color-on-surface-muted);
   --wr-input-group-padding-x: var(--wr-control-padding-x-md);
   // The inner gutter the field keeps away from an adjacent affix.
@@ -168,7 +170,7 @@
   background: var(--wr-input-group-bg);
   border: 1px solid var(--wr-input-group-border);
   @include theme.smooth-br(var(--wr-input-group-radius));
-  box-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-input-group-ring);
+  box-shadow: var(--wr-input-group-shadow);
   transition:
     border-color var(--wr-transition-base),
     background var(--wr-transition-base);

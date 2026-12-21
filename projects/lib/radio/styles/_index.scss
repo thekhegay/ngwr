@@ -23,6 +23,7 @@
   --wr-radio-label-gap: var(--wr-space-sm);
   --wr-radio-bg: var(--wr-color-surface);
   --wr-radio-border: var(--wr-border-base);
+  --wr-radio-shadow: none;
   --wr-radio-dot: transparent;
   --wr-radio-color: var(--wr-color-on-surface);
   --wr-radio-icon-color: var(--wr-color-primary-contrast);
@@ -73,6 +74,7 @@
     background: var(--wr-radio-bg);
     border: 1px solid var(--wr-radio-border);
     border-radius: 50%;
+    box-shadow: var(--wr-radio-shadow);
     transition:
       background var(--wr-transition-base),
       border-color var(--wr-transition-base);

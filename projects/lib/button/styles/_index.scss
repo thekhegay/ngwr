@@ -41,6 +41,11 @@
   --wr-btn-pressed-bg: var(--wr-color-fill-strong);
   --wr-btn-pressed-border: var(--wr-btn-color);
   --wr-btn-pressed-color: var(--wr-btn-color);
+  // Depth, for a theme that draws the button as a raised key: the shadow at
+  // rest and how far a press moves it. `none` for both keeps the flat button.
+  --wr-btn-shadow: none;
+  --wr-btn-active-translate: none;
+  --wr-btn-corner-shape: squircle;
   --wr-btn-padding-y: var(--wr-control-padding-y-md);
   // A button's horizontal padding is one step of the space scale wider than a
   // field's `--wr-control-padding-x-*` at the same size: `md` / `lg` / `xl`
@@ -61,6 +66,10 @@
   background: var(--wr-btn-bg);
   border: 1px solid var(--wr-btn-border);
   @include theme.smooth-br(var(--wr-btn-radius));
+  @supports (corner-shape: squircle) {
+    corner-shape: var(--wr-btn-corner-shape);
+  }
+  box-shadow: var(--wr-btn-shadow);
   padding: calc(var(--wr-btn-padding-y) * var(--wr-density-y, 1)) calc(var(--wr-btn-padding-x) * var(--wr-density-x, 1));
   font-family: var(--wr-btn-font-family);
   font-size: var(--wr-btn-font-size);
@@ -82,6 +91,7 @@
 
   &:active {
     --wr-btn-bg: var(--wr-color-fill-strong);
+    translate: var(--wr-btn-active-translate);
   }
 
   // `--aria-disabled` is `focusableWhenDisabled`: off, and still in the tab order.

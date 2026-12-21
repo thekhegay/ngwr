@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2511 hook(s) across 123 page(s). A property is here only when the
+ * 2525 hook(s) across 123 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 85 declaration(s) are one component setting
@@ -886,9 +886,11 @@ export const CSS_VARS = {
   "reference/components/button": {
     subpath: "ngwr/button",
     vars: [
+      { name: "--wr-btn-active-translate", default: "none", scope: ".wr-btn" },
       { name: "--wr-btn-bg", default: "var(--wr-color-surface)", scope: ".wr-btn", overrides: 17 },
       { name: "--wr-btn-border", default: "var(--wr-border-base)", scope: ".wr-btn", overrides: 10 },
       { name: "--wr-btn-color", default: "var(--wr-color-on-surface)", scope: ".wr-btn", overrides: 7 },
+      { name: "--wr-btn-corner-shape", default: "squircle", scope: ".wr-btn" },
       { name: "--wr-btn-font-family", default: "var(--wr-font-family-base)", scope: ".wr-btn" },
       { name: "--wr-btn-font-size", default: "var(--wr-control-font-size-md)", scope: ".wr-btn", overrides: 2 },
       { name: "--wr-btn-font-weight", default: "var(--wr-font-weight-medium)", scope: ".wr-btn" },
@@ -904,6 +906,7 @@ export const CSS_VARS = {
       { name: "--wr-btn-pressed-border", default: "var(--wr-btn-color)", scope: ".wr-btn", overrides: 3 },
       { name: "--wr-btn-pressed-color", default: "var(--wr-btn-color)", scope: ".wr-btn", overrides: 1 },
       { name: "--wr-btn-radius", default: "var(--wr-control-radius-md)", scope: ".wr-btn", overrides: 4 },
+      { name: "--wr-btn-shadow", default: "none", scope: ".wr-btn" },
     ],
   },
   "reference/components/calendar": {
@@ -1045,6 +1048,7 @@ export const CSS_VARS = {
       { name: "--wr-checkbox-line-height", default: "var(--wr-control-line-height-md)", scope: ".wr-checkbox", overrides: 2 },
       { name: "--wr-checkbox-mark", default: "transparent", scope: ".wr-checkbox", overrides: 2 },
       { name: "--wr-checkbox-radius", default: "var(--wr-control-radius-md)", scope: ".wr-checkbox", overrides: 2 },
+      { name: "--wr-checkbox-shadow", default: "none", scope: ".wr-checkbox" },
       { name: "--wr-checkbox-size", default: "1.125rem", scope: ".wr-checkbox", overrides: 2 },
     ],
   },
@@ -1825,6 +1829,7 @@ export const CSS_VARS = {
       { name: "--wr-input-group-padding-x", default: "var(--wr-control-padding-x-md)", scope: ".wr-input-group", overrides: 3 },
       { name: "--wr-input-group-radius", default: "var(--wr-control-radius-md)", scope: ".wr-input-group", overrides: 1 },
       { name: "--wr-input-group-ring", default: "transparent", scope: ".wr-input-group", overrides: 1 },
+      { name: "--wr-input-group-shadow", default: "0 0 0 var(--wr-focus-field-halo-width) var(--wr-input-group-ring)", scope: ".wr-input-group" },
       { name: "--wr-input-group-toggle-hover-color", default: "var(--wr-color-primary)", scope: ".wr-input-group" },
       { name: "--wr-input-line-height", default: "var(--wr-control-line-height-md)", scope: ".wr-input", overrides: 2 },
       { name: "--wr-input-padding-x", default: "var(--wr-control-padding-x-md)", scope: ".wr-input", overrides: 3 },
@@ -1832,6 +1837,7 @@ export const CSS_VARS = {
       { name: "--wr-input-placeholder", default: "var(--wr-color-placeholder)", scope: ".wr-input" },
       { name: "--wr-input-radius", default: "var(--wr-control-radius-md)", scope: ".wr-input", overrides: 3 },
       { name: "--wr-input-ring", default: "transparent", scope: ".wr-input", overrides: 2 },
+      { name: "--wr-input-shadow", default: "0 0 0 var(--wr-focus-field-halo-width) var(--wr-input-ring)", scope: ".wr-input" },
     ],
   },
   "reference/components/input-number": {
@@ -1863,6 +1869,7 @@ export const CSS_VARS = {
       { name: "--wr-input-otp-gap", default: "var(--wr-space-sm)", scope: ".wr-input-otp", overrides: 2 },
       { name: "--wr-input-otp-placeholder", default: "var(--wr-color-placeholder)", scope: ".wr-input-otp" },
       { name: "--wr-input-otp-radius", default: "var(--wr-control-radius-md)", scope: ".wr-input-otp", overrides: 3 },
+      { name: "--wr-input-otp-shadow", default: "none", scope: ".wr-input-otp" },
       { name: "--wr-input-otp-size", default: "2.5rem", scope: ".wr-input-otp", overrides: 2 },
     ],
   },
@@ -2133,6 +2140,7 @@ export const CSS_VARS = {
       { name: "--wr-radio-icon-color", default: "var(--wr-color-primary-contrast)", scope: ".wr-radio" },
       { name: "--wr-radio-label-gap", default: "var(--wr-space-sm)", scope: ".wr-radio" },
       { name: "--wr-radio-line-height", default: "var(--wr-control-line-height-md)", scope: ".wr-radio", overrides: 2 },
+      { name: "--wr-radio-shadow", default: "none", scope: ".wr-radio" },
       { name: "--wr-radio-size", default: "1.125rem", scope: ".wr-radio", overrides: 2 },
     ],
   },
@@ -2219,6 +2227,7 @@ export const CSS_VARS = {
       { name: "--wr-segmented-radius", default: "calc(var(--wr-control-radius-md) + var(--wr-segmented-padding) - 1px)", scope: ".wr-segmented", overrides: 2 },
       { name: "--wr-segmented-selected-bg", default: "var(--wr-color-surface)", scope: ".wr-segmented" },
       { name: "--wr-segmented-selected-color", default: "var(--wr-color-on-surface)", scope: ".wr-segmented" },
+      { name: "--wr-segmented-shadow", default: "none", scope: ".wr-segmented" },
       { name: "--wr-segmented-thumb-count", default: "1", scope: ".wr-segmented" },
       { name: "--wr-segmented-thumb-index", default: "0", scope: ".wr-segmented" },
       { name: "--wr-segmented-thumb-radius", default: "calc(var(--wr-segmented-radius) - var(--wr-segmented-padding))", scope: ".wr-segmented" },
@@ -2310,6 +2319,7 @@ export const CSS_VARS = {
       { name: "--wr-select-panel-status-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-select-panel" },
       { name: "--wr-select-placeholder", default: "var(--wr-color-placeholder)", scope: ".wr-select" },
       { name: "--wr-select-radius", default: "var(--wr-control-radius-md)", scope: ".wr-select", overrides: 3 },
+      { name: "--wr-select-shadow", default: "none", scope: ".wr-select" },
       { name: "--wr-select-tag-input-padding", default: "var(--wr-space-xs)", scope: ".wr-select" },
       { name: "--wr-select-trigger-gap", default: "var(--wr-space-sm)", scope: ".wr-select" },
     ],
@@ -2398,10 +2408,12 @@ export const CSS_VARS = {
       { name: "--wr-slider-mark-size", default: "var(--wr-space-sm)", scope: ".wr-slider", overrides: 2 },
       { name: "--wr-slider-thumb", default: "var(--wr-color-surface)", scope: ".wr-slider" },
       { name: "--wr-slider-thumb-border", default: "var(--wr-color-primary)", scope: ".wr-slider", overrides: 1 },
+      { name: "--wr-slider-thumb-shadow", default: "none", scope: ".wr-slider" },
       { name: "--wr-slider-thumb-size", default: "1rem", scope: ".wr-slider", overrides: 2 },
       { name: "--wr-slider-track", default: "var(--wr-border-base)", scope: ".wr-slider" },
       { name: "--wr-slider-track-height", default: "0.25rem", scope: ".wr-slider", overrides: 2 },
       { name: "--wr-slider-track-radius", default: "var(--wr-border-radius-pill)", scope: ".wr-slider" },
+      { name: "--wr-slider-track-shadow", default: "none", scope: ".wr-slider" },
       { name: "--wr-slider-vertical-height", default: "10rem", scope: ".wr-slider" },
     ],
   },
@@ -2551,6 +2563,7 @@ export const CSS_VARS = {
       { name: "--wr-switch-thumb-size", default: "0.875rem", scope: ".wr-switch", overrides: 2 },
       { name: "--wr-switch-track-height", default: "1.125rem", scope: ".wr-switch", overrides: 2 },
       { name: "--wr-switch-track-radius", default: "var(--wr-border-radius-pill)", scope: ".wr-switch" },
+      { name: "--wr-switch-track-shadow", default: "none", scope: ".wr-switch" },
       { name: "--wr-switch-track-width", default: "2rem", scope: ".wr-switch", overrides: 2 },
     ],
   },
@@ -2730,6 +2743,7 @@ export const CSS_VARS = {
       { name: "--wr-textarea-resize-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-textarea" },
       { name: "--wr-textarea-resize-hover-color", default: "var(--wr-color-on-surface)", scope: ".wr-textarea" },
       { name: "--wr-textarea-ring", default: "transparent", scope: ".wr-textarea", overrides: 1 },
+      { name: "--wr-textarea-shadow", default: "0 0 0 var(--wr-focus-field-halo-width) var(--wr-textarea-ring)", scope: ".wr-textarea" },
     ],
   },
   "reference/components/theme-switch": {

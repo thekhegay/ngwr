@@ -6,6 +6,8 @@
   --wr-slider-fill: var(--wr-color-primary);
   --wr-slider-thumb: var(--wr-color-surface);
   --wr-slider-thumb-border: var(--wr-color-primary);
+  --wr-slider-thumb-shadow: none;
+  --wr-slider-track-shadow: none;
   --wr-slider-thumb-size: 1rem;
   --wr-slider-track-height: 0.25rem;
   --wr-slider-label: var(--wr-color-on-surface-muted);
@@ -58,6 +60,7 @@
     height: var(--wr-slider-track-height);
     border-radius: var(--wr-slider-track-radius);
     background: var(--wr-slider-track);
+    box-shadow: var(--wr-slider-track-shadow);
     cursor: pointer;
     touch-action: none;
 
@@ -139,6 +142,7 @@
     background: var(--wr-slider-thumb);
     border: 2px solid var(--wr-slider-thumb-border);
     border-radius: 50%;
+    box-shadow: var(--wr-slider-thumb-shadow);
     padding: 0;
     cursor: grab;
     transition: transform var(--wr-transition-short);
