@@ -16,6 +16,7 @@
   --wr-switch-thumb: var(--wr-color-surface);
   --wr-switch-color: var(--wr-color-on-surface);
   --wr-switch-thumb-shadow: var(--wr-shadow-xs);
+  --wr-switch-track-shadow: none;
   --wr-switch-spinner: var(--wr-color-primary);
   --wr-switch-spinner-size: calc(var(--wr-switch-thumb-size) - 0.25rem);
 
@@ -62,6 +63,7 @@
     height: var(--wr-switch-track-height);
     background: var(--wr-switch-bg);
     border-radius: var(--wr-switch-track-radius);
+    box-shadow: var(--wr-switch-track-shadow);
     transition: background var(--wr-transition-base);
     // 2rem for the reason the checkbox gives: switches stack in a column too.
     @include theme.touch-target($size: 2rem, $positioned: true);

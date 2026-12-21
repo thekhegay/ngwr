@@ -11,6 +11,7 @@
   --wr-select-bg: var(--wr-color-surface);
   --wr-select-border: var(--wr-border-base);
   --wr-select-border-hover: var(--wr-border-strong);
+  --wr-select-shadow: none;
   --wr-select-radius: var(--wr-control-radius-md);
   --wr-select-padding-y: var(--wr-control-padding-y-md);
   --wr-select-padding-x: var(--wr-control-padding-x-md);
@@ -179,6 +180,7 @@
     color: var(--wr-select-color);
     border: 1px solid var(--wr-select-border);
     @include theme.smooth-br(var(--wr-select-radius));
+    box-shadow: var(--wr-select-shadow);
     padding: calc(var(--wr-select-padding-y) * var(--wr-density-y, 1))
       calc(var(--wr-select-padding-x) * var(--wr-density-x, 1));
     font-family: var(--wr-select-font-family);
