@@ -15,6 +15,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { WrSlider } from './slider';
 import type { WrSliderMark, WrSliderValue } from './types';
 
+/** jsdom's `setPointerCapture` throws for a pointer it never pressed, and a synthetic `pointerdown` is one. */
+const allowCapture = (track: HTMLElement): void => {
+  for (const thumb of track.querySelectorAll<HTMLElement>('.wr-slider__thumb')) {
+    thumb.setPointerCapture = (): void => undefined;
+    thumb.releasePointerCapture = (): void => undefined;
+  }
+};
+
 @Component({
   imports: [WrSlider],
   template: `
@@ -531,7 +539,9 @@ describe('WrSlider', () => {
     };
 
     const clickTrack = (target: ComponentFixture<unknown>, clientX: number): void => {
-      trackOf(target).dispatchEvent(new MouseEvent('pointerdown', { bubbles: true, cancelable: true, clientX }));
+      const track = trackOf(target);
+      allowCapture(track);
+      track.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true, cancelable: true, clientX }));
       target.detectChanges();
     };
 
@@ -930,6 +940,7 @@ describe('WrSlider marks', () => {
   const clickTrack = (clientX: number): WrSliderValue => {
     const track = root().querySelector<HTMLElement>('.wr-slider__track')!;
     track.getBoundingClientRect = (): DOMRect => ({ left: 0, right: 200, width: 200 }) as DOMRect;
+    allowCapture(track);
     track.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true, cancelable: true, clientX }));
     fixture.detectChanges();
     return host().amount();
@@ -1162,6 +1173,7 @@ describe('WrSlider vertical', () => {
     const track = part('track');
     track.getBoundingClientRect = (): DOMRect =>
       ({ left: 0, right: 10, width: 10, top: 100, bottom: 300, height: 200 }) as DOMRect;
+    allowCapture(track);
     track.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true, cancelable: true, clientX, clientY }));
     fixture.detectChanges();
     return host().amount();
