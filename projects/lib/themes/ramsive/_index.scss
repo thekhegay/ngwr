@@ -153,50 +153,73 @@ $colored: ();
 
 // Fields: an inset well with no border. Focus turns the well to the surface,
 // with the primary edge and the halo the component already draws.
+// The fill is for an editable field only: a disabled or read-only one keeps
+// the fill its component gives it, which these rules would otherwise outrank.
 #{$scope} .wr-input {
-  --wr-input-bg: var(--wr-ramsive-inset);
   --wr-input-border: transparent;
   --wr-input-border-hover: transparent;
   --wr-input-shadow: var(--wr-ramsive-shadow-inset);
 
   &:focus {
-    --wr-input-bg: var(--wr-color-surface);
     --wr-input-border: var(--wr-color-primary);
     --wr-input-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-input-ring);
   }
 }
 
+#{$scope} .wr-input:not(:disabled, [readonly]) {
+  --wr-input-bg: var(--wr-ramsive-inset);
+
+  &:focus {
+    --wr-input-bg: var(--wr-color-surface);
+  }
+}
+
 #{$scope} .wr-input-group {
-  --wr-input-group-bg: var(--wr-ramsive-inset);
   --wr-input-group-border: transparent;
   --wr-input-group-border-hover: transparent;
   --wr-input-group-shadow: var(--wr-ramsive-shadow-inset);
 
   &:focus-within {
-    --wr-input-group-bg: var(--wr-color-surface);
     --wr-input-group-border: var(--wr-color-primary);
     --wr-input-group-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-input-group-ring);
   }
 }
 
+#{$scope} .wr-input-group:not(:has(> .wr-input:disabled), :has(> .wr-input[readonly])) {
+  --wr-input-group-bg: var(--wr-ramsive-inset);
+
+  &:focus-within {
+    --wr-input-group-bg: var(--wr-color-surface);
+  }
+}
+
 #{$scope} .wr-textarea {
-  --wr-textarea-bg: var(--wr-ramsive-inset);
   --wr-textarea-border: transparent;
   --wr-textarea-border-hover: transparent;
   --wr-textarea-shadow: var(--wr-ramsive-shadow-inset);
 
   &.wr-textarea--focused {
-    --wr-textarea-bg: var(--wr-color-surface);
     --wr-textarea-border: var(--wr-color-primary);
     --wr-textarea-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-textarea-ring);
   }
 }
 
+#{$scope} .wr-textarea:not(.wr-textarea--disabled, .wr-textarea--readonly) {
+  --wr-textarea-bg: var(--wr-ramsive-inset);
+
+  &.wr-textarea--focused {
+    --wr-textarea-bg: var(--wr-color-surface);
+  }
+}
+
 #{$scope} .wr-select {
-  --wr-select-bg: var(--wr-ramsive-inset);
   --wr-select-border: transparent;
   --wr-select-border-hover: transparent;
   --wr-select-shadow: var(--wr-ramsive-shadow-inset);
+}
+
+#{$scope} .wr-select:not(.wr-select--disabled, .wr-select--readonly) {
+  --wr-select-bg: var(--wr-ramsive-inset);
 
   &.wr-select--open,
   &:has(.wr-select__trigger:focus-visible),
@@ -225,11 +248,14 @@ $colored: ();
   --wr-textarea-border: var(--wr-color-danger);
 }
 
-#{$scope} .wr-form-field--invalid .wr-form-field__control .wr-input-group:not(:focus-within) {
+// A group keeps it while focused too, as its component does: the text is
+// being corrected. Both selectors outrank the `:focus-within` rule above.
+#{$scope} .wr-form-field--invalid .wr-form-field__control .wr-input-group {
   --wr-input-group-border: var(--wr-form-field-invalid-border);
 }
 
-#{$scope} :is(.wr-date-picker--invalid, .wr-date-range-picker--invalid) .wr-input-group:not(:focus-within) {
+#{$scope} .wr-date-picker.wr-date-picker--invalid .wr-input-group,
+#{$scope} .wr-date-range-picker.wr-date-range-picker--invalid .wr-input-group {
   --wr-input-group-border: var(--wr-color-danger);
 }
 
@@ -256,6 +282,35 @@ $colored: ();
   --wr-radio-bg: var(--wr-ramsive-inset);
   --wr-radio-border: transparent;
   --wr-radio-shadow: var(--wr-ramsive-shadow-inset);
+}
+
+// `prefers-contrast: more` strengthens the hairline so a control boundary
+// reaches 3:1, and an inset well has none: the border comes back. Each selector
+// repeats its rest rule, so focus and invalid, which outrank those, still win.
+@media (prefers-contrast: more) {
+  #{$scope} .wr-input {
+    --wr-input-border: var(--wr-border-base);
+  }
+
+  #{$scope} .wr-input-group {
+    --wr-input-group-border: var(--wr-border-base);
+  }
+
+  #{$scope} .wr-textarea {
+    --wr-textarea-border: var(--wr-border-base);
+  }
+
+  #{$scope} .wr-select {
+    --wr-select-border: var(--wr-border-base);
+  }
+
+  #{$scope} .wr-checkbox:not(.wr-checkbox--checked, .wr-checkbox--indeterminate) {
+    --wr-checkbox-border: var(--wr-border-base);
+  }
+
+  #{$scope} .wr-radio:not(.wr-radio--checked) {
+    --wr-radio-border: var(--wr-border-base);
+  }
 }
 
 #{$scope} .wr-radio.wr-radio--checked {
