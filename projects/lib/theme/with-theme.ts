@@ -23,6 +23,11 @@ import { DEFAULT_WR_THEME_CONFIG, WR_THEME_CONFIG, type WrThemeConfig } from './
  * route follows the OS until that route loads. The initializer creates it at
  * boot instead — the same thing `withDensity()` does for `WrDensity`.
  *
+ * `defaultName` picks a named theme on top of the scheme, such as `ramsive`,
+ * whose stylesheet the app loads with `@use 'ngwr/themes/ramsive'`. The
+ * service writes the name to `data-wr-theme` on `<html>` and `setName()`
+ * switches it at runtime.
+ *
  * Under SSR the server still writes nothing, so a visitor who chose a scheme
  * sees the OS one until the bundle boots; {@link wrThemePrePaintScript} with the
  * same options closes that window.
@@ -38,6 +43,9 @@ import { DEFAULT_WR_THEME_CONFIG, WR_THEME_CONFIG, type WrThemeConfig } from './
  * bootstrapApplication(App, {
  *   providers: [provideWr(withTheme({ defaultMode: 'dark', storageKey: 'my-app-theme' }))],
  * });
+ *
+ * // A named theme from the first boot:
+ * provideWr(withTheme({ defaultName: 'ramsive' }));
  * ```
  */
 export function withTheme(config: Partial<WrThemeConfig> = {}): WrFeature<'theme'> {

@@ -5,7 +5,7 @@
  * found in the LICENSE file at https://github.com/thekhegay/ngwr/blob/main/LICENSE
  */
 
-import { DEFAULT_WR_THEME_CONFIG, type WrThemeMode } from './wr-theme-config';
+import { DEFAULT_WR_THEME_CONFIG, WR_THEME_ATTRIBUTE, type WrThemeMode, type WrThemeName } from './wr-theme-config';
 
 /** Options for {@link wrThemePrePaintScript}. All optional — defaults mirror the services. */
 export interface WrThemePrePaintOptions {
@@ -20,6 +20,17 @@ export interface WrThemePrePaintOptions {
    * @default 'auto'
    */
   readonly defaultMode?: WrThemeMode;
+  /**
+   * The key {@link WrTheme} persists the theme name under — `nameStorageKey`
+   * in `withTheme()`. `null` reads nothing and applies `defaultName` alone.
+   * @default 'wr-theme-name'
+   */
+  readonly nameStorageKey?: string | null;
+  /**
+   * The theme to apply when none is persisted — `defaultName` in `withTheme()`.
+   * @default null
+   */
+  readonly defaultName?: WrThemeName | null;
   /**
    * `WrStorage`'s key prefix — `withStorage({ prefix })`. The script reads
    * the raw key, so a prefixed app has to pass the same string here.
@@ -55,7 +66,8 @@ export interface WrThemePrePaintOptions {
  * writes out, so an app never has to re-derive it from the bundle and never has
  * to keep a hand-copied version in step with a library upgrade. What it writes is
  * what the service writes: `color-scheme` inline on `<html>` for `light` or
- * `dark`, and nothing for `auto`.
+ * `dark`, and nothing for `auto`; then `data-wr-theme` for a stored or default
+ * theme name, and nothing when there is none.
  *
  * Returns the JS source WITHOUT a `<script>` wrapper, so it can be inlined into
  * `index.html`, emitted from an SSR template, or hashed for a CSP
@@ -100,13 +112,27 @@ export function wrThemePrePaintScript(options: WrThemePrePaintOptions = {}): str
       `else{m=p;}}catch(e){m=r;}`
     : `m=r;`;
 
+  // The theme name, read the same way from its own key. An empty string is a
+  // stored "no theme", which outranks the default; anything that is not a name
+  // falls back to it.
+  const nameKey =
+    options.nameStorageKey === undefined ? DEFAULT_WR_THEME_CONFIG.nameStorageKey : options.nameStorageKey;
+  const nk = JSON.stringify(nameKey ? (options.storagePrefix ?? '') + nameKey : null);
+  const nd = JSON.stringify(options.defaultName ?? DEFAULT_WR_THEME_CONFIG.defaultName ?? null);
+  const a = JSON.stringify(WR_THEME_ATTRIBUTE);
+
   return (
     `(function(){try{` +
-    `var m=null,r=null;` +
-    `try{r=window.localStorage.getItem(${k});}catch(e){}` +
-    `if(r!==null){${read}}` +
+    `function g(k){var m=null,r=null;` +
+    `try{r=window.localStorage.getItem(k);}catch(e){}` +
+    `if(r!==null){${read}}return m;}` +
+    `var m=g(${k});` +
     `if(m!=="light"&&m!=="dark"&&m!=="auto")m=${d};` +
     `if(m==="light"||m==="dark")document.documentElement.style.colorScheme=m;` +
+    `var n=${nk}===null?null:g(${nk});` +
+    `if(n!==""&&(typeof n!=="string"||!/^[a-z0-9][a-z0-9-]*$/i.test(n)))n=${nd};` +
+    `if(n)document.documentElement.setAttribute(${a},n);` +
+    `else if(n==="")document.documentElement.removeAttribute(${a});` +
     `}catch(e){}})();`
   );
 }

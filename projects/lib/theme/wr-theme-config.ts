@@ -14,6 +14,18 @@ export type WrThemeMode = 'light' | 'dark' | 'auto';
 export type WrResolvedTheme = 'light' | 'dark';
 
 /**
+ * A theme by name. `ramsive` ships with the library as `ngwr/themes/ramsive`;
+ * any other string names a theme of the app's own.
+ */
+export type WrThemeName = 'ramsive' | (string & {});
+
+/**
+ * The attribute {@link WrTheme} writes a theme's name to, on `<html>`. A theme
+ * stylesheet scopes its rules to it, so the attribute is the whole switch.
+ */
+export const WR_THEME_ATTRIBUTE = 'data-wr-theme';
+
+/**
  * Configuration for {@link WrTheme}. Nothing has to provide it — the token
  * defaults to {@link DEFAULT_WR_THEME_CONFIG} — and an app that wants another
  * default mode or storage key passes it to `withTheme()`.
@@ -32,12 +44,30 @@ export interface WrThemeConfig {
   readonly defaultMode: WrThemeMode;
   /** localStorage key for persistence. Set to `null` to disable persistence. @default 'wr-theme' */
   readonly storageKey: string | null;
+  /**
+   * Theme applied when none is persisted. `null` is the default look, with no
+   * theme. The stylesheet has to be loaded: `@use 'ngwr/themes/ramsive'`.
+   * @default null
+   */
+  readonly defaultName?: WrThemeName | null;
+  /** localStorage key for the theme name. Set to `null` to disable persistence. @default 'wr-theme-name' */
+  readonly nameStorageKey?: string | null;
 }
 
 export const DEFAULT_WR_THEME_CONFIG: WrThemeConfig = {
   defaultMode: 'auto',
   storageKey: 'wr-theme',
+  defaultName: null,
+  nameStorageKey: 'wr-theme-name',
 };
+
+/** What a theme name may hold: it lands in an attribute and in storage. */
+const THEME_NAME = /^[a-z0-9][a-z0-9-]*$/i;
+
+/** Whether `value` can name a theme. */
+export function isThemeName(value: unknown): value is WrThemeName {
+  return typeof value === 'string' && THEME_NAME.test(value);
+}
 
 /**
  * Provides {@link WrThemeConfig}. Optional — the factory returns

@@ -6,8 +6,10 @@ export { withTheme } from './with-theme';
 export { wrThemePrePaintScript, type WrThemePrePaintOptions } from './pre-paint';
 export {
   WR_THEME_CONFIG,
+  WR_THEME_ATTRIBUTE,
   DEFAULT_WR_THEME_CONFIG,
   type WrResolvedTheme,
   type WrThemeMode,
+  type WrThemeName,
   type WrThemeConfig,
 } from './wr-theme-config';

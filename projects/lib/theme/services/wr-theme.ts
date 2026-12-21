@@ -11,7 +11,15 @@ import { Service, type Signal, computed, effect, inject, signal } from '@angular
 import { WrPlatform } from 'ngwr/platform';
 import { WrStorage } from 'ngwr/storage';
 
-import { WR_THEME_CONFIG, type WrResolvedTheme, type WrThemeMode } from '../wr-theme-config';
+import {
+  DEFAULT_WR_THEME_CONFIG,
+  WR_THEME_ATTRIBUTE,
+  WR_THEME_CONFIG,
+  type WrResolvedTheme,
+  type WrThemeMode,
+  type WrThemeName,
+  isThemeName,
+} from '../wr-theme-config';
 
 const VALID_MODES: readonly WrThemeMode[] = ['light', 'dark', 'auto'];
 
@@ -20,7 +28,7 @@ function isThemeMode(v: unknown): v is WrThemeMode {
 }
 
 /**
- * Light / dark theme manager.
+ * Light / dark scheme and named theme manager.
  *
  * - `mode` is what the user picked (`light` | `dark` | `auto`).
  * - `resolved` is what is on screen — `auto` resolves through
@@ -30,6 +38,10 @@ function isThemeMode(v: unknown): v is WrThemeMode {
  *   `<html>` itself is left alone until the user picks a scheme.
  * - Persists the selected mode via {@link WrStorage} (defaults to
  *   `localStorage`; swap the storage engine globally to change where).
+ * - `name` is the theme on top of the scheme, `null` for the default look.
+ *   It is written to `data-wr-theme` on `<html>`, which a theme stylesheet
+ *   such as `ngwr/themes/ramsive` scopes its rules to, and `setName()`
+ *   persists it. A name already on `<html>` when the service boots is kept.
  *
  * The stylesheet does the theming, not this service. `ngwr/theme` declares
  * `color-scheme: light dark` on `:root` and every token that differs between
@@ -63,6 +75,8 @@ function isThemeMode(v: unknown): v is WrThemeMode {
  * theme.set('dark');
  * theme.toggle();
  * theme.resolved();  // 'dark'
+ * theme.setName('ramsive');
+ * theme.setName(null);
  * ```
  *
  * @see https://ngwr.dev/reference/services/theme
@@ -95,7 +109,14 @@ export class WrTheme {
     return m;
   });
 
+  /** The named theme on top of the scheme, or `null` for the default look. Change it with {@link setName}. */
+  readonly name: Signal<WrThemeName | null>;
+
+  private readonly _name = signal<WrThemeName | null>(this.initialName());
+
   constructor() {
+    this.name = this._name.asReadonly();
+
     // Browser only. A server write would serialise into the prerendered
     // `<html style>` and pin every visitor to the server's guess — `auto` there
     // is only ever `light`, since a server has no `prefers-color-scheme`.
@@ -117,6 +138,15 @@ export class WrTheme {
       }
       this.persist(mode);
     });
+
+    // The name is an attribute rather than a style, so a theme stylesheet can
+    // scope to it and an overlay under `<body>` is inside the scope.
+    effect(() => {
+      const name = this._name();
+      const root = this.doc.documentElement;
+      if (name) root.setAttribute(WR_THEME_ATTRIBUTE, name);
+      else root.removeAttribute(WR_THEME_ATTRIBUTE);
+    });
   }
 
   /** Switch to a specific mode. */
@@ -129,7 +159,38 @@ export class WrTheme {
     this.mode.set(this.resolved() === 'dark' ? 'light' : 'dark');
   }
 
+  /**
+   * Switch to a named theme, or to the default look with `null`. A name that
+   * cannot be an attribute value is ignored. The choice is persisted, `null`
+   * included, so it outlives a `defaultName`.
+   */
+  setName(name: WrThemeName | null): void {
+    if (name !== null && !isThemeName(name)) return;
+    this._name.set(name);
+    const key = this.nameStorageKey();
+    // An empty string is the stored form of "no theme": a removed key would
+    // hand the next visit back to `defaultName`.
+    if (key) this.storage.set(key, name ?? '');
+  }
+
   // Persistence
+
+  private nameStorageKey(): string | null {
+    return this.config.nameStorageKey === undefined
+      ? (DEFAULT_WR_THEME_CONFIG.nameStorageKey ?? null)
+      : this.config.nameStorageKey;
+  }
+
+  /** A stored choice, else the configured default, else a name the page already carries. */
+  private initialName(): WrThemeName | null {
+    const key = this.nameStorageKey();
+    const stored = key ? this.storage.get<string>(key) : null;
+    if (stored === '') return null;
+    if (isThemeName(stored)) return stored;
+    if (this.config.defaultName) return this.config.defaultName;
+    const authored = this.doc.documentElement.getAttribute(WR_THEME_ATTRIBUTE);
+    return isThemeName(authored) ? authored : null;
+  }
 
   private readPersisted(): WrThemeMode | null {
     if (!this.config.storageKey) return null;
