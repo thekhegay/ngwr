@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 import { WrSegmented } from 'ngwr/segmented';
 import { WrTheme, wrThemePrePaintScript } from 'ngwr/theme';
@@ -15,7 +16,15 @@ import {
 @Component({
   selector: 'ngwr-svc-theme-page',
   templateUrl: './theme.html',
-  imports: [WrSegmented, DocPageComponent, DocSectionComponent, DocSnippetComponent, DocCodeComponent, DocApiComponent],
+  imports: [
+    WrSegmented,
+    DocPageComponent,
+    DocSectionComponent,
+    DocSnippetComponent,
+    DocCodeComponent,
+    DocApiComponent,
+    RouterLink,
+  ],
 })
 export default class ThemeServicePageComponent {
   protected readonly themeService = inject(WrTheme);
@@ -50,6 +59,17 @@ this.theme.toggle();
 
 protected readonly resolved = this.theme.resolved; // Signal<'light' | 'dark'>
 protected readonly mode = this.theme.mode;         // Signal<'light' | 'dark' | 'auto'>`,
+    name: `import { inject } from '@angular/core';
+import { WrTheme } from 'ngwr/theme';
+
+const theme = inject(WrTheme);
+
+theme.setName('ramsive');
+theme.name(); // 'ramsive'
+theme.setName(null);
+
+// A default for visitors who chose nothing: withTheme({ defaultName: 'ramsive' })`,
+
     config: `import { provideWr } from 'ngwr';
 import { withTheme } from 'ngwr/theme';
 
@@ -84,8 +104,20 @@ const hash = createHash('sha256').update(wrThemePrePaintScript()).digest('base64
     { name: 'set(mode)', description: 'Switch to a specific mode.', type: '(m: WrThemeMode) => void', default: '—' },
     { name: 'toggle()', description: 'Flip between light and dark (skips auto).', type: '() => void', default: '—' },
     {
+      name: 'name',
+      description: 'The named theme on top of the scheme, or `null` for the default look.',
+      type: 'Signal<WrThemeName | null>',
+      default: '—',
+    },
+    {
+      name: 'setName(name)',
+      description: 'Switch to a named theme, or back to the default look with `null`. Persisted.',
+      type: '(name: WrThemeName | null) => void',
+      default: '—',
+    },
+    {
       name: 'WR_THEME_CONFIG',
-      description: 'Holds `defaultMode` and `storageKey`. Set it with `withTheme()`.',
+      description: 'Holds `defaultMode`, `storageKey`, `defaultName` and `nameStorageKey`. Set it with `withTheme()`.',
       type: 'InjectionToken<WrThemeConfig>',
       default: '—',
     },

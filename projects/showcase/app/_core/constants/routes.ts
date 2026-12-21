@@ -121,6 +121,12 @@ export const ROUTES = {
     path: 'guides',
     title: 'Guides',
     theming: { path: 'theming', title: 'Theming' },
+    themes: {
+      path: 'themes',
+      title: 'Themes',
+      overview: { path: 'overview', title: 'Overview' },
+      ramsive: { path: 'ramsive', title: 'Ramsive' },
+    },
     scrollbar: { path: 'scrollbar', title: 'Scrollbar' },
     grid: { path: 'grid', title: 'Grid' },
     forms: { path: 'forms', title: 'Forms' },

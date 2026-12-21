@@ -557,6 +557,13 @@ https://ngwr.dev/reference/utils/wr-typeahead
   `-ink` there. For muted prose use `--wr-color-on-surface-muted`, and for
   placeholder text `--wr-color-placeholder`. An intent colour on a tag,
   badge or typography tone is decoration or category: the words carry the state.
+- **Themes** — an opt-in stylesheet that restyles the catalog through tokens
+  and component hooks, scoped to `data-wr-theme` on `<html>`. The first one is
+  `ramsive`: `@use 'ngwr/themes/ramsive'` after the theme line, then
+  `<html data-wr-theme="ramsive">`, or `inject(WrTheme).setName('ramsive')` at
+  runtime (`null` for the default look). `withTheme({ defaultName })` and
+  `wrThemePrePaintScript({ defaultName })` apply it at boot and before first
+  paint. Guide: https://ngwr.dev/guides/themes/overview
 - **SSR** — everything renders on the server; the library contains no
   `ngSkipHydration`, so `provideClientHydration()` and `withEventReplay()` need
   nothing from it. Two calls are NOT no-ops there and ship an overlay into a

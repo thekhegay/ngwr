@@ -1,0 +1,131 @@
+<ngwr-doc-page
+  title="Ramsive"
+  since="17.11.0"
+  description="Raised keys, inset wells and nested corners over a warm canvas."
+  [keywords]="['ramsive', 'theme', 'skeuomorphic', 'raised', 'inset', 'data-wr-theme']"
+  [labels]="['Core']"
+>
+  <ngwr-doc-section
+    title="Try it"
+    description="The switch puts the theme on the whole site while you are on this page."
+  >
+    <p>
+      A tribute to the work of Dieter Rams at Braun and of Jony Ive. It is not affiliated with or endorsed by either of
+      them, or by Braun or Apple.
+    </p>
+    <ngwr-doc-snippet>
+      <wr-switch [checked]="applied()" (checkedChange)="apply($event)">Apply Ramsive to this site</wr-switch>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section title="Buttons" description="A neutral button is a key. A filled one keeps its intent.">
+    <ngwr-doc-snippet>
+      <div class="ngwr-preview ngwr-preview--stack">
+        <ngwr-button-preview />
+        <ngwr-pagination-preview />
+      </div>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section title="Fields" description="Inset at rest, the surface on focus.">
+    <ngwr-doc-snippet>
+      <div class="ngwr-demo-pair">
+        <div class="ngwr-preview ngwr-preview--stack">
+          <ngwr-input-preview />
+          <ngwr-select-preview />
+          <ngwr-input-otp-preview />
+        </div>
+        <ngwr-textarea-preview />
+      </div>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section title="Choices" description="Tracks and unchecked boxes are wells, thumbs are knobs.">
+    <ngwr-doc-snippet>
+      <div class="ngwr-demo-pair">
+        <div class="ngwr-preview ngwr-preview--stack">
+          <ngwr-checkbox-preview />
+          <ngwr-radio-preview />
+        </div>
+        <div class="ngwr-preview ngwr-preview--stack">
+          <ngwr-switch-preview />
+          <ngwr-segmented-preview />
+          <ngwr-slider-preview />
+        </div>
+      </div>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section title="Panels and menus" description="Nested corners and a softer shadow.">
+    <ngwr-doc-snippet>
+      <div
+        class="ngwr-demo-pair ngwr-demo-frame"
+        style="padding: var(--wr-space-xl); background: var(--wr-color-canvas)"
+      >
+        <ngwr-card-preview />
+        <ngwr-dropdown-preview />
+      </div>
+    </ngwr-doc-snippet>
+    <ngwr-doc-snippet>
+      <ngwr-tabs-preview />
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section title="Install" description="Load the stylesheet, then name the theme on the root element.">
+    <ngwr-doc-code [code]="snippets.styles" language="scss" />
+    <ngwr-doc-code [code]="snippets.attribute" language="html" />
+    <p>
+      Or switch it at runtime, as the
+      <a class="ngwr-doc-link" routerLink="/guides/themes/overview">Themes</a> guide shows.
+    </p>
+    <ngwr-doc-code [code]="snippets.runtime" language="typescript" />
+  </ngwr-doc-section>
+
+  <ngwr-doc-section title="What it changes" description="Intent colours are untouched, in both schemes.">
+    <div class="ngwr-table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Element</th>
+            <th scope="col">Under Ramsive</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (c of changes; track c.what) {
+            <tr>
+              <th scope="row">{{ c.what }}</th>
+              <td>{{ c.how }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section title="Corners" description="An inner radius is the outer one less the padding between them.">
+    <div class="ngwr-table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Where</th>
+            <th scope="col">Outer</th>
+            <th scope="col">Padding</th>
+            <th scope="col">Inner</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (c of corners; track c.where) {
+            <tr>
+              <th scope="row">{{ c.where }}</th>
+              <td>{{ c.outer }}</td>
+              <td>{{ c.padding }}</td>
+              <td>{{ c.inner }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </ngwr-doc-section>
+
+  <ngwr-doc-see-also [links]="related" />
+</ngwr-doc-page>

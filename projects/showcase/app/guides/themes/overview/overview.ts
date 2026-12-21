@@ -1,0 +1,93 @@
+import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
+
+import {
+  DocCodeComponent,
+  DocPageComponent,
+  DocSectionComponent,
+  DocSeeAlsoComponent,
+  type DocSeeAlsoLink,
+} from '#core/components';
+
+interface Part {
+  readonly what: string;
+  readonly where: string;
+}
+
+@Component({
+  selector: 'ngwr-gs-themes-overview-page',
+  templateUrl: './overview.html',
+  imports: [DocCodeComponent, DocPageComponent, DocSectionComponent, DocSeeAlsoComponent, RouterLink],
+})
+export default class ThemesOverviewGuidePageComponent {
+  protected readonly snippets = {
+    styles: `// styles.scss
+@use 'ngwr/theme';
+@use 'ngwr/button';
+@use 'ngwr/input';
+
+// The theme. It changes nothing until the attribute below is set.
+@use 'ngwr/themes/ramsive';`,
+
+    attribute: `<!-- index.html -->
+<html lang="en" data-wr-theme="ramsive">`,
+
+    runtime: `import { Component, inject } from '@angular/core';
+import { WrTheme } from 'ngwr/theme';
+
+@Component({ /* … */ })
+export class Settings {
+  private readonly theme = inject(WrTheme);
+
+  useRamsive(): void {
+    this.theme.setName('ramsive');
+  }
+
+  useDefault(): void {
+    this.theme.setName(null);
+  }
+}`,
+
+    config: `import { provideWr } from 'ngwr';
+import { withTheme } from 'ngwr/theme';
+
+bootstrapApplication(App, {
+  providers: [provideWr(withTheme({ defaultName: 'ramsive' }))],
+});`,
+
+    prePaint: `import { wrThemePrePaintScript } from 'ngwr/theme';
+
+// Applies the stored scheme and the stored theme name before the first paint.
+const script = wrThemePrePaintScript({ defaultName: 'ramsive' });`,
+
+    own: `// themes/_acme.scss
+$scope: ":root[data-wr-theme='acme']";
+
+#{$scope} {
+  --wr-color-canvas: light-dark(#f4f1ea, #0b1120);
+  --wr-control-radius-md: 4px;
+}
+
+#{$scope} .wr-btn {
+  --wr-btn-shadow: 0 1px 0 light-dark(rgb(0 0 0 / 20%), rgb(0 0 0 / 60%));
+
+  // The scope outranks the button's own :active rule, so the state is restated.
+  &:active {
+    --wr-btn-shadow: none;
+    --wr-btn-active-translate: 0 1px;
+  }
+}`,
+  };
+
+  protected readonly parts: readonly Part[] = [
+    { what: 'Tokens', where: 'On the root, under the attribute: colours, radii, shadows.' },
+    { what: 'Component hooks', where: 'On the component class, under the attribute: `--wr-<name>-*` only.' },
+    { what: 'Properties', where: 'None. A theme never writes `background` or `border` itself.' },
+  ];
+
+  protected readonly related: readonly DocSeeAlsoLink[] = [
+    { kind: 'Guide', title: 'Ramsive', url: ['/guides/themes', 'ramsive'] },
+    { kind: 'Guide', title: 'Theming', url: ['/guides', 'theming'] },
+    { kind: 'Service', title: 'WrTheme', url: ['/reference/services', 'theme'] },
+  ];
+}

@@ -325,6 +325,8 @@ describe('the surfaces that draw it', () => {
       'withRenderOnNavigation',
       'wrFeature',
       'WR_LIVE_LOCALE',
+      'Overview',
+      'Ramsive',
       'Scrollbar',
       'State in the address',
       'Eject a component',
