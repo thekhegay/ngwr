@@ -1,0 +1,411 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+import { describe, expect, it } from 'vitest';
+
+import { COMPILE_TIMEOUT, compileSass, LIB } from '../../spec-sass';
+
+/**
+ * The `ramsive` theme and the hooks it was given, read from COMPILED CSS: jsdom
+ * applies no stylesheet, so nothing rendered can show either.
+ *
+ * Two promises. A hook added for the theme defaults to what the component drew
+ * before it existed, so an app without the theme renders as it did. And the
+ * theme writes custom properties only, every one under the root attribute, so
+ * loading the sheet changes nothing until the attribute is set.
+ */
+const strip = (css: string): string => css.replace(/\/\*[\s\S]*?\*\//g, '');
+
+interface Rule {
+  readonly selector: string;
+  readonly body: string;
+  readonly media: boolean;
+}
+
+/** Every style rule of `css`, flat, with whether an at-rule holds it. */
+function rules(css: string): Rule[] {
+  const out: Rule[] = [];
+  let depth = 0;
+  let start = 0;
+  const heads: string[] = [];
+  for (let i = 0; i < css.length; i++) {
+    const char = css[i];
+    if (char === '{') {
+      heads.push(css.slice(start, i).trim());
+      depth++;
+      start = i + 1;
+    } else if (char === '}') {
+      const head = heads.pop() ?? '';
+      if (!head.startsWith('@') && !css.slice(start, i).includes('{')) {
+        out.push({
+          selector: head.replace(/\s+/g, ' '),
+          body: css.slice(start, i),
+          media: heads.some(h => h.startsWith('@')),
+        });
+      }
+      depth--;
+      start = i + 1;
+    } else if (char === ';' && depth === 0) {
+      start = i + 1;
+    }
+  }
+  return out;
+}
+
+/** The declarations of one rule body, by property; a later one wins. */
+function declarations(body: string): Map<string, string> {
+  const map = new Map<string, string>();
+  for (const part of body.split(';')) {
+    const at = part.indexOf(':');
+    if (at === -1) continue;
+    map.set(part.slice(0, at).trim(), part.slice(at + 1).trim().replace(/\s+/g, ' '));
+  }
+  return map;
+}
+
+/** The selectors of a list, split on the commas outside every parenthesis. */
+function selectors(list: string): string[] {
+  const out: string[] = [];
+  let depth = 0;
+  let start = 0;
+  for (let i = 0; i < list.length; i++) {
+    if (list[i] === '(') depth++;
+    else if (list[i] === ')') depth--;
+    else if (list[i] === ',' && depth === 0) {
+      out.push(list.slice(start, i).trim());
+      start = i + 1;
+    }
+  }
+  out.push(list.slice(start).trim());
+  return out;
+}
+
+const sheets = new Map<string, Rule[]>();
+
+function sheet(entry: string): Rule[] {
+  let found = sheets.get(entry);
+  if (found === undefined) {
+    found = rules(strip(compileSass(`@use '${entry}/styles';`)));
+    sheets.set(entry, found);
+  }
+  return found;
+}
+
+/** What the rules with exactly this selector, outside any at-rule, declare. */
+function declared(entry: string, selector: string): Map<string, string> {
+  const map = new Map<string, string>();
+  for (const rule of sheet(entry)) {
+    if (rule.media || rule.selector !== selector) continue;
+    for (const [property, value] of declarations(rule.body)) map.set(property, value);
+  }
+  return map;
+}
+
+/**
+ * entry, the block that declares the hook, the hook, its default, then the
+ * element and the property that read it.
+ */
+const HOOKS: [entry: string, block: string, hook: string, value: string, reader: string, property: string][] = [
+  ['button', '.wr-btn', '--wr-btn-shadow', 'none', '.wr-btn', 'box-shadow'],
+  ['button', '.wr-btn', '--wr-btn-active-translate', 'none', '.wr-btn:active', 'translate'],
+  [
+    'input',
+    '.wr-input',
+    '--wr-input-shadow',
+    '0 0 0 var(--wr-focus-field-halo-width) var(--wr-input-ring)',
+    '.wr-input',
+    'box-shadow',
+  ],
+  [
+    'input',
+    '.wr-input-group',
+    '--wr-input-group-shadow',
+    '0 0 0 var(--wr-focus-field-halo-width) var(--wr-input-group-ring)',
+    '.wr-input-group',
+    'box-shadow',
+  ],
+  [
+    'textarea',
+    '.wr-textarea',
+    '--wr-textarea-shadow',
+    '0 0 0 var(--wr-focus-field-halo-width) var(--wr-textarea-ring)',
+    '.wr-textarea',
+    'box-shadow',
+  ],
+  ['select', '.wr-select', '--wr-select-shadow', 'none', '.wr-select__trigger', 'box-shadow'],
+  ['input-otp', '.wr-input-otp', '--wr-input-otp-shadow', 'none', '.wr-input-otp__cell', 'box-shadow'],
+  ['switch', '.wr-switch', '--wr-switch-track-shadow', 'none', '.wr-switch__track', 'box-shadow'],
+  ['slider', '.wr-slider', '--wr-slider-track-shadow', 'none', '.wr-slider__track', 'box-shadow'],
+  ['slider', '.wr-slider', '--wr-slider-thumb-shadow', 'none', '.wr-slider__thumb', 'box-shadow'],
+  ['checkbox', '.wr-checkbox', '--wr-checkbox-shadow', 'none', '.wr-checkbox__box', 'box-shadow'],
+  ['radio', '.wr-radio', '--wr-radio-shadow', 'none', '.wr-radio__dot', 'box-shadow'],
+  ['segmented', '.wr-segmented', '--wr-segmented-shadow', 'none', '.wr-segmented', 'box-shadow'],
+];
+
+describe('theme hooks', { timeout: COMPILE_TIMEOUT }, () => {
+  it.each(HOOKS)('%s: %s declares %s as %s', (entry, block, hook, value) => {
+    expect(declared(entry, block).get(hook)).toBe(value);
+  });
+
+  it.each(HOOKS)('%s: %s %s is read by %s', (entry, _block, hook, _value, reader, property) => {
+    expect(declared(entry, reader).get(property)).toBe(`var(${hook})`);
+  });
+
+  it('keeps the squircle a button draws where the browser has one', () => {
+    expect(declared('button', '.wr-btn').get('--wr-btn-corner-shape')).toBe('squircle');
+    const supported = sheet('button').filter(rule => rule.media && rule.selector === '.wr-btn');
+    expect(supported.map(rule => declarations(rule.body).get('corner-shape'))).toContain(
+      'var(--wr-btn-corner-shape)'
+    );
+  });
+
+  it('sets no hook outside its base rule, so no state moves', () => {
+    for (const [entry, , hook] of HOOKS) {
+      const setters = sheet(entry).filter(rule => declarations(rule.body).has(hook));
+      expect(setters.map(rule => rule.selector), hook).toHaveLength(1);
+    }
+  });
+});
+
+describe('ramsive theme', { timeout: COMPILE_TIMEOUT }, () => {
+  const SCOPE = ':root[data-wr-theme=ramsive]';
+  const all = rules(strip(compileSass("@use 'themes/ramsive';")));
+  const themed = all.filter(rule => rule.selector.includes('data-wr-theme'));
+  const root = new Map<string, string>();
+  for (const rule of themed) {
+    if (rule.selector !== SCOPE || rule.media) continue;
+    for (const [property, value] of declarations(rule.body)) root.set(property, value);
+  }
+
+  /** What the theme sets on `selector`, written without the scope. */
+  const themeOf = (selector: string): Map<string, string> => {
+    const map = new Map<string, string>();
+    for (const rule of themed) {
+      if (rule.selector !== `${SCOPE} ${selector}`) continue;
+      for (const [property, value] of declarations(rule.body)) map.set(property, value);
+    }
+    return map;
+  };
+
+  it('is published as a stylesheet-only subpath', () => {
+    const manifest = JSON.parse(readFileSync(join(LIB, 'package.json'), 'utf8')) as {
+      exports: Record<string, unknown>;
+    };
+    expect(manifest.exports['./themes/ramsive']).toEqual({ sass: './themes/ramsive/_index.scss' });
+  });
+
+  it('scopes every rule it adds to the root attribute', () => {
+    expect(themed.length).toBeGreaterThan(20);
+    for (const rule of themed) {
+      for (const part of selectors(rule.selector)) expect(part.startsWith(SCOPE), rule.selector).toBe(true);
+    }
+    // Everything else in the compilation is the token layer the sheet loads.
+    const tokens = rules(strip(compileSass("@use 'theme/styles';"))).map(rule => rule.selector);
+    const unscoped = all.filter(rule => !rule.selector.includes('data-wr-theme')).map(rule => rule.selector);
+    expect(unscoped).toEqual(tokens);
+  });
+
+  it('writes custom properties only', () => {
+    for (const rule of themed) {
+      for (const property of declarations(rule.body).keys()) {
+        expect(property.startsWith('--wr-'), `${rule.selector} sets ${property}`).toBe(true);
+      }
+    }
+  });
+
+  it('writes a scheme-dependent colour once, as light-dark(), with no dark selector', () => {
+    for (const rule of themed) expect(rule.selector).not.toMatch(/dark|color-scheme/);
+    expect(root.get('--wr-color-canvas')).toBe('light-dark(#ebeae6, var(--wr-color-gray-950))');
+    expect(root.get('--wr-ramsive-inset')).toBe('light-dark(#f3f2ef, var(--wr-color-gray-950))');
+  });
+
+  it('leaves the intents and the surface alone', () => {
+    for (const rule of themed) {
+      if (rule.selector !== SCOPE) continue;
+      for (const property of declarations(rule.body).keys()) {
+        expect(property).not.toMatch(/^--wr-color-(primary|success|warning|danger|info|surface|gray)/);
+      }
+    }
+  });
+
+  it('builds the dark side from the greys the token layer already has', () => {
+    for (const name of ['inset', 'key-top', 'key-bottom', 'key-hover', 'key-pressed']) {
+      const value = root.get(`--wr-ramsive-${name}`) ?? '';
+      const dark = value.slice(value.indexOf(',') + 1);
+      expect(dark, name).toMatch(/var\(--wr-color-gray-/);
+      expect(dark, name).not.toMatch(/#[0-9a-f]{3,8}/i);
+    }
+  });
+
+  it('hands the canvas back to the surface under prefers-contrast: more', () => {
+    const more = themed.filter(rule => rule.media && rule.selector === SCOPE);
+    expect(more.map(rule => declarations(rule.body).get('--wr-color-canvas'))).toEqual(['var(--wr-color-surface)']);
+  });
+
+  it('draws a neutral button as a raised key that a press moves down', () => {
+    const rest = themed.find(rule => rule.selector.startsWith(`${SCOPE} .wr-btn:not(.wr-btn--ghost`));
+    const key = declarations(rest?.body ?? '');
+    expect(key.get('--wr-btn-bg')).toBe('var(--wr-ramsive-key)');
+    expect(key.get('--wr-btn-border')).toBe('transparent');
+    expect(key.get('--wr-btn-shadow')).toBe('var(--wr-ramsive-highlight), var(--wr-ramsive-shadow-key)');
+    expect(key.get('--wr-btn-active-translate')).toBe('0 1px');
+
+    const pressed = themed.find(
+      rule => rule.selector.startsWith(`${SCOPE} .wr-btn:not(.wr-btn--ghost`) && rule.selector.endsWith(':active')
+    );
+    expect(declarations(pressed?.body ?? '').get('--wr-btn-shadow')).toBe('var(--wr-ramsive-shadow-pressed)');
+  });
+
+  it('fills an intent with its own steps, the ones that already carry its label', () => {
+    for (const name of ['primary', 'success', 'warning', 'danger', 'info']) {
+      const fill = themeOf(`.wr-btn:is(.wr-btn--${name}, [color=${name}])`);
+      expect(fill.get('--wr-ramsive-fill')).toBe(`var(--wr-color-${name})`);
+      expect(fill.get('--wr-ramsive-fill-dark')).toBe(`var(--wr-color-${name}-dark)`);
+      expect(fill.get('--wr-ramsive-fill-darker')).toBe(`var(--wr-color-${name}-darker)`);
+    }
+    const filled = themed.find(rule => rule.selector.startsWith(`${SCOPE} .wr-btn:is(.wr-btn--primary, [color=primary], `));
+    expect(declarations(filled?.body ?? '').get('--wr-btn-bg')).toBe(
+      'linear-gradient(var(--wr-ramsive-fill), var(--wr-ramsive-fill-dark)) border-box'
+    );
+  });
+
+  it('rounds an icon-only button', () => {
+    const round = themed.find(rule => rule.selector.includes('.wr-btn:has(> .wr-btn__label:empty)'));
+    const hooks = declarations(round?.body ?? '');
+    expect(hooks.get('--wr-btn-radius')).toBe('var(--wr-border-radius-pill)');
+    expect(hooks.get('--wr-btn-corner-shape')).toBe('round');
+  });
+
+  it('turns a field into an inset well, and back to the surface on focus', () => {
+    const fields: [selector: string, block: string, focus: string][] = [
+      ['.wr-input', 'input', '.wr-input:focus'],
+      ['.wr-input-group', 'input-group', '.wr-input-group:focus-within'],
+      ['.wr-textarea', 'textarea', '.wr-textarea.wr-textarea--focused'],
+    ];
+    for (const [selector, block, focus] of fields) {
+      const rest = themeOf(selector);
+      expect(rest.get(`--wr-${block}-bg`), selector).toBe('var(--wr-ramsive-inset)');
+      expect(rest.get(`--wr-${block}-border`), selector).toBe('transparent');
+      expect(rest.get(`--wr-${block}-shadow`), selector).toBe('var(--wr-ramsive-shadow-inset)');
+
+      const focused = themeOf(focus);
+      expect(focused.get(`--wr-${block}-bg`), focus).toBe('var(--wr-color-surface)');
+      expect(focused.get(`--wr-${block}-border`), focus).toBe('var(--wr-color-primary)');
+      expect(focused.get(`--wr-${block}-shadow`), focus).toBe(
+        `0 0 0 var(--wr-focus-field-halo-width) var(--wr-${block}-ring)`
+      );
+    }
+    expect(themeOf('.wr-select').get('--wr-select-shadow')).toBe('var(--wr-ramsive-shadow-inset)');
+    expect(themeOf('.wr-input-otp').get('--wr-input-otp-shadow')).toBe('var(--wr-ramsive-shadow-inset)');
+  });
+
+  it('keeps the danger edge of an invalid field', () => {
+    expect(themeOf('.wr-form-item--error .wr-input:not(:focus)').get('--wr-input-border')).toBe(
+      'var(--wr-color-danger)'
+    );
+    expect(
+      themeOf('.wr-form-field--invalid .wr-form-field__control .wr-input-group:not(:focus-within)').get(
+        '--wr-input-group-border'
+      )
+    ).toBe('var(--wr-form-field-invalid-border)');
+  });
+
+  it('insets tracks and unchecked boxes, and raises knobs and the selected segment', () => {
+    expect(themeOf('.wr-switch').get('--wr-switch-track-shadow')).toBe('var(--wr-ramsive-shadow-inset)');
+    expect(themeOf('.wr-switch').get('--wr-switch-thumb')).toBe('var(--wr-ramsive-knob)');
+    expect(themeOf('.wr-slider').get('--wr-slider-track-shadow')).toBe('var(--wr-ramsive-shadow-inset)');
+    expect(themeOf('.wr-slider').get('--wr-slider-thumb-shadow')).toBe('var(--wr-ramsive-shadow-knob)');
+    expect(themeOf('.wr-slider').get('--wr-slider-thumb')).toMatch(/^radial-gradient\(circle, /);
+    expect(
+      themeOf('.wr-checkbox:not(.wr-checkbox--checked, .wr-checkbox--indeterminate)').get('--wr-checkbox-shadow')
+    ).toBe('var(--wr-ramsive-shadow-inset)');
+    expect(themeOf('.wr-radio:not(.wr-radio--checked)').get('--wr-radio-shadow')).toBe(
+      'var(--wr-ramsive-shadow-inset)'
+    );
+    expect(themeOf('.wr-segmented').get('--wr-segmented-shadow')).toBe('var(--wr-ramsive-shadow-inset)');
+    expect(themeOf('.wr-segmented').get('--wr-segmented-selected-bg')).toBe('var(--wr-ramsive-key)');
+  });
+
+  it('keeps blue for the main action: tabs and the current page read the text colour', () => {
+    expect(themeOf('.wr-tabs').get('--wr-tabs-color-active')).toBe('var(--wr-color-on-surface)');
+    expect(themeOf('.wr-tabs').get('--wr-tabs-indicator')).toBe('var(--wr-color-on-surface)');
+    const current = themed.find(rule => rule.selector.includes('.wr-pagination__page.wr-btn[aria-current=page]'));
+    const hooks = declarations(current?.body ?? '');
+    expect(hooks.get('--wr-btn-color')).toBe('var(--wr-color-on-surface)');
+    expect(hooks.get('--wr-btn-bg')).toBe('var(--wr-ramsive-key-pressed)');
+    expect(hooks.get('--wr-btn-shadow')).toBe('var(--wr-ramsive-shadow-pressed)');
+  });
+
+  it('nests corners: an inner radius is the outer one less the padding', () => {
+    const px = (value: string | undefined): number => Number(/^(\d+)px$/.exec(value ?? '')?.[1]);
+    expect(px(themeOf('.wr-card').get('--wr-card-radius'))).toBe(24);
+    expect(px(themeOf('.wr-dialog-panel').get('--wr-dialog-radius'))).toBe(22);
+    expect(px(themeOf('.wr-dialog-panel .wr-dialog__footer .wr-btn').get('--wr-btn-radius'))).toBe(22 - 12);
+
+    const menu = themeOf('.wr-dropdown-menu');
+    expect(px(themeOf('.wr-dropdown-item').get('--wr-dropdown-item-radius'))).toBe(
+      px(menu.get('--wr-dropdown-radius')) - px(menu.get('--wr-dropdown-padding'))
+    );
+
+    const calendar = themeOf('.wr-calendar');
+    expect(px(themeOf('.wr-date-picker-overlay').get('--wr-date-picker-panel-radius'))).toBe(20);
+    expect(px(calendar.get('--wr-calendar-day-radius'))).toBe(
+      px(calendar.get('--wr-calendar-radius')) - px(calendar.get('--wr-calendar-padding'))
+    );
+  });
+
+  it('paints the active menu item with the primary fill and its contrast label', () => {
+    const active = themed.find(rule => rule.selector.includes('.wr-dropdown-item:not(.wr-dropdown-item--disabled)'));
+    const hooks = declarations(active?.body ?? '');
+    expect(hooks.get('--wr-dropdown-item-color')).toBe('var(--wr-color-primary-contrast)');
+    expect(hooks.get('--wr-dropdown-item-bg-hover')).toBe(
+      'linear-gradient(var(--wr-color-primary), var(--wr-color-primary-dark))'
+    );
+    expect(hooks.get('--wr-focus-ring-color')).toBe('var(--wr-color-primary-contrast)');
+  });
+
+  it('softens every overlay through the shadow tokens', () => {
+    expect(root.get('--wr-shadow-overlay')).toMatch(/0 24px 48px -16px/);
+    expect(root.get('--wr-shadow-float')).toBe('var(--wr-shadow-overlay)');
+    expect(root.get('--wr-shadow-modal')).toBe('var(--wr-shadow-overlay)');
+  });
+
+  it('reads only tokens and hooks that exist', () => {
+    const known = new Set<string>();
+    const entries = [
+      'button',
+      'input',
+      'textarea',
+      'select',
+      'input-otp',
+      'switch',
+      'slider',
+      'checkbox',
+      'radio',
+      'segmented',
+      'keyboard',
+      'tabs',
+      'dialog',
+      'dropdown',
+      'date-picker',
+      'calendar',
+      'form',
+    ];
+    for (const entry of entries) {
+      for (const rule of sheet(entry)) for (const property of declarations(rule.body).keys()) known.add(property);
+    }
+    for (const rule of rules(strip(compileSass("@use 'card/styles/rules';")))) {
+      for (const property of declarations(rule.body).keys()) known.add(property);
+    }
+    for (const rule of themed) for (const property of declarations(rule.body).keys()) known.add(property);
+
+    for (const rule of themed) {
+      for (const [property, value] of declarations(rule.body)) {
+        if (!property.startsWith('--wr-ramsive-')) expect(known.has(property), `${property} is no hook`).toBe(true);
+        for (const [, name] of value.matchAll(/var\((--wr-[\w-]+)/g)) {
+          expect(known.has(name), `${rule.selector} reads ${name}`).toBe(true);
+        }
+      }
+    }
+  });
+});
