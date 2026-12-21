@@ -138,6 +138,15 @@ export const RELATED: Readonly<Record<string, readonly string[]>> = {
     'guides/theming',
     'guides/tokens/motion',
   ],
+  'guides/themes/overview': [
+    'guides/themes/ramsive',
+    'guides/theming',
+    'reference/services/theme',
+    'guides/tokens/colors',
+    'guides/ssr',
+    'guides/tokens/sizing',
+  ],
+  'guides/themes/ramsive': ['guides/themes/overview', 'guides/theming', 'reference/services/theme'],
   'guides/scrollbar': [
     'guides/theming',
     'guides/tokens/sizing',

@@ -171,6 +171,26 @@ surface: the 7:1 ink shares do not hold on the light canvas, and the deepened
 hairline separates a card from the page. `--wr-color-hover` and
 `--wr-color-fill` equal the light canvas, so a neutral hover tint drawn
 directly on it does not show. `theme/canvas.spec.ts` holds all of it.
+**A theme is a stylesheet-only subpath, opt-in, scoped to the root.**
+`@use 'ngwr/themes/ramsive'` is `projects/lib/themes/ramsive/_index.scss`, a
+`sass`-only key in `exports` (no `public-api.ts`, so no generator scans it and
+the showcase aggregate leaves it out). Every rule sits under
+`:root[data-wr-theme='ramsive']`, so loading it moves nothing, and the scope is
+the root because an overlay renders under `<body>`. A theme writes custom
+properties only: tokens on the root, `--wr-<block>-*` hooks on the component
+class, private material values as `--wr-<theme>-*`. When a component lacks a
+hook the theme needs, the hook goes into the component, defaulting to what it
+drew before (`--wr-btn-shadow: none`, `--wr-input-shadow` holding the old ring
+expression). The scope adds (0,2,0), so a rest rule outranks the component's own
+`:hover`, `:focus` and `--invalid` rules: the theme restates every state it
+restyles, and re-declares the danger edge of an invalid field. Source order is
+no tie-break, since a `styleUrl` component loads its sheet after the global
+one. A filled intent runs over its own `-dark` and `-darker` steps, which
+already carry the `-contrast` label, never over a lighter mix. `WrTheme.name`
+and `setName()` write the attribute, `withTheme({ defaultName })` and
+`wrThemePrePaintScript()` apply it at boot and before first paint, and the
+name is a second switch beside the scheme. `themes/ramsive/ramsive.spec.ts`
+holds the scope, the hook defaults and the custom-properties-only rule.
 **Print.** Each piece of app chrome hides itself in its own sheet's
 `@media print` (layout header and sider, sidebar, back-top, speed-dial, toasts,
 loading bar, tour, tooltip pane), with no `!important`, so an app's own rule

@@ -28,6 +28,13 @@ export const GUIDES_SIDEBAR: readonly SidebarGroup[] = [
     ],
   },
   {
+    title: 'Themes',
+    children: [
+      wrLink(ROUTES.guides, ROUTES.guides.themes, ROUTES.guides.themes.overview),
+      wrLink(ROUTES.guides, ROUTES.guides.themes, ROUTES.guides.themes.ramsive),
+    ],
+  },
+  {
     title: 'Typography',
     children: [
       wrLink(ROUTES.guides, ROUTES.guides.typography, ROUTES.guides.typography.overview),

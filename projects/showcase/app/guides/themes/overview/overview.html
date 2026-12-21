@@ -1,0 +1,76 @@
+<ngwr-doc-page
+  title="Themes"
+  since="17.11.0"
+  description="A theme is an opt-in stylesheet that restyles the catalog through tokens and component hooks."
+  [keywords]="['theme', 'themes', 'ramsive', 'data-wr-theme', 'skin', 'setName', 'withTheme']"
+  [labels]="['Core']"
+>
+  <ngwr-doc-section
+    title="What a theme is"
+    description="One stylesheet, scoped to an attribute on `<html>`. Without the attribute the default look does not move."
+  >
+    <div class="ngwr-table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">It sets</th>
+            <th scope="col">Where</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (p of parts; track p.what) {
+            <tr>
+              <th scope="row">{{ p.what }}</th>
+              <td>{{ p.where }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <p>
+      The first theme is
+      <a class="ngwr-doc-link" routerLink="/guides/themes/ramsive">Ramsive</a>.
+    </p>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Load one"
+    description="After the theme layer. The order among component sheets does not matter."
+  >
+    <ngwr-doc-code [code]="snippets.styles" language="scss" />
+    <p>Then name it on the root element. An app that always uses one theme needs nothing else.</p>
+    <ngwr-doc-code [code]="snippets.attribute" language="html" />
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Switch at runtime"
+    description="`WrTheme` writes the attribute and keeps the choice. `null` is the default look."
+  >
+    <ngwr-doc-code [code]="snippets.runtime" language="angular-ts" />
+    <p>
+      The name and the scheme are two switches: <code>setName()</code> leaves light and dark alone, and
+      <code>set()</code> leaves the theme.
+    </p>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Default and first paint"
+    description="`defaultName` applies when the visitor has chosen nothing. The pre-paint script applies both before the bundle boots."
+  >
+    <ngwr-doc-code [code]="snippets.config" language="angular-ts" />
+    <ngwr-doc-code [code]="snippets.prePaint" language="typescript" />
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Write your own"
+    description="Scope every rule to the root attribute, and set tokens and hooks only."
+  >
+    <ngwr-doc-code [code]="snippets.own" language="scss" />
+    <p>
+      The root scope matters: an overlay renders under <code>body</code>, outside any subtree that could carry the
+      attribute. Each component page lists its hooks under CSS variables.
+    </p>
+  </ngwr-doc-section>
+
+  <ngwr-doc-see-also [links]="related" />
+</ngwr-doc-page>
