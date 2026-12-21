@@ -86,7 +86,11 @@ describe('WrTheme', () => {
     document.documentElement.style.removeProperty('color-scheme');
     document.documentElement.removeAttribute('style');
     document.documentElement.removeAttribute('data-theme');
+    document.documentElement.removeAttribute('data-wr-theme');
   };
+
+  /** The theme name on `<html>` — `null` when none is written. */
+  const named = (): string | null => document.documentElement.getAttribute('data-wr-theme');
 
   beforeEach(() => {
     engine = wrCreateMemoryStorage();
@@ -319,5 +323,107 @@ describe('WrTheme', () => {
     // nothing of ngwr's.
     expect(document.documentElement.hasAttribute('data-theme')).toBe(false);
     expect(document.documentElement.getAttribute('style')).toBe('color-scheme: dark;');
+  });
+
+  describe('theme name', () => {
+    it('writes no name by default, so the default look carries no attribute', () => {
+      const theme = setup();
+
+      expect(theme.name()).toBeNull();
+      expect(document.documentElement.hasAttribute('data-wr-theme')).toBe(false);
+    });
+
+    it('writes the name onto <html>, where a theme stylesheet and an overlay both see it', () => {
+      const theme = setup();
+      theme.setName('ramsive');
+      TestBed.tick();
+
+      expect([theme.name(), named()]).toEqual(['ramsive', 'ramsive']);
+
+      theme.setName(null);
+      TestBed.tick();
+
+      expect(theme.name()).toBeNull();
+      expect(document.documentElement.hasAttribute('data-wr-theme')).toBe(false);
+    });
+
+    it('lands a defaultName at boot through withTheme(), with nothing injecting the service', () => {
+      TestBed.configureTestingModule({
+        providers: [provideWr(withStorage({ engine: () => engine }), withTheme({ defaultName: 'ramsive' }))],
+      });
+      TestBed.tick();
+
+      expect(named()).toBe('ramsive');
+      // A default is not a choice: storing it would pin a visitor to it after
+      // the app changes its default.
+      expect(engine.getItem('wr-theme-name')).toBeNull();
+    });
+
+    it('persists a choice and reads it back in a fresh injector', () => {
+      setup().setName('ramsive');
+      TestBed.tick();
+      TestBed.resetTestingModule();
+      reset();
+
+      expect(setup().name()).toBe('ramsive');
+      expect(named()).toBe('ramsive');
+    });
+
+    it('persists "no theme" too, so it outlives a defaultName', () => {
+      const theme = setup({ defaultName: 'ramsive' });
+      expect(named()).toBe('ramsive');
+
+      theme.setName(null);
+      TestBed.tick();
+      TestBed.resetTestingModule();
+      reset();
+
+      expect(setup({ defaultName: 'ramsive' }).name()).toBeNull();
+      expect(named()).toBeNull();
+    });
+
+    it('keeps a name the page wrote on <html> itself', () => {
+      document.documentElement.setAttribute('data-wr-theme', 'ramsive');
+
+      expect(setup().name()).toBe('ramsive');
+      expect(named()).toBe('ramsive');
+    });
+
+    it('ignores a name that cannot be an attribute value, stored or passed', () => {
+      engine.setItem('wr-theme-name', JSON.stringify({ v: '"><script>' }));
+      const theme = setup();
+      expect(theme.name()).toBeNull();
+
+      theme.setName('not a name');
+      TestBed.tick();
+
+      expect(theme.name()).toBeNull();
+      expect(named()).toBeNull();
+    });
+
+    it('leaves the scheme alone: the name and the mode are two switches', () => {
+      const theme = setup({ defaultMode: 'dark' });
+      theme.setName('ramsive');
+      TestBed.tick();
+
+      expect([scheme(), named(), theme.mode()]).toEqual(['dark', 'ramsive', 'dark']);
+    });
+
+    it('writes nothing to storage when name persistence is switched off', () => {
+      const theme = setup({ storageKey: null, nameStorageKey: null });
+      theme.setName('ramsive');
+      TestBed.tick();
+
+      expect(engine.length).toBe(0);
+      expect(named()).toBe('ramsive');
+    });
+
+    it('writes no name on the server', () => {
+      const theme = setup({ defaultName: 'ramsive' }, 'server');
+      theme.setName('ramsive');
+      TestBed.tick();
+
+      expect(document.documentElement.hasAttribute('data-wr-theme')).toBe(false);
+    });
   });
 });
