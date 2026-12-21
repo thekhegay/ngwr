@@ -365,8 +365,9 @@ describe('ramsive theme', { timeout: COMPILE_TIMEOUT }, () => {
         // rest state and still loses to the focus and invalid rules.
         const restored = more.find(r => r.selector === rule.selector);
         expect(restored, `${hook} under more contrast`).toBeDefined();
-        expect(declarations(restored?.body ?? '').get(hook), hook).toBe('var(--wr-border-base)');
-        expect(themed.indexOf(restored as Rule), hook).toBeGreaterThan(themed.indexOf(rule));
+        if (restored === undefined) continue;
+        expect(declarations(restored.body).get(hook), hook).toBe('var(--wr-border-base)');
+        expect(themed.indexOf(restored), hook).toBeGreaterThan(themed.indexOf(rule));
       }
     }
   });
