@@ -599,6 +599,25 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-tabs-indicator: var(--wr-color-on-surface);
 }
 
+// So is the current item of every navigation. The four hooks of the sidebar take
+// what its own `activeTone="neutral"` gives them.
+#{$scope} .wr-sidebar {
+  --wr-sidebar-row-active-bg: var(--wr-color-fill-strong);
+  --wr-sidebar-row-active-color: var(--wr-color-on-surface);
+  --wr-sidebar-row-active-icon: var(--wr-color-on-surface);
+  --wr-sidebar-row-active-indicator: var(--wr-color-on-surface);
+}
+
+#{$scope} :is(.wr-bottom-nav, .wr-bottom-nav__sheet) {
+  --wr-bottom-nav-current-color: var(--wr-color-on-surface);
+  --wr-bottom-nav-current-bg: var(--wr-color-fill-strong);
+}
+
+#{$scope} .wr-anchor {
+  --wr-anchor-link-active-color: var(--wr-color-on-surface);
+  --wr-anchor-link-active-indicator: var(--wr-color-on-surface);
+}
+
 // Concentric corners: an inner radius is the outer one less the padding
 // between them.
 #{$scope} .wr-card {

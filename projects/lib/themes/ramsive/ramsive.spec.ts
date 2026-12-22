@@ -528,6 +528,22 @@ describe('ramsive theme', { timeout: COMPILE_TIMEOUT }, () => {
     expect(hooks.get('--wr-btn-shadow')).toBe('var(--wr-ramsive-shadow-pressed)');
   });
 
+  it('marks the current item of a navigation in the text colour', () => {
+    const text = 'var(--wr-color-on-surface)';
+    const fill = 'var(--wr-color-fill-strong)';
+    const sidebar = themeOf('.wr-sidebar');
+    expect(sidebar.get('--wr-sidebar-row-active-bg')).toBe(fill);
+    for (const part of ['color', 'icon', 'indicator']) {
+      expect(sidebar.get(`--wr-sidebar-row-active-${part}`), part).toBe(text);
+    }
+    // The sheet of the bottom nav renders in the overlay, outside its host.
+    const nav = themeOf(':is(.wr-bottom-nav, .wr-bottom-nav__sheet)');
+    expect(nav.get('--wr-bottom-nav-current-bg')).toBe(fill);
+    expect(nav.get('--wr-bottom-nav-current-color')).toBe(text);
+    expect(themeOf('.wr-anchor').get('--wr-anchor-link-active-color')).toBe(text);
+    expect(themeOf('.wr-anchor').get('--wr-anchor-link-active-indicator')).toBe(text);
+  });
+
   it('nests corners: an inner radius is the outer one less the padding', () => {
     const px = (value: string | undefined): number => Number(/^(\d+)px$/.exec(value ?? '')?.[1]);
     expect(px(themeOf('.wr-card').get('--wr-card-radius'))).toBe(24);
@@ -603,6 +619,9 @@ describe('ramsive theme', { timeout: COMPILE_TIMEOUT }, () => {
       'list',
       'knob',
       'transfer',
+      'sidebar',
+      'bottom-nav',
+      'anchor',
     ];
     for (const entry of entries) {
       for (const rule of sheet(entry)) for (const property of declarations(rule.body).keys()) known.add(property);
