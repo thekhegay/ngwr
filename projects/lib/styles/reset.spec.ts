@@ -52,8 +52,13 @@ describe("the reset `@use 'ngwr/reset'`", { timeout: COMPILE_TIMEOUT }, () => {
   });
 
   it('gives no rule the weight of a class, so a component wins in any load order', () => {
-    for (const selector of selectors(compile(RESET))) {
-      expect(selector.replace(/:where\([^)]*\)/g, ''), selector).not.toMatch(/[.#[]/);
+    // Every rule, one inside an at-rule too: `selectors()` lists the top level alone.
+    const all = [...compile(RESET).matchAll(/([^{};]+)\{/g)].map(m => m[1]).filter(name => !name.startsWith('@'));
+
+    expect(all.length).toBeGreaterThan(0);
+    for (const selector of all) {
+      // A class, an id, an attribute or a pseudo-class, and no pseudo-element.
+      expect(selector.replace(/:where\([^)]*\)/g, ''), selector).not.toMatch(/[.#[]|(?<!:):(?!:)/);
     }
   });
 
