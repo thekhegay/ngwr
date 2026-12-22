@@ -24,6 +24,7 @@
   --wr-radio-bg: var(--wr-color-surface);
   --wr-radio-border: var(--wr-border-base);
   --wr-radio-shadow: none;
+  --wr-radio-border-width: 1px;
   --wr-radio-dot: transparent;
   --wr-radio-color: var(--wr-color-on-surface);
   --wr-radio-icon-color: var(--wr-color-primary-contrast);
@@ -72,7 +73,7 @@
     width: var(--wr-radio-size);
     height: var(--wr-radio-size);
     background: var(--wr-radio-bg);
-    border: 1px solid var(--wr-radio-border);
+    border: var(--wr-radio-border-width) solid var(--wr-radio-border);
     border-radius: 50%;
     box-shadow: var(--wr-radio-shadow);
     transition:

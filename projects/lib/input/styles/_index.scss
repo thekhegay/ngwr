@@ -28,6 +28,8 @@
   --wr-input-padding-x: var(--wr-control-padding-x-md);
   --wr-input-font-family: var(--wr-font-family-base);
   --wr-input-font-size: var(--wr-control-font-size-md);
+  // No weight of its own: the hook is for a theme.
+  --wr-input-font-weight: inherit;
   --wr-input-line-height: var(--wr-control-line-height-md);
   // The line follows the field's text floor, so 16px text on a phone never sits on a shorter line.
   --_line: max(var(--wr-input-line-height), calc(var(--wr-density-field-font-min, 0px) * 1.25));
@@ -53,6 +55,7 @@
   // No field text under 16px in `touch` density: iPhone Safari zooms the page on
   // focus below that, and stays zoomed. The line-height holds, so does the height.
   font-size: max(var(--wr-input-font-size), var(--wr-density-field-font-min, 0px));
+  font-weight: var(--wr-input-font-weight, inherit);
   line-height: var(--_line);
   transition:
     border-color var(--wr-transition-base),
@@ -163,6 +166,8 @@
   --wr-input-group-clear-hover-bg: color-mix(in srgb, var(--wr-color-on-surface) 6%, transparent);
   --wr-input-group-clear-hover-color: var(--wr-color-on-surface);
   --wr-input-group-toggle-hover-color: var(--wr-color-primary);
+  --wr-input-group-toggle-hover-bg: transparent;
+  --wr-input-group-toggle-padding-x: var(--wr-input-group-padding-x);
 
   display: inline-flex;
   align-items: stretch;
@@ -359,7 +364,7 @@
     appearance: none;
     background: transparent;
     border: 0;
-    padding: 0 var(--wr-input-group-padding-x);
+    padding: 0 var(--wr-input-group-toggle-padding-x);
     color: var(--wr-input-group-affix);
     cursor: pointer;
     transition: color var(--wr-transition-base);
@@ -390,6 +395,7 @@
     font-size: inherit;
 
     &:hover:not(:disabled) {
+      background: var(--wr-input-group-toggle-hover-bg);
       color: var(--wr-input-group-toggle-hover-color);
     }
 

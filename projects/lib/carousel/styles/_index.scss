@@ -83,6 +83,7 @@
 
 .wr-carousel {
   &__nav {
+    --wr-carousel-nav-radius: 50%;
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
@@ -92,7 +93,7 @@
     align-items: center;
     justify-content: center;
     border: 0;
-    border-radius: 50%;
+    border-radius: var(--wr-carousel-nav-radius);
     background: var(--wr-carousel-nav-bg);
     color: var(--wr-carousel-nav-color);
     cursor: pointer;
@@ -135,6 +136,7 @@
   // The pause button: the arrows' chrome, smaller, in the corner the dots and
   // the arrows leave free.
   &__toggle {
+    --wr-carousel-toggle-radius: 50%;
     position: absolute;
     z-index: 1;
     inset-block-end: 0.5rem;
@@ -146,7 +148,7 @@
     justify-content: center;
     padding: 0;
     border: 0;
-    border-radius: 50%;
+    border-radius: var(--wr-carousel-toggle-radius);
     background: var(--wr-carousel-toggle-bg);
     color: var(--wr-carousel-toggle-color);
     cursor: pointer;
@@ -183,11 +185,12 @@
   }
 
   &__dot {
+    --wr-carousel-dot-radius: 50%;
     position: relative;
     width: 0.5rem;
     height: 0.5rem;
     border: 0;
-    border-radius: 50%;
+    border-radius: var(--wr-carousel-dot-radius);
     background: var(--wr-carousel-dot-bg);
     // The dot's fill IS the surface, so this ring is the whole of its visible
     // boundary — and WCAG 1.4.11 asks 3:1 of the thing that identifies a

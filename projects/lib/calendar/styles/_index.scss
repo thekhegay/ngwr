@@ -5,6 +5,7 @@
   --wr-calendar-width: 17rem;
   --wr-calendar-bg: var(--wr-color-surface);
   --wr-calendar-border: var(--wr-border-base);
+  --wr-calendar-border-width: 1px;
   --wr-calendar-color: var(--wr-color-on-surface);
   --wr-calendar-muted: var(--wr-color-on-surface-muted);
   --wr-calendar-radius: var(--wr-border-radius-base);
@@ -12,6 +13,9 @@
   --wr-calendar-cell-size: 2rem;
   --wr-calendar-accent: var(--wr-color-primary);
   --wr-calendar-accent-contrast: var(--wr-color-primary-contrast);
+  // How today, and the current month or year, are marked.
+  --wr-calendar-today-shadow: inset 0 0 0 1px var(--wr-calendar-accent);
+  --wr-calendar-today-color: var(--wr-calendar-accent-ink);
   // The accent used AS TEXT — a different direction from `-contrast`, which is the
   // label ON an accent fill. Its own companion rather than a hard-coded
   // `--wr-color-primary-ink`, so a consumer overriding `--wr-calendar-accent` can
@@ -47,7 +51,7 @@
   width: var(--wr-calendar-width);
   padding: var(--wr-calendar-padding);
   background: var(--wr-calendar-bg);
-  border: 1px solid var(--wr-calendar-border);
+  border: var(--wr-calendar-border-width) solid var(--wr-calendar-border);
   @include theme.smooth-br(var(--wr-calendar-radius));
   color: var(--wr-calendar-color);
   font-family: var(--wr-calendar-font-family);
@@ -244,10 +248,10 @@
     }
 
     &--today:not(.wr-calendar__day--selected) {
-      box-shadow: inset 0 0 0 1px var(--wr-calendar-accent);
+      box-shadow: var(--wr-calendar-today-shadow);
       // Text (a 14px/600 day number), so the ink companion. The ring above
       // keeps the bare accent: a 1px border is a graphic, held to 3:1.
-      color: var(--wr-calendar-accent-ink);
+      color: var(--wr-calendar-today-color);
       font-weight: var(--wr-calendar-day-font-weight);
 
       // The ring is a shadow, which forced colors drops. The focus ring wins while focused.
@@ -349,10 +353,10 @@
     }
 
     &--current:not(.wr-calendar__chip--selected) {
-      box-shadow: inset 0 0 0 1px var(--wr-calendar-accent);
+      box-shadow: var(--wr-calendar-today-shadow);
       // Same pairing as `__day--today`: the month / year label is text, the 1px
       // ring is a graphic and keeps the bare accent.
-      color: var(--wr-calendar-accent-ink);
+      color: var(--wr-calendar-today-color);
       font-weight: var(--wr-calendar-chip-font-weight);
     }
 

@@ -183,6 +183,7 @@ $toast-colors: (
   --wr-toast-bg: var(--wr-color-surface);
   --wr-toast-border: var(--wr-border-base);
   --wr-toast-accent: var(--wr-color-primary);
+  --wr-toast-stripe: var(--wr-toast-accent);
   --wr-toast-title: var(--wr-color-on-surface);
   --wr-toast-message: var(--wr-color-on-surface-muted);
   --wr-toast-gap: var(--wr-space-md);
@@ -223,7 +224,7 @@ $toast-colors: (
   border: 1px solid var(--wr-toast-border);
   // Capture horizontal swipe-to-dismiss; let vertical scroll pass through.
   touch-action: pan-y;
-  border-inline-start: 3px solid var(--wr-toast-accent);
+  border-inline-start: 3px solid var(--wr-toast-stripe);
   @include theme.smooth-br(var(--wr-toast-radius));
   box-shadow: var(--wr-toast-shadow);
   font-family: var(--wr-toast-font-family);

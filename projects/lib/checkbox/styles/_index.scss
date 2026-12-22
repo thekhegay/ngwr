@@ -25,6 +25,7 @@
   --wr-checkbox-bg: var(--wr-color-surface);
   --wr-checkbox-border: var(--wr-border-base);
   --wr-checkbox-shadow: none;
+  --wr-checkbox-border-width: 1px;
   --wr-checkbox-mark: transparent;
   --wr-checkbox-color: var(--wr-color-on-surface);
 
@@ -72,7 +73,7 @@
     width: var(--wr-checkbox-size);
     height: var(--wr-checkbox-size);
     background: var(--wr-checkbox-bg);
-    border: 1px solid var(--wr-checkbox-border);
+    border: var(--wr-checkbox-border-width) solid var(--wr-checkbox-border);
     border-radius: var(--wr-checkbox-radius);
     box-shadow: var(--wr-checkbox-shadow);
     color: var(--wr-checkbox-mark);

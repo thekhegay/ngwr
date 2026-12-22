@@ -58,13 +58,14 @@
   }
 
   &__trigger {
+    --wr-speed-dial-radius: 50%;
     width: var(--wr-speed-dial-size);
     height: var(--wr-speed-dial-size);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     border: 0;
-    border-radius: 50%;
+    border-radius: var(--wr-speed-dial-radius);
     background: var(--wr-speed-dial-bg);
     color: var(--wr-speed-dial-color);
     cursor: pointer;
@@ -203,6 +204,7 @@
   }
 
   &__action {
+    --wr-speed-dial-action-radius: 50%;
     width: var(--wr-speed-dial-action-size);
     height: var(--wr-speed-dial-action-size);
     display: inline-flex;
@@ -215,7 +217,7 @@
     // on the dark canvas, which is the one contrast figure the project has
     // decided to live with. The shadow is what has to carry it.
     border: 1px solid var(--wr-speed-dial-action-border);
-    border-radius: 50%;
+    border-radius: var(--wr-speed-dial-action-radius);
     background: var(--wr-speed-dial-action-bg);
     color: var(--wr-speed-dial-action-color);
     font-family: inherit;

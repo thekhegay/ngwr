@@ -17,6 +17,11 @@
   --wr-switch-color: var(--wr-color-on-surface);
   --wr-switch-thumb-shadow: var(--wr-shadow-xs);
   --wr-switch-track-shadow: none;
+  // An edge for a theme that frames the track. The thumb offsets take the width
+  // off, so the thumb keeps its place inside the frame.
+  --wr-switch-track-border: transparent;
+  --wr-switch-track-border-width: 0px;
+  --wr-switch-thumb-radius: 50%;
   --wr-switch-spinner: var(--wr-color-primary);
   --wr-switch-spinner-size: calc(var(--wr-switch-thumb-size) - 0.25rem);
 
@@ -61,7 +66,9 @@
     position: relative;
     width: var(--wr-switch-track-width);
     height: var(--wr-switch-track-height);
+    box-sizing: border-box;
     background: var(--wr-switch-bg);
+    border: var(--wr-switch-track-border-width) solid var(--wr-switch-track-border);
     border-radius: var(--wr-switch-track-radius);
     box-shadow: var(--wr-switch-track-shadow);
     transition: background var(--wr-transition-base);
@@ -79,12 +86,14 @@
   &__thumb {
     position: absolute;
     top: 50%;
-    inset-inline-start: calc((var(--wr-switch-track-height) - var(--wr-switch-thumb-size)) / 2);
+    inset-inline-start: calc(
+      (var(--wr-switch-track-height) - var(--wr-switch-thumb-size)) / 2 - var(--wr-switch-track-border-width)
+    );
     transform: translateY(-50%);
     width: var(--wr-switch-thumb-size);
     height: var(--wr-switch-thumb-size);
     background: var(--wr-switch-thumb);
-    border-radius: 50%;
+    border-radius: var(--wr-switch-thumb-radius);
     box-shadow: var(--wr-switch-thumb-shadow);
 
     @media (forced-colors: active) {
@@ -141,7 +150,7 @@
     .wr-switch__thumb {
       inset-inline-start: calc(
         var(--wr-switch-track-width) - var(--wr-switch-thumb-size) -
-          ((var(--wr-switch-track-height) - var(--wr-switch-thumb-size)) / 2)
+          ((var(--wr-switch-track-height) - var(--wr-switch-thumb-size)) / 2) - var(--wr-switch-track-border-width)
       );
     }
   }

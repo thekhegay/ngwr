@@ -20,6 +20,7 @@
   --wr-color-picker-width: 17rem;
   --wr-color-picker-sv-height: 10rem;
   --wr-color-picker-slider-height: 0.75rem;
+  --wr-color-picker-slider-radius: var(--wr-color-picker-slider-height);
   --wr-color-picker-thumb-size: 0.875rem;
   --wr-color-picker-radius: var(--wr-border-radius-base);
   --wr-color-picker-shadow: var(--wr-shadow-overlay);
@@ -92,7 +93,7 @@
     position: relative;
     width: 100%;
     height: var(--wr-color-picker-slider-height);
-    border-radius: var(--wr-color-picker-slider-height);
+    border-radius: var(--wr-color-picker-slider-radius);
     cursor: ew-resize;
     touch-action: none;
     box-shadow: inset 0 0 0 1px var(--wr-color-picker-inset-edge);
@@ -171,6 +172,7 @@
 
   // Thumb
   &__thumb {
+    --wr-color-picker-thumb-radius: 50%;
     position: absolute;
     width: var(--wr-color-picker-thumb-size);
     height: var(--wr-color-picker-thumb-size);
@@ -182,7 +184,7 @@
     // SLIDER thumbs take the logical inset below instead.
     // rtl-ok: canvas geometry in physical pixels, centred by the physical translate
     left: 0;
-    border-radius: 50%;
+    border-radius: var(--wr-color-picker-thumb-radius);
     border: 2px solid var(--wr-color-picker-thumb-border);
     box-shadow: var(--wr-color-picker-thumb-shadow);
     pointer-events: none;
@@ -262,6 +264,7 @@
     --wr-color-picker-field-gap: var(--wr-space-xs);
     --wr-color-picker-field-border: var(--wr-border-base);
     --wr-color-picker-field-shadow: none;
+    --wr-color-picker-field-focus-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-focus-field-halo);
     --wr-color-picker-field-radius: var(--wr-border-radius-sm);
     --wr-color-picker-field-padding-y: var(--wr-space-xs);
     --wr-color-picker-field-padding-x: var(--wr-space-sm);
@@ -305,7 +308,7 @@
 
       &:focus {
         border-color: var(--wr-color-picker-field-border-focus);
-        box-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-focus-field-halo);
+        box-shadow: var(--wr-color-picker-field-focus-shadow);
       }
 
       &:disabled {

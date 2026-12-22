@@ -18,8 +18,8 @@
 
 .wr-btn {
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  align-items: var(--wr-btn-align);
+  justify-content: var(--wr-btn-justify);
   gap: var(--wr-btn-gap);
   vertical-align: middle;
   position: relative;
@@ -45,6 +45,14 @@
   // rest and how far a press moves it. `none` for both keeps the flat button.
   --wr-btn-shadow: none;
   --wr-btn-active-translate: none;
+  // The line and where the label stands, for a theme that draws a button as a
+  // ruled cell. A wider line takes its extra from the padding, so the box keeps
+  // its size.
+  --wr-btn-border-width: 1px;
+  --wr-btn-align: center;
+  --wr-btn-justify: center;
+  --wr-btn-min-height: auto;
+  --_border-extra: calc(var(--wr-btn-border-width) - 1px);
   --wr-btn-corner-shape: squircle;
   --wr-btn-padding-y: var(--wr-control-padding-y-md);
   // A button's horizontal padding is one step of the space scale wider than a
@@ -64,13 +72,15 @@
 
   color: var(--wr-btn-color);
   background: var(--wr-btn-bg);
-  border: 1px solid var(--wr-btn-border);
+  border: var(--wr-btn-border-width) solid var(--wr-btn-border);
   @include theme.smooth-br(var(--wr-btn-radius));
   @supports (corner-shape: squircle) {
     corner-shape: var(--wr-btn-corner-shape);
   }
   box-shadow: var(--wr-btn-shadow);
-  padding: calc(var(--wr-btn-padding-y) * var(--wr-density-y, 1)) calc(var(--wr-btn-padding-x) * var(--wr-density-x, 1));
+  min-height: var(--wr-btn-min-height);
+  padding: max(0px, calc(var(--wr-btn-padding-y) * var(--wr-density-y, 1) - var(--_border-extra)))
+    max(0px, calc(var(--wr-btn-padding-x) * var(--wr-density-x, 1) - var(--_border-extra)));
   font-family: var(--wr-btn-font-family);
   font-size: var(--wr-btn-font-size);
   font-weight: var(--wr-btn-font-weight);
@@ -156,7 +166,7 @@
   // `block` is excluded — it is width:100% by contract, and squaring it would
   // turn a full-width button into a giant tile.
   &:has(> &__label:empty):not(&--block, &:where([block]:not([block='false']))) {
-    padding-inline: calc(var(--wr-btn-padding-y) * var(--wr-density-y, 1));
+    padding-inline: max(0px, calc(var(--wr-btn-padding-y) * var(--wr-density-y, 1) - var(--_border-extra)));
 
     .wr-btn__icon {
       width: var(--wr-btn-line-height);
@@ -405,7 +415,7 @@
 
   > .wr-btn {
     border-radius: 0;
-    margin-inline-start: -1px;
+    margin-inline-start: calc(-1 * var(--wr-btn-border-width));
 
     &:first-child {
       margin-inline-start: 0;
