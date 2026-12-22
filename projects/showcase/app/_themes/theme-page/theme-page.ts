@@ -71,8 +71,8 @@ const STATUS_COLOR: Readonly<Record<string, WrColor>> = {
 
 /**
  * The page of one theme: its poster, a scene of its own, then the catalog. The
- * two layouts are the two ways the themes set a page, a poster's ruled columns
- * and panels on a canvas.
+ * layouts are the ways the themes set a page: a poster's ruled columns, a
+ * banner over each section, and panels on a canvas.
  */
 @Component({
   selector: 'ngwr-theme-page',
@@ -142,7 +142,7 @@ export class ThemePage {
 
   readonly name = input.required<WrThemeName>();
   readonly label = input.required<string>();
-  readonly layout = input<'poster' | 'panels'>('poster');
+  readonly layout = input<'poster' | 'banner' | 'panels'>('poster');
   readonly notes = input.required<ThemeNotes>();
   /** The theme's page in the guides. */
   readonly guide = input.required<string>();
@@ -250,7 +250,7 @@ export class ThemePage {
   ];
   /** A theme with one strong colour hands out its greys in the sheet. */
   protected readonly cities = [
-    { label: 'Almaty', value: 46 },
+    { label: 'Almaty', value: 46, color: `var(--ngwr-theme-slice-1, ${wrChartColor(0)})` },
     { label: 'Astana', value: 27, color: `var(--ngwr-theme-slice-2, ${wrChartColor(1)})` },
     { label: 'Shymkent', value: 15, color: `var(--ngwr-theme-slice-3, ${wrChartColor(2)})` },
     { label: 'Karaganda', value: 12, color: `var(--ngwr-theme-slice-4, ${wrChartColor(3)})` },

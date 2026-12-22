@@ -17,4 +17,9 @@ export const SITE_THEMES: readonly SiteTheme[] = [
     label: 'Brockinger',
     line: 'A tribute to Josef Müller-Brockmann and Max Miedinger',
   },
+  {
+    value: 'rodkovsky',
+    label: 'Rodkovsky',
+    line: 'A tribute to Alexander Rodchenko and Vladimir Mayakovsky',
+  },
 ];
