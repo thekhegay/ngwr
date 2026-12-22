@@ -90,6 +90,7 @@ $scope: ":root[data-wr-theme='acme']";
   protected readonly related: readonly DocSeeAlsoLink[] = [
     { kind: 'Guide', title: 'Ramsive', url: ['/guides/themes', 'ramsive'] },
     { kind: 'Guide', title: 'Brockinger', url: ['/guides/themes', 'brockinger'] },
+    { kind: 'Guide', title: 'Rodkovsky', url: ['/guides/themes', 'rodkovsky'] },
     { kind: 'Guide', title: 'Theming', url: ['/guides', 'theming'] },
     { kind: 'Service', title: 'WrTheme', url: ['/reference/services', 'theme'] },
   ];
