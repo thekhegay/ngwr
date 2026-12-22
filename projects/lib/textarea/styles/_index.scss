@@ -16,6 +16,8 @@
   --wr-textarea-bg: var(--wr-color-surface);
   --wr-textarea-border: var(--wr-border-base);
   --wr-textarea-border-hover: var(--wr-border-strong);
+  --wr-textarea-border-width: 1px;
+  --wr-textarea-border-style: solid;
   --wr-textarea-radius: var(--wr-control-radius-md);
   --wr-textarea-ring: transparent;
   --wr-textarea-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-textarea-ring);
@@ -39,7 +41,7 @@
 
   background: var(--wr-textarea-bg);
   color: var(--wr-textarea-color);
-  border: 1px solid var(--wr-textarea-border);
+  border: var(--wr-textarea-border-width) var(--wr-textarea-border-style) var(--wr-textarea-border);
   @include theme.smooth-br(var(--wr-textarea-radius));
   box-shadow: var(--wr-textarea-shadow);
   transition:

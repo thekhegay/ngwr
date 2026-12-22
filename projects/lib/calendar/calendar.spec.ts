@@ -250,6 +250,38 @@ describe('WrCalendar after a date written from outside', () => {
     probe.destroy();
   });
 
+  it('marks the two ends of a range, and neither while it has one end or one day', async () => {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({ providers: [provideWr(withDates())] });
+    const probe = TestBed.createComponent(AutoFocusHost);
+    probe.componentInstance.autoFocus.set(false);
+    probe.detectChanges();
+    await probe.whenStable();
+    const labels = (modifier: string): string[] =>
+      [...(probe.nativeElement as HTMLElement).querySelectorAll<HTMLElement>(`.wr-calendar__day--${modifier}`)].map(
+        day => day.getAttribute('aria-label') ?? ''
+      );
+
+    probe.componentInstance.range.set([new Date(2026, 3, 14), new Date(2026, 3, 24)]);
+    await probe.whenStable();
+    expect(labels('range-start')).toHaveLength(1);
+    expect(labels('range-start')[0]).toContain('April 14, 2026');
+    expect(labels('range-end')).toHaveLength(1);
+    expect(labels('range-end')[0]).toContain('April 24, 2026');
+
+    probe.componentInstance.range.set([new Date(2026, 3, 14), null]);
+    await probe.whenStable();
+    expect(labels('range-start')).toEqual([]);
+    expect(labels('range-end')).toEqual([]);
+
+    probe.componentInstance.range.set([new Date(2026, 3, 14), new Date(2026, 3, 14)]);
+    await probe.whenStable();
+    expect(labels('range-start')).toEqual([]);
+    expect(labels('range-end')).toEqual([]);
+
+    probe.destroy();
+  });
+
   it('leaves the stop on a range end clicked among the days of the next month', async () => {
     TestBed.resetTestingModule();
     TestBed.configureTestingModule({ providers: [provideWr(withDates())] });

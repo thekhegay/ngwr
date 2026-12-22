@@ -25,9 +25,9 @@
   #{$end}: $br;
 
   @supports (corner-shape: squircle) {
-    corner-shape: squircle;
-    #{$start}: calc(#{$br} * 1.85);
-    #{$end}: calc(#{$br} * 1.85);
+    corner-shape: var(--wr-corner-shape);
+    #{$start}: calc(#{$br} * var(--wr-corner-scale));
+    #{$end}: calc(#{$br} * var(--wr-corner-scale));
   }
 }
 
@@ -37,8 +37,8 @@
   #{$corner}: $br;
 
   @supports (corner-shape: squircle) {
-    corner-shape: squircle;
-    #{$corner}: calc(#{$br} * 1.85);
+    corner-shape: var(--wr-corner-shape);
+    #{$corner}: calc(#{$br} * var(--wr-corner-scale));
   }
 }
 

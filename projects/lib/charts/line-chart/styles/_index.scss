@@ -26,6 +26,10 @@
   --wr-line-chart-line-join: round;
   --wr-line-chart-line-cap: round;
   --wr-line-chart-dot-size: var(--wr-chart-marker);
+  // A mark on the last point of a line: its diameter, none at 0, and the ring of the
+  // surface that parts it from the line.
+  --wr-line-chart-end-size: 0px;
+  --wr-line-chart-end-ring-width: 0px;
   // The marker on each reading under the crosshair: its diameter, and the ring of the
   // surface round it, which parts it from the line it sits on. The ring's colour keeps
   // the name it had as the centre of the old marker.
@@ -230,6 +234,19 @@
     stroke-width: var(--wr-line-chart-dot-size);
   }
 
+  &__end {
+    // The series' own colour, which the component writes on this element.
+    --wr-line-chart-end-color: var(--wr-line-chart-series-color);
+
+    stroke: var(--wr-line-chart-end-color);
+    stroke-width: var(--wr-line-chart-end-size);
+  }
+
+  &__end-ring {
+    stroke: var(--wr-line-chart-hover-center);
+    stroke-width: calc(var(--wr-line-chart-end-size) + 2 * var(--wr-line-chart-end-ring-width));
+  }
+
   &__crosshair {
     stroke: var(--wr-line-chart-crosshair-color);
     stroke-width: 1px;
@@ -408,6 +425,7 @@
     stroke: CanvasText;
   }
 
+  .wr-line-chart__end-ring,
   .wr-line-chart__hover-dot-ring {
     stroke: Canvas;
   }

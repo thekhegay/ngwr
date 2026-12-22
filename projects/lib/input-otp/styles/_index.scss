@@ -16,6 +16,7 @@
   --wr-input-otp-cell-font-family: var(--wr-font-family-mono, monospace);
   --wr-input-otp-cell-font-weight: var(--wr-font-weight-medium);
   --wr-input-otp-cell-line-height: var(--wr-leading-none);
+  --wr-input-otp-caret-color: auto;
   --wr-input-otp-placeholder: var(--wr-color-placeholder);
   --wr-input-otp-disabled-bg: var(--wr-color-fill-strong);
   --wr-input-otp-disabled-color: var(--wr-color-on-surface-muted);
@@ -42,6 +43,7 @@
     font-weight: var(--wr-input-otp-cell-font-weight);
     line-height: var(--wr-input-otp-cell-line-height);
     color: var(--wr-input-otp-color);
+    caret-color: var(--wr-input-otp-caret-color);
     background: var(--wr-input-otp-bg);
     border: 1px solid var(--wr-input-otp-border);
     @include theme.smooth-br(var(--wr-input-otp-radius));

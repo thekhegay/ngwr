@@ -132,6 +132,10 @@
   --wr-form-field-control-min-width: auto;
   --wr-form-field-control-line-height: inherit;
   --wr-form-field-error-font-weight: inherit;
+  // A lamp before the text of an error, drawn once the first is `''`.
+  --wr-form-field-error-lamp: none;
+  --wr-form-field-error-lamp-size: 0px;
+  --wr-form-field-error-lamp-gap: 0px;
   // The label as a sign: its plate, its face, and a plate beside the control.
   --wr-form-field-label-bg: transparent;
   --wr-form-field-label-padding: 0;
@@ -208,6 +212,17 @@
     display: flex;
     flex-direction: column;
     gap: var(--wr-form-field-errors-gap);
+  }
+
+  &__errors > .wr-form-error::before {
+    content: var(--wr-form-field-error-lamp);
+    display: inline-block;
+    inline-size: var(--wr-form-field-error-lamp-size);
+    block-size: var(--wr-form-field-error-lamp-size);
+    margin-inline-end: var(--wr-form-field-error-lamp-gap);
+    border-radius: 50%;
+    background: currentcolor;
+    vertical-align: middle;
   }
 
   &__error--hidden {

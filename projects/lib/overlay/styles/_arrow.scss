@@ -24,8 +24,9 @@
 $size: 6px;
 $half: 3px;
 
-/// Distance from the panel corner for the `-start` / `-end` variants.
-$inset: 0.625rem;
+/// Distance from the panel corner for the `-start` / `-end` variants. A theme of
+/// rounder panels moves the arrow past the curve through the property.
+$inset: var(--wr-overlay-arrow-inset);
 
 /// Every placement an anchored panel can take, mapped to
 /// (which panel edge the arrow hangs off, where along that edge it sits).
@@ -188,7 +189,14 @@ $placements: (
 /// @param {List} $placements-used - which placements to emit, defaulting to all
 ///   twelve. A component whose position input offers fewer should pass those
 ///   rather than shipping rules that can never match.
-@mixin anchored-arrow($pane, $panel, $background, $border: null, $inert: false, $placements-used: map.keys($placements)) {
+@mixin anchored-arrow(
+  $pane,
+  $panel,
+  $background,
+  $border: null,
+  $inert: false,
+  $placements-used: map.keys($placements)
+) {
   #{$pane} {
     #{$panel} {
       // Containing block for the arrow.

@@ -49,6 +49,7 @@
   // ruled cell. A wider line takes its extra from the padding, so the box keeps
   // its size.
   --wr-btn-border-width: 1px;
+  --wr-btn-border-style: solid;
   --wr-btn-align: center;
   --wr-btn-justify: center;
   --wr-btn-min-height: auto;
@@ -80,7 +81,7 @@
 
   color: var(--wr-btn-color);
   background: var(--wr-btn-bg);
-  border: var(--wr-btn-border-width) solid var(--wr-btn-border);
+  border: var(--wr-btn-border-width) var(--wr-btn-border-style) var(--wr-btn-border);
   @include theme.smooth-br(var(--wr-btn-radius));
   @supports (corner-shape: squircle) {
     corner-shape: var(--wr-btn-corner-shape);

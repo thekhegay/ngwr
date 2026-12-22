@@ -7,12 +7,21 @@
   // The disc inside the arc, for a theme that draws the dial as a solid knob.
   --wr-knob-cap-bg: transparent;
   --wr-knob-cap-shadow: none;
+  // A line round the handle on the arc.
+  --wr-knob-handle-border: none;
+  --wr-knob-handle-border-width: 0;
 
   display: inline-block;
   font-family: var(--wr-knob-font-family);
   color: var(--wr-knob-color);
 
   &__surface {
+    // The handle's radius, in the dial's own units, of which the dial is 100
+    // across, and its fill: half the arc's width and the arc's colour, both of
+    // which the component writes on this element.
+    --wr-knob-handle-radius: calc(var(--wr-knob-stroke, 8) * 0.5px);
+    --wr-knob-handle-color: var(--wr-knob-value-color);
+
     position: relative;
     display: inline-block;
     cursor: grab;
@@ -47,7 +56,17 @@
       display: block;
       width: 100%;
       height: 100%;
+      // A handle wider than the arc stands past the edge of the dial.
+      overflow: visible;
     }
+  }
+
+  // Zero specificity: an app's own rule for the handle wins.
+  :where(&__handle) {
+    r: var(--wr-knob-handle-radius);
+    fill: var(--wr-knob-handle-color);
+    stroke: var(--wr-knob-handle-border);
+    stroke-width: var(--wr-knob-handle-border-width);
   }
 
   &__text {

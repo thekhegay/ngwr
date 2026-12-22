@@ -26,7 +26,9 @@
 /// macOS style) instead of a circular arc. The squircle reads as
 /// "less rounded" at the same numeric radius, so we bump the radius by
 /// 1.85× under `@supports` to keep the perceived roundness consistent
-/// across browsers — that ratio is the rough empirical match.
+/// across browsers — that ratio is the rough empirical match. The shape and
+/// the ratio are the `--wr-corner-shape` and `--wr-corner-scale` tokens, so a
+/// theme of plain arcs sets `round` and `1`.
 ///
 /// Use this anywhere a soft rounded look matters (buttons, cards,
 /// inputs, dialogs, dropdowns, tiles). Skip it for full circles
@@ -68,8 +70,8 @@
   border-radius: $br;
 
   @supports (corner-shape: squircle) {
-    corner-shape: squircle;
-    border-radius: calc(#{$br} * 1.85);
+    corner-shape: var(--wr-corner-shape);
+    border-radius: calc(#{$br} * var(--wr-corner-scale));
   }
 }
 

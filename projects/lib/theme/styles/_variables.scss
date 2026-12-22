@@ -28,6 +28,10 @@
   --wr-border-radius-base: 0.625rem;
   --wr-border-radius-lg: 1rem;
   --wr-border-radius-pill: 50rem;
+  // The corner `smooth-br` draws where `corner-shape` is supported, and what it
+  // multiplies a radius by to keep a squircle as round to the eye as an arc.
+  --wr-corner-shape: squircle;
+  --wr-corner-scale: 1.85;
 
   // Control sizing
   //
@@ -180,6 +184,8 @@
   --wr-overlay-ease: var(--wr-ease-out);
   // The blur behind a modal backdrop and the table loading veil.
   --wr-overlay-backdrop-filter: blur(2px);
+  // Where the arrow of a panel sits from the corner, for the `-start` and `-end` placements.
+  --wr-overlay-arrow-inset: 0.625rem;
 
   // Typography
   //

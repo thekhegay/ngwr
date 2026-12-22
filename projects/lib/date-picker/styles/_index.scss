@@ -488,9 +488,9 @@
 
     // The squircle of `theme.smooth-br`, on the two corners the row closes.
     @supports (corner-shape: squircle) {
-      corner-shape: squircle;
-      border-radius: 0 0 calc(var(--wr-date-time-panel-time-radius) * 1.85)
-        calc(var(--wr-date-time-panel-time-radius) * 1.85);
+      corner-shape: var(--wr-corner-shape);
+      border-radius: 0 0 calc(var(--wr-date-time-panel-time-radius) * var(--wr-corner-scale))
+        calc(var(--wr-date-time-panel-time-radius) * var(--wr-corner-scale));
     }
   }
 }

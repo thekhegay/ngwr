@@ -21,6 +21,7 @@
   --wr-breadcrumbs-font-size: var(--wr-text-sm);
   --wr-breadcrumbs-link-gap: var(--wr-space-sm);
   --wr-breadcrumbs-link-radius: var(--wr-border-radius-sm);
+  --wr-breadcrumbs-link-decoration: none;
   --wr-breadcrumbs-current-gap: var(--wr-space-sm);
   --wr-breadcrumbs-current-font-weight: var(--wr-font-weight-semibold);
   // Read only under `truncate`.
@@ -67,7 +68,7 @@
     align-items: center;
     gap: var(--wr-breadcrumbs-link-gap);
     color: var(--wr-breadcrumbs-link-color);
-    text-decoration: none;
+    text-decoration: var(--wr-breadcrumbs-link-decoration);
     border-radius: var(--wr-breadcrumbs-link-radius);
     transition: color 0.15s ease;
 
