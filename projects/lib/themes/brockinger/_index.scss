@@ -1375,11 +1375,16 @@ $group-not: ':has(.wr-form-field), .wr-schema-form__array > *';
   --wr-toast-host-close-all-shadow: inset 0 0 0 1px #{$ink};
 }
 
-#{$scope} .wr-tooltip {
+#{$scope} .wr-tooltip:not(.wr-chart-tooltip) {
   --wr-tooltip-bg: #{$ink};
   --wr-tooltip-color: #{$paper};
   --wr-tooltip-border: #{$ink};
   --wr-tooltip-shadow: none;
+}
+
+// The readout of a chart stays paper: the swatch of an ink series is ink.
+#{$scope} .wr-chart-tooltip {
+  --wr-tooltip-border: #{$ink};
 }
 
 // A tag with no colour is the neutral fill. A coloured one is solid by
@@ -1473,10 +1478,6 @@ $tinted: ();
 
 #{$scope} .wr-tour-popup {
   --wr-tour-popup-border: #{$ink};
-}
-
-#{$scope} .wr-line-chart__tooltip {
-  --wr-line-chart-tooltip-border: #{$ink};
 }
 
 #{$scope} .wr-dropdown-menu {
