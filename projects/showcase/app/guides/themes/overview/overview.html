@@ -21,7 +21,7 @@
           @for (p of parts; track p.what) {
             <tr>
               <th scope="row">{{ p.what }}</th>
-              <td>{{ p.where }}</td>
+              <td [innerHTML]="p.where | wrDocRich"></td>
             </tr>
           }
         </tbody>

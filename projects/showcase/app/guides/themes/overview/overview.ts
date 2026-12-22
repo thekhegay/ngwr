@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import {
   DocCodeComponent,
   DocPageComponent,
+  DocRichPipe,
   DocSectionComponent,
   DocSeeAlsoComponent,
   type DocSeeAlsoLink,
@@ -17,7 +18,7 @@ interface Part {
 @Component({
   selector: 'ngwr-gs-themes-overview-page',
   templateUrl: './overview.html',
-  imports: [DocCodeComponent, DocPageComponent, DocSectionComponent, DocSeeAlsoComponent, RouterLink],
+  imports: [DocCodeComponent, DocPageComponent, DocRichPipe, DocSectionComponent, DocSeeAlsoComponent, RouterLink],
 })
 export default class ThemesOverviewGuidePageComponent {
   protected readonly snippets = {
