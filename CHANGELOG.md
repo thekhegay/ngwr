@@ -1,5 +1,43 @@
 # Changelog
 
+## [17.11.0](https://github.com/thekhegay/ngwr/compare/v17.10.1...v17.11.0) (2026-12-22)
+
+### Features
+
+* **theme:** depth hooks on buttons, fields and choice controls ([0caf1c5](https://github.com/thekhegay/ngwr/commit/0caf1c5ff2754b4f44f9abe078e8092835ad90f7))
+* **themes:** cover the rest of the catalog in ramsive ([9f2656d](https://github.com/thekhegay/ngwr/commit/9f2656df4817c09d09c609c6081ed1026a1808f6))
+* **theme:** select a named theme at runtime and before first paint ([5731695](https://github.com/thekhegay/ngwr/commit/57316959f0a560895900406f07ab5720ff54ffc4))
+* **themes:** ramsive theme as a stylesheet entry ([758c556](https://github.com/thekhegay/ngwr/commit/758c55689a190518a164a8ef7cce2e24d58abeec))
+
+### Bug Fixes
+
+* **lib:** anchor bar, bottom nav badge, event fills, comment actions, qr icon ([b390906](https://github.com/thekhegay/ngwr/commit/b3909067a5822c16f4d0f6dcb3c0b38f3bd0975e))
+* **lib:** edges, disabled fields and open panels in ramsive ([3503585](https://github.com/thekhegay/ngwr/commit/3503585ea8fe0d54350f352f42b783fe0ab74817))
+* **lib:** keep a placed button still when pressed, hang only text actions ([a71cb4d](https://github.com/thekhegay/ngwr/commit/a71cb4d3c43fd43ad9bf13aae8c7c019746f9882))
+* **lib:** keep the focus ring of a context menu item in ramsive ([eea4690](https://github.com/thekhegay/ngwr/commit/eea469019b68dba40c20b66160b0472fd251f1db))
+* **table:** selection kept under the pointer, filter search takes the field ring ([d45e450](https://github.com/thekhegay/ngwr/commit/d45e450bc707175f2b61a77d32738acefc503d71))
+* **themes:** current navigation item in the text colour in ramsive ([538cf93](https://github.com/thekhegay/ngwr/commit/538cf931c835f8bc4519460ce18a8530bea23ebe))
+* **themes:** joined buttons, chosen rows, avatars, knob, transfer in ramsive ([878ddf9](https://github.com/thekhegay/ngwr/commit/878ddf98ca9f60da0c46062374dcf5265909d1d0))
+* **themes:** keep locked fills, invalid focus edge and contrast borders ([5ebc04f](https://github.com/thekhegay/ngwr/commit/5ebc04f850947629865f2dff4d5215a2a09b4e40))
+* **themes:** loaded marker, square checkbox and clearer dark wells ([7820a80](https://github.com/thekhegay/ngwr/commit/7820a800ac0ea62f68f6508741de9a91cbf2964c))
+
+### Showcase
+
+* draw the site shell in the theme of the page ([ab86ae1](https://github.com/thekhegay/ngwr/commit/ab86ae1e8070bf97e4a92199452556679e1fced5))
+* paint the page with the canvas of a named theme ([ed9f027](https://github.com/thekhegay/ngwr/commit/ed9f02754541632debd12e4c01af63f16ad9d340))
+* theme picker in header settings ([084e793](https://github.com/thekhegay/ngwr/commit/084e793c8df8e6ddc9ac840ebd03f36dcea85441))
+* themes page and home themes section ([9d20119](https://github.com/thekhegay/ngwr/commit/9d20119d879bfd151182de43d3a703847860c6a4))
+* calculator sign before a number, own theme sample ([3ad6a79](https://github.com/thekhegay/ngwr/commit/3ad6a79899159547776c8c12cdbbd08409062bd8))
+* code tabs in the text colour in ramsive ([ab2341f](https://github.com/thekhegay/ngwr/commit/ab2341fcff8dac859d9815fcb7d39508d3702bad))
+* dial label clear of the ramsive knob ([d1f4a9b](https://github.com/thekhegay/ngwr/commit/d1f4a9b221fa2b61e6fcbfa6ea49738f429267de))
+* hover on the current header item in ramsive ([770430f](https://github.com/thekhegay/ngwr/commit/770430fa2987739868cd6f7762224619aaefaafa))
+* let a sign open the second number in the calculator ([16efcf8](https://github.com/thekhegay/ngwr/commit/16efcf802e6fb8d917d14a93597a4e31543c275c))
+* neutral hovers, spaced keycaps and filled samples in ramsive ([8aacd99](https://github.com/thekhegay/ngwr/commit/8aacd9924a00355deb8a4c47206f20c4b262230f))
+* pagination preview width, back to top above next banner ([e082216](https://github.com/thekhegay/ngwr/commit/e0822163e4e78b2f0838de2260a862866b9a43ae))
+* percent, sign and rounding in the themes calculator ([1e37e79](https://github.com/thekhegay/ngwr/commit/1e37e790cdf125d95f3741733c041a683f410818))
+* readable kind labels on a theme canvas ([711b25b](https://github.com/thekhegay/ngwr/commit/711b25b3839f777251a9bf4006762a6c39e3278a))
+* version menu and code chips in ramsive ([1913024](https://github.com/thekhegay/ngwr/commit/1913024cc4d5ea376c8a290888dc6535af8bf42f))
+
 ## [17.10.1](https://github.com/thekhegay/ngwr/compare/v17.10.0...v17.10.1) (2026-12-20)
 
 ### Bug Fixes
