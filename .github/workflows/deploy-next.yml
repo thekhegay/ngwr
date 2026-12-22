@@ -69,6 +69,8 @@ jobs:
           font:500 .875rem/1.45 ui-sans-serif,system-ui,-apple-system,sans-serif}
           .wr-next-banner b{color:#a5b4fc}
           .wr-next-banner a{color:#eef2ff;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+          .wr-back-top{bottom:4.5rem}
+          @media (max-width:47.99rem){.wr-back-top{bottom:7rem}}
           </style>
           <div class="wr-next-banner" role="note">
           <span>You are reading the docs for the next release${label}, still in development (<code>ngwr@next</code>).</span>
