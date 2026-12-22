@@ -119,11 +119,21 @@ html.cdk-global-scrollblock {
   }
 }
 
+// The page background. A named theme brings its own canvas, the default look
+// stays on the surface.
+:root {
+  --ngwr-page-bg: var(--wr-color-surface);
+
+  &[data-wr-theme] {
+    --ngwr-page-bg: var(--wr-color-canvas);
+  }
+}
+
 // Margin, font family, smoothing and the link reset come from `ngwr/reset`.
 body {
   font-size: 0.9375rem;
   color: var(--wr-color-on-surface);
-  background: var(--wr-color-surface);
+  background: var(--ngwr-page-bg);
 }
 
 button {
