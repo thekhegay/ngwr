@@ -34,6 +34,7 @@ import { NGWR_VERSION_TOKEN } from 'ngwr/version';
 import { Sidebar } from '../../_layout/sidebar/sidebar';
 import { NGWR_PACKAGE } from '../../docs/package-spec';
 
+import { SITE_THEMES } from '#core/constants/themes';
 import { QUALITY } from '#core/generated/quality';
 import { BRAND_ICONS } from '#core/icons';
 import { DocsSearch, SiteDirection } from '#core/services';
@@ -241,14 +242,7 @@ export class Header {
     { value: 'dark', label: 'Dark' },
   ];
 
-  /** The segmented value for no named theme, which `WrTheme` spells `null`. */
-  protected readonly DEFAULT_THEME = 'default';
-
-  /** Theme segmented — the named themes the site's stylesheet loads. */
-  protected readonly themeOptions: readonly WrSegmentedOption<string>[] = [
-    { value: this.DEFAULT_THEME, label: 'Default' },
-    { value: 'ramsive', label: 'Ramsive' },
-  ];
+  protected readonly themeOptions = SITE_THEMES;
 
   /**
    * Direction segmented — the switch that makes RTL reviewable at all.
@@ -309,10 +303,6 @@ export class Header {
   /** Segmented emits `T | null`; the panel's options are never null, so just guard. */
   protected onModeChange(mode: WrThemeMode | null): void {
     if (mode) this.theme.set(mode);
-  }
-
-  protected onThemeChange(name: string | null): void {
-    if (name) this.theme.setName(name === this.DEFAULT_THEME ? null : name);
   }
 
   protected onDensityChange(density: WrDensityValue | null): void {
