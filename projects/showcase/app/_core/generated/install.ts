@@ -645,6 +645,9 @@ export const INSTALL = {
       { path: "ngwr/textarea", symbols: ["WrTextarea"], declarables: ["WrTextarea"], styled: true },
       { path: "ngwr/typography", symbols: ["WrTypography"], declarables: ["WrTypography"], styled: true },
   ],
+  "themes/ramsive": [
+      { path: "ngwr/typography", symbols: ["WrTypography"], declarables: ["WrTypography"], styled: true },
+  ],
 } satisfies Record<string, readonly DocInstallEntry[]>;
 
 export type DocInstallRoute = keyof typeof INSTALL;
