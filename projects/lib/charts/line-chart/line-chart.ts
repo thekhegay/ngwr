@@ -51,6 +51,7 @@ import { type WrChartTooltipTarget, useChartTooltip, wrCoerceChartTooltip } from
 import { wrClamp, wrCheckStyles } from 'ngwr/utils';
 
 import { WR_LINE_CHART_BREAK, wrLineChartCrowded, wrLineChartKeep } from './internal/decimate';
+import { type WrLineChartCurve, wrLineChartCurves } from './internal/smooth';
 import type { WrLineSeries } from './types';
 
 /**
@@ -180,6 +181,7 @@ interface HoverPoint {
     '[class.wr-line-chart--axis]': 'showAxis()',
     '[class.wr-line-chart--area]': 'showArea()',
     '[class.wr-line-chart--stacked]': 'stacked()',
+    '[class.wr-line-chart--smooth]': 'smooth()',
     '[class.wr-line-chart--bounded]': 'min() !== null || max() !== null',
   },
   imports: [NgTemplateOutlet, WrChartLegend, WrChartState, WrChartTable],
@@ -369,6 +371,20 @@ export class WrLineChart {
    * since the bands do not overlap. @default false
    */
   readonly stacked = input(false, { transform: coerceBooleanProperty });
+
+  /**
+   * Draw each line as a curve through its points, where it is straight from one point to
+   * the next otherwise.
+   *
+   * The curve is a monotone cubic: it passes through every point and between two of them
+   * never leaves their range, so it draws no peak or dip the data does not have. A hole
+   * still breaks the line, and a lone point stays a dot. The fill of `showArea` follows
+   * the curve, and under `stacked` each band stands on the curve below it and is never
+   * thinner than zero. The dots, the crosshair, the hover markers and the tooltip stay on
+   * the points themselves. A series dense enough for `decimate` is drawn straight: its
+   * points are closer than a pixel, where a curve and a line are the same. @default false
+   */
+  readonly smooth = input(false, { transform: coerceBooleanProperty });
 
   /**
    * Render the chart's figures as a table that only assistive technology reaches: a row
@@ -635,13 +651,45 @@ export class WrLineChart {
   });
 
   /**
+   * The curve of each series drawn, with `smooth`, or `null` while the lines are straight:
+   * with it off, and while a series is decimated, which keeps points closer than a pixel.
+   */
+  private readonly curves = computed<readonly WrLineChartCurve[] | null>(() =>
+    this.smooth() && this.columns() === 0 ? wrLineChartCurves(this.plottedSeries()) : null
+  );
+
+  /** A point of the drawing, as a path writes it. */
+  private at(x: number, value: number): string {
+    return `${x.toFixed(2)} ${this.pointY(value).toFixed(2)}`;
+  }
+
+  /**
+   * The cubic from x `i` to the next one, as a path writes it: from `from` at `after` a
+   * step, to `to` at `before` a step. With `back` it is drawn from the far end.
+   */
+  private curveTo(i: number, from: number, to: number, after: number, before: number, back = false): string {
+    const start = this.pointX(i);
+    const end = this.pointX(i + 1);
+    const third = (end - start) / 3;
+    const near = this.at(start + third, from + after / 3);
+    const far = this.at(end - third, to - before / 3);
+    return back ? `C ${far} ${near} ${this.at(start, from)}` : `C ${near} ${far} ${this.at(end, to)}`;
+  }
+
+  /**
    * The SVG path through the kept points of a series — one subpath per unbroken run, so
    * a hole in the data leaves a hole in the line rather than a straight segment across it.
+   * With a `curve` each step of a run is a cubic.
    */
-  private linePath(values: readonly (number | null)[], kept: readonly number[]): string {
+  private linePath(
+    values: readonly (number | null)[],
+    kept: readonly number[],
+    curve: WrLineChartCurve | null = null
+  ): string {
     let d = '';
     let run = 0;
     let last = '';
+    let previous = 0;
     // A subpath of one `M` is not stroked at all, so a point with a gap on both sides —
     // or the only point of a one-point chart — would simply vanish when `showDots` is off.
     // Repeating it gives the round linecap something to paint.
@@ -654,8 +702,13 @@ export class WrLineChart {
         closeRun();
         continue;
       }
-      last = `${this.pointX(i).toFixed(2)} ${this.pointY(values[i] ?? 0).toFixed(2)}`;
-      d += `${d ? ' ' : ''}${run === 0 ? 'M' : 'L'} ${last}`;
+      last = this.at(this.pointX(i), values[i] ?? 0);
+      if (run > 0 && curve) {
+        d += ` ${this.curveTo(previous, values[previous] ?? 0, values[i] ?? 0, curve.after[previous], curve.before[i])}`;
+      } else {
+        d += `${d ? ' ' : ''}${run === 0 ? 'M' : 'L'} ${last}`;
+      }
+      previous = i;
       run++;
     }
     closeRun();
@@ -670,12 +723,13 @@ export class WrLineChart {
    */
   protected readonly drawn = computed(() => {
     const dots = this.dotsShown();
-    return this.keptSeries().map(s => ({
+    const curves = this.curves();
+    return this.keptSeries().map((s, at) => ({
       index: s.index,
       color: s.color,
       dash: s.dash,
       lone: this.hasLone(s.kept),
-      d: this.linePath(s.tops, s.kept),
+      d: this.linePath(s.tops, s.kept, curves?.[at]),
       dots: dots ? this.dotsFor(s.tops, s.kept) : '',
     }));
   });
@@ -705,12 +759,18 @@ export class WrLineChart {
    */
   protected readonly areas = computed(() => {
     if (!this.showArea() || this.pointCount() <= 1) return [];
-    return this.keptSeries().flatMap(s => {
+    const curves = this.curves();
+    return this.keptSeries().flatMap((s, at) => {
       const fills: { key: string; series: number; color: string; d: string }[] = [];
       let run: number[] = [];
       const close = (): void => {
         if (run.length >= 2) {
-          fills.push({ key: `${s.index}:${run[0]}`, series: s.index, color: s.color, d: this.areaPath(s, run) });
+          fills.push({
+            key: `${s.index}:${run[0]}`,
+            series: s.index,
+            color: s.color,
+            d: this.areaPath(s, run, curves?.[at]),
+          });
         }
         run = [];
       };
@@ -723,13 +783,28 @@ export class WrLineChart {
     });
   });
 
-  /** One fill: along the run's plotted values, then back along its base. */
-  private areaPath(series: PlottedSeries, run: readonly number[]): string {
-    const at = (i: number, value: number): string => `${this.pointX(i).toFixed(2)} ${this.pointY(value).toFixed(2)}`;
+  /**
+   * One fill: along the run's plotted values, then back along its base. With a `curve`
+   * both edges follow it, the lower one being the line of the band below.
+   */
+  private areaPath(series: PlottedSeries, run: readonly number[], curve: WrLineChartCurve | null = null): string {
+    const at = (i: number, value: number): string => this.at(this.pointX(i), value);
+    const top = (i: number): number => series.tops[i] ?? 0;
+    const base = (i: number): number => series.bases?.[i] ?? 0;
     const commands: string[] = [];
-    for (let k = 0; k < run.length; k++)
-      commands.push(`${k === 0 ? 'M' : 'L'} ${at(run[k], series.tops[run[k]] ?? 0)}`);
-    for (let k = run.length - 1; k >= 0; k--) commands.push(`L ${at(run[k], series.bases?.[run[k]] ?? 0)}`);
+    for (let k = 0; k < run.length; k++) {
+      const i = run[k];
+      if (k > 0 && curve) commands.push(this.curveTo(i - 1, top(i - 1), top(i), curve.after[i - 1], curve.before[i]));
+      else commands.push(`${k === 0 ? 'M' : 'L'} ${at(i, top(i))}`);
+    }
+    for (let k = run.length - 1; k >= 0; k--) {
+      const i = run[k];
+      if (k < run.length - 1 && curve?.baseAfter && curve.baseBefore) {
+        commands.push(this.curveTo(i, base(i), base(i + 1), curve.baseAfter[i], curve.baseBefore[i + 1], true));
+      } else {
+        commands.push(`L ${at(i, base(i))}`);
+      }
+    }
     commands.push('Z');
     return commands.join(' ');
   }

@@ -116,7 +116,7 @@ export const UPDATED = {
   "charts/funnel-chart": "16.5.0",
   "charts/gauge": "16.5.0",
   "charts/heatmap-chart": "16.5.0",
-  "charts/line-chart": "17.4.0",
+  "charts/line-chart": "17.12.0",
   "charts/meter-group": "16.8.0",
   "charts/radar-chart": "16.5.0",
   "charts/scatter-chart": "17.4.0",
