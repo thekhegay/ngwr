@@ -17,6 +17,9 @@
       Mirrors `WrTheme` + `WrStorage` exactly: key `wr-theme` (empty prefix),
       value stored as a JSON envelope `{"v":"dark"}` with an optional `e`
       expiry. Anything but `light` / `dark` writes nothing and leaves auto.
+      The named theme from the header (`ramsive`) is read the same way from
+      `wr-theme-name` and lands as `data-wr-theme`; an empty string is a stored
+      "no theme".
 
       The library ships this recipe as `wrThemePrePaintScript()` from
       `ngwr/theme`, and `theme/pre-paint.spec.ts` runs BOTH against the same
@@ -26,21 +29,25 @@
     <script>
       (function () {
         try {
-          var mode = null;
-          var raw = localStorage.getItem('wr-theme');
-          if (raw !== null) {
+          var read = function (key) {
+            var raw = localStorage.getItem(key);
+            if (raw === null) return null;
             try {
               var parsed = JSON.parse(raw);
               if (parsed !== null && typeof parsed === 'object' && 'v' in parsed) {
-                if (parsed.e === undefined || parsed.e >= Date.now()) mode = parsed.v;
-              } else {
-                mode = parsed;
+                return parsed.e === undefined || parsed.e >= Date.now() ? parsed.v : null;
               }
+              return parsed;
             } catch (e) {
-              mode = raw;
+              return raw;
             }
-          }
+          };
+          var mode = read('wr-theme');
           if (mode === 'light' || mode === 'dark') document.documentElement.style.colorScheme = mode;
+          var name = read('wr-theme-name');
+          if (typeof name === 'string' && /^[a-z0-9][a-z0-9-]*$/i.test(name)) {
+            document.documentElement.setAttribute('data-wr-theme', name);
+          }
         } catch (e) {
           /* storage blocked (private mode / sandboxed iframe) — stay on auto */
         }

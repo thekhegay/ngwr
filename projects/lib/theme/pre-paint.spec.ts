@@ -386,4 +386,32 @@ describe('wrThemePrePaintScript', () => {
     // case. The explicit modes in the table are what prove the site's ran.
     expect([...seen].sort(), 'the showcase script never wrote a scheme').toEqual(['', 'dark', 'light']);
   });
+
+  it('applies the same theme name as the showcase index.html', () => {
+    const html = readFileSync(join(process.cwd(), 'projects/showcase/index.html'), 'utf8');
+    const site = /<script>([\s\S]*?)<\/script>/.exec(html)?.[1];
+    expect(site, 'no inline script in the showcase index.html').toBeTruthy();
+
+    const shipped = wrThemePrePaintScript();
+    const nameOf = (source: string): string | null => {
+      run(source);
+      return document.documentElement.getAttribute('data-wr-theme');
+    };
+    const cases: readonly (string | null)[] = [
+      null,
+      JSON.stringify({ v: 'ramsive' }),
+      JSON.stringify({ v: '' }),
+      JSON.stringify({ v: 'ramsive', e: Date.now() - 1000 }),
+      JSON.stringify({ v: 'not a name' }),
+      'ramsive',
+    ];
+
+    for (const stored of cases) {
+      localStorage.clear();
+      if (stored !== null) localStorage.setItem('wr-theme-name', stored);
+      expect(nameOf(shipped), `disagreed on ${JSON.stringify(stored)}`).toBe(nameOf(site!));
+    }
+    localStorage.setItem('wr-theme-name', JSON.stringify({ v: 'ramsive' }));
+    expect(nameOf(site!), 'the showcase script never applied a name').toBe('ramsive');
+  });
 });
