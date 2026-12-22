@@ -1150,9 +1150,15 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-sidebar-row-active-icon: #{$ink};
 }
 
+// The bar fills the icon alone, the sheet fills the row.
 #{$scope} :is(.wr-bottom-nav, .wr-bottom-nav__sheet) {
-  --wr-bottom-nav-current-color: #{$paper};
+  --wr-bottom-nav-current-color: #{$ink};
+  --wr-bottom-nav-current-icon-color: #{$paper};
   --wr-bottom-nav-current-bg: #{$ink};
+}
+
+#{$scope} .wr-bottom-nav__sheet {
+  --wr-bottom-nav-current-color: #{$paper};
 }
 
 #{$scope} .wr-anchor {
@@ -1308,6 +1314,7 @@ $tinted: ();
 
 // An avatar is a square of ink.
 #{$scope} .wr-avatar {
+  --wr-avatar-content-color: var(--wr-avatar-initials-color);
   --wr-avatar-radius: 0;
   --wr-avatar-ring: transparent;
 }

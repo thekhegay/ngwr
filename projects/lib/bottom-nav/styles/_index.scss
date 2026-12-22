@@ -17,6 +17,7 @@
 }
 
 .wr-bottom-nav {
+  --wr-bottom-nav-current-icon-color: var(--wr-bottom-nav-current-color);
   --wr-bottom-nav-bg: var(--wr-color-surface);
   --wr-bottom-nav-border: var(--wr-border-base);
   // 56px: the row a thumb expects, and above the 44px target under any pointer.
@@ -130,6 +131,7 @@
 
   &__item--current &__icon {
     background: var(--wr-bottom-nav-current-bg);
+    color: var(--wr-bottom-nav-current-icon-color);
   }
 
   &__ellipsis {

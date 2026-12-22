@@ -34,6 +34,8 @@
   --wr-avatar-bg: transparent;
   --wr-avatar-initials-color: var(--wr-color-on-surface);
   --wr-avatar-initials-weight: var(--wr-font-weight-semibold);
+  // Projected content keeps the colour of the text around the avatar.
+  --wr-avatar-content-color: inherit;
   --wr-avatar-spinner-color: var(--wr-color-on-surface-muted);
 
   display: inline-flex;
@@ -81,6 +83,7 @@
   // setting a consumer put on the host) exactly as before this wrapper existed.
   &__content {
     display: contents;
+    color: var(--wr-avatar-content-color, inherit);
     // Inert: a click on the letters belongs to whatever holds the avatar (a chip,
     // a link, a row), and a selection dragged across a list of people should not
     // pick up their initials. Both reach the text through inheritance, which is
