@@ -200,10 +200,10 @@
   }
 
   // With `min` or `max` set a mark can lie past the axis, so the drawing is cut at its
-  // own top and bottom. The pixel either way keeps the end gridlines, which straddle
+  // own top and bottom. The room either way keeps the end gridlines, which straddle
   // the edge; nothing is cut sideways.
   &--bounded &__drawing {
-    clip-path: inset(-1px -100vw);
+    clip-path: inset(calc(max(1px, var(--wr-chart-zero-width)) * -1) -100vw);
   }
 
   &__grid-line {

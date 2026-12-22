@@ -420,6 +420,9 @@ export class WrLineChart {
   /** The drawing's box, on the observer every chart shares: what a resize re-measures on. */
   private readonly drawingSize = useChartSize(this.svg);
 
+  /** The probe's box, which moves when a font is set later, by a theme for one. */
+  private readonly probeSize = useChartSize(this.probe);
+
   constructor() {
     if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('charts/line-chart');
     // The shared hover-dim: a line, its dots, its fill and its legend row carry
@@ -436,6 +439,7 @@ export class WrLineChart {
     afterRenderEffect(() => {
       this.probeText();
       this.drawingSize();
+      this.probeSize();
       untracked(() => this.measure());
     });
 

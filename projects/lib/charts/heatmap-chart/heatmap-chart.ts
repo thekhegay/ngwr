@@ -371,6 +371,11 @@ export class WrHeatmapChart {
    */
   private readonly stripSize = useChartSize(this.columnStrip);
 
+  private readonly columnName = viewChild<ElementRef<HTMLElement>>('columnName');
+
+  /** The first name's box, which moves when a font is set later, by a theme for one. */
+  private readonly nameSize = useChartSize(this.columnName);
+
   /**
    * Which column names are drawn. Every one until the browser has measured them, so the
    * server and the first paint carry every name, cut where it does not fit.
@@ -582,6 +587,7 @@ export class WrHeatmapChart {
       // and draws every name, and showing it again is a change of width, so it is
       // measured afresh even where its width is the one it was hidden at.
       this.stripSize();
+      this.nameSize();
       this.columnLabels();
       this.thinning.set(this.measureColumnNames());
     });

@@ -39,6 +39,8 @@
   --wr-chart-legend-side-min-width: auto;
   --wr-chart-legend-side-rule: none;
   --wr-chart-legend-side-padding-y: 0px;
+  // `1` lets the button of a toggleable row fill the column.
+  --wr-chart-legend-side-toggle-grow: 0;
 
   margin: 0;
   gap: var(--wr-chart-legend-gap-y) var(--wr-chart-legend-gap-x);
@@ -65,6 +67,10 @@
   > .wr-chart-legend__item {
     padding-block: var(--wr-chart-legend-side-padding-y);
     border-block-start: var(--wr-chart-legend-side-rule);
+
+    > .wr-chart-legend__toggle {
+      flex-grow: var(--wr-chart-legend-side-toggle-grow);
+    }
   }
 }
 
