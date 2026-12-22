@@ -93,6 +93,8 @@ export default class LineChartPageComponent {
 }`,
     area: `<wr-line-chart [series]="series" [xLabels]="labels" showArea />`,
     stacked: `<wr-line-chart [series]="channels" [xLabels]="labels" showArea stacked />`,
+    smooth: `<wr-line-chart [series]="series" [xLabels]="labels" smooth />
+<wr-line-chart [series]="channels" [xLabels]="labels" smooth showArea stacked />`,
     dataTable: `<wr-line-chart [series]="series" [xLabels]="labels" ariaLabel="Weekly traffic" dataTable />`,
     tooltip: `<wr-line-chart [series]="series" [xLabels]="labels" />
 <wr-line-chart [series]="series" [xLabels]="labels" [tooltip]="false" />`,

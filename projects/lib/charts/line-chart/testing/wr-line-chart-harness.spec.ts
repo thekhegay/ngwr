@@ -25,6 +25,7 @@ const SERIES: readonly WrLineSeries[] = [
       [toggleableLegend]="toggleable()"
       [showArea]="showArea()"
       [stacked]="stacked()"
+      [smooth]="smooth()"
       [dataTable]="dataTable()"
       [(hiddenSeries)]="hidden"
     />
@@ -41,6 +42,7 @@ class Host {
   readonly hidden = signal<readonly number[]>([]);
   readonly showArea = signal(false);
   readonly stacked = signal(false);
+  readonly smooth = signal(false);
   readonly dataTable = signal(false);
 }
 
@@ -209,6 +211,17 @@ describe('WrLineChartHarness', () => {
     expect(await loader.getHarnessOrNull(WrLineChartHarness.with({ seriesLabel: 'Costs' }))).not.toBeNull();
     expect(await loader.getHarnessOrNull(WrLineChartHarness.with({ seriesLabel: 'Profit' }))).toBeNull();
     expect(await loader.getHarnessOrNull(WrLineChartHarness.with({ ariaLabel: /chart/ }))).not.toBeNull();
+  });
+
+  it('reads whether the lines are curves, and counts them the same', async () => {
+    const harness = await chart();
+    expect(await harness.isSmooth()).toBe(false);
+
+    fixture.componentInstance.smooth.set(true);
+    await fixture.whenStable();
+
+    expect(await harness.isSmooth()).toBe(true);
+    expect(await harness.getLineCount()).toBe(2);
   });
 
   it('reads the area mode, its fills and the stack', async () => {
