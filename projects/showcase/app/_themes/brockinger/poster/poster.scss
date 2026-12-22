@@ -1,0 +1,81 @@
+// Red paper and black ink in both schemes, like a printed sheet.
+:host {
+  display: block;
+  overflow: hidden;
+  background: #e2001a;
+  color: #ffffff;
+}
+
+.ngwr-poster {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  min-height: min(56vw, 50rem);
+  padding-block: 1.75rem 2rem;
+  container-type: inline-size;
+
+  &__arcs {
+    position: absolute;
+    inset-block-start: -11cqi;
+    inset-inline-end: -9cqi;
+    width: 66cqi;
+    fill: #0b0b0b;
+  }
+
+  &__text {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    max-width: 40cqi;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+
+    @container (width < 60rem) {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 34cqi;
+    }
+
+    @container (width < 40rem) {
+      max-width: none;
+      margin-block-start: 58cqi;
+    }
+  }
+
+  &__about {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  &__legend {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-variant-numeric: tabular-nums;
+
+    li {
+      display: flex;
+      justify-content: space-between;
+      padding-block: 0.1875rem;
+      border-block-start: 1px solid rgb(255 255 255 / 55%);
+    }
+  }
+
+  &__title {
+    position: relative;
+    margin: 0;
+    margin-inline-start: -0.055em;
+    font-size: 21.2cqi;
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+  }
+}

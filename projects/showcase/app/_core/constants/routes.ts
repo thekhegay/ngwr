@@ -117,7 +117,12 @@ export const ROUTES = {
     tilt: { path: 'tilt', title: 'Tilt' },
     typewriter: { path: 'typewriter', title: 'Typewriter' },
   },
-  themes: { path: 'themes', title: 'Themes' },
+  themes: {
+    path: 'themes',
+    title: 'Themes',
+    ramsive: { path: 'ramsive', title: 'Ramsive' },
+    brockinger: { path: 'brockinger', title: 'Brockinger' },
+  },
   guides: {
     path: 'guides',
     title: 'Guides',

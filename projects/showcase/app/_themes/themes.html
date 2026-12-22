@@ -10,6 +10,14 @@
       </header>
 
       <ngwr-theme-picker class="ngwr-themes__picker" />
+
+      <div class="ngwr-section__footer">
+        @for (page of pages; track page.url) {
+          <a wr-btn outlined [routerLink]="page.url" icon="arrow-forward" iconPosition="end">
+            {{ page.title }} on one page
+          </a>
+        }
+      </div>
     </div>
   </section>
 

@@ -1,0 +1,33 @@
+<div class="container">
+  <div class="ngwr-poster">
+    <svg class="ngwr-poster__arcs" viewBox="0 0 1000 1000" aria-hidden="true">
+      @for (arc of arcs; track arc.title) {
+        <path [attr.d]="arc.path" />
+      }
+    </svg>
+
+    <div class="ngwr-poster__text">
+      <div class="ngwr-poster__about">
+        <p>
+          <strong>An ngwr theme after the Swiss poster.</strong> A tribute to Josef Müller-Brockmann and to Max
+          Miedinger, who drew Helvetica. It is not affiliated with or endorsed by them, their estates or any type
+          foundry.
+        </p>
+        <p>
+          The arcs are the ngwr catalog. One component takes 1/32 of a circle, and each arc starts where the last one
+          ended.
+        </p>
+      </div>
+      <ul class="ngwr-poster__legend" aria-label="Components by group">
+        @for (arc of legend; track arc.title) {
+          <li>
+            <span>{{ arc.title }}</span>
+            <span>{{ arc.count }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <h1 class="ngwr-poster__title">brockinger</h1>
+  </div>
+</div>

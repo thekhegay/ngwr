@@ -1,0 +1,239 @@
+<main>
+  <ng-content select="[themePoster]" />
+
+  <div class="container ngwr-theme-page__sections">
+    <ng-content select="ngwr-theme-section" />
+
+    <ngwr-theme-section title="Messages" data-span="7" [note]="notes().messages" [parts]="parts.messages">
+      <div class="ngwr-theme-page__alerts">
+        <wr-alert title="Planned works" message="The service is down from 2:00 to 2:15." />
+        <wr-alert type="success" title="Payment received" message="The receipt is in your email." />
+        <wr-alert type="warning" title="Running out of space" message="2 GB of 50 GB left." />
+        <wr-alert type="danger" title="Not saved" message="No connection. Next try in 10 seconds." />
+      </div>
+      <div class="ngwr-theme-page__stack">
+        <div class="ngwr-theme-page__loading">
+          <span>Uploading layout.fig</span>
+          <span>64%</span>
+          <wr-progress ariaLabel="Uploading layout.fig" [value]="64" />
+        </div>
+        <div class="ngwr-theme-page__row">
+          <button wr-btn type="button" (click)="remove()">Delete the file</button>
+          <button wr-btn type="button" icon="copy" aria-label="Copy" wrPopover="Copy" mode="tooltip"></button>
+        </div>
+      </div>
+    </ngwr-theme-section>
+
+    <ngwr-theme-section title="Buttons" data-span="5" [note]="notes().buttons" [parts]="parts.buttons">
+      <div class="ngwr-theme-page__row">
+        <button wr-btn type="button" color="primary">Save</button>
+        <button wr-btn type="button">Cancel</button>
+        <button wr-btn type="button" ghost>Details</button>
+        <button wr-btn type="button" color="danger" outlined>Delete</button>
+        <button wr-btn type="button" disabled>Unavailable</button>
+        <button wr-btn type="button" color="primary" loading>Saving</button>
+      </div>
+      <div class="ngwr-theme-page__row">
+        <button wr-btn type="button" size="sm">Small</button>
+        <button wr-btn type="button">Medium</button>
+        <button wr-btn type="button" size="lg">Large</button>
+      </div>
+      <div class="ngwr-theme-page__row">
+        <button wr-btn type="button" icon="plus" aria-label="Add"></button>
+        <button wr-btn type="button" icon="search" aria-label="Search"></button>
+        <button wr-btn type="button" icon="download">Download</button>
+        <wr-btn-group>
+          <button wr-btn type="button" icon="caret-back" aria-label="Earlier"></button>
+          <button wr-btn type="button">Today</button>
+          <button wr-btn type="button" icon="caret-forward" aria-label="Later"></button>
+        </wr-btn-group>
+        <span class="ngwr-theme-page__keys"><wr-kbd>⌘</wr-kbd><wr-kbd>S</wr-kbd></span>
+      </div>
+    </ngwr-theme-section>
+
+    <ngwr-theme-section title="Windows" data-span="7" [note]="notes().windows" [parts]="parts.windows">
+      <ngwr-dialog-preview class="ngwr-theme-page__major ngwr-theme-page__dialog" />
+      <ngwr-dropdown-preview class="ngwr-theme-page__minor" />
+    </ngwr-theme-section>
+
+    <ngwr-theme-section title="Fields" data-span="7" [note]="notes().fields" [parts]="parts.fields">
+      <form class="ngwr-theme-page__form" (submit)="$event.preventDefault()">
+        <div wrForm columns="2">
+          <wr-form-field label="Name">
+            <input wrInput autocomplete="off" value="Anna Kovaleva" />
+          </wr-form-field>
+          <wr-form-field label="Email" hint="We send a sign-in link here">
+            <input wrInput type="email" autocomplete="off" value="anna@example.com" />
+          </wr-form-field>
+          <wr-form-field label="Password">
+            <input wrInput type="password" autocomplete="new-password" [formControl]="password" />
+            <wr-form-error key="minlength">At least 8 characters</wr-form-error>
+          </wr-form-field>
+          <wr-form-field label="City">
+            <wr-select [(value)]="city">
+              <wr-option value="almaty">Almaty</wr-option>
+              <wr-option value="astana">Astana</wr-option>
+              <wr-option value="shymkent">Shymkent</wr-option>
+            </wr-select>
+          </wr-form-field>
+          <wr-form-field label="Delivery date">
+            <wr-date-picker [(value)]="day" />
+          </wr-form-field>
+          <wr-form-field label="Price">
+            <wr-input-group>
+              <input wrInput inputmode="decimal" autocomplete="off" value="485.00" />
+              <span wrInputSuffix>USD</span>
+            </wr-input-group>
+          </wr-form-field>
+          <wr-form-field label="Contract" hint="We assign it ourselves">
+            <input wrInput disabled value="2026-118" />
+          </wr-form-field>
+          <wr-form-field label="Code from SMS">
+            <wr-input-otp length="4" [(value)]="code" />
+          </wr-form-field>
+          <wr-form-field label="Comment" wrFormSpan>
+            <wr-textarea rows="2" value="Call an hour before delivery, the doorbell is broken." />
+          </wr-form-field>
+          <wr-form-field label="Attachment" wrFormSpan>
+            <wr-file-upload helperText="PDF, up to 10 MB" accept=".pdf" [(value)]="file" />
+          </wr-form-field>
+        </div>
+        <div class="ngwr-theme-page__row">
+          <button wr-btn type="submit" color="primary">Send</button>
+          <button wr-btn type="button">Cancel</button>
+        </div>
+      </form>
+    </ngwr-theme-section>
+
+    <ngwr-theme-section title="Choices" data-span="5" [note]="notes().choices" [parts]="parts.choices">
+      <div class="ngwr-theme-page__stack ngwr-theme-page__major">
+        <div class="ngwr-theme-page__row ngwr-theme-page__row--top">
+          <div class="ngwr-theme-page__set" role="group" aria-label="Notifications">
+            <wr-checkbox [checked]="every()" [indeterminate]="some()" (checkedChange)="checkAll($event)">
+              All
+            </wr-checkbox>
+            <wr-checkbox [(checked)]="email">Email</wr-checkbox>
+            <wr-checkbox [(checked)]="sms">SMS</wr-checkbox>
+          </div>
+          <wr-radio-group class="ngwr-theme-page__set" aria-label="Delivery" [(value)]="delivery">
+            <wr-radio value="courier">Courier</wr-radio>
+            <wr-radio value="pickup">Pickup point</wr-radio>
+            <wr-radio value="locker">Parcel locker</wr-radio>
+          </wr-radio-group>
+          <div class="ngwr-theme-page__set">
+            <wr-switch [(checked)]="autosave">Autosave</wr-switch>
+            <wr-switch [(checked)]="sound">Sound</wr-switch>
+          </div>
+        </div>
+        <wr-segmented block ariaLabel="Period" [options]="periods" [(value)]="period" />
+        <wr-slider ariaLabel="Brightness" min="0" max="100" [(value)]="brightness" />
+        <div class="ngwr-theme-page__row">
+          @for (dial of dials; track dial.label) {
+            <div class="ngwr-theme-page__dial">
+              <wr-knob size="88" [ariaLabel]="dial.label" [(value)]="dial.value" />
+              <span aria-hidden="true">{{ dial.label }}</span>
+            </div>
+          }
+        </div>
+      </div>
+      <wr-calendar class="ngwr-theme-page__minor ngwr-theme-page__calendar" ariaLabel="Delivery day" [(date)]="day" />
+    </ngwr-theme-section>
+
+    <ngwr-theme-section title="Charts" [note]="notes().charts" [parts]="parts.charts">
+      <div class="ngwr-theme-page__stack ngwr-theme-page__minor">
+        <wr-statistic label="Orders this week" [value]="1248" [delta]="8.2" />
+        <p class="ngwr-theme-page__text">The best day was Friday.</p>
+      </div>
+      <wr-bar-chart
+        class="ngwr-theme-page__major"
+        ariaLabel="Orders by day"
+        showValues
+        [showGrid]="false"
+        [height]="200"
+        [data]="week"
+      />
+      <wr-line-chart
+        class="ngwr-theme-page__major"
+        ariaLabel="Orders by month, 2026 against 2025"
+        [height]="200"
+        [min]="0"
+        [xLabels]="months"
+        [series]="years"
+        [valueFormat]="thousands"
+      />
+      <wr-donut-chart
+        class="ngwr-theme-page__minor"
+        ariaLabel="Orders by city"
+        legendPosition="end"
+        [size]="160"
+        [segments]="cities"
+        [valueFormat]="percent"
+      />
+    </ngwr-theme-section>
+
+    <ngwr-theme-section title="Table" [note]="notes().table" [parts]="parts.table">
+      <div class="ngwr-theme-page__stack">
+        <wr-table rowKey="number" rowSelection="multiple" [columns]="columns" [items]="orders" [(selection)]="chosen">
+          <ng-template wrTableCell="status" let-value>
+            <wr-tag [color]="statusColor(value)">{{ value }}</wr-tag>
+          </ng-template>
+        </wr-table>
+        <wr-pagination [pageSize]="4" [total]="128" [(page)]="page" />
+      </div>
+    </ngwr-theme-section>
+
+    <ngwr-theme-section title="Navigation" [note]="notes().navigation" [parts]="parts.navigation">
+      <wr-stepper [(active)]="step">
+        <wr-step label="Cart">Two items, 485 dollars.</wr-step>
+        <wr-step label="Delivery">A courier brings it on Thursday.</wr-step>
+        <wr-step label="Payment">By card or in cash.</wr-step>
+      </wr-stepper>
+      <div class="ngwr-theme-page__stack ngwr-theme-page__major">
+        <wr-tabs [(active)]="tab">
+          <wr-tab key="overview" title="Overview">Four people work on this project.</wr-tab>
+          <wr-tab key="api" title="API">Two keys, one of them expires in March.</wr-tab>
+          <wr-tab key="styles" title="Styles">The project wears {{ label() }}.</wr-tab>
+        </wr-tabs>
+        <wr-breadcrumbs>
+          <wr-breadcrumbs-item routerLink="/">Home</wr-breadcrumbs-item>
+          <wr-breadcrumbs-item [routerLink]="all">Themes</wr-breadcrumbs-item>
+          <wr-breadcrumbs-item>{{ label() }}</wr-breadcrumbs-item>
+        </wr-breadcrumbs>
+      </div>
+      <wr-list class="ngwr-theme-page__minor" bordered dividers aria-label="Team">
+        @for (person of team; track person.name) {
+          <wr-list-item>
+            <wr-avatar ngProjectAs="[wrListItemLeading]" [size]="36" [name]="person.name" />
+            <span class="ngwr-theme-page__person">
+              <strong>{{ person.name }}</strong>
+              <span>{{ person.role }}</span>
+            </span>
+            @if (person.state) {
+              <wr-tag ngProjectAs="[wrListItemTrailing]" size="sm" [color]="person.color">{{ person.state }}</wr-tag>
+            }
+          </wr-list-item>
+        }
+      </wr-list>
+    </ngwr-theme-section>
+  </div>
+
+  <section class="ngwr-theme-page__end">
+    <div class="container ngwr-theme-page__end-row">
+      <div>
+        <h2 wrTypography variant="h3">Take it with you</h2>
+        <p class="ngwr-theme-page__text">
+          This page wears {{ label() }} on its own. Keep it, and the rest of the site wears it too.
+        </p>
+      </div>
+      <div class="ngwr-theme-page__row">
+        <button wr-btn type="button" color="primary" (click)="keep()">
+          {{ kept() ? 'Take it off the site' : 'Keep it on the site' }}
+        </button>
+        <a wr-btn outlined [routerLink]="guide()" icon="arrow-forward" iconPosition="end">Add it to your app</a>
+        <a wr-btn outlined [routerLink]="all" icon="arrow-forward" iconPosition="end">All themes</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<ngwr-footer />
