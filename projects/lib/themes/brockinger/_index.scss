@@ -346,7 +346,6 @@ $colored: ();
 // 2px, and 5px when focused.
 #{$scope} .wr-input {
   --wr-input-color: var(--wr-brockinger-field-ink);
-  --wr-input-placeholder: var(--wr-brockinger-field-muted);
   --wr-input-bg: var(--wr-brockinger-field);
   --wr-input-border: var(--wr-brockinger-edge);
   --wr-input-border-hover: var(--wr-brockinger-edge);
@@ -416,7 +415,6 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
 #{$scope} #{$textarea} {
   --wr-textarea-color: var(--wr-brockinger-field-ink);
-  --wr-textarea-placeholder: var(--wr-brockinger-field-muted);
   --wr-textarea-bg: var(--wr-brockinger-field);
   --wr-textarea-border: var(--wr-brockinger-edge);
   --wr-textarea-border-hover: var(--wr-brockinger-edge);
@@ -453,7 +451,6 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
 #{$scope} .wr-select {
   --wr-select-color: var(--wr-brockinger-field-ink);
-  --wr-select-placeholder: var(--wr-brockinger-field-muted);
   --wr-select-chevron-color: var(--wr-brockinger-field-ink);
   --wr-select-clear-color: var(--wr-brockinger-field-muted);
   --wr-select-clear-hover-bg: var(--wr-brockinger-field-ink);
@@ -634,6 +631,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-brockinger-field-hover: #{$red};
   --wr-brockinger-field-ink: #{$on-red};
   --wr-brockinger-field-muted: #{$on-red};
+  --wr-color-placeholder: #{$on-red};
   --wr-brockinger-edge: #{$red};
   --wr-brockinger-frame: inset 0 0 0 1px #{$red};
   --wr-brockinger-toggle-bg: #{$on-red};
@@ -780,6 +778,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     --wr-form-field-error-color: #{$on-red};
     --wr-brockinger-field-ink: #{$on-red};
     --wr-brockinger-field-muted: #{$on-red};
+    --wr-color-placeholder: #{$on-red};
     --wr-brockinger-muted: #{$on-red};
     --wr-brockinger-box: transparent;
     --wr-brockinger-box-edge: #{$on-red};
