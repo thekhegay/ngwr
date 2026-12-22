@@ -104,13 +104,13 @@ $rule: var(--wr-brockinger-rule);
   --wr-text-xs: 0.8125rem;
   --wr-text-sm: 0.9375rem;
 
-  --wr-border-radius-sm: 0;
-  --wr-border-radius-base: 0;
-  --wr-border-radius-lg: 0;
-  --wr-border-radius-pill: 0;
-  --wr-control-radius-sm: 0;
-  --wr-control-radius-md: 0;
-  --wr-control-radius-lg: 0;
+  --wr-border-radius-sm: 0px;
+  --wr-border-radius-base: 0px;
+  --wr-border-radius-lg: 0px;
+  --wr-border-radius-pill: 0px;
+  --wr-control-radius-sm: 0px;
+  --wr-control-radius-md: 0px;
+  --wr-control-radius-lg: 0px;
 
   // No shadow. What floats is set apart by a frame: with the panel's own 1px
   // border in ink these make 2px for a menu or a panel and 4px for a dialog, a
@@ -144,7 +144,7 @@ $rule: var(--wr-brockinger-rule);
   --wr-chart-axis: #{$ink};
   --wr-chart-zero: #{$ink};
   --wr-chart-stroke: 4px;
-  --wr-chart-bar-radius: 0;
+  --wr-chart-bar-radius: 0px;
   --wr-chart-1: #{$ink};
   --wr-chart-2: light-dark(#8a8a8a, #7a7a7a);
   --wr-chart-3: #{$red};
@@ -465,8 +465,8 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-select-chip-bg: #{$fill-strong};
   --wr-select-chip-color: #{$ink};
   --wr-select-chip-remove-hover-bg: #{$paper};
-  --wr-select-chip-more-bg: #{$ink};
-  --wr-select-chip-more-color: #{$paper};
+  --wr-select-chip-more-bg: #{$fill-strong};
+  --wr-select-chip-more-color: #{$ink};
 
   &:hover:not(.wr-select--disabled, .wr-select--readonly, .wr-select--open, :focus-within) {
     --wr-select-bg: var(--wr-brockinger-field-hover);
@@ -577,11 +577,23 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-editor-bg: var(--wr-brockinger-field);
   --wr-editor-border: var(--wr-brockinger-edge);
   --wr-editor-shadow: var(--wr-brockinger-frame);
+  // The frame is an inset shadow, and a fill here would cover it.
+  --wr-editor-toolbar-bg: transparent;
 
   &:focus-within {
     --wr-editor-border: var(--wr-brockinger-edge-focus);
     --wr-editor-shadow: var(--wr-brockinger-frame-focus);
   }
+}
+
+// Today is red, as in the calendar.
+#{$scope} .wr-event-calendar__colhead {
+  --wr-event-calendar-colhead-today-color: #{$red-ink};
+}
+
+#{$scope} .wr-event-calendar__daynum {
+  --wr-event-calendar-daynum-today-color: #{$on-red};
+  --wr-event-calendar-daynum-today-bg: #{$red};
 }
 
 // The cells of a time picker, AM/PM included.
@@ -638,6 +650,14 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-brockinger-toggle-bg: #{$on-red};
   --wr-brockinger-toggle-color: #{$red};
 }
+
+$cell-frame: 0 0 0 2px $ink;
+$cell-frame-focus:
+  0 0 0 2px $ink,
+  inset 0 0 0 3px $ink;
+$choice: ':is(.wr-checkbox, .wr-checkbox-group, .wr-radio-group, .wr-switch)';
+$group: '.wr-form-field:is(:has(.wr-form-field), .wr-schema-form__array > *)';
+$group-not: ':has(.wr-form-field), .wr-schema-form__array > *';
 
 // The cell: a whole `wr-form-field` as one box of a printed form. The label
 // and the hint share the first line, the value has the second, and the frame
@@ -707,7 +727,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   }
 
   // Read-only: the paper, with no hover. An invalid cell stays red.
-  &:not(.wr-form-field--invalid, :has(.wr-form-field)):has(
+  &:not(.wr-form-field--invalid, #{$group-not}):has(
       .wr-input[readonly],
       .wr-textarea--readonly,
       .wr-select--readonly,
@@ -724,23 +744,66 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 }
 
 // Inside a `wr-form` the frame is outside the box, so neighbours a 2px gap
-// apart share one rule.
+// apart share one rule. A choice with no field around it is a cell too.
 #{$scope} .wr-form {
   --wr-form-gap: 2px;
   --wr-form-padding: 2px;
+  --wr-form-choice-padding: 6px 10px 5px;
+  --wr-form-choice-bg: #{$paper};
+  --wr-form-choice-shadow: #{$cell-frame};
 
   > .wr-form-field {
-    --wr-brockinger-cell-frame: 0 0 0 2px #{$ink};
-    --wr-brockinger-cell-frame-focus: 0 0 0 2px #{$ink}, inset 0 0 0 3px #{$ink};
+    --wr-brockinger-cell-frame: #{$cell-frame};
+    --wr-brockinger-cell-frame-focus: #{$cell-frame-focus};
     --wr-form-field-padding: 6px 10px 5px;
   }
+
+  // The outer form has the room for the frames.
+  > .wr-form {
+    --wr-form-padding: 0px;
+  }
+
+  > #{$choice} {
+    --wr-focus-ring-width: 2px;
+    --wr-focus-ring-offset: 2px;
+
+    &:hover {
+      --wr-form-choice-bg: #{$fill};
+    }
+
+    &:focus-within {
+      --wr-form-choice-bg: #{$paper};
+      --wr-form-choice-shadow: #{$cell-frame-focus};
+    }
+
+    &:is(.wr-checkbox--disabled, .wr-switch--disabled) {
+      --wr-form-choice-bg: #{$fill-strong};
+    }
+  }
+}
+
+// A field that holds other fields is a group: it has no box, and neither has a
+// list of a schema form, even while it is empty.
+#{$scope} #{$group} {
+  &,
+  &:hover,
+  &:focus-within {
+    --wr-form-field-bg: transparent;
+    --wr-form-field-shadow: none;
+    --wr-form-field-padding: 0;
+    --wr-form-field-gap: 0.5rem 0.625rem;
+  }
+}
+
+#{$scope} .wr-schema-form {
+  --wr-schema-form-item-border: #{$ink};
 }
 
 // A disabled cell is grey, and all its text is muted. A cell of choices is
 // disabled when every one of them is. A field that holds other fields is never
 // one: their state is their own.
 #{$scope}
-  .wr-form-field:not(.wr-form-field--invalid, :has(.wr-form-field)):is(
+  .wr-form-field:not(.wr-form-field--invalid, #{$group-not}):is(
     :has(
       .wr-input:disabled,
       .wr-textarea--disabled,
@@ -766,8 +829,9 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 }
 
 // An invalid cell is red through and through: the text of the control, its
-// icons, its placeholder and the borders of its boxes.
-#{$scope} .wr-form-field.wr-form-field--invalid {
+// icons, its placeholder and the borders of its boxes. An invalid group says it
+// in its message alone, since the fields in it may well be right.
+#{$scope} .wr-form-field.wr-form-field--invalid:not(#{$group-not}) {
   &,
   &:hover,
   &:focus-within {
@@ -835,7 +899,17 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   }
 }
 
-#{$scope} .wr-form-field :is(.wr-checkbox, .wr-radio, .wr-switch) {
+// The month is the cell's content, so it leaves its own frame.
+#{$scope} .wr-form-field .wr-calendar {
+  --wr-calendar-border-width: 0px;
+}
+
+// The inputs of a range have no padding here to keep the dash off the text.
+#{$scope} .wr-form-field .wr-date-range-picker__separator {
+  --wr-date-range-picker-separator-padding-x: 0.5rem;
+}
+
+#{$scope} :is(.wr-form-field *, .wr-form > *, .wr-form > #{$choice} *):is(.wr-checkbox, .wr-radio, .wr-switch) {
   --wr-checkbox-font-size: 1.0625rem;
   --wr-checkbox-line-height: 1.625rem;
   --wr-radio-font-size: 1.0625rem;
@@ -887,7 +961,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 // Choices. A box has a 2px frame, and the ink fills it when it is on.
 #{$scope} .wr-checkbox {
   --wr-checkbox-size: 1.25rem;
-  --wr-checkbox-radius: 0;
+  --wr-checkbox-radius: 0px;
   --wr-checkbox-border-width: 2px;
   --wr-checkbox-color: var(--wr-brockinger-field-ink);
   --wr-checkbox-bg: var(--wr-brockinger-box);
@@ -963,7 +1037,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-switch-track-width: 2.75rem;
   --wr-switch-track-height: 1.5rem;
   --wr-switch-thumb-size: 0.875rem;
-  --wr-switch-thumb-radius: 0;
+  --wr-switch-thumb-radius: 0px;
   --wr-switch-thumb-shadow: none;
   --wr-switch-track-border-width: 2px;
   --wr-switch-track-border: var(--wr-brockinger-box-edge);
@@ -1012,9 +1086,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-segmented-selected-bg: #{$ink};
   --wr-segmented-selected-color: #{$paper};
   --wr-segmented-padding: 2px;
-  --wr-segmented-radius: 0;
-  --wr-segmented-thumb-radius: 0;
-  --wr-segmented-thumb-shadow: none;
+  --wr-segmented-radius: 0px;
+  --wr-segmented-thumb-radius: 0px;
+  // The options have fractional widths: the thumb laps the rules beside it, or a
+  // hairline of paper shows between them.
+  --wr-segmented-thumb-shadow: 0 0 0 1px #{$ink};
   --wr-segmented-shadow: inset 0 0 0 2px #{$ink};
 }
 
@@ -1028,14 +1104,17 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-slider-thumb-size: 1.75rem;
   --wr-slider-thumb-width: 0.75rem;
   --wr-slider-thumb-height: 1.75rem;
-  --wr-slider-thumb-radius: 0;
+  --wr-slider-thumb-radius: 0px;
   --wr-slider-thumb-shadow: 0 0 0 3px #{$paper};
-  --wr-slider-mark-radius: 0;
+  --wr-slider-mark-radius: 0px;
   --wr-slider-mark-bg: #{$paper};
   --wr-slider-mark-color: #{$ink};
   --wr-slider-mark-active-color: #{$ink};
   --wr-slider-label: #{$ink};
   --wr-slider-mark-label-color: #{$ink};
+  // The thumb hangs under the track, and its paper edge under that.
+  --wr-slider-mark-gap: calc((var(--wr-slider-thumb-height) - var(--wr-slider-track-height)) / 2 + 0.375rem);
+  --wr-slider-label-margin-top: var(--wr-slider-mark-gap);
 
   &:is(.wr-slider--sm, [size='sm']) {
     --wr-slider-track-height: 0.25rem;
@@ -1054,6 +1133,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   &[orientation='vertical'] {
     --wr-slider-thumb-width: var(--wr-slider-thumb-size);
     --wr-slider-thumb-height: 0.75rem;
+    --wr-slider-mark-gap: var(--wr-space-sm);
   }
 
   &:hover:not(.wr-slider--disabled, .wr-slider--readonly) {
@@ -1087,6 +1167,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-calendar-today-shadow: inset 0 -4px 0 #{$red};
   --wr-calendar-today-color: #{$red-ink};
   --wr-calendar-label-font-size: var(--wr-text-xl);
+  --wr-calendar-today-button-font-size: var(--wr-text-sm);
   --wr-calendar-weekday-letter-spacing: 0;
   --wr-calendar-weekdays-border: 2px solid #{$ink};
   --wr-calendar-day-font-weight: var(--wr-font-weight-bold);
@@ -1161,7 +1242,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
 // The current item of a navigation is filled whole.
 #{$scope} .wr-sidebar {
-  --wr-sidebar-badge-radius: 0;
+  --wr-sidebar-badge-radius: 0px;
   --wr-sidebar-row-active-bg: #{$ink};
   --wr-sidebar-row-active-color: #{$paper};
   --wr-sidebar-row-active-icon: #{$paper};
@@ -1349,7 +1430,9 @@ $tinted: ();
 // An avatar is a square of ink.
 #{$scope} .wr-avatar {
   --wr-avatar-content-color: var(--wr-avatar-initials-color);
-  --wr-avatar-radius: 0;
+  --wr-avatar-content-weight: var(--wr-avatar-initials-weight);
+  --wr-avatar-radius: 0px;
+  --wr-avatar-squircle-radius: 0px;
   --wr-avatar-ring: transparent;
 }
 
@@ -1382,6 +1465,18 @@ $tinted: ();
 
 #{$scope} .wr-popover-overlay > * {
   --wr-popover-border: #{$ink};
+}
+
+#{$scope} .wr-popconfirm {
+  --wr-popconfirm-border: #{$ink};
+}
+
+#{$scope} .wr-tour-popup {
+  --wr-tour-popup-border: #{$ink};
+}
+
+#{$scope} .wr-line-chart__tooltip {
+  --wr-line-chart-tooltip-border: #{$ink};
 }
 
 #{$scope} .wr-dropdown-menu {
@@ -1474,35 +1569,37 @@ $tinted: ();
 
 // What is round by habit and not by meaning becomes square.
 #{$scope} .wr-back-top__button {
-  --wr-back-top-radius: 0;
+  --wr-back-top-radius: 0px;
 }
 
 #{$scope} .wr-speed-dial__trigger {
-  --wr-speed-dial-radius: 0;
+  --wr-speed-dial-radius: 0px;
 }
 
 #{$scope} .wr-speed-dial__action {
-  --wr-speed-dial-action-radius: 0;
+  --wr-speed-dial-action-radius: 0px;
+  --wr-speed-dial-action-border: #{$ink};
 }
 
 #{$scope} .wr-carousel :is(.wr-carousel__nav, .wr-carousel__toggle, .wr-carousel__dot) {
-  --wr-carousel-nav-radius: 0;
-  --wr-carousel-toggle-radius: 0;
-  --wr-carousel-dot-radius: 0;
+  --wr-carousel-nav-radius: 0px;
+  --wr-carousel-toggle-radius: 0px;
+  --wr-carousel-dot-radius: 0px;
 }
 
 #{$scope} .wr-compare__handle {
-  --wr-compare-handle-radius: 0;
+  --wr-compare-handle-radius: 0px;
 }
 
 #{$scope} .wr-color-picker {
-  --wr-color-picker-slider-radius: 0;
+  --wr-color-picker-border: #{$ink};
+  --wr-color-picker-slider-radius: 0px;
 }
 
 #{$scope} .wr-color-picker__thumb {
-  --wr-color-picker-thumb-radius: 0;
+  --wr-color-picker-thumb-radius: 0px;
 }
 
 #{$scope} .wr-image-cropper__handle {
-  --wr-image-cropper-handle-radius: 0;
+  --wr-image-cropper-handle-radius: 0px;
 }

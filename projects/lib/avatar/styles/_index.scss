@@ -20,6 +20,7 @@
   // square look. Variant modifiers below override the radius / corner
   // treatment.
   --wr-avatar-radius: 10%;
+  --wr-avatar-squircle-radius: 18%;
   --wr-avatar-img-opacity: 0;
   --wr-avatar-ring: var(--wr-border-strong);
   // The most of the box projected initials may take, as a share of the size the
@@ -34,8 +35,9 @@
   --wr-avatar-bg: transparent;
   --wr-avatar-initials-color: var(--wr-color-on-surface);
   --wr-avatar-initials-weight: var(--wr-font-weight-semibold);
-  // Projected content keeps the colour of the text around the avatar.
+  // Projected content keeps the colour and the weight of the text around the avatar.
   --wr-avatar-content-color: inherit;
+  --wr-avatar-content-weight: inherit;
   --wr-avatar-spinner-color: var(--wr-color-on-surface-muted);
 
   display: inline-flex;
@@ -49,6 +51,11 @@
   color: var(--wr-avatar-content-color, inherit);
   box-shadow: inset 0 0 0 1px var(--wr-avatar-ring);
 
+  // Zero specificity: a weight an app sets on its avatar wins.
+  :where(&) {
+    font-weight: var(--wr-avatar-content-weight, inherit);
+  }
+
   &--square {
     --wr-avatar-radius: 0;
   }
@@ -61,7 +68,7 @@
     // iOS-style smooth corners. `corner-shape: squircle` is supported
     // where supported; browsers without it fall back to the same 10%
     // radius as `shape="rounded"`, which is the closest visual match.
-    @include theme.smooth-br(18%);
+    @include theme.smooth-br(var(--wr-avatar-squircle-radius));
   }
 
   &--loaded {

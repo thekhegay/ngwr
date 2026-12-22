@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2612 hook(s) across 123 page(s). A property is here only when the
+ * 2618 hook(s) across 123 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 85 declaration(s) are one component setting
@@ -751,6 +751,7 @@ export const CSS_VARS = {
     vars: [
       { name: "--wr-avatar-bg", default: "transparent", scope: ".wr-avatar", overrides: 2 },
       { name: "--wr-avatar-content-color", default: "inherit", scope: ".wr-avatar" },
+      { name: "--wr-avatar-content-weight", default: "inherit", scope: ".wr-avatar" },
       { name: "--wr-avatar-group-fallback-overlap", default: "0.1", scope: ".wr-avatar-group" },
       { name: "--wr-avatar-group-more-bg", default: "var(--wr-color-fill-subtle)", scope: ".wr-avatar-group" },
       { name: "--wr-avatar-group-more-color", default: "var(--wr-color-on-surface)", scope: ".wr-avatar-group" },
@@ -764,6 +765,7 @@ export const CSS_VARS = {
       { name: "--wr-avatar-radius", default: "10%", scope: ".wr-avatar", overrides: 2 },
       { name: "--wr-avatar-ring", default: "var(--wr-border-strong)", scope: ".wr-avatar", overrides: 1 },
       { name: "--wr-avatar-spinner-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-avatar" },
+      { name: "--wr-avatar-squircle-radius", default: "18%", scope: ".wr-avatar" },
     ],
   },
   "reference/components/back-top": {
@@ -948,6 +950,7 @@ export const CSS_VARS = {
       { name: "--wr-calendar-padding", default: "var(--wr-space-md)", scope: ".wr-calendar" },
       { name: "--wr-calendar-quarters-gap", default: "var(--wr-space-xs)", scope: ".wr-calendar" },
       { name: "--wr-calendar-radius", default: "var(--wr-border-radius-base)", scope: ".wr-calendar" },
+      { name: "--wr-calendar-today-button-font-size", default: "var(--wr-calendar-label-font-size)", scope: ".wr-calendar" },
       { name: "--wr-calendar-today-color", default: "var(--wr-calendar-accent-ink)", scope: ".wr-calendar" },
       { name: "--wr-calendar-today-shadow", default: "inset 0 0 0 1px var(--wr-calendar-accent)", scope: ".wr-calendar" },
       { name: "--wr-calendar-weekday-font-size", default: "var(--wr-text-xs)", scope: ".wr-calendar" },
@@ -1738,6 +1741,9 @@ export const CSS_VARS = {
   "reference/components/form": {
     subpath: "ngwr/form",
     vars: [
+      { name: "--wr-form-choice-bg", default: "transparent", scope: ".wr-form" },
+      { name: "--wr-form-choice-padding", default: "0", scope: ".wr-form" },
+      { name: "--wr-form-choice-shadow", default: "none", scope: ".wr-form" },
       { name: "--wr-form-columns", default: "1", scope: ".wr-form", host: true },
       { name: "--wr-form-error-color", default: "var(--wr-color-danger-ink)", scope: ".wr-form-error" },
       { name: "--wr-form-error-font-size", default: "var(--wr-text-xs)", scope: ".wr-form-error" },
