@@ -172,7 +172,7 @@
     background: var(--wr-color-surface);
     border: 1px solid color-mix(in srgb, var(--wr-color-on-surface) 18%, transparent);
     border-bottom-width: 2px;
-    border-radius: var(--ngwr-kbd-radius, 4px);
+    border-radius: calc(4px * var(--ngwr-round, 1));
     color: var(--wr-color-on-surface);
     font-family: var(--wr-font-family-mono, ui-monospace, monospace);
     font-size: 0.625rem;
@@ -196,7 +196,7 @@
       flex: 0 0 auto;
       width: 2.5rem;
       --wr-skeleton-height: 2.5rem;
-      --wr-skeleton-radius: var(--ngwr-avatar-radius, 50%);
+      --wr-skeleton-radius: calc(50% * var(--ngwr-round, 1));
     }
 
     &-lines {
@@ -208,7 +208,7 @@
 
     &-line {
       --wr-skeleton-height: 0.5rem;
-      --wr-skeleton-radius: var(--ngwr-skeleton-line-radius, 999px);
+      --wr-skeleton-radius: calc(999px * var(--ngwr-round, 1));
 
       &--xs {
         width: 35%;
@@ -391,7 +391,7 @@
     justify-content: center;
     width: 2.5rem;
     height: 2.5rem;
-    border-radius: var(--ngwr-avatar-radius, 50%);
+    border-radius: calc(50% * var(--ngwr-round, 1));
     // One opaque fill, where this was a flat two-stop gradient laid over white.
     // That construction hid a real AA failure from every gate: a contrast
     // checker reads `background-color`, so axe measured the muted label against

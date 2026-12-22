@@ -103,5 +103,5 @@
   // drawn at the far end of the cell facing the wrong way.
   border-inline-start: 1px solid color-mix(in srgb, var(--wr-color-on-surface-muted) 40%, transparent);
   border-bottom: 1px solid color-mix(in srgb, var(--wr-color-on-surface-muted) 40%, transparent);
-  border-end-start-radius: var(--ngwr-branch-radius, 0.25rem);
+  border-end-start-radius: calc(0.25rem * var(--ngwr-round, 1));
 }

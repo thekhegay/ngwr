@@ -1134,6 +1134,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
 // The current item of a navigation is filled whole.
 #{$scope} .wr-sidebar {
+  --wr-sidebar-badge-radius: 0;
   --wr-sidebar-row-active-bg: #{$ink};
   --wr-sidebar-row-active-color: #{$paper};
   --wr-sidebar-row-active-icon: #{$paper};

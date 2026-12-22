@@ -16,7 +16,7 @@
     gap: 1.5rem;
     margin-inline: calc(-1 * var(--ngwr-home-themes-bleed));
     padding: var(--ngwr-home-themes-bleed);
-    border-radius: var(--ngwr-stage-radius, 2rem);
+    border-radius: calc(2rem * var(--ngwr-round, 1));
     background: var(--wr-color-canvas);
 
     @include bp.media-up(xl) {
