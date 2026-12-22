@@ -46,6 +46,9 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
   --wr-table-font-size: var(--wr-text-sm);
   --wr-table-line-height: var(--wr-text-sm-leading);
   --wr-table-head-bg: var(--wr-color-fill);
+  // The rule under the head, for a theme that sets it apart from the row rules.
+  --wr-table-head-border: var(--wr-table-border);
+  --wr-table-head-border-width: 1px;
   --wr-table-head-font-size: var(--wr-text-xs);
   --wr-table-head-font-weight: var(--wr-font-weight-semibold);
   --wr-table-row-hover: var(--wr-color-fill-subtle);
@@ -192,6 +195,7 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
   &__th {
     position: relative;
     background: var(--wr-table-head-bg);
+    border-bottom: var(--wr-table-head-border-width) solid var(--wr-table-head-border);
     color: var(--wr-table-head-color);
     font-weight: var(--wr-table-head-font-weight);
     font-size: var(--wr-table-head-font-size);
@@ -1630,6 +1634,7 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     --wr-table-filter-search-bg: transparent;
     --wr-table-filter-search-border: var(--wr-border-base);
     --wr-table-filter-search-shadow: none;
+    --wr-table-filter-search-focus-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-focus-field-halo);
     --wr-table-filter-search-font-size: var(--wr-text-sm);
     --wr-table-filter-item-gap: var(--wr-space-sm);
     --wr-table-filter-item-padding: var(--wr-space-sm);
@@ -1686,7 +1691,7 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     &:focus {
       border-color: var(--wr-color-primary);
       outline: none;
-      box-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-focus-field-halo);
+      box-shadow: var(--wr-table-filter-search-focus-shadow);
     }
   }
 

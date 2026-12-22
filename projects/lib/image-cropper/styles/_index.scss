@@ -94,12 +94,13 @@
   }
 
   &__handle {
+    --wr-image-cropper-handle-radius: 50%;
     position: absolute;
     width: 0.75rem;
     height: 0.75rem;
     background: var(--wr-image-cropper-handle-bg);
     border: 1px solid var(--wr-image-cropper-handle-border);
-    border-radius: 50%;
+    border-radius: var(--wr-image-cropper-handle-radius);
     box-shadow: 0 0 0 1px var(--wr-image-cropper-handle-edge);
     box-sizing: border-box;
 

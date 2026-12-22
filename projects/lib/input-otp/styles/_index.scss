@@ -5,6 +5,7 @@
   --wr-input-otp-bg: var(--wr-color-surface);
   --wr-input-otp-border: var(--wr-border-base);
   --wr-input-otp-shadow: none;
+  --wr-input-otp-focus-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-focus-field-halo);
   --wr-input-otp-color: var(--wr-color-on-surface);
   --wr-input-otp-focus: var(--wr-color-primary);
   --wr-input-otp-size: 2.5rem; // md cell (40px)
@@ -59,7 +60,7 @@
 
     &:focus {
       border-color: var(--wr-input-otp-focus);
-      box-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-focus-field-halo);
+      box-shadow: var(--wr-input-otp-focus-shadow);
     }
 
     // A read-only box still takes focus, still answers the arrow keys and still

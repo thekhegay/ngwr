@@ -12,10 +12,13 @@
   --wr-select-border: var(--wr-border-base);
   --wr-select-border-hover: var(--wr-border-strong);
   --wr-select-shadow: none;
+  --wr-select-focus-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-focus-field-halo);
   --wr-select-radius: var(--wr-control-radius-md);
   --wr-select-padding-y: var(--wr-control-padding-y-md);
   --wr-select-padding-x: var(--wr-control-padding-x-md);
   --wr-select-font-size: var(--wr-control-font-size-md);
+  // No weight of its own: the hook is for a theme.
+  --wr-select-font-weight: inherit;
   --wr-select-line-height: var(--wr-control-line-height-md);
   // The line follows the field's text floor, so 16px text on a phone never sits on a shorter line.
   --_line: max(var(--wr-select-line-height), calc(var(--wr-density-field-font-min, 0px) * 1.25));
@@ -185,6 +188,7 @@
       calc(var(--wr-select-padding-x) * var(--wr-density-x, 1));
     font-family: var(--wr-select-font-family);
     font-size: max(var(--wr-select-font-size), var(--wr-density-field-font-min, 0px));
+    font-weight: var(--wr-select-font-weight, inherit);
     line-height: var(--_line);
     cursor: pointer;
     text-align: start;
@@ -232,7 +236,7 @@
 
   &--open &__trigger {
     border-color: var(--wr-select-border-focus);
-    box-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-focus-field-halo);
+    box-shadow: var(--wr-select-focus-shadow);
   }
 
   &__value,
@@ -303,7 +307,7 @@
 
     &:focus-within {
       border-color: var(--wr-select-border-focus);
-      box-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-focus-field-halo);
+      box-shadow: var(--wr-select-focus-shadow);
     }
   }
 
@@ -351,7 +355,7 @@
 
     &:focus-within {
       border-color: var(--wr-select-border-focus);
-      box-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-focus-field-halo);
+      box-shadow: var(--wr-select-focus-shadow);
     }
   }
 

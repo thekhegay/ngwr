@@ -23,6 +23,8 @@
   --wr-textarea-padding-x: var(--wr-control-padding-x-md);
   --wr-textarea-font-family: var(--wr-font-family-base);
   --wr-textarea-font-size: var(--wr-text-sm);
+  // No weight of its own: the hook is for a theme.
+  --wr-textarea-font-weight: inherit;
   --wr-textarea-line-height: var(--wr-control-line-height-md);
   // The line follows the field's text floor, so 16px text on a phone never sits on a shorter line.
   --_line: max(var(--wr-textarea-line-height), calc(var(--wr-density-field-font-min, 0px) * 1.25));
@@ -146,6 +148,7 @@
     color: inherit;
     font-family: var(--wr-textarea-font-family);
     font-size: max(var(--wr-textarea-font-size), var(--wr-density-field-font-min, 0px));
+    font-weight: var(--wr-textarea-font-weight, inherit);
     line-height: var(--_line);
     padding: calc(var(--wr-textarea-padding-y) * var(--wr-density-y, 1))
       calc(var(--wr-textarea-padding-x) * var(--wr-density-x, 1));

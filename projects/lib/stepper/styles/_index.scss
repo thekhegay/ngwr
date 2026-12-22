@@ -25,6 +25,12 @@ $header-padding-block: 0.25rem;
   --wr-stepper-accent-ink: var(--wr-color-primary-ink);
   --wr-stepper-accent-soft: var(--wr-color-primary-soft);
   --wr-stepper-indicator-completed-color: var(--wr-color-surface);
+  // The current step, apart from the accent a completed one takes.
+  --wr-stepper-indicator-active-bg: var(--wr-stepper-accent-soft);
+  --wr-stepper-indicator-active-border: var(--wr-stepper-accent);
+  --wr-stepper-indicator-active-color: var(--wr-stepper-accent-ink);
+  --wr-stepper-indicator-border-width: 1.5px;
+  --wr-stepper-connector-width: 1.5px;
 
   display: flex;
   flex-direction: column;
@@ -144,7 +150,7 @@ $header-padding-block: 0.25rem;
     width: var(--wr-stepper-indicator-size);
     height: var(--wr-stepper-indicator-size);
     border-radius: 50%;
-    border: 1.5px solid var(--wr-stepper-indicator-border);
+    border: var(--wr-stepper-indicator-border-width) solid var(--wr-stepper-indicator-border);
     background: var(--wr-stepper-indicator-bg);
     color: var(--wr-stepper-muted);
     font-size: var(--wr-stepper-indicator-font-size);
@@ -167,9 +173,9 @@ $header-padding-block: 0.25rem;
   // colour and survives both greyscale and forced-colors.
   &__header--active &__indicator {
     border-width: 3px;
-    border-color: var(--wr-stepper-accent);
-    color: var(--wr-stepper-accent-ink);
-    background: var(--wr-stepper-accent-soft);
+    border-color: var(--wr-stepper-indicator-active-border);
+    color: var(--wr-stepper-indicator-active-color);
+    background: var(--wr-stepper-indicator-active-bg);
   }
 
   // A step `linear` has not opened yet renders a DISABLED button that looked
@@ -301,7 +307,7 @@ $header-padding-block: 0.25rem;
     --wr-stepper-connector-margin-block: var(--wr-space-xs);
 
     flex: 1 1 auto;
-    height: 1.5px;
+    height: var(--wr-stepper-connector-width);
     background: var(--wr-stepper-connector);
     min-width: 1rem;
     // The row aligns its children to the block start now, so the line has to
@@ -309,7 +315,9 @@ $header-padding-block: 0.25rem;
     // Button padding, plus half a circle, less half the line's own thickness.
     // Same y the centred version produced for a row of equal-height steps — and
     // unlike it, the same y when one step grows a hint line.
-    margin-block-start: calc(#{$header-padding-block} + var(--wr-stepper-indicator-size) / 2 - 0.75px);
+    margin-block-start: calc(
+      #{$header-padding-block} + var(--wr-stepper-indicator-size) / 2 - var(--wr-stepper-connector-width) / 2
+    );
     margin-inline: var(--wr-stepper-connector-margin-inline);
   }
 
@@ -359,7 +367,7 @@ $header-padding-block: 0.25rem;
   }
 
   .wr-stepper--responsive:not(.wr-stepper--vertical) .wr-stepper__connector {
-    width: 1.5px;
+    width: var(--wr-stepper-connector-width);
     min-width: 0;
     min-height: 1.25rem;
     height: auto;

@@ -308,6 +308,7 @@
   --wr-time-picker-cell-bg: var(--wr-time-picker-bg);
   --wr-time-picker-cell-border: var(--wr-time-picker-border);
   --wr-time-picker-cell-shadow: none;
+  --wr-time-picker-cell-focus-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-focus-field-halo);
   // The AM/PM label is drawn by `&__col--ampm &__label`, a modifier selector —
   // its hooks are declared here so the documented default is the base one.
   --wr-time-picker-label-radius: var(--wr-border-radius-sm);
@@ -408,7 +409,7 @@
 
     &:focus {
       border-color: var(--wr-time-picker-input-border-focus);
-      box-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-focus-field-halo);
+      box-shadow: var(--wr-time-picker-cell-focus-shadow);
     }
 
     &:disabled {

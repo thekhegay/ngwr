@@ -35,13 +35,14 @@
   }
 
   &__button {
+    --wr-back-top-radius: 50%;
     width: var(--wr-back-top-size);
     height: var(--wr-back-top-size);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     border: 0;
-    border-radius: 50%;
+    border-radius: var(--wr-back-top-radius);
     background: var(--wr-back-top-bg);
     color: var(--wr-back-top-color);
     cursor: pointer;

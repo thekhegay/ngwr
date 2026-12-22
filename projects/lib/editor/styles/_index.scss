@@ -30,6 +30,7 @@
   --wr-editor-border: var(--wr-border-base);
   --wr-editor-radius: var(--wr-control-radius-md);
   --wr-editor-ring: transparent;
+  --wr-editor-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-editor-ring);
   --wr-editor-min-height: 8rem;
   --wr-editor-max-height: none;
   --wr-editor-padding-y: var(--wr-space-sm);
@@ -81,7 +82,7 @@
   color: var(--wr-editor-color);
   border: 1px solid var(--wr-editor-border);
   @include theme.smooth-br(var(--wr-editor-radius));
-  box-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-editor-ring);
+  box-shadow: var(--wr-editor-shadow);
   transition:
     border-color var(--wr-transition-base),
     background var(--wr-transition-base);

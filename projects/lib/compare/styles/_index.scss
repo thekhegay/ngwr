@@ -110,6 +110,7 @@
   }
 
   &__handle {
+    --wr-compare-handle-radius: 50%;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -122,7 +123,7 @@
     height: 2rem;
     background: var(--wr-compare-handle-bg);
     color: var(--wr-compare-handle-color);
-    border-radius: 50%;
+    border-radius: var(--wr-compare-handle-radius);
     box-shadow: var(--wr-compare-handle-shadow);
     pointer-events: none;
   }
