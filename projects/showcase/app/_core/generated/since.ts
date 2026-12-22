@@ -64,6 +64,7 @@ export const SINCE = {
   "guides/scrollbar": "15.7.0",
   "guides/state-in-the-address": "17.9.0",
   "guides/themes/brockinger": "17.12.0",
+  "guides/themes/danneburn": "17.12.0",
   "guides/themes/overview": "17.11.0",
   "guides/themes/ramsive": "17.11.0",
   "guides/themes/rodkovsky": "17.12.0",

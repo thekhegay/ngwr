@@ -412,6 +412,7 @@ export const DOC_ROUTES: Readonly<
   "guides/state-in-the-address": {"title":"State in the address","kind":"Guide","labels":["Guide"],"description":"Keep the tab, the page, the sort and the filters in the query string, so a reload, Back and a shared link land on the same screen."},
   "guides/testing": {"title":"Testing","kind":"Guide","labels":[],"description":"Drive ngwr components from your specs with Angular CDK test harnesses."},
   "guides/themes/brockinger": {"title":"Brockinger","kind":"Guide","labels":["Core"],"description":"A Swiss poster: paper, ink and one red, with no radius and no shadow."},
+  "guides/themes/danneburn": {"title":"Danneburn","kind":"Guide","labels":["Core"],"description":"A standards manual of the seventies: a white page, one round line, capsules and a red lamp."},
   "guides/themes/overview": {"title":"Themes","kind":"Guide","labels":["Core"],"description":"A theme is an opt-in stylesheet that restyles the catalog through tokens and component hooks."},
   "guides/themes/ramsive": {"title":"Ramsive","kind":"Guide","labels":["Core"],"description":"Raised keys, inset wells and nested corners over a warm canvas."},
   "guides/themes/rodkovsky": {"title":"Rodkovsky","kind":"Guide","labels":["Core"],"description":"A poster of the twenties: warm paper, ink, red, blue and ochre, condensed capitals and double frames."},
