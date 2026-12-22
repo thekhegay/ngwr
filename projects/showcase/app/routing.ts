@@ -22,6 +22,14 @@ export const routing: Routes = [
     loadComponent: () => import('./_themes/themes'),
   },
   {
+    path: `${ROUTES.themes.path}/${ROUTES.themes.ramsive.path}`,
+    loadComponent: () => import('./_themes/ramsive/ramsive'),
+  },
+  {
+    path: `${ROUTES.themes.path}/${ROUTES.themes.brockinger.path}`,
+    loadComponent: () => import('./_themes/brockinger/brockinger'),
+  },
+  {
     path: '',
     loadComponent: () => import('#layout'),
     children: [

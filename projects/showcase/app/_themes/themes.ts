@@ -29,7 +29,7 @@ import { ThemePicker } from './theme-picker/theme-picker';
 
 import { DocCodeComponent } from '#core/components';
 import { MetaService } from '#core/services';
-import { ROUTES, wrPath } from '#routes';
+import { ROUTES, wrLink, wrPath } from '#routes';
 
 type Period = 'week' | 'month' | 'year';
 
@@ -102,6 +102,12 @@ export default class ThemesPage {
   protected readonly guide = wrPath(ROUTES.guides, ROUTES.guides.themes, ROUTES.guides.themes.overview);
   protected readonly ramsive = wrPath(ROUTES.guides, ROUTES.guides.themes, ROUTES.guides.themes.ramsive);
   protected readonly brockinger = wrPath(ROUTES.guides, ROUTES.guides.themes, ROUTES.guides.themes.brockinger);
+
+  /** Each theme on a page that wears it. */
+  protected readonly pages = [
+    wrLink(ROUTES.themes, ROUTES.themes.ramsive),
+    wrLink(ROUTES.themes, ROUTES.themes.brockinger),
+  ];
 
   protected readonly delivery = signal<string | null>('courier');
   protected readonly quantity = signal<number | null>(2);

@@ -1,0 +1,27 @@
+<ngwr-theme-page name="ramsive" label="Ramsive" layout="panels" [notes]="notes" [guide]="guide">
+  <div class="ngwr-ramsive" themePoster>
+    <div class="container">
+      <header class="ngwr-ramsive__intro">
+        <h1 class="ngwr-ramsive__title" wrTypography variant="h1">ramsive</h1>
+        <p>
+          <strong>Turn it, press it, slide it.</strong> A tribute to Dieter Rams and Jony Ive: the keys and dials of
+          Braun, the soft light and nested corners of Apple.
+        </p>
+        <p>
+          The radio is made of catalog components. It plays nothing, but every dial turns. The theme is not affiliated
+          with or endorsed by either of them, or by Braun or Apple.
+        </p>
+      </header>
+      <ngwr-receiver />
+    </div>
+  </div>
+
+  <ngwr-theme-section
+    title="Calculator"
+    data-span="5"
+    note="The same buttons in a grid, like the keys of a pocket calculator. It really counts."
+    [parts]="keys"
+  >
+    <ngwr-calculator />
+  </ngwr-theme-section>
+</ngwr-theme-page>
