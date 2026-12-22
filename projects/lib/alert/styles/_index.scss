@@ -61,6 +61,16 @@ $alert-colors: (
   --wr-alert-icon-color: var(--wr-alert-title);
   // Centres the icon on the title's first line.
   --wr-alert-icon-margin-top: calc((var(--wr-alert-title-line-height) - var(--wr-alert-icon-size)) / 2);
+  // The sign as a plate: the box around the glyph, apart from the glyph's size.
+  --wr-alert-icon-width: var(--wr-alert-icon-size);
+  --wr-alert-icon-height: var(--wr-alert-icon-size);
+  --wr-alert-icon-padding: 0;
+  --wr-alert-icon-margin: var(--wr-alert-icon-margin-top) 0 0;
+  --wr-alert-icon-bg: transparent;
+  --wr-alert-border-width: 1px;
+  --wr-alert-title-font-family: var(--wr-alert-font-family);
+  --wr-alert-title-text-transform: inherit;
+  --wr-alert-title-letter-spacing: inherit;
   --wr-alert-font-family: var(--wr-font-family-base);
   --wr-alert-title-font-size: var(--wr-text-sm);
   --wr-alert-title-font-weight: var(--wr-font-weight-semibold);
@@ -74,7 +84,7 @@ $alert-colors: (
   --wr-alert-actions-margin-top: var(--wr-space-xs);
 
   background: var(--wr-alert-bg);
-  border: 1px solid var(--wr-alert-border);
+  border: var(--wr-alert-border-width) solid var(--wr-alert-border);
   @include theme.smooth-br(var(--wr-alert-radius));
   padding: var(--wr-alert-padding-y) var(--wr-alert-padding-x);
 
@@ -84,12 +94,18 @@ $alert-colors: (
 
   &__icon {
     flex: 0 0 auto;
-    width: var(--wr-alert-icon-size);
-    height: var(--wr-alert-icon-size);
-    margin-top: var(--wr-alert-icon-margin-top);
+    width: var(--wr-alert-icon-width);
+    height: var(--wr-alert-icon-height);
+    margin: var(--wr-alert-icon-margin);
     color: var(--wr-alert-icon-color);
     // A custom `<wr-icon>` sizes via this var, not width/height.
     --wr-icon-size: var(--wr-alert-icon-size);
+
+    // Zero specificity: an app's own element rule wins.
+    :where(&) {
+      padding: var(--wr-alert-icon-padding);
+      background: var(--wr-alert-icon-bg);
+    }
   }
 
   // `<wr-icon>` sets `color: inherit` on its own host at equal specificity;
@@ -109,10 +125,16 @@ $alert-colors: (
   &__title {
     margin: 0;
     color: var(--wr-alert-title);
-    font-family: var(--wr-alert-font-family);
+    font-family: var(--wr-alert-title-font-family);
     font-size: var(--wr-alert-title-font-size);
     font-weight: var(--wr-alert-title-font-weight);
     line-height: var(--wr-alert-title-line-height);
+
+    // Zero specificity: an app's own `p` rule wins.
+    :where(&) {
+      text-transform: var(--wr-alert-title-text-transform, inherit);
+      letter-spacing: var(--wr-alert-title-letter-spacing, inherit);
+    }
   }
 
   // Projected content reads as the message does. Hidden while empty, so an alert

@@ -98,6 +98,7 @@
             [attr.stroke]="s.color"
             [attr.stroke-dasharray]="s.dash || null"
             [attr.data-wr-series]="s.index"
+            [attr.data-wr-lone]="s.lone ? '' : null"
             stroke-linecap="round"
             stroke-linejoin="round"
             vector-effect="non-scaling-stroke"

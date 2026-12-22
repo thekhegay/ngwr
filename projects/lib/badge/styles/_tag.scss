@@ -36,6 +36,12 @@
   // Zero leading would otherwise shrink the tag 22px -> 21px, so the box is
   // floored explicitly instead of being an accident of the line height.
   --wr-tag-min-height: 1.375rem;
+  // The width of the edge, the case and the spacing of the text, and how far
+  // below the middle of its line it stands, for a face whose letters sit high.
+  --wr-tag-border-width: 1px;
+  --wr-tag-text-transform: inherit;
+  --wr-tag-letter-spacing: inherit;
+  --wr-tag-label-shift: 0px;
   // The remove button reads the tag's own colour and radius, so it follows
   // every variant: contrast on a fill, ink on a tint, round in a pill. Its box
   // is the tag's content height, 22px less the border and the block padding.
@@ -51,10 +57,12 @@
 
   color: var(--wr-tag-color);
   background: var(--wr-tag-bg);
-  border: 1px solid var(--wr-tag-border);
+  border: var(--wr-tag-border-width) solid var(--wr-tag-border);
   border-radius: var(--wr-tag-radius);
   min-height: var(--wr-tag-min-height);
-  padding: calc(var(--wr-tag-padding-y) * var(--wr-density-y, 1)) calc(var(--wr-tag-padding-x) * var(--wr-density-x, 1));
+  padding: calc(var(--wr-tag-padding-y) * var(--wr-density-y, 1) + var(--wr-tag-label-shift))
+    calc(var(--wr-tag-padding-x) * var(--wr-density-x, 1))
+    calc(var(--wr-tag-padding-y) * var(--wr-density-y, 1) - var(--wr-tag-label-shift));
   font-family: var(--wr-tag-font-family);
   font-size: var(--wr-tag-font-size);
   font-weight: var(--wr-tag-font-weight);
@@ -63,6 +71,12 @@
     color var(--wr-transition-base),
     background-color var(--wr-transition-base),
     border-color var(--wr-transition-base);
+
+  // Zero specificity: an app's own element rule wins.
+  :where(&) {
+    text-transform: var(--wr-tag-text-transform, inherit);
+    letter-spacing: var(--wr-tag-letter-spacing, inherit);
+  }
 
   // Shape
   &--rounded,

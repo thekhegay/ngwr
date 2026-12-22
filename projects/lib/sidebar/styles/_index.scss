@@ -18,6 +18,8 @@
   // set it to 0 on `.wr-sidebar`, not on the container: this declaration shadows
   // anything inherited.
   --wr-sidebar-padding: var(--wr-space-sm);
+  --wr-sidebar-bg: transparent;
+  --wr-sidebar-shadow: none;
   --wr-sidebar-font-family: var(--wr-font-family-base);
   // 2px between rows and above a nested list, 6px under an open group. 2px is
   // below the scale's first step and 6px falls between xs and sm, so both stay
@@ -92,6 +94,12 @@
   padding: var(--wr-sidebar-padding);
   font-family: var(--wr-sidebar-font-family);
   color: var(--wr-sidebar-color);
+
+  // Zero specificity: an app's own element rule wins.
+  :where(&) {
+    background: var(--wr-sidebar-bg);
+    box-shadow: var(--wr-sidebar-shadow);
+  }
 
   // A grey current row, for a shell that keeps its primary for the page's own
   // actions. One step above the hover fill, so the current row and a hovered

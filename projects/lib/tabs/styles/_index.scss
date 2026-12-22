@@ -13,7 +13,16 @@
   --wr-tabs-indicator: var(--wr-color-primary);
   --wr-tabs-indicator-width: 2px;
   --wr-tabs-border-width: 1px;
+  // The open tab as a plate, the fill under the pointer, the case and the
+  // spacing of the titles, and how far below the middle of its line a title
+  // stands, for a face whose letters sit high.
+  --wr-tabs-active-bg: transparent;
+  --wr-tabs-hover-bg: transparent;
+  --wr-tabs-text-transform: inherit;
+  --wr-tabs-letter-spacing: inherit;
+  --wr-tabs-label-shift: 0px;
   --wr-tabs-font-family: var(--wr-font-family-base);
+  --wr-tabs-tab-font-family: inherit;
   --wr-tabs-font-size: var(--wr-control-font-size-md);
   --wr-tabs-font-weight: var(--wr-font-weight-medium);
   --wr-tabs-line-height: var(--wr-control-line-height-md);
@@ -111,6 +120,7 @@
     padding: calc(var(--wr-tabs-padding-y) * var(--wr-density-y, 1)) var(--wr-tabs-padding-x);
     color: var(--wr-tabs-color);
     font: inherit;
+    font-family: var(--wr-tabs-tab-font-family, inherit);
     font-size: var(--wr-tabs-font-size);
     font-weight: var(--wr-tabs-font-weight);
     line-height: var(--wr-tabs-line-height);
@@ -122,12 +132,26 @@
       color var(--wr-transition-base),
       border-color var(--wr-transition-base);
 
+    // Zero specificity: an app's own `button` or `a` rule wins.
+    :where(&) {
+      text-transform: var(--wr-tabs-text-transform, inherit);
+      letter-spacing: var(--wr-tabs-letter-spacing, inherit);
+    }
+
+    // A native button does not inherit these two: the user agent resets them.
+    @at-root :where(button#{&}) {
+      text-transform: var(--wr-tabs-text-transform, none);
+      letter-spacing: var(--wr-tabs-letter-spacing, normal);
+    }
+
     &:hover:not(.wr-tabs__tab--active):not(.wr-tabs__tab--disabled):not(:disabled) {
       color: var(--wr-tabs-color-hover);
+      background: var(--wr-tabs-hover-bg);
     }
 
     &--active {
       color: var(--wr-tabs-color-active);
+      background: var(--wr-tabs-active-bg);
       border-bottom-color: var(--wr-tabs-indicator);
     }
 
@@ -146,6 +170,11 @@
       opacity: var(--wr-disabled-opacity);
       cursor: not-allowed;
     }
+  }
+
+  :where(&__tab-label) {
+    position: relative;
+    inset-block-start: var(--wr-tabs-label-shift);
   }
 
   &__icon {

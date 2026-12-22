@@ -132,6 +132,14 @@
   --wr-form-field-control-min-width: auto;
   --wr-form-field-control-line-height: inherit;
   --wr-form-field-error-font-weight: inherit;
+  // The label as a sign: its plate, its face, and a plate beside the control.
+  --wr-form-field-label-bg: transparent;
+  --wr-form-field-label-padding: 0;
+  --wr-form-field-label-font-family: inherit;
+  --wr-form-field-label-text-transform: inherit;
+  --wr-form-field-label-letter-spacing: inherit;
+  --wr-form-field-control-padding: 0;
+  --wr-form-field-control-bg: transparent;
 
   display: flex;
   flex-flow: var(--wr-form-field-flow);
@@ -155,6 +163,15 @@
     font-size: var(--wr-form-field-label-font-size);
     font-weight: var(--wr-form-field-label-font-weight);
     line-height: var(--wr-form-field-label-line-height);
+
+    // Zero specificity: an app's own `label` rule wins.
+    :where(&) {
+      padding: var(--wr-form-field-label-padding);
+      background: var(--wr-form-field-label-bg);
+      font-family: var(--wr-form-field-label-font-family, inherit);
+      text-transform: var(--wr-form-field-label-text-transform, inherit);
+      letter-spacing: var(--wr-form-field-label-letter-spacing, inherit);
+    }
   }
 
   &__required {
@@ -174,6 +191,11 @@
     flex-basis: var(--wr-form-field-control-basis);
     min-width: var(--wr-form-field-control-min-width);
     line-height: var(--wr-form-field-control-line-height);
+
+    :where(&) {
+      padding: var(--wr-form-field-control-padding);
+      background: var(--wr-form-field-control-bg);
+    }
   }
 
   &__hint {

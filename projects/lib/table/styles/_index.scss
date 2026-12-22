@@ -49,6 +49,10 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
   // The rule under the head, for a theme that sets it apart from the row rules.
   --wr-table-head-border: var(--wr-table-border);
   --wr-table-head-border-width: 1px;
+  --wr-table-head-font-family: inherit;
+  // The line under each row, and a mark on the first cell of a selected one.
+  --wr-table-row-border-width: 1px;
+  --wr-table-row-selected-shadow: none;
   --wr-table-head-font-size: var(--wr-text-xs);
   --wr-table-head-font-weight: var(--wr-font-weight-semibold);
   --wr-table-row-hover: var(--wr-color-fill-subtle);
@@ -189,7 +193,7 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
       calc(var(--wr-table-cell-padding-x) * var(--wr-density-x, 1));
     text-align: start;
     vertical-align: middle;
-    border-bottom: 1px solid var(--wr-table-border);
+    border-bottom: var(--wr-table-row-border-width) solid var(--wr-table-border);
   }
 
   &__th {
@@ -202,6 +206,11 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     letter-spacing: var(--wr-table-head-letter-spacing);
     text-transform: var(--wr-table-head-transform);
     white-space: var(--wr-table-head-white-space);
+
+    // Zero specificity: an app's own `th` rule wins.
+    :where(&) {
+      font-family: var(--wr-table-head-font-family, inherit);
+    }
   }
 
   // --- Column resizing ------------------------------------------------------
@@ -435,6 +444,11 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     --wr-table-row-hover: var(--wr-table-row-selected);
 
     background: var(--wr-table-row-selected);
+  }
+
+  // Zero specificity: the shadow of a pinned edge stays.
+  :where(&__tr--selected) > :where(:first-child) {
+    box-shadow: var(--wr-table-row-selected-shadow);
   }
 
   // Pinned cells paint their own opaque background, so re-apply the selection
