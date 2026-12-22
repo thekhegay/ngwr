@@ -10,4 +10,5 @@ export interface SiteTheme {
 export const SITE_THEMES: readonly SiteTheme[] = [
   { value: null, label: 'Default' },
   { value: 'ramsive', label: 'Ramsive' },
+  { value: 'brockinger', label: 'Brockinger' },
 ];

@@ -3,6 +3,7 @@
 @use 'styles/components';
 // Inert until the header settings set `data-wr-theme` on the root.
 @use '../lib/themes/ramsive';
+@use '../lib/themes/brockinger';
 
 // Opt-in utilities the showcase relies on.
 @use '../lib/styles/reset';
@@ -146,6 +147,34 @@ html.cdk-global-scrollblock {
     // The ink is a cool grey, and its tint reads blue on the warm canvas.
     --ngwr-code-bg: light-dark(rgb(64 54 30 / 9%), color-mix(in srgb, var(--wr-color-on-surface) 7%, transparent));
   }
+
+  &[data-wr-theme='brockinger'] {
+    --ngwr-key-bg: var(--wr-color-surface);
+    --ngwr-key-bg-hover: var(--wr-color-on-surface);
+    --ngwr-key-ink-hover: var(--wr-color-surface);
+    --ngwr-key-border: var(--wr-color-on-surface);
+    --ngwr-key-shadow: none;
+    --ngwr-card-shadow: none;
+    --ngwr-tab-active: var(--wr-color-on-surface);
+    --ngwr-nav-active-bg: var(--wr-color-fill-strong);
+    --ngwr-nav-active-hover-bg: color-mix(in srgb, var(--wr-color-on-surface) 8%, var(--wr-color-fill-strong));
+    // Red is for the main action and the current place, never the pointer.
+    --ngwr-hover-edge: var(--wr-color-on-surface);
+    --ngwr-hover-bg: var(--wr-color-hover);
+    --ngwr-hover-ink: var(--wr-color-on-surface);
+    // No radius, on what the site rounds with a literal of its own.
+    --ngwr-key-radius: 0;
+    --ngwr-box-radius: 0;
+    --ngwr-stage-radius: 0;
+    --ngwr-theme-card-radius: 0;
+    --ngwr-color-chip-radius: 0;
+    --ngwr-swatch-radius: 0;
+    --ngwr-mark-radius: 0;
+    --ngwr-branch-radius: 0;
+    --ngwr-kbd-radius: 0;
+    --ngwr-avatar-radius: 0;
+    --ngwr-skeleton-line-radius: 0;
+  }
 }
 
 // Margin, font family, smoothing and the link reset come from `ngwr/reset`.
@@ -169,7 +198,7 @@ mark {
   background: color-mix(in srgb, var(--wr-color-warning) 40%, transparent);
   color: var(--wr-color-on-surface);
   padding: 0 2px;
-  border-radius: 2px;
+  border-radius: var(--ngwr-mark-radius, 2px);
 }
 
 // Inline code, chipped — the site's ONLY inline-code rule. No component keeps a
