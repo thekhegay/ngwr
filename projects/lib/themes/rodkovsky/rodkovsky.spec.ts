@@ -989,16 +989,33 @@ describe('rodkovsky theme', { timeout: COMPILE_TIMEOUT }, () => {
     expect(line.get('--wr-line-chart-dot-size')).toBe('0px');
   });
 
-  it('keeps the icon of a confirm dialog readable on the plate of the title', () => {
+  it('keeps the icon of a confirm dialog and of a toast readable on their ink plate', () => {
     const panel = themeOf('.wr-dialog-panel');
+    // A length: the component centres the icon by it.
     expect(panel.get('--wr-dialog-title-line-height')).toMatch(/rem$/);
     const [plateLight, plateDark] = colours('--wr-rodkovsky-ink');
     for (const kind of ['info', 'success', 'warning', 'danger']) {
-      const pair = /^light-dark\((#[0-9a-f]{6}), (#[0-9a-f]{6})\)$/.exec(panel.get(`--wr-dialog-intent-${kind}`) ?? '');
-      expect(pair, kind).not.toBeNull();
-      expect(contrast(pair![1], plateLight), `${kind}, light`).toBeGreaterThanOrEqual(3);
-      expect(contrast(pair![2], plateDark), `${kind}, dark`).toBeGreaterThanOrEqual(3);
+      const name = `--wr-rodkovsky-${kind}-on-ink`;
+      const [light, dark] = colours(name);
+      expect(contrast(light, plateLight), `${kind}, light`).toBeGreaterThanOrEqual(3);
+      expect(contrast(dark, plateDark), `${kind}, dark`).toBeGreaterThanOrEqual(3);
+      expect(panel.get(`--wr-dialog-intent-${kind}`)).toBe(`var(${name})`);
+      if (kind === 'info') continue;
+      expect(themeOf(`.wr-toast.wr-toast--${kind}`).get('--wr-toast-accent')).toBe(`var(${name})`);
     }
+  });
+
+  it('turns the focus ring light on the ink header of a calendar', () => {
+    expect(themeOf('.wr-calendar').get('--wr-calendar-accent')).toBe(INK);
+    expect(themeOf('.wr-calendar .wr-calendar__header').get('--wr-calendar-accent')).toBe(SHEET);
+  });
+
+  it('fills a checked radio that has an icon, which has no dot to show', () => {
+    const checked = themeAt('.wr-radio.wr-radio--has-icon.wr-radio--checked');
+    expect(checked.get('--wr-radio-bg')).toBe(BLUE);
+    const off = themeAt('.wr-radio.wr-radio--has-icon.wr-radio--checked.wr-radio--disabled');
+    expect(off.get('--wr-radio-bg')).toBe('var(--wr-rodkovsky-muted)');
+    expect(off.get('--wr-radio-icon-color')).toBe(SHEET);
   });
 
   it('hatches the line ahead of the current step', () => {
@@ -1034,6 +1051,8 @@ describe('rodkovsky theme', { timeout: COMPILE_TIMEOUT }, () => {
     expect(
       themeOf('.wr-table :is(.wr-table__foot-cell, .wr-table__pager, .wr-table__toolbar)').get('--wr-table-head-bg')
     ).toBe('var(--wr-rodkovsky-paper)');
+    // A card of a responsive table prints the names of the columns on the sheet.
+    expect(themeOf('.wr-table--responsive .wr-table__td').get('--wr-table-head-color')).toBe(INK);
   });
 
   it('sets today in ink on the tint of a range', () => {

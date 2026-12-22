@@ -97,8 +97,13 @@ $cap: var(--wr-rodkovsky-cap);
   --wr-rodkovsky-tint: light-dark(#f3dfa4, #2a3c5f);
   --wr-rodkovsky-hatch-ink: light-dark(#d9caac, #2c3d5e);
   --wr-rodkovsky-hatch: repeating-linear-gradient(135deg, var(--wr-rodkovsky-hatch-ink) 0 3px, transparent 3px 9px);
-  // An accent on an ink plate, which is light in the dark scheme.
+  // An accent on an ink plate, which is light in the dark scheme, and the
+  // colour of each kind there: the one the other scheme gives it.
   --wr-rodkovsky-on-ink: light-dark(#e6b323, #a8231c);
+  --wr-rodkovsky-info-on-ink: light-dark(#76adf5, #1c57a5);
+  --wr-rodkovsky-success-on-ink: light-dark(#7fc792, #2c6a3b);
+  --wr-rodkovsky-warning-on-ink: light-dark(#e6b323, #7a5a00);
+  --wr-rodkovsky-danger-on-ink: light-dark(#ff6450, #b51a15);
 
   // The capitals. No font is shipped: the stack names what systems carry.
   --wr-rodkovsky-cap: 'DIN Condensed', 'Bahnschrift Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
@@ -1035,6 +1040,21 @@ $bang:
   }
 }
 
+// A radio with an icon has no dot: it fills with blue and the icon stands on it.
+#{$scope} .wr-radio.wr-radio--has-icon.wr-radio--checked {
+  &,
+  .wr-radio__label:hover .wr-radio__dot {
+    --wr-radio-bg: #{$blue};
+    --wr-radio-border: #{$blue};
+  }
+
+  &.wr-radio--disabled {
+    --wr-radio-bg: #{$muted};
+    --wr-radio-border: #{$muted};
+    --wr-radio-icon-color: #{$sheet};
+  }
+}
+
 // The components set these on the box itself, under the pointer and in an
 // invalid field, so they are restated there. The pointer tints an empty box.
 #{$scope}
@@ -1332,7 +1352,11 @@ $bars: (
     --wr-calendar-muted: #{$coal};
   }
 
-  // On the plate of the header.
+  // On the plate of the header, the focus ring included.
+  .wr-calendar__header {
+    --wr-calendar-accent: #{$sheet};
+  }
+
   .wr-calendar__header :is(.wr-calendar__nav, .wr-calendar__today) {
     --wr-calendar-muted: #{$sheet};
     --wr-calendar-color: #{$coal};
@@ -1413,6 +1437,11 @@ $bars: (
   .wr-table__th .wr-checkbox {
     --wr-checkbox-shadow: 0 0 0 1px #{$sheet};
   }
+}
+
+// A card of a responsive table names each value itself, on the sheet.
+#{$scope} .wr-table--responsive .wr-table__td {
+  --wr-table-head-color: #{$ink};
 }
 
 // The head is an ink plate. What else takes the fill of the head holds dark
@@ -1639,8 +1668,8 @@ $bars: (
   }
 
   #{$scope} .wr-toast.wr-toast--#{$name} {
-    --wr-toast-stripe: var(--wr-color-#{$name});
-    --wr-toast-accent: var(--wr-color-#{$name});
+    --wr-toast-stripe: var(--wr-rodkovsky-#{$name}-on-ink);
+    --wr-toast-accent: var(--wr-rodkovsky-#{$name}-on-ink);
   }
 }
 
@@ -1882,12 +1911,11 @@ $tinted: ();
   --wr-dialog-close-color: #{$sheet};
   --wr-dialog-close-hover-bg: #{$sheet};
   --wr-dialog-close-hover-color: #{$ink};
-  // The icon beside the title is on the plate, so it takes the colour the other
-  // scheme gives its kind.
-  --wr-dialog-intent-info: light-dark(#76adf5, #1c57a5);
-  --wr-dialog-intent-success: light-dark(#7fc792, #2c6a3b);
-  --wr-dialog-intent-warning: light-dark(#e6b323, #7a5a00);
-  --wr-dialog-intent-danger: light-dark(#ff6450, #b51a15);
+  // The icon beside the title is on the plate.
+  --wr-dialog-intent-info: var(--wr-rodkovsky-info-on-ink);
+  --wr-dialog-intent-success: var(--wr-rodkovsky-success-on-ink);
+  --wr-dialog-intent-warning: var(--wr-rodkovsky-warning-on-ink);
+  --wr-dialog-intent-danger: var(--wr-rodkovsky-danger-on-ink);
 }
 
 #{$scope} .wr-drawer__panel {
