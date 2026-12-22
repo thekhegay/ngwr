@@ -348,6 +348,9 @@ export class WrCandlestickChart {
   /** The drawing's box, on the observer every chart shares: what a resize re-measures on. */
   private readonly drawingSize = useChartSize(this.drawing);
 
+  /** The probe's box, which moves when a font is set later, by a theme for one. */
+  private readonly probeSize = useChartSize(this.probe);
+
   constructor() {
     if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('charts/candlestick-chart');
     // Measured after render, in a browser: when the drawing changes size, when the labels
@@ -362,6 +365,7 @@ export class WrCandlestickChart {
       this.probes();
       this.drawnSlots();
       this.drawingSize();
+      this.probeSize();
       untracked(() => this.measure());
     });
 

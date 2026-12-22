@@ -566,7 +566,7 @@ $fill-down: '(var(--wr-bar-chart-zero, 0) - var(--wr-bar-chart-start, 0)) / max(
   display: flex;
   flex-wrap: wrap;
   align-content: flex-start;
-  justify-content: center;
+  justify-content: var(--wr-bar-chart-text-align);
   block-size: 1lh;
   text-overflow: clip;
 

@@ -1429,6 +1429,7 @@ $group-not: ':has(.wr-form-field), .wr-schema-form__array > *';
   --wr-chart-legend-value-margin: auto;
   --wr-chart-legend-side-rule: 1px solid #{$rule};
   --wr-chart-legend-side-padding-y: 0.5625rem;
+  --wr-chart-legend-side-toggle-grow: 1;
 }
 
 #{$scope} :is(.wr-chart-legend--start, .wr-chart-legend--end) {

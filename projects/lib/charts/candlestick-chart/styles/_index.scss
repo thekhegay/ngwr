@@ -152,10 +152,10 @@ $-body: calc(100% - $-upper - $-lower);
   }
 
   // With `min` or `max` set a candle can reach past the axis, so the drawing is cut at
-  // its own top and bottom. The pixel below keeps the last gridline, which is drawn
-  // under the box; nothing is cut sideways.
+  // its own top and bottom. The room below keeps the last gridline or the zero line, which
+  // are drawn under the box; nothing is cut sideways.
   &--bounded &__drawing {
-    clip-path: inset(0 -100vw -1px);
+    clip-path: inset(0 -100vw calc(max(1px, var(--wr-chart-zero-width)) * -1));
   }
 
   &__grid-line {

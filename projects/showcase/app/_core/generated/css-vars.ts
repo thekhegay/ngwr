@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2630 hook(s) across 123 page(s). A property is here only when the
+ * 2631 hook(s) across 123 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 85 declaration(s) are one component setting
@@ -401,6 +401,7 @@ export const CSS_VARS = {
       { name: "--wr-chart-legend-side-min-width", default: "auto", scope: ":where(.wr-chart-legend)" },
       { name: "--wr-chart-legend-side-padding-y", default: "0px", scope: ":where(.wr-chart-legend)" },
       { name: "--wr-chart-legend-side-rule", default: "none", scope: ":where(.wr-chart-legend)" },
+      { name: "--wr-chart-legend-side-toggle-grow", default: "0", scope: ":where(.wr-chart-legend)" },
       { name: "--wr-chart-legend-space", default: "var(--wr-space-md)", scope: ":where(.wr-chart-legend)" },
       { name: "--wr-chart-legend-toggle-hover-bg", default: "var(--wr-color-hover)", scope: ":where(.wr-chart-legend)" },
       { name: "--wr-chart-legend-toggle-min-height", default: "1.5rem", scope: ":where(.wr-chart-legend)" },

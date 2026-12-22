@@ -610,6 +610,15 @@ const HOOKS: [
   [
     'charts/chart-legend',
     ':where(.wr-chart-legend)',
+    '--wr-chart-legend-side-toggle-grow',
+    '0',
+    '.wr-chart-legend--start > .wr-chart-legend__item > .wr-chart-legend__toggle, .wr-chart-legend--end > .wr-chart-legend__item > .wr-chart-legend__toggle',
+    'flex-grow',
+    'var(--wr-chart-legend-side-toggle-grow)',
+  ],
+  [
+    'charts/chart-legend',
+    ':where(.wr-chart-legend)',
     '--wr-chart-legend-dot-radius',
     '50%',
     '.wr-chart-legend__swatch--dot',
