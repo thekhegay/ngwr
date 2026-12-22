@@ -34,6 +34,8 @@
   --wr-calendar-weekday-font-weight: var(--wr-font-weight-semibold);
   --wr-calendar-weekday-line-height: var(--wr-text-base-leading);
   --wr-calendar-weekday-letter-spacing: var(--wr-tracking-wider);
+  // The line under the weekdays, as a whole `border` value.
+  --wr-calendar-weekdays-border: none;
   --wr-calendar-body-gap: var(--wr-space-sm);
   --wr-calendar-grid-gap: var(--wr-space-xs);
   --wr-calendar-day-font-size: var(--wr-text-sm);
@@ -181,6 +183,7 @@
     display: grid;
     grid-template-columns: repeat(7, 1fr);
     gap: 0;
+    border-bottom: var(--wr-calendar-weekdays-border);
   }
 
   &__weekday {
