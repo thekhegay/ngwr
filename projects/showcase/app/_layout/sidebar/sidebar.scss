@@ -34,19 +34,20 @@
 // The host already insets the column, so the nav's own inset would double it.
 // Set on `.wr-sidebar` itself: the component declares its default there, which
 // shadows anything inherited.
-//
-// One current-page mark on every level: the bar and the primary ink, no tint.
 .wr-sidebar {
   --wr-sidebar-padding: 0;
-  --wr-sidebar-row-active-bg: transparent;
-  --wr-sidebar-row-active-badge-bg: var(--wr-sidebar-badge-bg);
 }
 
 // `::ng-deep` below: the rows are `<wr-sidebar>`'s own markup, which this
 // sheet's scoping attribute never reaches.
 //
-// Level 1 has no guide to carry the bar, so it sits on the row's own edge.
+// One current-page mark on every level: the bar and the text colour, no tint.
+// Level 1 has no guide to carry the bar, so it sits on the row's own edge. The
+// hooks are set on the row, below the element a theme sets them on.
 :host ::ng-deep .wr-sidebar__row--active.wr-sidebar__row--level-1 {
+  --wr-sidebar-row-active-bg: transparent;
+  --wr-sidebar-row-active-badge-bg: var(--wr-sidebar-badge-bg);
+
   &::before {
     content: '';
     position: absolute;
