@@ -69,10 +69,11 @@ $scope: ":root[data-wr-theme='acme']";
   --wr-control-radius-md: 4px;
 }
 
-#{$scope} .wr-btn {
+// A ghost button shows no box, so it takes no shadow either.
+#{$scope} .wr-btn:not(.wr-btn--ghost) {
   --wr-btn-shadow: 0 1px 0 light-dark(rgb(0 0 0 / 20%), rgb(0 0 0 / 60%));
 
-  // The scope outranks the button's own :active rule, so the state is restated.
+  // This rule outranks the states of the button, so set each state you change.
   &:active {
     --wr-btn-shadow: none;
     --wr-btn-active-translate: 0 1px;

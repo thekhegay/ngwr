@@ -90,6 +90,8 @@ export class Calculator {
   }
 
   private negate(): void {
+    // The number shown is still the first one: its sign would change nothing.
+    if (this.operator && !this.entered) return;
     const text = this.shown();
     if (Number(text) !== 0) this.shown.set(text.startsWith('-') ? text.slice(1) : `-${text}`);
   }
