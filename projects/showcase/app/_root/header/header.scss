@@ -270,7 +270,7 @@
   // A `wr-dropdown-item`: padding, hover and the focus ring are the library's.
   // Only the current deployment is marked.
   &__version-item--active {
-    --wr-dropdown-item-color: var(--wr-color-primary-ink);
+    --wr-dropdown-item-color: var(--ngwr-tab-active, var(--wr-color-primary-ink));
 
     font-weight: 600;
   }
