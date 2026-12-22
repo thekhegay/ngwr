@@ -1,0 +1,42 @@
+:host {
+  display: block;
+}
+
+// Red paper and black ink in both schemes, like a printed sheet.
+.ngwr-brockinger-cover {
+  display: block;
+  width: 100%;
+  background: #e2001a;
+  direction: ltr;
+
+  // Under the pointer the rings turn against each other, each by whole components.
+  &__arc {
+    --turn: 45deg;
+
+    fill: #0b0b0b;
+    transform: rotate(calc(var(--ngwr-cover-live, 0) * var(--turn)));
+    transform-origin: 500px 500px;
+    transition: transform 900ms cubic-bezier(0.2, 0, 0, 1);
+
+    &:nth-child(2n) {
+      --turn: -67.5deg;
+    }
+
+    &:nth-child(3n) {
+      --turn: 90deg;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transform: none;
+      transition: none;
+    }
+  }
+
+  &__title {
+    fill: #ffffff;
+    font-family: 'Helvetica Neue', helvetica, 'TeX Gyre Heros', arial, sans-serif;
+    font-size: 79px;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+  }
+}

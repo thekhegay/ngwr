@@ -1,19 +1,11 @@
 @use 'lib/styles/breakpoints' as bp;
 @use 'showcase/styles/mixins' as site;
 
-// The new look is drawn over the old one and opens as a circle, so neither
-// snapshot fades. The class is on the root only while a pick is running.
-.ngwr-theme-switching {
-  &::view-transition-old(root),
-  &::view-transition-new(root) {
-    animation: none;
-    mix-blend-mode: normal;
-  }
+:host {
+  display: block;
 }
 
 .ngwr-theme-picker {
-  display: block;
-
   &__set {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
