@@ -328,6 +328,7 @@ describe('the surfaces that draw it', () => {
       'Overview',
       'Ramsive',
       'Brockinger',
+      'Rodkovsky',
       'Scrollbar',
       'State in the address',
       'Eject a component',

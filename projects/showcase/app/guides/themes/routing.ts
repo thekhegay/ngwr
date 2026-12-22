@@ -9,4 +9,5 @@ export default [
   { path: t.overview.path, loadComponent: () => import('./overview/overview') },
   { path: t.ramsive.path, loadComponent: () => import('./ramsive/ramsive') },
   { path: t.brockinger.path, loadComponent: () => import('./brockinger/brockinger') },
+  { path: t.rodkovsky.path, loadComponent: () => import('./rodkovsky/rodkovsky') },
 ] satisfies Routes;
