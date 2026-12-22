@@ -10,7 +10,7 @@
   // Match the sidebar's right border so the two divider lines
   // visually connect when the docs layout shows both at once.
   border-top: 1px solid var(--wr-border-subtle);
-  background: var(--wr-color-surface);
+  background: var(--ngwr-page-bg);
 }
 
 // Compact variant — bottom row only, no big chrome
