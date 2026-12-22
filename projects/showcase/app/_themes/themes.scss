@@ -1,11 +1,12 @@
 @use 'lib/styles/breakpoints' as bp;
+@use 'showcase/styles/mixins' as site;
 
 :host {
   display: block;
 }
 
 .ngwr-themes {
-  &__hero {
+  &__wall {
     padding: 4.5rem 0 4rem;
 
     @include bp.media-down(md) {
@@ -13,87 +14,75 @@
     }
   }
 
-  &__title,
-  &__lead {
+  &__title {
     text-wrap: balance;
   }
 
-  &__picker {
-    max-width: 60rem;
-    margin-inline: auto;
-  }
-
-  // The page's own background is the surface, so a theme's canvas shows here.
-  &__stage {
-    padding: 4rem 0;
-    background: var(--wr-color-canvas);
-
-    @include bp.media-down(md) {
-      padding: 2.5rem 0;
-    }
-  }
-
-  &__grid {
+  &__posters {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 1.25rem;
-
-    @include bp.media-up(md) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    @include bp.media-up(xl) {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.5rem;
-    }
-  }
-
-  &__wide {
-    grid-column: 1 / -1;
-  }
-
-  &__stack {
-    display: grid;
-    gap: 1rem;
-    align-content: start;
-  }
-
-  &__center {
-    display: flex;
-    justify-content: center;
-  }
-
-  // The card is the calendar's frame here. The class repeats to outrank a theme.
-  &__calendar.ngwr-themes__calendar.ngwr-themes__calendar {
-    --wr-calendar-width: 100%;
-    --wr-calendar-cell-size: 2.5rem;
-    --wr-calendar-border-width: 0;
-    --wr-calendar-padding: 0;
-  }
-
-  &__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-
-  &__list {
+    gap: 3rem 2rem;
     margin: 0;
     padding: 0;
     list-style: none;
 
-    li {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.625rem 0;
-      border-bottom: 1px solid var(--wr-border-base);
-      font-variant-numeric: tabular-nums;
+    @include bp.media-up(md) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
 
-      &:last-child {
-        border-bottom: 0;
+  // The link covers the whole card, so the poster opens the page too. The
+  // button stands above it.
+  &__item {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    // A card with a longer line must not spread the rows of its neighbour.
+    align-content: start;
+    align-items: start;
+    gap: 1rem;
+
+    &:is(:hover, :has(.ngwr-themes__link:focus-visible)) {
+      --ngwr-cover-live: 1;
+    }
+  }
+
+  &__poster {
+    grid-column: 1 / -1;
+    overflow: hidden;
+  }
+
+  &__text {
+    display: grid;
+    gap: 0.25rem;
+
+    p {
+      margin: 0;
+      color: var(--wr-color-on-surface-muted);
+    }
+  }
+
+  &__link {
+    color: inherit;
+    text-decoration: none;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+
+    &:focus-visible {
+      outline: none;
+
+      &::after {
+        @include site.focus-ring;
       }
     }
+  }
+
+  &__apply {
+    position: relative;
   }
 
   &__use {

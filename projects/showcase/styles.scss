@@ -44,6 +44,16 @@
   --ngwr-doc-swatch-ring: inset 0 0 0 1px color-mix(in srgb, var(--wr-color-on-surface) 12%, transparent);
 }
 
+// The new look is drawn over the old one and opens as a circle, so neither
+// snapshot fades. The class is on the root only while a pick is running.
+.ngwr-theme-switching {
+  &::view-transition-old(root),
+  &::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+}
+
 html,
 body {
   height: 100%;

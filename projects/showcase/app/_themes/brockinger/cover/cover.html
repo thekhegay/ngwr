@@ -1,0 +1,8 @@
+<svg class="ngwr-brockinger-cover" viewBox="0 0 400 500" aria-hidden="true">
+  <g transform="translate(46 -70) scale(0.46)">
+    @for (arc of arcs; track arc.title) {
+      <path class="ngwr-brockinger-cover__arc" [attr.d]="arc.path" />
+    }
+  </g>
+  <text class="ngwr-brockinger-cover__title" x="14" y="462">brockinger</text>
+</svg>

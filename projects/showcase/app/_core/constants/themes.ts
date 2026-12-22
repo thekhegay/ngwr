@@ -4,11 +4,17 @@ export interface SiteTheme {
   /** What `WrTheme.setName()` takes: `null` is the default look. */
   readonly value: WrThemeName | null;
   readonly label: string;
+  /** One line under the name. */
+  readonly line: string;
 }
 
 /** The looks a reader can put on this site. A named one also needs its stylesheet in `styles.scss`. */
 export const SITE_THEMES: readonly SiteTheme[] = [
-  { value: null, label: 'Default' },
-  { value: 'ramsive', label: 'Ramsive' },
-  { value: 'brockinger', label: 'Brockinger' },
+  { value: null, label: 'Default', line: 'Flat surfaces, thin borders' },
+  { value: 'ramsive', label: 'Ramsive', line: 'A tribute to Dieter Rams and Jony Ive' },
+  {
+    value: 'brockinger',
+    label: 'Brockinger',
+    line: 'A tribute to Josef Müller-Brockmann and Max Miedinger',
+  },
 ];
