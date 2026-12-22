@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2607 hook(s) across 123 page(s). A property is here only when the
+ * 2609 hook(s) across 123 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 85 declaration(s) are one component setting
@@ -2268,8 +2268,10 @@ export const CSS_VARS = {
     vars: [
       { name: "--wr-segmented-bg", default: "var(--wr-color-fill)", scope: ".wr-segmented" },
       { name: "--wr-segmented-color", default: "var(--wr-color-on-surface)", scope: ".wr-segmented" },
+      { name: "--wr-segmented-divider", default: "none", scope: ".wr-segmented" },
       { name: "--wr-segmented-font-family", default: "var(--wr-font-family-base)", scope: ".wr-segmented" },
       { name: "--wr-segmented-font-size", default: "var(--wr-text-sm)", scope: ".wr-segmented", overrides: 2 },
+      { name: "--wr-segmented-hover-bg", default: "transparent", scope: ".wr-segmented" },
       { name: "--wr-segmented-hover-color", default: "var(--wr-color-primary-ink)", scope: ".wr-segmented" },
       { name: "--wr-segmented-line-height", default: "var(--wr-control-line-height-md)", scope: ".wr-segmented", overrides: 2 },
       { name: "--wr-segmented-option-gap", default: "var(--wr-space-sm)", scope: ".wr-segmented" },

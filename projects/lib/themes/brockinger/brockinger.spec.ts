@@ -357,6 +357,24 @@ const HOOKS: [
     'var(--wr-radio-border-width) solid var(--wr-radio-border)',
   ],
   [
+    'segmented',
+    '.wr-segmented',
+    '--wr-segmented-hover-bg',
+    'transparent',
+    '.wr-segmented__option:hover:not(:disabled):not(.wr-segmented__option--selected)',
+    'background',
+    'var(--wr-segmented-hover-bg)',
+  ],
+  [
+    'segmented',
+    '.wr-segmented',
+    '--wr-segmented-divider',
+    'none',
+    '.wr-segmented__option + .wr-segmented__option',
+    'border-inline-start',
+    'var(--wr-segmented-divider)',
+  ],
+  [
     'slider',
     '.wr-slider',
     '--wr-slider-thumb-width',
@@ -833,6 +851,13 @@ describe('brockinger theme', { timeout: COMPILE_TIMEOUT }, () => {
     for (const rule of locked) {
       for (const part of selectors(rule.selector)) expect(part).toContain(':not(.wr-form-field--invalid)');
     }
+  });
+
+  it('keeps the text of a nested current page dark, where the sidebar has no fill', () => {
+    expect(themeOf('.wr-sidebar').get('--wr-sidebar-row-active-color')).toBe('var(--wr-brockinger-paper)');
+    expect(
+      themeOf('.wr-sidebar__row--active:not(.wr-sidebar__row--level-1)').get('--wr-sidebar-row-active-color')
+    ).toBe('var(--wr-brockinger-ink)');
   });
 
   it('fills a chosen box with ink, and greys a disabled one', () => {
