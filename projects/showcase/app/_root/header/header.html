@@ -97,8 +97,8 @@
             size="sm"
             aria-labelledby="ngwr-settings-theme"
             [options]="themeOptions"
-            [value]="theme.name() ?? DEFAULT_THEME"
-            (valueChange)="onThemeChange($event)"
+            [value]="theme.name()"
+            (valueChange)="theme.setName($event)"
           />
         </div>
 
