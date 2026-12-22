@@ -78,7 +78,6 @@
     corner-shape: var(--wr-btn-corner-shape);
   }
   box-shadow: var(--wr-btn-shadow);
-  min-height: var(--wr-btn-min-height);
   padding: max(0px, calc(var(--wr-btn-padding-y) * var(--wr-density-y, 1) - var(--_border-extra)))
     max(0px, calc(var(--wr-btn-padding-x) * var(--wr-density-x, 1) - var(--_border-extra)));
   font-family: var(--wr-btn-font-family);
@@ -101,6 +100,11 @@
 
   &:active {
     --wr-btn-bg: var(--wr-color-fill-strong);
+  }
+
+  // Zero specificity: an app's `button { min-height: 44px }` still wins.
+  :where(&) {
+    min-height: var(--wr-btn-min-height);
   }
 
   // Zero specificity: a button the consumer places with `translate` stays there

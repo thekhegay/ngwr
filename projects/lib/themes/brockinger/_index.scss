@@ -707,8 +707,13 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     --wr-form-field-bg: #{$fill};
   }
 
-  // Read-only: the paper, with no hover.
-  &:has(.wr-input[readonly], .wr-textarea--readonly, .wr-select--readonly, .wr-cascader--readonly) {
+  // Read-only: the paper, with no hover. An invalid cell stays red.
+  &:not(.wr-form-field--invalid):has(
+      .wr-input[readonly],
+      .wr-textarea--readonly,
+      .wr-select--readonly,
+      .wr-cascader--readonly
+    ) {
     --wr-form-field-bg: #{$paper};
   }
 
@@ -732,15 +737,25 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   }
 }
 
-// A disabled cell is grey, and all its text is muted.
+// A disabled cell is grey, and all its text is muted. A cell of choices is
+// disabled when every one of them is.
 #{$scope}
-  .wr-form-field:has(
-    .wr-input:disabled,
-    .wr-textarea--disabled,
-    .wr-select--disabled,
-    .wr-cascader--disabled,
-    .wr-tree--disabled,
-    .wr-input-otp--disabled
+  .wr-form-field:not(.wr-form-field--invalid):is(
+    :has(
+      .wr-input:disabled,
+      .wr-textarea--disabled,
+      .wr-select--disabled,
+      .wr-cascader--disabled,
+      .wr-tree--disabled,
+      .wr-input-otp--disabled
+    ),
+    :has(.wr-checkbox--disabled, .wr-radio--disabled, .wr-switch--disabled):not(
+      :has(
+        .wr-checkbox:not(.wr-checkbox--disabled),
+        .wr-radio:not(.wr-radio--disabled),
+        .wr-switch:not(.wr-switch--disabled)
+      )
+    )
   ) {
   &,
   &:hover {
@@ -1196,7 +1211,6 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     --wr-toast-message: var(--wr-color-#{$name}-contrast);
     --wr-toast-action-color: var(--wr-color-#{$name}-contrast);
     --wr-toast-action-icon-color: var(--wr-color-#{$name}-contrast);
-    --wr-toast-action-icon-hover-color: var(--wr-color-#{$name}-contrast);
   }
 }
 
@@ -1212,6 +1226,20 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-toast-action-hover-bg: #{$red};
   --wr-toast-action-icon-color: #{$paper};
   --wr-toast-action-icon-hover-color: #{$on-red};
+
+  .wr-toast__action:hover {
+    --wr-toast-action-color: #{$on-red};
+  }
+}
+
+// The red of the hover does not show on a coloured message, so ink takes over.
+#{$scope} .wr-toast:is(.wr-toast--success, .wr-toast--warning, .wr-toast--danger) {
+  --wr-toast-action-hover-bg: #{$ink};
+  --wr-toast-action-icon-hover-color: #{$paper};
+
+  .wr-toast__action:hover {
+    --wr-toast-action-color: #{$paper};
+  }
 }
 
 #{$scope} .wr-toast-host__close-all {
