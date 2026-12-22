@@ -1409,6 +1409,11 @@ $group-not: ':has(.wr-form-field), .wr-schema-form__array > *';
   --wr-line-chart-plot-inset-x: 0px;
 }
 
+// A radar has no axis: its rings are the scale, so they stay.
+#{$scope} .wr-radar-chart {
+  --wr-radar-chart-grid-color: #{$rule};
+}
+
 #{$scope} .wr-donut-chart {
   --wr-donut-chart-slice-gap-width: 4px;
 }
