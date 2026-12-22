@@ -16,6 +16,11 @@ export const routing: Routes = [
     path: '',
     loadComponent: () => import('./_home/home'),
   },
+  // Full width like the home page: a stage for the themes, not a docs page.
+  {
+    path: ROUTES.themes.path,
+    loadComponent: () => import('./_themes/themes'),
+  },
   {
     path: '',
     loadComponent: () => import('#layout'),

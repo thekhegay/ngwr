@@ -1,0 +1,82 @@
+<wr-card class="ngwr-receiver__case" [class.ngwr-receiver__case--off]="!power()">
+  <div class="ngwr-receiver">
+    <div class="ngwr-receiver__grille" aria-hidden="true"></div>
+
+    <div class="ngwr-receiver__panel">
+      <!-- A dial runs from low to high frequency in every language. -->
+      <div class="ngwr-receiver__display" dir="ltr">
+        <div class="ngwr-receiver__readout">
+          <span class="ngwr-receiver__freq">{{ reading() }}</span>
+          <span class="ngwr-receiver__unit">{{ current().unit }}</span>
+          <span class="ngwr-receiver__state">{{ power() ? (playing() ? 'On air' : 'Paused') : 'Off' }}</span>
+        </div>
+        <div class="ngwr-receiver__scale" aria-hidden="true">
+          <span class="ngwr-receiver__needle" [style.inset-inline-start.%]="place(frequency())"></span>
+          <div class="ngwr-receiver__marks">
+            @for (mark of current().marks; track mark) {
+              <span [style.inset-inline-start.%]="place(mark)">{{ mark }}</span>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="ngwr-receiver__row">
+        <wr-segmented ariaLabel="Band" [options]="bands" [value]="band()" (valueChange)="tune($event)" />
+        <wr-switch [(checked)]="power">Power</wr-switch>
+      </div>
+
+      <div class="ngwr-receiver__dials">
+        <div class="ngwr-receiver__dial">
+          <wr-knob
+            ariaLabel="Tuning"
+            size="104"
+            [showValue]="false"
+            [min]="current().min"
+            [max]="current().max"
+            [step]="current().step"
+            [(value)]="frequency"
+          />
+          <span class="ngwr-receiver__caption" aria-hidden="true">Tuning</span>
+        </div>
+
+        <div class="ngwr-receiver__side">
+          <div class="ngwr-receiver__volume">
+            <span class="ngwr-receiver__caption" aria-hidden="true">Volume</span>
+            <span class="ngwr-receiver__caption" aria-hidden="true">{{ volume() }}</span>
+            <wr-slider ariaLabel="Volume" min="0" max="10" [showValue]="false" [(value)]="volume" />
+          </div>
+
+          <div class="ngwr-receiver__row">
+            <div class="ngwr-receiver__keys">
+              <button wr-btn type="button" icon="skip-back" aria-label="Previous station" (click)="step(-1)"></button>
+              <button
+                wr-btn
+                type="button"
+                color="primary"
+                size="lg"
+                [icon]="playing() ? 'pause' : 'play'"
+                [attr.aria-label]="playing() ? 'Pause' : 'Play'"
+                (click)="playing.set(!playing())"
+              ></button>
+              <button wr-btn type="button" icon="skip-forward" aria-label="Next station" (click)="step(1)"></button>
+            </div>
+
+            <div class="ngwr-receiver__keys" role="group" aria-label="Stations">
+              @for (station of current().stations; track station) {
+                <button
+                  wr-btn
+                  type="button"
+                  size="sm"
+                  [attr.aria-label]="`Station ${$index + 1}, ${station} ${current().unit}`"
+                  (click)="frequency.set(station)"
+                >
+                  {{ $index + 1 }}
+                </button>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</wr-card>

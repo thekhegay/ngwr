@@ -276,6 +276,7 @@ export class Header {
     { url: wrPath(ROUTES.icons), label: ROUTES.icons.title },
     { url: wrPath(ROUTES.charts), label: ROUTES.charts.title },
     { url: wrPath(ROUTES.animations), label: ROUTES.animations.title },
+    { url: wrPath(ROUTES.themes), label: ROUTES.themes.title },
   ];
   protected readonly actions: readonly ActionLink[] = [
     { url: 'https://github.com/thekhegay/ngwr', icon: 'github', modifier: 'github', label: 'GitHub' },
