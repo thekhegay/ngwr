@@ -868,6 +868,15 @@ describe('brockinger theme', { timeout: COMPILE_TIMEOUT }, () => {
     expect(off.length).toBeGreaterThan(0);
   });
 
+  it('gives a button, a strip and an editor in a cell the sizes of the page back', () => {
+    const framed = themeOf('.wr-form-field :is(.wr-btn, .wr-segmented, .wr-editor):not(.wr-input-group *)');
+    for (const size of ['sm', 'md', 'lg']) {
+      const token = `--wr-control-padding-y-${size}`;
+      expect(framed.get(token), token).toBe(root.get(token));
+      expect(themeOf('.wr-form-field').get(token), token).toBe('0px');
+    }
+  });
+
   it('leaves an invalid cell red when it is read-only or disabled', () => {
     const locked = themed.filter(
       rule =>
@@ -876,7 +885,8 @@ describe('brockinger theme', { timeout: COMPILE_TIMEOUT }, () => {
     );
     expect(locked.length).toBeGreaterThan(1);
     for (const rule of locked) {
-      for (const part of selectors(rule.selector)) expect(part).toContain(':not(.wr-form-field--invalid)');
+      for (const part of selectors(rule.selector))
+        expect(part).toContain(':not(.wr-form-field--invalid, :has(.wr-form-field))');
     }
   });
 

@@ -233,7 +233,7 @@
 
       // Held in the hover look while its panel is open.
       &[aria-expanded='true'] {
-        --ngwr-header-action-icon-color: var(--wr-color-on-surface);
+        --ngwr-header-action-icon-color: var(--ngwr-key-ink-hover, var(--wr-color-on-surface));
         --ngwr-header-action-icon-bg: var(--ngwr-key-bg-hover, var(--wr-color-hover));
       }
     }
