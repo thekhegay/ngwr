@@ -327,6 +327,7 @@ describe('the surfaces that draw it', () => {
       'WR_LIVE_LOCALE',
       'Overview',
       'Ramsive',
+      'Brockinger',
       'Scrollbar',
       'State in the address',
       'Eject a component',

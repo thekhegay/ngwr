@@ -101,6 +101,7 @@ const SHIPMENTS: readonly Shipment[] = Array.from({ length: 12 }, (_, i) => ({
 export default class ThemesPage {
   protected readonly guide = wrPath(ROUTES.guides, ROUTES.guides.themes, ROUTES.guides.themes.overview);
   protected readonly ramsive = wrPath(ROUTES.guides, ROUTES.guides.themes, ROUTES.guides.themes.ramsive);
+  protected readonly brockinger = wrPath(ROUTES.guides, ROUTES.guides.themes, ROUTES.guides.themes.brockinger);
 
   protected readonly delivery = signal<string | null>('courier');
   protected readonly quantity = signal<number | null>(2);
@@ -140,6 +141,6 @@ inject(WrTheme).setName('ramsive');`;
     meta.setCanonicalURL();
     meta.setTitle('Themes');
     meta.setDescription('Opt-in themes for ngwr. Switch the whole catalog to another look with one stylesheet.');
-    meta.setKeywords(['themes', 'ramsive', 'angular theme', 'data-wr-theme', 'skeuomorphic']);
+    meta.setKeywords(['themes', 'ramsive', 'brockinger', 'angular theme', 'data-wr-theme', 'skeuomorphic']);
   }
 }

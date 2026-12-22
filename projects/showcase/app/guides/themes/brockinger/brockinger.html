@@ -1,0 +1,148 @@
+<ngwr-doc-page
+  title="Brockinger"
+  since="17.12.0"
+  description="A Swiss poster: paper, ink and one red, with no radius and no shadow."
+  [keywords]="['brockinger', 'theme', 'swiss', 'poster', 'grotesque', 'data-wr-theme']"
+  [labels]="['Core']"
+>
+  <ngwr-doc-section
+    title="Try it"
+    description="The switch puts the theme on the whole site. Settings in the header turn it off."
+  >
+    <ngwr-doc-snippet>
+      <wr-switch [checked]="applied()" (checkedChange)="apply($event)">Apply Brockinger to this site</wr-switch>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section title="A tribute" description="The name is Brockmann plus Miedinger.">
+    <p>
+      Josef Müller-Brockmann and Max Miedinger inspired this theme. The paper, the ink, the one red and the strict lines
+      follow Müller-Brockmann's concert posters. The type follows the grotesque Miedinger drew.
+    </p>
+    <p>It is not affiliated with or endorsed by them, their estates or any type foundry.</p>
+    <p>The theme ships no font. It uses the grotesque the system has: Helvetica Neue on a Mac and Arial on Windows.</p>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Buttons"
+    description="A 2px frame, filled with ink under the pointer. The main action is red."
+  >
+    <ngwr-doc-snippet>
+      <ngwr-button-preview />
+    </ngwr-doc-snippet>
+    <ngwr-doc-snippet>
+      <ngwr-pagination-preview />
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Fields"
+    description="A `wr-form-field` is one cell of a printed form. Inside `wrForm` neighbours share a 2px rule."
+  >
+    <ngwr-doc-snippet [files]="snippets.form">
+      <form wrForm columns="2" style="width: 100%">
+        <wr-form-field label="Name">
+          <input wrInput value="Alice Kim" />
+        </wr-form-field>
+        <wr-form-field label="Email" hint="For the receipt">
+          <input wrInput type="email" placeholder="alice@example.com" />
+        </wr-form-field>
+        <wr-form-field label="Phone">
+          <input wrInput type="tel" [formControl]="phone" />
+          <wr-form-error key="required">Enter a number</wr-form-error>
+        </wr-form-field>
+        <wr-form-field label="City">
+          <input wrInput [formControl]="city" />
+        </wr-form-field>
+        <wr-form-field label="Order number" wrFormSpan>
+          <input wrInput readonly value="4812" />
+        </wr-form-field>
+      </form>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section title="The printed form" description="The sizes of a cell and of a bare control.">
+    <div class="ngwr-table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Part</th>
+            <th scope="col">Size</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (c of cell; track c.what) {
+            <tr>
+              <th scope="row">{{ c.what }}</th>
+              <td>{{ c.how }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section title="Choices" description="A solid ink fill says chosen.">
+    <ngwr-doc-snippet>
+      <div class="ngwr-demo-pair">
+        <div class="ngwr-preview ngwr-preview--stack">
+          <ngwr-checkbox-preview />
+          <ngwr-radio-preview />
+        </div>
+        <div class="ngwr-preview ngwr-preview--stack">
+          <ngwr-switch-preview />
+          <ngwr-segmented-preview />
+          <ngwr-slider-preview />
+        </div>
+      </div>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section title="Panels and menus" description="No shadow. A menu has a 2px frame, a dialog 4px.">
+    <ngwr-doc-snippet>
+      <div
+        class="ngwr-demo-pair ngwr-demo-frame"
+        style="padding: var(--wr-space-xl); background: var(--wr-color-canvas)"
+      >
+        <ngwr-card-preview />
+        <ngwr-dropdown-preview />
+      </div>
+    </ngwr-doc-snippet>
+    <ngwr-doc-snippet>
+      <ngwr-tabs-preview />
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section title="Install" description="Load the stylesheet, then name the theme on the root element.">
+    <ngwr-doc-code [code]="snippets.styles" language="scss" />
+    <ngwr-doc-code [code]="snippets.attribute" language="html" />
+    <p>
+      Or switch it at runtime, as the
+      <a class="ngwr-doc-link" routerLink="/guides/themes/overview">Themes</a> guide shows.
+    </p>
+    <ngwr-doc-code [code]="snippets.runtime" language="typescript" />
+  </ngwr-doc-section>
+
+  <ngwr-doc-section title="What it changes" description="Light and dark both.">
+    <div class="ngwr-table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Element</th>
+            <th scope="col">Under Brockinger</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (c of changes; track c.what) {
+            <tr>
+              <th scope="row">{{ c.what }}</th>
+              <td>{{ c.how }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </ngwr-doc-section>
+
+  <ngwr-doc-see-also [links]="related" />
+</ngwr-doc-page>

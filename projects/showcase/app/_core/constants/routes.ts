@@ -127,6 +127,7 @@ export const ROUTES = {
       title: 'Themes',
       overview: { path: 'overview', title: 'Overview' },
       ramsive: { path: 'ramsive', title: 'Ramsive' },
+      brockinger: { path: 'brockinger', title: 'Brockinger' },
     },
     scrollbar: { path: 'scrollbar', title: 'Scrollbar' },
     grid: { path: 'grid', title: 'Grid' },
