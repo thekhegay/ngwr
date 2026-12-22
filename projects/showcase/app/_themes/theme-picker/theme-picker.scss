@@ -16,7 +16,7 @@
 
   &__set {
     display: grid;
-    grid-template-columns: repeat(var(--ngwr-theme-picker-columns, 2), minmax(0, 1fr));
+    grid-template-columns: repeat(var(--ngwr-theme-picker-columns, 3), minmax(0, 1fr));
     gap: 1rem;
     min-width: 0;
     margin: 0;
@@ -24,6 +24,7 @@
     border: 0;
 
     @include bp.media-down(sm) {
+      grid-template-columns: minmax(0, 1fr);
       gap: 0.75rem;
     }
   }
@@ -32,12 +33,14 @@
     position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
+    // A card with a shorter line must not stretch its drawing to fill the row.
+    align-content: start;
     align-items: center;
     gap: 0.875rem 0.75rem;
     min-width: 0;
     padding: 0.75rem 0.75rem 0.875rem;
     border: 1px solid var(--wr-border-base);
-    border-radius: 1.25rem;
+    border-radius: var(--ngwr-theme-card-radius, 1.25rem);
     background: var(--wr-color-surface);
     cursor: pointer;
 
@@ -87,15 +90,24 @@
       border: 0.3125rem solid var(--wr-color-primary);
       background: var(--wr-color-primary-contrast);
     }
-
-    @include bp.media-down(sm) {
-      display: none;
-    }
   }
 
   // The drawing. Each theme's values are written out, since the page has only
   // the tokens of the theme it wears.
   &__art {
+    // The default look's own blue: the site's token is that of the theme it wears.
+    --art-primary: light-dark(#3969e2, #3567ff);
+    --art-primary-dark: light-dark(rgb(13.63% 34.57% 87.35%), #2848aa);
+    --art-box-radius: 0.75rem;
+    --art-panel: light-dark(#ffffff, #0b1120);
+    --art-field-radius: 0.4375rem;
+    --art-key-radius: 0.4375rem;
+    --art-switch-radius: 1rem;
+    --art-switch-padding: 0.125rem;
+    --art-track: var(--art-primary);
+    --art-track-edge: none;
+    --art-knob-size: 1rem;
+    --art-knob-radius: 50%;
     --art-canvas: light-dark(#f3f4f6, #030712);
     --art-panel-edge: 0 0 0 1px light-dark(#e5e7eb, #243040);
     --art-panel-radius: 0.625rem;
@@ -103,7 +115,7 @@
     --art-field-edge: inset 0 0 0 1px light-dark(#d1d5db, #243040);
     --art-key: light-dark(#ffffff, #0b1120);
     --art-key-edge: inset 0 0 0 1px light-dark(#d1d5db, #243040);
-    --art-main: var(--wr-color-primary);
+    --art-main: var(--art-primary);
     --art-main-edge: none;
     --art-knob: #ffffff;
     --art-knob-edge: none;
@@ -112,7 +124,7 @@
     display: grid;
     place-items: center;
     padding: var(--ngwr-theme-picker-art-padding, 1.75rem) 1rem;
-    border-radius: 0.75rem;
+    border-radius: var(--art-box-radius);
     background: var(--art-canvas);
 
     @include bp.media-down(sm) {
@@ -134,12 +146,33 @@
         0 0 0 0.5px light-dark(rgb(0 0 0 / 16%), rgb(0 0 0 / 70%)),
         0 2px 5px -1px light-dark(rgb(0 0 0 / 22%), rgb(0 0 0 / 50%)),
         inset 0 1px 0 light-dark(#ffffff, rgb(255 255 255 / 8%));
-      --art-main: linear-gradient(var(--wr-color-primary), var(--wr-color-primary-dark));
+      --art-main: linear-gradient(var(--art-primary), var(--art-primary-dark));
       --art-main-edge:
-        inset 0 1px 0 rgb(255 255 255 / 25%),
-        0 4px 10px -3px color-mix(in srgb, var(--wr-color-primary) 60%, transparent);
+        inset 0 1px 0 rgb(255 255 255 / 25%), 0 4px 10px -3px color-mix(in srgb, var(--art-primary) 60%, transparent);
       --art-knob: linear-gradient(#ffffff, #ecebe7);
       --art-knob-edge: 0 0 0 0.5px rgb(0 0 0 / 18%), 0 1px 3px rgb(0 0 0 / 30%);
+    }
+
+    &[data-art='brockinger'] {
+      --art-primary: #e2001a;
+      --art-box-radius: 0;
+      --art-canvas: light-dark(#ececec, #232323);
+      --art-panel: light-dark(#ffffff, #0b0b0b);
+      --art-panel-edge: 0 0 0 2px light-dark(#0b0b0b, #ffffff);
+      --art-panel-radius: 0;
+      --art-field: var(--art-panel);
+      --art-field-edge: inset 0 0 0 2px light-dark(#0b0b0b, #ffffff);
+      --art-field-radius: 0;
+      --art-key: var(--art-panel);
+      --art-key-edge: inset 0 0 0 2px light-dark(#0b0b0b, #ffffff);
+      --art-key-radius: 0;
+      --art-switch-radius: 0;
+      --art-switch-padding: 0.25rem;
+      --art-track: var(--art-panel);
+      --art-track-edge: inset 0 0 0 2px light-dark(#0b0b0b, #ffffff);
+      --art-knob: light-dark(#0b0b0b, #ffffff);
+      --art-knob-size: 0.75rem;
+      --art-knob-radius: 0;
     }
   }
 
@@ -149,7 +182,7 @@
     width: min(100%, 15rem);
     padding: 1rem;
     border-radius: var(--art-panel-radius);
-    background: light-dark(#ffffff, #0b1120);
+    background: var(--art-panel);
     box-shadow: var(--art-panel-edge);
 
     @include bp.media-down(sm) {
@@ -160,7 +193,7 @@
 
   &__field {
     height: 1.75rem;
-    border-radius: 0.4375rem;
+    border-radius: var(--art-field-radius);
     background: var(--art-field);
     box-shadow: var(--art-field-edge);
   }
@@ -175,7 +208,7 @@
     flex: 1;
     max-width: 3.5rem;
     height: 1.75rem;
-    border-radius: 0.4375rem;
+    border-radius: var(--art-key-radius);
     background: var(--art-key);
     box-shadow: var(--art-key-edge);
 
@@ -191,20 +224,17 @@
     width: 2.25rem;
     height: 1.25rem;
     margin-inline-start: auto;
-    padding: 0.125rem;
-    border-radius: 1rem;
-    background: var(--wr-color-primary);
+    padding: var(--art-switch-padding);
+    border-radius: var(--art-switch-radius);
+    background: var(--art-track);
+    box-shadow: var(--art-track-edge);
 
     &::before {
       content: '';
-      width: 1rem;
-      border-radius: 50%;
+      width: var(--art-knob-size);
+      border-radius: var(--art-knob-radius);
       background: var(--art-knob);
       box-shadow: var(--art-knob-edge);
-    }
-
-    @include bp.media-down(sm) {
-      display: none;
     }
   }
 }

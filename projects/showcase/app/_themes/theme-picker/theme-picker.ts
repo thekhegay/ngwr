@@ -7,6 +7,7 @@ import { SITE_THEMES } from '#core/constants/themes';
 const LINES: Readonly<Record<string, string>> = {
   Default: 'Flat surfaces, thin borders',
   Ramsive: 'A tribute to Dieter Rams and Jony Ive',
+  Brockinger: 'A tribute to Josef Müller-Brockmann and Max Miedinger',
 };
 
 /** On the root while the picked theme opens over the old one. */
