@@ -68,6 +68,7 @@ $fill-down: '(var(--wr-bar-chart-zero, 0) - var(--wr-bar-chart-start, 0)) / max(
   border-start-start-radius: var(--wr-bar-chart-bar-radius);
   border-start-end-radius: var(--wr-bar-chart-bar-radius);
   transform: translateY(calc((1 - #{$fill-up}) * 100%));
+  mask: var(--wr-bar-chart-bar-mask);
   // `opacity` is the shared hover-dim, which a `transition` of this element's own would
   // otherwise switch off.
   transition:
@@ -90,6 +91,9 @@ $fill-down: '(var(--wr-bar-chart-zero, 0) - var(--wr-bar-chart-start, 0)) / max(
   // The widest a bar is drawn: past it the bar stays this wide in the middle of its band,
   // so three bars on a wide page are not three slabs.
   --wr-bar-chart-bar-max-size: 3rem;
+  // A mask over each bar, for a theme that builds a bar out of bricks: the colour of a
+  // bar is written inline, so a pattern has to cut it rather than paint it.
+  --wr-bar-chart-bar-mask: none;
   // Beside `lines`: the ring round each point and the halo behind each printed value, so a
   // point reads on the bar under it and a number stays readable where a line crosses it.
   // The surface the chart sits on, by default.
@@ -196,6 +200,7 @@ $fill-down: '(var(--wr-bar-chart-zero, 0) - var(--wr-bar-chart-start, 0)) / max(
   }
 
   &__value {
+    --wr-bar-chart-value-font-family: inherit;
     --wr-bar-chart-value-font-size: var(--wr-chart-label-size);
     --wr-bar-chart-value-line-height: var(--wr-leading-none);
     // How far a value sits past the end of its bar.
@@ -220,6 +225,11 @@ $fill-down: '(var(--wr-bar-chart-zero, 0) - var(--wr-bar-chart-start, 0)) / max(
     // landed after the digits, `3-`; plaintext takes the direction from the text. Every
     // value box is as wide as its text or centred, so its alignment does not move.
     unicode-bidi: plaintext;
+
+    // Zero specificity: an app's own element rule wins.
+    :where(&) {
+      font-family: var(--wr-bar-chart-value-font-family, inherit);
+    }
   }
 
   // One datum's bar. Its colour is the inline `background` the component writes.

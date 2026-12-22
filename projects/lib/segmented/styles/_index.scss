@@ -47,6 +47,11 @@
   --wr-segmented-hover-bg: transparent;
   // A line between two options, as a whole `border` value.
   --wr-segmented-divider: none;
+  // The case and the spacing of the options, and how far below the middle of
+  // its line a label stands, for a face whose letters sit high.
+  --wr-segmented-text-transform: none;
+  --wr-segmented-letter-spacing: normal;
+  --wr-segmented-label-shift: 0px;
 
   position: relative;
   display: inline-grid;
@@ -175,6 +180,12 @@
     touch-action: manipulation;
     transition: color var(--wr-transition-base);
 
+    // Zero specificity: an app's own `button` rule wins.
+    :where(&) {
+      text-transform: var(--wr-segmented-text-transform);
+      letter-spacing: var(--wr-segmented-letter-spacing);
+    }
+
     &:hover:not(:disabled):not(.wr-segmented__option--selected) {
       // The option label is text on the NEUTRAL track (`--wr-segmented-bg`), not
       // on a primary tint — the option itself is transparent. Bare measured
@@ -208,6 +219,11 @@
 
   &__label {
     line-height: var(--wr-segmented-line-height);
+
+    :where(&) {
+      position: relative;
+      inset-block-start: var(--wr-segmented-label-shift);
+    }
   }
 
   // A read-only strip still takes focus and still shows which segment is

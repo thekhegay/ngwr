@@ -161,6 +161,11 @@ $arrow-gap: 0.5rem;
   --wr-dropdown-item-check-color: var(--wr-dropdown-item-color);
   --wr-dropdown-item-icon-color: var(--wr-color-on-surface-muted);
   --wr-dropdown-item-disabled-color: var(--wr-color-on-surface-muted);
+  // The case and the spacing of the label, and how far below the middle of its
+  // line it stands, for a face whose letters sit high.
+  --wr-dropdown-item-text-transform: inherit;
+  --wr-dropdown-item-letter-spacing: inherit;
+  --wr-dropdown-item-label-shift: 0px;
 
   display: flex;
   align-items: center;
@@ -179,6 +184,12 @@ $arrow-gap: 0.5rem;
   cursor: pointer;
   user-select: none;
   transition: background var(--wr-transition-short);
+
+  // Zero specificity: an app's own element rule wins.
+  :where(&) {
+    text-transform: var(--wr-dropdown-item-text-transform, inherit);
+    letter-spacing: var(--wr-dropdown-item-letter-spacing, inherit);
+  }
 
   &:hover,
   &:focus-visible {
@@ -211,6 +222,11 @@ $arrow-gap: 0.5rem;
     flex: 1 1 auto;
     overflow: hidden;
     text-overflow: ellipsis;
+
+    :where(&) {
+      position: relative;
+      inset-block-start: var(--wr-dropdown-item-label-shift);
+    }
   }
 
   &--disabled {
@@ -232,10 +248,11 @@ $arrow-gap: 0.5rem;
 .wr-dropdown-divider {
   --wr-dropdown-divider-margin-y: var(--wr-space-xs);
   --wr-dropdown-divider-bg: var(--wr-border-base);
+  --wr-dropdown-divider-height: 1px;
 
   display: block;
   flex: none;
-  height: 1px;
+  height: var(--wr-dropdown-divider-height);
   margin: var(--wr-dropdown-divider-margin-y) 0;
   background: var(--wr-dropdown-divider-bg);
 }

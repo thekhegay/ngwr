@@ -52,6 +52,14 @@
   --wr-btn-align: center;
   --wr-btn-justify: center;
   --wr-btn-min-height: auto;
+  // The case and the spacing of the label, and how far below the middle of its
+  // line it stands, for a face whose letters sit high. `inherit` leaves the
+  // first two to the page.
+  --wr-btn-text-transform: inherit;
+  --wr-btn-letter-spacing: inherit;
+  --wr-btn-label-shift: 0px;
+  // What keyboard focus puts in place of the shadow: the halo of the ring.
+  --wr-btn-focus-shadow: 0 0 0 var(--wr-focus-ring-offset) var(--wr-focus-ring-halo);
   --_border-extra: calc(var(--wr-btn-border-width) - 1px);
   --wr-btn-corner-shape: squircle;
   --wr-btn-padding-y: var(--wr-control-padding-y-md);
@@ -105,6 +113,19 @@
   // Zero specificity: an app's `button { min-height: 44px }` still wins.
   :where(&) {
     min-height: var(--wr-btn-min-height);
+    text-transform: var(--wr-btn-text-transform, inherit);
+    letter-spacing: var(--wr-btn-letter-spacing, inherit);
+  }
+
+  // A native button does not inherit these two: the user agent resets them.
+  @at-root :where(button#{&}) {
+    text-transform: var(--wr-btn-text-transform, none);
+    letter-spacing: var(--wr-btn-letter-spacing, normal);
+  }
+
+  // After the ring of `theme/styles/_focus.scss`, which it ties on specificity.
+  &:focus-visible {
+    box-shadow: var(--wr-btn-focus-shadow);
   }
 
   // Zero specificity: a button the consumer places with `translate` stays there
@@ -149,6 +170,11 @@
   &__label {
     flex: 0 1 auto;
     min-width: 0;
+
+    :where(&) {
+      position: relative;
+      inset-block-start: var(--wr-btn-label-shift);
+    }
 
     // Icon-only buttons project no content, but the label span is still in the
     // template — as a zero-width flex item it kept claiming its share of `gap`

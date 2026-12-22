@@ -22,6 +22,9 @@
   --wr-line-chart-line-width: var(--wr-chart-stroke);
   // Every line but the first, for a chart that sets one series against the others.
   --wr-line-chart-rest-line-width: var(--wr-line-chart-line-width);
+  // How a line turns a corner and how it ends.
+  --wr-line-chart-line-join: round;
+  --wr-line-chart-line-cap: round;
   --wr-line-chart-dot-size: var(--wr-chart-marker);
   // The marker on each reading under the crosshair: its diameter, and the ring of the
   // surface round it, which parts it from the line it sits on. The ring's colour keeps
@@ -210,6 +213,13 @@
   // strokes do not scale with the drawing, so each is in screen pixels.
   &__line {
     stroke-width: var(--wr-line-chart-line-width);
+    stroke-linejoin: var(--wr-line-chart-line-join);
+  }
+
+  // A point that stands alone is a line of no length, which a butt cap leaves unpainted:
+  // a series with one keeps the round cap of the template.
+  &__line:where(:not([data-wr-lone])) {
+    stroke-linecap: var(--wr-line-chart-line-cap);
   }
 
   &__line:where(:not([data-wr-series='0'])) {

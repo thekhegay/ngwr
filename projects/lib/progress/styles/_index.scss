@@ -11,6 +11,7 @@
   --wr-progress-radius: var(--wr-border-radius-pill);
   --wr-progress-track: var(--wr-color-fill);
   --wr-progress-track-shadow: none;
+  --wr-progress-padding: 0;
   --wr-progress-bar: var(--wr-color-primary);
   --wr-progress-indeterminate-duration: 1.4s;
   --wr-progress-mark-color: var(--wr-color-on-surface);
@@ -33,6 +34,10 @@
   border-radius: var(--wr-progress-radius);
   background: var(--wr-progress-track);
   box-shadow: var(--wr-progress-track-shadow);
+
+  :where(&) {
+    padding: var(--wr-progress-padding);
+  }
 
   &--sm,
   &:where([size='sm']) {

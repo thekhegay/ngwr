@@ -94,6 +94,12 @@
   --wr-dialog-title-font-size: var(--wr-text-lg);
   --wr-dialog-title-font-weight: var(--wr-font-weight-semibold);
   --wr-dialog-title-line-height: var(--wr-text-base-leading);
+  // The title as a plate across the window.
+  --wr-dialog-title-bg: transparent;
+  --wr-dialog-title-padding: var(--wr-dialog-padding-y) var(--wr-dialog-padding-x);
+  --wr-dialog-title-font-family: inherit;
+  --wr-dialog-title-text-transform: inherit;
+  --wr-dialog-title-letter-spacing: inherit;
   --wr-dialog-content-font-size: var(--wr-text-base);
   --wr-dialog-content-line-height: var(--wr-text-base-leading);
   --wr-dialog-close-padding: var(--wr-space-xs);
@@ -240,12 +246,20 @@
 .wr-dialog {
   &__title {
     margin: 0;
-    padding: var(--wr-dialog-padding-y) var(--wr-dialog-padding-x);
+    padding: var(--wr-dialog-title-padding);
     color: var(--wr-dialog-title-color);
     font-size: var(--wr-dialog-title-font-size);
     font-weight: var(--wr-dialog-title-font-weight);
     line-height: var(--wr-dialog-title-line-height);
     border-bottom: 1px solid var(--wr-dialog-border);
+
+    // Zero specificity: an app's own rule for its heading wins.
+    :where(&) {
+      background: var(--wr-dialog-title-bg);
+      font-family: var(--wr-dialog-title-font-family, inherit);
+      text-transform: var(--wr-dialog-title-text-transform, inherit);
+      letter-spacing: var(--wr-dialog-title-letter-spacing, inherit);
+    }
   }
 
   // Built-in dismiss (×), parked in the panel's top-right corner. The service

@@ -674,10 +674,17 @@ export class WrLineChart {
       index: s.index,
       color: s.color,
       dash: s.dash,
+      lone: this.hasLone(s.kept),
       d: this.linePath(s.tops, s.kept),
       dots: dots ? this.dotsFor(s.tops, s.kept) : '',
     }));
   });
+
+  /** Whether a point stands alone, with a gap or an end of the chart on both sides. */
+  private hasLone(kept: readonly number[]): boolean {
+    const none = (i: number | undefined): boolean => i === undefined || i === WR_LINE_CHART_BREAK;
+    return kept.some((i, at) => !none(i) && none(kept[at - 1]) && none(kept[at + 1]));
+  }
 
   /** A series' dots as one path, a subpath for each kept point. A hole in the data gets none. */
   private dotsFor(values: readonly (number | null)[], kept: readonly number[]): string {
