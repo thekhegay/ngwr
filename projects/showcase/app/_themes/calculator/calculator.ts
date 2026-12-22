@@ -90,10 +90,13 @@ export class Calculator {
   }
 
   private negate(): void {
-    // The number shown is still the first one: its sign would change nothing.
-    if (this.operator && !this.entered) return;
-    const text = this.shown();
-    if (Number(text) !== 0) this.shown.set(text.startsWith('-') ? text.slice(1) : `-${text}`);
+    // Before the second number the sign opens it, so the next digit joins it.
+    const text = this.operator && !this.entered ? '0' : this.shown();
+    this.shown.set(text.startsWith('-') ? text.slice(1) : `-${text}`);
+    if (Number(text) === 0) {
+      this.fresh = false;
+      this.entered = true;
+    }
   }
 
   private percent(): void {
@@ -122,6 +125,6 @@ export class Calculator {
       return;
     }
     if (text.replace(/\D/g, '').length >= DIGITS) return;
-    this.shown.set(text === '0' ? key : text + key);
+    this.shown.set(text.replace(/^(-?)0$/, '$1') + key);
   }
 }
