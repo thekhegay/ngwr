@@ -723,8 +723,7 @@ describe('brockinger theme', { timeout: COMPILE_TIMEOUT }, () => {
     const entries = readdirSync(LIB).filter(name => existsSync(join(LIB, name, 'styles', '_index.scss')));
     const uses = entries.map((name, index) => `@use '${name}/styles' as e${index};`).join('\n');
     const known = new Set<string>();
-    const charts = "@use 'charts/core/styles' as charts;\n@use 'charts/line-chart/styles' as line;";
-    for (const rule of rules(strip(compileSass(`${uses}\n${charts}`)))) {
+    for (const rule of rules(strip(compileSass(`${uses}\n@use 'charts/core/styles' as charts;`)))) {
       for (const property of declarations(rule.body).keys()) known.add(property);
     }
     // The theme's own private values are the only names it may introduce.
@@ -916,6 +915,12 @@ describe('brockinger theme', { timeout: COMPILE_TIMEOUT }, () => {
     const gap = 'calc((var(--wr-slider-thumb-height) - var(--wr-slider-track-height)) / 2 + 0.375rem)';
     expect(slider.get('--wr-slider-mark-gap')).toBe(gap);
     expect(slider.get('--wr-slider-label-margin-top')).toBe('var(--wr-slider-mark-gap)');
+  });
+
+  it('keeps the readout of a chart on paper, where the swatch of an ink series shows', () => {
+    expect(themeOf('.wr-tooltip:not(.wr-chart-tooltip)').get('--wr-tooltip-bg')).toBe('var(--wr-brockinger-ink)');
+    expect(themeOf('.wr-chart-tooltip').has('--wr-tooltip-bg')).toBe(false);
+    expect(root.get('--wr-chart-1')).toBe('var(--wr-brockinger-ink)');
   });
 
   it('says today in red in both calendars', () => {
