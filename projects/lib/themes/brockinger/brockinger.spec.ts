@@ -388,7 +388,7 @@ const HOOKS: [
     '.wr-avatar',
     '--wr-avatar-content-color',
     'inherit',
-    '.wr-avatar__content',
+    '.wr-avatar',
     'color',
     'var(--wr-avatar-content-color, inherit)',
   ],
@@ -904,6 +904,10 @@ describe('brockinger theme', { timeout: COMPILE_TIMEOUT }, () => {
     expect(themeOf(BAR).get('--wr-bottom-nav-current-icon-color')).toBe('var(--wr-brockinger-paper)');
     expect(themeOf('.wr-bottom-nav__sheet').get('--wr-bottom-nav-current-color')).toBe('var(--wr-brockinger-paper)');
     expect(themeOf('.wr-avatar').get('--wr-avatar-content-color')).toBe('var(--wr-avatar-initials-color)');
+  });
+
+  it('keeps the calendar button of a cell 24px wide', () => {
+    expect(themeOf('.wr-form-field .wr-date-picker__trigger').get('--wr-input-group-padding-x')).toBe('0.25rem');
   });
 
   it('fills a chosen box with ink, and greys a disabled one', () => {
