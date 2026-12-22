@@ -5,6 +5,8 @@
   --wr-form-gap: var(--wr-space-lg);
   --wr-form-columns: 1;
   --wr-form-inline-align: flex-end;
+  // Room for a theme whose cells draw their frame outside their box.
+  --wr-form-padding: 0;
 
   display: grid;
   grid-template-columns: repeat(var(--wr-form-columns), minmax(0, 1fr));
@@ -19,6 +21,11 @@
 
   &--columns {
     width: 100%;
+  }
+
+  // Zero specificity: an app's own padding on its form wins.
+  :where(&) {
+    padding: var(--wr-form-padding);
   }
 
   &__span {
@@ -101,11 +108,34 @@
   --wr-form-field-hint-color: var(--wr-color-on-surface-muted);
   --wr-form-field-error-color: var(--wr-color-danger-ink);
   --wr-form-field-invalid-border: var(--wr-color-danger);
+  // The field as one box, for a theme that draws it as a cell: its frame, fill
+  // and padding, and where the control stands among the label, the hint and the
+  // errors. The DOM order stays, so nothing focusable changes place.
+  --wr-form-field-flow: column;
+  --wr-form-field-justify: normal;
+  --wr-form-field-align: normal;
+  --wr-form-field-padding: 0;
+  --wr-form-field-bg: transparent;
+  --wr-form-field-shadow: none;
+  --wr-form-field-control-order: 0;
+  --wr-form-field-control-basis: auto;
+  --wr-form-field-control-min-width: auto;
+  --wr-form-field-control-line-height: inherit;
+  --wr-form-field-error-font-weight: inherit;
 
   display: flex;
-  flex-direction: column;
+  flex-flow: var(--wr-form-field-flow);
+  justify-content: var(--wr-form-field-justify);
+  align-content: var(--wr-form-field-align);
   gap: var(--wr-form-field-gap);
   font-family: var(--wr-form-field-font-family);
+
+  // Zero specificity: an app's own box styles on its field win.
+  :where(&) {
+    padding: var(--wr-form-field-padding);
+    background: var(--wr-form-field-bg);
+    box-shadow: var(--wr-form-field-shadow);
+  }
 
   &__label {
     display: inline-flex;
@@ -130,6 +160,10 @@
   &__control {
     display: flex;
     flex-direction: column;
+    order: var(--wr-form-field-control-order);
+    flex-basis: var(--wr-form-field-control-basis);
+    min-width: var(--wr-form-field-control-min-width);
+    line-height: var(--wr-form-field-control-line-height);
   }
 
   &__hint {
@@ -151,6 +185,7 @@
   &__error {
     color: var(--wr-form-field-error-color);
     font-size: var(--wr-form-field-error-font-size);
+    font-weight: var(--wr-form-field-error-font-weight);
     line-height: var(--wr-form-field-error-line-height);
   }
 
