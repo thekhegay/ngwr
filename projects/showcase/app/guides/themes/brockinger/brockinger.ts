@@ -154,8 +154,8 @@ inject(WrTheme).setName('brockinger');`,
     { what: 'Value', how: '17px on a 26px line.' },
     { what: 'Hint or error', how: 'At the far end of the label line. A long one wraps and the cell grows.' },
     { what: 'Focused cell', how: 'The frame is 3px thicker, inward.' },
-    { what: 'Neighbours', how: 'Share one 2px rule, only inside `wrForm`.' },
-    { what: 'A control with no `wr-form-field`', how: '40px tall with a 2px frame, 5px in focus.' },
+    { what: 'Neighbours', how: 'Share one 2px rule when they stand in one form.' },
+    { what: 'A control on its own', how: '40px tall with a 2px frame, 5px in focus.' },
   ];
 
   protected readonly changes: readonly Change[] = [

@@ -44,6 +44,9 @@
   --wr-segmented-thumb-shadow: var(--wr-shadow-xs);
   --wr-segmented-shadow: none;
   --wr-segmented-hover-color: var(--wr-color-primary-ink);
+  --wr-segmented-hover-bg: transparent;
+  // A line between two options, as a whole `border` value.
+  --wr-segmented-divider: none;
 
   position: relative;
   display: inline-grid;
@@ -178,6 +181,11 @@
       // 4.19:1 light / 3.63:1 dark, under AA in both, so this was never only a
       // dark-theme bug.
       color: var(--wr-segmented-hover-color);
+      background: var(--wr-segmented-hover-bg);
+    }
+
+    & + & {
+      border-inline-start: var(--wr-segmented-divider);
     }
 
     &--selected {

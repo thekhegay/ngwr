@@ -983,6 +983,8 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-segmented-bg: #{$paper};
   --wr-segmented-color: #{$ink};
   --wr-segmented-hover-color: #{$ink};
+  --wr-segmented-hover-bg: #{$fill};
+  --wr-segmented-divider: 2px solid #{$ink};
   --wr-segmented-selected-bg: #{$ink};
   --wr-segmented-selected-color: #{$paper};
   --wr-segmented-padding: 2px;
@@ -1139,6 +1141,12 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-sidebar-row-active-color: #{$paper};
   --wr-sidebar-row-active-icon: #{$paper};
   --wr-sidebar-row-active-indicator: #{$ink};
+}
+
+// Only the first level has that fill: a nested row keeps its ink text.
+#{$scope} .wr-sidebar__row--active:not(.wr-sidebar__row--level-1) {
+  --wr-sidebar-row-active-color: #{$ink};
+  --wr-sidebar-row-active-icon: #{$ink};
 }
 
 #{$scope} :is(.wr-bottom-nav, .wr-bottom-nav__sheet) {

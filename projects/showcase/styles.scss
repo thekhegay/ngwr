@@ -164,6 +164,13 @@ html.cdk-global-scrollblock {
     --ngwr-hover-ink: var(--wr-color-on-surface);
     // No radius, on what the site rounds with a literal of its own.
     --ngwr-round: 0;
+
+    // The site draws a bar where the theme fills the current row, so its text
+    // stays ink.
+    ngwr-sidebar .wr-sidebar__row--active {
+      --wr-sidebar-row-active-color: var(--wr-color-on-surface);
+      --wr-sidebar-row-active-icon: var(--wr-color-on-surface);
+    }
   }
 }
 
