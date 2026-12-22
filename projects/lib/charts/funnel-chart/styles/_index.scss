@@ -126,6 +126,7 @@
     text-overflow: ellipsis;
     white-space: nowrap;
     font-size: var(--wr-funnel-chart-label-font-size);
+    font-weight: var(--wr-chart-label-weight);
     line-height: var(--wr-funnel-chart-label-line-height);
     color: var(--wr-funnel-chart-label-color);
   }
@@ -194,6 +195,7 @@
 
   &__overall {
     font-size: var(--wr-funnel-chart-conversion-font-size);
+    font-weight: var(--wr-chart-label-weight);
     line-height: var(--wr-funnel-chart-conversion-line-height);
     color: var(--wr-funnel-chart-conversion-color);
   }
@@ -241,6 +243,7 @@
     border-radius: var(--wr-funnel-chart-gap-label-radius);
     background: var(--wr-funnel-chart-gap-label-bg);
     font-size: var(--wr-funnel-chart-conversion-font-size);
+    font-weight: var(--wr-chart-label-weight);
     line-height: var(--wr-funnel-chart-conversion-line-height);
     color: var(--wr-funnel-chart-conversion-color);
     font-variant-numeric: tabular-nums;

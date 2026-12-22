@@ -138,6 +138,7 @@ $fill: var(--wr-heatmap-chart-fill, var(--wr-heatmap-chart-step-5));
   &__column-labels,
   &__row-labels {
     font-size: var(--wr-heatmap-chart-label-font-size);
+    font-weight: var(--wr-chart-label-weight);
     font-variant-numeric: tabular-nums;
     line-height: var(--wr-heatmap-chart-label-line-height);
     color: var(--wr-heatmap-chart-label-color);

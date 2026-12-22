@@ -590,6 +590,69 @@ const HOOKS: [
     'var(--wr-table-filter-search-focus-shadow)',
   ],
   [
+    'charts/bar-chart',
+    '.wr-bar-chart',
+    '--wr-bar-chart-text-align',
+    'center',
+    '.wr-bar-chart__label',
+    'text-align',
+    'var(--wr-bar-chart-text-align)',
+  ],
+  [
+    'charts/line-chart',
+    '.wr-line-chart',
+    '--wr-line-chart-rest-line-width',
+    'var(--wr-line-chart-line-width)',
+    '.wr-line-chart__line:where(:not([data-wr-series="0"]))',
+    'stroke-width',
+    'var(--wr-line-chart-rest-line-width)',
+  ],
+  [
+    'charts/chart-legend',
+    ':where(.wr-chart-legend)',
+    '--wr-chart-legend-dot-radius',
+    '50%',
+    '.wr-chart-legend__swatch--dot',
+    'border-radius',
+    'var(--wr-chart-legend-dot-radius)',
+  ],
+  [
+    'charts/chart-legend',
+    ':where(.wr-chart-legend)',
+    '--wr-chart-legend-line-width',
+    '1rem',
+    '.wr-chart-legend__swatch--line',
+    'width',
+    'var(--wr-chart-legend-line-width)',
+  ],
+  [
+    'charts/chart-legend',
+    ':where(.wr-chart-legend)',
+    '--wr-chart-legend-value-margin',
+    '0px',
+    '.wr-chart-legend__value',
+    'margin-inline-start',
+    'var(--wr-chart-legend-value-margin)',
+  ],
+  [
+    'charts/chart-legend',
+    ':where(.wr-chart-legend)',
+    '--wr-chart-legend-value-font-weight',
+    'inherit',
+    '.wr-chart-legend__value',
+    'font-weight',
+    'var(--wr-chart-legend-value-font-weight)',
+  ],
+  [
+    'statistic',
+    '.wr-statistic',
+    '--wr-statistic-label-font-weight',
+    'inherit',
+    '.wr-statistic__label',
+    'font-weight',
+    'var(--wr-statistic-label-font-weight)',
+  ],
+  [
     'tabs',
     '.wr-tabs',
     '--wr-tabs-indicator-width',
@@ -720,10 +783,12 @@ describe('brockinger theme', { timeout: COMPILE_TIMEOUT }, () => {
   });
 
   it('reads only tokens and hooks that exist', () => {
-    const entries = readdirSync(LIB).filter(name => existsSync(join(LIB, name, 'styles', '_index.scss')));
+    const entries = [...readdirSync(LIB), ...readdirSync(join(LIB, 'charts')).map(name => `charts/${name}`)].filter(
+      name => existsSync(join(LIB, name, 'styles', '_index.scss'))
+    );
     const uses = entries.map((name, index) => `@use '${name}/styles' as e${index};`).join('\n');
     const known = new Set<string>();
-    for (const rule of rules(strip(compileSass(`${uses}\n@use 'charts/core/styles' as charts;`)))) {
+    for (const rule of rules(strip(compileSass(uses)))) {
       for (const property of declarations(rule.body).keys()) known.add(property);
     }
     // The theme's own private values are the only names it may introduce.

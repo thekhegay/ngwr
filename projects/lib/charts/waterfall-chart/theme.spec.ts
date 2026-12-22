@@ -361,7 +361,7 @@ describe('WrWaterfallChart stylesheet on the chart theme', { timeout: COMPILE_TI
       /border-block-start: 1px solid var\(--wr-waterfall-chart-grid-color\)/
     );
     expect(rule('.wr-waterfall-chart__baseline')).toMatch(
-      /border-block-start: 1px solid var\(--wr-waterfall-chart-baseline-color\)/
+      /border-block-start: var\(--wr-chart-zero-width\) solid var\(--wr-waterfall-chart-baseline-color\)/
     );
     expect(rule('.wr-waterfall-chart__step--active')).toMatch(
       /background-color: var\(--wr-waterfall-chart-active-bg\)/

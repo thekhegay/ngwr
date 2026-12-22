@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2618 hook(s) across 123 page(s). A property is here only when the
+ * 2630 hook(s) across 123 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 85 declaration(s) are one component setting
@@ -256,6 +256,7 @@ export const CSS_VARS = {
       { name: "--wr-bar-chart-separator", default: "var(--wr-chart-separator)", scope: ".wr-bar-chart", overrides: 1 },
       { name: "--wr-bar-chart-series-edge-width", default: "0px", scope: ".wr-bar-chart__series-bar" },
       { name: "--wr-bar-chart-series-tint", default: "100%", scope: ".wr-bar-chart__series-bar" },
+      { name: "--wr-bar-chart-text-align", default: "center", scope: ".wr-bar-chart" },
       { name: "--wr-bar-chart-text-color", default: "var(--wr-color-on-surface)", scope: ".wr-bar-chart" },
       { name: "--wr-bar-chart-tick-color", default: "var(--wr-chart-label)", scope: ".wr-bar-chart" },
       { name: "--wr-bar-chart-tick-font-size", default: "var(--wr-chart-label-size)", scope: ".wr-bar-chart" },
@@ -386,6 +387,7 @@ export const CSS_VARS = {
     subpath: "ngwr/charts/chart-legend",
     vars: [
       { name: "--wr-chart-legend-color", default: "var(--wr-color-on-surface)", scope: ":where(.wr-chart-legend)" },
+      { name: "--wr-chart-legend-dot-radius", default: "50%", scope: ":where(.wr-chart-legend)" },
       { name: "--wr-chart-legend-dot-size", default: "0.5rem", scope: ":where(.wr-chart-legend)" },
       { name: "--wr-chart-legend-font-size", default: "var(--wr-text-xs)", scope: ":where(.wr-chart-legend)" },
       { name: "--wr-chart-legend-gap-x", default: "var(--wr-space-lg)", scope: ":where(.wr-chart-legend)" },
@@ -394,13 +396,19 @@ export const CSS_VARS = {
       { name: "--wr-chart-legend-hidden-swatch-opacity", default: "0.35", scope: ":where(.wr-chart-legend)" },
       { name: "--wr-chart-legend-item-gap", default: "var(--wr-space-sm)", scope: ":where(.wr-chart-legend)" },
       { name: "--wr-chart-legend-label-font-weight", default: "inherit", scope: ":where(.wr-chart-legend)" },
+      { name: "--wr-chart-legend-line-width", default: "1rem", scope: ":where(.wr-chart-legend)" },
       { name: "--wr-chart-legend-marker-size", default: "0.75rem", scope: ":where(.wr-chart-legend)" },
+      { name: "--wr-chart-legend-side-min-width", default: "auto", scope: ":where(.wr-chart-legend)" },
+      { name: "--wr-chart-legend-side-padding-y", default: "0px", scope: ":where(.wr-chart-legend)" },
+      { name: "--wr-chart-legend-side-rule", default: "none", scope: ":where(.wr-chart-legend)" },
       { name: "--wr-chart-legend-space", default: "var(--wr-space-md)", scope: ":where(.wr-chart-legend)" },
       { name: "--wr-chart-legend-toggle-hover-bg", default: "var(--wr-color-hover)", scope: ":where(.wr-chart-legend)" },
       { name: "--wr-chart-legend-toggle-min-height", default: "1.5rem", scope: ":where(.wr-chart-legend)" },
       { name: "--wr-chart-legend-toggle-padding-x", default: "var(--wr-space-xs)", scope: ":where(.wr-chart-legend)" },
       { name: "--wr-chart-legend-toggle-radius", default: "var(--wr-border-radius-sm)", scope: ":where(.wr-chart-legend)" },
       { name: "--wr-chart-legend-value-color", default: "var(--wr-color-on-surface-muted)", scope: ":where(.wr-chart-legend)" },
+      { name: "--wr-chart-legend-value-font-weight", default: "inherit", scope: ":where(.wr-chart-legend)" },
+      { name: "--wr-chart-legend-value-margin", default: "0px", scope: ":where(.wr-chart-legend)" },
       { name: "--wr-chart-scale-color", default: "var(--wr-color-on-surface-muted)", scope: ":where(.wr-chart-scale)" },
       { name: "--wr-chart-scale-font-size", default: "var(--wr-text-xs)", scope: ":where(.wr-chart-scale)" },
       { name: "--wr-chart-scale-gap", default: "var(--wr-space-sm)", scope: ":where(.wr-chart-scale)" },
@@ -538,6 +546,7 @@ export const CSS_VARS = {
       { name: "--wr-line-chart-line-width", default: "var(--wr-chart-stroke)", scope: ".wr-line-chart" },
       { name: "--wr-line-chart-plot-inset-x", default: "var(--wr-space-md)", scope: ".wr-line-chart" },
       { name: "--wr-line-chart-plot-inset-y", default: "var(--wr-space-sm)", scope: ".wr-line-chart" },
+      { name: "--wr-line-chart-rest-line-width", default: "var(--wr-line-chart-line-width)", scope: ".wr-line-chart" },
       { name: "--wr-line-chart-tick-color", default: "var(--wr-chart-label)", scope: ".wr-line-chart" },
       { name: "--wr-line-chart-tick-font-size", default: "var(--wr-chart-label-size)", scope: ".wr-line-chart" },
       { name: "--wr-line-chart-tick-gap", default: "var(--wr-space-sm)", scope: ".wr-line-chart" },
@@ -2571,6 +2580,7 @@ export const CSS_VARS = {
       { name: "--wr-statistic-hover-bg", default: "var(--wr-color-hover)", scope: ".wr-statistic" },
       { name: "--wr-statistic-label-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-statistic", overrides: 1 },
       { name: "--wr-statistic-label-font-size", default: "var(--wr-text-sm)", scope: ".wr-statistic" },
+      { name: "--wr-statistic-label-font-weight", default: "inherit", scope: ".wr-statistic" },
       { name: "--wr-statistic-label-line-height", default: "var(--wr-leading-normal)", scope: ".wr-statistic" },
       { name: "--wr-statistic-padding", default: "var(--wr-space-md)", scope: ".wr-statistic" },
       { name: "--wr-statistic-pressed-bg", default: "var(--wr-color-fill-strong)", scope: ".wr-statistic" },

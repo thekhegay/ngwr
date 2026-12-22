@@ -666,7 +666,9 @@ describe('WrBarChart stylesheet on the chart theme', { timeout: COMPILE_TIMEOUT 
 
   it('draws the gridlines in the grid hook and the zero line in the stronger one', () => {
     expect(rule('.wr-bar-chart__grid-line')).toMatch(/border-bottom: 1px solid var\(--wr-bar-chart-grid-color\)/);
-    expect(rule('.wr-bar-chart__baseline')).toMatch(/border-bottom: 1px solid var\(--wr-bar-chart-plot-border\)/);
+    expect(rule('.wr-bar-chart__baseline')).toMatch(
+      /border-bottom: var\(--wr-chart-zero-width\) solid var\(--wr-bar-chart-plot-border\)/
+    );
   });
 
   it('rounds a bar on its value end only', () => {
