@@ -106,8 +106,8 @@
       @include site.transition(color background-color border-color);
 
       &:hover {
-        --ngwr-header-nav-link-color: var(--wr-color-primary-ink);
-        --ngwr-header-nav-link-bg: color-mix(in srgb, var(--wr-color-primary) 10%, transparent);
+        --ngwr-header-nav-link-color: var(--ngwr-hover-ink, var(--wr-color-primary-ink));
+        --ngwr-header-nav-link-bg: var(--ngwr-hover-bg, color-mix(in srgb, var(--wr-color-primary) 10%, transparent));
       }
 
       &:focus-visible {
@@ -120,8 +120,8 @@
       // `routerLinkActive` toggles this class via partial-match (default),
       // so `/components/button` also lights up "Components" in the nav.
       &--active {
-        --ngwr-header-nav-link-color: var(--wr-color-on-surface-muted);
-        --ngwr-header-nav-link-bg: var(--wr-color-fill);
+        --ngwr-header-nav-link-color: var(--ngwr-tab-active, var(--wr-color-on-surface-muted));
+        --ngwr-header-nav-link-bg: var(--ngwr-nav-active-bg, var(--wr-color-fill));
       }
 
       // Still a link (to the section's root), so it still answers the pointer.
@@ -263,7 +263,8 @@
     --wr-icon-size: 0.875rem;
 
     &[aria-expanded='true'] {
-      border-color: var(--wr-color-primary);
+      border-color: var(--ngwr-key-border, var(--wr-color-primary));
+      background: var(--ngwr-key-bg-hover, var(--ngwr-header-action-icon-bg));
     }
   }
 
@@ -379,8 +380,8 @@
       --wr-icon-size: 1rem;
 
       &:hover {
-        color: var(--wr-color-primary-ink);
-        background: color-mix(in srgb, var(--wr-color-primary) 10%, transparent);
+        color: var(--ngwr-hover-ink, var(--wr-color-primary-ink));
+        background: var(--ngwr-hover-bg, color-mix(in srgb, var(--wr-color-primary) 10%, transparent));
       }
 
       &:focus-visible {
@@ -388,8 +389,8 @@
       }
 
       &--active {
-        color: var(--wr-color-on-surface-muted);
-        background: var(--wr-color-fill);
+        color: var(--ngwr-tab-active, var(--wr-color-on-surface-muted));
+        background: var(--ngwr-nav-active-bg, var(--wr-color-fill));
       }
 
       &--active:hover {

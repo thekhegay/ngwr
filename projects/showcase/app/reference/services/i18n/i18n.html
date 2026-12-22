@@ -9,7 +9,7 @@
     <ngwr-doc-snippet>
       <div style="display: flex; flex-direction: column; gap: 0.75rem; align-items: flex-start">
         <p style="margin: 0">
-          <strong>Active locale:</strong> <code>{{ locale() }}</code>
+          <strong>Active locale:</strong>&ngsp;<code>{{ locale() }}</code>
         </p>
         <wr-segmented
           aria-label="Locale"
@@ -22,12 +22,12 @@
           <strong>Pipe:</strong> {{ 'app.title' | wrT }} — {{ 'app.hello' | wrT: { name: name() } }}
         </p>
         <p style="margin: 0">
-          <strong>Directive:</strong>
+          <strong>Directive:</strong>&ngsp;
           <span wrT="app.hello" [wrTParams]="{ name: name() }"></span>
         </p>
         <p style="margin: 0">
-          <strong>Common keys:</strong>
-          <code>{{ 'common.save' | wrT }}</code> / <code>{{ 'common.cancel' | wrT }}</code> /
+          <strong>Common keys:</strong>&ngsp; <code>{{ 'common.save' | wrT }}</code> /
+          <code>{{ 'common.cancel' | wrT }}</code> /
           <code>{{ 'common.loading' | wrT }}</code>
         </p>
       </div>

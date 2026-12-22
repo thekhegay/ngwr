@@ -679,6 +679,7 @@ describe('ramsive theme', { timeout: COMPILE_TIMEOUT }, () => {
     expect(nav.get('--wr-bottom-nav-current-color')).toBe(text);
     expect(themeOf('.wr-anchor').get('--wr-anchor-link-active-color')).toBe(text);
     expect(themeOf('.wr-anchor').get('--wr-anchor-link-active-indicator')).toBe(text);
+    expect(themeOf('.wr-burger').get('--wr-burger-color-opened')).toBe(text);
   });
 
   it('nests corners: an inner radius is the outer one less the padding', () => {
@@ -772,6 +773,7 @@ describe('ramsive theme', { timeout: COMPILE_TIMEOUT }, () => {
       'transfer',
       'sidebar',
       'bottom-nav',
+      'burger',
       'anchor',
       'context-menu',
       'mention',

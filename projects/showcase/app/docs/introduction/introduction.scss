@@ -83,7 +83,7 @@
   }
 
   &:hover &__arrow {
-    color: var(--wr-color-primary-ink);
+    color: var(--ngwr-hover-ink, var(--wr-color-primary-ink));
   }
 }
 
