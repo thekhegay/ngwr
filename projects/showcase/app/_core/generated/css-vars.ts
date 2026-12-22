@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2525 hook(s) across 123 page(s). A property is here only when the
+ * 2530 hook(s) across 123 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 85 declaration(s) are one component setting
@@ -1033,6 +1033,7 @@ export const CSS_VARS = {
       { name: "--wr-cascader-panel-shadow", default: "var(--wr-shadow-overlay)", scope: ".wr-cascader-panel" },
       { name: "--wr-cascader-placeholder", default: "var(--wr-color-placeholder)", scope: ".wr-cascader" },
       { name: "--wr-cascader-radius", default: "var(--wr-control-radius-md)", scope: ".wr-cascader", overrides: 3 },
+      { name: "--wr-cascader-shadow", default: "none", scope: ".wr-cascader" },
     ],
   },
   "reference/components/checkbox": {
@@ -1097,6 +1098,7 @@ export const CSS_VARS = {
       { name: "--wr-color-picker-field-padding-x", default: "var(--wr-space-sm)", scope: ".wr-color-picker__field" },
       { name: "--wr-color-picker-field-padding-y", default: "var(--wr-space-xs)", scope: ".wr-color-picker__field" },
       { name: "--wr-color-picker-field-radius", default: "var(--wr-border-radius-sm)", scope: ".wr-color-picker__field" },
+      { name: "--wr-color-picker-field-shadow", default: "none", scope: ".wr-color-picker__field" },
       { name: "--wr-color-picker-font-family", default: "var(--wr-font-family-base)", scope: ".wr-color-picker" },
       { name: "--wr-color-picker-gap", default: "var(--wr-space-sm)", scope: ".wr-color-picker", overrides: 1 },
       { name: "--wr-color-picker-hue", default: "hsl(0, 100%, 50%)", scope: ".wr-color-picker", host: true },
@@ -1214,6 +1216,7 @@ export const CSS_VARS = {
       { name: "--wr-comment-composer-radius", default: "var(--wr-control-radius-md)", scope: ".wr-comment-composer" },
       { name: "--wr-comment-composer-ring", default: "transparent", scope: ".wr-comment-composer", overrides: 1 },
       { name: "--wr-comment-composer-send-size", default: "2.25rem", scope: ".wr-comment-composer" },
+      { name: "--wr-comment-composer-shadow", default: "0 0 0 var(--wr-focus-field-halo-width) var(--wr-comment-composer-ring)", scope: ".wr-comment-composer" },
       { name: "--wr-comment-font-family", default: "var(--wr-font-family-base)", scope: ".wr-comment" },
       { name: "--wr-comment-font-size", default: "var(--wr-text-sm)", scope: ".wr-comment" },
       { name: "--wr-comment-gap", default: "var(--wr-space-md)", scope: ".wr-comment" },
@@ -2112,6 +2115,7 @@ export const CSS_VARS = {
       { name: "--wr-progress-mark-width", default: "2px", scope: ".wr-progress" },
       { name: "--wr-progress-radius", default: "var(--wr-border-radius-pill)", scope: ".wr-progress" },
       { name: "--wr-progress-track", default: "var(--wr-color-fill)", scope: ".wr-progress", overrides: 1 },
+      { name: "--wr-progress-track-shadow", default: "none", scope: ".wr-progress" },
     ],
   },
   "reference/components/pull-to-refresh": {
@@ -2954,6 +2958,7 @@ export const CSS_VARS = {
       { name: "--wr-tree-trigger-padding-x", default: "var(--wr-control-padding-x-md)", scope: ".wr-tree", overrides: 2 },
       { name: "--wr-tree-trigger-padding-y", default: "var(--wr-control-padding-y-md)", scope: ".wr-tree", overrides: 2 },
       { name: "--wr-tree-trigger-radius", default: "var(--wr-control-radius-md)", scope: ".wr-tree", overrides: 2 },
+      { name: "--wr-tree-trigger-shadow", default: "none", scope: ".wr-tree" },
     ],
   },
   "reference/components/virtual-scroll": {

@@ -23,6 +23,20 @@ $scope: ":root[data-wr-theme='ramsive']";
   --wr-color-canvas: light-dark(#ebeae6, var(--wr-color-gray-950));
   --wr-ramsive-inset: light-dark(#f3f2ef, var(--wr-color-gray-950));
 
+  // The fills and the hairlines follow the canvas: the cool greys of the token
+  // layer read blue on it. Set at the roles, so every component gets them.
+  --wr-color-hover: light-dark(#f3f2ef, var(--wr-color-gray-2));
+  --wr-color-fill-subtle: light-dark(#f8f7f4, var(--wr-color-gray-1));
+  --wr-color-fill: light-dark(#f3f2ef, var(--wr-color-gray-2));
+  --wr-color-fill-strong: light-dark(#e6e4df, var(--wr-color-gray-3));
+  --wr-border-subtle: light-dark(#dfdcd5, var(--wr-color-gray-3));
+  --wr-border-base: light-dark(#d3d0c8, var(--wr-color-gray-4));
+  --wr-border-strong: light-dark(#a39f95, var(--wr-color-gray-600));
+
+  // Amber text on its own tint reads 4.29:1 on this canvas at the token layer's
+  // share. The intent itself stays.
+  --wr-color-warning-ink: color-mix(in srgb, var(--wr-color-warning) 44%, var(--wr-color-gray-6));
+
   // Material: a raised key, its pressed state and an inset well.
   --wr-ramsive-key-top: light-dark(#ffffff, var(--wr-color-gray-4));
   --wr-ramsive-key-bottom: light-dark(#f1f0ec, var(--wr-color-gray-3));
@@ -43,10 +57,21 @@ $scope: ":root[data-wr-theme='ramsive']";
   --wr-ramsive-knob: linear-gradient(#fff, #ecebe7) border-box;
   --wr-ramsive-shadow-knob: 0 0 0 0.5px rgb(0 0 0 / 18%), 0 1px 3px rgb(0 0 0 / 22%), inset 0 1px 0 #fff;
 
+  // A card on the canvas.
+  --wr-ramsive-shadow-panel:
+    0 0 0 0.5px light-dark(rgb(0 0 0 / 6%), rgb(255 255 255 / 5%)),
+    0 1px 2px light-dark(rgb(0 0 0 / 4%), rgb(0 0 0 / 30%)),
+    0 12px 32px -12px light-dark(rgb(0 0 0 / 12%), rgb(0 0 0 / 55%));
+
   // Controls round a little more, and every size keeps the same proportion.
   --wr-control-radius-sm: 6px;
   --wr-control-radius-md: 8px;
   --wr-control-radius-lg: 10px;
+
+  // So does every box and panel. The small radius stays: a wider one turns a
+  // 16px check box into a circle.
+  --wr-border-radius-base: 14px;
+  --wr-border-radius-lg: 20px;
 
   // Overlays: a hairline, a contact shadow and a wide soft one.
   --wr-shadow-overlay:
@@ -59,9 +84,14 @@ $scope: ":root[data-wr-theme='ramsive']";
   --wr-focus-field-halo: color-mix(in srgb, var(--wr-focus-ring-color) 25%, transparent);
 
   // The canvas is the surface under `prefers-contrast: more`, as in the token
-  // layer: the 7:1 ink shares do not hold on a tinted page.
+  // layer: the 7:1 ink shares do not hold on a tinted page. The hairlines go
+  // back to the steps that layer deepens.
   @media (prefers-contrast: more) {
     --wr-color-canvas: var(--wr-color-surface);
+    --wr-border-subtle: var(--wr-color-gray-3);
+    --wr-border-base: var(--wr-color-gray-4);
+    --wr-border-strong: light-dark(var(--wr-color-gray-500), var(--wr-color-gray-400));
+    --wr-color-warning-ink: color-mix(in srgb, var(--wr-color-warning) 36%, var(--wr-color-gray-6));
   }
 }
 
@@ -193,7 +223,10 @@ $colored: ();
   }
 }
 
-#{$scope} .wr-textarea {
+// The field of a comment composer draws no chrome: its frame does.
+$textarea: '.wr-textarea:not(.wr-comment-composer__field)';
+
+#{$scope} #{$textarea} {
   --wr-textarea-border: transparent;
   --wr-textarea-border-hover: transparent;
   --wr-textarea-shadow: var(--wr-ramsive-shadow-inset);
@@ -204,7 +237,7 @@ $colored: ();
   }
 }
 
-#{$scope} .wr-textarea:not(.wr-textarea--disabled, .wr-textarea--readonly) {
+#{$scope} #{$textarea}:not(.wr-textarea--disabled, .wr-textarea--readonly) {
   --wr-textarea-bg: var(--wr-ramsive-inset);
 
   &.wr-textarea--focused {
@@ -238,13 +271,76 @@ $colored: ();
   }
 }
 
+#{$scope} .wr-cascader {
+  --wr-cascader-border: transparent;
+  --wr-cascader-border-hover: transparent;
+  --wr-cascader-shadow: var(--wr-ramsive-shadow-inset);
+}
+
+#{$scope} .wr-cascader:not(.wr-cascader--disabled, .wr-cascader--readonly) {
+  --wr-cascader-bg: var(--wr-ramsive-inset);
+
+  &.wr-cascader--open,
+  &:has(.wr-cascader__trigger:focus-visible) {
+    --wr-cascader-bg: var(--wr-color-surface);
+  }
+}
+
+#{$scope} .wr-tree--combobox {
+  --wr-tree-trigger-border: transparent;
+  --wr-tree-trigger-shadow: var(--wr-ramsive-shadow-inset);
+}
+
+#{$scope} .wr-tree--combobox:not(.wr-tree--disabled) {
+  --wr-tree-trigger-bg: var(--wr-ramsive-inset);
+
+  &.wr-tree--open,
+  &:has(.wr-tree__trigger:focus-visible) {
+    --wr-tree-trigger-bg: var(--wr-color-surface);
+  }
+}
+
+#{$scope} .wr-color-picker__field {
+  --wr-color-picker-field-bg: var(--wr-ramsive-inset);
+  --wr-color-picker-field-border: transparent;
+  --wr-color-picker-field-shadow: var(--wr-ramsive-shadow-inset);
+
+  &:focus-within {
+    --wr-color-picker-field-bg: var(--wr-color-surface);
+  }
+}
+
+#{$scope} .wr-comment-composer {
+  --wr-comment-composer-border: transparent;
+  --wr-comment-composer-shadow: var(--wr-ramsive-shadow-inset);
+
+  &:focus-within {
+    --wr-comment-composer-border: var(--wr-color-primary);
+    --wr-comment-composer-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-comment-composer-ring);
+  }
+}
+
+#{$scope} .wr-comment-composer:not(.wr-comment-composer--disabled, .wr-comment-composer--readonly) {
+  --wr-comment-composer-bg: var(--wr-ramsive-inset);
+
+  &:focus-within {
+    --wr-comment-composer-bg: var(--wr-color-surface);
+  }
+}
+
+// A drop zone keeps its dashes: they say files can land there.
+#{$scope} .wr-file-upload__zone {
+  --wr-file-upload-zone-bg: var(--wr-ramsive-inset);
+  --wr-file-upload-zone-border: var(--wr-border-strong);
+}
+
 // An invalid field keeps its danger edge: the rules above would otherwise
 // outrank the ones that draw it.
 #{$scope} .wr-form-item--error .wr-input:not(:focus) {
   --wr-input-border: var(--wr-color-danger);
 }
 
-#{$scope} .wr-form-item--error .wr-textarea:not(.wr-textarea--focused) {
+#{$scope} .wr-form-item--error #{$textarea}:not(.wr-textarea--focused) {
   --wr-textarea-border: var(--wr-color-danger);
 }
 
@@ -296,12 +392,28 @@ $colored: ();
     --wr-input-group-border: var(--wr-border-base);
   }
 
-  #{$scope} .wr-textarea {
+  #{$scope} #{$textarea} {
     --wr-textarea-border: var(--wr-border-base);
   }
 
   #{$scope} .wr-select {
     --wr-select-border: var(--wr-border-base);
+  }
+
+  #{$scope} .wr-cascader {
+    --wr-cascader-border: var(--wr-border-base);
+  }
+
+  #{$scope} .wr-tree--combobox {
+    --wr-tree-trigger-border: var(--wr-border-base);
+  }
+
+  #{$scope} .wr-color-picker__field {
+    --wr-color-picker-field-border: var(--wr-border-base);
+  }
+
+  #{$scope} .wr-comment-composer {
+    --wr-comment-composer-border: var(--wr-border-base);
   }
 
   #{$scope} .wr-checkbox:not(.wr-checkbox--checked, .wr-checkbox--indeterminate) {
@@ -350,6 +462,49 @@ $colored: ();
   --wr-segmented-thumb-shadow: var(--wr-ramsive-highlight), var(--wr-ramsive-shadow-key);
 }
 
+// The track is a well for every intent; the bar carries the colour.
+#{$scope} .wr-progress {
+  --wr-progress-track: var(--wr-ramsive-inset);
+  --wr-progress-track-shadow: var(--wr-ramsive-shadow-inset);
+}
+
+#{$scope} .wr-stepper__indicator {
+  --wr-stepper-indicator-bg: var(--wr-ramsive-inset);
+}
+
+// Controls that draw their own button: a raised key when neutral, a lit fill
+// when primary.
+#{$scope} .wr-carousel {
+  --wr-carousel-nav-bg: var(--wr-ramsive-key);
+  --wr-carousel-nav-hover-bg: var(--wr-ramsive-key-hover);
+  --wr-carousel-nav-shadow: var(--wr-ramsive-highlight), var(--wr-ramsive-shadow-key);
+  --wr-carousel-toggle-bg: var(--wr-ramsive-key);
+  --wr-carousel-toggle-hover-bg: var(--wr-ramsive-key-hover);
+  --wr-carousel-toggle-shadow: var(--wr-ramsive-highlight), var(--wr-ramsive-shadow-key);
+}
+
+#{$scope} .wr-compare {
+  --wr-compare-handle-bg: var(--wr-ramsive-key);
+  --wr-compare-handle-shadow: var(--wr-ramsive-highlight), var(--wr-ramsive-shadow-key);
+}
+
+#{$scope} .wr-graph {
+  --wr-graph-control-background: var(--wr-ramsive-key);
+  --wr-graph-control-hover-background: var(--wr-ramsive-key-hover);
+}
+
+#{$scope} .wr-back-top {
+  --wr-back-top-bg: linear-gradient(var(--wr-color-primary), var(--wr-color-primary-dark));
+  --wr-back-top-hover-bg: linear-gradient(var(--wr-color-primary-dark), var(--wr-color-primary-darker));
+  --wr-back-top-shadow: inset 0 1px 0 rgb(255 255 255 / 22%), var(--wr-shadow-float);
+}
+
+#{$scope} .wr-speed-dial {
+  --wr-speed-dial-bg: linear-gradient(var(--wr-color-primary), var(--wr-color-primary-dark));
+  --wr-speed-dial-shadow: inset 0 1px 0 rgb(255 255 255 / 22%), var(--wr-shadow-float);
+  --wr-speed-dial-action-bg: var(--wr-ramsive-key);
+}
+
 // Blue is for the main action, the on state and focus: an active tab is
 // underlined in the text colour.
 #{$scope} .wr-tabs {
@@ -361,10 +516,7 @@ $colored: ();
 // between them.
 #{$scope} .wr-card {
   --wr-card-radius: 24px;
-  --wr-card-shadow:
-    0 0 0 0.5px light-dark(rgb(0 0 0 / 6%), rgb(255 255 255 / 5%)),
-    0 1px 2px light-dark(rgb(0 0 0 / 4%), rgb(0 0 0 / 30%)),
-    0 12px 32px -12px light-dark(rgb(0 0 0 / 12%), rgb(0 0 0 / 55%));
+  --wr-card-shadow: var(--wr-ramsive-shadow-panel);
 }
 
 #{$scope} .wr-dialog-panel {
@@ -391,6 +543,26 @@ $colored: ();
     // The ring sits inside the item, on the fill.
     --wr-focus-ring-color: var(--wr-color-primary-contrast);
   }
+}
+
+// The row the arrows have reached, painted as the active menu item is.
+#{$scope} .wr-command-palette__option--active {
+  --wr-command-palette-option-active-bg: linear-gradient(var(--wr-color-primary), var(--wr-color-primary-dark));
+  --wr-command-palette-option-active-color: var(--wr-color-primary-contrast);
+  --wr-command-palette-option-icon-active-color: color-mix(in srgb, var(--wr-color-primary-contrast) 82%, transparent);
+
+  .wr-command-palette__option-description {
+    --wr-command-palette-option-description-color: var(--wr-color-primary-contrast);
+  }
+}
+
+// An option sits in a 14px panel behind 4px of padding.
+#{$scope} .wr-select-panel {
+  --wr-option-radius: 10px;
+}
+
+#{$scope} .wr-cascader-panel {
+  --wr-cascader-opt-radius: 10px;
 }
 
 #{$scope} .wr-date-picker-overlay {

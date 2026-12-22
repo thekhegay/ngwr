@@ -17,6 +17,7 @@
   --wr-cascader-bg: var(--wr-color-surface);
   --wr-cascader-border: var(--wr-border-base);
   --wr-cascader-border-hover: var(--wr-border-strong);
+  --wr-cascader-shadow: none;
   --wr-cascader-radius: var(--wr-control-radius-md);
   --wr-cascader-padding-y: var(--wr-control-padding-y-md);
   --wr-cascader-padding-x: var(--wr-control-padding-x-md);
@@ -134,6 +135,7 @@
     color: var(--wr-cascader-color);
     border: 1px solid var(--wr-cascader-border);
     @include theme.smooth-br(var(--wr-cascader-radius));
+    box-shadow: var(--wr-cascader-shadow);
     // Density-multiplied like select / input / textarea / button: the trigger
     // sources the same `--wr-control-padding-*` contract they do, so without
     // the multiplier it held its md height (30px) while its neighbours grew —

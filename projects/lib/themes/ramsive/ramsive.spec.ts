@@ -139,6 +139,25 @@ const HOOKS: [entry: string, block: string, hook: string, value: string, reader:
     'box-shadow',
   ],
   ['select', '.wr-select', '--wr-select-shadow', 'none', '.wr-select__trigger', 'box-shadow'],
+  ['cascader', '.wr-cascader', '--wr-cascader-shadow', 'none', '.wr-cascader__trigger', 'box-shadow'],
+  ['tree', '.wr-tree', '--wr-tree-trigger-shadow', 'none', '.wr-tree__trigger', 'box-shadow'],
+  [
+    'color-picker',
+    '.wr-color-picker__field',
+    '--wr-color-picker-field-shadow',
+    'none',
+    '.wr-color-picker__field input',
+    'box-shadow',
+  ],
+  [
+    'comment',
+    '.wr-comment-composer',
+    '--wr-comment-composer-shadow',
+    '0 0 0 var(--wr-focus-field-halo-width) var(--wr-comment-composer-ring)',
+    '.wr-comment-composer',
+    'box-shadow',
+  ],
+  ['progress', '.wr-progress', '--wr-progress-track-shadow', 'none', '.wr-progress', 'box-shadow'],
   ['input-otp', '.wr-input-otp', '--wr-input-otp-shadow', 'none', '.wr-input-otp__cell', 'box-shadow'],
   ['switch', '.wr-switch', '--wr-switch-track-shadow', 'none', '.wr-switch__track', 'box-shadow'],
   ['slider', '.wr-slider', '--wr-slider-track-shadow', 'none', '.wr-slider__track', 'box-shadow'],
@@ -188,8 +207,20 @@ describe('ramsive theme', { timeout: COMPILE_TIMEOUT }, () => {
   const FIELDS: [selector: string, block: string, locked: string, focus: string | null][] = [
     ['.wr-input', 'input', ':disabled, [readonly]', ':focus'],
     ['.wr-input-group', 'input-group', ':has(> .wr-input:disabled), :has(> .wr-input[readonly])', ':focus-within'],
-    ['.wr-textarea', 'textarea', '.wr-textarea--disabled, .wr-textarea--readonly', '.wr-textarea--focused'],
+    [
+      '.wr-textarea:not(.wr-comment-composer__field)',
+      'textarea',
+      '.wr-textarea--disabled, .wr-textarea--readonly',
+      '.wr-textarea--focused',
+    ],
     ['.wr-select', 'select', '.wr-select--disabled, .wr-select--readonly', null],
+    ['.wr-cascader', 'cascader', '.wr-cascader--disabled, .wr-cascader--readonly', null],
+    [
+      '.wr-comment-composer',
+      'comment-composer',
+      '.wr-comment-composer--disabled, .wr-comment-composer--readonly',
+      ':focus-within',
+    ],
   ];
 
   /** What the theme sets on `selector`, written without the scope, outside any at-rule. */
@@ -240,6 +271,8 @@ describe('ramsive theme', { timeout: COMPILE_TIMEOUT }, () => {
     for (const rule of themed) {
       if (rule.selector !== SCOPE) continue;
       for (const property of declarations(rule.body).keys()) {
+        // Amber text alone goes deeper: on this canvas it misses 4.5:1 on its own tint.
+        if (property === '--wr-color-warning-ink') continue;
         expect(property).not.toMatch(/^--wr-color-(primary|success|warning|danger|info|surface|gray)/);
       }
     }
@@ -257,6 +290,40 @@ describe('ramsive theme', { timeout: COMPILE_TIMEOUT }, () => {
   it('hands the canvas back to the surface under prefers-contrast: more', () => {
     const more = themed.filter(rule => rule.media && rule.selector === SCOPE);
     expect(more.map(rule => declarations(rule.body).get('--wr-color-canvas'))).toEqual(['var(--wr-color-surface)']);
+  });
+
+  it('warms the fills and the hairlines in light, and keeps the dark steps', () => {
+    const steps: Record<string, string> = {
+      'color-hover': 'gray-2',
+      'color-fill-subtle': 'gray-1',
+      'color-fill': 'gray-2',
+      'color-fill-strong': 'gray-3',
+      'border-subtle': 'gray-3',
+      'border-base': 'gray-4',
+      'border-strong': 'gray-600',
+    };
+    for (const [role, step] of Object.entries(steps)) {
+      expect(root.get(`--wr-${role}`), role).toMatch(
+        new RegExp(`^light-dark\\(#[0-9a-f]{6}, var\\(--wr-color-${step}\\)\\)$`)
+      );
+    }
+  });
+
+  it('hands the hairlines and the amber ink back to the contrast layer', () => {
+    const block = (list: Rule[], selector: string): Map<string, string> =>
+      new Map(
+        list.filter(rule => rule.media && rule.selector === selector).flatMap(rule => [...declarations(rule.body)])
+      );
+    const tokens = rules(strip(compileSass("@use 'theme/styles';")));
+    const layer = block(tokens, ':root');
+    const more = block(themed, SCOPE);
+    for (const name of ['--wr-border-strong', '--wr-color-warning-ink']) {
+      expect(layer.get(name), name).toBeDefined();
+      expect(more.get(name), name).toBe(layer.get(name));
+    }
+    // The layer deepens the steps these two read.
+    expect(more.get('--wr-border-base')).toBe('var(--wr-color-gray-4)');
+    expect(more.get('--wr-border-subtle')).toBe('var(--wr-color-gray-3)');
   });
 
   it('draws a neutral button as a raised key that a press moves down', () => {
@@ -327,6 +394,13 @@ describe('ramsive theme', { timeout: COMPILE_TIMEOUT }, () => {
     }
   });
 
+  it('leaves the field of a comment composer bare, since its frame is the well', () => {
+    for (const rule of themed) {
+      if (![...declarations(rule.body).keys()].some(property => property.startsWith('--wr-textarea-'))) continue;
+      expect(rule.selector).toContain('.wr-textarea:not(.wr-comment-composer__field)');
+    }
+  });
+
   it('keeps the danger edge of a focused invalid group, above its primary focus edge', () => {
     const weight = (selector: string): number => (selector.match(/[.[]|:(?!not|is|where|has)/g) ?? []).length;
     const focus = `${SCOPE} .wr-input-group:focus-within`;
@@ -354,6 +428,10 @@ describe('ramsive theme', { timeout: COMPILE_TIMEOUT }, () => {
       '--wr-input-group-border',
       '--wr-textarea-border',
       '--wr-select-border',
+      '--wr-cascader-border',
+      '--wr-tree-trigger-border',
+      '--wr-color-picker-field-border',
+      '--wr-comment-composer-border',
       '--wr-checkbox-border',
       '--wr-radio-border',
     ];
@@ -418,6 +496,10 @@ describe('ramsive theme', { timeout: COMPILE_TIMEOUT }, () => {
       px(menu.get('--wr-dropdown-radius')) - px(menu.get('--wr-dropdown-padding'))
     );
 
+    expect(root.get('--wr-border-radius-base')).toBe('14px');
+    expect(themeOf('.wr-select-panel').get('--wr-option-radius')).toBe('10px');
+    expect(themeOf('.wr-cascader-panel').get('--wr-cascader-opt-radius')).toBe('10px');
+
     const calendar = themeOf('.wr-calendar');
     expect(px(themeOf('.wr-date-picker-overlay').get('--wr-date-picker-panel-radius'))).toBe(20);
     expect(px(calendar.get('--wr-calendar-day-radius'))).toBe(
@@ -461,6 +543,19 @@ describe('ramsive theme', { timeout: COMPILE_TIMEOUT }, () => {
       'date-picker',
       'calendar',
       'form',
+      'cascader',
+      'tree',
+      'color-picker',
+      'comment',
+      'file-upload',
+      'progress',
+      'stepper',
+      'carousel',
+      'compare',
+      'graph',
+      'back-top',
+      'speed-dial',
+      'command-palette',
     ];
     for (const entry of entries) {
       for (const rule of sheet(entry)) for (const property of declarations(rule.body).keys()) known.add(property);
