@@ -4,6 +4,9 @@
 .wr-knob {
   --wr-knob-font-family: var(--wr-font-family-base);
   --wr-knob-color: var(--wr-color-on-surface);
+  // The disc inside the arc, for a theme that draws the dial as a solid knob.
+  --wr-knob-cap-bg: transparent;
+  --wr-knob-cap-shadow: none;
 
   display: inline-block;
   font-family: var(--wr-knob-font-family);
@@ -20,6 +23,16 @@
     // Coarse pointers: floor the dial's hit area at 44px so a small knob
     // (size < 44) stays grabbable. No-op when the dial is already >= 44px.
     @include theme.touch-target($positioned: true);
+
+    // The arc is `strokeWidth` wide in a box of 100 units, so percent matches it.
+    &::before {
+      content: '';
+      position: absolute;
+      inset: calc((var(--wr-knob-stroke, 8) + 5) * 1%);
+      border-radius: 50%;
+      background: var(--wr-knob-cap-bg);
+      box-shadow: var(--wr-knob-cap-shadow);
+    }
 
     &:focus-visible {
       @include theme.focus-ring;
