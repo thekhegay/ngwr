@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2595 hook(s) across 123 page(s). A property is here only when the
+ * 2607 hook(s) across 123 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 85 declaration(s) are one component setting
@@ -1739,16 +1739,25 @@ export const CSS_VARS = {
       { name: "--wr-form-error-color", default: "var(--wr-color-danger-ink)", scope: ".wr-form-error" },
       { name: "--wr-form-error-font-size", default: "var(--wr-text-xs)", scope: ".wr-form-error" },
       { name: "--wr-form-error-line-height", default: "var(--wr-text-xs-leading)", scope: ".wr-form-error" },
+      { name: "--wr-form-field-align", default: "normal", scope: ".wr-form-field" },
+      { name: "--wr-form-field-bg", default: "transparent", scope: ".wr-form-field" },
+      { name: "--wr-form-field-control-basis", default: "auto", scope: ".wr-form-field" },
+      { name: "--wr-form-field-control-line-height", default: "inherit", scope: ".wr-form-field" },
+      { name: "--wr-form-field-control-min-width", default: "auto", scope: ".wr-form-field" },
+      { name: "--wr-form-field-control-order", default: "0", scope: ".wr-form-field" },
       { name: "--wr-form-field-error-color", default: "var(--wr-color-danger-ink)", scope: ".wr-form-field" },
       { name: "--wr-form-field-error-font-size", default: "var(--wr-text-sm)", scope: ".wr-form-field" },
+      { name: "--wr-form-field-error-font-weight", default: "inherit", scope: ".wr-form-field" },
       { name: "--wr-form-field-error-line-height", default: "var(--wr-leading-tight)", scope: ".wr-form-field" },
       { name: "--wr-form-field-errors-gap", default: "var(--wr-space-xs)", scope: ".wr-form-field" },
+      { name: "--wr-form-field-flow", default: "column", scope: ".wr-form-field" },
       { name: "--wr-form-field-font-family", default: "var(--wr-font-family-base)", scope: ".wr-form-field" },
       { name: "--wr-form-field-gap", default: "var(--wr-space-sm)", scope: ".wr-form-field" },
       { name: "--wr-form-field-hint-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-form-field" },
       { name: "--wr-form-field-hint-font-size", default: "var(--wr-text-xs)", scope: ".wr-form-field" },
       { name: "--wr-form-field-hint-line-height", default: "var(--wr-leading-tight)", scope: ".wr-form-field" },
       { name: "--wr-form-field-invalid-border", default: "var(--wr-color-danger)", scope: ".wr-form-field" },
+      { name: "--wr-form-field-justify", default: "normal", scope: ".wr-form-field" },
       { name: "--wr-form-field-label-color", default: "var(--wr-color-on-surface)", scope: ".wr-form-field" },
       { name: "--wr-form-field-label-font-size", default: "var(--wr-text-sm)", scope: ".wr-form-field" },
       { name: "--wr-form-field-label-font-weight", default: "var(--wr-font-weight-medium)", scope: ".wr-form-field" },
@@ -1757,7 +1766,9 @@ export const CSS_VARS = {
       { name: "--wr-form-field-optional-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-form-field" },
       { name: "--wr-form-field-optional-font-size", default: "var(--wr-text-sm)", scope: ".wr-form-field" },
       { name: "--wr-form-field-optional-font-weight", default: "var(--wr-font-weight-regular)", scope: ".wr-form-field" },
+      { name: "--wr-form-field-padding", default: "0", scope: ".wr-form-field" },
       { name: "--wr-form-field-required-color", default: "var(--wr-color-danger-ink)", scope: ".wr-form-field" },
+      { name: "--wr-form-field-shadow", default: "none", scope: ".wr-form-field" },
       { name: "--wr-form-gap", default: "var(--wr-space-lg)", scope: ".wr-form" },
       { name: "--wr-form-inline-align", default: "flex-end", scope: ".wr-form" },
       { name: "--wr-form-item-error-color", default: "var(--wr-color-danger-ink)", scope: ".wr-form-item" },
@@ -1766,6 +1777,7 @@ export const CSS_VARS = {
       { name: "--wr-form-item-label-font-size", default: "var(--wr-text-sm)", scope: ".wr-form-item" },
       { name: "--wr-form-item-label-font-weight", default: "var(--wr-font-weight-medium)", scope: ".wr-form-item" },
       { name: "--wr-form-item-label-line-height", default: "var(--wr-text-sm-leading)", scope: ".wr-form-item" },
+      { name: "--wr-form-padding", default: "0", scope: ".wr-form" },
       { name: "--wr-form-span", default: "1 / -1", scope: ".wr-form__span", host: true },
     ],
   },
