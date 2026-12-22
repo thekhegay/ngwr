@@ -113,7 +113,7 @@ function declared(entry: string, selector: string): Map<string, string> {
  */
 const HOOKS: [entry: string, block: string, hook: string, value: string, reader: string, property: string][] = [
   ['button', '.wr-btn', '--wr-btn-shadow', 'none', '.wr-btn', 'box-shadow'],
-  ['button', '.wr-btn', '--wr-btn-active-translate', 'none', '.wr-btn:active', 'translate'],
+  ['button', '.wr-btn', '--wr-btn-active-translate', 'none', ':where(.wr-btn:active)', 'translate'],
   ['button', '.wr-btn-group', '--wr-btn-group-filter', 'none', '.wr-btn-group', 'filter'],
   ['knob', '.wr-knob', '--wr-knob-cap-bg', 'transparent', '.wr-knob__surface::before', 'background'],
   ['knob', '.wr-knob', '--wr-knob-cap-shadow', 'none', '.wr-knob__surface::before', 'box-shadow'],
