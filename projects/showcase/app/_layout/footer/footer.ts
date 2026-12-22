@@ -61,6 +61,7 @@ export class Footer {
         { label: 'Components', url: ['/reference/components'] },
         { label: 'Directives', url: ['/reference/directives'] },
         { label: 'Icons', url: ['/icons'] },
+        { label: 'Themes', url: ['/themes'] },
         { label: 'Pipes', url: ['/reference/pipes'] },
         { label: 'Services', url: ['/reference/services'] },
         { label: 'Utils', url: ['/reference/utils'] },

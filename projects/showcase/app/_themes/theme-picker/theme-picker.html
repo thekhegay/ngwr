@@ -1,0 +1,34 @@
+<fieldset class="ngwr-theme-picker__set">
+  <legend class="cdk-visually-hidden">Theme of this site</legend>
+
+  @for (option of options; track option.label) {
+    <label class="ngwr-theme-picker__card" [class.ngwr-theme-picker__card--picked]="theme.name() === option.value">
+      <input
+        class="ngwr-theme-picker__input cdk-visually-hidden"
+        type="radio"
+        name="site-theme"
+        [value]="option.value ?? ''"
+        [checked]="theme.name() === option.value"
+        (change)="pick(option.value, $event)"
+      />
+
+      <!-- A drawing, not components: it shows its own theme whichever one the page wears. -->
+      <span class="ngwr-theme-picker__art" [attr.data-art]="option.value ?? 'default'" aria-hidden="true">
+        <span class="ngwr-theme-picker__panel">
+          <span class="ngwr-theme-picker__field"></span>
+          <span class="ngwr-theme-picker__row">
+            <span class="ngwr-theme-picker__key"></span>
+            <span class="ngwr-theme-picker__key ngwr-theme-picker__key--main"></span>
+            <span class="ngwr-theme-picker__switch"></span>
+          </span>
+        </span>
+      </span>
+
+      <span class="ngwr-theme-picker__text">
+        <span class="ngwr-theme-picker__name">{{ option.label }}</span>
+        <span class="ngwr-theme-picker__line">{{ option.line }}</span>
+      </span>
+      <span class="ngwr-theme-picker__mark" aria-hidden="true"></span>
+    </label>
+  }
+</fieldset>
