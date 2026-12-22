@@ -179,10 +179,10 @@ const HOOKS: [
     'input',
     '.wr-input',
     '--wr-input-font-weight',
-    'inherit',
-    '.wr-input',
+    'normal',
+    ':where(.wr-input)',
     'font-weight',
-    'var(--wr-input-font-weight, inherit)',
+    'var(--wr-input-font-weight)',
   ],
   [
     'input',
@@ -351,10 +351,10 @@ const HOOKS: [
     'select',
     '.wr-select',
     '--wr-select-font-weight',
-    'inherit',
-    '.wr-select__trigger',
+    'normal',
+    ':where(button.wr-select__trigger)',
     'font-weight',
-    'var(--wr-select-font-weight, inherit)',
+    'var(--wr-select-font-weight)',
   ],
   [
     'radio',
@@ -709,7 +709,8 @@ describe('brockinger theme', { timeout: COMPILE_TIMEOUT }, () => {
 
   it('ships no font and names none it has no right to', () => {
     expect(root.get('--wr-font-family-base')).toBe("'Helvetica Neue', helvetica, 'TeX Gyre Heros', arial, sans-serif");
-    for (const rule of all) expect(rule.selector).not.toContain('@font-face');
+    // `rules()` drops every at-rule, so this reads the sheet itself.
+    expect(compileSass("@use 'themes/brockinger';")).not.toContain('@font-face');
     for (const rule of themed) {
       for (const property of declarations(rule.body).keys()) expect(property).not.toContain('helvetica');
     }
@@ -904,6 +905,22 @@ describe('brockinger theme', { timeout: COMPILE_TIMEOUT }, () => {
     expect(themeOf(BAR).get('--wr-bottom-nav-current-icon-color')).toBe('var(--wr-brockinger-paper)');
     expect(themeOf('.wr-bottom-nav__sheet').get('--wr-bottom-nav-current-color')).toBe('var(--wr-brockinger-paper)');
     expect(themeOf('.wr-avatar').get('--wr-avatar-content-color')).toBe('var(--wr-avatar-initials-color)');
+  });
+
+  it('keeps a disabled chosen box readable in an invalid cell', () => {
+    const cell = themeAt('.wr-form-field.wr-form-field--invalid');
+    expect(cell.get('--wr-brockinger-box-on-disabled')).toBe('transparent');
+    expect(cell.get('--wr-brockinger-box-mark')).toBe('var(--wr-brockinger-red-contrast)');
+    expect(root.get('--wr-brockinger-box-on-disabled')).toBe('var(--wr-brockinger-muted)');
+  });
+
+  it('sets the sides of a selected list row in paper', () => {
+    expect(themeOf('.wr-list__item--selected').get('--wr-list-aside-color')).toBe('var(--wr-brockinger-paper)');
+  });
+
+  it('keeps a chosen option ink under the pointer', () => {
+    expect(themeOf('.wr-option--selected').get('--wr-option-hover-bg')).toBe('var(--wr-brockinger-ink)');
+    expect(themeOf('.wr-cascader__opt--active').get('--wr-cascader-opt-hover-bg')).toBe('var(--wr-brockinger-ink)');
   });
 
   it('keeps the calendar button of a cell 24px wide', () => {

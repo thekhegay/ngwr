@@ -28,8 +28,7 @@
   --wr-input-padding-x: var(--wr-control-padding-x-md);
   --wr-input-font-family: var(--wr-font-family-base);
   --wr-input-font-size: var(--wr-control-font-size-md);
-  // No weight of its own: the hook is for a theme.
-  --wr-input-font-weight: inherit;
+  --wr-input-font-weight: normal;
   --wr-input-line-height: var(--wr-control-line-height-md);
   // The line follows the field's text floor, so 16px text on a phone never sits on a shorter line.
   --_line: max(var(--wr-input-line-height), calc(var(--wr-density-field-font-min, 0px) * 1.25));
@@ -55,11 +54,15 @@
   // No field text under 16px in `touch` density: iPhone Safari zooms the page on
   // focus below that, and stays zoomed. The line-height holds, so does the height.
   font-size: max(var(--wr-input-font-size), var(--wr-density-field-font-min, 0px));
-  font-weight: var(--wr-input-font-weight, inherit);
   line-height: var(--_line);
   transition:
     border-color var(--wr-transition-base),
     background var(--wr-transition-base);
+
+  // Zero specificity: an app's `input { font-weight: 500 }` still wins.
+  :where(&) {
+    font-weight: var(--wr-input-font-weight);
+  }
 
   // A native type sizes itself from its inner parts (`date` came out 2px taller
   // than `text`, `search` 2px shorter), so the field states its own height.

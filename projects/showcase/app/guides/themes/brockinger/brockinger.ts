@@ -76,7 +76,9 @@ export default class ThemesBrockingerGuidePageComponent {
   /** Starts empty and touched, so its error shows from the first paint. */
   protected readonly phone = new FormControl('', {
     nonNullable: true,
-    validators: [Validators.required.bind(Validators)],
+    // The field finds its required mark by this very function, so it is not bound.
+    // eslint-disable-next-line @typescript-eslint/unbound-method
+    validators: [Validators.required],
   });
 
   protected readonly city = new FormControl({ value: 'Almaty', disabled: true }, { nonNullable: true });

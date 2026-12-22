@@ -170,6 +170,7 @@ $rule: var(--wr-brockinger-rule);
   --wr-brockinger-box: #{$paper};
   --wr-brockinger-box-edge: #{$ink};
   --wr-brockinger-box-on: #{$ink};
+  --wr-brockinger-box-on-disabled: #{$muted};
   --wr-brockinger-box-mark: #{$paper};
 
   @media (prefers-contrast: more) {
@@ -783,6 +784,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     --wr-brockinger-box: transparent;
     --wr-brockinger-box-edge: #{$on-red};
     --wr-brockinger-box-on: transparent;
+    --wr-brockinger-box-on-disabled: transparent;
     --wr-brockinger-box-mark: #{$on-red};
     --wr-brockinger-toggle-bg: #{$on-red};
     --wr-brockinger-toggle-color: #{$red};
@@ -909,7 +911,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     --wr-checkbox-border: var(--wr-brockinger-muted);
 
     &:is(.wr-checkbox--checked, .wr-checkbox--indeterminate) {
-      --wr-checkbox-bg: var(--wr-brockinger-muted);
+      --wr-checkbox-bg: var(--wr-brockinger-box-on-disabled);
     }
   }
 }
@@ -995,8 +997,8 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     --wr-switch-thumb: var(--wr-brockinger-muted);
 
     &.wr-switch--checked {
-      --wr-switch-bg: var(--wr-brockinger-muted);
-      --wr-switch-thumb: var(--wr-brockinger-box);
+      --wr-switch-bg: var(--wr-brockinger-box-on-disabled);
+      --wr-switch-thumb: var(--wr-brockinger-box-mark);
     }
   }
 }
@@ -1195,6 +1197,10 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-list-aside-color: #{$muted};
 }
 
+#{$scope} .wr-list__item--selected {
+  --wr-list-aside-color: #{$paper};
+}
+
 #{$scope} :is(.wr-tree, .wr-tree-panel) {
   --wr-tree-row-selected-bg: #{$ink};
   --wr-tree-row-selected-color: #{$paper};
@@ -1212,6 +1218,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-mention-panel-border: #{$ink};
   --wr-mention-panel-option-hover-bg: #{$fill};
   --wr-mention-panel-option-active-bg: #{$fill};
+  --wr-mention-panel-option-cursor: #{$red};
 }
 
 // Messages: a solid colour, never a pale tint.
@@ -1444,6 +1451,17 @@ $tinted: ();
   --wr-cascader-panel-border: #{$ink};
   --wr-cascader-opt-active-bg: #{$ink};
   --wr-cascader-opt-active-color: #{$paper};
+}
+
+// The pointer leaves a chosen option as it is: its text is paper, and the hover
+// fill would sit under it.
+#{$scope} .wr-option--selected {
+  --wr-option-hover-bg: #{$ink};
+}
+
+#{$scope} .wr-cascader__opt--active {
+  --wr-cascader-opt-hover-bg: #{$ink};
+  --wr-cascader-opt-arrow-color: #{$paper};
 }
 
 #{$scope} .wr-card {
