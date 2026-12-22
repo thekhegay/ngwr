@@ -991,6 +991,11 @@ describe('brockinger theme', { timeout: COMPILE_TIMEOUT }, () => {
     expect(slider.get('--wr-slider-label-margin-top')).toBe('var(--wr-slider-mark-gap)');
   });
 
+  it('keeps the rings of a radar, which are its scale', () => {
+    expect(root.get('--wr-chart-grid')).toBe('transparent');
+    expect(themeOf('.wr-radar-chart').get('--wr-radar-chart-grid-color')).toBe('var(--wr-brockinger-rule)');
+  });
+
   it('keeps the readout of a chart on paper, where the swatch of an ink series shows', () => {
     expect(themeOf('.wr-tooltip:not(.wr-chart-tooltip)').get('--wr-tooltip-bg')).toBe('var(--wr-brockinger-ink)');
     expect(themeOf('.wr-chart-tooltip').has('--wr-tooltip-bg')).toBe(false);
