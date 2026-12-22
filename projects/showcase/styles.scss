@@ -127,6 +127,16 @@ html.cdk-global-scrollblock {
   &[data-wr-theme] {
     --ngwr-page-bg: var(--wr-color-canvas);
   }
+
+  // What the site draws by hand wears the material of the theme too. Each reader
+  // falls back to the default look.
+  &[data-wr-theme='ramsive'] {
+    --ngwr-key-bg: var(--wr-ramsive-key);
+    --ngwr-key-bg-hover: linear-gradient(var(--wr-ramsive-key-top), var(--wr-ramsive-key-hover)) border-box;
+    --ngwr-key-border: transparent;
+    --ngwr-key-shadow: var(--wr-ramsive-highlight), var(--wr-ramsive-shadow-key);
+    --ngwr-card-shadow: var(--wr-ramsive-shadow-panel);
+  }
 }
 
 // Margin, font family, smoothing and the link reset come from `ngwr/reset`.
