@@ -242,9 +242,10 @@ mark {
   font-weight: var(--wr-font-weight-regular);
 }
 
-// A chip inside a link, a bold run or a heading takes that text's colour, so a
-// linked `WrSelect` reads as a link. Same score as the chip, later in source.
-:is(ngwr-doc-page, ngwr-home) :is(a, strong, h1, h2, h3, h4) > code:not([class]) {
+// A chip inside a link, a bold run, a heading or an alert takes that text's
+// colour, so a linked `WrSelect` reads as a link. Same score as the chip or one
+// above it, later in source.
+:is(ngwr-doc-page, ngwr-home) :is(a, strong, h1, h2, h3, h4, .wr-alert__content) > code:not([class]) {
   color: inherit;
 }
 

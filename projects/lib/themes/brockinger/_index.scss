@@ -800,6 +800,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-input-group-line-height: 1.5rem;
 }
 
+// Flush, the calendar button would be as wide as its icon: 17px.
+#{$scope} .wr-form-field .wr-date-picker__trigger {
+  --wr-input-group-padding-x: 0.25rem;
+}
+
 #{$scope} .wr-form-field #{$textarea} {
   --wr-textarea-padding-y: 2px;
   --wr-textarea-padding-x: 0px;
@@ -1327,6 +1332,11 @@ $tinted: ();
 #{$scope} .wr-badge:not([class*='wr-badge--']) {
   --wr-badge-bg: #{$fill-strong};
   --wr-badge-border: #{$fill-strong};
+}
+
+// The stronger grey is too dark under coloured text.
+#{$scope} .wr-typography {
+  --wr-typography-code-bg: #{$fill};
 }
 
 // An avatar is a square of ink.

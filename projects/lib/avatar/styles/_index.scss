@@ -45,6 +45,8 @@
   overflow: hidden;
   border-radius: var(--wr-avatar-radius);
   background-color: var(--wr-avatar-bg);
+  // On the host, so a `color` a consumer sets beside its own background wins.
+  color: var(--wr-avatar-content-color, inherit);
   box-shadow: inset 0 0 0 1px var(--wr-avatar-ring);
 
   &--square {
@@ -83,7 +85,6 @@
   // setting a consumer put on the host) exactly as before this wrapper existed.
   &__content {
     display: contents;
-    color: var(--wr-avatar-content-color, inherit);
     // Inert: a click on the letters belongs to whatever holds the avatar (a chip,
     // a link, a row), and a selection dragged across a list of people should not
     // pick up their initials. Both reach the text through inheritance, which is
