@@ -15,6 +15,11 @@ import { declarations, declared, rules, selectors, strip, themeSheet } from '../
  * look of an enabled one and an invalid one stays red under the pointer.
  */
 
+const CHOICE = ':where(.wr-form) > :where(.wr-checkbox, .wr-checkbox-group, .wr-radio-group, .wr-switch)';
+
+/** What tells a cell from a field that only holds other fields. */
+const NOT_GROUP = ':has(.wr-form-field), .wr-schema-form__array > *';
+
 /**
  * entry, the block that declares the hook, the hook, its default, then the
  * element, the property and the value that read it.
@@ -221,6 +226,36 @@ const HOOKS: [
     'var(--wr-editor-shadow)',
   ],
   ['form', '.wr-form', '--wr-form-padding', '0', ':where(.wr-form)', 'padding', 'var(--wr-form-padding)'],
+  ['form', '.wr-form', '--wr-form-choice-padding', '0', CHOICE, 'padding', 'var(--wr-form-choice-padding)'],
+  ['form', '.wr-form', '--wr-form-choice-bg', 'transparent', CHOICE, 'background', 'var(--wr-form-choice-bg)'],
+  ['form', '.wr-form', '--wr-form-choice-shadow', 'none', CHOICE, 'box-shadow', 'var(--wr-form-choice-shadow)'],
+  [
+    'avatar',
+    '.wr-avatar',
+    '--wr-avatar-content-weight',
+    'inherit',
+    ':where(.wr-avatar)',
+    'font-weight',
+    'var(--wr-avatar-content-weight, inherit)',
+  ],
+  [
+    'avatar',
+    '.wr-avatar',
+    '--wr-avatar-squircle-radius',
+    '18%',
+    '.wr-avatar--squircle',
+    'border-radius',
+    'var(--wr-avatar-squircle-radius)',
+  ],
+  [
+    'calendar',
+    '.wr-calendar',
+    '--wr-calendar-today-button-font-size',
+    'var(--wr-calendar-label-font-size)',
+    '.wr-calendar__today',
+    'font-size',
+    'var(--wr-calendar-today-button-font-size)',
+  ],
   [
     'form',
     '.wr-form-field',
@@ -688,7 +723,8 @@ describe('brockinger theme', { timeout: COMPILE_TIMEOUT }, () => {
     const entries = readdirSync(LIB).filter(name => existsSync(join(LIB, name, 'styles', '_index.scss')));
     const uses = entries.map((name, index) => `@use '${name}/styles' as e${index};`).join('\n');
     const known = new Set<string>();
-    for (const rule of rules(strip(compileSass(`${uses}\n@use 'charts/core/styles' as charts;`)))) {
+    const charts = "@use 'charts/core/styles' as charts;\n@use 'charts/line-chart/styles' as line;";
+    for (const rule of rules(strip(compileSass(`${uses}\n${charts}`)))) {
       for (const property of declarations(rule.body).keys()) known.add(property);
     }
     // The theme's own private values are the only names it may introduce.
@@ -719,9 +755,14 @@ describe('brockinger theme', { timeout: COMPILE_TIMEOUT }, () => {
   it('has no radius and no shadow: what floats is framed', () => {
     for (const [name, value] of root) {
       if (name.startsWith('--wr-border-radius-') || name.startsWith('--wr-control-radius-'))
-        expect(value, name).toBe('0');
+        expect(value, name).toBe('0px');
     }
-    expect(root.get('--wr-border-radius-pill')).toBe('0');
+    // A bare 0 is no length inside `min()` or `calc()`, where components read it.
+    for (const rule of themed) {
+      for (const [property, value] of declarations(rule.body)) {
+        if (property.includes('radius')) expect(value, property).not.toBe('0');
+      }
+    }
     expect(root.get('--wr-shadow-sm')).toBe('none');
     expect(root.get('--wr-shadow-overlay')).toBe('0 0 0 1px var(--wr-brockinger-ink)');
     expect(root.get('--wr-shadow-modal')).toBe('0 0 0 3px var(--wr-brockinger-ink)');
@@ -841,7 +882,7 @@ describe('brockinger theme', { timeout: COMPILE_TIMEOUT }, () => {
   });
 
   it('keeps an invalid cell red under the pointer and in focus, above the rest rules', () => {
-    const INVALID = '.wr-form-field.wr-form-field--invalid';
+    const INVALID = `.wr-form-field.wr-form-field--invalid:not(${NOT_GROUP})`;
     for (const state of ['', ':hover', ':focus-within']) {
       const set = themeAt(INVALID + state);
       expect(set.get('--wr-form-field-bg'), state).toBe('var(--wr-brockinger-red)');
@@ -852,6 +893,36 @@ describe('brockinger theme', { timeout: COMPILE_TIMEOUT }, () => {
     }
     // Two classes against the one class and one pseudo-class of the rest rules.
     expect(themeOf('.wr-form-field:hover').get('--wr-form-field-bg')).toBe('var(--wr-brockinger-fill)');
+  });
+
+  it('gives a field that holds other fields no box, whatever its state', () => {
+    const group = '.wr-form-field:is(:has(.wr-form-field), .wr-schema-form__array > *)';
+    for (const state of ['', ':hover', ':focus-within']) {
+      const set = themeAt(group + state);
+      expect(set.get('--wr-form-field-shadow'), state).toBe('none');
+      expect(set.get('--wr-form-field-bg'), state).toBe('transparent');
+    }
+  });
+
+  it('makes a choice with no field around it a cell of the form', () => {
+    const choice = '.wr-form > :is(.wr-checkbox, .wr-checkbox-group, .wr-radio-group, .wr-switch)';
+    expect(themeOf('.wr-form').get('--wr-form-choice-shadow')).toBe('0 0 0 2px var(--wr-brockinger-ink)');
+    expect(themeOf(`${choice}:hover`).get('--wr-form-choice-bg')).toBe('var(--wr-brockinger-fill)');
+    expect(themeOf('.wr-form > .wr-form').get('--wr-form-padding')).toBe('0px');
+  });
+
+  it('keeps the labels of a slider clear of its thumb', () => {
+    const slider = themeOf('.wr-slider');
+    const gap = 'calc((var(--wr-slider-thumb-height) - var(--wr-slider-track-height)) / 2 + 0.375rem)';
+    expect(slider.get('--wr-slider-mark-gap')).toBe(gap);
+    expect(slider.get('--wr-slider-label-margin-top')).toBe('var(--wr-slider-mark-gap)');
+  });
+
+  it('says today in red in both calendars', () => {
+    expect(themeOf('.wr-calendar').get('--wr-calendar-today-color')).toBe('var(--wr-brockinger-red-ink)');
+    expect(themeOf('.wr-event-calendar__daynum').get('--wr-event-calendar-daynum-today-bg')).toBe(
+      'var(--wr-brockinger-red)'
+    );
   });
 
   it('greys a disabled cell, under the pointer too', () => {
@@ -888,7 +959,7 @@ describe('brockinger theme', { timeout: COMPILE_TIMEOUT }, () => {
     expect(locked.length).toBeGreaterThan(1);
     for (const rule of locked) {
       for (const part of selectors(rule.selector))
-        expect(part).toContain(':not(.wr-form-field--invalid, :has(.wr-form-field))');
+        expect(part).toContain(`:not(.wr-form-field--invalid, ${NOT_GROUP})`);
     }
   });
 
@@ -908,7 +979,7 @@ describe('brockinger theme', { timeout: COMPILE_TIMEOUT }, () => {
   });
 
   it('keeps a disabled chosen box readable in an invalid cell', () => {
-    const cell = themeAt('.wr-form-field.wr-form-field--invalid');
+    const cell = themeAt(`.wr-form-field.wr-form-field--invalid:not(${NOT_GROUP})`);
     expect(cell.get('--wr-brockinger-box-on-disabled')).toBe('transparent');
     expect(cell.get('--wr-brockinger-box-mark')).toBe('var(--wr-brockinger-red-contrast)');
     expect(root.get('--wr-brockinger-box-on-disabled')).toBe('var(--wr-brockinger-muted)');

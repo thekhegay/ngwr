@@ -85,7 +85,7 @@ describe('WrTextarea rounded', () => {
 
   it('moves the resize grip inside the curve', () => {
     expect(declared('.wr-textarea--rounded .wr-textarea__resize', 'bottom').value).toBe(
-      'calc(var(--wr-textarea-radius) * 0.3)'
+      'max(0.25rem, var(--wr-textarea-radius) * 0.3)'
     );
   });
 });

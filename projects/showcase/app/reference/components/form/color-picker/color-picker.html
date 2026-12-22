@@ -78,7 +78,7 @@
             height: 1rem;
             margin-inline-end: 0.5rem;
             vertical-align: middle;
-            border-radius: 0.25rem;
+            border-radius: calc(0.25rem * var(--ngwr-round, 1));
             border: 1px solid color-mix(in srgb, var(--wr-color-on-surface) 12%, transparent);
           "
           [style.background]="triggered()"

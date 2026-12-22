@@ -80,7 +80,7 @@ export default class FormComponent {
     column: `<form wrForm>
   <wr-form-field label="Name"><input wrInput /></wr-form-field>
   <wr-form-field label="Email"><input wrInput type="email" /></wr-form-field>
-  <div><wr-btn color="primary">Save</wr-btn></div>
+  <div wrForm inline><wr-btn color="primary">Save</wr-btn></div>
 </form>`,
     inline: `<form wrForm inline>
   <wr-form-field label="From"><input wrInput type="date" /></wr-form-field>
