@@ -299,6 +299,8 @@ ngwr-doc-overview {
   overflow: auto;
   border: 1px solid var(--wr-border-base);
   border-radius: var(--wr-border-radius-base);
+  background: var(--wr-color-surface);
+  box-shadow: var(--ngwr-card-shadow, none);
 
   > * {
     margin: auto;

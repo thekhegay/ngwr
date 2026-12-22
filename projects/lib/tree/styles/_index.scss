@@ -30,6 +30,7 @@
   --wr-tree-sticky-border: var(--wr-border-base);
   --wr-tree-row-selected-bg: var(--wr-color-primary-soft);
   --wr-tree-row-selected-color: var(--wr-color-primary-ink);
+  --wr-tree-row-cursor: var(--wr-color-primary);
   --wr-tree-toggle-color: var(--wr-color-on-surface-muted);
   --wr-tree-toggle-hover-color: var(--wr-color-primary);
 }
@@ -48,6 +49,7 @@
   --wr-tree-trigger-color: var(--wr-color-on-surface);
   --wr-tree-trigger-bg: var(--wr-color-surface);
   --wr-tree-trigger-border: var(--wr-border-base);
+  --wr-tree-trigger-shadow: none;
   // On the md control contract (30px, radius 6) so it lines up with select /
   // input / button when used as a tree-select.
   --wr-tree-trigger-radius: var(--wr-control-radius-md);
@@ -183,7 +185,7 @@
     &--active {
       background: var(--wr-tree-row-hover-bg);
 
-      @include theme.cursor-bar;
+      @include theme.cursor-bar(var(--wr-tree-row-cursor));
     }
   }
 
@@ -492,6 +494,7 @@
     color: var(--wr-tree-trigger-color);
     border: 1px solid var(--wr-tree-trigger-border);
     @include theme.smooth-br(var(--wr-tree-trigger-radius));
+    box-shadow: var(--wr-tree-trigger-shadow);
     // Density-multiplied like select / input / textarea / button. The comment
     // above promises this trigger "lines up with select / input / button", and
     // that only holds at `md` without the multiplier: at `touch` the others

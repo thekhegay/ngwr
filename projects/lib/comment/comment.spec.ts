@@ -277,6 +277,31 @@ describe('the thread line of a level of replies', () => {
   );
 });
 
+describe('which action button hangs its padding outside the row', () => {
+  const css = compileSass(`@use 'comment/styles';`).replace(/\/\*[\s\S]*?\*\//g, '');
+  const selector = /([^{}]*\.wr-btn--ghost[^{}]*)\{\s*margin-inline-start:/.exec(css)?.[1].trim();
+
+  /** A row of `.wr-comment__actions`; `probe` is the button asked about. */
+  const hangs = (row: string): boolean => {
+    const host = document.createElement('div');
+    host.innerHTML = `<div class="wr-comment__actions">${row}</div>`;
+    return host.querySelector('[data-probe]')!.matches(selector!);
+  };
+  const ghost = (label: string, probe = ''): string =>
+    `<button class="wr-btn wr-btn--ghost" ${probe}><span class="wr-btn__label">${label}</span></button>`;
+
+  it('the first ghost button, on its own or in the wrapper', () => {
+    expect(selector).toBeTruthy();
+    expect(hangs(ghost('Reply', 'data-probe'))).toBe(true);
+    expect(hangs(`<div>${ghost('Reply', 'data-probe')}${ghost('Like')}</div>`)).toBe(true);
+  });
+
+  it('not an icon-only one, and not one nested further along the row', () => {
+    expect(hangs(`<div>${ghost('', 'data-probe')}</div>`)).toBe(false);
+    expect(hangs(`<div>${ghost('Reply')}<span>${ghost('Like', 'data-probe')}</span></div>`)).toBe(false);
+  });
+});
+
 describe('which action wrappers the stylesheet spaces', () => {
   const scss = readFileSync(join(process.cwd(), 'projects/lib/comment/styles/_index.scss'), 'utf8');
   const rule = /^(:where\(\.wr-comment__actions > div[^{]*\)) \{([^}]*)\}/m.exec(scss);

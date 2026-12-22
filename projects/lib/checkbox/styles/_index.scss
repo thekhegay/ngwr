@@ -24,6 +24,7 @@
   --wr-checkbox-label-gap: var(--wr-space-sm);
   --wr-checkbox-bg: var(--wr-color-surface);
   --wr-checkbox-border: var(--wr-border-base);
+  --wr-checkbox-shadow: none;
   --wr-checkbox-mark: transparent;
   --wr-checkbox-color: var(--wr-color-on-surface);
 
@@ -73,6 +74,7 @@
     background: var(--wr-checkbox-bg);
     border: 1px solid var(--wr-checkbox-border);
     border-radius: var(--wr-checkbox-radius);
+    box-shadow: var(--wr-checkbox-shadow);
     color: var(--wr-checkbox-mark);
     transition:
       background var(--wr-transition-base),

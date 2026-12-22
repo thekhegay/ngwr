@@ -245,7 +245,7 @@
   }
 
   &__link:hover &__arrow {
-    color: var(--wr-color-primary-ink);
+    color: var(--ngwr-hover-ink, var(--wr-color-primary-ink));
   }
 }
 
@@ -354,7 +354,7 @@
   background: var(--wr-color-surface);
   border: 1px solid var(--wr-border-base);
   border-radius: var(--wr-border-radius-lg);
-  box-shadow: var(--wr-shadow-xs);
+  box-shadow: var(--ngwr-card-shadow, var(--wr-shadow-xs));
   overflow: hidden;
 
   &__stage {

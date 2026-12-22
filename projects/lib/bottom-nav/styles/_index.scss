@@ -119,9 +119,13 @@
     transition: background var(--wr-transition-base);
 
     --wr-icon-size: var(--wr-bottom-nav-icon-size);
-    // Onto the icon rather than the corner of the pill, which is wider than it.
+  }
+
+  // Onto the icon rather than the corner of the pill, which is wider than it. On
+  // the badge itself, which declares the two hooks and so inherits neither.
+  &__icon > .wr-badge {
     --wr-badge-anchor-offset-x: 0.75rem;
-    --wr-badge-anchor-offset-y: 0.25rem;
+    --wr-badge-anchor-offset-y: 0.375rem;
   }
 
   &__item--current &__icon {

@@ -38,6 +38,7 @@ export default [
   // route, so a child sidebar would replace the guides nav on entry. They nest
   // inside GUIDES_SIDEBAR instead.
   { path: guides.tokens.path, loadChildren: () => import('./tokens/routing') },
+  { path: guides.themes.path, loadChildren: () => import('./themes/routing') },
   { path: guides.translations.path, loadChildren: () => import('./translations/routing') },
   { path: guides.typography.path, loadChildren: () => import('./typography/routing') },
 ] satisfies Routes;

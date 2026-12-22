@@ -1,0 +1,127 @@
+@use 'lib/styles/breakpoints' as bp;
+
+:host {
+  display: block;
+}
+
+.ngwr-themes {
+  &__hero {
+    padding: 4.5rem 0 4rem;
+
+    @include bp.media-down(md) {
+      padding: 2.5rem 0 2rem;
+    }
+  }
+
+  &__title,
+  &__lead {
+    text-wrap: balance;
+  }
+
+  &__picker {
+    max-width: 44rem;
+    margin-inline: auto;
+  }
+
+  // The page's own background is the surface, so a theme's canvas shows here.
+  &__stage {
+    padding: 4rem 0;
+    background: var(--wr-color-canvas);
+
+    @include bp.media-down(md) {
+      padding: 2.5rem 0;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+
+    @include bp.media-up(md) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include bp.media-up(xl) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+  }
+
+  &__wide {
+    grid-column: 1 / -1;
+  }
+
+  &__stack {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+  }
+
+  &__center {
+    display: flex;
+    justify-content: center;
+  }
+
+  // The card is the calendar's frame here.
+  &__calendar {
+    --wr-calendar-width: 100%;
+    --wr-calendar-cell-size: 2.5rem;
+    --wr-calendar-border: transparent;
+    --wr-calendar-padding: 0;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  &__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.625rem 0;
+      border-bottom: 1px solid var(--wr-border-base);
+      font-variant-numeric: tabular-nums;
+
+      &:last-child {
+        border-bottom: 0;
+      }
+    }
+  }
+
+  &__use {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+
+    @include bp.media-up(lg) {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+      gap: 4rem;
+    }
+  }
+
+  &__copy {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+
+    p {
+      margin: 0;
+      color: var(--wr-color-on-surface-muted);
+      line-height: 1.6;
+    }
+  }
+
+  &__code {
+    display: grid;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+}

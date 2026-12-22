@@ -76,6 +76,8 @@
   padding: var(--wr-space-xl);
   border: 1px solid var(--wr-border-base);
   border-radius: var(--wr-border-radius-lg);
+  background: var(--wr-color-surface);
+  box-shadow: var(--ngwr-card-shadow, none);
 
   > :first-child {
     margin-top: 0;

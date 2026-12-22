@@ -53,6 +53,7 @@ describe('wrThemePrePaintScript', () => {
   const reset = (): void => {
     document.documentElement.style.removeProperty('color-scheme');
     document.documentElement.removeAttribute('style');
+    document.documentElement.removeAttribute('data-wr-theme');
   };
 
   /**
@@ -182,6 +183,83 @@ describe('wrThemePrePaintScript', () => {
     });
   });
 
+  describe('the theme name', () => {
+    /** Run `source` on a clean `<html>` and return the name it left, `null` when it wrote none. */
+    const name = (source: string, authored?: string): string | null => {
+      reset();
+      if (authored) document.documentElement.setAttribute('data-wr-theme', authored);
+      // eslint-disable-next-line @typescript-eslint/no-implied-eval, @typescript-eslint/no-unsafe-call -- executing the emitted source is the assertion
+      new Function(source)();
+      return document.documentElement.getAttribute('data-wr-theme');
+    };
+
+    it('writes no attribute when nothing is stored and there is no default', () => {
+      expect(name(wrThemePrePaintScript())).toBeNull();
+    });
+
+    it('applies a stored name, through the envelope and as a bare string', () => {
+      localStorage.setItem('wr-theme-name', JSON.stringify({ v: 'ramsive' }));
+      expect(name(wrThemePrePaintScript())).toBe('ramsive');
+
+      localStorage.setItem('wr-theme-name', 'ramsive');
+      expect(name(wrThemePrePaintScript({ json: false }))).toBe('ramsive');
+    });
+
+    it('applies the default name when nothing is stored', () => {
+      expect(name(wrThemePrePaintScript({ defaultName: 'ramsive' }))).toBe('ramsive');
+    });
+
+    it('lets a stored "no theme" outrank the default, and clears a name the page carries', () => {
+      localStorage.setItem('wr-theme-name', JSON.stringify({ v: '' }));
+
+      expect(name(wrThemePrePaintScript({ defaultName: 'ramsive' }))).toBeNull();
+      expect(name(wrThemePrePaintScript(), 'ramsive')).toBeNull();
+    });
+
+    it('falls back to the default on a value that is not a name, and on an expired one', () => {
+      localStorage.setItem('wr-theme-name', JSON.stringify({ v: '"><script>' }));
+      expect(name(wrThemePrePaintScript())).toBeNull();
+      expect(name(wrThemePrePaintScript({ defaultName: 'ramsive' }))).toBe('ramsive');
+
+      localStorage.setItem('wr-theme-name', JSON.stringify({ v: 'ramsive', e: Date.now() - 1000 }));
+      expect(name(wrThemePrePaintScript())).toBeNull();
+    });
+
+    it('reads through the storage prefix and a custom key, and reads nothing for a null key', () => {
+      localStorage.setItem('app:look', JSON.stringify({ v: 'ramsive' }));
+
+      expect(name(wrThemePrePaintScript())).toBeNull();
+      expect(name(wrThemePrePaintScript({ storagePrefix: 'app:', nameStorageKey: 'look' }))).toBe('ramsive');
+
+      localStorage.setItem('wr-theme-name', JSON.stringify({ v: 'ramsive' }));
+      expect(name(wrThemePrePaintScript({ nameStorageKey: null }))).toBeNull();
+    });
+
+    it('leaves the scheme to the mode: both are applied in one run', () => {
+      localStorage.setItem('wr-theme', JSON.stringify({ v: 'dark' }));
+      localStorage.setItem('wr-theme-name', JSON.stringify({ v: 'ramsive' }));
+
+      expect(name(wrThemePrePaintScript())).toBe('ramsive');
+      expect(document.documentElement.style.colorScheme).toBe('dark');
+    });
+
+    it('writes what WrTheme wrote, from what WrStorage wrote', () => {
+      TestBed.resetTestingModule();
+      TestBed.configureTestingModule({ providers: [provideWr(withStorage({ prefix: 'myapp:' }))] });
+      const theme = TestBed.inject(WrTheme);
+
+      for (const chosen of ['ramsive', null] as const) {
+        theme.setName(chosen);
+        TestBed.tick();
+        const fromService = document.documentElement.getAttribute('data-wr-theme');
+
+        expect(localStorage.getItem('myapp:wr-theme-name'), 'WrStorage wrote nothing to read').not.toBeNull();
+        expect(name(wrThemePrePaintScript({ storagePrefix: 'myapp:' })), `disagreed on ${chosen}`).toBe(fromService);
+      }
+      TestBed.resetTestingModule();
+    });
+  });
+
   describe('when storage is unreachable', () => {
     /**
      * Private mode, a sandboxed iframe, cookies off. This script runs before
@@ -307,5 +385,33 @@ describe('wrThemePrePaintScript', () => {
     // nothing — so two scripts that never ran would agree perfectly on every
     // case. The explicit modes in the table are what prove the site's ran.
     expect([...seen].sort(), 'the showcase script never wrote a scheme').toEqual(['', 'dark', 'light']);
+  });
+
+  it('applies the same theme name as the showcase index.html', () => {
+    const html = readFileSync(join(process.cwd(), 'projects/showcase/index.html'), 'utf8');
+    const site = /<script>([\s\S]*?)<\/script>/.exec(html)?.[1];
+    expect(site, 'no inline script in the showcase index.html').toBeTruthy();
+
+    const shipped = wrThemePrePaintScript();
+    const nameOf = (source: string): string | null => {
+      run(source);
+      return document.documentElement.getAttribute('data-wr-theme');
+    };
+    const cases: readonly (string | null)[] = [
+      null,
+      JSON.stringify({ v: 'ramsive' }),
+      JSON.stringify({ v: '' }),
+      JSON.stringify({ v: 'ramsive', e: Date.now() - 1000 }),
+      JSON.stringify({ v: 'not a name' }),
+      'ramsive',
+    ];
+
+    for (const stored of cases) {
+      localStorage.clear();
+      if (stored !== null) localStorage.setItem('wr-theme-name', stored);
+      expect(nameOf(shipped), `disagreed on ${JSON.stringify(stored)}`).toBe(nameOf(site!));
+    }
+    localStorage.setItem('wr-theme-name', JSON.stringify({ v: 'ramsive' }));
+    expect(nameOf(site!), 'the showcase script never applied a name').toBe('ramsive');
   });
 });

@@ -625,6 +625,26 @@ export const INSTALL = {
       { path: "ngwr/input", symbols: ["WrInput"], declarables: ["WrInput"], styled: true },
       { path: "ngwr/validators", symbols: ["WrValidators"], declarables: [], styled: false },
   ],
+  "themes": [
+      { path: "ngwr/badge", symbols: ["WrTag"], declarables: ["WrTag"], styled: true },
+      { path: "ngwr/button", symbols: ["WrButton"], declarables: ["WrButton"], styled: true },
+      { path: "ngwr/calendar", symbols: ["WrCalendar"], declarables: ["WrCalendar"], styled: true },
+      { path: "ngwr/card", symbols: ["WrCard", "WrCardHeader"], declarables: ["WrCard", "WrCardHeader"], styled: true },
+      { path: "ngwr/charts/sparkline", symbols: ["WrSparkline"], declarables: ["WrSparkline"], styled: true },
+      { path: "ngwr/checkbox", symbols: ["WrCheckbox"], declarables: ["WrCheckbox"], styled: true },
+      { path: "ngwr/form", symbols: ["WrFormField"], declarables: ["WrFormField"], styled: true },
+      { path: "ngwr/input", symbols: ["WrInput"], declarables: ["WrInput"], styled: true },
+      { path: "ngwr/input-number", symbols: ["WrInputNumber"], declarables: ["WrInputNumber"], styled: true },
+      { path: "ngwr/pagination", symbols: ["WrPagination"], declarables: ["WrPagination"], styled: true },
+      { path: "ngwr/radio", symbols: ["WrRadio", "WrRadioGroup"], declarables: ["WrRadio", "WrRadioGroup"], styled: true },
+      { path: "ngwr/segmented", symbols: ["WrSegmented"], declarables: ["WrSegmented"], styled: true },
+      { path: "ngwr/select", symbols: ["WrOption", "WrSelect"], declarables: ["WrOption", "WrSelect"], styled: true },
+      { path: "ngwr/slider", symbols: ["WrSlider"], declarables: ["WrSlider"], styled: true },
+      { path: "ngwr/statistic", symbols: ["WrStatistic"], declarables: ["WrStatistic"], styled: true },
+      { path: "ngwr/switch", symbols: ["WrSwitch"], declarables: ["WrSwitch"], styled: true },
+      { path: "ngwr/textarea", symbols: ["WrTextarea"], declarables: ["WrTextarea"], styled: true },
+      { path: "ngwr/typography", symbols: ["WrTypography"], declarables: ["WrTypography"], styled: true },
+  ],
 } satisfies Record<string, readonly DocInstallEntry[]>;
 
 export type DocInstallRoute = keyof typeof INSTALL;

@@ -1,7 +1,7 @@
 <ngwr-doc-page
   title="WrTheme"
-  updated="15.0.0"
-  description="Switch between light, dark and auto, and keep the choice."
+  updated="17.11.0"
+  description="Switch between light, dark and auto, pick a named theme, and keep both choices."
   [keywords]="['service', 'theme', 'dark mode', 'color-scheme', 'WrTheme']"
   [labels]="['Service']"
 >
@@ -27,6 +27,17 @@
     description="`withTheme()` in `provideWr()` sets `defaultMode` and `storageKey`."
   >
     <ngwr-doc-code [code]="snippets.config" language="angular-ts" />
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Named themes"
+    description="`setName()` writes `data-wr-theme` on `<html>`, which a theme stylesheet scopes to. `null` is the default look."
+  >
+    <ngwr-doc-code [code]="snippets.name" language="angular-ts" />
+    <p>
+      The stylesheet is loaded separately: see
+      <a class="ngwr-doc-link" routerLink="/guides/themes/overview">Themes</a>.
+    </p>
   </ngwr-doc-section>
 
   <ngwr-doc-section

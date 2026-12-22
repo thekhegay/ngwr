@@ -38,6 +38,7 @@ import { COMPONENT_GROUPS } from '../_layout/sidebar/configs/components.config';
 
 import { ComponentsBento } from './components-bento/components-bento';
 import { HomeOptInComponent } from './opt-in/opt-in';
+import { HomeThemes } from './themes/themes';
 
 import { DocCodeComponent, DocNgtrueComponent, DocRichPipe } from '#core/components';
 import { QUALITY } from '#core/generated/quality';
@@ -100,6 +101,7 @@ interface DxLink {
     // Sections
     ComponentsBento,
     HomeOptInComponent,
+    HomeThemes,
     DocCodeComponent,
     DocNgtrueComponent,
     DocRichPipe,

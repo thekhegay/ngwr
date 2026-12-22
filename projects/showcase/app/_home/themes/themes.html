@@ -1,0 +1,23 @@
+<section class="ngwr-section">
+  <div class="container">
+    <div class="ngwr-section__head">
+      <div class="ngwr-section__lede">
+        <wr-tag color="primary" outlined><span wrDecode>Themes</span></wr-tag>
+        <h2 wrTypography variant="h1" wrBlurReveal>Change the look, keep the code.</h2>
+      </div>
+      <p class="ngwr-section__aside">
+        A theme is one stylesheet and one attribute. Pick one, and the whole site wears it.
+      </p>
+    </div>
+
+    <div class="ngwr-home-themes__stage">
+      <ngwr-theme-picker class="ngwr-home-themes__picker" />
+      <ngwr-receiver />
+    </div>
+
+    <div class="ngwr-section__footer">
+      <a wr-btn outlined [routerLink]="page" icon="arrow-forward" iconPosition="end">See it on more controls</a>
+      <a wr-btn outlined [routerLink]="guide" icon="arrow-forward" iconPosition="end">Write your own</a>
+    </div>
+  </div>
+</section>

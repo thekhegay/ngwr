@@ -23,7 +23,7 @@
 
   padding: 0.5rem var(--wr-grid-gutter);
 
-  background: color-mix(in srgb, var(--wr-color-surface) 50%, transparent);
+  background: color-mix(in srgb, var(--ngwr-page-bg) 50%, transparent);
   border-bottom: 1px solid var(--ngwr-header-border);
   backdrop-filter: blur(8px);
 
@@ -106,8 +106,8 @@
       @include site.transition(color background-color border-color);
 
       &:hover {
-        --ngwr-header-nav-link-color: var(--wr-color-primary-ink);
-        --ngwr-header-nav-link-bg: color-mix(in srgb, var(--wr-color-primary) 10%, transparent);
+        --ngwr-header-nav-link-color: var(--ngwr-hover-ink, var(--wr-color-primary-ink));
+        --ngwr-header-nav-link-bg: var(--ngwr-hover-bg, color-mix(in srgb, var(--wr-color-primary) 10%, transparent));
       }
 
       &:focus-visible {
@@ -120,14 +120,14 @@
       // `routerLinkActive` toggles this class via partial-match (default),
       // so `/components/button` also lights up "Components" in the nav.
       &--active {
-        --ngwr-header-nav-link-color: var(--wr-color-on-surface-muted);
-        --ngwr-header-nav-link-bg: var(--wr-color-fill);
+        --ngwr-header-nav-link-color: var(--ngwr-tab-active, var(--wr-color-on-surface-muted));
+        --ngwr-header-nav-link-bg: var(--ngwr-nav-active-bg, var(--wr-color-fill));
       }
 
       // Still a link (to the section's root), so it still answers the pointer.
       &--active:hover {
         --ngwr-header-nav-link-color: var(--wr-color-on-surface);
-        --ngwr-header-nav-link-bg: var(--wr-color-fill-strong);
+        --ngwr-header-nav-link-bg: var(--ngwr-nav-active-hover-bg, var(--wr-color-fill-strong));
       }
     }
   }
@@ -142,9 +142,9 @@
   }
 
   &__action {
-    --ngwr-header-action-border-color: var(--wr-border-subtle);
+    --ngwr-header-action-border-color: var(--ngwr-key-border, var(--wr-border-subtle));
     --ngwr-header-action-icon-color: var(--wr-color-on-surface);
-    --ngwr-header-action-icon-bg: transparent;
+    --ngwr-header-action-icon-bg: var(--ngwr-key-bg, transparent);
 
     --wr-icon-size: 1.125rem;
 
@@ -163,6 +163,7 @@
 
     color: var(--ngwr-header-action-icon-color);
     background: var(--ngwr-header-action-icon-bg);
+    box-shadow: var(--ngwr-key-shadow, none);
 
     @include site.transition(color background-color border-color);
 
@@ -171,7 +172,7 @@
     // source order (same weight).
     &:hover {
       --ngwr-header-action-icon-color: var(--wr-color-on-surface);
-      --ngwr-header-action-icon-bg: var(--wr-color-hover);
+      --ngwr-header-action-icon-bg: var(--ngwr-key-bg-hover, var(--wr-color-hover));
     }
 
     // Every action — the anchors (GitHub, npm, StackBlitz) as well as the
@@ -233,7 +234,7 @@
       // Held in the hover look while its panel is open.
       &[aria-expanded='true'] {
         --ngwr-header-action-icon-color: var(--wr-color-on-surface);
-        --ngwr-header-action-icon-bg: var(--wr-color-hover);
+        --ngwr-header-action-icon-bg: var(--ngwr-key-bg-hover, var(--wr-color-hover));
       }
     }
 
@@ -262,14 +263,15 @@
     --wr-icon-size: 0.875rem;
 
     &[aria-expanded='true'] {
-      border-color: var(--wr-color-primary);
+      border-color: var(--ngwr-key-border, var(--wr-color-primary));
+      background: var(--ngwr-key-bg-hover, var(--ngwr-header-action-icon-bg));
     }
   }
 
   // A `wr-dropdown-item`: padding, hover and the focus ring are the library's.
   // Only the current deployment is marked.
   &__version-item--active {
-    --wr-dropdown-item-color: var(--wr-color-primary-ink);
+    --wr-dropdown-item-color: var(--ngwr-tab-active, var(--wr-color-primary-ink));
 
     font-weight: 600;
   }
@@ -378,8 +380,8 @@
       --wr-icon-size: 1rem;
 
       &:hover {
-        color: var(--wr-color-primary-ink);
-        background: color-mix(in srgb, var(--wr-color-primary) 10%, transparent);
+        color: var(--ngwr-hover-ink, var(--wr-color-primary-ink));
+        background: var(--ngwr-hover-bg, color-mix(in srgb, var(--wr-color-primary) 10%, transparent));
       }
 
       &:focus-visible {
@@ -387,13 +389,13 @@
       }
 
       &--active {
-        color: var(--wr-color-on-surface-muted);
-        background: var(--wr-color-fill);
+        color: var(--ngwr-tab-active, var(--wr-color-on-surface-muted));
+        background: var(--ngwr-nav-active-bg, var(--wr-color-fill));
       }
 
       &--active:hover {
         color: var(--wr-color-on-surface);
-        background: var(--wr-color-fill-strong);
+        background: var(--ngwr-nav-active-hover-bg, var(--wr-color-fill-strong));
       }
     }
 

@@ -14,6 +14,7 @@
   [attr.tabindex]="focusable() ? 0 : -1"
   [style.width.px]="size()"
   [style.height.px]="size()"
+  [style.--wr-knob-stroke]="strokeWidth()"
   (pointerdown)="onPointerDown($event)"
   (pointermove)="onPointerMove($event)"
   (pointerup)="onPointerUp($event)"

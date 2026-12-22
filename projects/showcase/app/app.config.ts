@@ -13,6 +13,7 @@ import { wrEn } from 'ngwr/i18n/en';
 import { wrRu } from 'ngwr/i18n/ru';
 import { provideWrIcons } from 'ngwr/icon';
 import { provideWrLoadingBarRouter } from 'ngwr/loading-bar/router';
+import { withTheme } from 'ngwr/theme';
 
 import { VALIDATION_EN, VALIDATION_RU } from './app.validation';
 import { routing } from './routing';
@@ -78,7 +79,7 @@ export const appConfig: ApplicationConfig = {
     // without re-registering. Page-level `provideWrIcons(...)` adds on
     // top (the lib merges root + element-level multi-providers).
     provideWrIcons([...COMMON_ICONS]),
-    provideWr(withDensity()),
+    provideWr(withDensity(), withTheme()),
     provideWrI18n({ availableLocales: ['en', 'ru'], defaultLocale: 'en' }),
     // ngwr's own strings as a base, so the loader carries only the site's keys —
     // the form every docs page recommends, rather than a shallow spread. The

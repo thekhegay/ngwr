@@ -1,0 +1,11 @@
+import type { Routes } from '@angular/router';
+
+import { ROUTES } from '#routes';
+
+const t = ROUTES.guides.themes;
+
+export default [
+  { path: '', pathMatch: 'full', redirectTo: t.overview.path },
+  { path: t.overview.path, loadComponent: () => import('./overview/overview') },
+  { path: t.ramsive.path, loadComponent: () => import('./ramsive/ramsive') },
+] satisfies Routes;

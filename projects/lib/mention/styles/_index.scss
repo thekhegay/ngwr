@@ -41,6 +41,7 @@
   --wr-mention-panel-color: var(--wr-color-on-surface);
   --wr-mention-panel-option-hover-bg: color-mix(in srgb, var(--wr-color-primary) 8%, transparent);
   --wr-mention-panel-option-active-bg: color-mix(in srgb, var(--wr-color-primary) 8%, transparent);
+  --wr-mention-panel-option-cursor: var(--wr-color-primary);
   --wr-mention-panel-empty-color: var(--wr-color-on-surface-muted);
 
   display: block;
@@ -85,7 +86,7 @@
     &--active {
       background: var(--wr-mention-panel-option-active-bg);
 
-      @include theme.cursor-bar;
+      @include theme.cursor-bar(var(--wr-mention-panel-option-cursor));
     }
   }
 

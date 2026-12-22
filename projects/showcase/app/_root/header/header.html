@@ -81,13 +81,24 @@
     <ng-template #settingsPanel>
       <div class="ngwr-header__settings">
         <div class="ngwr-header__settings-group">
+          <span class="ngwr-header__settings-label" id="ngwr-settings-mode">Mode</span>
+          <wr-segmented
+            size="sm"
+            aria-labelledby="ngwr-settings-mode"
+            [options]="modeOptions"
+            [value]="theme.mode()"
+            (valueChange)="onModeChange($event)"
+          />
+        </div>
+
+        <div class="ngwr-header__settings-group">
           <span class="ngwr-header__settings-label" id="ngwr-settings-theme">Theme</span>
           <wr-segmented
             size="sm"
             aria-labelledby="ngwr-settings-theme"
             [options]="themeOptions"
-            [value]="theme.mode()"
-            (valueChange)="onThemeChange($event)"
+            [value]="theme.name()"
+            (valueChange)="theme.setName($event)"
           />
         </div>
 

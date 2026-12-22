@@ -34,6 +34,7 @@ import { NGWR_VERSION_TOKEN } from 'ngwr/version';
 import { Sidebar } from '../../_layout/sidebar/sidebar';
 import { NGWR_PACKAGE } from '../../docs/package-spec';
 
+import { SITE_THEMES } from '#core/constants/themes';
 import { QUALITY } from '#core/generated/quality';
 import { BRAND_ICONS } from '#core/icons';
 import { DocsSearch, SiteDirection } from '#core/services';
@@ -234,12 +235,14 @@ export class Header {
     this.document.location.assign(url);
   }
 
-  /** Theme segmented — user choice (`auto` resolves via `prefers-color-scheme`). */
-  protected readonly themeOptions: readonly WrSegmentedOption<WrThemeMode>[] = [
+  /** Mode segmented — user choice (`auto` resolves via `prefers-color-scheme`). */
+  protected readonly modeOptions: readonly WrSegmentedOption<WrThemeMode>[] = [
     { value: 'auto', label: 'Auto' },
     { value: 'light', label: 'Light' },
     { value: 'dark', label: 'Dark' },
   ];
+
+  protected readonly themeOptions = SITE_THEMES;
 
   /**
    * Direction segmented — the switch that makes RTL reviewable at all.
@@ -273,6 +276,7 @@ export class Header {
     { url: wrPath(ROUTES.icons), label: ROUTES.icons.title },
     { url: wrPath(ROUTES.charts), label: ROUTES.charts.title },
     { url: wrPath(ROUTES.animations), label: ROUTES.animations.title },
+    { url: wrPath(ROUTES.themes), label: ROUTES.themes.title },
   ];
   protected readonly actions: readonly ActionLink[] = [
     { url: 'https://github.com/thekhegay/ngwr', icon: 'github', modifier: 'github', label: 'GitHub' },
@@ -298,7 +302,7 @@ export class Header {
   private readonly sectionNav = viewChild<Sidebar>('sectionNav');
 
   /** Segmented emits `T | null`; the panel's options are never null, so just guard. */
-  protected onThemeChange(mode: WrThemeMode | null): void {
+  protected onModeChange(mode: WrThemeMode | null): void {
     if (mode) this.theme.set(mode);
   }
 

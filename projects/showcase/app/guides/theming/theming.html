@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Theming"
-  updated="17.0.0"
+  updated="17.11.0"
   description="Load the theme, switch light and dark, and rebrand the palette."
   [keywords]="['theme', 'theming', 'dark mode', 'color-scheme', 'light-dark', 'palette', 'rebrand', 'css variables']"
   [labels]="['Core']"
@@ -94,6 +94,17 @@
     description="Each component has its own `--wr-<name>-*` hooks, listed on its page."
   >
     <ngwr-doc-code [code]="snippets.component" language="scss" />
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Themes"
+    description="An opt-in stylesheet that restyles the whole catalog through those same tokens and hooks."
+  >
+    <p>
+      Load one and name it on the root element. See
+      <a class="ngwr-doc-link" routerLink="/guides/themes/overview">Themes</a> and the first one,
+      <a class="ngwr-doc-link" routerLink="/guides/themes/ramsive">Ramsive</a>.
+    </p>
   </ngwr-doc-section>
 
   <ngwr-doc-section

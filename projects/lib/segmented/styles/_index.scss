@@ -42,6 +42,7 @@
   --wr-segmented-thumb-index: 0;
   --wr-segmented-thumb-count: 1;
   --wr-segmented-thumb-shadow: var(--wr-shadow-xs);
+  --wr-segmented-shadow: none;
   --wr-segmented-hover-color: var(--wr-color-primary-ink);
 
   position: relative;
@@ -52,6 +53,7 @@
   background: var(--wr-segmented-bg);
   padding: var(--wr-segmented-padding);
   @include theme.smooth-br(var(--wr-segmented-radius));
+  box-shadow: var(--wr-segmented-shadow);
   font-family: var(--wr-segmented-font-family);
   font-size: var(--wr-segmented-font-size);
   line-height: var(--wr-segmented-line-height);

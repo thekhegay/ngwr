@@ -212,10 +212,19 @@
   gap: inherit;
 }
 
+// A ghost button shows no box at rest, so its label starts where the text above
+// does and the padding hangs outside. The 1px is its border. Only the first in
+// the row, directly or in its wrapper: an icon-only button has its own padding.
+.wr-comment__actions > .wr-btn--ghost:first-child:not(:has(> .wr-btn__label:empty)),
+.wr-comment__actions > :first-child > .wr-btn--ghost:first-child:not(:has(> .wr-btn__label:empty)) {
+  margin-inline-start: calc(var(--wr-btn-padding-x) * var(--wr-density-x, 1) * -1 - 1px);
+}
+
 .wr-comment-composer {
   --wr-comment-composer-bg: var(--wr-color-surface);
   --wr-comment-composer-border: var(--wr-border-base);
   --wr-comment-composer-ring: transparent;
+  --wr-comment-composer-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-comment-composer-ring);
   --wr-comment-composer-radius: var(--wr-control-radius-md);
   --wr-comment-composer-gap: var(--wr-space-xs);
   --wr-comment-composer-padding: var(--wr-space-xs);
@@ -234,7 +243,7 @@
   background: var(--wr-comment-composer-bg);
   border: 1px solid var(--wr-comment-composer-border);
   @include theme.smooth-br(var(--wr-comment-composer-radius));
-  box-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-comment-composer-ring);
+  box-shadow: var(--wr-comment-composer-shadow);
   transition:
     border-color var(--wr-transition-base),
     box-shadow var(--wr-transition-base);

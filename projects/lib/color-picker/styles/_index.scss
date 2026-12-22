@@ -261,6 +261,7 @@
   &__field {
     --wr-color-picker-field-gap: var(--wr-space-xs);
     --wr-color-picker-field-border: var(--wr-border-base);
+    --wr-color-picker-field-shadow: none;
     --wr-color-picker-field-radius: var(--wr-border-radius-sm);
     --wr-color-picker-field-padding-y: var(--wr-space-xs);
     --wr-color-picker-field-padding-x: var(--wr-space-sm);
@@ -285,6 +286,7 @@
       background: var(--wr-color-picker-field-bg);
       border: 1px solid var(--wr-color-picker-field-border);
       border-radius: var(--wr-color-picker-field-radius);
+      box-shadow: var(--wr-color-picker-field-shadow);
       padding: var(--wr-color-picker-field-padding-y) var(--wr-color-picker-field-padding-x);
       color: var(--wr-color-picker-field-color);
       font-family: var(--wr-color-picker-field-font-family);

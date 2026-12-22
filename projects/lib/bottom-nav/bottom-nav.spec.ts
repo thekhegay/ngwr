@@ -355,6 +355,14 @@ describe('WrBottomNav stylesheet', { timeout: COMPILE_TIMEOUT }, () => {
     expect(rule(css(), '.wr-bottom-nav__row')).toContain('min-height: var(--wr-bottom-nav-row-height);');
   });
 
+  // `.wr-badge` declares both hooks, so a value set on an ancestor never reaches it.
+  it('pulls the count onto the icon from the badge itself, inside the bar', () => {
+    const badge = rule(css(), '.wr-bottom-nav__icon > .wr-badge');
+
+    expect(badge).toContain('--wr-badge-anchor-offset-x: 0.75rem;');
+    expect(badge).toContain('--wr-badge-anchor-offset-y: 0.375rem;');
+  });
+
   it('pins with logical insets, so the fixed bar is the same under RTL', () => {
     const fixed = rule(css(), '.wr-bottom-nav--fixed');
 

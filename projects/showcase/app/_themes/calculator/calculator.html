@@ -1,0 +1,17 @@
+<output class="ngwr-calculator__display" aria-label="Result">{{ shown() }}</output>
+<!-- A keypad keeps its order in every language. -->
+<div class="ngwr-calculator__keys" role="group" aria-label="Calculator" dir="ltr">
+  @for (item of keys; track item.key) {
+    <button
+      wr-btn
+      type="button"
+      class="ngwr-calculator__key"
+      [class.ngwr-calculator__key--wide]="item.main"
+      [color]="item.main ? 'primary' : null"
+      [attr.aria-label]="item.label"
+      (click)="press(item.key)"
+    >
+      {{ item.key }}
+    </button>
+  }
+</div>

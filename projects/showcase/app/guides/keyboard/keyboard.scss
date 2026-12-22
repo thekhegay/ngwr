@@ -8,9 +8,10 @@
   justify-content: center;
   gap: 0.5rem;
   min-height: 5rem;
+  padding-inline: 1rem;
   // A border, not an inset shadow: the ring's halo is a `box-shadow` and would
   // replace the frame for as long as the box has focus.
-  border: 1px solid var(--wr-border-strong);
+  border: 1px solid var(--wr-border-base);
   border-radius: var(--wr-border-radius-base);
 
   &:focus-visible {
