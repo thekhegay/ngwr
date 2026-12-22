@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2530 hook(s) across 123 page(s). A property is here only when the
+ * 2534 hook(s) across 123 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 85 declaration(s) are one component setting
@@ -898,6 +898,7 @@ export const CSS_VARS = {
       { name: "--wr-btn-ghost-bg-active", default: "var(--wr-color-fill-strong)", scope: ".wr-btn--ghost", base: false, overrides: 1 },
       { name: "--wr-btn-ghost-bg-hover", default: "var(--wr-color-hover)", scope: ".wr-btn--ghost", base: false, overrides: 1 },
       { name: "--wr-btn-group-divider", default: "color-mix(in srgb, var(--wr-color-backdrop) 20%, transparent)", scope: ".wr-btn-group" },
+      { name: "--wr-btn-group-filter", default: "none", scope: ".wr-btn-group" },
       { name: "--wr-btn-icon-size", default: "var(--wr-icon-size-md)", scope: ".wr-btn", overrides: 2 },
       { name: "--wr-btn-line-height", default: "var(--wr-control-line-height-md)", scope: ".wr-btn", overrides: 2 },
       { name: "--wr-btn-padding-x", default: "var(--wr-space-lg)", scope: ".wr-btn", overrides: 2 },
@@ -1602,6 +1603,7 @@ export const CSS_VARS = {
     vars: [
       { name: "--wr-event-calendar-band-height", default: "1.25rem", scope: ".wr-event-calendar" },
       { name: "--wr-event-calendar-cell-padding", default: "var(--wr-space-xs)", scope: ".wr-event-calendar__cell" },
+      { name: "--wr-event-calendar-chip-bg", default: "color-mix(in srgb, var(--wr-event-calendar-color) 18%, var(--wr-color-surface))", scope: ".wr-event-calendar__chip" },
       { name: "--wr-event-calendar-chip-color", default: "var(--wr-color-on-surface)", scope: ".wr-event-calendar__chip" },
       { name: "--wr-event-calendar-chip-font-size", default: "var(--wr-text-xs)", scope: ".wr-event-calendar__chip" },
       { name: "--wr-event-calendar-chip-gap", default: "var(--wr-space-xs)", scope: ".wr-event-calendar" },
@@ -1896,6 +1898,8 @@ export const CSS_VARS = {
   "reference/components/knob": {
     subpath: "ngwr/knob",
     vars: [
+      { name: "--wr-knob-cap-bg", default: "transparent", scope: ".wr-knob" },
+      { name: "--wr-knob-cap-shadow", default: "none", scope: ".wr-knob" },
       { name: "--wr-knob-color", default: "var(--wr-color-on-surface)", scope: ".wr-knob" },
       { name: "--wr-knob-font-family", default: "var(--wr-font-family-base)", scope: ".wr-knob" },
       { name: "--wr-knob-suffix-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-knob__suffix" },

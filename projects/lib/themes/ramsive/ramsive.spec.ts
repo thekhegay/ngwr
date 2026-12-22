@@ -114,6 +114,9 @@ function declared(entry: string, selector: string): Map<string, string> {
 const HOOKS: [entry: string, block: string, hook: string, value: string, reader: string, property: string][] = [
   ['button', '.wr-btn', '--wr-btn-shadow', 'none', '.wr-btn', 'box-shadow'],
   ['button', '.wr-btn', '--wr-btn-active-translate', 'none', '.wr-btn:active', 'translate'],
+  ['button', '.wr-btn-group', '--wr-btn-group-filter', 'none', '.wr-btn-group', 'filter'],
+  ['knob', '.wr-knob', '--wr-knob-cap-bg', 'transparent', '.wr-knob__surface::before', 'background'],
+  ['knob', '.wr-knob', '--wr-knob-cap-shadow', 'none', '.wr-knob__surface::before', 'box-shadow'],
   [
     'input',
     '.wr-input',
@@ -327,7 +330,7 @@ describe('ramsive theme', { timeout: COMPILE_TIMEOUT }, () => {
   });
 
   it('draws a neutral button as a raised key that a press moves down', () => {
-    const rest = themed.find(rule => rule.selector.startsWith(`${SCOPE} .wr-btn:not(.wr-btn--ghost`));
+    const rest = themed.find(rule => rule.selector.startsWith(`${SCOPE} .wr-btn:is(:not(.wr-btn--ghost`));
     const key = declarations(rest?.body ?? '');
     expect(key.get('--wr-btn-bg')).toBe('var(--wr-ramsive-key)');
     expect(key.get('--wr-btn-border')).toBe('transparent');
@@ -335,7 +338,7 @@ describe('ramsive theme', { timeout: COMPILE_TIMEOUT }, () => {
     expect(key.get('--wr-btn-active-translate')).toBe('0 1px');
 
     const pressed = themed.find(
-      rule => rule.selector.startsWith(`${SCOPE} .wr-btn:not(.wr-btn--ghost`) && rule.selector.endsWith(':active')
+      rule => rule.selector.startsWith(`${SCOPE} .wr-btn:is(:not(.wr-btn--ghost`) && rule.selector.endsWith(':active')
     );
     expect(declarations(pressed?.body ?? '').get('--wr-btn-shadow')).toBe('var(--wr-ramsive-shadow-pressed)');
   });
@@ -353,6 +356,46 @@ describe('ramsive theme', { timeout: COMPILE_TIMEOUT }, () => {
     expect(declarations(filled?.body ?? '').get('--wr-btn-bg')).toBe(
       'linear-gradient(var(--wr-ramsive-fill), var(--wr-ramsive-fill-dark)) border-box'
     );
+  });
+
+  it('casts one shadow for joined buttons, from the group', () => {
+    const group = themed.find(rule => rule.selector.startsWith(`${SCOPE} .wr-btn-group:not(:has(`));
+    expect(declarations(group?.body ?? '').get('--wr-btn-group-filter')).toMatch(/^drop-shadow\(.*drop-shadow\(/);
+
+    const segments = themed.filter(rule => rule.selector.startsWith(`${SCOPE} .wr-btn-group > .wr-btn`));
+    expect(segments.length).toBeGreaterThan(0);
+    for (const rule of segments) {
+      const shadow = declarations(rule.body).get('--wr-btn-shadow');
+      expect(['none', 'var(--wr-ramsive-highlight)', 'var(--wr-ramsive-pressed)'], rule.selector).toContain(shadow);
+    }
+    expect(root.get('--wr-ramsive-highlight')).toMatch(/^inset /);
+    expect(root.get('--wr-ramsive-pressed')).toMatch(/^inset /);
+  });
+
+  it('draws the move buttons of a transfer as neutral keys', () => {
+    const key = themed.find(rule => rule.selector.startsWith(`${SCOPE} .wr-btn:is(:not(.wr-btn--ghost`));
+    expect(key?.selector).toContain('.wr-transfer__move');
+    expect(themeOf('.wr-btn.wr-transfer__move').get('--wr-btn-color')).toBe('var(--wr-color-on-surface)');
+  });
+
+  it('marks a chosen row in the text colour on a neutral fill', () => {
+    const rows: [selector: string, hook: string][] = [
+      [':is(.wr-tree, .wr-tree-panel)', '--wr-tree-row-selected'],
+      ['.wr-list', '--wr-list-selected'],
+      ['.wr-date-range-presets', '--wr-date-range-presets-active'],
+      ['.wr-select-panel', '--wr-option-selected'],
+      ['.wr-cascader-panel', '--wr-cascader-opt-active'],
+    ];
+    for (const [selector, hook] of rows) {
+      expect(themeOf(selector).get(`${hook}-bg`), hook).toBe('var(--wr-color-fill-strong)');
+      expect(themeOf(selector).get(`${hook}-color`), hook).toBe('var(--wr-color-on-surface)');
+    }
+  });
+
+  it('leaves a loaded avatar with no ring', () => {
+    const avatars = themed.filter(rule => rule.selector.includes('.wr-avatar'));
+    expect(avatars.length).toBeGreaterThan(0);
+    for (const rule of avatars) expect(rule.selector).toContain(':not(.wr-avatar--loaded');
   });
 
   it('rounds an icon-only button', () => {
@@ -556,6 +599,10 @@ describe('ramsive theme', { timeout: COMPILE_TIMEOUT }, () => {
       'back-top',
       'speed-dial',
       'command-palette',
+      'avatar',
+      'list',
+      'knob',
+      'transfer',
     ];
     for (const entry of entries) {
       for (const rule of sheet(entry)) for (const property of declarations(rule.body).keys()) known.add(property);

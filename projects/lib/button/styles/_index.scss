@@ -390,9 +390,13 @@
 
 .wr-btn-group {
   --wr-btn-group-divider: color-mix(in srgb, var(--wr-color-backdrop) 20%, transparent);
+  // For a theme with raised buttons: `drop-shadow()` outlines the joined shape,
+  // where a shadow per button would fall on its neighbour.
+  --wr-btn-group-filter: none;
 
   display: inline-flex;
   vertical-align: middle;
+  filter: var(--wr-btn-group-filter);
 
   > .wr-btn {
     border-radius: 0;
