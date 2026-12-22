@@ -93,6 +93,16 @@ export class WrDonutChartHarness extends ComponentHarness {
   }
 
   /**
+   * Whether the slices are asked to have round ends (`rounded`), read off the
+   * `wr-donut-chart--rounded` modifier. Not whether a slice is round: a path's `d` is not
+   * read, for the reason given in the class note, and a pie or a slice shorter than the
+   * ring is thick keeps straight ends under it.
+   */
+  async isRounded(): Promise<boolean> {
+    return (await this.host()).hasClass('wr-donut-chart--rounded');
+  }
+
+  /**
    * Whether the chart is a pie (`pie`), read off its `wr-donut-chart--pie` modifier.
    * Not whether the slices reach the centre — a `thickness` of 0 does that too, and keeps
    * the centre text — since a path's `d` is not read, for the reason given in the class
