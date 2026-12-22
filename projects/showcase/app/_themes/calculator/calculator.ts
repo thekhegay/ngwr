@@ -5,6 +5,7 @@ import { WrButton } from 'ngwr/button';
 type Operator = '÷' | '×' | '−' | '+';
 
 const DIGITS = 8;
+const LIMIT = 10 ** DIGITS;
 
 const OPERATIONS: Readonly<Record<Operator, (a: number, b: number) => number>> = {
   '÷': (a, b) => a / b,
@@ -17,11 +18,14 @@ function isOperator(key: string): key is Operator {
   return key in OPERATIONS;
 }
 
-/** `value` in at most eight digits, or `E` when it does not fit. */
+/** `value` in at most eight digits and never in exponent form, or `E` when it does not fit. */
 function print(value: number): string {
-  if (!Number.isFinite(value) || Math.abs(value) >= 10 ** DIGITS) return 'E';
+  if (!Number.isFinite(value) || Math.abs(value) >= LIMIT) return 'E';
   const whole = Math.trunc(Math.abs(value)).toString().length;
-  return String(Number(value.toFixed(DIGITS - whole)));
+  const text = value.toFixed(DIGITS - whole);
+  if (Number(text) === 0) return '0';
+  if (Math.abs(Number(text)) >= LIMIT) return 'E';
+  return text.includes('.') ? text.replace(/\.?0+$/, '') : text;
 }
 
 /** A pocket calculator on a grid of `wr-btn` keys. */
@@ -64,12 +68,14 @@ export class Calculator {
   private operator: Operator | null = null;
   /** The next digit starts a new number. */
   private fresh = true;
+  /** The number shown is the second one of the waiting operation. */
+  private entered = false;
 
   protected press(key: string): void {
     if (key === 'C') this.clear();
     else if (this.shown() === 'E') return;
-    else if (key === '±') this.shown.set(print(-Number(this.shown())));
-    else if (key === '%') this.show(Number(this.shown()) / 100);
+    else if (key === '±') this.negate();
+    else if (key === '%') this.percent();
     else if (key === '=') this.settle(null);
     else if (isOperator(key)) this.settle(key);
     else this.type(key);
@@ -80,26 +86,35 @@ export class Calculator {
     this.stored = null;
     this.operator = null;
     this.fresh = true;
+    this.entered = false;
   }
 
-  private show(value: number): void {
-    this.shown.set(print(value));
+  private negate(): void {
+    const text = this.shown();
+    if (Number(text) !== 0) this.shown.set(text.startsWith('-') ? text.slice(1) : `-${text}`);
+  }
+
+  private percent(): void {
+    this.shown.set(print(Number(this.shown()) / 100));
     this.fresh = true;
+    this.entered = true;
   }
 
-  /** Runs the waiting operation, unless no second number was typed, and keeps the next one. */
+  /** Runs the waiting operation, unless it has no second number, and keeps the next one. */
   private settle(next: Operator | null): void {
-    if (this.operator && this.stored !== null && !this.fresh) {
-      this.show(OPERATIONS[this.operator](this.stored, Number(this.shown())));
+    if (this.operator && this.stored !== null && this.entered) {
+      this.shown.set(print(OPERATIONS[this.operator](this.stored, Number(this.shown()))));
     }
     this.stored = Number(this.shown());
     this.operator = next;
     this.fresh = true;
+    this.entered = false;
   }
 
   private type(key: string): void {
     const text = this.fresh ? '0' : this.shown();
     this.fresh = false;
+    this.entered = true;
     if (key === '.') {
       this.shown.set(text.includes('.') ? text : `${text}.`);
       return;
