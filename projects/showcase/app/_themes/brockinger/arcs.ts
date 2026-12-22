@@ -1,6 +1,6 @@
 import { COMPONENT_GROUPS } from '../../_layout/sidebar/configs/components.config';
 
-export interface Arc {
+interface Arc {
   readonly title: string;
   readonly count: number;
   readonly path: string;
@@ -16,7 +16,7 @@ function point(radius: number, angle: number): string {
 }
 
 /** A ring sector per catalog group, in a 1000 by 1000 box. Each is wider than the last and starts where it ended. */
-export function drawArcs(): readonly Arc[] {
+function drawArcs(): readonly Arc[] {
   const groups = COMPONENT_GROUPS.map(({ title, children }) => ({ title, count: children?.length ?? 0 })).sort(
     (a, b) => a.count - b.count
   );
@@ -36,3 +36,5 @@ export function drawArcs(): readonly Arc[] {
     return { title, count, path };
   });
 }
+
+export { type Arc, drawArcs };
