@@ -384,6 +384,24 @@ const HOOKS: [
     'var(--wr-segmented-divider)',
   ],
   [
+    'avatar',
+    '.wr-avatar',
+    '--wr-avatar-content-color',
+    'inherit',
+    '.wr-avatar__content',
+    'color',
+    'var(--wr-avatar-content-color, inherit)',
+  ],
+  [
+    'bottom-nav',
+    '.wr-bottom-nav',
+    '--wr-bottom-nav-current-icon-color',
+    'var(--wr-bottom-nav-current-color)',
+    '.wr-bottom-nav__item--current .wr-bottom-nav__icon',
+    'color',
+    'var(--wr-bottom-nav-current-icon-color)',
+  ],
+  [
     'slider',
     '.wr-slider',
     '--wr-slider-thumb-width',
@@ -867,6 +885,14 @@ describe('brockinger theme', { timeout: COMPILE_TIMEOUT }, () => {
     expect(
       themeOf('.wr-sidebar__row--active:not(.wr-sidebar__row--level-1)').get('--wr-sidebar-row-active-color')
     ).toBe('var(--wr-brockinger-ink)');
+  });
+
+  it('sets paper on ink only where the ink is: the icon in the bar, the row in the sheet', () => {
+    const BAR = ':is(.wr-bottom-nav, .wr-bottom-nav__sheet)';
+    expect(themeOf(BAR).get('--wr-bottom-nav-current-color')).toBe('var(--wr-brockinger-ink)');
+    expect(themeOf(BAR).get('--wr-bottom-nav-current-icon-color')).toBe('var(--wr-brockinger-paper)');
+    expect(themeOf('.wr-bottom-nav__sheet').get('--wr-bottom-nav-current-color')).toBe('var(--wr-brockinger-paper)');
+    expect(themeOf('.wr-avatar').get('--wr-avatar-content-color')).toBe('var(--wr-avatar-initials-color)');
   });
 
   it('fills a chosen box with ink, and greys a disabled one', () => {

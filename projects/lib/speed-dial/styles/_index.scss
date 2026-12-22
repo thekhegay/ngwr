@@ -70,9 +70,12 @@
     color: var(--wr-speed-dial-color);
     cursor: pointer;
     box-shadow: var(--wr-speed-dial-shadow);
-    transition: transform var(--wr-transition-base);
 
     --wr-icon-size: 1.25rem;
+
+    .wr-icon {
+      transition: transform var(--wr-transition-base);
+    }
 
     &:disabled {
       cursor: not-allowed;
@@ -80,7 +83,9 @@
     }
   }
 
-  &--open &__trigger {
+  // The icon turns and the button stays, so a trigger that is not round keeps
+  // its shape.
+  &--open &__trigger .wr-icon {
     transform: rotate(45deg);
   }
 
