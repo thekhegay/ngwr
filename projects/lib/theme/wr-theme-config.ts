@@ -17,11 +17,12 @@ export type WrThemeMode = 'light' | 'dark' | 'auto';
 export type WrResolvedTheme = 'light' | 'dark';
 
 /**
- * A theme by name. Two ship with the library, `ramsive` as
- * `ngwr/themes/ramsive` and `brockinger` as `ngwr/themes/brockinger`; any other
- * string names a theme of the app's own.
+ * A theme by name. Three ship with the library, `ramsive` as
+ * `ngwr/themes/ramsive`, `brockinger` as `ngwr/themes/brockinger` and
+ * `rodkovsky` as `ngwr/themes/rodkovsky`; any other string names a theme of the
+ * app's own.
  */
-export type WrThemeName = 'ramsive' | 'brockinger' | (string & {});
+export type WrThemeName = 'ramsive' | 'brockinger' | 'rodkovsky' | (string & {});
 
 /**
  * The attribute {@link WrTheme} writes a theme's name to, on `<html>`. A theme

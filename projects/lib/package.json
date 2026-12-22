@@ -1035,6 +1035,9 @@
     },
     "./themes/ramsive": {
       "sass": "./themes/ramsive/_index.scss"
+    },
+    "./themes/rodkovsky": {
+      "sass": "./themes/rodkovsky/_index.scss"
     }
   }
 }

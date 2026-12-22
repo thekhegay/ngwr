@@ -191,11 +191,16 @@ and `setName()` write the attribute, `withTheme({ defaultName })` and
 `wrThemePrePaintScript()` apply it at boot and before first paint, and the
 name is a second switch beside the scheme. `themes/ramsive/ramsive.spec.ts`
 holds the scope, the hook defaults and the custom-properties-only rule.
-Two themes ship, `ramsive` and `brockinger`, and `themes/spec-theme.ts` holds
-what their specs share. `brockinger` maps `--wr-color-primary` to its ink and
+Three themes ship, `ramsive`, `brockinger` and `rodkovsky`, and
+`themes/spec-theme.ts` holds what their specs share. `brockinger` maps `--wr-color-primary` to its ink and
 keeps its red private, and draws a whole `wr-form-field` as one framed cell
 through the `--wr-form-field-*` layout hooks. A control takes its material from
 private variables that the cell redefines, so no rule has to outrank another.
+`rodkovsky` keeps the frame on the control and sets the label on it as a sign
+through `--wr-form-field-label-bg` and `-label-padding`. Its primary is blue,
+which says on, and the red of its main button is private. The optical lift of
+its condensed capitals is one variable, `--wr-rodkovsky-lift`, that every
+`*-label-shift` hook multiplies.
 **Print.** Each piece of app chrome hides itself in its own sheet's
 `@media print` (layout header and sider, sidebar, back-top, speed-dial, toasts,
 loading bar, tour, tooltip pane), with no `!important`, so an app's own rule
