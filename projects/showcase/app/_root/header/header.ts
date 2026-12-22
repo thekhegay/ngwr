@@ -234,11 +234,20 @@ export class Header {
     this.document.location.assign(url);
   }
 
-  /** Theme segmented — user choice (`auto` resolves via `prefers-color-scheme`). */
-  protected readonly themeOptions: readonly WrSegmentedOption<WrThemeMode>[] = [
+  /** Mode segmented — user choice (`auto` resolves via `prefers-color-scheme`). */
+  protected readonly modeOptions: readonly WrSegmentedOption<WrThemeMode>[] = [
     { value: 'auto', label: 'Auto' },
     { value: 'light', label: 'Light' },
     { value: 'dark', label: 'Dark' },
+  ];
+
+  /** The segmented value for no named theme, which `WrTheme` spells `null`. */
+  protected readonly DEFAULT_THEME = 'default';
+
+  /** Theme segmented — the named themes the site's stylesheet loads. */
+  protected readonly themeOptions: readonly WrSegmentedOption<string>[] = [
+    { value: this.DEFAULT_THEME, label: 'Default' },
+    { value: 'ramsive', label: 'Ramsive' },
   ];
 
   /**
@@ -298,8 +307,12 @@ export class Header {
   private readonly sectionNav = viewChild<Sidebar>('sectionNav');
 
   /** Segmented emits `T | null`; the panel's options are never null, so just guard. */
-  protected onThemeChange(mode: WrThemeMode | null): void {
+  protected onModeChange(mode: WrThemeMode | null): void {
     if (mode) this.theme.set(mode);
+  }
+
+  protected onThemeChange(name: string | null): void {
+    if (name) this.theme.setName(name === this.DEFAULT_THEME ? null : name);
   }
 
   protected onDensityChange(density: WrDensityValue | null): void {

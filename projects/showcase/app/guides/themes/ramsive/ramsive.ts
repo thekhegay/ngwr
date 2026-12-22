@@ -1,4 +1,4 @@
-import { Component, DestroyRef, computed, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { WrSwitch } from 'ngwr/switch';
@@ -74,13 +74,6 @@ export default class ThemesRamsiveGuidePageComponent {
 
   /** Whether the site is wearing the theme right now. */
   protected readonly applied = computed(() => this.theme.name() === NAME);
-
-  constructor() {
-    // The theme is this page's demo, not a site setting: leaving takes it off.
-    inject(DestroyRef).onDestroy(() => {
-      if (this.applied()) this.theme.setName(null);
-    });
-  }
 
   protected apply(on: boolean): void {
     this.theme.setName(on ? NAME : null);

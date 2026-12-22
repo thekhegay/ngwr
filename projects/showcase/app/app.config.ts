@@ -79,9 +79,7 @@ export const appConfig: ApplicationConfig = {
     // without re-registering. Page-level `provideWrIcons(...)` adds on
     // top (the lib merges root + element-level multi-providers).
     provideWrIcons([...COMMON_ICONS]),
-    // The theme name is a demo on `/guides/themes/ramsive`, never a stored
-    // site setting: the page takes it off on the way out.
-    provideWr(withDensity(), withTheme({ nameStorageKey: null })),
+    provideWr(withDensity(), withTheme()),
     provideWrI18n({ availableLocales: ['en', 'ru'], defaultLocale: 'en' }),
     // ngwr's own strings as a base, so the loader carries only the site's keys —
     // the form every docs page recommends, rather than a shallow spread. The
