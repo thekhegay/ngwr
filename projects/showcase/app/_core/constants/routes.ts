@@ -135,6 +135,7 @@ export const ROUTES = {
       ramsive: { path: 'ramsive', title: 'Ramsive' },
       brockinger: { path: 'brockinger', title: 'Brockinger' },
       rodkovsky: { path: 'rodkovsky', title: 'Rodkovsky' },
+      danneburn: { path: 'danneburn', title: 'Danneburn' },
     },
     scrollbar: { path: 'scrollbar', title: 'Scrollbar' },
     grid: { path: 'grid', title: 'Grid' },
