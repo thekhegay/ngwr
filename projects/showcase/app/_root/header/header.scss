@@ -127,7 +127,7 @@
       // Still a link (to the section's root), so it still answers the pointer.
       &--active:hover {
         --ngwr-header-nav-link-color: var(--wr-color-on-surface);
-        --ngwr-header-nav-link-bg: var(--wr-color-fill-strong);
+        --ngwr-header-nav-link-bg: var(--ngwr-nav-active-hover-bg, var(--wr-color-fill-strong));
       }
     }
   }
@@ -395,7 +395,7 @@
 
       &--active:hover {
         color: var(--wr-color-on-surface);
-        background: var(--wr-color-fill-strong);
+        background: var(--ngwr-nav-active-hover-bg, var(--wr-color-fill-strong));
       }
     }
 
