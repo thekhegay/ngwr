@@ -137,6 +137,8 @@ html.cdk-global-scrollblock {
     --ngwr-key-shadow: var(--wr-ramsive-highlight), var(--wr-ramsive-shadow-key);
     --ngwr-card-shadow: var(--wr-ramsive-shadow-panel);
     --ngwr-tab-active: var(--wr-color-on-surface);
+    // The ink is a cool grey, and its tint reads blue on the warm canvas.
+    --ngwr-code-bg: light-dark(rgb(64 54 30 / 9%), color-mix(in srgb, var(--wr-color-on-surface) 7%, transparent));
   }
 }
 
@@ -200,7 +202,7 @@ mark {
   // value — at 1.00:1. `--wr-color-on-surface` is `gray-6`, which
   // `_contrast.scss` never redeclares, so this holds in every mode: 1.14 against
   // the page and 1.14 against that row, where today's reads 1.14 and 1.10.
-  background: color-mix(in srgb, var(--wr-color-on-surface) 7%, transparent);
+  background: var(--ngwr-code-bg, color-mix(in srgb, var(--wr-color-on-surface) 7%, transparent));
   color: var(--wr-color-on-surface);
   line-height: 1.25;
   font-family: var(--wr-font-family-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
