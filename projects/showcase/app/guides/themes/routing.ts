@@ -8,4 +8,5 @@ export default [
   { path: '', pathMatch: 'full', redirectTo: t.overview.path },
   { path: t.overview.path, loadComponent: () => import('./overview/overview') },
   { path: t.ramsive.path, loadComponent: () => import('./ramsive/ramsive') },
+  { path: t.brockinger.path, loadComponent: () => import('./brockinger/brockinger') },
 ] satisfies Routes;
