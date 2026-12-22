@@ -89,7 +89,7 @@ export default class ThemesBrockingerGuidePageComponent {
     form: [
       {
         label: 'HTML',
-        language: 'angular-html',
+        language: 'angular-html' as const,
         code: `<form wrForm columns="2">
   <wr-form-field label="Name">
     <input wrInput value="Alice Kim" />
@@ -111,7 +111,7 @@ export default class ThemesBrockingerGuidePageComponent {
       },
       {
         label: 'TS',
-        language: 'angular-ts',
+        language: 'angular-ts' as const,
         code: `import { Component } from '@angular/core';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { WrForm, WrFormError, WrFormField, WrFormSpan } from 'ngwr/form';
@@ -149,7 +149,7 @@ inject(WrTheme).setName('brockinger');`,
   };
 
   protected readonly cell: readonly Change[] = [
-    { what: 'Cell', how: '2px frame, padding 6px 10px 5px, 53px tall. A textarea makes it 77px.' },
+    { what: 'Cell', how: '2px frame, padding 6px 10px 5px, 53px tall. A textarea of two rows makes it 77px.' },
     { what: 'Label', how: '12px bold on a 16px line.' },
     { what: 'Value', how: '17px on a 26px line.' },
     { what: 'Hint or error', how: 'At the far end of the label line. A long one wraps and the cell grows.' },

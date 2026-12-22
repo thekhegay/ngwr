@@ -57,7 +57,7 @@
   inline-size: 0.875rem;
   block-size: 0.875rem;
   margin-inline-end: var(--wr-space-xs);
-  border-radius: var(--ngwr-swatch-radius, 2px);
+  border-radius: calc(2px * var(--ngwr-round, 1));
   vertical-align: -0.125em;
   forced-color-adjust: none;
 }

@@ -163,17 +163,7 @@ html.cdk-global-scrollblock {
     --ngwr-hover-bg: var(--wr-color-hover);
     --ngwr-hover-ink: var(--wr-color-on-surface);
     // No radius, on what the site rounds with a literal of its own.
-    --ngwr-key-radius: 0;
-    --ngwr-box-radius: 0;
-    --ngwr-stage-radius: 0;
-    --ngwr-theme-card-radius: 0;
-    --ngwr-color-chip-radius: 0;
-    --ngwr-swatch-radius: 0;
-    --ngwr-mark-radius: 0;
-    --ngwr-branch-radius: 0;
-    --ngwr-kbd-radius: 0;
-    --ngwr-avatar-radius: 0;
-    --ngwr-skeleton-line-radius: 0;
+    --ngwr-round: 0;
   }
 }
 
@@ -198,7 +188,7 @@ mark {
   background: color-mix(in srgb, var(--wr-color-warning) 40%, transparent);
   color: var(--wr-color-on-surface);
   padding: 0 2px;
-  border-radius: var(--ngwr-mark-radius, 2px);
+  border-radius: calc(2px * var(--ngwr-round, 1));
 }
 
 // Inline code, chipped — the site's ONLY inline-code rule. No component keeps a
