@@ -636,6 +636,10 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     text-overflow: ellipsis;
     text-transform: var(--wr-table-head-transform);
     white-space: nowrap;
+
+    :where(&) {
+      font-family: var(--wr-table-head-font-family, inherit);
+    }
   }
 
   &__head-cell--pin-left,
@@ -1430,6 +1434,7 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     content: attr(data-label);
     flex: 0 0 auto;
     color: var(--wr-table-head-color);
+    font-family: var(--wr-table-head-font-family, inherit);
     font-size: var(--wr-table-head-font-size);
     font-weight: var(--wr-table-head-font-weight);
     // Route through the same tokens as `&__th` instead of re-hard-coding the
@@ -1809,7 +1814,7 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     calc(var(--wr-table-cell-padding-x, var(--wr-space-lg)) * var(--wr-density-x, 1));
   background: var(--wr-table-head-bg, var(--wr-color-fill));
   color: var(--wr-table-head-color, var(--wr-color-on-surface-muted));
-  font-family: var(--wr-table-font-family, var(--wr-font-family-base));
+  font-family: var(--wr-table-head-font-family, var(--wr-table-font-family, var(--wr-font-family-base)));
   font-weight: var(--wr-table-head-font-weight, var(--wr-font-weight-semibold));
   font-size: var(--wr-table-head-font-size, var(--wr-text-xs));
   letter-spacing: var(--wr-table-head-letter-spacing, var(--wr-tracking-normal));
