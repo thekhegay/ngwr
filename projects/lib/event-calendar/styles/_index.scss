@@ -397,6 +397,8 @@
     --wr-event-calendar-chip-padding-y: 0;
     --wr-event-calendar-chip-padding-x: var(--wr-space-sm);
     --wr-event-calendar-chip-color: var(--wr-color-on-surface);
+    // Mixed into the surface, not into `transparent`: the hour lines run under it.
+    --wr-event-calendar-chip-bg: color-mix(in srgb, var(--wr-event-calendar-color) 18%, var(--wr-color-surface));
 
     position: absolute;
     z-index: 1;
@@ -411,7 +413,7 @@
     text-align: start;
     white-space: nowrap;
     cursor: inherit;
-    background: color-mix(in srgb, var(--wr-event-calendar-color) 18%, transparent);
+    background: var(--wr-event-calendar-chip-bg);
     border: 0;
     border-inline-start: 3px solid var(--wr-event-calendar-color);
     border-radius: var(--wr-event-calendar-chip-radius);

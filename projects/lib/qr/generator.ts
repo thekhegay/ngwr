@@ -172,7 +172,13 @@ function overlayIcon(
       ctx.fillStyle = plate;
       ctx.fillRect(coord, coord, iconPx, iconPx);
     }
-    ctx.drawImage(iconImg, coord + inset, coord + inset, iconPx - 2 * inset, iconPx - 2 * inset);
+    // Fitted into the box at its own proportions. An SVG may report no size.
+    const box = iconPx - 2 * inset;
+    const { naturalWidth: w, naturalHeight: h } = iconImg;
+    const fit = w > 0 && h > 0 ? box / Math.max(w, h) : 0;
+    const width = fit ? w * fit : box;
+    const height = fit ? h * fit : box;
+    ctx.drawImage(iconImg, (canvas.width - width) / 2, (canvas.width - height) / 2, width, height);
   };
 }
 

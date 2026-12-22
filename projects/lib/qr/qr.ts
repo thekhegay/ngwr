@@ -74,7 +74,11 @@ export class WrQr {
    */
   readonly bgColor = input<string>('#ffffff');
 
-  /** Optional image URL or data URL to overlay in the center. */
+  /**
+   * Optional image URL or data URL to overlay in the center. It keeps its proportions
+   * inside `iconSize`. Give an SVG a `width` and a `height`: without them some browsers
+   * take it for 300 by 150.
+   */
   readonly iconUrl = input<string | null>(null);
 
   /** Center icon size in logical pixels. @default 42 */
