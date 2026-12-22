@@ -1064,6 +1064,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-calendar-today-color: #{$red-ink};
   --wr-calendar-label-font-size: var(--wr-text-xl);
   --wr-calendar-weekday-letter-spacing: 0;
+  --wr-calendar-weekdays-border: 2px solid #{$ink};
   --wr-calendar-day-font-weight: var(--wr-font-weight-bold);
 }
 

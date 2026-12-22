@@ -63,11 +63,11 @@
     justify-content: center;
   }
 
-  // The card is the calendar's frame here.
-  &__calendar {
+  // The card is the calendar's frame here. The class repeats to outrank a theme.
+  &__calendar.ngwr-themes__calendar.ngwr-themes__calendar {
     --wr-calendar-width: 100%;
     --wr-calendar-cell-size: 2.5rem;
-    --wr-calendar-border: transparent;
+    --wr-calendar-border-width: 0;
     --wr-calendar-padding: 0;
   }
 

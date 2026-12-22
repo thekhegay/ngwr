@@ -61,6 +61,15 @@ const HOOKS: [
   [
     'calendar',
     '.wr-calendar',
+    '--wr-calendar-weekdays-border',
+    'none',
+    '.wr-calendar__weekdays',
+    'border-bottom',
+    'var(--wr-calendar-weekdays-border)',
+  ],
+  [
+    'calendar',
+    '.wr-calendar',
     '--wr-calendar-today-shadow',
     'inset 0 0 0 1px var(--wr-calendar-accent)',
     '.wr-calendar__day--today:not(.wr-calendar__day--selected)',
