@@ -9,21 +9,25 @@
     title="Try it"
     description="The switch puts the theme on the whole site. Settings in the header turn it off."
   >
-    <p>
-      A tribute to the work of Dieter Rams at Braun and of Jony Ive. It is not affiliated with or endorsed by either of
-      them, or by Braun or Apple.
-    </p>
     <ngwr-doc-snippet>
       <wr-switch [checked]="applied()" (checkedChange)="apply($event)">Apply Ramsive to this site</wr-switch>
     </ngwr-doc-snippet>
   </ngwr-doc-section>
 
+  <ngwr-doc-section title="A tribute" description="The name is Rams plus Ive.">
+    <p>
+      Dieter Rams and Jony Ive inspired this theme. The raised keys, the dials and the warm grey follow what Rams and
+      his team made at Braun. The soft light and the nested corners follow Ive's work at Apple.
+    </p>
+    <p>It is not affiliated with or endorsed by either of them, or by Braun or Apple.</p>
+  </ngwr-doc-section>
+
   <ngwr-doc-section title="Buttons" description="A neutral button is a key. A filled one keeps its intent.">
     <ngwr-doc-snippet>
-      <div class="ngwr-preview ngwr-preview--stack">
-        <ngwr-button-preview />
-        <ngwr-pagination-preview />
-      </div>
+      <ngwr-button-preview />
+    </ngwr-doc-snippet>
+    <ngwr-doc-snippet>
+      <ngwr-pagination-preview />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
 
