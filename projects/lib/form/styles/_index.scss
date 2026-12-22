@@ -7,6 +7,10 @@
   --wr-form-inline-align: flex-end;
   // Room for a theme whose cells draw their frame outside their box.
   --wr-form-padding: 0;
+  // The box of a choice that stands in the form with no field around it.
+  --wr-form-choice-padding: 0;
+  --wr-form-choice-bg: transparent;
+  --wr-form-choice-shadow: none;
 
   display: grid;
   grid-template-columns: repeat(var(--wr-form-columns), minmax(0, 1fr));
@@ -33,6 +37,12 @@
 
     grid-column: var(--wr-form-span);
   }
+}
+
+:where(.wr-form) > :where(.wr-checkbox, .wr-checkbox-group, .wr-radio-group, .wr-switch) {
+  padding: var(--wr-form-choice-padding);
+  background: var(--wr-form-choice-bg);
+  box-shadow: var(--wr-form-choice-shadow);
 }
 
 // A phone gives every field a full row. A viewport query, because containment
