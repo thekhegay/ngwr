@@ -51,6 +51,12 @@ describe("the reset `@use 'ngwr/reset'`", { timeout: COMPILE_TIMEOUT }, () => {
     expect(reads.filter(name => !theme.has(name))).toEqual([]);
   });
 
+  it('gives no rule the weight of a class, so a component wins in any load order', () => {
+    for (const selector of selectors(compile(RESET))) {
+      expect(selector.replace(/:where\([^)]*\)/g, ''), selector).not.toMatch(/[.#[]/);
+    }
+  });
+
   it('keeps its rules', () => {
     const css = compile(RESET);
 
@@ -67,7 +73,7 @@ describe("the reset `@use 'ngwr/reset'`", { timeout: COMPILE_TIMEOUT }, () => {
       'h5',
       'h6',
       'p',
-      'ul[role=list], ol[role=list]',
+      'ul:where([role=list]), ol:where([role=list])',
       'a',
       'img, picture, svg, video',
       'button, input, select, textarea',

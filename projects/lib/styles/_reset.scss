@@ -95,8 +95,10 @@ $layer: null !default;
     text-wrap: pretty;
   }
 
-  ul[role='list'],
-  ol[role='list'] {
+  // The weight of an element, as every rule here: with the attribute counted it
+  // outranks a class, and took the margin off the legend of a chart.
+  ul:where([role='list']),
+  ol:where([role='list']) {
     list-style: none;
     margin: 0;
     padding: 0;
