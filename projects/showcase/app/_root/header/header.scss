@@ -23,7 +23,7 @@
 
   padding: 0.5rem var(--wr-grid-gutter);
 
-  background: color-mix(in srgb, var(--wr-color-surface) 50%, transparent);
+  background: color-mix(in srgb, var(--ngwr-page-bg) 50%, transparent);
   border-bottom: 1px solid var(--ngwr-header-border);
   backdrop-filter: blur(8px);
 
@@ -142,9 +142,9 @@
   }
 
   &__action {
-    --ngwr-header-action-border-color: var(--wr-border-subtle);
+    --ngwr-header-action-border-color: var(--ngwr-key-border, var(--wr-border-subtle));
     --ngwr-header-action-icon-color: var(--wr-color-on-surface);
-    --ngwr-header-action-icon-bg: transparent;
+    --ngwr-header-action-icon-bg: var(--ngwr-key-bg, transparent);
 
     --wr-icon-size: 1.125rem;
 
@@ -163,6 +163,7 @@
 
     color: var(--ngwr-header-action-icon-color);
     background: var(--ngwr-header-action-icon-bg);
+    box-shadow: var(--ngwr-key-shadow, none);
 
     @include site.transition(color background-color border-color);
 
@@ -171,7 +172,7 @@
     // source order (same weight).
     &:hover {
       --ngwr-header-action-icon-color: var(--wr-color-on-surface);
-      --ngwr-header-action-icon-bg: var(--wr-color-hover);
+      --ngwr-header-action-icon-bg: var(--ngwr-key-bg-hover, var(--wr-color-hover));
     }
 
     // Every action — the anchors (GitHub, npm, StackBlitz) as well as the
@@ -233,7 +234,7 @@
       // Held in the hover look while its panel is open.
       &[aria-expanded='true'] {
         --ngwr-header-action-icon-color: var(--wr-color-on-surface);
-        --ngwr-header-action-icon-bg: var(--wr-color-hover);
+        --ngwr-header-action-icon-bg: var(--ngwr-key-bg-hover, var(--wr-color-hover));
       }
     }
 

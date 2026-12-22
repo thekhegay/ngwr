@@ -42,6 +42,7 @@
   border: 1px solid var(--wr-border-base);
   border-radius: var(--wr-border-radius-base);
   background: var(--wr-color-surface);
+  box-shadow: var(--ngwr-card-shadow, none);
   color: var(--wr-color-on-surface);
   font-weight: var(--wr-font-weight-regular);
   text-decoration: none;
@@ -117,6 +118,7 @@
   border: 1px solid var(--wr-border-base);
   border-radius: var(--wr-border-radius-base);
   background: var(--wr-color-surface);
+  box-shadow: var(--ngwr-card-shadow, none);
   // The hover shadow snaps rather than fades: `box-shadow` is the focus halo too.
   @include site.transition(border-color);
 
