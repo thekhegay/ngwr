@@ -30,6 +30,7 @@
   --wr-tree-sticky-border: var(--wr-border-base);
   --wr-tree-row-selected-bg: var(--wr-color-primary-soft);
   --wr-tree-row-selected-color: var(--wr-color-primary-ink);
+  --wr-tree-row-cursor: var(--wr-color-primary);
   --wr-tree-toggle-color: var(--wr-color-on-surface-muted);
   --wr-tree-toggle-hover-color: var(--wr-color-primary);
 }
@@ -184,7 +185,7 @@
     &--active {
       background: var(--wr-tree-row-hover-bg);
 
-      @include theme.cursor-bar;
+      @include theme.cursor-bar(var(--wr-tree-row-cursor));
     }
   }
 

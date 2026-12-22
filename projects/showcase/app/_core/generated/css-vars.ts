@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2534 hook(s) across 123 page(s). A property is here only when the
+ * 2546 hook(s) across 123 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 85 declaration(s) are one component setting
@@ -1147,6 +1147,7 @@ export const CSS_VARS = {
       { name: "--wr-command-palette-group-title-padding-bottom", default: "var(--wr-space-xs)", scope: ".wr-command-palette__group-title" },
       { name: "--wr-command-palette-group-title-padding-top", default: "var(--wr-space-sm)", scope: ".wr-command-palette__group-title" },
       { name: "--wr-command-palette-group-title-padding-x", default: "var(--wr-space-sm)", scope: ".wr-command-palette__group-title" },
+      { name: "--wr-command-palette-hint-bg", default: "transparent", scope: ".wr-command-palette__hint" },
       { name: "--wr-command-palette-hint-border", default: "var(--wr-border-base)", scope: ".wr-command-palette__hint" },
       { name: "--wr-command-palette-hint-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-command-palette__hint" },
       { name: "--wr-command-palette-hint-font-size", default: "var(--wr-text-xs)", scope: ".wr-command-palette__hint" },
@@ -1155,6 +1156,7 @@ export const CSS_VARS = {
       { name: "--wr-command-palette-hint-padding-x", default: "var(--wr-control-padding-x-sm)", scope: ".wr-command-palette__hint" },
       { name: "--wr-command-palette-hint-padding-y", default: "var(--wr-control-padding-y-sm)", scope: ".wr-command-palette__hint" },
       { name: "--wr-command-palette-hint-radius", default: "var(--wr-border-radius-sm)", scope: ".wr-command-palette__hint" },
+      { name: "--wr-command-palette-hint-shadow", default: "none", scope: ".wr-command-palette__hint" },
       { name: "--wr-command-palette-option-active-bg", default: "var(--wr-color-primary-soft)", scope: ".wr-command-palette__option" },
       { name: "--wr-command-palette-option-active-color", default: "var(--wr-color-primary-ink)", scope: ".wr-command-palette__option" },
       { name: "--wr-command-palette-option-color", default: "var(--wr-color-on-surface)", scope: ".wr-command-palette__option" },
@@ -1179,6 +1181,7 @@ export const CSS_VARS = {
       { name: "--wr-command-palette-option-shortcut-padding-x", default: "var(--wr-control-padding-x-sm)", scope: ".wr-command-palette__option-shortcut" },
       { name: "--wr-command-palette-option-shortcut-padding-y", default: "var(--wr-control-padding-y-sm)", scope: ".wr-command-palette__option-shortcut" },
       { name: "--wr-command-palette-option-shortcut-radius", default: "var(--wr-border-radius-sm)", scope: ".wr-command-palette__option-shortcut" },
+      { name: "--wr-command-palette-option-shortcut-shadow", default: "none", scope: ".wr-command-palette__option-shortcut" },
       { name: "--wr-command-palette-padding-bottom", default: "var(--wr-space-lg)", scope: ".wr-command-palette" },
       { name: "--wr-command-palette-padding-top", default: "6rem", scope: ".wr-command-palette" },
       { name: "--wr-command-palette-padding-x", default: "var(--wr-space-lg)", scope: ".wr-command-palette" },
@@ -1332,6 +1335,9 @@ export const CSS_VARS = {
       { name: "--wr-date-time-panel-time-radius", default: "var(--wr-border-radius-base)", scope: ".wr-date-time-panel__time" },
       { name: "--wr-time-picker-bg", default: "var(--wr-color-surface)", scope: ".wr-time-picker" },
       { name: "--wr-time-picker-border", default: "var(--wr-border-base)", scope: ".wr-time-picker" },
+      { name: "--wr-time-picker-cell-bg", default: "var(--wr-time-picker-bg)", scope: ".wr-time-picker" },
+      { name: "--wr-time-picker-cell-border", default: "var(--wr-time-picker-border)", scope: ".wr-time-picker" },
+      { name: "--wr-time-picker-cell-shadow", default: "none", scope: ".wr-time-picker" },
       { name: "--wr-time-picker-col-gap", default: "var(--wr-space-xs)", scope: ".wr-time-picker__col" },
       { name: "--wr-time-picker-col-width", default: "3rem", scope: ".wr-time-picker" },
       { name: "--wr-time-picker-color", default: "var(--wr-color-on-surface)", scope: ".wr-time-picker" },
@@ -1996,6 +2002,7 @@ export const CSS_VARS = {
       { name: "--wr-mention-panel-font-size", default: "var(--wr-text-sm)", scope: ".wr-mention-panel" },
       { name: "--wr-mention-panel-list-padding-y", default: "var(--wr-space-xs)", scope: ".wr-mention-panel" },
       { name: "--wr-mention-panel-option-active-bg", default: "color-mix(in srgb, var(--wr-color-primary) 8%, transparent)", scope: ".wr-mention-panel" },
+      { name: "--wr-mention-panel-option-cursor", default: "var(--wr-color-primary)", scope: ".wr-mention-panel" },
       { name: "--wr-mention-panel-option-hover-bg", default: "color-mix(in srgb, var(--wr-color-primary) 8%, transparent)", scope: ".wr-mention-panel" },
       { name: "--wr-mention-panel-option-line-height", default: "var(--wr-text-sm-leading)", scope: ".wr-mention-panel" },
       { name: "--wr-mention-panel-option-padding-x", default: "var(--wr-space-md)", scope: ".wr-mention-panel" },
@@ -2246,6 +2253,7 @@ export const CSS_VARS = {
     subpath: "ngwr/select",
     vars: [
       { name: "--wr-option-color", default: "var(--wr-color-on-surface)", scope: ".wr-select-panel" },
+      { name: "--wr-option-cursor", default: "var(--wr-color-primary)", scope: ".wr-select-panel" },
       { name: "--wr-option-disabled-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-select-panel" },
       { name: "--wr-option-font-size", default: "var(--wr-control-font-size-md)", scope: ".wr-select-panel", overrides: 2 },
       { name: "--wr-option-font-weight", default: "var(--wr-font-weight-medium)", scope: ".wr-select-panel" },
@@ -2604,6 +2612,7 @@ export const CSS_VARS = {
       { name: "--wr-table-expand-btn-padding", default: "var(--wr-space-xs)", scope: ".wr-table" },
       { name: "--wr-table-expand-btn-radius", default: "var(--wr-border-radius-sm)", scope: ".wr-table" },
       { name: "--wr-table-filter-active-color", default: "var(--wr-color-primary)", scope: ".wr-table-filter" },
+      { name: "--wr-table-filter-check-bg", default: "transparent", scope: ".wr-table-filter__panel" },
       { name: "--wr-table-filter-check-border", default: "var(--wr-border-base)", scope: ".wr-table-filter__panel" },
       { name: "--wr-table-filter-check-on-bg", default: "var(--wr-color-primary)", scope: ".wr-table-filter__panel" },
       { name: "--wr-table-filter-check-on-color", default: "var(--wr-color-primary-contrast)", scope: ".wr-table-filter__panel" },
@@ -2633,12 +2642,14 @@ export const CSS_VARS = {
       { name: "--wr-table-filter-reset-hover-bg", default: "var(--wr-color-primary-soft)", scope: ".wr-table-filter__panel" },
       { name: "--wr-table-filter-reset-padding", default: "var(--wr-space-sm)", scope: ".wr-table-filter__panel" },
       { name: "--wr-table-filter-reset-radius", default: "var(--wr-border-radius-sm)", scope: ".wr-table-filter__panel" },
+      { name: "--wr-table-filter-search-bg", default: "transparent", scope: ".wr-table-filter__panel" },
       { name: "--wr-table-filter-search-border", default: "var(--wr-border-base)", scope: ".wr-table-filter__panel" },
       { name: "--wr-table-filter-search-color", default: "var(--wr-color-on-surface)", scope: ".wr-table-filter__panel" },
       { name: "--wr-table-filter-search-font-size", default: "var(--wr-text-sm)", scope: ".wr-table-filter__panel" },
       { name: "--wr-table-filter-search-padding", default: "var(--wr-space-sm)", scope: ".wr-table-filter__panel" },
       { name: "--wr-table-filter-search-placeholder", default: "var(--wr-color-placeholder)", scope: ".wr-table-filter__panel" },
       { name: "--wr-table-filter-search-radius", default: "var(--wr-border-radius-sm)", scope: ".wr-table-filter__panel" },
+      { name: "--wr-table-filter-search-shadow", default: "none", scope: ".wr-table-filter__panel" },
       { name: "--wr-table-filter-trigger-gap", default: "var(--wr-space-xs)", scope: ".wr-table-filter" },
       { name: "--wr-table-font-family", default: "var(--wr-font-family-base)", scope: ".wr-table" },
       { name: "--wr-table-font-size", default: "var(--wr-text-sm)", scope: ".wr-table" },
@@ -2933,6 +2944,7 @@ export const CSS_VARS = {
       { name: "--wr-tree-panel-shadow", default: "var(--wr-shadow-overlay)", scope: ".wr-tree-panel" },
       { name: "--wr-tree-placeholder", default: "var(--wr-color-placeholder)", scope: ".wr-tree" },
       { name: "--wr-tree-retry-color", default: "var(--wr-color-primary-ink)", scope: ".wr-tree" },
+      { name: "--wr-tree-row-cursor", default: "var(--wr-color-primary)", scope: ".wr-tree" },
       { name: "--wr-tree-row-gap", default: "var(--wr-space-sm)", scope: ".wr-tree" },
       { name: "--wr-tree-row-hover-bg", default: "var(--wr-color-hover)", scope: ".wr-tree" },
       { name: "--wr-tree-row-padding-x", default: "var(--wr-space-sm)", scope: ".wr-tree" },

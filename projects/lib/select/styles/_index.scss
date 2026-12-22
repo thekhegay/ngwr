@@ -550,6 +550,7 @@
   --wr-option-hover-bg: var(--wr-color-hover);
   --wr-option-selected-bg: var(--wr-color-primary-soft);
   --wr-option-selected-color: var(--wr-color-primary-ink);
+  --wr-option-cursor: var(--wr-color-primary);
   --wr-option-disabled-color: var(--wr-color-on-surface-muted);
 
   display: flex;
@@ -718,7 +719,7 @@
   &--active {
     background: var(--wr-option-hover-bg);
 
-    @include theme.cursor-bar;
+    @include theme.cursor-bar(var(--wr-option-cursor));
   }
 
   // After the cursor, so a selected row keeps its own tint (the bar still shows

@@ -304,6 +304,10 @@
   --wr-time-picker-muted: var(--wr-color-on-surface-muted);
   --wr-time-picker-font-family: var(--wr-font-family-base);
   --wr-time-picker-gap: var(--wr-space-xs);
+  // The cell of an hour, a minute or AM/PM. The two above also draw the panel.
+  --wr-time-picker-cell-bg: var(--wr-time-picker-bg);
+  --wr-time-picker-cell-border: var(--wr-time-picker-border);
+  --wr-time-picker-cell-shadow: none;
   // The AM/PM label is drawn by `&__col--ampm &__label`, a modifier selector —
   // its hooks are declared here so the documented default is the base one.
   --wr-time-picker-label-radius: var(--wr-border-radius-sm);
@@ -383,9 +387,10 @@
     padding: var(--wr-time-picker-input-padding);
     appearance: none;
     -moz-appearance: textfield;
-    background: var(--wr-time-picker-bg);
-    border: 1px solid var(--wr-time-picker-border);
+    background: var(--wr-time-picker-cell-bg);
+    border: 1px solid var(--wr-time-picker-cell-border);
     border-radius: var(--wr-time-picker-input-radius);
+    box-shadow: var(--wr-time-picker-cell-shadow);
     color: var(--wr-time-picker-color);
     font-family: var(--wr-time-picker-font-family);
     font-size: max(var(--wr-time-picker-input-font-size), var(--wr-density-field-font-min, 0px));
@@ -420,9 +425,10 @@
     justify-content: center;
     width: 100%;
     height: 2rem;
-    background: var(--wr-time-picker-bg);
-    border: 1px solid var(--wr-time-picker-border);
+    background: var(--wr-time-picker-cell-bg);
+    border: 1px solid var(--wr-time-picker-cell-border);
     border-radius: var(--wr-time-picker-label-radius);
+    box-shadow: var(--wr-time-picker-cell-shadow);
     color: var(--wr-time-picker-color);
     font-family: var(--wr-time-picker-font-family);
     font-size: var(--wr-time-picker-label-font-size);
