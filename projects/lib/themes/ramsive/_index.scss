@@ -811,10 +811,6 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-context-menu-item-hover-bg: linear-gradient(var(--wr-color-primary), var(--wr-color-primary-dark));
   --wr-context-menu-item-hover-color: var(--wr-color-primary-contrast);
   --wr-context-menu-item-chevron-hover-color: color-mix(in srgb, var(--wr-color-primary-contrast) 82%, transparent);
-
-  &:focus-visible {
-    --wr-focus-ring-color: var(--wr-color-primary-contrast);
-  }
 }
 
 // An option sits in the panel behind 8px of padding. Its shortcut and the hint

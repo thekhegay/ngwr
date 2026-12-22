@@ -722,6 +722,9 @@ describe('ramsive theme', { timeout: COMPILE_TIMEOUT }, () => {
     const row = themeOf('.wr-context-menu-item');
     expect(row.get('--wr-context-menu-item-hover-bg')).toBe(hooks.get('--wr-dropdown-item-bg-hover'));
     expect(row.get('--wr-context-menu-item-hover-color')).toBe('var(--wr-color-primary-contrast)');
+    // This item draws its ring outside, on the panel, where the contrast colour is lost.
+    const rings = themed.filter(rule => declarations(rule.body).has('--wr-focus-ring-color'));
+    expect(rings.some(rule => rule.selector.includes('.wr-context-menu-item'))).toBe(false);
   });
 
   it('softens every overlay through the shadow tokens', () => {
