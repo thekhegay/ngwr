@@ -846,6 +846,7 @@ describe('brockinger theme', { timeout: COMPILE_TIMEOUT }, () => {
       expect(set.get('--wr-form-field-bg'), state).toBe('var(--wr-brockinger-red)');
       expect(set.get('--wr-brockinger-field-ink'), state).toBe('var(--wr-brockinger-red-contrast)');
       expect(set.get('--wr-brockinger-field-muted'), state).toBe('var(--wr-brockinger-red-contrast)');
+      expect(set.get('--wr-color-placeholder'), state).toBe('var(--wr-brockinger-red-contrast)');
       expect(set.get('--wr-brockinger-box-edge'), state).toBe('var(--wr-brockinger-red-contrast)');
     }
     // Two classes against the one class and one pseudo-class of the rest rules.

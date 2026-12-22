@@ -181,8 +181,11 @@ describe('the search field of a column filter', () => {
   it('draws focus as every field does', () => {
     const focus = declarations('.wr-table-filter__search:focus');
     expect(focus).toMatch(/border-color: var\(--wr-color-primary\)/);
-    expect(focus).toMatch(/box-shadow: 0 0 0 var\(--wr-focus-field-halo-width\) var\(--wr-focus-field-halo\)/);
+    expect(focus).toMatch(/box-shadow: var\(--wr-table-filter-search-focus-shadow\)/);
     expect(focus).toMatch(/outline: none/);
+    expect(css).toMatch(
+      /--wr-table-filter-search-focus-shadow: 0 0 0 var\(--wr-focus-field-halo-width\) var\(--wr-focus-field-halo\)/
+    );
   });
 });
 
