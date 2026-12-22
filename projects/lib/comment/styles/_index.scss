@@ -212,6 +212,12 @@
   gap: inherit;
 }
 
+// A ghost button shows no box at rest, so its label starts where the text above
+// does and the padding hangs outside. The 1px is its border.
+.wr-comment__actions .wr-btn--ghost:first-child {
+  margin-inline-start: calc(var(--wr-btn-padding-x) * var(--wr-density-x, 1) * -1 - 1px);
+}
+
 .wr-comment-composer {
   --wr-comment-composer-bg: var(--wr-color-surface);
   --wr-comment-composer-border: var(--wr-border-base);

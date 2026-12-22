@@ -235,9 +235,14 @@ describe('drawQrCode', () => {
   });
 
   describe('the icon inset', () => {
-    const paintIcon = (iconSize: number): { box: readonly number[]; scale: number } => {
+    const paintIcon = (
+      iconSize: number,
+      natural?: readonly [number, number]
+    ): { box: readonly number[]; scale: number } => {
       class Probe {
         static last: Probe;
+        naturalWidth = natural?.[0] ?? 0;
+        naturalHeight = natural?.[1] ?? 0;
         crossOrigin = '';
         onload: (() => void) | null = null;
         constructor() {
@@ -260,6 +265,18 @@ describe('drawQrCode', () => {
 
       expect(box[2]).toBeCloseTo(22 * scale, 5);
       expect(box[3]).toBeCloseTo(22 * scale, 5);
+    });
+
+    it.each([
+      [300, 150, 22, 11],
+      [150, 300, 11, 22],
+    ])('fits a %i by %i icon at its own proportions, in the centre', (natural, high, width, height) => {
+      const { box, scale } = paintIcon(42, [natural, high]);
+
+      expect(box[2]).toBeCloseTo(width * scale, 5);
+      expect(box[3]).toBeCloseTo(height * scale, 5);
+      expect(box[0] + box[2] / 2).toBeCloseTo(80 * scale, 5);
+      expect(box[1] + box[3] / 2).toBeCloseTo(80 * scale, 5);
     });
 
     it('never draws a negative size for a tiny icon', () => {

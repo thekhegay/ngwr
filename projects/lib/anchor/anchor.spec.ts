@@ -6,6 +6,8 @@ import { wrRu } from 'ngwr/i18n/ru';
 import { WrScroll } from 'ngwr/scroll';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { COMPILE_TIMEOUT, compileSass } from '../spec-sass';
+
 import { WrAnchor } from './anchor';
 import type { WrAnchorLink } from './types';
 
@@ -532,5 +534,24 @@ describe('WrAnchor under a localized catalog', () => {
     expect(host.getAttribute('aria-label')).toBe('Содержание');
 
     fixture.destroy();
+  });
+});
+
+describe('WrAnchor stylesheet', { timeout: COMPILE_TIMEOUT }, () => {
+  it('draws the active bar as the same border as the rail, ending where the rail ends', () => {
+    const css = compileSass(`@use 'anchor/styles';`);
+    const bodies = (selector: string): string =>
+      [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+        .filter(([, list]) => list.trim().endsWith(selector))
+        .map(([, , body]) => body)
+        .join('');
+
+    expect(bodies('.wr-anchor')).toContain('border-inline-start: 1.5px solid var(--wr-anchor-border);');
+    expect(bodies('.wr-anchor')).toContain('padding-inline-start: 0.875rem;');
+    expect(bodies('.wr-anchor__link::before')).toContain('border-inline-start: 1.5px solid transparent;');
+    expect(bodies('.wr-anchor__link::before')).toContain('inset-inline-end: calc(100% + 0.875rem);');
+    expect(bodies('.wr-anchor__list--nested .wr-anchor__link::before')).toContain(
+      'inset-inline-end: calc(100% + 1.75rem);'
+    );
   });
 });
