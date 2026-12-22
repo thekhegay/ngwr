@@ -135,7 +135,11 @@ $header-padding-block: 0.25rem;
       cursor: not-allowed;
     }
 
-    &:hover:not(:disabled) .wr-stepper__indicator {
+    // Not the current step or a completed one: each fills its circle, and the
+    // accent ink would land on that fill.
+    :where(.wr-stepper__header:not(.wr-stepper__header--active, .wr-stepper__header--completed))
+      &:hover:not(:disabled)
+      .wr-stepper__indicator {
       border-color: var(--wr-stepper-accent);
       color: var(--wr-stepper-accent-ink);
     }
@@ -322,7 +326,7 @@ $header-padding-block: 0.25rem;
   }
 
   &--vertical &__connector {
-    width: 1.5px;
+    width: var(--wr-stepper-connector-width);
     // The shared rule's `min-width: 1rem` is a minimum LENGTH for the horizontal
     // line, and it outranks `width` — so without this reset the vertical connector
     // paints as a 16px block instead of a 1.5px thread.
