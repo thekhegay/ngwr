@@ -133,7 +133,7 @@
         @include site.transition(color);
 
         &:hover {
-          color: var(--wr-color-primary-ink);
+          color: var(--ngwr-hover-ink, var(--wr-color-primary-ink));
         }
 
         &:focus-visible {
@@ -164,7 +164,7 @@
     @include site.transition(color);
 
     &:hover {
-      color: var(--wr-color-primary-ink);
+      color: var(--ngwr-hover-ink, var(--wr-color-primary-ink));
     }
 
     &:focus-visible {

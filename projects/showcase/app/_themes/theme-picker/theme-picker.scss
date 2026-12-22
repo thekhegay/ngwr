@@ -42,11 +42,15 @@
     cursor: pointer;
 
     &:hover {
-      border-color: var(--wr-color-primary);
+      border-color: var(--ngwr-hover-edge, var(--wr-color-primary));
     }
 
     &--picked {
       border-color: var(--wr-color-on-surface);
+    }
+
+    &--picked:hover {
+      border-color: var(--ngwr-tab-active, var(--wr-color-primary));
     }
 
     &:has(:focus-visible) {

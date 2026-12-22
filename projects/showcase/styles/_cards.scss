@@ -50,8 +50,8 @@
   @include site.transition(border-color);
 
   &:hover {
-    border-color: var(--wr-color-primary);
-    box-shadow: 0 4px 12px color-mix(in srgb, var(--wr-color-primary) 8%, transparent);
+    border-color: var(--ngwr-hover-edge, var(--wr-color-primary));
+    box-shadow: var(--ngwr-card-shadow, 0 4px 12px color-mix(in srgb, var(--wr-color-primary) 8%, transparent));
   }
 
   &:focus-visible {
@@ -123,8 +123,8 @@
   @include site.transition(border-color);
 
   &:hover {
-    border-color: var(--wr-color-primary);
-    box-shadow: 0 4px 12px color-mix(in srgb, var(--wr-color-primary) 8%, transparent);
+    border-color: var(--ngwr-hover-edge, var(--wr-color-primary));
+    box-shadow: var(--ngwr-card-shadow, 0 4px 12px color-mix(in srgb, var(--wr-color-primary) 8%, transparent));
   }
 
   // The ring follows the box a reader sees, not the line of text holding focus.

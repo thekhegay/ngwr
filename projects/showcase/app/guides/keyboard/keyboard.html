@@ -86,7 +86,7 @@
                 @for (row of contract.rows; track row.does) {
                   <div>
                     @for (key of row.keys; track key) {
-                      <wr-kbd size="sm">{{ key }}</wr-kbd>
+                      <wr-kbd size="sm">{{ key }}</wr-kbd>&ngsp;
                     }
                     <span [innerHTML]="row.does | wrDocRich"></span>
                   </div>

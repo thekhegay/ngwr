@@ -764,6 +764,10 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-bottom-nav-current-bg: var(--wr-color-fill-strong);
 }
 
+#{$scope} .wr-burger {
+  --wr-burger-color-opened: var(--wr-color-on-surface);
+}
+
 #{$scope} .wr-anchor {
   --wr-anchor-link-active-color: var(--wr-color-on-surface);
   --wr-anchor-link-active-indicator: var(--wr-color-on-surface);
