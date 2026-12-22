@@ -99,7 +99,10 @@ inject(WrTheme).setName('ramsive');`,
   };
 
   protected readonly changes: readonly Change[] = [
-    { what: 'Canvas', how: 'Warm grey in light. Surfaces stay white. Dark keeps the greys it has.' },
+    {
+      what: 'Canvas, fills, hairlines',
+      how: 'Warm grey in light. Surfaces stay white. Dark keeps the greys it has.',
+    },
     { what: 'Buttons, keys, the selected segment', how: 'Raised: a soft gradient, a lit top edge, a drop shadow.' },
     { what: 'A pressed button', how: 'Moves down 1px and takes an inset shadow.' },
     { what: 'Filled buttons', how: 'A gradient of the intent itself, with a tinted glow.' },
@@ -111,7 +114,8 @@ inject(WrTheme).setName('ramsive');`,
       what: 'Tabs and the current page',
       how: 'In the text colour. Blue stays for the main action, the on state and focus.',
     },
-    { what: 'Menus', how: 'The active item is a primary fill with its contrast label.' },
+    { what: 'Menus, the command palette', how: 'The active item is a primary fill with its contrast label.' },
+    { what: 'Boxes and panels', how: 'Rounder: 14px, and 20px where the token layer uses the large radius.' },
     { what: 'Overlays', how: 'A softer, larger shadow.' },
   ];
 
@@ -119,6 +123,7 @@ inject(WrTheme).setName('ramsive');`,
     { where: 'Card', outer: '24px', padding: '-', inner: '-' },
     { where: 'Dialog, footer buttons', outer: '22px', padding: '12px', inner: '10px' },
     { where: 'Menu, items', outer: '14px', padding: '5px', inner: '9px' },
+    { where: 'Select and cascader panels, options', outer: '14px', padding: '4px', inner: '10px' },
     { where: 'Date picker, days', outer: '20px', padding: '12px', inner: '8px' },
   ];
 

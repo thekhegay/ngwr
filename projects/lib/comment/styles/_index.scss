@@ -216,6 +216,7 @@
   --wr-comment-composer-bg: var(--wr-color-surface);
   --wr-comment-composer-border: var(--wr-border-base);
   --wr-comment-composer-ring: transparent;
+  --wr-comment-composer-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-comment-composer-ring);
   --wr-comment-composer-radius: var(--wr-control-radius-md);
   --wr-comment-composer-gap: var(--wr-space-xs);
   --wr-comment-composer-padding: var(--wr-space-xs);
@@ -234,7 +235,7 @@
   background: var(--wr-comment-composer-bg);
   border: 1px solid var(--wr-comment-composer-border);
   @include theme.smooth-br(var(--wr-comment-composer-radius));
-  box-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-comment-composer-ring);
+  box-shadow: var(--wr-comment-composer-shadow);
   transition:
     border-color var(--wr-transition-base),
     box-shadow var(--wr-transition-base);

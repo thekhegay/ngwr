@@ -10,6 +10,7 @@
   --wr-progress-height: 0.5rem;
   --wr-progress-radius: var(--wr-border-radius-pill);
   --wr-progress-track: var(--wr-color-fill);
+  --wr-progress-track-shadow: none;
   --wr-progress-bar: var(--wr-color-primary);
   --wr-progress-indeterminate-duration: 1.4s;
   --wr-progress-mark-color: var(--wr-color-on-surface);
@@ -31,6 +32,7 @@
   height: var(--wr-progress-height);
   border-radius: var(--wr-progress-radius);
   background: var(--wr-progress-track);
+  box-shadow: var(--wr-progress-track-shadow);
 
   &--sm,
   &:where([size='sm']) {
