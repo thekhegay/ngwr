@@ -24,6 +24,7 @@ const SEGMENTS: readonly WrDonutSegment[] = [
       [size]="size()"
       [toggleableLegend]="toggleable()"
       [pie]="pie()"
+      [rounded]="rounded()"
       [dataTable]="dataTable()"
       [(hiddenSegments)]="hidden"
     />
@@ -38,6 +39,7 @@ class Host {
   readonly toggleable = signal(false);
   readonly hidden = signal<readonly number[]>([]);
   readonly pie = signal(false);
+  readonly rounded = signal(false);
   readonly dataTable = signal(false);
 }
 
@@ -157,6 +159,17 @@ describe('WrDonutChartHarness', () => {
     expect(await harness.isPie()).toBe(true);
     expect([await harness.getCenterValue(), await harness.getCenterLabel()]).toEqual([null, null]);
     expect(await harness.getAccessibleName()).toBe('Pie chart');
+    expect(await harness.getSliceCount()).toBe(3);
+  });
+
+  it('reads whether the slices are asked to have round ends', async () => {
+    const harness = await chart();
+    expect(await harness.isRounded()).toBe(false);
+
+    fixture.componentInstance.rounded.set(true);
+    await fixture.whenStable();
+
+    expect(await harness.isRounded()).toBe(true);
     expect(await harness.getSliceCount()).toBe(3);
   });
 

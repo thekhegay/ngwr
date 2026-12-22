@@ -112,7 +112,7 @@ export const UPDATED = {
   "charts/calendar-heatmap": "16.5.0",
   "charts/candlestick-chart": "17.4.0",
   "charts/chart-legend": "16.5.0",
-  "charts/donut-chart": "16.8.0",
+  "charts/donut-chart": "17.12.0",
   "charts/funnel-chart": "16.5.0",
   "charts/gauge": "16.5.0",
   "charts/heatmap-chart": "16.5.0",
