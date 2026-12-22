@@ -29,7 +29,7 @@ describe('select option cursor', () => {
     () => {
       expect(body('.wr-option')).toContain('position: relative');
       const bar = body('.wr-option--active::before');
-      expect(bar).toContain('border-inline-start: 2px solid var(--wr-color-primary)');
+      expect(bar).toContain('border-inline-start: 2px solid var(--wr-option-cursor)');
       expect(bar).toContain('border-radius: inherit');
     },
     COMPILE_TIMEOUT
