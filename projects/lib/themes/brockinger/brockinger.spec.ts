@@ -39,7 +39,7 @@ const HOOKS: [
   ],
   ['button', '.wr-btn', '--wr-btn-align', 'center', '.wr-btn', 'align-items', 'var(--wr-btn-align)'],
   ['button', '.wr-btn', '--wr-btn-justify', 'center', '.wr-btn', 'justify-content', 'var(--wr-btn-justify)'],
-  ['button', '.wr-btn', '--wr-btn-min-height', 'auto', '.wr-btn', 'min-height', 'var(--wr-btn-min-height)'],
+  ['button', '.wr-btn', '--wr-btn-min-height', 'auto', ':where(.wr-btn)', 'min-height', 'var(--wr-btn-min-height)'],
   [
     'back-top',
     '.wr-back-top__button',
@@ -809,15 +809,30 @@ describe('brockinger theme', { timeout: COMPILE_TIMEOUT }, () => {
 
   it('greys a disabled cell, under the pointer too', () => {
     const off = themed.filter(
-      rule => rule.selector.includes('.wr-form-field:has(') && rule.selector.includes(':disabled')
+      rule => rule.selector.includes('.wr-form-field') && rule.selector.includes('.wr-input:disabled')
     );
     const parts = off.flatMap(rule => selectors(rule.selector));
     expect(parts.some(part => part.endsWith(':hover'))).toBe(true);
+    for (const part of parts) {
+      for (const choice of ['checkbox', 'radio', 'switch']) expect(part).toContain(`.wr-${choice}--disabled`);
+    }
     for (const rule of off) {
       expect(declarations(rule.body).get('--wr-form-field-bg')).toBe('var(--wr-brockinger-fill-strong)');
       expect(declarations(rule.body).get('--wr-form-field-label-color')).toBe('var(--wr-brockinger-muted)');
     }
     expect(off.length).toBeGreaterThan(0);
+  });
+
+  it('leaves an invalid cell red when it is read-only or disabled', () => {
+    const locked = themed.filter(
+      rule =>
+        rule.selector.includes('.wr-form-field') &&
+        (rule.selector.includes('[readonly]') || rule.selector.includes(':disabled'))
+    );
+    expect(locked.length).toBeGreaterThan(1);
+    for (const rule of locked) {
+      for (const part of selectors(rule.selector)) expect(part).toContain(':not(.wr-form-field--invalid)');
+    }
   });
 
   it('fills a chosen box with ink, and greys a disabled one', () => {
