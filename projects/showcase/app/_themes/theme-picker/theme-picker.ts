@@ -6,7 +6,7 @@ import { SITE_THEMES } from '#core/constants/themes';
 
 const LINES: Readonly<Record<string, string>> = {
   Default: 'Flat surfaces, thin borders',
-  Ramsive: 'Raised keys, inset fields',
+  Ramsive: 'A tribute to Dieter Rams and Jony Ive',
 };
 
 /** On the root while the picked theme opens over the old one. */
