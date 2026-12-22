@@ -2688,7 +2688,7 @@ export const CSS_VARS = {
       { name: "--wr-table-radius", default: "var(--wr-border-radius-base)", scope: ".wr-table" },
       { name: "--wr-table-resize-handle-bg", default: "var(--wr-border-base)", scope: ".wr-table" },
       { name: "--wr-table-row-danger", default: "var(--wr-color-danger-soft)", scope: ".wr-table" },
-      { name: "--wr-table-row-hover", default: "var(--wr-color-fill-subtle)", scope: ".wr-table" },
+      { name: "--wr-table-row-hover", default: "var(--wr-color-fill-subtle)", scope: ".wr-table", overrides: 1 },
       { name: "--wr-table-row-info", default: "var(--wr-color-info-soft)", scope: ".wr-table" },
       { name: "--wr-table-row-selected", default: "var(--wr-color-primary-soft)", scope: ".wr-table" },
       { name: "--wr-table-row-success", default: "var(--wr-color-success-soft)", scope: ".wr-table" },
