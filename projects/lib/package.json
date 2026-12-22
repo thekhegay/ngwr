@@ -1030,6 +1030,9 @@
     "./typography-utilities": {
       "sass": "./styles/_typography.scss"
     },
+    "./themes/brockinger": {
+      "sass": "./themes/brockinger/_index.scss"
+    },
     "./themes/ramsive": {
       "sass": "./themes/ramsive/_index.scss"
     }
