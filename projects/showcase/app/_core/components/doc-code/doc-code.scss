@@ -89,8 +89,8 @@
     // block's surface, where the bare token measures 3.87:1 in dark. The
     // indicator below is a GRAPHIC and keeps the bare intent, which clears the
     // 3:1 WCAG asks of one.
-    color: var(--wr-color-primary-ink);
-    border-bottom-color: var(--wr-color-primary);
+    color: var(--ngwr-tab-active, var(--wr-color-primary-ink));
+    border-bottom-color: var(--ngwr-tab-active, var(--wr-color-primary));
   }
 
   // Inset: the host clips its overflow, so a ring outside the tab is cut off
