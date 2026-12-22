@@ -53,6 +53,9 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
   // The line under each row, and a mark on the first cell of a selected one.
   --wr-table-row-border-width: 1px;
   --wr-table-row-selected-shadow: none;
+  // The outline a tinted row is cut to: a selected one, and one under the
+  // pointer that leads somewhere. `inset(0 round 1.5rem)` makes it a capsule.
+  --wr-table-row-clip: none;
   --wr-table-head-font-size: var(--wr-text-xs);
   --wr-table-head-font-weight: var(--wr-font-weight-semibold);
   --wr-table-row-hover: var(--wr-color-fill-subtle);
@@ -444,6 +447,7 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     --wr-table-row-hover: var(--wr-table-row-selected);
 
     background: var(--wr-table-row-selected);
+    clip-path: var(--wr-table-row-clip);
   }
 
   // Zero specificity: the shadow of a pinned edge stays.
@@ -800,6 +804,7 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     &--link:hover,
     &--clickable:hover {
       background: var(--wr-table-row-hover);
+      clip-path: var(--wr-table-row-clip);
     }
 
     // A tree row holds the treegrid's roving tab stop (the APG's row focus), so

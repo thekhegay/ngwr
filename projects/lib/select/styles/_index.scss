@@ -11,6 +11,8 @@
   --wr-select-bg: var(--wr-color-surface);
   --wr-select-border: var(--wr-border-base);
   --wr-select-border-hover: var(--wr-border-strong);
+  --wr-select-border-width: 1px;
+  --wr-select-border-style: solid;
   --wr-select-shadow: none;
   --wr-select-focus-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-focus-field-halo);
   --wr-select-radius: var(--wr-control-radius-md);
@@ -180,7 +182,7 @@
     appearance: none;
     background: var(--wr-select-bg);
     color: var(--wr-select-color);
-    border: 1px solid var(--wr-select-border);
+    border: var(--wr-select-border-width) var(--wr-select-border-style) var(--wr-select-border);
     @include theme.smooth-br(var(--wr-select-radius));
     box-shadow: var(--wr-select-shadow);
     padding: calc(var(--wr-select-padding-y) * var(--wr-density-y, 1))

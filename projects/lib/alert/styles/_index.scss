@@ -67,6 +67,9 @@ $alert-colors: (
   --wr-alert-icon-padding: 0;
   --wr-alert-icon-margin: var(--wr-alert-icon-margin-top) 0 0;
   --wr-alert-icon-bg: transparent;
+  // The sign in a ring: a line round the box, and how round the box is.
+  --wr-alert-icon-border: 0;
+  --wr-alert-icon-radius: 0;
   --wr-alert-border-width: 1px;
   --wr-alert-title-font-family: var(--wr-alert-font-family);
   --wr-alert-title-text-transform: inherit;
@@ -105,6 +108,8 @@ $alert-colors: (
     :where(&) {
       padding: var(--wr-alert-icon-padding);
       background: var(--wr-alert-icon-bg);
+      border: var(--wr-alert-icon-border);
+      border-radius: var(--wr-alert-icon-radius);
     }
   }
 

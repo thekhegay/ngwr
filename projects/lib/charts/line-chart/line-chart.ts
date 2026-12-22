@@ -731,6 +731,7 @@ export class WrLineChart {
       lone: this.hasLone(s.kept),
       d: this.linePath(s.tops, s.kept, curves?.[at]),
       dots: dots ? this.dotsFor(s.tops, s.kept) : '',
+      end: this.endFor(s.tops, s.kept),
     }));
   });
 
@@ -748,6 +749,12 @@ export class WrLineChart {
       d += `${d ? ' ' : ''}${this.dotPath(this.pointX(i), this.pointY(values[i] ?? 0))}`;
     }
     return d;
+  }
+
+  /** The last point of a series as a dot's path, for the mark a theme may put on it. */
+  private endFor(values: readonly (number | null)[], kept: readonly number[]): string {
+    const last = kept.findLast(i => i !== WR_LINE_CHART_BREAK);
+    return last === undefined ? '' : this.dotPath(this.pointX(last), this.pointY(values[last] ?? 0));
   }
 
   /**

@@ -232,6 +232,15 @@ export class WrCalendar implements FormValueControl<WrCalendarValue> {
     return picked ? this.weekOf(picked) : null;
   });
 
+  /** The picked span, once it has both ends and they are different days. */
+  private readonly span = computed<readonly [Date, Date] | null>(() => {
+    const week = this.pickedWeek();
+    if (week) return week;
+    if (this.mode() !== 'range') return null;
+    const [start, end] = this.range();
+    return start && end && !this.adapter.isSameDay(start, end) ? [start, end] : null;
+  });
+
   /** The week under the pointer, while `granularity="week"`. */
   private readonly hoverWeek = computed<readonly [Date, Date] | null>(() => {
     if (this.period() !== 'week') return null;
@@ -801,6 +810,16 @@ export class WrCalendar implements FormValueControl<WrCalendarValue> {
     const [start, end] = this.range();
     if (!start || !end) return false;
     return this.adapter.compareDate(date, start) > 0 && this.adapter.compareDate(date, end) < 0;
+  }
+
+  protected isRangeStart(date: Date): boolean {
+    const span = this.span();
+    return !!span && this.adapter.isSameDay(date, span[0]);
+  }
+
+  protected isRangeEnd(date: Date): boolean {
+    const span = this.span();
+    return !!span && this.adapter.isSameDay(date, span[1]);
   }
 
   protected isInRangePreview(date: Date): boolean {

@@ -4,7 +4,7 @@
 .wr-progress {
   position: relative;
   display: block;
-  overflow: hidden;
+  overflow: var(--wr-progress-overflow);
 
   // Defaults — color modifiers override the bar color.
   --wr-progress-height: 0.5rem;
@@ -13,6 +13,13 @@
   --wr-progress-track-shadow: none;
   --wr-progress-padding: 0;
   --wr-progress-bar: var(--wr-color-primary);
+  // A lamp on the end of the bar, drawn once `--wr-progress-lamp` is `''`. It
+  // stands taller than the track, so the track then has to stop clipping.
+  --wr-progress-overflow: hidden;
+  --wr-progress-lamp: none;
+  --wr-progress-lamp-size: 0px;
+  --wr-progress-lamp-bg: currentcolor;
+  --wr-progress-lamp-border: 0;
   --wr-progress-indeterminate-duration: 1.4s;
   --wr-progress-mark-color: var(--wr-color-on-surface);
   --wr-progress-mark-width: 2px;
@@ -50,10 +57,24 @@
   }
 
   &__bar {
+    position: relative;
     height: 100%;
     background: var(--wr-progress-bar);
     border-radius: inherit;
     transition: width var(--wr-transition-base);
+
+    &::after {
+      content: var(--wr-progress-lamp);
+      position: absolute;
+      inset-block-start: calc(50% - var(--wr-progress-lamp-size) / 2);
+      inset-inline-end: calc(var(--wr-progress-lamp-size) / -2);
+      box-sizing: border-box;
+      inline-size: var(--wr-progress-lamp-size);
+      block-size: var(--wr-progress-lamp-size);
+      border: var(--wr-progress-lamp-border);
+      border-radius: 50%;
+      background: var(--wr-progress-lamp-bg);
+    }
   }
 
   // Ticks stand taller than the track and labels sit under it, so the host stops
@@ -105,6 +126,15 @@
   &__mark-text {
     grid-column: 2;
     pointer-events: auto;
+  }
+
+  // The sweep runs past both ends of the track, which has to clip it.
+  &--indeterminate {
+    overflow: hidden;
+  }
+
+  &--indeterminate &__bar::after {
+    content: none;
   }
 
   // No value to draw: a segment sweeps the track instead.

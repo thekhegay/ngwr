@@ -21,6 +21,24 @@
   --wr-tabs-text-transform: inherit;
   --wr-tabs-letter-spacing: inherit;
   --wr-tabs-label-shift: 0px;
+  // The open tab as a cap over the strip's line: `''` in `--wr-tabs-cap` draws
+  // a frame round its top and sides, and two feet that turn the line into it.
+  // The feet are `--wr-tabs-cap-foot` square and painted by `--wr-tabs-cap-feet`,
+  // and the strip keeps `--wr-tabs-strip-padding` at its ends for them.
+  --wr-tabs-cap: none;
+  --wr-tabs-cap-border: 0;
+  --wr-tabs-cap-radius: 0px;
+  --wr-tabs-cap-foot: 0px;
+  --wr-tabs-cap-feet: none;
+  --wr-tabs-strip-padding: 0px;
+  // What lies under the tabs. A line drawn here with `local` runs with them, over
+  // the scrollbar of a strip that has one, and `--wr-tabs-border` runs under it.
+  --wr-tabs-strip-bg: none;
+  // A lamp before the open tab's title, drawn once `--wr-tabs-lamp` is `''`.
+  --wr-tabs-lamp: none;
+  --wr-tabs-lamp-size: 0px;
+  --wr-tabs-lamp-gap: 0px;
+  --wr-tabs-lamp-color: currentcolor;
   --wr-tabs-font-family: var(--wr-font-family-base);
   --wr-tabs-tab-font-family: inherit;
   --wr-tabs-font-size: var(--wr-control-font-size-md);
@@ -65,6 +83,8 @@
     display: flex;
     align-items: stretch;
     gap: var(--wr-tabs-strip-gap);
+    padding-inline: var(--wr-tabs-strip-padding);
+    background: var(--wr-tabs-strip-bg);
     // The hairline is an inset shadow, not `border-bottom` — the strip
     // clips overflow (see below), which would cut off tabs pulled down
     // with a negative margin; the shadow lets the active indicator paint
@@ -113,6 +133,7 @@
   }
 
   &__tab {
+    position: relative;
     appearance: none;
     background: transparent;
     border: 0;
@@ -155,6 +176,31 @@
       border-bottom-color: var(--wr-tabs-indicator);
     }
 
+    &--active::before,
+    &--active::after {
+      content: var(--wr-tabs-cap);
+      position: absolute;
+      pointer-events: none;
+    }
+
+    &--active::before {
+      // A pixel longer than it shows: a rounded frame with no bottom leaves a hair there.
+      inset: 0 0 calc(var(--wr-tabs-cap-foot) - var(--wr-tabs-indicator-width) - 1px);
+      clip-path: inset(0 0 1px);
+      border: var(--wr-tabs-cap-border);
+      border-block-end: 0;
+      border-start-start-radius: var(--wr-tabs-cap-radius);
+      border-start-end-radius: var(--wr-tabs-cap-radius);
+    }
+
+    &--active::after {
+      // The side line of a foot lies under the side line of the cap.
+      inset: auto calc(var(--wr-tabs-indicator-width) - var(--wr-tabs-cap-foot))
+        calc(-1 * var(--wr-tabs-indicator-width));
+      block-size: var(--wr-tabs-cap-foot);
+      background: var(--wr-tabs-cap-feet);
+    }
+
     // A transparent border is still drawn in forced colors, so the resting
     // underline takes the canvas and only the active tab keeps a visible one.
     @media (forced-colors: active) {
@@ -175,6 +221,17 @@
   :where(&__tab-label) {
     position: relative;
     inset-block-start: var(--wr-tabs-label-shift);
+  }
+
+  &__tab--active &__tab-label::before {
+    content: var(--wr-tabs-lamp);
+    display: inline-block;
+    inline-size: var(--wr-tabs-lamp-size);
+    block-size: var(--wr-tabs-lamp-size);
+    margin-inline-end: var(--wr-tabs-lamp-gap);
+    border-radius: 50%;
+    background: var(--wr-tabs-lamp-color);
+    vertical-align: middle;
   }
 
   &__icon {
@@ -206,6 +263,7 @@
     flex: 0 0 auto;
     flex-direction: column;
     inline-size: var(--wr-tabs-strip-width);
+    padding-inline: 0;
     // rtl-ok: an inset shadow has no logical offset; the RTL rule below mirrors it
     box-shadow: inset calc(-1 * var(--wr-tabs-border-width)) 0 0 var(--wr-tabs-border);
     overflow-x: hidden;
@@ -216,6 +274,12 @@
       // rtl-ok: the mirrored half of the pair above
       box-shadow: inset var(--wr-tabs-border-width) 0 0 var(--wr-tabs-border);
     }
+  }
+
+  // The cap stands on a line under the strip, which a column does not have.
+  &--vertical &__tab--active::before,
+  &--vertical &__tab--active::after {
+    content: none;
   }
 
   &--vertical &__tab {

@@ -61,6 +61,11 @@
   // The same mark on a level-1 row, at its start edge: off at 0, a bar at a
   // width. For a flat menu, which has no guide to carry one.
   --wr-sidebar-row-active-bar-width: 0;
+  // A lamp before the current page's title, drawn once the first is `''`.
+  --wr-sidebar-row-active-lamp: none;
+  --wr-sidebar-row-active-lamp-size: 0px;
+  --wr-sidebar-row-active-lamp-gap: 0px;
+  --wr-sidebar-row-active-lamp-color: currentcolor;
   // Quieter than the muted text and still 3:1 on the surface and on the hover
   // fill, in both schemes: 3.6:1 and 3.3:1 in light, 4.3:1 and 4.0:1 in dark.
   --wr-sidebar-chevron: color-mix(in srgb, var(--wr-color-on-surface-muted) 70%, transparent);
@@ -326,6 +331,17 @@
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
+  }
+
+  &__row--active &__title::before {
+    content: var(--wr-sidebar-row-active-lamp);
+    display: inline-block;
+    inline-size: var(--wr-sidebar-row-active-lamp-size);
+    block-size: var(--wr-sidebar-row-active-lamp-size);
+    margin-inline-end: var(--wr-sidebar-row-active-lamp-gap);
+    border-radius: 50%;
+    background: var(--wr-sidebar-row-active-lamp-color);
+    vertical-align: middle;
   }
 
   &__meta {
