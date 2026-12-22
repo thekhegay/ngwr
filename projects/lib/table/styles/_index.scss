@@ -426,6 +426,10 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
 
   &__tr--selected,
   &__tr--selected:hover {
+    // A row with a link or a `rowClick` tints on hover, its pinned cells too.
+    // The hook keeps the selection in all of them.
+    --wr-table-row-hover: var(--wr-table-row-selected);
+
     background: var(--wr-table-row-selected);
   }
 
@@ -1677,6 +1681,12 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     // canvas, and it was the one placeholder in the catalog no token reached.
     &::placeholder {
       color: var(--wr-table-filter-search-placeholder);
+    }
+
+    &:focus {
+      border-color: var(--wr-color-primary);
+      outline: none;
+      box-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-focus-field-halo);
     }
   }
 

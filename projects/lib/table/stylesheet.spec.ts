@@ -177,6 +177,15 @@ describe('the table frame', () => {
   });
 });
 
+describe('the search field of a column filter', () => {
+  it('draws focus as every field does', () => {
+    const focus = declarations('.wr-table-filter__search:focus');
+    expect(focus).toMatch(/border-color: var\(--wr-color-primary\)/);
+    expect(focus).toMatch(/box-shadow: 0 0 0 var\(--wr-focus-field-halo-width\) var\(--wr-focus-field-halo\)/);
+    expect(focus).toMatch(/outline: none/);
+  });
+});
+
 describe('row tones', () => {
   const TONES = ['danger', 'warning', 'success', 'info'];
   const PINS = ['wr-table__td--pin-left', 'wr-table__td--pin-right'];

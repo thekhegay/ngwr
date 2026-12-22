@@ -334,6 +334,10 @@ describe('WrTable row tint', () => {
     expect(declarations('.wr-table__tr:hover')).toBe('');
     expect(css).not.toMatch(/\.wr-table__tr:hover \.wr-table__td--pin/);
   });
+
+  it('keeps the selection of a selected row under the pointer', () => {
+    expect(declarations('.wr-table__tr--selected')).toMatch(/--wr-table-row-hover: var\(--wr-table-row-selected\)/);
+  });
 });
 
 describe('the row link stylesheet', () => {
