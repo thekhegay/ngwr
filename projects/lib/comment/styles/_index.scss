@@ -213,8 +213,10 @@
 }
 
 // A ghost button shows no box at rest, so its label starts where the text above
-// does and the padding hangs outside. The 1px is its border.
-.wr-comment__actions .wr-btn--ghost:first-child {
+// does and the padding hangs outside. The 1px is its border. Only the first in
+// the row, directly or in its wrapper: an icon-only button has its own padding.
+.wr-comment__actions > .wr-btn--ghost:first-child:not(:has(> .wr-btn__label:empty)),
+.wr-comment__actions > :first-child > .wr-btn--ghost:first-child:not(:has(> .wr-btn__label:empty)) {
   margin-inline-start: calc(var(--wr-btn-padding-x) * var(--wr-density-x, 1) * -1 - 1px);
 }
 

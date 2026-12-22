@@ -91,6 +91,11 @@
 
   &:active {
     --wr-btn-bg: var(--wr-color-fill-strong);
+  }
+
+  // Zero specificity: a button the consumer places with `translate` stays there
+  // while it is pressed.
+  :where(&:active) {
     translate: var(--wr-btn-active-translate);
   }
 
