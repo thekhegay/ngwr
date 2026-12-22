@@ -191,7 +191,7 @@ and `setName()` write the attribute, `withTheme({ defaultName })` and
 `wrThemePrePaintScript()` apply it at boot and before first paint, and the
 name is a second switch beside the scheme. `themes/ramsive/ramsive.spec.ts`
 holds the scope, the hook defaults and the custom-properties-only rule.
-Three themes ship, `ramsive`, `brockinger` and `rodkovsky`, and
+Four themes ship, `ramsive`, `brockinger`, `rodkovsky` and `danneburn`, and
 `themes/spec-theme.ts` holds what their specs share. `brockinger` maps `--wr-color-primary` to its ink and
 keeps its red private, and draws a whole `wr-form-field` as one framed cell
 through the `--wr-form-field-*` layout hooks. A control takes its material from
@@ -201,6 +201,15 @@ through `--wr-form-field-label-bg` and `-label-padding`. Its primary is blue,
 which says on, and the red of its main button is private. The optical lift of
 its condensed capitals is one variable, `--wr-rodkovsky-lift`, that every
 `*-label-shift` hook multiplies.
+`danneburn` draws arcs where the default look draws squircles: `smooth-br`
+reads `--wr-corner-shape` and `--wr-corner-scale`, and the theme sets `round`
+and `1`, so a capsule ends in a true half circle. Its primary is ink and its red
+is private: the main action, a fault and the lamp. A shape the catalog did not
+have (the lamp, the cap of the open tab, the outline of a range) is a
+pseudo-element whose `content` is a hook that defaults to `none`, so the theme
+turns it on with `''` and still writes custom properties only. A field takes
+its material from private variables that an invalid field and a silver panel
+redefine.
 **Print.** Each piece of app chrome hides itself in its own sheet's
 `@media print` (layout header and sider, sidebar, back-top, speed-dial, toasts,
 loading bar, tour, tooltip pane), with no `!important`, so an app's own rule

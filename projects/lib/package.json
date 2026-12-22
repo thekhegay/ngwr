@@ -1033,6 +1033,9 @@
     "./themes/brockinger": {
       "sass": "./themes/brockinger/_index.scss"
     },
+    "./themes/danneburn": {
+      "sass": "./themes/danneburn/_index.scss"
+    },
     "./themes/ramsive": {
       "sass": "./themes/ramsive/_index.scss"
     },
