@@ -122,6 +122,7 @@ export const ROUTES = {
     title: 'Themes',
     ramsive: { path: 'ramsive', title: 'Ramsive' },
     brockinger: { path: 'brockinger', title: 'Brockinger' },
+    rodkovsky: { path: 'rodkovsky', title: 'Rodkovsky' },
   },
   guides: {
     path: 'guides',

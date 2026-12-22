@@ -1,0 +1,71 @@
+<div class="ngwr-poster__stage">
+  <svg class="ngwr-poster__rays" viewBox="0 0 1800 1800" aria-hidden="true" [style.--turn]="pressed()">
+    <path [attr.d]="rays" />
+  </svg>
+
+  <div class="container ngwr-poster__plates">
+    <svg class="ngwr-poster__plate ngwr-poster__plate--list" viewBox="0 0 360 450" aria-hidden="true">
+      <g ngwrBlockText="BUTTONS" width="360" height="86" stroke="17" />
+      <g ngwrBlockText="FIELDS" width="360" height="124" stroke="25" transform="translate(0 100)" />
+      <g ngwrBlockText="CHARTS" width="360" height="74" stroke="15" transform="translate(0 238)" />
+      <g ngwrBlockText="MENUS" width="360" height="124" stroke="25" transform="translate(0 326)" />
+    </svg>
+
+    <div class="ngwr-poster__disc">
+      <button class="ngwr-poster__press" type="button" aria-label="Press" (click)="pressed.set(pressed() + 1)">
+        <svg viewBox="0 0 330 120" aria-hidden="true">
+          <g ngwrBlockText="PRESS" width="330" height="120" stroke="23" />
+        </svg>
+      </button>
+    </div>
+
+    <svg class="ngwr-poster__plate ngwr-poster__plate--call" viewBox="0 0 360 450" aria-hidden="true">
+      <g class="ngwr-poster__red" ngwrBlockText="TAKE" width="286" height="130" stroke="25" />
+      <g ngwrBlockText="PARTS" width="286" height="78" stroke="15" transform="translate(0 146)" />
+      <g ngwrBlockText="AND" width="138" height="88" stroke="15" transform="translate(0 240)" />
+      <path class="ngwr-poster__red-fill" d="M154 266h66v-26l66 44-66 44v-26h-66z" />
+      <g
+        class="ngwr-poster__red"
+        ngwrBlockText="SHIP"
+        width="286"
+        height="106"
+        stroke="21"
+        transform="translate(0 344)"
+      />
+      <path class="ngwr-poster__red-fill" d="M306 0h54l-11 383h-32zM308 400h50v50h-50z" />
+    </svg>
+  </div>
+</div>
+
+<div class="ngwr-poster__band">
+  <div class="container">
+    <h1 class="ngwr-poster__name">
+      <span class="cdk-visually-hidden">rodkovsky</span>
+      <svg viewBox="0 0 1300 260" aria-hidden="true">
+        <g
+          class="ngwr-poster__blue"
+          ngwrBlockText="A THEME FOR NGWR"
+          width="460"
+          height="42"
+          stroke="8"
+          transform="translate(420)"
+        />
+        <path class="ngwr-poster__blue-fill" d="M172 13h222v16H172zM906 13h222v16H906z" />
+        <g ngwrBlockText="RODKOVSKY" width="1300" height="150" stroke="32" ends="76" transform="translate(0 76)" />
+        <path class="ngwr-poster__red-fill" d="M0 244h1300v16H0z" />
+      </svg>
+    </h1>
+
+    <div class="ngwr-poster__about">
+      <p>
+        An ngwr theme after the advertising posters of the twenties. A tribute to Alexander Rodchenko and Vladimir
+        Mayakovsky, who drew and wrote them together. It is not affiliated with or endorsed by their estates.
+      </p>
+      <p>
+        No poster or slogan is copied. The theme takes the devices: letters that fill the plate, a double frame, stripes
+        and a ring.
+      </p>
+      <p class="ngwr-poster__count" aria-live="polite">Pressed: {{ pressed() }}</p>
+    </div>
+  </div>
+</div>

@@ -30,6 +30,10 @@ export const routing: Routes = [
     loadComponent: () => import('./_themes/brockinger/brockinger'),
   },
   {
+    path: `${ROUTES.themes.path}/${ROUTES.themes.rodkovsky.path}`,
+    loadComponent: () => import('./_themes/rodkovsky/rodkovsky'),
+  },
+  {
     path: '',
     loadComponent: () => import('#layout'),
     children: [

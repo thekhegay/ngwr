@@ -8,12 +8,16 @@
 .ngwr-theme-picker {
   &__set {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1rem;
     min-width: 0;
     margin: 0;
     padding: 0;
     border: 0;
+
+    @include bp.media-down(lg) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 
     @include bp.media-down(sm) {
       grid-template-columns: minmax(0, 1fr);
@@ -163,6 +167,31 @@
       --art-track: var(--art-panel);
       --art-track-edge: inset 0 0 0 2px light-dark(#0b0b0b, #ffffff);
       --art-knob: light-dark(#0b0b0b, #ffffff);
+      --art-knob-size: 0.75rem;
+      --art-knob-radius: 0;
+    }
+
+    &[data-art='rodkovsky'] {
+      --art-ink: light-dark(#15130f, #f5ead4);
+      --art-box-radius: 0;
+      --art-canvas: light-dark(#f0e4cc, #0f1a30);
+      --art-panel: light-dark(#fbf4e4, #17253f);
+      --art-panel-edge:
+        inset 0 0 0 3px var(--art-ink), inset 0 0 0 5px var(--art-panel), inset 0 0 0 6px var(--art-ink);
+      --art-panel-radius: 0;
+      --art-field: var(--art-panel);
+      --art-field-edge: inset 0 0 0 3px var(--art-ink);
+      --art-field-radius: 0;
+      --art-key: var(--art-panel);
+      --art-key-edge: inset 0 0 0 2px var(--art-ink), inset 0 0 0 4px var(--art-panel), inset 0 0 0 5px var(--art-ink);
+      --art-key-radius: 0;
+      --art-main: #c8201a;
+      --art-main-edge: inset 0 0 0 2px #c8201a, inset 0 0 0 3px #fbf4e4;
+      --art-switch-radius: 0;
+      --art-switch-padding: 0.25rem;
+      --art-track: light-dark(#1c57a5, #76adf5);
+      --art-track-edge: inset 0 0 0 2px var(--art-ink);
+      --art-knob: var(--art-panel);
       --art-knob-size: 0.75rem;
       --art-knob-radius: 0;
     }

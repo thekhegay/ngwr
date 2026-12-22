@@ -235,6 +235,121 @@
   }
 }
 
+// A banner: the name, a solid bar and the note in one line over the body.
+.ngwr-theme-page--banner {
+  --ngwr-theme-best: var(--wr-color-danger);
+  --ngwr-theme-slice-1: var(--wr-color-danger);
+  --ngwr-theme-slice-2: var(--wr-color-primary);
+  --ngwr-theme-slice-3: var(--wr-color-warning);
+  --ngwr-theme-slice-4: var(--wr-color-on-surface);
+  // The charts lie on the page here, not on a card.
+  --wr-chart-separator: var(--wr-color-canvas);
+
+  // The frame of a window is drawn around its box.
+  .ngwr-theme-page__dialog .ngwr-demo-open {
+    margin: 0.625rem;
+  }
+
+  .ngwr-theme-page__sections {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4rem;
+    padding-block: 4rem;
+
+    @include bp.media-down(md) {
+      padding-block: 2.5rem;
+    }
+  }
+
+  .ngwr-theme-section {
+    &__head {
+      display: grid;
+      grid-template-columns: auto minmax(1.5rem, 1fr);
+      align-items: center;
+      gap: 0.75rem 1.125rem;
+      margin-block-end: 1.625rem;
+
+      @include bp.media-up(lg) {
+        grid-template-columns: auto minmax(2.5rem, 1fr) minmax(0, 42ch);
+      }
+
+      &::after {
+        content: '';
+        order: 1;
+        height: 2.75rem;
+        background: var(--wr-rodkovsky-red, var(--wr-color-danger));
+
+        @include bp.media-down(md) {
+          height: 2rem;
+        }
+      }
+    }
+
+    // Capitals as tall as the bar.
+    &__title {
+      font-family: var(--wr-rodkovsky-cap, var(--wr-font-family-base));
+      font-size: 3.75rem;
+      font-weight: 700;
+      line-height: 2.75rem;
+      letter-spacing: 0.02em;
+      // Capitals of DIN Condensed stand above the middle of their line.
+      translate: 0 calc(0.12em * var(--wr-rodkovsky-lift, 0));
+      text-transform: uppercase;
+
+      @include bp.media-down(md) {
+        font-size: 2.75rem;
+        line-height: 2rem;
+      }
+    }
+
+    &__note {
+      order: 2;
+      grid-column: 1 / -1;
+
+      @include bp.media-up(lg) {
+        grid-column: auto;
+      }
+    }
+
+    &__parts {
+      order: 3;
+      grid-column: 1 / -1;
+    }
+
+    &__body {
+      gap: 2.25rem 1.5rem;
+    }
+  }
+
+  .ngwr-theme-section .wr-statistic {
+    --wr-statistic-value-font-size: clamp(4.5rem, 13cqi, 9rem);
+    --wr-statistic-value-line-height: 1.1;
+  }
+
+  // Square days, so the ring around today is a circle.
+  .ngwr-theme-section .ngwr-theme-page__calendar.wr-calendar {
+    --wr-calendar-width: min(100%, 23rem);
+    --wr-calendar-cell-size: min(3.125rem, (100cqi - 1.25rem) / 7);
+
+    justify-self: end;
+  }
+
+  // Under the ring on a narrow phone, beside it everywhere else.
+  .ngwr-theme-section .wr-donut-chart {
+    flex-wrap: wrap;
+  }
+
+  // The table beside the ring ends where the grid does.
+  .ngwr-theme-section .wr-donut-chart__legend {
+    flex-grow: 1;
+  }
+
+  .ngwr-theme-page__end {
+    padding: 2.5rem 0 3rem;
+    border-block-start: 1.5rem solid var(--wr-rodkovsky-red, var(--wr-color-danger));
+  }
+}
+
 // Panels on a canvas, in the material the site gives its own cards.
 .ngwr-theme-page--panels {
   .ngwr-theme-page__sections {

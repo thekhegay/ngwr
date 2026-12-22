@@ -153,7 +153,7 @@
         showValues
         [showGrid]="false"
         [showAxis]="layout() === 'panels'"
-        [height]="layout() === 'poster' ? 260 : 200"
+        [height]="layout() === 'panels' ? 200 : 260"
         [data]="week"
       />
       <wr-line-chart
@@ -172,8 +172,8 @@
         class="ngwr-theme-page__minor"
         ariaLabel="Orders by city"
         legendPosition="end"
-        [size]="148"
-        [thickness]="layout() === 'poster' ? 40 : 28"
+        [size]="layout() === 'banner' ? 200 : 148"
+        [thickness]="layout() === 'panels' ? 28 : layout() === 'banner' ? 43 : 40"
         [segments]="cities"
         [valueFormat]="percent"
       />

@@ -1,0 +1,162 @@
+@use 'showcase/styles/mixins' as site;
+
+:host {
+  --parcel-cap: var(--wr-rodkovsky-cap, var(--wr-font-family-base));
+  --parcel-coal: #15130f;
+  --parcel-cream: #fbf4e4;
+
+  display: block;
+  container-type: inline-size;
+}
+
+.ngwr-parcel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.625rem 1.25rem;
+  padding: 1.25rem;
+  background: var(--wr-color-surface);
+  box-shadow:
+    inset 0 0 0 5px var(--wr-color-on-surface),
+    inset 0 0 0 9px var(--wr-color-surface),
+    inset 0 0 0 11px var(--wr-color-on-surface);
+
+  @container (width >= 56rem) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 1.625rem;
+  }
+
+  &__cap {
+    font-family: var(--parcel-cap);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  &__line {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  // Two plates and the arrow between them. The arrow points down on a phone.
+  &__route {
+    display: grid;
+    justify-items: center;
+    grid-template-columns: minmax(0, 1fr);
+    grid-column: 1 / -1;
+
+    @container (width >= 40rem) {
+      grid-template-columns: minmax(0, 1fr) clamp(4rem, 11cqi, 9.375rem) minmax(0, 1fr);
+      justify-items: stretch;
+    }
+  }
+
+  &__city {
+    width: 100%;
+    padding: 1.25rem 1.375rem;
+    background: var(--wr-color-on-surface);
+    color: var(--wr-color-surface);
+
+    & + & {
+      order: 2;
+      background: var(--wr-color-primary);
+      color: var(--wr-color-primary-contrast);
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+    }
+  }
+
+  &__swap {
+    order: 1;
+    position: relative;
+    width: 6.875rem;
+    height: 5.25rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: #c8201a;
+      clip-path: polygon(32% 0, 68% 0, 68% 48%, 100% 48%, 50% 100%, 0 48%, 32% 48%);
+    }
+
+    &:hover::before {
+      background: var(--wr-color-warning);
+    }
+
+    &:focus-visible {
+      z-index: 1;
+
+      @include site.focus-ring;
+    }
+
+    @container (width >= 40rem) {
+      width: auto;
+      height: auto;
+
+      &::before {
+        clip-path: polygon(0 32%, 48% 32%, 48% 0, 100% 50%, 48% 100%, 48% 68%, 0 68%);
+      }
+
+      &:dir(rtl)::before {
+        transform: scaleX(-1);
+      }
+    }
+  }
+
+  &__part {
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+  }
+
+  &__weight {
+    font-family: var(--parcel-cap);
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 0.8;
+  }
+
+  &__speeds {
+    display: grid;
+    align-content: start;
+    gap: 0;
+  }
+
+  &__speed {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 3.5rem;
+    border-block-start: 3px solid var(--wr-color-on-surface);
+  }
+
+  &__sum {
+    display: grid;
+    align-content: space-between;
+    gap: 0.875rem;
+    padding: 1.125rem;
+    background: var(--parcel-coal);
+    box-shadow:
+      inset 0 0 0 4px var(--parcel-coal),
+      inset 0 0 0 5px var(--parcel-cream);
+    color: var(--parcel-cream);
+  }
+
+  &__total {
+    display: block;
+    height: 4rem;
+    color: #e6b323;
+  }
+}

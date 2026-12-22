@@ -10,6 +10,7 @@ import { Footer } from '../_layout/footer/footer';
 
 import { BrockingerCover } from './brockinger/cover/cover';
 import { RamsiveCover } from './ramsive/cover/cover';
+import { RodkovskyCover } from './rodkovsky/cover/cover';
 import { ThemeSwitch } from './theme-switch';
 
 import { DocCodeComponent } from '#core/components';
@@ -22,7 +23,17 @@ import { ROUTES, wrPath } from '#routes';
   selector: 'ngwr-themes',
   templateUrl: './themes.html',
   styleUrl: './themes.scss',
-  imports: [RouterLink, WrButton, WrTag, WrTypography, BrockingerCover, DocCodeComponent, Footer, RamsiveCover],
+  imports: [
+    RouterLink,
+    WrButton,
+    WrTag,
+    WrTypography,
+    BrockingerCover,
+    DocCodeComponent,
+    Footer,
+    RamsiveCover,
+    RodkovskyCover,
+  ],
 })
 export default class ThemesPage {
   private readonly switch = inject(ThemeSwitch);
@@ -49,7 +60,7 @@ inject(WrTheme).setName('ramsive');`;
     meta.setCanonicalURL();
     meta.setTitle('Themes');
     meta.setDescription('Opt-in themes for ngwr. Switch the whole catalog to another look with one stylesheet.');
-    meta.setKeywords(['themes', 'ramsive', 'brockinger', 'angular theme', 'data-wr-theme', 'swiss style']);
+    meta.setKeywords(['themes', 'ramsive', 'brockinger', 'rodkovsky', 'angular theme', 'data-wr-theme', 'swiss style']);
   }
 
   protected toggle(name: WrThemeName, event: Event): void {

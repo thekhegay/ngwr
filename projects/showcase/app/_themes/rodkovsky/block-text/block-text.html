@@ -1,0 +1,5 @@
+@for (letter of letters(); track $index) {
+  <svg:svg [attr.x]="letter.x" [attr.y]="letter.y" [attr.width]="letter.width" [attr.height]="letter.height">
+    <svg:path [attr.d]="letter.path" />
+  </svg:svg>
+}
