@@ -16,7 +16,7 @@
     gap: 1.5rem;
     margin-inline: calc(-1 * var(--ngwr-home-themes-bleed));
     padding: var(--ngwr-home-themes-bleed);
-    border-radius: 2rem;
+    border-radius: var(--ngwr-stage-radius, 2rem);
     background: var(--wr-color-canvas);
 
     @include bp.media-up(xl) {
@@ -33,7 +33,7 @@
     }
   }
 
-  // Beside the radio the two cards stand one over the other.
+  // Beside the radio the cards stand one over another.
   &__picker {
     @include bp.media-up(xl) {
       --ngwr-theme-picker-columns: 1;
