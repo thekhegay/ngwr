@@ -138,6 +138,7 @@ html.cdk-global-scrollblock {
     --ngwr-card-shadow: var(--wr-ramsive-shadow-panel);
     --ngwr-tab-active: var(--wr-color-on-surface);
     --ngwr-nav-active-bg: var(--wr-color-fill-strong);
+    --ngwr-nav-active-hover-bg: color-mix(in srgb, var(--wr-color-on-surface) 8%, var(--wr-color-fill-strong));
     // Blue is for the main action, the on state and focus, never the pointer.
     --ngwr-hover-edge: var(--wr-border-strong);
     --ngwr-hover-bg: var(--wr-color-hover);
