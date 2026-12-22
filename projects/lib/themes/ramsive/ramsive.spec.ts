@@ -168,6 +168,70 @@ const HOOKS: [entry: string, block: string, hook: string, value: string, reader:
   ['checkbox', '.wr-checkbox', '--wr-checkbox-shadow', 'none', '.wr-checkbox__box', 'box-shadow'],
   ['radio', '.wr-radio', '--wr-radio-shadow', 'none', '.wr-radio__dot', 'box-shadow'],
   ['segmented', '.wr-segmented', '--wr-segmented-shadow', 'none', '.wr-segmented', 'box-shadow'],
+  [
+    'date-picker',
+    '.wr-time-picker',
+    '--wr-time-picker-cell-bg',
+    'var(--wr-time-picker-bg)',
+    '.wr-time-picker__input',
+    'background',
+  ],
+  ['date-picker', '.wr-time-picker', '--wr-time-picker-cell-shadow', 'none', '.wr-time-picker__input', 'box-shadow'],
+  [
+    'table',
+    '.wr-table-filter__panel',
+    '--wr-table-filter-search-bg',
+    'transparent',
+    '.wr-table-filter__search',
+    'background',
+  ],
+  [
+    'table',
+    '.wr-table-filter__panel',
+    '--wr-table-filter-search-shadow',
+    'none',
+    '.wr-table-filter__search',
+    'box-shadow',
+  ],
+  [
+    'table',
+    '.wr-table-filter__panel',
+    '--wr-table-filter-check-bg',
+    'transparent',
+    '.wr-table-filter__check',
+    'background',
+  ],
+  [
+    'command-palette',
+    '.wr-command-palette__hint',
+    '--wr-command-palette-hint-bg',
+    'transparent',
+    '.wr-command-palette__hint',
+    'background',
+  ],
+  [
+    'command-palette',
+    '.wr-command-palette__hint',
+    '--wr-command-palette-hint-shadow',
+    'none',
+    '.wr-command-palette__hint',
+    'box-shadow',
+  ],
+  [
+    'command-palette',
+    '.wr-command-palette__option-shortcut',
+    '--wr-command-palette-option-shortcut-shadow',
+    'none',
+    '.wr-command-palette__option-shortcut',
+    'box-shadow',
+  ],
+];
+
+/** entry, the block that declares the hook, the hook, the row whose bar reads it. */
+const CURSORS: [entry: string, block: string, hook: string, row: string][] = [
+  ['tree', '.wr-tree, .wr-tree-panel', '--wr-tree-row-cursor', '.wr-tree__row--active'],
+  ['select', '.wr-select-panel', '--wr-option-cursor', '.wr-option--active'],
+  ['mention', '.wr-mention-panel', '--wr-mention-panel-option-cursor', '.wr-mention-panel__option--active'],
 ];
 
 describe('theme hooks', { timeout: COMPILE_TIMEOUT }, () => {
@@ -177,6 +241,11 @@ describe('theme hooks', { timeout: COMPILE_TIMEOUT }, () => {
 
   it.each(HOOKS)('%s: %s %s is read by %s', (entry, _block, hook, _value, reader, property) => {
     expect(declared(entry, reader).get(property)).toBe(`var(${hook})`);
+  });
+
+  it.each(CURSORS)('%s: the keyboard bar reads %s %s, the primary by default', (entry, block, hook, row) => {
+    expect(declared(entry, block).get(hook)).toBe('var(--wr-color-primary)');
+    expect(declared(entry, `${row}::before`).get('border-inline-start')).toBe(`2px solid var(${hook})`);
   });
 
   it('keeps the squircle a button draws where the browser has one', () => {
@@ -225,6 +294,16 @@ describe('ramsive theme', { timeout: COMPILE_TIMEOUT }, () => {
       ':focus-within',
     ],
   ];
+
+  /** What marks each of them disabled alone. */
+  const DISABLED: Record<string, string> = {
+    input: ':disabled',
+    'input-group': ':has(> .wr-input:disabled)',
+    textarea: '.wr-textarea--disabled',
+    select: '.wr-select--disabled',
+    cascader: '.wr-cascader--disabled',
+    'comment-composer': '.wr-comment-composer--disabled',
+  };
 
   /** What the theme sets on `selector`, written without the scope, outside any at-rule. */
   const themeOf = (selector: string): Map<string, string> => {
@@ -392,10 +471,44 @@ describe('ramsive theme', { timeout: COMPILE_TIMEOUT }, () => {
     }
   });
 
+  it('keeps a selected row through hover, and marks the keyboard cursor in the text colour', () => {
+    expect(
+      themeOf(':is(.wr-tree__row--selected:not([aria-checked]), .wr-tree__sticky-row--selected)').get(
+        '--wr-tree-row-hover-bg'
+      )
+    ).toBe('var(--wr-color-fill-strong)');
+    expect(themeOf('.wr-table').get('--wr-table-row-selected')).toBe('var(--wr-color-fill-strong)');
+    const text = 'var(--wr-color-on-surface)';
+    expect(themeOf(':is(.wr-tree, .wr-tree-panel)').get('--wr-tree-row-cursor')).toBe(text);
+    expect(themeOf('.wr-select-panel').get('--wr-option-cursor')).toBe(text);
+    expect(themeOf('.wr-mention-panel').get('--wr-mention-panel-option-cursor')).toBe(text);
+  });
+
+  it('presses the current view of an event calendar in, in the text colour', () => {
+    const view = themed.find(rule => rule.selector.includes('.wr-event-calendar__view.wr-btn[aria-pressed=true]'));
+    const hooks = declarations(view?.body ?? '');
+    expect(hooks.get('--wr-btn-color')).toBe('var(--wr-color-on-surface)');
+    expect(hooks.get('--wr-btn-bg')).toBe('var(--wr-ramsive-key-pressed)');
+    expect(hooks.get('--wr-btn-shadow')).toBe('var(--wr-ramsive-pressed)');
+  });
+
+  it('keeps the danger edge of a focused invalid textarea', () => {
+    const field = '.wr-textarea:not(.wr-comment-composer__field)';
+    const invalid = themed.find(rule => rule.selector === `${SCOPE} .wr-form-item--error ${field}`);
+    const focus = themed.find(rule => rule.selector === `${SCOPE} ${field}.wr-textarea--focused`);
+    expect(declarations(invalid?.body ?? '').get('--wr-textarea-border')).toBe('var(--wr-color-danger)');
+    // The two weigh the same, so the later one wins.
+    expect(themed.indexOf(invalid!)).toBeGreaterThan(themed.indexOf(focus!));
+  });
+
   it('leaves a loaded avatar with no ring', () => {
     const avatars = themed.filter(rule => rule.selector.includes('.wr-avatar'));
     expect(avatars.length).toBeGreaterThan(0);
-    for (const rule of avatars) expect(rule.selector).toContain(':not(.wr-avatar--loaded');
+    for (const rule of avatars) {
+      if (rule.selector === `${SCOPE} .wr-avatar-group`) continue;
+      expect(rule.selector).toContain(':not(.wr-avatar--loaded');
+    }
+    expect(themeOf('.wr-avatar-group').get('--wr-avatar-group-more-bg')).toBe('var(--wr-color-fill-strong)');
   });
 
   it('rounds an icon-only button', () => {
@@ -422,10 +535,12 @@ describe('ramsive theme', { timeout: COMPILE_TIMEOUT }, () => {
     expect(themeOf('.wr-input-otp').get('--wr-input-otp-shadow')).toBe('var(--wr-ramsive-shadow-inset)');
   });
 
-  it('fills only an editable field, so a disabled or read-only one keeps its own fill', () => {
+  it('fills only an editable field, so a read-only one keeps its own fill', () => {
     for (const [selector, block, locked, focus] of FIELDS) {
       const hook = `--wr-${block}-bg`;
-      const setters = themed.filter(rule => declarations(rule.body).has(hook));
+      const setters = themed.filter(
+        rule => declarations(rule.body).has(hook) && rule.selector !== `${SCOPE} ${selector}${DISABLED[block]}`
+      );
       expect(setters.length, hook).toBeGreaterThan(0);
       for (const rule of setters) {
         expect(rule.selector.startsWith(`${SCOPE} ${selector}:not(${locked})`), rule.selector).toBe(true);
@@ -435,6 +550,16 @@ describe('ramsive theme', { timeout: COMPILE_TIMEOUT }, () => {
         expect(themeOf(`${selector}:not(${locked})${focus}`).get(hook), selector).toBe('var(--wr-color-surface)');
       }
     }
+  });
+
+  it('draws a disabled field as a flat plate, never the fill of the well', () => {
+    for (const [selector, block] of FIELDS) {
+      const disabled = themeOf(`${selector}${DISABLED[block]}`);
+      expect(disabled.get(`--wr-${block}-bg`), block).toBe('var(--wr-ramsive-disabled)');
+      expect(disabled.get(`--wr-${block}-shadow`), block).toBe('none');
+    }
+    expect(root.get('--wr-ramsive-disabled')).toBe('var(--wr-color-fill-strong)');
+    expect(root.get('--wr-color-fill-strong')).not.toBe(root.get('--wr-ramsive-inset'));
   });
 
   it('leaves the field of a comment composer bare, since its frame is the well', () => {
@@ -475,11 +600,15 @@ describe('ramsive theme', { timeout: COMPILE_TIMEOUT }, () => {
       '--wr-tree-trigger-border',
       '--wr-color-picker-field-border',
       '--wr-comment-composer-border',
+      '--wr-time-picker-cell-border',
+      '--wr-table-filter-search-border',
       '--wr-checkbox-border',
       '--wr-radio-border',
     ];
     for (const hook of hooks) {
-      const erased = rest.filter(rule => declarations(rule.body).get(hook) === 'transparent');
+      const erased = rest.filter(rule =>
+        ['transparent', 'var(--wr-border-strong)'].includes(declarations(rule.body).get(hook) ?? '')
+      );
       expect(erased.length, hook).toBeGreaterThan(0);
       for (const rule of erased) {
         // The same selector, so the same weight: later in the sheet it wins the
@@ -503,7 +632,8 @@ describe('ramsive theme', { timeout: COMPILE_TIMEOUT }, () => {
   });
 
   it('insets tracks and unchecked boxes, and raises knobs and the selected segment', () => {
-    expect(themeOf('.wr-switch').get('--wr-switch-track-shadow')).toBe('var(--wr-ramsive-shadow-inset)');
+    expect(themeOf('.wr-switch').get('--wr-switch-track-shadow')).toBe('var(--wr-ramsive-shadow-track)');
+    expect(root.get('--wr-ramsive-shadow-track')).toMatch(/inset 0 0 0 1px var\(--wr-border-strong\)$/);
     expect(themeOf('.wr-switch').get('--wr-switch-thumb')).toBe('var(--wr-ramsive-knob)');
     expect(themeOf('.wr-slider').get('--wr-slider-track-shadow')).toBe('var(--wr-ramsive-shadow-inset)');
     expect(themeOf('.wr-slider').get('--wr-slider-thumb-shadow')).toBe('var(--wr-ramsive-shadow-knob)');
@@ -514,6 +644,13 @@ describe('ramsive theme', { timeout: COMPILE_TIMEOUT }, () => {
     expect(themeOf('.wr-radio:not(.wr-radio--checked)').get('--wr-radio-shadow')).toBe(
       'var(--wr-ramsive-shadow-inset)'
     );
+    // A small box keeps an edge, or it is lost on a tinted row.
+    expect(
+      themeOf('.wr-checkbox:not(.wr-checkbox--checked, .wr-checkbox--indeterminate)').get('--wr-checkbox-border')
+    ).toBe('var(--wr-border-strong)');
+    expect(themeOf('.wr-radio:not(.wr-radio--checked)').get('--wr-radio-border')).toBe('var(--wr-border-strong)');
+    expect(themeOf('.wr-table-filter__panel').get('--wr-table-filter-check-border')).toBe('var(--wr-border-strong)');
+    expect(themeOf('.wr-select-panel').get('--wr-select-panel-select-all-box-border')).toBe('var(--wr-border-strong)');
     expect(themeOf('.wr-segmented').get('--wr-segmented-shadow')).toBe('var(--wr-ramsive-shadow-inset)');
     expect(themeOf('.wr-segmented').get('--wr-segmented-selected-bg')).toBe('var(--wr-ramsive-key)');
   });
@@ -548,7 +685,8 @@ describe('ramsive theme', { timeout: COMPILE_TIMEOUT }, () => {
     const px = (value: string | undefined): number => Number(/^(\d+)px$/.exec(value ?? '')?.[1]);
     expect(px(themeOf('.wr-card').get('--wr-card-radius'))).toBe(24);
     expect(px(themeOf('.wr-dialog-panel').get('--wr-dialog-radius'))).toBe(22);
-    expect(px(themeOf('.wr-dialog-panel .wr-dialog__footer .wr-btn').get('--wr-btn-radius'))).toBe(22 - 12);
+    const footer = '.wr-dialog-panel .wr-dialog__footer .wr-btn:not(.wr-btn--pill, .wr-btn--squircle)';
+    expect(px(themeOf(footer).get('--wr-btn-radius'))).toBe(22 - 12);
 
     const menu = themeOf('.wr-dropdown-menu');
     expect(px(themeOf('.wr-dropdown-item').get('--wr-dropdown-item-radius'))).toBe(
@@ -561,6 +699,12 @@ describe('ramsive theme', { timeout: COMPILE_TIMEOUT }, () => {
 
     const calendar = themeOf('.wr-calendar');
     expect(px(themeOf('.wr-date-picker-overlay').get('--wr-date-picker-panel-radius'))).toBe(20);
+    expect(px(themeOf('.wr-date-range-panel').get('--wr-date-range-panel-radius'))).toBe(20);
+    expect(px(themeOf('.wr-date-time-panel__time').get('--wr-date-time-panel-time-radius'))).toBe(20);
+    expect(px(themeOf('.wr-command-palette__option').get('--wr-command-palette-option-radius'))).toBe(
+      px(themeOf('.wr-command-palette__panel').get('--wr-command-palette-panel-radius')) - 8
+    );
+    expect(themeOf('.wr-context-menu').get('--wr-context-menu-radius')).toBe(menu.get('--wr-dropdown-radius'));
     expect(px(calendar.get('--wr-calendar-day-radius'))).toBe(
       px(calendar.get('--wr-calendar-radius')) - px(calendar.get('--wr-calendar-padding'))
     );
@@ -574,6 +718,10 @@ describe('ramsive theme', { timeout: COMPILE_TIMEOUT }, () => {
       'linear-gradient(var(--wr-color-primary), var(--wr-color-primary-dark))'
     );
     expect(hooks.get('--wr-focus-ring-color')).toBe('var(--wr-color-primary-contrast)');
+
+    const row = themeOf('.wr-context-menu-item');
+    expect(row.get('--wr-context-menu-item-hover-bg')).toBe(hooks.get('--wr-dropdown-item-bg-hover'));
+    expect(row.get('--wr-context-menu-item-hover-color')).toBe('var(--wr-color-primary-contrast)');
   });
 
   it('softens every overlay through the shadow tokens', () => {
@@ -622,6 +770,11 @@ describe('ramsive theme', { timeout: COMPILE_TIMEOUT }, () => {
       'sidebar',
       'bottom-nav',
       'anchor',
+      'context-menu',
+      'mention',
+      'statistic',
+      'table',
+      'toast',
     ];
     for (const entry of entries) {
       for (const rule of sheet(entry)) for (const property of declarations(rule.body).keys()) known.add(property);

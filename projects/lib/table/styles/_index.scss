@@ -1623,13 +1623,16 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     --wr-table-filter-panel-gap: var(--wr-space-sm);
     --wr-table-filter-search-padding: var(--wr-space-sm);
     --wr-table-filter-search-radius: var(--wr-border-radius-sm);
+    --wr-table-filter-search-bg: transparent;
     --wr-table-filter-search-border: var(--wr-border-base);
+    --wr-table-filter-search-shadow: none;
     --wr-table-filter-search-font-size: var(--wr-text-sm);
     --wr-table-filter-item-gap: var(--wr-space-sm);
     --wr-table-filter-item-padding: var(--wr-space-sm);
     --wr-table-filter-item-radius: var(--wr-border-radius-sm);
     --wr-table-filter-item-font-size: var(--wr-text-sm);
     --wr-table-filter-check-radius: var(--wr-border-radius-sm);
+    --wr-table-filter-check-bg: transparent;
     --wr-table-filter-check-border: var(--wr-border-base);
     --wr-table-filter-empty-padding-y: var(--wr-space-md);
     --wr-table-filter-empty-padding-x: var(--wr-space-sm);
@@ -1663,7 +1666,8 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     padding: var(--wr-table-filter-search-padding);
     border: 1px solid var(--wr-table-filter-search-border);
     border-radius: var(--wr-table-filter-search-radius);
-    background: transparent;
+    background: var(--wr-table-filter-search-bg);
+    box-shadow: var(--wr-table-filter-search-shadow);
     color: var(--wr-table-filter-search-color);
     font: inherit;
     font-size: max(var(--wr-table-filter-search-font-size), var(--wr-density-field-font-min, 0px));
@@ -1711,6 +1715,7 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     height: 1rem;
     border-radius: var(--wr-table-filter-check-radius);
     border: 1px solid var(--wr-table-filter-check-border);
+    background: var(--wr-table-filter-check-bg);
     color: transparent;
     transition:
       background-color var(--wr-transition-base),

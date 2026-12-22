@@ -117,12 +117,16 @@
     --wr-command-palette-hint-font-size: var(--wr-text-xs);
     --wr-command-palette-hint-font-weight: var(--wr-font-weight-medium);
     --wr-command-palette-hint-letter-spacing: var(--wr-tracking-wide);
+    --wr-command-palette-hint-bg: transparent;
     --wr-command-palette-hint-border: var(--wr-border-base);
+    --wr-command-palette-hint-shadow: none;
     --wr-command-palette-hint-color: var(--wr-color-on-surface-muted);
 
     padding: var(--wr-command-palette-hint-padding-y) var(--wr-command-palette-hint-padding-x);
+    background: var(--wr-command-palette-hint-bg);
     border: 1px solid var(--wr-command-palette-hint-border);
     border-radius: var(--wr-command-palette-hint-radius);
+    box-shadow: var(--wr-command-palette-hint-shadow);
     color: var(--wr-command-palette-hint-color);
     font-family: inherit;
     font-size: var(--wr-command-palette-hint-font-size);
@@ -295,6 +299,7 @@
     --wr-command-palette-option-shortcut-font-weight: var(--wr-font-weight-medium);
     --wr-command-palette-option-shortcut-active-bg: var(--wr-color-surface);
     --wr-command-palette-option-shortcut-border: var(--wr-border-base);
+    --wr-command-palette-option-shortcut-shadow: none;
     --wr-command-palette-option-shortcut-bg: var(--wr-color-hover);
     --wr-command-palette-option-shortcut-color: var(--wr-color-on-surface-muted);
 
@@ -302,6 +307,7 @@
     padding: var(--wr-command-palette-option-shortcut-padding-y) var(--wr-command-palette-option-shortcut-padding-x);
     border: 1px solid var(--wr-command-palette-option-shortcut-border);
     border-radius: var(--wr-command-palette-option-shortcut-radius);
+    box-shadow: var(--wr-command-palette-option-shortcut-shadow);
     background: var(--wr-command-palette-option-shortcut-bg);
     color: var(--wr-command-palette-option-shortcut-color);
     font-family: inherit;

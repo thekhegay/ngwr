@@ -53,6 +53,13 @@ $scope: ":root[data-wr-theme='ramsive']";
   --wr-ramsive-shadow-inset:
     inset 0 1px 2px light-dark(rgb(0 0 0 / 7%), rgb(0 0 0 / 45%)),
     inset 0 0 0 0.5px light-dark(rgb(0 0 0 / 9%), rgb(255 255 255 / 22%));
+  // A small well keeps an edge: at this size, and on a tinted row, the fill
+  // alone is lost.
+  --wr-ramsive-shadow-track:
+    inset 0 1px 2px light-dark(rgb(0 0 0 / 7%), rgb(0 0 0 / 45%)), inset 0 0 0 1px var(--wr-border-strong);
+  // A disabled field is a flat plate: the well already wears the fill that says
+  // disabled in the default look.
+  --wr-ramsive-disabled: var(--wr-color-fill-strong);
   // A knob stays light in both schemes.
   --wr-ramsive-knob: linear-gradient(#fff, #ecebe7) border-box;
   --wr-ramsive-shadow-knob: 0 0 0 0.5px rgb(0 0 0 / 18%), 0 1px 3px rgb(0 0 0 / 22%), inset 0 1px 0 #fff;
@@ -184,8 +191,15 @@ $move: '.wr-transfer__move';
   }
 }
 
-// An icon-only button is a circle, unless it is a segment of a group.
-#{$scope} .wr-btn:has(> .wr-btn__label:empty):not(.wr-btn--block, [block]:not([block='false']), .wr-btn-group > *) {
+// An icon-only button is a circle, unless it asks for a shape or is a segment
+// of a group.
+#{$scope}
+  .wr-btn:has(> .wr-btn__label:empty):not(
+    .wr-btn--squircle,
+    .wr-btn--block,
+    [block]:not([block='false']),
+    .wr-btn-group > *
+  ) {
   --wr-btn-radius: var(--wr-border-radius-pill);
   --wr-btn-corner-shape: round;
 }
@@ -200,6 +214,23 @@ $move: '.wr-transfer__move';
     --wr-btn-bg: var(--wr-ramsive-key-pressed);
     --wr-btn-border: transparent;
     --wr-btn-shadow: var(--wr-ramsive-shadow-pressed);
+    --wr-btn-active-translate: none;
+  }
+}
+
+// So is the current view of an event calendar, a segment of its group. The
+// intent filter is repeated for the same reason.
+#{$scope}
+  .wr-event-calendar
+  .wr-btn-group
+  > .wr-event-calendar__view.wr-btn[aria-pressed='true']:not(#{$ghost}, #{$outlined}) {
+  &,
+  &:hover,
+  &:active {
+    --wr-btn-color: var(--wr-color-on-surface);
+    --wr-btn-bg: var(--wr-ramsive-key-pressed);
+    --wr-btn-border: var(--wr-ramsive-edge);
+    --wr-btn-shadow: var(--wr-ramsive-pressed);
     --wr-btn-active-translate: none;
   }
 }
@@ -237,6 +268,11 @@ $move: '.wr-transfer__move';
   }
 }
 
+#{$scope} .wr-input:disabled {
+  --wr-input-bg: var(--wr-ramsive-disabled);
+  --wr-input-shadow: none;
+}
+
 #{$scope} .wr-input-group {
   --wr-input-group-border: transparent;
   --wr-input-group-border-hover: transparent;
@@ -254,6 +290,11 @@ $move: '.wr-transfer__move';
   &:focus-within {
     --wr-input-group-bg: var(--wr-color-surface);
   }
+}
+
+#{$scope} .wr-input-group:has(> .wr-input:disabled) {
+  --wr-input-group-bg: var(--wr-ramsive-disabled);
+  --wr-input-group-shadow: none;
 }
 
 // The field of a comment composer draws no chrome: its frame does.
@@ -278,6 +319,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   }
 }
 
+#{$scope} #{$textarea}.wr-textarea--disabled {
+  --wr-textarea-bg: var(--wr-ramsive-disabled);
+  --wr-textarea-shadow: none;
+}
+
 #{$scope} .wr-select {
   --wr-select-border: transparent;
   --wr-select-border-hover: transparent;
@@ -289,9 +335,15 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
   &.wr-select--open,
   &:has(.wr-select__trigger:focus-visible),
-  &:has(.wr-select__trigger--search:focus-within) {
+  &:has(.wr-select__trigger--search:focus-within),
+  &:has(.wr-select__trigger--tag:focus-within) {
     --wr-select-bg: var(--wr-color-surface);
   }
+}
+
+#{$scope} .wr-select.wr-select--disabled {
+  --wr-select-bg: var(--wr-ramsive-disabled);
+  --wr-select-shadow: none;
 }
 
 #{$scope} .wr-input-otp {
@@ -301,6 +353,10 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
   .wr-input-otp__cell:focus {
     --wr-input-otp-bg: var(--wr-color-surface);
+  }
+
+  .wr-input-otp__cell:disabled {
+    --wr-input-otp-shadow: none;
   }
 }
 
@@ -319,6 +375,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   }
 }
 
+#{$scope} .wr-cascader.wr-cascader--disabled {
+  --wr-cascader-bg: var(--wr-ramsive-disabled);
+  --wr-cascader-shadow: none;
+}
+
 #{$scope} .wr-tree--combobox {
   --wr-tree-trigger-border: transparent;
   --wr-tree-trigger-shadow: var(--wr-ramsive-shadow-inset);
@@ -331,6 +392,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   &:has(.wr-tree__trigger:focus-visible) {
     --wr-tree-trigger-bg: var(--wr-color-surface);
   }
+}
+
+#{$scope} .wr-tree--combobox.wr-tree--disabled {
+  --wr-tree-trigger-bg: var(--wr-ramsive-disabled);
+  --wr-tree-trigger-shadow: none;
 }
 
 #{$scope} .wr-color-picker__field {
@@ -361,6 +427,47 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   }
 }
 
+#{$scope} .wr-comment-composer.wr-comment-composer--disabled {
+  --wr-comment-composer-bg: var(--wr-ramsive-disabled);
+  --wr-comment-composer-shadow: none;
+}
+
+// The cells of a time picker, AM/PM included.
+#{$scope} .wr-time-picker {
+  --wr-time-picker-cell-bg: var(--wr-ramsive-inset);
+  --wr-time-picker-cell-border: transparent;
+  --wr-time-picker-cell-shadow: var(--wr-ramsive-shadow-inset);
+
+  .wr-time-picker__input {
+    --wr-time-picker-input-disabled-bg: var(--wr-ramsive-disabled);
+
+    &:focus {
+      --wr-time-picker-cell-bg: var(--wr-color-surface);
+    }
+
+    &:disabled {
+      --wr-time-picker-cell-shadow: none;
+    }
+  }
+}
+
+// The filter panel of a table draws its own field and its own boxes.
+#{$scope} .wr-table-filter__panel {
+  --wr-table-filter-search-bg: var(--wr-ramsive-inset);
+  --wr-table-filter-search-border: transparent;
+  --wr-table-filter-search-shadow: var(--wr-ramsive-shadow-inset);
+  --wr-table-filter-search-radius: 8px;
+  --wr-table-filter-item-radius: 8px;
+  --wr-table-filter-reset-radius: 8px;
+  --wr-table-filter-check-bg: var(--wr-ramsive-inset);
+  --wr-table-filter-check-border: var(--wr-border-strong);
+  --wr-table-filter-check-radius: 5px;
+
+  .wr-table-filter__search:focus {
+    --wr-table-filter-search-bg: var(--wr-color-surface);
+  }
+}
+
 // A drop zone keeps its dashes: they say files can land there.
 #{$scope} .wr-file-upload__zone {
   --wr-file-upload-zone-bg: var(--wr-ramsive-inset);
@@ -373,7 +480,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-input-border: var(--wr-color-danger);
 }
 
-#{$scope} .wr-form-item--error #{$textarea}:not(.wr-textarea--focused) {
+#{$scope} .wr-form-item--error #{$textarea} {
   --wr-textarea-border: var(--wr-color-danger);
 }
 
@@ -388,8 +495,8 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-input-group-border: var(--wr-color-danger);
 }
 
-// Choices. Unchecked is an inset well; checked is the primary fill with a lit
-// top edge.
+// Choices. Unchecked is an inset well with an edge of its own; checked is the
+// primary fill with a lit top edge.
 // The wider control radius would turn the small box into a circle, a radio.
 #{$scope} .wr-checkbox {
   --wr-checkbox-radius: 5px;
@@ -397,7 +504,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
 #{$scope} .wr-checkbox:not(.wr-checkbox--checked, .wr-checkbox--indeterminate) {
   --wr-checkbox-bg: var(--wr-ramsive-inset);
-  --wr-checkbox-border: transparent;
+  --wr-checkbox-border: var(--wr-border-strong);
   --wr-checkbox-shadow: var(--wr-ramsive-shadow-inset);
 }
 
@@ -409,7 +516,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
 #{$scope} .wr-radio:not(.wr-radio--checked) {
   --wr-radio-bg: var(--wr-ramsive-inset);
-  --wr-radio-border: transparent;
+  --wr-radio-border: var(--wr-border-strong);
   --wr-radio-shadow: var(--wr-ramsive-shadow-inset);
 }
 
@@ -419,8 +526,12 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-avatar-ring: light-dark(rgb(0 0 0 / 8%), rgb(255 255 255 / 12%));
 }
 
-#{$scope} .wr-avatar:not(.wr-avatar--loaded, [class*='wr-avatar--tint-']) {
+#{$scope} .wr-avatar:not(.wr-avatar--loaded, [class*='wr-avatar--tint-'], .wr-avatar-group__more) {
   --wr-avatar-bg: var(--wr-color-fill-strong);
+}
+
+#{$scope} .wr-avatar-group {
+  --wr-avatar-group-more-bg: var(--wr-color-fill-strong);
 }
 
 // `prefers-contrast: more` strengthens the hairline so a control boundary
@@ -459,6 +570,14 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     --wr-comment-composer-border: var(--wr-border-base);
   }
 
+  #{$scope} .wr-time-picker {
+    --wr-time-picker-cell-border: var(--wr-border-base);
+  }
+
+  #{$scope} .wr-table-filter__panel {
+    --wr-table-filter-search-border: var(--wr-border-base);
+  }
+
   #{$scope} .wr-avatar:not(.wr-avatar--loaded) {
     --wr-avatar-ring: var(--wr-border-strong);
   }
@@ -482,7 +601,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
 #{$scope} .wr-switch {
   --wr-switch-bg: var(--wr-ramsive-inset);
-  --wr-switch-track-shadow: var(--wr-ramsive-shadow-inset);
+  --wr-switch-track-shadow: var(--wr-ramsive-shadow-track);
   --wr-switch-thumb: var(--wr-ramsive-knob);
   --wr-switch-thumb-shadow: var(--wr-ramsive-shadow-knob);
 
@@ -514,6 +633,27 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 #{$scope} :is(.wr-tree, .wr-tree-panel) {
   --wr-tree-row-selected-bg: var(--wr-color-fill-strong);
   --wr-tree-row-selected-color: var(--wr-color-on-surface);
+  --wr-tree-row-cursor: var(--wr-color-on-surface);
+}
+
+// The selected fill is a step over the hover one, and hover would paint over it.
+#{$scope} :is(.wr-tree__row--selected:not([aria-checked]), .wr-tree__sticky-row--selected) {
+  --wr-tree-row-hover-bg: var(--wr-color-fill-strong);
+}
+
+#{$scope} .wr-table {
+  --wr-table-row-selected: var(--wr-color-fill-strong);
+}
+
+// The option the arrows have reached, in a list that opens from a field.
+#{$scope} .wr-mention-panel {
+  --wr-mention-panel-option-hover-bg: var(--wr-color-hover);
+  --wr-mention-panel-option-active-bg: var(--wr-color-fill-strong);
+  --wr-mention-panel-option-cursor: var(--wr-color-on-surface);
+}
+
+#{$scope} .wr-statistic {
+  --wr-statistic-pressed-border: var(--wr-border-strong);
 }
 
 #{$scope} .wr-list {
@@ -580,6 +720,17 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-graph-control-hover-background: var(--wr-ramsive-key-hover);
 }
 
+#{$scope} .wr-toast-host__close-all {
+  --wr-toast-host-close-all-bg: var(--wr-ramsive-key);
+  --wr-toast-host-close-all-border: transparent;
+  --wr-toast-host-close-all-hover-border: transparent;
+  --wr-toast-host-close-all-shadow: var(--wr-ramsive-highlight), var(--wr-ramsive-shadow-key);
+
+  &:hover {
+    --wr-toast-host-close-all-bg: linear-gradient(var(--wr-ramsive-key-top), var(--wr-ramsive-key-hover)) border-box;
+  }
+}
+
 #{$scope} .wr-back-top {
   --wr-back-top-bg: linear-gradient(var(--wr-color-primary), var(--wr-color-primary-dark));
   --wr-back-top-hover-bg: linear-gradient(var(--wr-color-primary-dark), var(--wr-color-primary-darker));
@@ -628,7 +779,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 #{$scope} .wr-dialog-panel {
   --wr-dialog-radius: 22px;
 
-  .wr-dialog__footer .wr-btn {
+  .wr-dialog__footer .wr-btn:not(.wr-btn--pill, .wr-btn--squircle) {
     --wr-btn-radius: 10px;
   }
 }
@@ -651,6 +802,44 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   }
 }
 
+#{$scope} .wr-context-menu {
+  --wr-context-menu-radius: 14px;
+}
+
+#{$scope} .wr-context-menu-item {
+  --wr-context-menu-item-radius: 9px;
+  --wr-context-menu-item-hover-bg: linear-gradient(var(--wr-color-primary), var(--wr-color-primary-dark));
+  --wr-context-menu-item-hover-color: var(--wr-color-primary-contrast);
+  --wr-context-menu-item-chevron-hover-color: color-mix(in srgb, var(--wr-color-primary-contrast) 82%, transparent);
+
+  &:focus-visible {
+    --wr-focus-ring-color: var(--wr-color-primary-contrast);
+  }
+}
+
+// An option sits in the panel behind 8px of padding. Its shortcut and the hint
+// of the search row are keycaps.
+#{$scope} .wr-command-palette__panel {
+  --wr-command-palette-panel-radius: 20px;
+}
+
+#{$scope} .wr-command-palette__option {
+  --wr-command-palette-option-radius: 12px;
+}
+
+#{$scope} .wr-command-palette__hint {
+  --wr-command-palette-hint-bg: var(--wr-ramsive-key);
+  --wr-command-palette-hint-border: transparent;
+  --wr-command-palette-hint-shadow: var(--wr-ramsive-highlight), var(--wr-ramsive-shadow-key);
+}
+
+#{$scope} .wr-command-palette__option-shortcut {
+  --wr-command-palette-option-shortcut-bg: var(--wr-ramsive-key);
+  --wr-command-palette-option-shortcut-active-bg: var(--wr-ramsive-key);
+  --wr-command-palette-option-shortcut-border: transparent;
+  --wr-command-palette-option-shortcut-shadow: var(--wr-ramsive-highlight), var(--wr-ramsive-shadow-key);
+}
+
 // The row the arrows have reached, painted as the active menu item is.
 #{$scope} .wr-command-palette__option--active {
   --wr-command-palette-option-active-bg: linear-gradient(var(--wr-color-primary), var(--wr-color-primary-dark));
@@ -667,6 +856,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-option-radius: 10px;
   --wr-option-selected-bg: var(--wr-color-fill-strong);
   --wr-option-selected-color: var(--wr-color-on-surface);
+  --wr-option-cursor: var(--wr-color-on-surface);
+  --wr-select-panel-select-all-cursor: var(--wr-color-on-surface);
+  --wr-select-panel-select-all-box-bg: var(--wr-ramsive-inset);
+  --wr-select-panel-select-all-box-border: var(--wr-border-strong);
+  --wr-select-panel-select-all-box-radius: 5px;
 }
 
 #{$scope} .wr-cascader-panel {
@@ -677,6 +871,15 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
 #{$scope} .wr-date-picker-overlay {
   --wr-date-picker-panel-radius: 20px;
+}
+
+// The panel around a calendar with times or presets, and the time row under one.
+#{$scope} .wr-date-range-panel {
+  --wr-date-range-panel-radius: 20px;
+}
+
+#{$scope} .wr-date-time-panel__time {
+  --wr-date-time-panel-time-radius: 20px;
 }
 
 #{$scope} .wr-calendar {
