@@ -23,8 +23,8 @@ import { DEFAULT_WR_THEME_CONFIG, WR_THEME_CONFIG, type WrThemeConfig } from './
  * route follows the OS until that route loads. The initializer creates it at
  * boot instead — the same thing `withDensity()` does for `WrDensity`.
  *
- * `defaultName` picks a named theme on top of the scheme. Three ship, `ramsive`,
- * `brockinger` and `rodkovsky`, and the app loads the stylesheet of the one it names:
+ * `defaultName` picks a named theme on top of the scheme. Four ship, `ramsive`,
+ * `brockinger`, `rodkovsky` and `danneburn`, and the app loads the stylesheet of the one it names:
  * `@use 'ngwr/themes/ramsive'`. The
  * service writes the name to `data-wr-theme` on `<html>` and `setName()`
  * switches it at runtime.
