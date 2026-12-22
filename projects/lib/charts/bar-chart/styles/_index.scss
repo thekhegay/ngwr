@@ -105,6 +105,8 @@ $fill-down: '(var(--wr-bar-chart-zero, 0) - var(--wr-bar-chart-start, 0)) / max(
   --wr-bar-chart-axis-gap: var(--wr-space-sm);
   // How long a bar takes to reach a new value. 0s under reduced motion, with the token.
   --wr-bar-chart-duration: var(--wr-chart-duration);
+  // How a category's name and a bar's value stand over their slot, with the bars upright.
+  --wr-bar-chart-text-align: center;
 
   display: block;
   // The containing block of the out-of-flow `dataTable` copy, as on the line chart: a
@@ -165,6 +167,7 @@ $fill-down: '(var(--wr-bar-chart-zero, 0) - var(--wr-bar-chart-start, 0)) / max(
     bottom: calc(var(--wr-bar-chart-at, 0) * 100%);
     transform: translateY(50%);
     font-size: var(--wr-bar-chart-tick-font-size);
+    font-weight: var(--wr-chart-label-weight);
     line-height: 1;
     color: var(--wr-bar-chart-tick-color);
     font-variant-numeric: tabular-nums;
@@ -209,6 +212,7 @@ $fill-down: '(var(--wr-bar-chart-zero, 0) - var(--wr-bar-chart-start, 0)) / max(
     text-overflow: ellipsis;
     white-space: nowrap;
     font-size: var(--wr-bar-chart-value-font-size);
+    font-weight: var(--wr-chart-label-weight);
     color: var(--wr-bar-chart-value-color);
     font-variant-numeric: tabular-nums;
     line-height: var(--wr-bar-chart-value-line-height);
@@ -247,6 +251,7 @@ $fill-down: '(var(--wr-bar-chart-zero, 0) - var(--wr-bar-chart-start, 0)) / max(
     --wr-bar-chart-label-color: var(--wr-chart-label);
 
     font-size: var(--wr-bar-chart-label-font-size);
+    font-weight: var(--wr-chart-label-weight);
     color: var(--wr-bar-chart-label-color);
     white-space: nowrap;
     // A name is the host's own text, in whatever language: it takes its direction from
@@ -257,7 +262,8 @@ $fill-down: '(var(--wr-bar-chart-zero, 0) - var(--wr-bar-chart-start, 0)) / max(
   &__label {
     flex: 1 1 0;
     min-width: 0;
-    text-align: center;
+    // rtl-ok: the hook takes `center`, `start` or `end`, which follow the direction.
+    text-align: var(--wr-bar-chart-text-align);
     overflow: hidden;
     text-overflow: ellipsis;
   }
@@ -364,7 +370,7 @@ $fill-down: '(var(--wr-bar-chart-zero, 0) - var(--wr-bar-chart-start, 0)) / max(
     inset-inline: 0;
     bottom: calc(var(--wr-bar-chart-zero, 0) * 100%);
     height: 0;
-    border-bottom: 1px solid var(--wr-bar-chart-plot-border);
+    border-bottom: var(--wr-chart-zero-width) solid var(--wr-bar-chart-plot-border);
     pointer-events: none;
   }
 
@@ -489,7 +495,8 @@ $fill-down: '(var(--wr-bar-chart-zero, 0) - var(--wr-bar-chart-start, 0)) / max(
     position: absolute;
     inset-inline: 0;
     bottom: calc(var(--wr-bar-chart-at, 0) * 100% + var(--wr-bar-chart-value-offset));
-    text-align: center;
+    // rtl-ok: the hook takes `center`, `start` or `end`, which follow the direction.
+    text-align: var(--wr-bar-chart-text-align);
   }
 
   &__lane > &__value--below,
@@ -729,7 +736,7 @@ $fill-down: '(var(--wr-bar-chart-zero, 0) - var(--wr-bar-chart-start, 0)) / max(
     height: auto;
     margin: 0;
     border-bottom: 0;
-    border-inline-start: 1px solid var(--wr-bar-chart-plot-border);
+    border-inline-start: var(--wr-chart-zero-width) solid var(--wr-bar-chart-plot-border);
   }
 
   // A category is as tall as its lanes need at the least: its automatic minimum, which

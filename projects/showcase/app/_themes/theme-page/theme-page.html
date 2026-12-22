@@ -140,22 +140,29 @@
     </ngwr-theme-section>
 
     <ngwr-theme-section title="Charts" [note]="notes().charts" [parts]="parts.charts">
-      <div class="ngwr-theme-page__stack ngwr-theme-page__minor">
-        <wr-statistic label="Orders this week" [value]="1248" [delta]="8.2" />
-        <p class="ngwr-theme-page__text">The best day was Friday.</p>
-      </div>
+      <wr-statistic
+        class="ngwr-theme-page__minor"
+        label="Orders, December 14 to 20"
+        deltaSuffix="% on last week"
+        [value]="1248"
+        [delta]="8.2"
+      />
       <wr-bar-chart
         class="ngwr-theme-page__major"
         ariaLabel="Orders by day"
         showValues
         [showGrid]="false"
-        [height]="200"
+        [showAxis]="layout() === 'panels'"
+        [height]="layout() === 'poster' ? 260 : 200"
         [data]="week"
       />
       <wr-line-chart
         class="ngwr-theme-page__major"
         ariaLabel="Orders by month, 2026 against 2025"
-        [height]="200"
+        legendPosition="top"
+        [showAxis]="layout() === 'panels'"
+        [showDots]="false"
+        [height]="220"
         [min]="0"
         [xLabels]="months"
         [series]="years"
@@ -165,7 +172,8 @@
         class="ngwr-theme-page__minor"
         ariaLabel="Orders by city"
         legendPosition="end"
-        [size]="160"
+        [size]="148"
+        [thickness]="layout() === 'poster' ? 40 : 28"
         [segments]="cities"
         [valueFormat]="percent"
       />

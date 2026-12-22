@@ -55,8 +55,10 @@ describe('the chart theme', { timeout: COMPILE_TIMEOUT }, () => {
     expect(declared('grid')).toBe('var(--wr-border-base)');
     expect(declared('axis')).toBe('var(--wr-border-strong)');
     expect(declared('zero')).toBe('var(--wr-border-strong)');
+    expect(declared('zero-width')).toBe('1px');
     expect(declared('label')).toBe('var(--wr-color-on-surface-muted)');
     expect(declared('label-size')).toBe('var(--wr-text-xs)');
+    expect(declared('label-weight')).toBe('inherit');
     expect(declared('stroke')).toBe('2px');
     expect(declared('marker')).toBe('6px');
     expect(declared('bar-radius')).toBe('2px');

@@ -20,6 +20,8 @@
   --wr-line-chart-crosshair-color: var(--wr-chart-axis);
   // A line's width and a dot's diameter.
   --wr-line-chart-line-width: var(--wr-chart-stroke);
+  // Every line but the first, for a chart that sets one series against the others.
+  --wr-line-chart-rest-line-width: var(--wr-line-chart-line-width);
   --wr-line-chart-dot-size: var(--wr-chart-marker);
   // The marker on each reading under the crosshair: its diameter, and the ring of the
   // surface round it, which parts it from the line it sits on. The ring's colour keeps
@@ -103,8 +105,8 @@
   // A short line rather than a dot, because it now carries the series' dash
   // pattern and a 10px circle cannot show one.
   &__swatch {
-    width: 1rem;
-    height: 0.125rem;
+    width: var(--wr-chart-legend-line-width);
+    height: calc(var(--wr-chart-legend-line-width) / 8);
     overflow: visible;
     flex: 0 0 auto;
     forced-color-adjust: none;
@@ -154,6 +156,7 @@
     grid-template-rows: minmax(0, 1fr);
     padding-inline-end: var(--wr-line-chart-tick-gap);
     font-size: var(--wr-line-chart-tick-font-size);
+    font-weight: var(--wr-chart-label-weight);
     line-height: var(--wr-line-chart-tick-line-height);
     color: var(--wr-line-chart-tick-color);
     text-align: end;
@@ -200,12 +203,17 @@
   // Zero, wherever it falls on the axis: the line the values are read against.
   &__grid-line--zero {
     stroke: var(--wr-line-chart-zero-color);
+    stroke-width: var(--wr-chart-zero-width);
   }
 
   // The widths are the stylesheet's rather than attributes, so a hook can set them. The
   // strokes do not scale with the drawing, so each is in screen pixels.
   &__line {
     stroke-width: var(--wr-line-chart-line-width);
+  }
+
+  &__line:where(:not([data-wr-series='0'])) {
+    stroke-width: var(--wr-line-chart-rest-line-width);
   }
 
   &__dot {
@@ -263,6 +271,7 @@
     position: relative;
     margin-top: var(--wr-line-chart-x-labels-margin-top);
     font-size: var(--wr-line-chart-x-labels-font-size);
+    font-weight: var(--wr-chart-label-weight);
     line-height: var(--wr-line-chart-x-labels-line-height);
     // The labels are absolutely positioned onto their points, so the strip has no
     // content of its own to give it a height. Without this it collapses and the

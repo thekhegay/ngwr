@@ -243,16 +243,17 @@ export class ThemePage {
     { label: 'Sat', value: 214 },
     { label: 'Sun', value: 133 },
   ];
-  protected readonly months = ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  protected readonly months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   protected readonly years = [
-    { label: '2026', data: [3.1, 3.4, 3.9, 3.7, 4.6, 5.2] },
-    { label: '2025', data: [2.6, 2.7, 2.9, 3.2, 3.1, 3.8] },
+    { label: '2026', data: [2.7, 3, 2.9, 3.4, 3.6, 3.5, 4, 4.3, 4.1, 4.8, 5.1, 5.7] },
+    { label: '2025', data: [2, 2.1, 2.3, 2.2, 2.5, 2.6, 2.7, 2.6, 2.9, 3.1, 3, 3.2] },
   ];
+  /** A theme with one strong colour hands out its greys in the sheet. */
   protected readonly cities = [
     { label: 'Almaty', value: 46 },
-    { label: 'Astana', value: 27 },
-    { label: 'Shymkent', value: 16 },
-    { label: 'Karaganda', value: 11 },
+    { label: 'Astana', value: 27, color: `var(--ngwr-theme-slice-2, ${wrChartColor(1)})` },
+    { label: 'Shymkent', value: 15, color: `var(--ngwr-theme-slice-3, ${wrChartColor(2)})` },
+    { label: 'Karaganda', value: 12, color: `var(--ngwr-theme-slice-4, ${wrChartColor(3)})` },
   ];
   protected readonly percent = (value: number): string => `${value}%`;
   protected readonly thousands = (value: number): string => `${value}k`;

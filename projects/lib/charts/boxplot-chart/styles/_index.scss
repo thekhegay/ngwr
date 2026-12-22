@@ -164,6 +164,7 @@
     grid-template-rows: minmax(0, 1fr);
     padding-inline-end: var(--wr-boxplot-chart-tick-gap);
     font-size: var(--wr-boxplot-chart-tick-font-size);
+    font-weight: var(--wr-chart-label-weight);
     line-height: var(--wr-boxplot-chart-tick-line-height);
     color: var(--wr-boxplot-chart-tick-color);
     text-align: end;
@@ -216,6 +217,7 @@
   // Zero, when the axis reaches it: the stronger line of the chart theme.
   &__grid-line--zero {
     border-block-start-color: var(--wr-boxplot-chart-zero-color);
+    border-block-start-width: var(--wr-chart-zero-width);
   }
 
   // One slot of the drawing, top to bottom, and the group's hover target. Every mark
@@ -323,6 +325,7 @@
     margin-block-start: var(--wr-boxplot-chart-label-gap);
     margin-inline: var(--wr-boxplot-chart-plot-inset-x);
     font-size: var(--wr-boxplot-chart-label-font-size);
+    font-weight: var(--wr-chart-label-weight);
     line-height: var(--wr-boxplot-chart-label-line-height);
     color: var(--wr-boxplot-chart-label-color);
   }

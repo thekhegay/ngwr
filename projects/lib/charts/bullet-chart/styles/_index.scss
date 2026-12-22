@@ -129,6 +129,7 @@
 
   &__sub-label {
     font-size: var(--wr-bullet-chart-sub-label-font-size);
+    font-weight: var(--wr-chart-label-weight);
     line-height: var(--wr-bullet-chart-sub-label-line-height);
     color: var(--wr-bullet-chart-sub-label-color);
   }
@@ -259,6 +260,7 @@
     block-size: calc(var(--wr-bullet-chart-tick-length) + var(--wr-bullet-chart-tick-line-height));
     margin-block-start: var(--wr-bullet-chart-scale-gap);
     font-size: var(--wr-bullet-chart-tick-font-size);
+    font-weight: var(--wr-chart-label-weight);
     line-height: var(--wr-bullet-chart-tick-line-height);
     color: var(--wr-bullet-chart-tick-color);
     font-variant-numeric: tabular-nums;

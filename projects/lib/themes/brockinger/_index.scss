@@ -139,10 +139,15 @@ $rule: var(--wr-brockinger-rule);
   --wr-icon-size-md: 1.125rem;
   --wr-icon-size-lg: 1.25rem;
 
-  // Charts: a thick line, no grid, square marks, ink first.
+  // Charts: a thick line, no grid, square marks, ink first. What is printed on a
+  // chart is as black as the chart.
   --wr-chart-grid: transparent;
   --wr-chart-axis: #{$ink};
   --wr-chart-zero: #{$ink};
+  --wr-chart-zero-width: 2px;
+  --wr-chart-label: #{$ink};
+  --wr-chart-label-weight: 700;
+  --wr-chart-gap: 12%;
   --wr-chart-stroke: 4px;
   --wr-chart-bar-radius: 0px;
   --wr-chart-1: #{$ink};
@@ -1385,6 +1390,65 @@ $group-not: ':has(.wr-form-field), .wr-schema-form__array > *';
 // The readout of a chart stays paper: the swatch of an ink series is ink.
 #{$scope} .wr-chart-tooltip {
   --wr-tooltip-border: #{$ink};
+}
+
+// Bars as wide as their slots, so a name and a value start where the bar does.
+#{$scope} .wr-bar-chart {
+  --wr-bar-chart-bar-max-size: 100%;
+  --wr-bar-chart-text-align: start;
+}
+
+#{$scope} .wr-bar-chart__value {
+  --wr-bar-chart-value-font-size: var(--wr-text-sm);
+}
+
+// One line leads, the others are thin, and the plot reaches both edges.
+#{$scope} .wr-line-chart {
+  --wr-line-chart-line-width: 5px;
+  --wr-line-chart-rest-line-width: 2.5px;
+  --wr-line-chart-plot-inset-x: 0px;
+}
+
+#{$scope} .wr-donut-chart {
+  --wr-donut-chart-slice-gap-width: 4px;
+}
+
+// The figures of a ring need a column to stand in, as far as there is room.
+#{$scope} .wr-donut-chart__legend {
+  --wr-chart-legend-side-min-width: min(11rem, 45%);
+}
+
+// Beside a chart the legend is a printed table: a rule over each row, the figures at
+// the far edge.
+#{$scope} .wr-chart-legend {
+  --wr-chart-legend-dot-size: 0.875rem;
+  --wr-chart-legend-dot-radius: 0px;
+  --wr-chart-legend-line-width: 1.5rem;
+  --wr-chart-legend-value-color: #{$ink};
+  --wr-chart-legend-value-font-weight: 700;
+  --wr-chart-legend-value-margin: auto;
+  --wr-chart-legend-side-rule: 1px solid #{$rule};
+  --wr-chart-legend-side-padding-y: 0.5625rem;
+}
+
+#{$scope} :is(.wr-chart-legend--start, .wr-chart-legend--end) {
+  --wr-chart-legend-gap-y: 0px;
+  --wr-chart-legend-font-size: var(--wr-text-sm);
+  --wr-donut-chart-legend-gap-y: 0px;
+
+  > .wr-donut-chart__legend-item {
+    --wr-donut-chart-legend-item-font-size: var(--wr-text-sm);
+  }
+}
+
+#{$scope} .wr-chart-legend__item:first-child {
+  --wr-chart-legend-side-rule: 2px solid #{$ink};
+}
+
+#{$scope} .wr-statistic {
+  --wr-statistic-label-font-size: var(--wr-text-xs);
+  --wr-statistic-label-color: #{$ink};
+  --wr-statistic-label-font-weight: 700;
 }
 
 // A tag with no colour is the neutral fill. A coloured one is solid by

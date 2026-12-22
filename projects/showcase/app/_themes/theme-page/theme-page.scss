@@ -162,6 +162,9 @@
 // their own beside a nine column body.
 .ngwr-theme-page--poster {
   --ngwr-theme-best: var(--wr-color-danger);
+  --ngwr-theme-slice-2: var(--wr-color-danger);
+  --ngwr-theme-slice-3: var(--wr-chart-6);
+  --ngwr-theme-slice-4: var(--wr-chart-2);
 
   // The frame of a window is drawn around its box.
   .ngwr-theme-page__dialog .ngwr-demo-open {
@@ -219,6 +222,11 @@
   .ngwr-theme-section .wr-statistic {
     --wr-statistic-value-font-size: clamp(4rem, 12cqi, 5.5rem);
     --wr-statistic-value-line-height: 1;
+  }
+
+  // The table beside the ring ends where the grid does.
+  .ngwr-theme-section .wr-donut-chart__legend {
+    flex-grow: 1;
   }
 
   .ngwr-theme-page__end {

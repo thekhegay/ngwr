@@ -20,6 +20,7 @@
   --wr-statistic-gap: var(--wr-space-xs);
   --wr-statistic-label-font-size: var(--wr-text-sm);
   --wr-statistic-label-line-height: var(--wr-leading-normal);
+  --wr-statistic-label-font-weight: inherit;
   --wr-statistic-value-gap: var(--wr-space-xs);
   --wr-statistic-value-font-size: var(--wr-text-3xl);
   --wr-statistic-value-font-weight: var(--wr-font-weight-semibold);
@@ -102,6 +103,7 @@
     font-size: var(--wr-statistic-label-font-size);
     color: var(--wr-statistic-label-color);
     line-height: var(--wr-statistic-label-line-height);
+    font-weight: var(--wr-statistic-label-font-weight);
   }
 
   &__value {

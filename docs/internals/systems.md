@@ -314,8 +314,8 @@ one component folder. Reach for them instead of hand-rolling:
   treemap, box plot, candlestick, donut, meter group and sparkline — every export `@internal`, so it stays out of
   `llms-full.txt` and the skill catalog; a chart that renders the table
   positions its host. **The chart theme is that entry point's stylesheet**:
-  `--wr-chart-*` on `:root` (grid, axis, zero, label, stroke, marker,
-  bar-radius, gap, separator, dim, track, band, duration, the palette
+  `--wr-chart-*` on `:root` (grid, axis, zero and its width, label, its size
+  and weight, stroke, marker, bar-radius, gap, separator, dim, track, band, duration, the palette
   `--wr-chart-1` to `-8`, `--wr-chart-seq-1` to `-5`, `--wr-chart-div-neg` /
   `-pos`), each on a role, with the measured contrast in the sheet's own
   comment and held by `charts/core/theme.spec.ts`. A chart's own
