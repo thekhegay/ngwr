@@ -38,6 +38,7 @@ export const GUIDES_SIDEBAR: readonly SidebarGroup[] = [
       wrLink(ROUTES.guides, ROUTES.guides.themes, ROUTES.guides.themes.tanakoike),
       wrLink(ROUTES.guides, ROUTES.guides.themes, ROUTES.guides.themes.beckston),
       wrLink(ROUTES.guides, ROUTES.guides.themes, ROUTES.guides.themes.ratzlaff),
+      wrLink(ROUTES.guides, ROUTES.guides.themes, ROUTES.guides.themes.kare),
     ],
   },
   {
