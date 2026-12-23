@@ -307,6 +307,11 @@ describe('tufte theme', { timeout: COMPILE_TIMEOUT }, () => {
     expect(given('--wr-textarea-border')[0]).toBe('var(--wr-tufte-hair)');
   });
 
+  it('keeps a button in a field 24px wide, though the text stands 2px in', () => {
+    expect(themeOf('.wr-input-group').get('--wr-input-group-toggle-padding-x')).toBe('0.375rem');
+    expect(themeOf('button.wr-input-group__affix').get('--wr-input-group-padding-x')).toBe('0.375rem');
+  });
+
   it('sets what is chosen, and what heads a part, in italic', () => {
     for (const hook of HOOKS.filter(([, name]) => name.endsWith('-font-style')).map(([, name]) => name)) {
       if (hook === '--wr-tabs-font-style') continue;

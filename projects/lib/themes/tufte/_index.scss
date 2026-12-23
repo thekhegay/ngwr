@@ -686,6 +686,8 @@ $large: ".wr-btn--lg, [size='lg']";
   --wr-input-group-clear-hover-color: #{$ink};
   --wr-input-group-toggle-hover-bg: #{$sunk};
   --wr-input-group-toggle-hover-color: #{$ink};
+  // The text stands 2px in. A button there would be narrower than 24px.
+  --wr-input-group-toggle-padding-x: 0.375rem;
   @include field-rest(input-group);
 
   &:hover:not(:focus-within, :has(> .wr-input:disabled), :has(> .wr-input[readonly])) {
@@ -841,8 +843,13 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 }
 
 // The squares of a code stand on a line each.
+#{$scope} button.wr-input-group__affix {
+  --wr-input-group-padding-x: 0.375rem;
+}
+
 #{$scope} .wr-input-otp {
   --wr-input-otp-gap: 12px;
+  --wr-input-otp-cell-font-family: var(--wr-font-family-base);
   --wr-input-otp-bg: transparent;
   --wr-input-otp-color: #{$ink};
   --wr-input-otp-border: transparent;
