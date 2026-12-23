@@ -22,4 +22,9 @@ export const SITE_THEMES: readonly SiteTheme[] = [
     label: 'Rodkovsky',
     line: 'A tribute to Alexander Rodchenko and Vladimir Mayakovsky',
   },
+  {
+    value: 'danneburn',
+    label: 'Danneburn',
+    line: 'A tribute to Richard Danne and Bruce Blackburn',
+  },
 ];

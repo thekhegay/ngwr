@@ -152,16 +152,17 @@
         ariaLabel="Orders by day"
         showValues
         [showGrid]="false"
-        [showAxis]="layout() === 'panels'"
-        [height]="layout() === 'panels' ? 200 : 260"
+        [showAxis]="charts().axis"
+        [height]="charts().bars"
         [data]="week"
       />
       <wr-line-chart
         class="ngwr-theme-page__major"
         ariaLabel="Orders by month, 2026 against 2025"
         legendPosition="top"
-        [showAxis]="layout() === 'panels'"
+        [showAxis]="charts().axis"
         [showDots]="false"
+        [smooth]="charts().round"
         [height]="220"
         [min]="0"
         [xLabels]="months"
@@ -172,8 +173,10 @@
         class="ngwr-theme-page__minor"
         ariaLabel="Orders by city"
         legendPosition="end"
-        [size]="layout() === 'banner' ? 200 : 148"
-        [thickness]="layout() === 'panels' ? 28 : layout() === 'banner' ? 43 : 40"
+        [size]="charts().ring"
+        [thickness]="charts().thickness"
+        [rounded]="charts().round"
+        [centerValue]="charts().round ? percent(cities[0].value) : ''"
         [segments]="cities"
         [valueFormat]="percent"
       />

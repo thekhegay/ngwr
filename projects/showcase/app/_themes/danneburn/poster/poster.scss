@@ -1,0 +1,105 @@
+@use 'lib/styles/breakpoints' as bp;
+
+// Black in both schemes.
+:host {
+  display: block;
+  background: #000000;
+  color: #f3f3f1;
+}
+
+.ngwr-poster {
+  position: relative;
+  padding-block: 2.125rem 2.5rem;
+  container-type: inline-size;
+
+  &__name {
+    margin: 0;
+  }
+
+  &__word {
+    display: block;
+    width: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 26;
+    direction: ltr;
+  }
+
+  &__guides {
+    fill: #a7abaf;
+    font-size: 13px;
+    font-weight: 400;
+    stroke: none;
+
+    path {
+      stroke: #4b4f54;
+      stroke-width: 1;
+    }
+
+    @include bp.media-down(md) {
+      display: none;
+    }
+  }
+
+  &__flight {
+    animation: ngwr-poster-flight 1.6s cubic-bezier(0.6, 0, 0.2, 1) backwards;
+    stroke-dasharray: 1;
+  }
+
+  &__lamp {
+    animation: ngwr-poster-lamp 200ms 1.5s backwards;
+    fill: #d9331f;
+    stroke: none;
+  }
+
+  &__about {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    margin-block-start: 1.25rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+
+    p {
+      margin: 0;
+      text-wrap: pretty;
+    }
+
+    @include bp.media-up(md) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    // Under the line, past the corner it turns. The word grows with the page.
+    @include bp.media-up(xl) {
+      position: absolute;
+      inset-block-start: calc(2.125rem + 6cqi);
+      left: 25%; // rtl-ok: the drawing under it never mirrors
+      right: 0; // rtl-ok: the drawing under it never mirrors
+      margin: 0;
+    }
+  }
+
+  &__red {
+    color: #ff6b55;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__flight,
+    &__lamp {
+      animation: none;
+    }
+  }
+}
+
+@keyframes ngwr-poster-flight {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes ngwr-poster-lamp {
+  from {
+    opacity: 0;
+  }
+}

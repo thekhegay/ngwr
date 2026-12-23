@@ -8,14 +8,18 @@
 .ngwr-theme-picker {
   &__set {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 1rem;
     min-width: 0;
     margin: 0;
     padding: 0;
     border: 0;
 
-    @include bp.media-down(lg) {
+    @include bp.media-down(xl) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    @include bp.media-down(md) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
@@ -194,6 +198,27 @@
       --art-knob: var(--art-panel);
       --art-knob-size: 0.75rem;
       --art-knob-radius: 0;
+    }
+
+    &[data-art='danneburn'] {
+      --art-ink: light-dark(#111214, #f3f3f1);
+      --art-box-radius: 1.25rem;
+      --art-canvas: light-dark(#eceded, #1c1e20);
+      --art-panel: light-dark(#ffffff, #0b0c0d);
+      --art-panel-edge: 0 0 0 2px var(--art-ink);
+      --art-panel-radius: 1.625rem;
+      --art-field: light-dark(#eceded, #1c1e20);
+      --art-field-edge: none;
+      --art-field-radius: 1rem;
+      --art-key: var(--art-panel);
+      --art-key-edge: inset 0 0 0 2px var(--art-ink);
+      --art-key-radius: 1rem;
+      --art-main: #d9331f;
+      --art-track: var(--art-ink);
+      --art-switch-padding: 0.1875rem;
+      // The lamp in the handle.
+      --art-knob: radial-gradient(circle, #d9331f 0 3px, var(--art-panel) 4px);
+      --art-knob-size: 0.875rem;
     }
   }
 
