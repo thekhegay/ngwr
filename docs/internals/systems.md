@@ -179,8 +179,9 @@ one component folder. Reach for them instead of hand-rolling:
   `wrNumber`, `wrBytes`, `wrDuration`, `wrRelativeTime`, `wrList` and `wrPlural`
   pipes follow `use()` through `wrLocale()` from `ngwr/utils` (17.12): the same
   `WR_LIVE_LOCALE` with no pin, and `LOCALE_ID` while the language is not a tag.
+  A focused `wr-input-number` keeps the locale its text is written in until blur.
   `wr-pagination`, `wr-badge`, `wr-statistic`, the counters, `wr-file-upload`,
-  `wr-graph`, the charts and `wrInitials` still read `LOCALE_ID`.
+  the charts and `wrInitials` still read `LOCALE_ID`.
   `provideWr(withDates({ locale, timeZone, adapter }))` is for a pinned locale,
   a display time zone or an adapter of the app's own, and the one feature that also works in a route's
   `providers`, where it gives that subtree an adapter of its own. **The base

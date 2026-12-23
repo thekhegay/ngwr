@@ -13,6 +13,7 @@ import {
   computed,
   effect,
   input,
+  linkedSignal,
   model,
   output,
   signal,
@@ -283,7 +284,12 @@ export class WrInputNumber<M extends WrInputNumberMode = 'number'> implements Fo
   /** Emitted on blur, and by the clear (×) button, so a bound field can mark itself touched. */
   readonly touch = output<void>();
 
-  private readonly locale = wrLocale();
+  private readonly liveLocale = wrLocale();
+  /** The locale the text is written in. A language switch waits for blur: until then the old separators are on screen. */
+  private readonly locale = linkedSignal<{ live: string; focused: boolean }, string>({
+    source: () => ({ live: this.liveLocale(), focused: this.focused() }),
+    computation: ({ live, focused }, previous) => (focused && previous ? previous.value : live),
+  });
   private readonly separators = computed(() => resolveSeparators(this.locale()));
   private readonly numerals = computed(() => resolveNumerals(this.locale()));
   private readonly group = computed(() => groupPattern(this.separators().group));
