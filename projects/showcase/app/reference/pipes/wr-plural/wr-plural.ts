@@ -72,9 +72,9 @@ wrFormatPlural(5, 'ru', { one: 'файл', few: 'файла', other: 'файло
     },
     {
       name: 'options.locale',
-      description: "Locale override; defaults to Angular's `LOCALE_ID`.",
+      description: 'Locale override; the pipe defaults to the interface language, else `LOCALE_ID`.',
       type: 'string',
-      default: 'LOCALE_ID',
+      default: 'wrLocale()',
     },
   ];
 }

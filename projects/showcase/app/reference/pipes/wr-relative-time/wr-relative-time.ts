@@ -117,7 +117,7 @@ wrFormatRelativeTime(row.createdAt, 'en-GB');                   // from the curr
     {
       name: 'wrRelativeTime',
       description:
-        'How far the value is from now, through `Intl.RelativeTimeFormat` in `LOCALE_ID`. Reads a `Date`, an epoch number or a string, as `wrDate` does, under the `epochUnit` and `zonelessIn` of `withDates()`. `null`, `undefined`, a blank string and a value that is not a date give an empty string.',
+        'How far the value is from now, through `Intl.RelativeTimeFormat` in `wrLocale()`. Reads a `Date`, an epoch number or a string, as `wrDate` does, under the `epochUnit` and `zonelessIn` of `withDates()`. `null`, `undefined`, a blank string and a value that is not a date give an empty string.',
       type: '(value: Date | string | number | null | undefined, options?: WrRelativeTimeOptions) => string',
       default: '-',
     },

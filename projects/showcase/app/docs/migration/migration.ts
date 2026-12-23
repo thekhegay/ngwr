@@ -94,6 +94,24 @@ export default class MigrationPageComponent {
     },
   ];
 
+  /** Output and typed input a 17.x minor moved. No codemod: nothing in the source changes. */
+  protected readonly v17Numbers: readonly Change[] = [
+    {
+      before: 'Number pipes',
+      after:
+        '`wrNumber`, `wrBytes`, `wrDuration`, `wrRelativeTime`, `wrList` and `wrPlural` write in the interface language and follow `WrI18n.use()`. Without `provideWrI18n()` they keep `LOCALE_ID`.',
+    },
+    {
+      before: '`<wr-input-number>`',
+      after: 'Prints in the same language, and reads typed text in it.',
+    },
+    {
+      before: 'A region',
+      after:
+        "With `LOCALE_ID` `es-MX` and `defaultLocale: 'es'` the field prints `1.234,5` and reads `1,500` as 1.5. Pass `defaultLocale: 'es-MX'` (and list it in `availableLocales`, when set) to keep the regional format: a catalog lookup falls back from `es-MX` to `es`.",
+    },
+  ];
+
   /** What v17 draws differently. No codemod: nothing in the source changes. */
   protected readonly v17Visual: readonly Change[] = [
     {

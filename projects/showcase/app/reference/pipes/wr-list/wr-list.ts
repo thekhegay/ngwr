@@ -104,7 +104,7 @@ wrFormatList(['Ада', 'Алан', 'Грейс'], 'ru');                   // "
     {
       name: 'wrList',
       description:
-        'Joins the items through `Intl.ListFormat` in `LOCALE_ID`. Takes a type shortcut or the full options object. Blank items are left out; `null`, `undefined` and an empty list give an empty string.',
+        'Joins the items through `Intl.ListFormat` in `wrLocale()`. Takes a type shortcut or the full options object. Blank items are left out; `null`, `undefined` and an empty list give an empty string.',
       type: "(value: Iterable<string> | null | undefined, typeOrOptions: WrListType | Intl.ListFormatOptions = 'conjunction') => string",
       default: '-',
     },

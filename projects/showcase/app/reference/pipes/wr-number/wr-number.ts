@@ -60,7 +60,7 @@ wrFormatNumber(19.99, 'de-DE', 'currency', 'EUR'); // "19,99 €"`,
   protected readonly api: readonly DocApiRow[] = [
     {
       name: 'wrNumber',
-      description: '`Intl.NumberFormat` in `LOCALE_ID`. Takes a style or an options object.',
+      description: '`Intl.NumberFormat` in `wrLocale()`. Takes a style or an options object.',
       type: "(value: number | string | null | undefined, styleOrOptions: WrNumberStyle | Intl.NumberFormatOptions = 'decimal', currency = 'USD') => string",
       default: '—',
     },
