@@ -191,7 +191,7 @@ and `setName()` write the attribute, `withTheme({ defaultName })` and
 `wrThemePrePaintScript()` apply it at boot and before first paint, and the
 name is a second switch beside the scheme. `themes/ramsive/ramsive.spec.ts`
 holds the scope, the hook defaults and the custom-properties-only rule.
-Four themes ship, `ramsive`, `brockinger`, `rodkovsky` and `danneburn`, and
+Five themes ship, `ramsive`, `brockinger`, `rodkovsky`, `danneburn` and `tanakoike`, and
 `themes/spec-theme.ts` holds what their specs share. `brockinger` maps `--wr-color-primary` to its ink and
 keeps its red private, and draws a whole `wr-form-field` as one framed cell
 through the `--wr-form-field-*` layout hooks. A control takes its material from
@@ -210,6 +210,20 @@ pseudo-element whose `content` is a hook that defaults to `none`, so the theme
 turns it on with `''` and still writes custom properties only. A field takes
 its material from private variables that an invalid field and a silver panel
 redefine.
+`tanakoike` has uneven corners, and an uneven corner is a whole
+`border-radius` that no `calc()` takes. `smooth-br` reads `--wr-corners` before
+the radius it was given, so the theme writes the whole value on the element the
+mixin ran on, state by state, and the radius tokens stay single lengths. The
+property is registered once with the tokens (`_variables.scss`) and does not
+inherit, so a panel's corners never reach the buttons inside it. It does not
+reach a pseudo-element either, and a rule after the mixin that sets another
+radius (a pill, a circle, the flat side of a group) still wins. Where a
+component reads `border-radius: var(--wr-<x>-radius)` with no mixin, that hook
+takes the whole value. Its line is an even 2px border with an inset shadow a
+pixel more along the bottom and the left, since an uneven `border-width` would
+break the `border` shorthand. The thick side stays on the left in RTL. Every
+role has its own colour in both schemes, and turmeric draws a line or a word in
+its `-ink`.
 **Print.** Each piece of app chrome hides itself in its own sheet's
 `@media print` (layout header and sider, sidebar, back-top, speed-dial, toasts,
 loading bar, tour, tooltip pane), with no `!important`, so an app's own rule
