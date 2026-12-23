@@ -1041,6 +1041,9 @@
     },
     "./themes/rodkovsky": {
       "sass": "./themes/rodkovsky/_index.scss"
+    },
+    "./themes/tanakoike": {
+      "sass": "./themes/tanakoike/_index.scss"
     }
   }
 }
