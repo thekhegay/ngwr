@@ -191,7 +191,7 @@ and `setName()` write the attribute, `withTheme({ defaultName })` and
 `wrThemePrePaintScript()` apply it at boot and before first paint, and the
 name is a second switch beside the scheme. `themes/ramsive/ramsive.spec.ts`
 holds the scope, the hook defaults and the custom-properties-only rule.
-Six themes ship, `ramsive`, `brockinger`, `rodkovsky`, `danneburn`, `tanakoike` and `beckston`, and
+Seven themes ship, `ramsive`, `brockinger`, `rodkovsky`, `danneburn`, `tanakoike`, `beckston` and `ratzlaff`, and
 `themes/spec-theme.ts` holds what their specs share. `brockinger` maps `--wr-color-primary` to its ink and
 keeps its red private, and draws a whole `wr-form-field` as one framed cell
 through the `--wr-form-field-*` layout hooks. A control takes its material from
@@ -234,6 +234,20 @@ leaves `--wr-calendar-accent` a colour for the focus outline. A tag is marked by
 `--wr-tag-mark`, a quiet button is underlined through
 `--wr-btn-text-decoration`, and the separator of the breadcrumbs is a bar drawn
 by `--wr-breadcrumbs-separator-bg` under a glyph the theme clears.
+`ratzlaff` draws what has a colour as gel and what is plain as white plastic.
+The gel is one private value, `--wr-ratzlaff-gel`, built from the tint
+(`--wr-ratzlaff-tint`), the lift of a pointer and the dim of a press, and
+declared on each element that wears it, since a `var()` resolves where it is
+declared. Every light in it is multiplied by `--wr-ratzlaff-gloss`, from 0 to 1.
+A gradient goes only into a hook that a `background` alone reads, so where a
+component had a colour hook the theme was given an image hook beside it
+(`--wr-badge-image`, `--wr-avatar-image`, `--wr-table-head-image`,
+`--wr-stepper-indicator-completed-bg`, `--wr-bar-chart-bar-image`). The tabs
+are one capsule through `--wr-tabs-strip-radius`, `-strip-shadow` and
+`-strip-inline-size`, the open tab keeps a rim through `--wr-tabs-tab-shadow`,
+and a table is striped by `--wr-table-row-even`, which
+weighs nothing, so every tint of a row lies over it. A label on gel is dark in
+both schemes.
 The site loads a theme's stylesheet only when the theme is on. Each theme is
 `projects/showcase/styles/themes/<name>.scss` (the theme and what the site draws
 by hand in it) and a bundle `theme-<name>` in `angular.json` with `inject: false`.
