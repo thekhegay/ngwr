@@ -826,6 +826,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
 #{$scope} .wr-input-otp {
   --wr-input-otp-size: 2.25rem;
+  --wr-input-otp-cell-font-family: var(--wr-font-family-base);
   --wr-input-otp-bg: #{$well};
   --wr-input-otp-color: #{$ink};
   --wr-input-otp-border: var(--wr-ratzlaff-well-edge);
