@@ -1030,6 +1030,9 @@
     "./typography-utilities": {
       "sass": "./styles/_typography.scss"
     },
+    "./themes/beckston": {
+      "sass": "./themes/beckston/_index.scss"
+    },
     "./themes/brockinger": {
       "sass": "./themes/brockinger/_index.scss"
     },
