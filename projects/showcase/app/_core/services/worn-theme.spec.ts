@@ -4,6 +4,7 @@ import { TestBed } from '@angular/core/testing';
 import { WrTheme } from 'ngwr/theme';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
+import { ThemeStyles } from './theme-styles';
 import { WornTheme } from './worn-theme';
 
 const root = document.documentElement;
@@ -17,12 +18,29 @@ function page(): { readonly ref: DestroyRef; leave: () => void } {
 }
 
 describe('WornTheme', () => {
+  /** Themes whose stylesheet has not come yet, and what waits for each. */
+  const missing = new Map<string, (() => void)[]>();
+  const arrive = async (name: string): Promise<void> => {
+    const waiting = missing.get(name) ?? [];
+    missing.delete(name);
+    waiting.forEach(run => run());
+    await Promise.resolve();
+  };
+  const styles = {
+    has: (name: string): boolean => !missing.has(name),
+    load: (name: string): Promise<void> => new Promise(resolve => missing.get(name)?.push(resolve)),
+  };
+
   const clear = (): void => {
     localStorage.clear();
     root.removeAttribute('data-wr-theme');
     root.removeAttribute('data-ngwr-worn');
+    missing.clear();
   };
-  beforeEach(clear);
+  beforeEach(() => {
+    clear();
+    TestBed.configureTestingModule({ providers: [{ provide: ThemeStyles, useValue: styles }] });
+  });
   afterEach(clear);
 
   it('puts a theme on for the page and gives the picked one back, storing nothing', () => {
@@ -79,6 +97,34 @@ describe('WornTheme', () => {
     first.leave();
     expect(shown()).toBe('ramsive');
     second.leave();
+    expect(shown()).toBeNull();
+  });
+
+  it('keeps the look it has until the stylesheet of the picked theme is here', async () => {
+    TestBed.inject(WornTheme);
+    const theme = TestBed.inject(WrTheme);
+    theme.setName('ramsive');
+    TestBed.tick();
+
+    missing.set('brockinger', []);
+    theme.setName('brockinger');
+    TestBed.tick();
+    expect(shown()).toBe('ramsive');
+
+    await arrive('brockinger');
+    expect(shown()).toBe('brockinger');
+  });
+
+  it('ignores a stylesheet that comes after another theme was picked', async () => {
+    TestBed.inject(WornTheme);
+    const theme = TestBed.inject(WrTheme);
+    missing.set('brockinger', []);
+    theme.setName('brockinger');
+    TestBed.tick();
+    theme.setName(null);
+    TestBed.tick();
+
+    await arrive('brockinger');
     expect(shown()).toBeNull();
   });
 });

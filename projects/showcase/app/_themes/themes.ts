@@ -68,6 +68,6 @@ inject(WrTheme).setName('ramsive');`;
   }
 
   protected toggle(name: WrThemeName, event: Event): void {
-    this.switch.to(this.on() === name ? null : name, event.currentTarget as HTMLElement);
+    void this.switch.to(this.on() === name ? null : name, event.currentTarget as HTMLElement);
   }
 }

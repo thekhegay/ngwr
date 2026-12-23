@@ -19,6 +19,6 @@ export class ThemePicker {
   protected readonly options = SITE_THEMES;
 
   protected pick(name: WrThemeName | null, event: Event): void {
-    this.switch.to(name, (event.target as HTMLElement).closest('label'));
+    void this.switch.to(name, (event.target as HTMLElement).closest('label'));
   }
 }
