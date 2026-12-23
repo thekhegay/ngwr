@@ -1,0 +1,36 @@
+:host {
+  display: block;
+}
+
+// The lid of a box, mint in both schemes. Under the pointer it is the ochre one.
+.ngwr-yamaeda-cover {
+  --lid-ground: #cfe6dd;
+  --lid-stem: #a01c38;
+  --lid-line: #ffffff;
+  --lid-leaf: #5f9c8a;
+  --lid-petal: #a01c38;
+  --lid-heart: #c43a55;
+
+  display: block;
+  width: 100%;
+  background: color-mix(in oklab, var(--lid-ground), #efd292 calc(var(--ngwr-cover-live, 0) * 100%));
+  direction: ltr;
+  transition: background-color 400ms;
+
+  &__frame {
+    fill: none;
+    stroke: var(--lid-stem);
+    stroke-width: 1.4;
+  }
+
+  &__title {
+    fill: #331a20;
+    font-family: didot, 'Bodoni 72', cochin, 'Palatino Linotype', georgia, serif;
+    font-size: 93px;
+    letter-spacing: -0.035em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}

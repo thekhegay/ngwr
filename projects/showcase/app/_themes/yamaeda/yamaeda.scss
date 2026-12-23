@@ -1,0 +1,7 @@
+@use './lids';
+
+.ngwr-theme-page__behind {
+  @include lids.mint;
+
+  background: var(--lid-ground);
+}

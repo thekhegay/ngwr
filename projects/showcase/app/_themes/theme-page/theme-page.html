@@ -198,7 +198,7 @@
         [showLegend]="!charts().strips"
         [size]="charts().ring"
         [thickness]="charts().thickness"
-        [rounded]="charts().round"
+        [rounded]="charts().round && !charts().sliced"
         [pie]="charts().pie ?? false"
         [centerValue]="charts().round ? percent(cities[0].value) : ''"
         [segments]="cities"

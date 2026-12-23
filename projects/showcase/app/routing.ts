@@ -58,6 +58,10 @@ export const routing: Routes = [
     loadComponent: () => import('./_themes/tufte/tufte'),
   },
   {
+    path: `${ROUTES.themes.path}/${ROUTES.themes.yamaeda.path}`,
+    loadComponent: () => import('./_themes/yamaeda/yamaeda'),
+  },
+  {
     path: '',
     loadComponent: () => import('#layout'),
     children: [

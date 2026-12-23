@@ -1,0 +1,63 @@
+.ngwr-camellia {
+  &__leaf {
+    fill: #23584b;
+    stroke: #cfe6dd;
+    stroke-width: 1.5;
+  }
+
+  &__ribs {
+    fill: none;
+    stroke: #cfe6dd;
+  }
+
+  &__round {
+    transition: rotate 900ms cubic-bezier(0.3, 0, 0.2, 1);
+
+    .ngwr-camellia__flower:hover & {
+      rotate: -7deg;
+    }
+
+    &--inner {
+      .ngwr-camellia__flower:hover & {
+        rotate: 11deg;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+
+      .ngwr-camellia__flower:hover & {
+        rotate: none;
+      }
+    }
+  }
+
+  &__petal {
+    fill: var(--lid-petal);
+    stroke: #fdeee8;
+    stroke-width: 2.2;
+
+    .ngwr-camellia__round--inner & {
+      fill: var(--lid-heart);
+    }
+  }
+
+  &__folds {
+    fill: none;
+    stroke: #fdeee8;
+    opacity: 0.72;
+  }
+
+  &__stamens {
+    stroke: #f0c869;
+    stroke-width: 1.6;
+  }
+
+  &__pollen {
+    fill: #f7dc95;
+  }
+
+  &__eye {
+    fill: #560b1c;
+  }
+}

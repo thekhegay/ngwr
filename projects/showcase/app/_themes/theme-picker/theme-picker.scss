@@ -346,6 +346,26 @@
       --art-knob-radius: 0;
       --art-knob-size: 0.875rem;
     }
+
+    // Two round corners and two sharp ones on every part, over mint.
+    &[data-art='yamaeda'] {
+      --art-line: light-dark(#bb8f8a, #835f61);
+      --art-paper: light-dark(#fffdfa, #261b1e);
+      --art-main: light-dark(#a01c38, #f08a9b);
+      --art-box-radius: 1.5rem 0.25rem;
+      --art-canvas: light-dark(#cfe6dd, #22443a);
+      --art-panel: var(--art-paper);
+      --art-panel-edge: 0 0 0 1px var(--art-main), inset 0 0 0 3px var(--art-paper), inset 0 0 0 4px var(--art-main);
+      --art-panel-radius: 1.5rem 0.25rem;
+      --art-field: var(--art-paper);
+      --art-field-edge: inset 0 0 0 1px var(--art-line);
+      --art-field-radius: 0.75rem 0.1875rem;
+      --art-key: var(--art-paper);
+      --art-key-edge: inset 0 0 0 1px var(--art-line);
+      --art-key-radius: 0.8125rem 0.1875rem;
+      --art-track: var(--art-main);
+      --art-knob: light-dark(#ffffff, #33060f);
+    }
   }
 
   &__panel {

@@ -1,0 +1,61 @@
+// The lids of the boxes on the page of `yamaeda`: a ground, and what is drawn on
+// it. The flower and the tendril read these. Declares no rules, so an emulated
+// sheet may load it.
+@mixin mint {
+  --lid-ground: light-dark(#cfe6dd, #22443a);
+  --lid-stem: light-dark(#a01c38, #f08a9b);
+  --lid-line: light-dark(#ffffff, #8cc4b2);
+  --lid-leaf: light-dark(#5f9c8a, #5d9d8a);
+  --lid-petal: light-dark(#a01c38, #b8304c);
+  --lid-heart: light-dark(#c43a55, #d95670);
+  --lid-text: light-dark(#331a20, #f3e7de);
+}
+
+@mixin powder {
+  --lid-ground: light-dark(#f7dcd6, #50262f);
+  --lid-stem: light-dark(#2b6b58, #83cbb4);
+  --lid-line: light-dark(#ffffff, #d99aa4);
+  --lid-leaf: light-dark(#7fb3a2, #4f8977);
+  --lid-petal: light-dark(#a01c38, #b8304c);
+  --lid-heart: light-dark(#c43a55, #d95670);
+  --lid-text: light-dark(#331a20, #f3e7de);
+}
+
+@mixin ochre {
+  --lid-ground: light-dark(#efd292, #5b4517);
+  --lid-stem: light-dark(#7d1029, #f5b3a4);
+  --lid-line: light-dark(#fff8e4, #cfa653);
+  --lid-leaf: light-dark(#2f6e5b, #6fae9a);
+  --lid-petal: light-dark(#8f152f, #b8304c);
+  --lid-heart: light-dark(#b52f4a, #d95670);
+  --lid-text: light-dark(#331a20, #f3e7de);
+}
+
+@mixin night {
+  --lid-ground: #25131a;
+  --lid-stem: #e7bd62;
+  --lid-line: #7d4a57;
+  --lid-leaf: #4f8977;
+  --lid-petal: #a01c38;
+  --lid-heart: #cc4761;
+  --lid-text: #f9ece2;
+}
+
+// The class of each, for a host that carries it.
+@mixin classes($prefix) {
+  &#{$prefix}mint {
+    @include mint;
+  }
+
+  &#{$prefix}powder {
+    @include powder;
+  }
+
+  &#{$prefix}ochre {
+    @include ochre;
+  }
+
+  &#{$prefix}night {
+    @include night;
+  }
+}
