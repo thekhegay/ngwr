@@ -191,7 +191,7 @@ and `setName()` write the attribute, `withTheme({ defaultName })` and
 `wrThemePrePaintScript()` apply it at boot and before first paint, and the
 name is a second switch beside the scheme. `themes/ramsive/ramsive.spec.ts`
 holds the scope, the hook defaults and the custom-properties-only rule.
-Ten themes ship, `ramsive`, `brockinger`, `rodkovsky`, `danneburn`, `tanakoike`, `beckston`, `ratzlaff`, `kare`, `tufte` and `yamaeda`, and
+Eleven themes ship, `ramsive`, `brockinger`, `rodkovsky`, `danneburn`, `tanakoike`, `beckston`, `ratzlaff`, `kare`, `tufte`, `yamaeda` and `imhof`, and
 `themes/spec-theme.ts` holds what their specs share. `brockinger` maps `--wr-color-primary` to its ink and
 keeps its red private, and draws a whole `wr-form-field` as one framed cell
 through the `--wr-form-field-*` layout hooks. A control takes its material from
@@ -294,13 +294,33 @@ on an invalid field. The knob of a switch and the thumb of a slider carry a dot
 through `--wr-switch-thumb-image` and `--wr-slider-thumb-image`. Headings, tabs
 and numbers are set in a second face through the `-font-family` hooks of their
 parts, `inherit` by default. A toast and a tooltip are plates of the night.
-The site loads a theme's stylesheet only when the theme is on. Each theme is
+
+`imhof` draws a state as a contour line, never as a change of fill. A button
+builds `--wr-btn-shadow` from two inset lines, the first in `var(--wr-btn-bg)`
+so the gap is the fill the button has now, and the second in the private
+`--wr-imhof-contour`: one pair under the pointer, two while pressed.
+`--wr-btn-focus-shadow` reads the same value, so the keyboard keeps them under
+its outline. The current page of a pager, the current row of a sidebar and a
+toggle that is on wear one contour always, the last through
+`--wr-btn-pressed-shadow`, and a filled segment of a group keeps its contour
+through `--wr-btn-group-raised-shadow`. The chosen day of a calendar is a peak
+from above, one `radial-gradient` in `--wr-calendar-selected-bg` drawn inwards
+from a fixed reach, so a stretched calendar keeps it round. A standing bar of
+one series is tinted by height: six even steps over the plot. A bar is as tall
+as its side and moved by a transform, so the picture is twice the plot tall and
+`--wr-bar-chart-bar-image-position` places it from the `--wr-bar-chart-start`,
+`--wr-bar-chart-size` and `--wr-bar-chart-zero` the chart writes on the bar.
+Headings are the italic of a second face through the `-font-style` hooks,
+`inherit` by default, and numbers take the face upright. A dialog, a drawer and
+a window have a double frame: a border of ink and a shadow of two spreads. A
+toast and a tooltip are plates of the night. The site loads a theme's stylesheet
+only when the theme is on. Each theme is
 `projects/showcase/styles/themes/<name>.scss` (the theme and what the site draws
-by hand in it) and a bundle `theme-<name>` in `angular.json` with `inject: false`.
-`index.html` links it before the first paint, `ThemeStyles` links it on a pick,
-and both put it ahead of the site's own stylesheet: a theme compiled alone
-carries a copy of the base tokens, which must not land over the site's fonts.
-**Print.** Each piece of app chrome hides itself in its own sheet's
+by hand in it) and a bundle `theme-<name>` in `angular.json` with `inject:
+false`. `index.html` links it before the first paint, `ThemeStyles` links it on
+a pick, and both put it ahead of the site's own stylesheet: a theme compiled
+alone carries a copy of the base tokens, which must not land over the site's
+fonts. **Print.** Each piece of app chrome hides itself in its own sheet's
 `@media print` (layout header and sider, sidebar, back-top, speed-dial, toasts,
 loading bar, tour, tooltip pane), with no `!important`, so an app's own rule
 wins. Dialogs, drawers, popovers and menus print: an open one may be the thing
