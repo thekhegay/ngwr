@@ -1,0 +1,11 @@
+<div class="ngwr-transfer__way" aria-hidden="true">
+  <svg class="ngwr-transfer__folder" ngwr-howlivan-picture="folder"></svg>
+  <svg class="ngwr-transfer__page" ngwr-howlivan-picture="page"></svg>
+  <svg class="ngwr-transfer__folder" ngwr-howlivan-picture="folder"></svg>
+</div>
+<div class="ngwr-transfer__line">
+  <span>{{ file() }}</span>
+  <span class="ngwr-transfer__percent">{{ percent() }}%</span>
+</div>
+<wr-progress ariaLabel="Moving postcards" [value]="percent()" />
+<button wr-btn type="button" class="ngwr-transfer__action" (click)="toggle()">{{ action() }}</button>

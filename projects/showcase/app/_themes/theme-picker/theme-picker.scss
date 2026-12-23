@@ -16,7 +16,7 @@
     border: 0;
 
     @include bp.media-up(xl) {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
     }
 
     @include bp.media-down(md) {
@@ -396,6 +396,44 @@
       --art-main-edge: inset 0 0 0 2px var(--art-main), inset 0 0 0 3px light-dark(#9fc2d3, #2c5a70);
       --art-track: var(--art-main);
       --art-knob: light-dark(#ffffff, #04202d);
+    }
+
+    // A grey plate on the desk: what is pressed stands out, what is filled is
+    // sunk.
+    &[data-art='howlivan'] {
+      --art-hi: light-dark(#ffffff, #6e6e6b);
+      --art-hi2: light-dark(#e6e6e3, #444442);
+      --art-lo: light-dark(#85857f, #151515);
+      --art-k: light-dark(#0c0c0c, #000000);
+      --art-raise:
+        inset -1px -1px var(--art-k), inset 1px 1px var(--art-hi), inset -2px -2px var(--art-lo),
+        inset 2px 2px var(--art-hi2);
+      --art-sink:
+        inset -1px -1px var(--art-hi), inset 1px 1px var(--art-lo), inset -2px -2px var(--art-hi2),
+        inset 2px 2px var(--art-k);
+      --art-paper: light-dark(#d2d2ce, #2c2c2c);
+      --art-main: light-dark(#10218b, #9aaaff);
+      --art-box-radius: 0;
+      --art-canvas: light-dark(#007c7c, #0c4648);
+      --art-panel: linear-gradient(90deg, light-dark(#0a1277, #1b2688), light-dark(#1470b8, #1d6ba8)) 3px 3px /
+        calc(100% - 6px) 0.5rem no-repeat var(--art-paper);
+      --art-panel-edge: var(--art-raise);
+      --art-panel-radius: 0;
+      --art-field: light-dark(#ffffff, #1e1e1e);
+      --art-field-edge: var(--art-sink);
+      --art-field-radius: 0;
+      --art-key: var(--art-paper);
+      --art-key-edge: var(--art-raise);
+      --art-key-radius: 0;
+      --art-main-edge:
+        inset -1px -1px #000000, inset 1px 1px rgb(255 255 255 / 58%), inset -2px -2px rgb(0 0 0 / 42%),
+        inset 2px 2px rgb(255 255 255 / 22%);
+      --art-track: var(--art-main);
+      --art-track-edge: var(--art-sink);
+      --art-switch-radius: 0;
+      --art-knob: var(--art-paper);
+      --art-knob-edge: var(--art-raise);
+      --art-knob-radius: 0;
     }
   }
 

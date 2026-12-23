@@ -1,0 +1,76 @@
+:host {
+  display: block;
+}
+
+// Two windows on the desk. Under the pointer the bar in the first one fills.
+.ngwr-howlivan-cover {
+  display: block;
+  width: 100%;
+  direction: ltr;
+  font-family: tahoma, 'Segoe UI', verdana, sans-serif;
+  font-size: 15px;
+
+  &__label {
+    fill: #ffffff;
+  }
+
+  &__caption {
+    fill: #ffffff;
+    font-weight: 700;
+
+    &--dark {
+      fill: #0c0c0c;
+    }
+  }
+
+  &__clock {
+    fill: #0c0c0c;
+  }
+
+  &__sign {
+    fill: none;
+    stroke: #0c0c0c;
+    stroke-width: 2;
+  }
+
+  &__banner {
+    image-rendering: pixelated;
+  }
+
+  &__name {
+    fill: #ffffff;
+    font-family: verdana, sans-serif;
+    font-size: 66px;
+    font-weight: 700;
+    letter-spacing: -0.065em;
+
+    &--under {
+      fill: #06103f;
+    }
+  }
+
+  &__near {
+    fill: #1a2fc0;
+    font-family: verdana, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+
+    &[data-near='2'] {
+      fill: #0c5627;
+    }
+
+    &[data-near='3'] {
+      fill: #97110c;
+    }
+  }
+
+  // Whole blocks only: 9 of 24 at rest.
+  &__load {
+    transform: scaleX(calc(0.373 + 0.627 * var(--ngwr-cover-live, 0)));
+    transition: transform 900ms steps(15);
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+}

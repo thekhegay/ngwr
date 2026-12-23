@@ -1,0 +1,9 @@
+@for (side of sides(); track $index) {
+  <svg:rect
+    [attr.x]="side.at"
+    [attr.y]="side.at"
+    [attr.width]="width() - side.cut"
+    [attr.height]="height() - side.cut"
+    [attr.fill]="side.fill"
+  />
+}

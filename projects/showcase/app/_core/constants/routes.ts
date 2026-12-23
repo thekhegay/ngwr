@@ -131,6 +131,7 @@ export const ROUTES = {
     tufte: { path: 'tufte', title: 'Tufte' },
     yamaeda: { path: 'yamaeda', title: 'Yamaeda' },
     imhof: { path: 'imhof', title: 'Imhof' },
+    howlivan: { path: 'howlivan', title: 'Howlivan' },
   },
   guides: {
     path: 'guides',

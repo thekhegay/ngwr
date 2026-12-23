@@ -1,0 +1,112 @@
+@use '../relief';
+
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.875rem;
+  // As wide as the field.
+  width: 16.6875rem;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.ngwr-mines {
+  &__score {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem;
+  }
+
+  &__count {
+    flex: 0 1 3.25rem;
+    min-width: min-content;
+    padding: 0.1875rem 0.3125rem;
+    background: relief.$card;
+    box-shadow: relief.$dent;
+    font-size: 1.1875rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: end;
+  }
+
+  &__flag svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  &__field {
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    padding: 3px;
+    box-shadow: relief.$sink;
+    // A column keeps its number in both directions of text.
+    direction: ltr;
+  }
+
+  &__cell {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: relief.$page;
+    box-shadow: relief.$raise;
+    color: inherit;
+    font:
+      700 1.0625rem/1 verdana,
+      sans-serif;
+    touch-action: manipulation;
+    cursor: pointer;
+
+    &:is([data-face='closed'], [data-face='flag']):hover {
+      background: relief.$hi2;
+    }
+
+    &:is([data-face='open'], [data-face='mine']) {
+      box-shadow: inset 1px 1px relief.$lo;
+      cursor: default;
+    }
+
+    &[data-near='1'] {
+      color: light-dark(#1a2fc0, #9aaaff);
+    }
+
+    &[data-near='2'] {
+      color: var(--wr-color-success-ink);
+    }
+
+    &[data-near='3'] {
+      color: var(--wr-color-danger-ink);
+    }
+
+    &[data-near='4'] {
+      color: var(--wr-color-info-ink);
+    }
+
+    &:is([data-near='5'], [data-near='6'], [data-near='7'], [data-near='8']) {
+      color: var(--wr-color-warning-ink);
+    }
+
+    &--hit {
+      background: var(--wr-color-danger);
+    }
+
+    &:focus-visible {
+      @include relief.focus(-5px);
+    }
+
+    svg {
+      width: 1rem;
+      height: 1rem;
+    }
+  }
+
+  &__said {
+    margin: 0;
+    font-size: 0.875rem;
+    text-align: center;
+  }
+}

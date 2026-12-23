@@ -1,0 +1,66 @@
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.875rem;
+}
+
+.ngwr-transfer {
+  &__way {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    width: 18.625rem;
+    max-width: 100%;
+    margin-inline: auto;
+  }
+
+  &__folder {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  &__page {
+    position: absolute;
+    inset: 0;
+    width: 2rem;
+    height: 2rem;
+    margin: -2px auto auto;
+    animation: ngwr-transfer 1500ms steps(14) infinite paused;
+
+    &:dir(rtl) {
+      animation-direction: reverse;
+    }
+  }
+
+  &__line {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  &__percent {
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__action {
+    justify-self: end;
+  }
+}
+
+:host(.ngwr-transfer--going) .ngwr-transfer__page {
+  animation-play-state: running;
+}
+
+@keyframes ngwr-transfer {
+  0% {
+    transform: translate(-7rem, 14px);
+  }
+
+  50% {
+    transform: translate(0, -10px);
+  }
+
+  100% {
+    transform: translate(7rem, 14px);
+  }
+}

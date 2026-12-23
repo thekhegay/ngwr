@@ -1,0 +1,33 @@
+<div class="wr-window__chrome" cdkDragHandle>
+  <svg class="ngwr-frame__picture" [ngwr-howlivan-picture]="picture()"></svg>
+  <strong class="wr-window__title" (dblclick)="maximize.emit()">{{ caption() }}</strong>
+  <div class="wr-window__chrome-actions" [attr.inert]="still() ? '' : null">
+    <button
+      type="button"
+      class="wr-window__chrome-action wr-window__chrome-action--minimize"
+      [attr.aria-label]="`Minimize ${caption()}`"
+      (click)="minimize.emit()"
+    >
+      <svg class="ngwr-frame__sign" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11h6" /></svg>
+    </button>
+    <button
+      type="button"
+      class="wr-window__chrome-action wr-window__chrome-action--maximize"
+      [attr.aria-label]="`${wide() ? 'Restore' : 'Maximize'} ${caption()}`"
+      (click)="maximize.emit()"
+    >
+      <svg class="ngwr-frame__sign" viewBox="0 0 14 14" aria-hidden="true">
+        <path [attr.d]="wide() ? 'M2 6h6v5.5h-6zM5 5v-2.5h6v6h-2' : 'M2.5 3h9v8.5h-9zM2.5 4.5h9'" />
+      </svg>
+    </button>
+    <button
+      type="button"
+      class="wr-window__chrome-action wr-window__chrome-action--close"
+      [attr.aria-label]="`Close ${caption()}`"
+      (click)="shut.emit()"
+    >
+      <svg class="ngwr-frame__sign" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" /></svg>
+    </button>
+  </div>
+</div>
+<div class="wr-window__body"><ng-content /></div>
