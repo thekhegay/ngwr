@@ -3,7 +3,7 @@ import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 
 import { Download, Plus } from 'lucide';
-import { WrAlert, type WrAlertType } from 'ngwr/alert';
+import { WrAlert } from 'ngwr/alert';
 import { WrAvatar } from 'ngwr/avatar';
 import { WrTag } from 'ngwr/badge';
 import { WrBreadcrumbs, WrBreadcrumbsItem } from 'ngwr/breadcrumbs';
@@ -45,11 +45,11 @@ import DropdownPreview from '../../reference/components/navigation/dropdown/drop
 import DialogPreview from '../../reference/components/overlays/dialog/dialog.preview';
 import { ThemeSection } from '../theme-section/theme-section';
 
-import type { ThemeNotes } from './theme-notes';
+import type { ThemeNotes, ThemeSigns } from './theme-notes';
 
 import { ROUTES, wrLink, wrPath } from '#routes';
 
-type Layout = 'poster' | 'banner' | 'panels' | 'manual' | 'label';
+type Layout = 'poster' | 'banner' | 'panels' | 'manual' | 'label' | 'line';
 type Period = 'day' | 'week' | 'month' | 'year';
 
 interface Order {
@@ -79,13 +79,14 @@ const CHARTS: Readonly<
   panels: { axis: true, bars: 200, ring: 148, thickness: 28, round: false },
   manual: { axis: false, bars: 260, ring: 180, thickness: 14, round: true },
   label: { axis: false, bars: 270, ring: 220, thickness: 0, round: true, pie: true },
+  line: { axis: false, bars: 240, ring: 200, thickness: 32, round: false },
 };
 
 /**
  * The page of one theme: its poster, a scene of its own, then the catalog. The
  * layouts are the ways the themes set a page: a poster's ruled columns, a
- * banner over each section, panels on a canvas, a page of a manual, and a label
- * with its name large and the words at the far side.
+ * banner over each section, panels on a canvas, a page of a manual, a label with
+ * its name large and the words at the far side, and a line of text over a body.
  */
 @Component({
   selector: 'ngwr-theme-page',
@@ -160,7 +161,7 @@ export class ThemePage {
   /** The theme's page in the guides. */
   readonly guide = input.required<string>();
   /** Icons of the theme's own for its messages and statuses. The components draw theirs without them. */
-  readonly signs = input<Partial<Record<WrAlertType | 'fresh', WrIconName>>>({});
+  readonly signs = input<ThemeSigns>({});
   /** A picture for each person of the team. The initials show without them. */
   readonly faces = input<readonly string[]>([]);
 

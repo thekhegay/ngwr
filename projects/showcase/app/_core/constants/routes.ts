@@ -125,6 +125,7 @@ export const ROUTES = {
     rodkovsky: { path: 'rodkovsky', title: 'Rodkovsky' },
     danneburn: { path: 'danneburn', title: 'Danneburn' },
     tanakoike: { path: 'tanakoike', title: 'Tanakoike' },
+    beckston: { path: 'beckston', title: 'Beckston' },
   },
   guides: {
     path: 'guides',

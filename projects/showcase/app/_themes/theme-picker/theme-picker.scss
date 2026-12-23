@@ -15,6 +15,10 @@
     padding: 0;
     border: 0;
 
+    @include bp.media-up(xl) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
     @include bp.media-down(md) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -238,6 +242,30 @@
       --art-switch-padding: 0.25rem;
       --art-knob-size: 0.75rem;
       --art-knob-radius: 48% 52% 46% 54% / 53% 47% 54% 46%;
+    }
+
+    &[data-art='beckston'] {
+      --art-line: light-dark(#17191f, #8a92a0);
+      --art-primary: light-dark(#1d3f94, #7ba4f0);
+      --art-box-radius: 0.25rem;
+      // The panel stands on the river.
+      --art-canvas: light-dark(#d3e8f4, #22394a);
+      --art-panel: light-dark(#ffffff, #1b1e26);
+      --art-panel-edge: 0 0 0 2px var(--art-line);
+      --art-panel-radius: 0.25rem;
+      --art-field: var(--art-panel);
+      --art-field-edge: inset 0 0 0 2px var(--art-line);
+      --art-field-radius: 0.25rem;
+      --art-key: var(--art-panel);
+      --art-key-edge: inset 0 0 0 2px var(--art-line);
+      --art-key-radius: 0.25rem;
+      // The handle is a ring on a line.
+      --art-track: linear-gradient(var(--art-primary), var(--art-primary)) center / 100% 0.375rem no-repeat;
+      --art-switch-radius: 0;
+      --art-switch-padding: 0;
+      --art-knob: var(--art-panel);
+      --art-knob-edge: inset 0 0 0 4px var(--art-primary);
+      --art-knob-size: 1.25rem;
     }
   }
 

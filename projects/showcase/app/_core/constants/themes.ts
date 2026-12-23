@@ -32,4 +32,9 @@ export const SITE_THEMES: readonly SiteTheme[] = [
     label: 'Tanakoike',
     line: 'A tribute to Ikko Tanaka and Kazuko Koike',
   },
+  {
+    value: 'beckston',
+    label: 'Beckston',
+    line: 'A tribute to Harry Beck and Edward Johnston',
+  },
 ];
