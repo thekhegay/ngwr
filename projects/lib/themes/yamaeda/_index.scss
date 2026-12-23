@@ -2082,6 +2082,12 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-bar-chart-separator: #{$page};
   --wr-bar-chart-halo: #{$page};
 
+  // Only the last piece of a pile is rounded, and a thin one would be a dome
+  // on square shoulders.
+  &.wr-bar-chart--stacked {
+    --wr-chart-bar-radius: 8px;
+  }
+
   .wr-bar-chart__plot {
     --wr-bar-chart-plot-border: #{$line};
   }
@@ -2143,7 +2149,8 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-statistic-value-font-family: var(--wr-yamaeda-serif);
   --wr-statistic-value-font-size: 1.9375rem;
   --wr-statistic-value-font-weight: 400;
-  --wr-statistic-value-line-height: 2.5rem;
+  // Unitless, so a smaller prefix or suffix keeps the row at its own height.
+  --wr-statistic-value-line-height: 1.29;
   --wr-statistic-label-color: #{$muted};
   --wr-statistic-label-font-size: 0.875rem;
   --wr-statistic-radius: #{$leaf};
@@ -2363,6 +2370,31 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     --wr-dialog-title-font-size: 2.125rem;
     --wr-dialog-title-line-height: 2.5rem;
   }
+}
+
+// No line parts the title, the text and the buttons, so their paddings would
+// add up. The gap closes only between neighbours: a dialog with no title or no
+// footer keeps its full padding.
+#{$scope} .wr-dialog__title:has(+ .wr-dialog__content) {
+  --wr-dialog-title-padding: var(--wr-dialog-padding-y) var(--wr-dialog-padding-x) 0px;
+}
+
+#{$scope} .wr-dialog__content {
+  --wr-yamaeda-gap-above: var(--wr-dialog-padding-y);
+  --wr-yamaeda-gap-below: var(--wr-dialog-padding-y);
+  --wr-dialog-content-padding: var(--wr-yamaeda-gap-above) var(--wr-dialog-padding-x) var(--wr-yamaeda-gap-below);
+}
+
+#{$scope} .wr-dialog__title + .wr-dialog__content {
+  --wr-yamaeda-gap-above: 0.875rem;
+}
+
+#{$scope} .wr-dialog__content:has(+ .wr-dialog__footer) {
+  --wr-yamaeda-gap-below: 0px;
+}
+
+#{$scope} .wr-dialog__content + .wr-dialog__footer {
+  --wr-dialog-footer-padding: 1.375rem var(--wr-dialog-padding-x) var(--wr-dialog-padding-y);
 }
 
 #{$scope} .wr-drawer__panel {
