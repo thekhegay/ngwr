@@ -43,6 +43,10 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
   --wr-table-frame-color: var(--wr-table-border);
   // The two sides of the frame, for a theme that rules a table above and below only.
   --wr-table-frame-inline-width: var(--wr-table-frame-width);
+  // A drawing round the whole table and the room it lies in, for a theme whose
+  // frame is a shadow inside the box.
+  --wr-table-shadow: none;
+  --wr-table-padding: 0px;
   --wr-table-radius: var(--wr-border-radius-base);
   --wr-table-font-family: var(--wr-font-family-base);
   --wr-table-font-size: var(--wr-text-sm);
@@ -51,6 +55,7 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
   // The rule under the head, for a theme that sets it apart from the row rules.
   --wr-table-head-border: var(--wr-table-border);
   --wr-table-head-border-width: 1px;
+  --wr-table-head-shadow: none;
   // A picture over the fill of a title cell, for a theme whose head is a
   // material: `--wr-table-head-bg` is mixed and layered, so it stays a colour.
   --wr-table-head-image: initial;
@@ -180,7 +185,9 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
   width: 100%;
   border: var(--wr-table-frame-width) solid var(--wr-table-frame-color);
   border-inline-width: var(--wr-table-frame-inline-width);
+  padding: var(--wr-table-padding);
   @include theme.smooth-br(var(--wr-table-radius));
+  box-shadow: var(--wr-table-shadow);
   overflow: hidden;
   font-family: var(--wr-table-font-family);
   color: var(--wr-table-color);
@@ -223,6 +230,7 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     background: var(--wr-table-head-bg);
     background-image: var(--wr-table-head-image, none);
     border-bottom: var(--wr-table-head-border-width) solid var(--wr-table-head-border);
+    box-shadow: var(--wr-table-head-shadow);
     color: var(--wr-table-head-color);
     font-weight: var(--wr-table-head-font-weight);
     font-style: var(--wr-table-head-font-style);

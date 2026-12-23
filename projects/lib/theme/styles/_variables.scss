@@ -157,9 +157,13 @@
   // declares them again (`_colors.scss`), so a rebranded subtree gets its own
   // ring. The halo is a mix toward `transparent`, the 25% tint it always was.
   --wr-focus-ring-width: 2px;
+  --wr-focus-ring-style: solid;
   --wr-focus-ring-offset: 2px;
   --wr-focus-ring-color: var(--wr-color-primary);
   --wr-focus-ring-halo: color-mix(in srgb, var(--wr-color-primary) 25%, transparent);
+  // The whole `box-shadow` of a focused part, in place of the halo. No value by
+  // default: `theme.focus-ring` then draws the halo.
+  --wr-focus-ring-shadow: initial;
 
   // A text field marks focus with its border colour and this halo, not with the
   // outline. `forced-colors` drops the halo, and `_focus.scss` answers it there.

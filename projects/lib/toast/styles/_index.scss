@@ -209,6 +209,8 @@ $toast-colors: (
   // with the copy and close buttons; these five are its own.
   --wr-toast-action-color: var(--wr-color-primary-ink);
   --wr-toast-action-hover-bg: var(--wr-color-hover);
+  --wr-toast-action-bg: transparent;
+  --wr-toast-action-shadow: none;
   --wr-toast-action-padding-x: var(--wr-space-sm);
   --wr-toast-action-font-size: var(--wr-text-sm);
   --wr-toast-action-font-weight: var(--wr-font-weight-medium);
@@ -321,8 +323,9 @@ $toast-colors: (
     flex: 0 0 auto;
     min-inline-size: 1.5rem;
     min-block-size: 1.5rem;
-    background: transparent;
+    background: var(--wr-toast-action-bg);
     border: 0;
+    box-shadow: var(--wr-toast-action-shadow);
     padding: var(--wr-toast-action-padding);
     color: var(--wr-toast-action-icon-color);
     cursor: pointer;

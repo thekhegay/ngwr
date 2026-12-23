@@ -726,8 +726,9 @@ describe('WrButton stylesheet', () => {
     // `box-shadow` offsets are physical, so one declaration put the seam on the
     // group's outer edge under RTL and left the two buttons fused.
     const seam = '.wr-btn-group > .wr-btn--primary:not(.wr-btn--outlined):not(.wr-btn--ghost):not(:last-child)';
-    expect(rule(seam)).toMatch(/box-shadow:\s*inset -1px 0 0/);
-    expect(rule(`${seam}:dir(rtl)`)).toMatch(/box-shadow:\s*inset 1px 0 0/);
+    // A theme may give the whole shadow instead; without one the seam stands.
+    expect(rule(seam)).toMatch(/box-shadow:\s*var\(--wr-btn-group-segment-shadow, inset -1px 0 0/);
+    expect(rule(`${seam}:dir(rtl)`)).toMatch(/box-shadow:\s*var\(--wr-btn-group-segment-shadow, inset 1px 0 0/);
   });
 
   it('eases transform with the others and never transitions the focus ring', () => {

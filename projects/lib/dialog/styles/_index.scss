@@ -120,6 +120,8 @@
   --wr-dialog-close-color: var(--wr-color-on-surface-muted);
   --wr-dialog-close-hover-color: var(--wr-color-on-surface);
   --wr-dialog-close-hover-bg: var(--wr-color-hover);
+  --wr-dialog-close-bg: transparent;
+  --wr-dialog-close-shadow: none;
   --wr-dialog-content-color: var(--wr-color-on-surface);
 
   display: flex;
@@ -278,8 +280,9 @@
     z-index: 1;
 
     appearance: none;
-    background: transparent;
+    background: var(--wr-dialog-close-bg);
     border: 0;
+    box-shadow: var(--wr-dialog-close-shadow);
     padding: var(--wr-dialog-close-padding);
     color: var(--wr-dialog-close-color);
     cursor: pointer;

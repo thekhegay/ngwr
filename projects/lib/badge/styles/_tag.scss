@@ -40,6 +40,8 @@
   // The width of the edge, the case and the spacing of the text, and how far
   // below the middle of its line it stands, for a face whose letters sit high.
   --wr-tag-border-width: 1px;
+  --wr-tag-shadow: none;
+  --wr-tag-selected-shadow: inset 0 0 0 1px var(--wr-tag-selected-border);
   --wr-tag-text-transform: inherit;
   --wr-tag-letter-spacing: inherit;
   --wr-tag-label-shift: 0px;
@@ -68,6 +70,7 @@
   background: var(--wr-tag-bg);
   border: var(--wr-tag-border-width) solid var(--wr-tag-border);
   border-radius: var(--wr-tag-radius);
+  box-shadow: var(--wr-tag-shadow);
   min-height: var(--wr-tag-min-height);
   padding: calc(var(--wr-tag-padding-y) * var(--wr-density-y, 1) + var(--wr-tag-label-shift))
     calc(var(--wr-tag-padding-x) * var(--wr-density-x, 1))
@@ -203,7 +206,7 @@
   &--selected {
     color: var(--wr-tag-selected-color);
     background: var(--wr-tag-selected-bg);
-    box-shadow: inset 0 0 0 1px var(--wr-tag-selected-border);
+    box-shadow: var(--wr-tag-selected-shadow);
 
     @media (forced-colors: active) {
       --wr-tag-remove-color: HighlightText;
