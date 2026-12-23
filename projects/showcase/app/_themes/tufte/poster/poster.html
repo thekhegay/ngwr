@@ -1,0 +1,87 @@
+<div class="container">
+  <div class="ngwr-poster">
+    <div class="ngwr-poster__top">
+      <h1 class="ngwr-poster__name">tufte</h1>
+      <div class="ngwr-poster__about">
+        <p>
+          A tribute to Edward Tufte, who has spent decades taking out of charts whatever says nothing. Cream paper, a
+          book face and thin rules. Colour comes only where it means something.
+        </p>
+        <p>Not affiliated with or endorsed by the author or any publisher.</p>
+      </div>
+    </div>
+
+    <div class="ngwr-poster__scroll" tabindex="0" role="region" aria-label="Timetable of the couriers">
+      <svg
+        class="ngwr-poster__day"
+        viewBox="0 0 1296 404"
+        role="img"
+        aria-label="A day of 21 couriers: time runs across, the distance from the depot runs down"
+        [class.ngwr-poster__day--one]="shown()"
+        (pointerleave)="pointed.set(null)"
+      >
+        @for (rule of rules; track rule.x) {
+          <path
+            class="ngwr-poster__rule"
+            [class.ngwr-poster__rule--half]="rule.half"
+            [attr.d]="`M${rule.x} ${field.top}V${field.bottom}`"
+          />
+        }
+        @for (stop of stops; track stop.name) {
+          <path class="ngwr-poster__stop" [attr.d]="`M${field.left} ${stop.y}H${field.right}`" />
+          <text x="0" [attr.y]="stop.y + 5">{{ stop.name }}</text>
+        }
+        @for (hour of hours; track hour.label) {
+          <g class="ngwr-poster__hour" [attr.text-anchor]="hour.anchor">
+            <text [attr.x]="hour.x" [attr.y]="field.top - 12">{{ hour.label }}</text>
+            <text [attr.x]="hour.x" [attr.y]="field.bottom + 24">{{ hour.label }}</text>
+          </g>
+        }
+        <g class="ngwr-poster__rides">
+          @for (ride of rides; track ride.number) {
+            <g
+              class="ngwr-poster__ride"
+              [class.ngwr-poster__ride--late]="ride.number === late.number"
+              [class.ngwr-poster__ride--shown]="ride.number === shown()"
+              (pointerenter)="pointed.set(ride.number)"
+              (pointerdown)="hold(ride.number)"
+            >
+              <path class="ngwr-poster__line" [attr.d]="ride.path" />
+              <path class="ngwr-poster__hit" [attr.d]="ride.path" />
+              @if (ride.number === late.number) {
+                <text class="ngwr-poster__say" text-anchor="middle" [attr.x]="late.x" [attr.y]="late.y">
+                  waited at a door
+                </text>
+              }
+            </g>
+          }
+        </g>
+      </svg>
+    </div>
+
+    <div class="ngwr-poster__foot">
+      <div class="ngwr-poster__steps" dir="ltr">
+        <button wr-btn type="button" icon="caret-back" aria-label="Previous courier" (click)="step(-1)"></button>
+        <button wr-btn type="button" icon="caret-forward" aria-label="Next courier" (click)="step(1)"></button>
+      </div>
+      <p class="ngwr-poster__note" role="status">
+        @if (story(); as told) {
+          {{ told }}
+        } @else {
+          One day of deliveries, made up for this page. Each line is a courier: the steeper it is, the faster the ride,
+          and a level stretch is a stop. Point at a line.
+        }
+      </p>
+    </div>
+
+    <ul class="ngwr-poster__dyes" aria-label="Colours">
+      @for (dye of dyes; track dye.name) {
+        <li class="ngwr-poster__dye">
+          <span class="ngwr-poster__sample" [style.background]="dye.tint"></span>
+          <strong>{{ dye.name }}</strong>
+          {{ dye.use }}
+        </li>
+      }
+    </ul>
+  </div>
+</div>

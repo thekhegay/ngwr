@@ -54,6 +54,10 @@ export const routing: Routes = [
     loadComponent: () => import('./_themes/kare/kare'),
   },
   {
+    path: `${ROUTES.themes.path}/${ROUTES.themes.tufte.path}`,
+    loadComponent: () => import('./_themes/tufte/tufte'),
+  },
+  {
     path: '',
     loadComponent: () => import('#layout'),
     children: [

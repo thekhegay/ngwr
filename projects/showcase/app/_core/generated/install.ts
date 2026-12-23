@@ -640,6 +640,9 @@ export const INSTALL = {
   "themes/tanakoike": [
       { path: "ngwr/icon", symbols: ["provideWrIcons", "wrSvgIcon"], declarables: [], styled: true },
   ],
+  "themes/tufte": [
+      { path: "ngwr/icon", symbols: ["provideWrIcons", "wrLucideIcons"], declarables: [], styled: true },
+  ],
 } satisfies Record<string, readonly DocInstallEntry[]>;
 
 export type DocInstallRoute = keyof typeof INSTALL;

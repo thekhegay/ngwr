@@ -1,0 +1,20 @@
+@for (chart of charts; track chart.name) {
+  <figure class="ngwr-multiples__one" [class.ngwr-multiples__one--falls]="chart.falls">
+    <figcaption>
+      <em>{{ chart.name }}</em>
+      <span>{{ chart.last }}</span>
+    </figcaption>
+    <wr-line-chart
+      height="116"
+      min="0"
+      max="112"
+      [ariaLabel]="chart.summary"
+      [showAxis]="false"
+      [showDots]="false"
+      [showGrid]="false"
+      [showLegend]="false"
+      [tooltip]="false"
+      [series]="chart.series"
+    />
+  </figure>
+}
