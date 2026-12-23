@@ -48,7 +48,7 @@ import type { ThemeNotes, ThemeSigns } from './theme-notes';
 
 import { ROUTES, wrLink, wrPath } from '#routes';
 
-type Layout = 'poster' | 'banner' | 'panels' | 'manual' | 'label' | 'line' | 'desk' | 'pixel';
+type Layout = 'poster' | 'banner' | 'panels' | 'manual' | 'label' | 'line' | 'desk' | 'pixel' | 'book';
 type Period = 'day' | 'week' | 'month' | 'year';
 
 interface Order {
@@ -73,7 +73,19 @@ const STATUS_COLOR: Readonly<Record<string, WrColor>> = {
 const CHARTS: Readonly<
   Record<
     Layout,
-    { axis: boolean; bars: number; ring: number; thickness: number; round: boolean; pie?: boolean; area?: boolean }
+    {
+      axis: boolean;
+      bars: number;
+      ring: number;
+      thickness: number;
+      round: boolean;
+      pie?: boolean;
+      area?: boolean;
+      /** A grid under the week, for a theme that cuts it into the bars. */
+      grid?: boolean;
+      /** The shares of the ring again, as bars that take the place of its legend. */
+      strips?: boolean;
+    }
   >
 > = {
   poster: { axis: false, bars: 260, ring: 148, thickness: 40, round: false },
@@ -84,6 +96,7 @@ const CHARTS: Readonly<
   line: { axis: false, bars: 240, ring: 200, thickness: 32, round: false },
   desk: { axis: false, bars: 240, ring: 220, thickness: 0, round: true, pie: true, area: true },
   pixel: { axis: false, bars: 240, ring: 200, thickness: 0, round: false, pie: true },
+  book: { axis: false, bars: 260, ring: 130, thickness: 0, round: false, pie: true, grid: true, strips: true },
 };
 
 /**
@@ -92,7 +105,7 @@ const CHARTS: Readonly<
  * banner over each section, panels on a canvas, a page of a manual, a label with
  * its name large and the words at the far side, a line of text over a body, and
  * the same line without a rule, for a desk with windows on it or for one drawn in
- * single cells.
+ * single cells, and a page of a book in one weight and italic.
  */
 @Component({
   selector: 'ngwr-theme-page',

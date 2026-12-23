@@ -11,6 +11,7 @@
   --wr-card-font-family: var(--wr-font-family-base);
   --wr-card-font-size: var(--wr-text-sm);
   --wr-card-header-font-size: var(--wr-text-base);
+  --wr-card-header-font-family: inherit;
   --wr-card-header-font-weight: var(--wr-font-weight-medium);
   --wr-card-shadow: var(--wr-shadow-xs);
   --wr-card-shadow-hover: var(--wr-shadow-overlay);
@@ -62,6 +63,11 @@
     border-bottom: 1px solid var(--wr-card-border);
     font-size: var(--wr-card-header-font-size);
     font-weight: var(--wr-card-header-font-weight);
+
+    // Zero specificity: an app's own rule for its heading wins.
+    :where(&) {
+      font-family: var(--wr-card-header-font-family, inherit);
+    }
   }
 
   &__body {

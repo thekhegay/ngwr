@@ -16,6 +16,7 @@
   --wr-switch-thumb: var(--wr-color-surface);
   --wr-switch-color: var(--wr-color-on-surface);
   --wr-switch-thumb-shadow: var(--wr-shadow-xs);
+  --wr-switch-thumb-image: none;
   --wr-switch-track-shadow: none;
   // An edge for a theme that frames the track. The thumb offsets take the width
   // off, so the thumb keeps its place inside the frame.
@@ -93,6 +94,7 @@
     width: var(--wr-switch-thumb-size);
     height: var(--wr-switch-thumb-size);
     background: var(--wr-switch-thumb);
+    background-image: var(--wr-switch-thumb-image);
     border-radius: var(--wr-switch-thumb-radius);
     box-shadow: var(--wr-switch-thumb-shadow);
 

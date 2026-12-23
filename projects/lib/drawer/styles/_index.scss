@@ -229,6 +229,7 @@
     --wr-drawer-title-padding-y: var(--wr-space-lg);
     --wr-drawer-title-padding-x: var(--wr-space-xl);
     --wr-drawer-title-font-size: var(--wr-text-lg);
+    --wr-drawer-title-font-family: inherit;
     --wr-drawer-title-font-weight: var(--wr-font-weight-semibold);
     --wr-drawer-title-font-style: normal;
     // The 1rem text box, not the one paired with an 18px font: `__close` is
@@ -248,6 +249,11 @@
     font-style: var(--wr-drawer-title-font-style);
     line-height: var(--wr-drawer-title-line-height);
     border-bottom: 1px solid var(--wr-drawer-title-border);
+
+    // Zero specificity: an app's own rule for its heading wins.
+    :where(&) {
+      font-family: var(--wr-drawer-title-font-family, inherit);
+    }
   }
 
   // No title to sit beside, so the corner chrome needs its own room.

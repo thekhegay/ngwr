@@ -1,0 +1,48 @@
+@use 'lib/styles/breakpoints' as bp;
+
+.ngwr-multiples {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.375rem 1.625rem;
+
+  @include bp.media-up(md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @include bp.media-up(xl) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  &__one {
+    margin: 0;
+
+    figcaption {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    &--falls figcaption span {
+      color: var(--wr-color-danger-ink);
+    }
+
+    .wr-line-chart {
+      --wr-line-chart-plot-inset-x: 3px;
+      --wr-line-chart-rest-line-width: 1px;
+
+      border-block-end: 1px solid var(--wr-chart-grid);
+    }
+
+    .wr-line-chart__line {
+      stroke-dasharray: none;
+      stroke-width: 1px;
+
+      &[data-wr-series='5'] {
+        stroke-width: 1.7px;
+      }
+    }
+
+    .wr-line-chart__end[data-wr-series='5'] {
+      stroke-width: 5px;
+    }
+  }
+}

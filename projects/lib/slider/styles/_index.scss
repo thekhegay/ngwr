@@ -6,6 +6,8 @@
   --wr-slider-fill: var(--wr-color-primary);
   --wr-slider-thumb: var(--wr-color-surface);
   --wr-slider-thumb-border: var(--wr-color-primary);
+  --wr-slider-thumb-border-width: 2px;
+  --wr-slider-thumb-image: none;
   --wr-slider-thumb-shadow: none;
   --wr-slider-track-shadow: none;
   --wr-slider-thumb-size: 1rem;
@@ -145,7 +147,8 @@
     transform: translate(-50%, -50%);
     appearance: none;
     background: var(--wr-slider-thumb);
-    border: 2px solid var(--wr-slider-thumb-border);
+    background-image: var(--wr-slider-thumb-image);
+    border: var(--wr-slider-thumb-border-width) solid var(--wr-slider-thumb-border);
     border-radius: var(--wr-slider-thumb-radius);
     box-shadow: var(--wr-slider-thumb-shadow);
     padding: 0;

@@ -20,14 +20,22 @@
 /// status bar each have to round the pair of corners they sit in or their square
 /// backgrounds paint over the frame's curve. Neither rounds all four, which is
 /// what the shared mixin does — hence the local copy of its squircle arithmetic.
-@mixin _corner-pair($start, $end, $br) {
-  #{$start}: $br;
-  #{$end}: $br;
+/// `--wr-corners` on the bar replaces the pair, as it does there.
+@mixin _corner-pair($edge, $br) {
+  $scaled: calc(#{$br} * var(--wr-corner-scale));
+  $pair: $br $br 0 0;
+  $scaled-pair: $scaled $scaled 0 0;
+
+  @if $edge == bottom {
+    $pair: 0 0 $br $br;
+    $scaled-pair: 0 0 $scaled $scaled;
+  }
+
+  border-radius: var(--wr-corners, #{$pair});
 
   @supports (corner-shape: squircle) {
     corner-shape: var(--wr-corner-shape);
-    #{$start}: calc(#{$br} * var(--wr-corner-scale));
-    #{$end}: calc(#{$br} * var(--wr-corner-scale));
+    border-radius: var(--wr-corners, #{$scaled-pair});
   }
 }
 
@@ -174,7 +182,7 @@
     background: var(--wr-window-chrome-bg);
     color: var(--wr-window-chrome-color);
     cursor: grab;
-    @include _corner-pair(border-start-start-radius, border-start-end-radius, var(--wr-window-radius));
+    @include _corner-pair(top, var(--wr-window-radius));
     touch-action: none;
 
     &:active {
@@ -629,7 +637,7 @@
     // Last above an empty status bar, the body rounds the frame's bottom pair
     // like the bar would, so a flush table or chat stays inside the curve.
     &:has(+ .wr-window__status-bar:empty) {
-      @include _corner-pair(border-end-start-radius, border-end-end-radius, var(--wr-window-radius));
+      @include _corner-pair(bottom, var(--wr-window-radius));
     }
   }
 
@@ -661,7 +669,7 @@
     padding: var(--wr-window-status-bar-padding-y) var(--wr-window-status-bar-padding-x);
     border-top: 1px solid var(--wr-window-border);
     background: var(--wr-window-status-bar-bg);
-    @include _corner-pair(border-end-start-radius, border-end-end-radius, var(--wr-window-radius));
+    @include _corner-pair(bottom, var(--wr-window-radius));
     font-size: var(--wr-window-status-bar-font-size);
     color: var(--wr-window-status-bar-color);
 

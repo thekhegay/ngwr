@@ -28,6 +28,7 @@
   --wr-calendar-header-gap: var(--wr-space-sm);
   --wr-calendar-label-padding-x: var(--wr-space-sm);
   --wr-calendar-label-font-size: var(--wr-text-sm);
+  --wr-calendar-label-font-family: inherit;
   --wr-calendar-label-font-weight: var(--wr-font-weight-semibold);
   --wr-calendar-label-font-style: normal;
   --wr-calendar-label-line-height: var(--wr-text-base-leading);
@@ -126,7 +127,7 @@
     padding: 0 var(--wr-calendar-label-padding-x);
     color: inherit;
     text-align: center;
-    font-family: inherit;
+    font-family: var(--wr-calendar-label-font-family);
     font-size: var(--wr-calendar-label-font-size);
     font-weight: var(--wr-calendar-label-font-weight);
     font-style: var(--wr-calendar-label-font-style);

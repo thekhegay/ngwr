@@ -17,13 +17,13 @@ export type WrThemeMode = 'light' | 'dark' | 'auto';
 export type WrResolvedTheme = 'light' | 'dark';
 
 /**
- * A theme by name. Nine ship with the library, `ramsive` as
+ * A theme by name. Ten ship with the library, `ramsive` as
  * `ngwr/themes/ramsive`, `brockinger` as `ngwr/themes/brockinger`,
  * `rodkovsky` as `ngwr/themes/rodkovsky`, `danneburn` as
  * `ngwr/themes/danneburn`, `tanakoike` as `ngwr/themes/tanakoike`,
  * `beckston` as `ngwr/themes/beckston`, `ratzlaff` as
- * `ngwr/themes/ratzlaff`, `kare` as `ngwr/themes/kare` and `tufte` as
- * `ngwr/themes/tufte`; any other string names a theme of the app's own.
+ * `ngwr/themes/ratzlaff`, `kare` as `ngwr/themes/kare`, `tufte` as
+ * `ngwr/themes/tufte` and `yamaeda` as `ngwr/themes/yamaeda`; any other string names a theme of the app's own.
  */
 export type WrThemeName =
   | 'ramsive'
@@ -35,6 +35,7 @@ export type WrThemeName =
   | 'ratzlaff'
   | 'kare'
   | 'tufte'
+  | 'yamaeda'
   | (string & {});
 
 /**

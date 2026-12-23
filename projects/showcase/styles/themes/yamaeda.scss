@@ -1,0 +1,52 @@
+@use '../../../lib/themes/yamaeda';
+
+// What the site draws by hand wears the material of the theme too. Each reader
+// falls back to the default look.
+:root[data-wr-theme='yamaeda'] {
+  --ngwr-key-bg: var(--wr-color-surface);
+  --ngwr-key-bg-hover: var(--wr-color-primary-soft);
+  --ngwr-key-border: var(--wr-border-base);
+  --ngwr-key-shadow: none;
+  --ngwr-card-shadow: none;
+  --ngwr-tab-active: var(--wr-color-primary-ink);
+  --ngwr-nav-active-bg: var(--wr-color-primary);
+  --ngwr-nav-active-hover-bg: var(--wr-color-primary);
+  --ngwr-hover-edge: var(--wr-color-primary);
+  --ngwr-hover-bg: var(--wr-color-primary-soft);
+  --ngwr-hover-ink: var(--wr-color-on-surface);
+
+  // The current section is a plane of raspberry, as the current row beside it.
+  ngwr-header a {
+    --ngwr-tab-active: var(--wr-color-primary-contrast);
+  }
+
+  // Mint needs a margin around its rows, and the titles a wider column for it.
+  .ngwr-layout {
+    --ngwr-sidebar-width: 16.75rem;
+  }
+
+  ngwr-sidebar .wr-sidebar {
+    --wr-sidebar-padding: 0.5rem;
+    --wr-sidebar-badge-font-size: 0.6875rem;
+    --wr-sidebar-meta-gap: 0.25rem;
+  }
+
+  @media (pointer: fine) {
+    ngwr-sidebar:not(.ngwr-sidebar--touch) .wr-sidebar {
+      --wr-sidebar-row-height: 2.25rem;
+      --wr-sidebar-row-padding-y: 0.3125rem;
+    }
+  }
+
+  // The site clears the fill of a first-level row for the bar it draws in the
+  // other themes. White text needs the plane under it.
+  ngwr-sidebar .wr-sidebar .wr-sidebar__row--active {
+    --wr-sidebar-row-active-bg: var(--wr-color-primary);
+    --wr-sidebar-row-active-badge-bg: color-mix(in srgb, var(--wr-color-primary-contrast) 22%, transparent);
+  }
+
+  // A demo stands on paper, so a table in it is paper.
+  :is(ngwr-doc-overview, ngwr-doc-snippet) .wr-table {
+    --wr-table-bg: var(--wr-color-surface);
+  }
+}
