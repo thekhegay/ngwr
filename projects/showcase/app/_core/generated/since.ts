@@ -256,6 +256,7 @@ export const UPDATED = {
   "reference/utils/wr-is-printable-key": "16.0.0",
   "reference/utils/wr-is-safe-css-value": "16.0.0",
   "reference/utils/wr-keys": "16.0.0",
+  "reference/utils/wr-live-locale": "17.12.0",
   "reference/utils/wr-noop": "16.0.0",
   "reference/utils/wr-num-attr": "16.0.0",
   "reference/utils/wr-query-param": "17.9.0",

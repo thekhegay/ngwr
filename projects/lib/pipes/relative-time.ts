@@ -5,12 +5,13 @@
  * found in the LICENSE file at https://github.com/thekhegay/ngwr/blob/main/LICENSE
  */
 
-import { LOCALE_ID, Pipe, inject } from '@angular/core';
+import { Pipe, inject } from '@angular/core';
 import type { PipeTransform } from '@angular/core';
 
 import { WrDateAdapter, wrIsDateOnly, wrParseDate } from 'ngwr/date';
-import { wrIntlRelativeTimeFormat } from 'ngwr/utils';
+import { wrIntlRelativeTimeFormat, wrLocale } from 'ngwr/utils';
 
+import { lastText } from './last-text';
 import type { WrRelativeTimeOptions } from './types';
 
 const SECOND = 1000;
@@ -97,15 +98,17 @@ export function wrFormatRelativeTime(
 
 /**
  * How far a date is from now, in words ("5 minutes ago", "tomorrow"), via
- * `Intl.RelativeTimeFormat`. Uses Angular's `LOCALE_ID` as the default locale,
- * and reads the value as `wrDate` does, under the `epochUnit` and `zonelessIn`
- * of `withDates()`. {@link wrFormatRelativeTime} is the same output as a
- * function, and says how the unit is chosen.
+ * `Intl.RelativeTimeFormat`, in `wrLocale()`: the interface language of
+ * `provideWrI18n()`, or `LOCALE_ID` in an app without it. Reads the value as
+ * `wrDate` does, under the `epochUnit` and `zonelessIn` of `withDates()`.
+ * {@link wrFormatRelativeTime} is the same output as a function, and says how
+ * the unit is chosen.
  *
- * The pipe does not update by itself. It is pure: Angular runs it again only
- * when the value or the options change, so "5 minutes ago" still reads so an
- * hour later. For text that stays current use `<wr-date-stamp relative>`,
- * which re-renders on a timer, or pass a `now` that the app moves.
+ * The pipe does not update with the clock. It keeps its last text until the
+ * value, the options, the locale or the date settings change, so "5 minutes
+ * ago" still reads so an hour later. For text that stays current use
+ * `<wr-date-stamp relative>`, which re-renders on a timer, or pass a `now` that
+ * the app moves.
  *
  * @example
  * ```html
@@ -115,20 +118,25 @@ export function wrFormatRelativeTime(
  * {{ comment.createdAt | wrRelativeTime: { now: clock() } }}        <!-- follows a signal -->
  * ```
  */
-@Pipe({ name: 'wrRelativeTime' })
+// eslint-disable-next-line @angular-eslint/no-pipe-impure -- a pure pipe cannot follow a language switch
+@Pipe({ name: 'wrRelativeTime', pure: false })
 export class WrRelativeTime implements PipeTransform {
-  private readonly locale = inject(LOCALE_ID);
+  private readonly locale = wrLocale();
+  private readonly cached = lastText();
   private readonly adapter = inject<WrDateAdapter<Date>>(WrDateAdapter);
 
   transform(value: Date | string | number | null | undefined, options?: WrRelativeTimeOptions): string {
     const app = this.adapter.parseOptions();
-    // Not a spread: a key set to `undefined` would erase the app's value.
-    return wrFormatRelativeTime(value, this.locale, {
-      ...options,
-      epochUnit: options?.epochUnit ?? app.epochUnit,
-      zonelessIn: options?.zonelessIn ?? app.zonelessIn,
-      timeZone: options?.timeZone === undefined ? app.timeZone : options.timeZone,
-    });
+    const locale = this.locale();
+    return this.cached([value, options, locale, app.epochUnit, app.zonelessIn, app.timeZone], () =>
+      // Not a spread: a key set to `undefined` would erase the app's value.
+      wrFormatRelativeTime(value, locale, {
+        ...options,
+        epochUnit: options?.epochUnit ?? app.epochUnit,
+        zonelessIn: options?.zonelessIn ?? app.zonelessIn,
+        timeZone: options?.timeZone === undefined ? app.timeZone : options.timeZone,
+      })
+    );
   }
 }
 

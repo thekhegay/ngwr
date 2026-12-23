@@ -7,7 +7,10 @@
 >
   <ngwr-doc-overview><ngwr-input-number-preview /></ngwr-doc-overview>
 
-  <ngwr-doc-section title="Basic" description="The value is `number | null`, formatted in Angular's `LOCALE_ID`.">
+  <ngwr-doc-section
+    title="Basic"
+    description="The value is `number | null`, written and read in the interface language of `provideWrI18n()`, else in `LOCALE_ID`."
+  >
     <ngwr-doc-snippet [code]="snippets.basic">
       <wr-input-number ariaLabel="Quantity" [(value)]="basic" />
     </ngwr-doc-snippet>

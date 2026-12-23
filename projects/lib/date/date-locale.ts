@@ -7,18 +7,10 @@
 
 import { type Signal, computed, inject } from '@angular/core';
 
-import { WR_LIVE_LOCALE } from 'ngwr/utils';
+import { WR_LIVE_LOCALE, wrIsLocaleTag } from 'ngwr/utils';
 
 import { WR_DATE_LOCALE } from './tokens';
 import { WR_DATE_LOCALE_PINNED } from './tokens/wr-date-locale-pinned.token';
-
-function isLocaleTag(tag: string): boolean {
-  try {
-    return Intl.getCanonicalLocales(tag).length > 0;
-  } catch {
-    return false;
-  }
-}
 
 /**
  * The locale dates are written in, as a signal. Highest first:
@@ -48,6 +40,6 @@ export function wrDateLocale(): Signal<string> {
   if (!live) return computed(() => fixed);
   return computed(() => {
     const tag = live();
-    return isLocaleTag(tag) ? tag : fixed;
+    return wrIsLocaleTag(tag) ? tag : fixed;
   });
 }

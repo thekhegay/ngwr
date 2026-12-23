@@ -50,6 +50,20 @@
   </ngwr-doc-section>
 
   <ngwr-doc-section
+    title="17.11 to 17.12"
+    description="Numbers follow the interface language, as dates do. No codemod."
+  >
+    <ng-container *ngTemplateOutlet="changes; context: { $implicit: v17Numbers, head: ['What', 'Change'] }" />
+    <ul>
+      <li>This reaches an app whose <code>provideWrI18n()</code> language differs from <code>LOCALE_ID</code>.</li>
+      <li>
+        <code>wr-pagination</code>, <code>wr-badge</code>, <code>wr-statistic</code>, the counters,
+        <code>wr-file-upload</code> and the charts still read <code>LOCALE_ID</code>.
+      </li>
+    </ul>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
     title="v16 to v17"
     description="Three theme tokens that were a second name are gone, and `<wr-result>` takes `type`. `ng update` runs `migration-v17`."
   >

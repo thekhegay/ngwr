@@ -15,7 +15,7 @@ export interface WrInputNumberHarnessFilters extends BaseHarnessFilters {
    * Match the number the field is showing.
    *
    * Parsed with the test runtime's locale, since a harness predicate has no place
-   * to pass one; an app on a different `LOCALE_ID` should narrow by `text`
+   * to pass one; an app in another locale should narrow by `text`
    * instead. A field showing text that is not a number — empty, or mid-typed —
    * matches no number at all.
    */
