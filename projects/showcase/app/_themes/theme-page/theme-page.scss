@@ -657,7 +657,7 @@
 
   // Square days, so the line around one is a circle.
   .ngwr-theme-section .ngwr-theme-page__calendar.wr-calendar {
-    --wr-calendar-width: min(100%, 26rem);
+    --wr-calendar-width: min(100%, 24.4375rem);
     --wr-calendar-cell-size: min(23.25rem / 7, (100cqi - 2.75rem) / 7);
 
     justify-self: end;
@@ -692,14 +692,9 @@
   }
 }
 
-// A diagram: a rule over each section, the name and the note on one line, and
-// the whole width under them.
-.ngwr-theme-page--line {
-  // The name of the shop stands beside the line, over the names of the rows.
-  --ngwr-shop-brand-indent: 2.25rem;
-  --ngwr-shop-divider: 2px;
-  --ngwr-shop-radius: 4px;
-
+// The name and the note of a section on one line, and the whole width under them.
+.ngwr-theme-page--line,
+.ngwr-theme-page--desk {
   .ngwr-theme-page__sections {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -713,9 +708,6 @@
   }
 
   .ngwr-theme-section {
-    padding-block-start: 1rem;
-    border-block-start: 2px solid var(--wr-border-strong);
-
     &__head {
       display: flex;
       flex-wrap: wrap;
@@ -742,31 +734,14 @@
     }
   }
 
-  .ngwr-theme-page__person strong {
-    font-weight: 600;
-  }
-
-  // The line of the menu ends with its last stop.
-  .ngwr-shop__menu {
-    align-self: start;
-  }
-
-  // The river under a window.
-  .ngwr-theme-page__dialog {
-    align-items: center;
-    padding: 2.5rem 1.25rem;
-    border-radius: 4px;
-    background: var(--wr-beckston-river, var(--wr-color-fill));
-  }
-
   .ngwr-theme-section .wr-statistic.ngwr-theme-page__minor {
     --wr-statistic-value-font-size: clamp(4.5rem, 10cqi, 7rem);
     --wr-statistic-value-line-height: 1;
   }
 
-  // Square days, so the ring around one is a circle.
+  // Square days, so what marks one is a circle.
   .ngwr-theme-section .ngwr-theme-page__calendar.wr-calendar {
-    --wr-calendar-width: min(100%, 26rem);
+    --wr-calendar-width: min(100%, 24.4375rem);
     --wr-calendar-cell-size: min(3.25rem, (100cqi - 2.75rem) / 7);
 
     justify-self: end;
@@ -782,15 +757,138 @@
     flex-wrap: wrap;
   }
 
-  // The table beside the ring ends where the grid does, its numbers in a column.
+  // The table beside the ring ends where the grid does.
   .ngwr-theme-section .wr-donut-chart__legend {
-    --wr-chart-legend-value-margin: auto;
-
     flex-grow: 1;
   }
 
   .ngwr-theme-page__end {
     padding: 2.5rem 0 3rem;
+  }
+}
+
+// A diagram: a rule over each section.
+.ngwr-theme-page--line {
+  // The name of the shop stands over the names of the rows.
+  --ngwr-shop-brand-indent: 2.25rem;
+  --ngwr-shop-divider: 2px;
+  --ngwr-shop-radius: 4px;
+
+  .ngwr-theme-section {
+    padding-block-start: 1rem;
+    border-block-start: 2px solid var(--wr-border-strong);
+  }
+
+  .ngwr-theme-page__person strong {
+    font-weight: 600;
+  }
+
+  // The river under a window.
+  .ngwr-theme-page__dialog {
+    align-items: center;
+    padding: 2.5rem 1.25rem;
+    border-radius: 4px;
     background: var(--wr-beckston-river, var(--wr-color-fill));
+  }
+
+  .ngwr-theme-page__end {
+    background: var(--wr-beckston-river, var(--wr-color-fill));
+  }
+}
+
+// A desk: the office is a window with the name of the shop on its bar.
+.ngwr-theme-page--desk {
+  --ngwr-theme-bar: #9aa7b5;
+  --ngwr-theme-best: var(--wr-chart-1);
+  --ngwr-shop-divider: 1px;
+  --ngwr-shop-edge: 1px;
+  --ngwr-shop-radius: 9px 9px 0 0;
+  --ngwr-shop-swatch-radius: 50%;
+  --ngwr-shop-title-size: 1.25rem;
+  --ngwr-shop-tracking: 0;
+  --ngwr-shop-weight: 400;
+
+  .ngwr-theme-section__title {
+    font-size: 2rem;
+    font-weight: 400;
+    letter-spacing: -0.025em;
+  }
+
+  .ngwr-theme-page__person strong {
+    font-weight: 400;
+  }
+
+  .ngwr-shop {
+    position: relative;
+    padding-block-start: 1.75rem;
+    background: var(--wr-ratzlaff-stripes, var(--wr-color-surface));
+    box-shadow: var(--wr-shadow-overlay);
+
+    &__brand {
+      position: absolute;
+      inset: 0 0 auto;
+      display: block;
+      height: 1.75rem;
+      padding: 0;
+      border-block-end: 1px solid var(--wr-ratzlaff-chrome-edge, var(--wr-border-base));
+      background: var(--wr-ratzlaff-chrome, var(--wr-color-fill));
+      font-size: 0.8125rem;
+      line-height: 1.6875rem;
+      text-align: center;
+
+      // The three lights.
+      &::before {
+        content: '';
+        position: absolute;
+        inset-block-start: 50%;
+        inset-inline-start: 0.625rem;
+        width: 0.8125rem;
+        height: 0.8125rem;
+        border-radius: 50%;
+        background: #e0443a;
+        box-shadow:
+          1.3125rem 0 #eda621,
+          2.625rem 0 #4fae3b;
+        translate: 0 -50%;
+      }
+
+      &:dir(rtl)::before {
+        scale: -1 1;
+      }
+    }
+  }
+
+  .ngwr-shop__search.wr-input-group {
+    --wr-input-group-radius: var(--wr-border-radius-pill);
+  }
+
+  .ngwr-theme-section .wr-statistic.ngwr-theme-page__minor {
+    --wr-statistic-value-letter-spacing: -0.05em;
+
+    // The face leaves room before a figure, and at this size it shows.
+    .wr-statistic__value {
+      margin-inline-start: -0.08em;
+    }
+  }
+
+  // The area is under this year only.
+  .wr-line-chart__area:not([data-wr-series='0']) {
+    display: none;
+  }
+
+  .ngwr-theme-section .wr-donut-chart__legend {
+    --wr-chart-legend-value-margin: auto;
+  }
+
+  // The dialog lies on the water of the desk.
+  .ngwr-theme-page__dialog {
+    align-items: center;
+    padding: 2.5rem 1.25rem;
+    background: linear-gradient(160deg, #7cc1ef, #2f74c8 60%, #17448f);
+  }
+
+  .ngwr-theme-page__end {
+    border-block-start: 1px solid var(--wr-border-strong);
+    background: var(--wr-ratzlaff-stripes, var(--wr-color-fill));
   }
 }

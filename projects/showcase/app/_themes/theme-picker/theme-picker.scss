@@ -267,6 +267,33 @@
       --art-knob-edge: inset 0 0 0 4px var(--art-primary);
       --art-knob-size: 1.25rem;
     }
+
+    &[data-art='ratzlaff'] {
+      --art-line: light-dark(#7d848c, #15171a);
+      --art-box-radius: 0.5625rem;
+      // The panel lies on water.
+      --art-canvas: linear-gradient(160deg, #7cc1ef, #2f74c8 60%, #17448f);
+      --art-panel: repeating-linear-gradient(light-dark(#f8f9fa, #24272c) 0 2px, light-dark(#eceef0, #202328) 2px 4px);
+      --art-panel-edge: 0 0 0 1px var(--art-line), 0 10px 18px rgb(0 26 68 / 40%);
+      --art-panel-radius: 0.5625rem 0.5625rem 0 0;
+      --art-field: light-dark(#ffffff, #191b1f);
+      --art-field-edge: inset 0 0 0 1px light-dark(#8d949c, #111316), inset 0 2px 4px rgb(0 0 0 / 22%);
+      --art-field-radius: 0.1875rem;
+      --art-key: linear-gradient(
+        light-dark(#ffffff, #7a818b),
+        light-dark(#f4f5f6, #5f6670) 47%,
+        light-dark(#dfe3e6, #4b515a) 50%,
+        light-dark(#fcfcfd, #69707a)
+      );
+      --art-key-edge: inset 0 0 0 1px var(--art-line), 0 2px 3px rgb(0 0 0 / 22%);
+      --art-key-radius: 99px;
+      --art-main: linear-gradient(#d3e5f9, #9dc5f2 47%, #589ce8 50%, #96c1f1);
+      --art-main-edge: inset 0 0 0 1px #2e5c8f, 0 2px 4px rgb(23 87 166 / 50%);
+      --art-track: linear-gradient(#589ce8, #d3e5f9);
+      --art-track-edge: inset 0 0 0 1px #2e5c8f;
+      --art-knob: linear-gradient(#ffffff, #cfd4d9);
+      --art-knob-edge: 0 0 0 1px rgb(0 0 0 / 25%), 0 1px 3px rgb(0 0 0 / 40%);
+    }
   }
 
   &__panel {

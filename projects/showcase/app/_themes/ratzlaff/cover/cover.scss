@@ -1,0 +1,45 @@
+:host {
+  display: block;
+}
+
+// The same water in both schemes. Under the pointer the orbs of the dock grow.
+.ngwr-ratzlaff-cover {
+  display: block;
+  width: 100%;
+  direction: ltr;
+
+  &__waves {
+    fill: none;
+    stroke: #d6f1ff;
+  }
+
+  &__shadow {
+    fill: #001a44;
+    opacity: 0.5;
+  }
+
+  &__line {
+    fill: none;
+    stroke: #7d848c;
+  }
+
+  &__dock {
+    fill: rgb(255 255 255 / 27%);
+    stroke: rgb(255 255 255 / 55%);
+  }
+
+  &__orb {
+    scale: calc(1 + var(--ngwr-cover-live, 0) * var(--near) * 0.5);
+    transition: scale 260ms cubic-bezier(0.3, 0, 0.2, 1);
+
+    circle:first-child {
+      stroke: rgb(0 0 0 / 38%);
+      stroke-width: 2;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      scale: none;
+      transition: none;
+    }
+  }
+}

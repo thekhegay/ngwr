@@ -1,0 +1,25 @@
+:host {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ngwr-ratzlaff-word {
+  &__edge {
+    stroke: #1d5cab;
+    stroke-width: 29;
+  }
+
+  &__body {
+    stroke-width: 25;
+  }
+
+  &__inner {
+    stroke: #ffffff;
+    stroke-width: 17;
+  }
+
+  &__light {
+    opacity: var(--wr-ratzlaff-gloss, 1);
+  }
+}
