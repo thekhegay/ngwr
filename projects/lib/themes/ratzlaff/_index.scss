@@ -1324,8 +1324,9 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
 // A calendar is a sunk field. A day is a circle, and the chosen one gel.
 #{$scope} .wr-calendar {
-  // As wide as seven days 44px across, so a day is a circle.
-  --wr-calendar-cell-size: 2.75rem;
+  // As wide as seven days 44px across, so a day is a circle. A phone has no room
+  // for them beside the padding of a page and of a card.
+  --wr-calendar-cell-size: min(2.75rem, (100vw - 6.75rem) / 7);
   --wr-calendar-width: calc(7 * var(--wr-calendar-cell-size) + 2 * var(--wr-calendar-padding) + 2px);
   --wr-calendar-bg: #{$well};
   --wr-calendar-border: var(--wr-ratzlaff-well-edge);
