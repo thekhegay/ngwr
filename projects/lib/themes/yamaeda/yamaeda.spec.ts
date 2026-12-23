@@ -268,6 +268,14 @@ describe('yamaeda theme', { timeout: COMPILE_TIMEOUT }, () => {
     expect(given('--wr-switch-track-radius')).toEqual([]);
   });
 
+  it('rounds a pile less than a bar, and closes the gaps of a dialog between neighbours', () => {
+    expect(themeOf('.wr-bar-chart').get('--wr-chart-bar-radius')).toBe('99px');
+    expect(themeOf('.wr-bar-chart.wr-bar-chart--stacked').get('--wr-chart-bar-radius')).toBe('8px');
+    expect(themeOf('.wr-dialog__title:has(+ .wr-dialog__content)').get('--wr-dialog-title-padding')).toMatch(/ 0px$/);
+    expect(themeOf('.wr-dialog__title + .wr-dialog__content').get('--wr-yamaeda-gap-above')).toBe('0.875rem');
+    expect(themeOf('.wr-dialog__content:has(+ .wr-dialog__footer)').get('--wr-yamaeda-gap-below')).toBe('0px');
+  });
+
   it('keeps the leaf of a button group whole in both directions', () => {
     const group = themeOf('.wr-btn-group > .wr-btn');
     expect(group.get('--wr-btn-group-start-start-radius')).toBe('17px');
