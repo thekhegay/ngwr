@@ -11,4 +11,5 @@ export default [
   { path: t.brockinger.path, loadComponent: () => import('./brockinger/brockinger') },
   { path: t.rodkovsky.path, loadComponent: () => import('./rodkovsky/rodkovsky') },
   { path: t.danneburn.path, loadComponent: () => import('./danneburn/danneburn') },
+  { path: t.tanakoike.path, loadComponent: () => import('./tanakoike/tanakoike') },
 ] satisfies Routes;
