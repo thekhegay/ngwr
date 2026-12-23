@@ -10,7 +10,6 @@ describe('the window body corners', () => {
       .filter(([, list]) => list.trim() === '.wr-window__body:has(+ .wr-window__status-bar:empty)')
       .map(([, , decls]) => decls)
       .join('\n');
-    expect(body).toMatch(/border-end-start-radius: var\(--wr-window-radius\)/);
-    expect(body).toMatch(/border-end-end-radius: var\(--wr-window-radius\)/);
+    expect(body).toMatch(/border-radius: var\(--wr-corners, 0 0 var\(--wr-window-radius\) var\(--wr-window-radius\)\)/);
   });
 });

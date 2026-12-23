@@ -103,6 +103,7 @@
   &__center-value {
     // The headline figure of a radial chart, the size the gauge prints its reading at.
     --wr-donut-chart-center-value-font-size: var(--wr-text-xl);
+    --wr-donut-chart-center-value-font-family: inherit;
     --wr-donut-chart-center-value-font-weight: var(--wr-font-weight-semibold);
     --wr-donut-chart-center-value-line-height: var(--wr-leading-tight);
 
@@ -113,6 +114,11 @@
     // A `-` in front of digits has no direction of its own, so under RTL it would land
     // on the digits' far side. Centred, so taking the text's own direction moves nothing.
     unicode-bidi: plaintext;
+
+    // Zero specificity: an app's own element rule wins.
+    :where(&) {
+      font-family: var(--wr-donut-chart-center-value-font-family, inherit);
+    }
   }
 
   &__center-label {

@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2832 hook(s) across 123 page(s). A property is here only when the
+ * 2842 hook(s) across 123 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 85 declaration(s) are one component setting
@@ -433,6 +433,7 @@ export const CSS_VARS = {
       { name: "--wr-donut-chart-center-label-color", default: "var(--wr-chart-label)", scope: ".wr-donut-chart__center-label" },
       { name: "--wr-donut-chart-center-label-font-size", default: "var(--wr-chart-label-size)", scope: ".wr-donut-chart__center-label" },
       { name: "--wr-donut-chart-center-label-margin-top", default: "var(--wr-space-xs)", scope: ".wr-donut-chart__center-label" },
+      { name: "--wr-donut-chart-center-value-font-family", default: "inherit", scope: ".wr-donut-chart__center-value" },
       { name: "--wr-donut-chart-center-value-font-size", default: "var(--wr-text-xl)", scope: ".wr-donut-chart__center-value" },
       { name: "--wr-donut-chart-center-value-font-weight", default: "var(--wr-font-weight-semibold)", scope: ".wr-donut-chart__center-value" },
       { name: "--wr-donut-chart-center-value-line-height", default: "var(--wr-leading-tight)", scope: ".wr-donut-chart__center-value" },
@@ -1018,6 +1019,7 @@ export const CSS_VARS = {
       { name: "--wr-calendar-header-gap", default: "var(--wr-space-sm)", scope: ".wr-calendar" },
       { name: "--wr-calendar-header-padding", default: "0", scope: ".wr-calendar" },
       { name: "--wr-calendar-hover-bg", default: "var(--wr-color-hover)", scope: ".wr-calendar" },
+      { name: "--wr-calendar-label-font-family", default: "inherit", scope: ".wr-calendar" },
       { name: "--wr-calendar-label-font-size", default: "var(--wr-text-sm)", scope: ".wr-calendar" },
       { name: "--wr-calendar-label-font-style", default: "normal", scope: ".wr-calendar" },
       { name: "--wr-calendar-label-font-weight", default: "var(--wr-font-weight-semibold)", scope: ".wr-calendar" },
@@ -1069,6 +1071,7 @@ export const CSS_VARS = {
       { name: "--wr-card-font-family", default: "var(--wr-font-family-base)", scope: ".wr-card" },
       { name: "--wr-card-font-size", default: "var(--wr-text-sm)", scope: ".wr-card" },
       { name: "--wr-card-gap", default: "var(--wr-space-sm)", scope: ".wr-card" },
+      { name: "--wr-card-header-font-family", default: "inherit", scope: ".wr-card" },
       { name: "--wr-card-header-font-size", default: "var(--wr-text-base)", scope: ".wr-card" },
       { name: "--wr-card-header-font-weight", default: "var(--wr-font-weight-medium)", scope: ".wr-card" },
       { name: "--wr-card-loading-bg", default: "color-mix(in srgb, var(--wr-color-surface) 50%, transparent)", scope: ".wr-card" },
@@ -1619,6 +1622,7 @@ export const CSS_VARS = {
       { name: "--wr-drawer-title-border", default: "var(--wr-border-base)", scope: ".wr-drawer__title" },
       { name: "--wr-drawer-title-close-gutter", default: "3rem", scope: ".wr-drawer__title" },
       { name: "--wr-drawer-title-color", default: "var(--wr-color-on-surface)", scope: ".wr-drawer__title" },
+      { name: "--wr-drawer-title-font-family", default: "inherit", scope: ".wr-drawer__title" },
       { name: "--wr-drawer-title-font-size", default: "var(--wr-text-lg)", scope: ".wr-drawer__title" },
       { name: "--wr-drawer-title-font-style", default: "normal", scope: ".wr-drawer__title" },
       { name: "--wr-drawer-title-font-weight", default: "var(--wr-font-weight-semibold)", scope: ".wr-drawer__title" },
@@ -2220,6 +2224,7 @@ export const CSS_VARS = {
       { name: "--wr-page-header-subtitle-font-size", default: "var(--wr-text-base)", scope: ".wr-page-header" },
       { name: "--wr-page-header-subtitle-line-height", default: "var(--wr-leading-normal)", scope: ".wr-page-header" },
       { name: "--wr-page-header-title-color", default: "var(--wr-color-on-surface)", scope: ".wr-page-header" },
+      { name: "--wr-page-header-title-font-family", default: "inherit", scope: ".wr-page-header" },
       { name: "--wr-page-header-title-font-size", default: "var(--wr-text-3xl)", scope: ".wr-page-header" },
       { name: "--wr-page-header-title-font-weight", default: "var(--wr-font-weight-bold)", scope: ".wr-page-header" },
       { name: "--wr-page-header-title-line-height", default: "var(--wr-leading-tight)", scope: ".wr-page-header" },
@@ -2393,6 +2398,7 @@ export const CSS_VARS = {
       { name: "--wr-result-padding-x", default: "var(--wr-space-xl)", scope: ".wr-result" },
       { name: "--wr-result-padding-y", default: "var(--wr-space-xl)", scope: ".wr-result" },
       { name: "--wr-result-success-color", default: "var(--wr-color-success-ink)", scope: ".wr-result" },
+      { name: "--wr-result-title-font-family", default: "inherit", scope: ".wr-result" },
       { name: "--wr-result-title-font-size", default: "var(--wr-text-2xl)", scope: ".wr-result" },
       { name: "--wr-result-title-font-weight", default: "var(--wr-font-weight-semibold)", scope: ".wr-result" },
       { name: "--wr-result-title-letter-spacing", default: "var(--wr-tracking-tight)", scope: ".wr-result" },
@@ -2642,7 +2648,9 @@ export const CSS_VARS = {
       { name: "--wr-slider-mark-size", default: "var(--wr-space-sm)", scope: ".wr-slider", overrides: 2 },
       { name: "--wr-slider-thumb", default: "var(--wr-color-surface)", scope: ".wr-slider" },
       { name: "--wr-slider-thumb-border", default: "var(--wr-color-primary)", scope: ".wr-slider", overrides: 1 },
+      { name: "--wr-slider-thumb-border-width", default: "2px", scope: ".wr-slider" },
       { name: "--wr-slider-thumb-height", default: "var(--wr-slider-thumb-size)", scope: ".wr-slider" },
+      { name: "--wr-slider-thumb-image", default: "none", scope: ".wr-slider" },
       { name: "--wr-slider-thumb-radius", default: "50%", scope: ".wr-slider" },
       { name: "--wr-slider-thumb-shadow", default: "none", scope: ".wr-slider" },
       { name: "--wr-slider-thumb-size", default: "1rem", scope: ".wr-slider", overrides: 2 },
@@ -2808,6 +2816,7 @@ export const CSS_VARS = {
       { name: "--wr-switch-spinner", default: "var(--wr-color-primary)", scope: ".wr-switch" },
       { name: "--wr-switch-spinner-size", default: "calc(var(--wr-switch-thumb-size) - 0.25rem)", scope: ".wr-switch" },
       { name: "--wr-switch-thumb", default: "var(--wr-color-surface)", scope: ".wr-switch" },
+      { name: "--wr-switch-thumb-image", default: "none", scope: ".wr-switch" },
       { name: "--wr-switch-thumb-radius", default: "50%", scope: ".wr-switch" },
       { name: "--wr-switch-thumb-shadow", default: "var(--wr-shadow-xs)", scope: ".wr-switch" },
       { name: "--wr-switch-thumb-size", default: "0.875rem", scope: ".wr-switch", overrides: 2 },
@@ -3374,6 +3383,7 @@ export const CSS_VARS = {
       { name: "--wr-typeset-code-bg", default: "var(--wr-color-fill)", scope: ".wr-typeset" },
       { name: "--wr-typeset-counters", default: "var(--wr-color-on-surface-muted)", scope: ".wr-typeset" },
       { name: "--wr-typeset-headings", default: "var(--wr-color-on-surface)", scope: ".wr-typeset" },
+      { name: "--wr-typeset-headings-font-family", default: "inherit", scope: ".wr-typeset" },
       { name: "--wr-typeset-headings-font-weight", default: "var(--wr-font-weight-bold)", scope: ".wr-typeset" },
       { name: "--wr-typeset-hr", default: "var(--wr-border-subtle)", scope: ".wr-typeset" },
       { name: "--wr-typeset-lead", default: "var(--wr-color-on-surface-muted)", scope: ".wr-typeset" },
