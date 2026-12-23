@@ -1,3 +1,9 @@
+import type { WrAlertType } from 'ngwr/alert';
+import type { WrIconName } from 'ngwr/icon';
+
+/** Icons of a theme's own for its messages and statuses. */
+export type ThemeSigns = Partial<Record<WrAlertType | 'fresh', WrIconName>>;
+
 /** What a theme says about each group of controls. */
 export interface ThemeNotes {
   readonly buttons: string;

@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal, ViewEncapsulation } from '@angular/core';
+import { Component, computed, inject, input, signal, ViewEncapsulation } from '@angular/core';
 
 import { Box, ChartNoAxesColumn, Plus, Search, Settings2, ShoppingCart, Users } from 'lucide';
 import { WrTag } from 'ngwr/badge';
@@ -13,7 +13,7 @@ import { WrTable, WrTableCell, type WrTableColumns } from 'ngwr/table';
 import type { WrColor } from 'ngwr/theme';
 import { WrToast } from 'ngwr/toast';
 
-import { ROUTES, wrPath } from '#routes';
+import type { ThemeSigns } from '../theme-page/theme-notes';
 
 interface Order {
   readonly number: number;
@@ -25,14 +25,14 @@ interface Order {
 
 interface Sign {
   readonly color: WrColor;
-  readonly icon: WrIconName;
+  readonly icon: keyof ThemeSigns;
 }
 
 const STATUS: Readonly<Record<string, Sign>> = {
-  New: { color: 'info', icon: 'hand-new' },
-  Unpaid: { color: 'warning', icon: 'hand-care' },
-  Delivered: { color: 'success', icon: 'hand-good' },
-  Cancelled: { color: 'danger', icon: 'hand-bad' },
+  New: { color: 'info', icon: 'fresh' },
+  Unpaid: { color: 'warning', icon: 'warning' },
+  Delivered: { color: 'success', icon: 'success' },
+  Cancelled: { color: 'danger', icon: 'danger' },
 };
 
 const SHELF: Readonly<Record<string, string>> = {
@@ -42,9 +42,12 @@ const SHELF: Readonly<Record<string, string>> = {
   Paper: 'var(--wr-chart-4)',
 };
 
-/** The office of a small shop, built of plain ngwr parts. A new order takes a cup from the stock. */
+/**
+ * The office of a small shop, built of plain ngwr parts: an ordinary screen for
+ * any theme to wear. A new order takes a cup from the stock.
+ */
 @Component({
-  selector: 'ngwr-tanakoike-shop',
+  selector: 'ngwr-theme-shop',
   templateUrl: './shop.html',
   styleUrl: './shop.scss',
   // It turns the rows of `wr-sidebar` into a strip on a phone.
@@ -80,6 +83,11 @@ const SHELF: Readonly<Record<string, string>> = {
 export class Shop {
   private readonly toast = inject(WrToast);
 
+  /** The page it stands on, which the current row of the menu links to. */
+  readonly url = input.required<string>();
+  /** Icons of the theme's own for the statuses. Without them a tag shows only its colour. */
+  readonly signs = input<ThemeSigns>({});
+
   private readonly added = signal(0);
   protected readonly search = signal('');
 
@@ -88,14 +96,17 @@ export class Shop {
       title: 'Orders',
       icon: 'cart',
       count: 128 + this.added(),
-      url: [wrPath(ROUTES.themes, ROUTES.themes.tanakoike)],
+      url: [this.url()],
     },
     ...[
       { title: 'Products', icon: 'box' },
       { title: 'Customers', icon: 'users' },
       { title: 'Reports', icon: 'chart' },
       { title: 'Settings', icon: 'settings' },
-    ].map(row => ({ ...row, action: () => void this.toast.info(`${row.title} are in the other box.`) })),
+    ].map(row => ({
+      ...row,
+      action: () => void this.toast.info(`${row.title}: only the orders are open on this page.`),
+    })),
   ]);
 
   protected readonly count = computed(() => 1248 + this.added());
@@ -132,6 +143,10 @@ export class Shop {
 
   protected sign(status: unknown): Sign {
     return STATUS[String(status)] ?? STATUS['New'];
+  }
+
+  protected icon(sign: Sign): WrIconName | null {
+    return this.signs()[sign.icon] ?? null;
   }
 
   protected shelfColor(shelf: unknown): string {

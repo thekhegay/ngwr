@@ -1,0 +1,29 @@
+<div class="ngwr-route">
+  <svg class="ngwr-route__branch" aria-hidden="true"><path d="M4 4 62 62H2000" /></svg>
+
+  <ol class="ngwr-route__line" [style.--at]="at()">
+    @for (stop of stops; track stop.name) {
+      <li>
+        <button
+          class="ngwr-route__stop"
+          type="button"
+          [class.ngwr-route__stop--done]="$index < at()"
+          [class.ngwr-route__stop--now]="$index === at()"
+          [attr.aria-current]="$index === at() ? 'step' : null"
+          (click)="at.set($index)"
+        >
+          <span class="ngwr-route__name">{{ stop.name }}</span>
+          <span class="ngwr-route__mark" aria-hidden="true"></span>
+          <span class="ngwr-route__time">{{ stop.time }}</span>
+        </button>
+      </li>
+    }
+  </ol>
+  <p class="ngwr-route__return"><strong>Returns</strong> until January 6</p>
+
+  <div class="ngwr-route__row">
+    <button wr-btn type="button" color="primary" (click)="next()">{{ last() ? 'Start again' : 'Next stop' }}</button>
+    <button wr-btn type="button" [disabled]="at() === 0" (click)="back()">Back</button>
+    <span class="ngwr-route__left" aria-live="polite">{{ left() }}</span>
+  </div>
+</div>

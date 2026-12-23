@@ -51,7 +51,7 @@
           @for (item of stock(); track item.name) {
             <li>
               <span>{{ item.name }}</span>
-              <wr-tag [color]="item.color" [icon]="item.icon">{{ item.left ? `${item.left} pcs` : 'None' }}</wr-tag>
+              <wr-tag [color]="item.color" [icon]="icon(item)">{{ item.left ? `${item.left} pcs` : 'None' }}</wr-tag>
               <wr-progress
                 size="sm"
                 [ariaLabel]="item.name"
@@ -69,7 +69,7 @@
         <span class="ngwr-shop__shelf" [style.--shelf]="shelfColor(value)">{{ value }}</span>
       </ng-template>
       <ng-template wrTableCell="status" let-value>
-        <wr-tag [color]="sign(value).color" [icon]="sign(value).icon">{{ value }}</wr-tag>
+        <wr-tag [color]="sign(value).color" [icon]="icon(sign(value))">{{ value }}</wr-tag>
       </ng-template>
     </wr-table>
   </div>

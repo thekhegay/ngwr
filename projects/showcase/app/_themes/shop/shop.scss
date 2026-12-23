@@ -1,15 +1,18 @@
-ngwr-tanakoike-shop {
+ngwr-theme-shop {
   display: block;
   container-type: inline-size;
 }
 
+// A theme's page shapes it through the custom properties read here.
 .ngwr-shop {
+  --ngwr-shop-box: var(--ngwr-shop-radius, var(--wr-radius-lg));
+
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   overflow: clip;
   border: solid var(--wr-border-strong);
-  border-width: 3px 3px 4px 4px; // rtl-ok: one hand draws the line, in RTL too
-  border-radius: 26px 33px 24px 35px / 34px 25px 35px 27px;
+  border-width: var(--ngwr-shop-edge, 2px);
+  border-radius: var(--ngwr-shop-box);
   background: var(--wr-color-surface);
 
   @container (width >= 56rem) {
@@ -19,25 +22,16 @@ ngwr-tanakoike-shop {
   &__brand {
     display: block;
     padding: 0.5rem 0.75rem 0.75rem;
+    padding-inline-start: var(--ngwr-shop-brand-indent, 0.75rem);
     font-size: 1.1875rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    font-weight: var(--ngwr-shop-weight, 600);
+    letter-spacing: var(--ngwr-shop-tracking, -0.01em);
   }
 
-  // A strip to swipe where a column has no room.
+  // The menu stands over the orders here, under the heading of the section.
   @container (width < 56rem) {
     &__brand {
       display: none;
-    }
-
-    &__menu .wr-sidebar__inner {
-      display: flex;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
-    &__menu li {
-      flex: none;
     }
   }
 
@@ -52,6 +46,10 @@ ngwr-tanakoike-shop {
     @container (width >= 40rem) {
       padding: 1.625rem 1.875rem 1.875rem;
     }
+
+    @container (width >= 56rem) {
+      border-inline-start: var(--ngwr-shop-divider, 0) solid var(--wr-border-strong);
+    }
   }
 
   &__bar {
@@ -63,10 +61,10 @@ ngwr-tanakoike-shop {
     h3 {
       margin: 0;
       margin-inline-end: auto;
-      font-size: 1.875rem;
-      font-weight: 700;
+      font-size: var(--ngwr-shop-title-size, 1.625rem);
+      font-weight: var(--ngwr-shop-weight, 600);
       line-height: 1.2;
-      letter-spacing: -0.035em;
+      letter-spacing: var(--ngwr-shop-tracking, -0.01em);
     }
   }
 
@@ -90,9 +88,9 @@ ngwr-tanakoike-shop {
     }
 
     .wr-statistic {
-      padding: 0.875rem 1.125rem;
-      border-radius: 26px 33px 24px 35px / 34px 25px 35px 27px;
-      background: var(--wr-color-hover);
+      padding: var(--ngwr-shop-number-padding, 0);
+      border-radius: var(--ngwr-shop-box);
+      background: var(--ngwr-shop-number-bg, none);
     }
 
     small {
@@ -114,8 +112,8 @@ ngwr-tanakoike-shop {
   h4 {
     margin: 0 0 0.875rem;
     font-size: 1.125rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    font-weight: var(--ngwr-shop-weight, 600);
+    letter-spacing: var(--ngwr-shop-tracking, -0.01em);
   }
 
   &__stock {
@@ -132,7 +130,7 @@ ngwr-tanakoike-shop {
     }
 
     li + li {
-      border-block-start: 1px solid var(--wr-color-gray-4);
+      border-block-start: var(--ngwr-shop-rule, 0) solid var(--wr-color-gray-4);
     }
 
     .wr-progress {
@@ -149,7 +147,7 @@ ngwr-tanakoike-shop {
       content: '';
       width: 0.75rem;
       height: 0.75rem;
-      border-radius: 4px 5px 3px 6px;
+      border-radius: var(--ngwr-shop-swatch-radius, 0);
       background: var(--shelf);
     }
   }

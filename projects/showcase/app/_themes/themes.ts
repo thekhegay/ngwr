@@ -8,6 +8,7 @@ import { WrTypography } from 'ngwr/typography';
 
 import { Footer } from '../_layout/footer/footer';
 
+import { BeckstonCover } from './beckston/cover/cover';
 import { BrockingerCover } from './brockinger/cover/cover';
 import { DanneburnCover } from './danneburn/cover/cover';
 import { RamsiveCover } from './ramsive/cover/cover';
@@ -30,6 +31,7 @@ import { ROUTES, wrPath } from '#routes';
     WrButton,
     WrTag,
     WrTypography,
+    BeckstonCover,
     BrockingerCover,
     DanneburnCover,
     DocCodeComponent,

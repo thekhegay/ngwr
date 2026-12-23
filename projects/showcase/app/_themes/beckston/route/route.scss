@@ -1,0 +1,217 @@
+@use 'lib/styles/breakpoints' as bp;
+@use 'showcase/styles/mixins' as site;
+
+:host {
+  display: block;
+}
+
+.ngwr-route {
+  --line: var(--wr-chart-1);
+  --ahead: var(--wr-beckston-hair, var(--wr-border-base));
+
+  position: relative;
+
+  &__line {
+    position: relative;
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    // The way ahead, and the part of it already behind.
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      background: var(--ahead);
+    }
+
+    &::after {
+      background: var(--line);
+    }
+
+    @include bp.media-up(md) {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+
+      &::before,
+      &::after {
+        inset-block-start: 2rem;
+        inset-inline-start: calc(10% - 5px);
+        width: calc(80% + 10px);
+        height: 10px;
+      }
+
+      &::after {
+        width: calc(var(--at) * 20% + 10px);
+        @include site.transition(width);
+      }
+    }
+
+    @include bp.media-down(md) {
+      &::before,
+      &::after {
+        inset-block-start: 1.625rem;
+        inset-inline-start: 11px;
+        width: 10px;
+        height: calc(100% - 3.25rem);
+      }
+
+      &::after {
+        height: calc(var(--at) * 3.25rem);
+        @include site.transition(height);
+      }
+    }
+  }
+
+  &__stop {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+
+    &:hover .ngwr-route__name {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.25rem;
+    }
+
+    &:focus-visible {
+      @include site.focus-ring;
+    }
+
+    @include bp.media-up(md) {
+      justify-items: center;
+    }
+
+    @include bp.media-down(md) {
+      grid-template-columns: 2rem minmax(0, 1fr) auto;
+      align-items: center;
+      justify-items: start;
+      gap: 0.75rem;
+      height: 3.25rem;
+    }
+  }
+
+  &__name {
+    @include bp.media-up(md) {
+      height: 1.625rem;
+      line-height: 1.625rem;
+    }
+
+    @include bp.media-down(md) {
+      order: 1;
+    }
+  }
+
+  // A tick for a stop. It stands on the line, on the side of the name.
+  &__mark {
+    background: var(--ahead);
+
+    @include bp.media-up(md) {
+      width: 10px;
+      height: 13px;
+      margin-block: -1px 1.5rem;
+    }
+
+    @include bp.media-down(md) {
+      width: 22px;
+      height: 10px;
+      margin-inline-start: 11px;
+    }
+  }
+
+  &__time {
+    color: var(--wr-color-on-surface-muted);
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+
+    @include bp.media-down(md) {
+      order: 2;
+    }
+  }
+
+  &__stop--done .ngwr-route__mark {
+    background: var(--line);
+  }
+
+  // A ring for "you are here".
+  &__stop--now {
+    .ngwr-route__name {
+      font-weight: 600;
+    }
+
+    .ngwr-route__mark {
+      width: 30px;
+      height: 30px;
+      border: 6px solid var(--wr-color-on-surface);
+      border-radius: 50%;
+      background: var(--wr-color-canvas);
+
+      @include bp.media-up(md) {
+        margin-block: -4px 10px;
+      }
+
+      @include bp.media-down(md) {
+        margin-inline-start: 1px;
+      }
+    }
+  }
+
+  &__branch {
+    position: absolute;
+    inset-block-start: 2.3125rem;
+    inset-inline: calc(50% + 2.875rem) 0;
+    width: calc(50% - 2.875rem);
+    height: 4.5rem;
+    fill: none;
+    stroke: var(--wr-chart-6);
+    stroke-linejoin: round;
+    stroke-width: 8;
+
+    &:dir(rtl) {
+      scale: -1 1;
+    }
+
+    @include bp.media-down(md) {
+      display: none;
+    }
+  }
+
+  &__return {
+    margin: 1.75rem 0 0;
+    color: var(--wr-color-on-surface-muted);
+
+    strong {
+      color: var(--wr-color-on-surface);
+      font-weight: 600;
+    }
+
+    @include bp.media-up(md) {
+      text-align: end;
+    }
+
+    @include bp.media-down(md) {
+      margin: 0.75rem 0 0;
+      padding-inline-start: 2.75rem;
+    }
+  }
+
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-block-start: 1.375rem;
+  }
+
+  &__left {
+    color: var(--wr-color-on-surface-muted);
+  }
+}

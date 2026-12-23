@@ -2,6 +2,7 @@ import { Component, DestroyRef, inject } from '@angular/core';
 
 import { provideWrIcons } from 'ngwr/icon';
 
+import { Shop } from '../shop/shop';
 import type { ThemeNotes } from '../theme-page/theme-notes';
 import { ThemePage } from '../theme-page/theme-page';
 import { ThemeSection } from '../theme-section/theme-section';
@@ -10,7 +11,6 @@ import { Cat } from './cat/cat';
 import { Cup } from './cup/cup';
 import { FACES, HAND_ICONS } from './hand';
 import { Poster } from './poster/poster';
-import { Shop } from './shop/shop';
 
 import { MetaService, WornTheme } from '#core/services';
 import { ROUTES, wrLink, wrPath } from '#routes';
@@ -27,6 +27,7 @@ const component = reference.components;
 })
 export default class ThemeTanakoikePage {
   protected readonly guide = wrPath(guides, guides.themes, guides.themes.tanakoike);
+  protected readonly url = wrPath(ROUTES.themes, ROUTES.themes.tanakoike);
 
   protected readonly shop = [
     wrLink(reference, component, component.sidebar),
