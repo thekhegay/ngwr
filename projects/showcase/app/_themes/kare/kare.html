@@ -1,0 +1,19 @@
+<ngwr-theme-page name="kare" label="Kare" layout="pixel" [notes]="notes" [guide]="guide" [signs]="signs">
+  <ngwr-kare-poster themePoster [(pattern)]="pattern" />
+
+  <ngwr-theme-section
+    title="Icons"
+    note="Each fits a grid of 16 by 16. The chosen one is its negative."
+    [parts]="icons"
+  >
+    <ngwr-kare-icons />
+  </ngwr-theme-section>
+
+  <ngwr-theme-section
+    title="At work"
+    note="There is no grey: a pattern stands where a tone would. Colour is left to statuses and charts."
+    [parts]="shop"
+  >
+    <ngwr-theme-shop [url]="url" [signs]="signs" />
+  </ngwr-theme-section>
+</ngwr-theme-page>

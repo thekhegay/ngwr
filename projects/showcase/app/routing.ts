@@ -50,6 +50,10 @@ export const routing: Routes = [
     loadComponent: () => import('./_themes/ratzlaff/ratzlaff'),
   },
   {
+    path: `${ROUTES.themes.path}/${ROUTES.themes.kare.path}`,
+    loadComponent: () => import('./_themes/kare/kare'),
+  },
+  {
     path: '',
     loadComponent: () => import('#layout'),
     children: [

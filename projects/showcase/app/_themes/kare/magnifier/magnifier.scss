@@ -1,0 +1,128 @@
+@use 'lib/styles/breakpoints' as bp;
+@use 'showcase/styles/mixins' as site;
+
+:host {
+  display: block;
+}
+
+.ngwr-magnifier {
+  display: grid;
+  grid-template-columns: auto 20rem 4rem;
+  gap: 1rem 1.125rem;
+  padding: 1.125rem;
+
+  @include bp.media-down(md) {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 0.75rem;
+  }
+
+  svg {
+    display: block;
+    fill: currentColor;
+    shape-rendering: crispEdges;
+  }
+
+  &__side {
+    display: grid;
+    align-content: start;
+    gap: 0.375rem;
+  }
+
+  &__pick {
+    display: grid;
+    place-items: center;
+    width: 2.875rem;
+    height: 2.875rem;
+    padding: 0;
+    border: 1px solid transparent;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+
+    &:hover {
+      border-color: currentColor;
+    }
+
+    &[aria-pressed='true'] {
+      background: var(--wr-color-on-surface);
+      color: var(--wr-color-surface);
+    }
+
+    &:focus-visible {
+      @include site.focus-ring;
+      outline-offset: 1px;
+    }
+
+    svg {
+      width: 2rem;
+      height: 2rem;
+    }
+
+    @include bp.media-down(md) {
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+  }
+
+  &__glass {
+    align-self: start;
+    aspect-ratio: 1;
+    cursor: crosshair;
+    // A finger draws here instead of scrolling the page.
+    touch-action: none;
+
+    &:focus-visible {
+      @include site.focus-ring;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+  }
+
+  &__cursor {
+    display: none;
+    fill: none;
+    stroke: var(--wr-focus-ring-color);
+    stroke-width: 3px;
+
+    .ngwr-magnifier__glass:focus-visible & {
+      display: block;
+    }
+  }
+
+  &__small {
+    display: grid;
+    align-content: start;
+    justify-items: center;
+    gap: 0.5rem;
+
+    svg + small + svg {
+      margin-block-start: 0.875rem;
+    }
+
+    small {
+      color: var(--wr-color-on-surface-muted);
+      font-size: 0.8125rem;
+    }
+
+    @include bp.media-down(md) {
+      display: none;
+    }
+  }
+
+  &__hint {
+    grid-column: 2 / -1;
+    margin: 0;
+    color: var(--wr-color-on-surface-muted);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+
+    @include bp.media-down(md) {
+      grid-column: 1 / -1;
+    }
+  }
+}

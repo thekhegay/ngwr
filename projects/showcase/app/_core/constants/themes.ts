@@ -38,4 +38,5 @@ export const SITE_THEMES: readonly SiteTheme[] = [
     line: 'A tribute to Harry Beck and Edward Johnston',
   },
   { value: 'ratzlaff', label: 'Ratzlaff', line: 'A tribute to Cordell Ratzlaff' },
+  { value: 'kare', label: 'Kare', line: 'A tribute to Susan Kare' },
 ];

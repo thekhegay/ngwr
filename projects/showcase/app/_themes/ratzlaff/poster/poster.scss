@@ -1,5 +1,6 @@
 @use 'lib/styles/breakpoints' as bp;
 @use 'showcase/styles/mixins' as site;
+@use '../../dyes';
 @use '../gel';
 
 :host {
@@ -363,25 +364,13 @@
   }
 
   &__dyes {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
-    gap: 1.5rem 1rem;
-    margin: 1.75rem 0 0;
-    padding: 0;
-    list-style: none;
-
-    @include bp.media-up(xl) {
-      grid-template-columns: repeat(7, minmax(0, 1fr));
-    }
+    @include dyes.list;
   }
 
   &__dye {
-    font-size: 0.8125rem;
-    line-height: 1.4;
+    @include dyes.dye;
 
     strong {
-      display: block;
-      font-size: 0.9375rem;
       font-weight: 600;
     }
   }

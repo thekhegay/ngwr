@@ -2,7 +2,6 @@ import { Component, computed, inject, input, signal, ViewEncapsulation } from '@
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 
-import { Download, Plus } from 'lucide';
 import { WrAlert } from 'ngwr/alert';
 import { WrAvatar } from 'ngwr/avatar';
 import { WrTag } from 'ngwr/badge';
@@ -17,7 +16,7 @@ import { WrCheckbox } from 'ngwr/checkbox';
 import { WrDatePicker } from 'ngwr/date-picker';
 import { WrFileUpload } from 'ngwr/file-upload';
 import { WrForm, WrFormError, WrFormField, WrFormSpan } from 'ngwr/form';
-import { provideWrIcons, wrLucideIcons, type WrIconName } from 'ngwr/icon';
+import type { WrIconName } from 'ngwr/icon';
 import { WrInput, WrInputGroup, WrInputSuffix } from 'ngwr/input';
 import { WrInputOtp } from 'ngwr/input-otp';
 import { WrKbd } from 'ngwr/keyboard';
@@ -49,7 +48,7 @@ import type { ThemeNotes, ThemeSigns } from './theme-notes';
 
 import { ROUTES, wrLink, wrPath } from '#routes';
 
-type Layout = 'poster' | 'banner' | 'panels' | 'manual' | 'label' | 'line' | 'desk';
+type Layout = 'poster' | 'banner' | 'panels' | 'manual' | 'label' | 'line' | 'desk' | 'pixel';
 type Period = 'day' | 'week' | 'month' | 'year';
 
 interface Order {
@@ -84,6 +83,7 @@ const CHARTS: Readonly<
   label: { axis: false, bars: 270, ring: 220, thickness: 0, round: true, pie: true },
   line: { axis: false, bars: 240, ring: 200, thickness: 32, round: false },
   desk: { axis: false, bars: 240, ring: 220, thickness: 0, round: true, pie: true, area: true },
+  pixel: { axis: false, bars: 240, ring: 200, thickness: 0, round: false, pie: true },
 };
 
 /**
@@ -91,7 +91,8 @@ const CHARTS: Readonly<
  * layouts are the ways the themes set a page: a poster's ruled columns, a
  * banner over each section, panels on a canvas, a page of a manual, a label with
  * its name large and the words at the far side, a line of text over a body, and
- * the same line without a rule, for a desk with windows on it.
+ * the same line without a rule, for a desk with windows on it or for one drawn in
+ * single cells.
  */
 @Component({
   selector: 'ngwr-theme-page',
@@ -153,7 +154,6 @@ const CHARTS: Readonly<
     WrTextarea,
     WrTypography,
   ],
-  providers: [provideWrIcons(wrLucideIcons({ download: Download, plus: Plus }))],
 })
 export class ThemePage {
   private readonly theme = inject(WrTheme);

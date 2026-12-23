@@ -1,0 +1,26 @@
+@use 'lib/styles/breakpoints' as bp;
+
+// The row of materials under a poster: a sample, a name and what it is for. The
+// sample is the theme's own. Declares no rules, so an emulated sheet may load it.
+@mixin list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 1.5rem 1rem;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+
+  @include bp.media-up(xl) {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+}
+
+@mixin dye {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+
+  strong {
+    display: block;
+    font-size: 0.9375rem;
+  }
+}

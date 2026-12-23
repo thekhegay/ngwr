@@ -1,15 +1,13 @@
 import { Component } from '@angular/core';
 
-import { Download, Trash2 } from 'lucide';
 import { WrButton } from 'ngwr/button';
 import { WrDropdown, WrDropdownItem, WrDropdownMenu } from 'ngwr/dropdown';
-import { provideWrIcons, wrLucideIcons, type WrIconName } from 'ngwr/icon';
+import type { WrIconName } from 'ngwr/icon';
 
 @Component({
   selector: 'ngwr-dropdown-preview',
   host: { class: 'ngwr-preview ngwr-preview--stack' },
   imports: [WrButton, WrDropdown, WrDropdownItem, WrDropdownMenu],
-  providers: [provideWrIcons(wrLucideIcons({ download: Download, trash: Trash2 }))],
   template: `
     <button type="button" wr-btn color="primary" [wrDropdown]="menu">Actions</button>
     <wr-dropdown-menu #menu>

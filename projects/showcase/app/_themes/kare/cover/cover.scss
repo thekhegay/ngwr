@@ -1,0 +1,31 @@
+:host {
+  display: block;
+}
+
+.ngwr-kare-cover {
+  --ngwr-kare-paper: #ffffff;
+
+  display: block;
+  width: 100%;
+  color: #000000;
+  direction: ltr;
+  fill: currentColor;
+
+  &__paper {
+    fill: #ffffff;
+    stroke: currentColor;
+    stroke-width: 2;
+  }
+
+  &__cup {
+    --live: calc(var(--ngwr-cover-live, 0) * 100%);
+
+    rect {
+      fill: color-mix(in srgb, #000000 var(--live), #ffffff);
+    }
+
+    path {
+      fill: color-mix(in srgb, #ffffff var(--live), #000000);
+    }
+  }
+}

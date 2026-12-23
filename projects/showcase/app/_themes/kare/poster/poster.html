@@ -1,0 +1,87 @@
+<section class="ngwr-poster">
+  <div class="ngwr-poster__menu">
+    <div class="container ngwr-poster__menus">
+      <strong class="ngwr-poster__brand">ngwr</strong>
+      <button type="button" class="ngwr-poster__pull" [arrow]="false" [wrDropdown]="edit">Edit</button>
+      <button type="button" class="ngwr-poster__pull" [arrow]="false" [wrDropdown]="cover">Pattern</button>
+      <span class="ngwr-poster__clock">{{ now() }}</span>
+    </div>
+
+    <wr-dropdown-menu #edit>
+      <wr-dropdown-item [disabled]="!lens.canUndo()" (click)="lens.undo()">Undo</wr-dropdown-item>
+      <wr-dropdown-item (click)="lens.flip()">Flip</wr-dropdown-item>
+      <wr-dropdown-item (click)="lens.invert()">Invert</wr-dropdown-item>
+      <wr-dropdown-item (click)="lens.clear()">Clear</wr-dropdown-item>
+    </wr-dropdown-menu>
+    <wr-dropdown-menu #cover>
+      @for (item of patterns; track item.name) {
+        <wr-dropdown-item radio [checked]="pattern() === $index" (click)="pattern.set($index)">
+          {{ item.name }}
+        </wr-dropdown-item>
+      }
+    </wr-dropdown-menu>
+  </div>
+
+  <div class="ngwr-poster__desk">
+    <ngwr-kare-window
+      class="ngwr-poster__window"
+      caption="ngwr theme"
+      cdkDrag
+      cdkDragBoundary=".ngwr-poster__desk"
+      [class.ngwr-poster__window--front]="front() === 'theme'"
+      (cdkDragStarted)="front.set('theme')"
+    >
+      <div class="ngwr-poster__body">
+        <h1 class="ngwr-poster__name">
+          <span class="cdk-visually-hidden">kare</span>
+          <svg viewBox="0 0 32 11" shape-rendering="crispEdges" aria-hidden="true"><g ngwr-kare-word></g></svg>
+        </h1>
+        <p>
+          A tribute to Susan Kare, who in 1983 drew the icons, the type and the patterns of a computer in single cells.
+          Everything here is drawn anew.
+        </p>
+        <p class="ngwr-poster__note">Not affiliated with or endorsed by the designer or any past employer.</p>
+        <div class="ngwr-poster__row">
+          <a wr-btn class="ngwr-poster__ring" [routerLink]="guide">Add it to your app</a>
+          <button wr-btn type="button" (click)="lens.start()">Draw your own</button>
+        </div>
+      </div>
+    </ngwr-kare-window>
+
+    <ngwr-kare-window
+      class="ngwr-poster__window"
+      caption="Magnifier"
+      cdkDrag
+      cdkDragBoundary=".ngwr-poster__desk"
+      [class.ngwr-poster__window--front]="front() === 'glass'"
+      (cdkDragStarted)="front.set('glass')"
+    >
+      <ngwr-kare-magnifier #lens />
+    </ngwr-kare-window>
+  </div>
+
+  <div class="ngwr-poster__patterns" role="group" aria-label="Pattern of the desk">
+    @for (item of patterns; track item.name) {
+      <button
+        type="button"
+        class="ngwr-poster__pattern"
+        [attr.aria-label]="item.name"
+        [attr.aria-pressed]="pattern() === $index"
+        [style.--pattern]="item.image"
+        (click)="pattern.set($index)"
+      ></button>
+    }
+  </div>
+</section>
+
+<div class="container">
+  <ul class="ngwr-poster__dyes" aria-label="Materials">
+    @for (dye of dyes; track dye.name) {
+      <li class="ngwr-poster__dye">
+        <span class="ngwr-poster__sample" [style.background]="dye.tint"></span>
+        <strong>{{ dye.name }}</strong>
+        {{ dye.use }}
+      </li>
+    }
+  </ul>
+</div>
