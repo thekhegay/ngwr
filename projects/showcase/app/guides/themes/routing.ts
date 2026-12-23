@@ -12,4 +12,5 @@ export default [
   { path: t.rodkovsky.path, loadComponent: () => import('./rodkovsky/rodkovsky') },
   { path: t.danneburn.path, loadComponent: () => import('./danneburn/danneburn') },
   { path: t.tanakoike.path, loadComponent: () => import('./tanakoike/tanakoike') },
+  { path: t.beckston.path, loadComponent: () => import('./beckston/beckston') },
 ] satisfies Routes;

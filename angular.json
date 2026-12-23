@@ -144,6 +144,11 @@
                 "input": "projects/showcase/styles/themes/tanakoike.scss",
                 "bundleName": "theme-tanakoike",
                 "inject": false
+              },
+              {
+                "input": "projects/showcase/styles/themes/beckston.scss",
+                "bundleName": "theme-beckston",
+                "inject": false
               }
             ],
             "stylePreprocessorOptions": {
