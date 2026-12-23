@@ -107,6 +107,18 @@ describe('WrInputNumber and the interface language', () => {
     expect(host.value()).toBe(1234);
   });
 
+  it('reads an empty field in the language it was switched to', async () => {
+    const host = await mount([i18n(['en', 'de'])]);
+    await type('1.5');
+    await type('');
+    await blur();
+    expect(host.value()).toBeNull();
+
+    await use('de');
+    await type('1,234');
+    expect(host.value()).toBe(1.234);
+  });
+
   it('follows the switch in decimal mode', async () => {
     const host = await mount([i18n(['en', 'ru'])]);
     expect(field(1).value).toBe('1,234.50');

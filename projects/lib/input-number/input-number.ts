@@ -381,6 +381,9 @@ export class WrInputNumber<M extends WrInputNumberMode = 'number'> implements Fo
     // input (e.g. mid-typed grouping or a value that is still being clamped).
     effect(() => {
       const v = this.value();
+      // Read here even when nothing is printed: the locale is lazy, and an empty
+      // field would take the one of its last text into the next edit.
+      this.locale();
       // While focused only this component's own edits are left alone; a model
       // that differs from the last one it committed was written from outside.
       if (this.focused() && Object.is(v, this.lastCommitted)) return;
