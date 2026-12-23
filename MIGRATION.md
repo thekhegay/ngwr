@@ -88,6 +88,10 @@ A region stays. While `LOCALE_ID` is a region of the interface language, numbers
 `LOCALE_ID` `de-CH` and `defaultLocale: 'de'` the format is still Swiss, and typed `1.500` is 1.5.
 `wrLocale()` from `ngwr/utils` is the same rule for your own code.
 
+**Dates keep the region too.** With `LOCALE_ID` `en-GB` and `defaultLocale: 'en'` they were written
+the American way: 12 November was `11/12/2026`, and the week began on Sunday. Now it is `12/11/2026`,
+and the week begins on Monday. `withDates({ locale })` still pins another.
+
 `wr-pagination`, `wr-badge`, `wr-statistic`, the counters, `wr-file-upload` and the charts
 still read `LOCALE_ID`.
 

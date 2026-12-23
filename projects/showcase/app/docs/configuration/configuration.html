@@ -241,9 +241,12 @@
     <ul>
       <li>The first row that applies wins.</li>
       <li>
+        A <code>LOCALE_ID</code> that is a region of the language stays, for dates and numbers: with
+        <code>en-GB</code> and an interface in <code>en</code>, dates stay British.
+      </li>
+      <li>
         Number pipes and <code>wr-input-number</code> read <code>wrLocale()</code> from <code>ngwr/utils</code>: the
-        language of <code>provideWrI18n()</code>, else <code>LOCALE_ID</code>. A <code>LOCALE_ID</code> such as
-        <code>de-CH</code> stays while the language is <code>de</code>. A date pin does not reach them.
+        language of <code>provideWrI18n()</code>, else <code>LOCALE_ID</code>. A date pin does not reach them.
       </li>
       <li>
         Your own adapter, or a component that calls <code>Intl</code> itself, reads <code>wrDateLocale()</code> from
