@@ -285,6 +285,27 @@ describe('howlivan theme', { timeout: COMPILE_TIMEOUT }, () => {
     expect(button.get('--wr-focus-ring-offset')).toMatch(/^-\d+px$/);
   });
 
+  it('keeps a pressed segment of a group pressed in', () => {
+    const segment = themeOf('.wr-btn-group > .wr-btn.wr-btn--pressed');
+    expect(segment.get('--wr-btn-group-segment-shadow')).toBe('var(--wr-btn-pressed-shadow)');
+    expect(segment.get('--wr-btn-group-raised-shadow')).toBe('var(--wr-btn-pressed-shadow)');
+  });
+
+  it('tells the row of a menu under the keyboard from the one under the pointer', () => {
+    for (const row of ['.wr-dropdown-item', '.wr-context-menu-item']) {
+      const focus = themeOf(`${row}:focus-visible`);
+      expect(focus.get('--wr-focus-ring-style'), row).toBe('dotted');
+      expect(focus.get('--wr-focus-ring-width'), row).toBe('1px');
+    }
+  });
+
+  it('draws the focus of a chosen day in the colour that reads on its fill', () => {
+    const day = themed.find(rule => declarations(rule.body).has('--wr-calendar-selected-focus-color'));
+    expect(declarations(day?.body ?? '').get('--wr-calendar-selected-focus-color')).toBe(
+      'var(--wr-color-primary-contrast)'
+    );
+  });
+
   it('draws one line round a field with round ends, not the straight lines of a well', () => {
     for (const block of ['input', 'input-group', 'textarea', 'select', 'cascader', 'input-otp']) {
       const round = themed.filter(
@@ -355,7 +376,9 @@ describe('howlivan theme', { timeout: COMPILE_TIMEOUT }, () => {
     expect(plates?.selector).toContain(':not(.wr-window--os-macos)');
   });
 
-  it('gives a finger caption buttons of 24px and more', () => {
+  it('stands caption buttons 24px apart, and gives a finger 24px each way', () => {
+    const plate = themed.find(rule => !rule.media && declarations(rule.body).has('--wr-window-chrome-action-width'));
+    expect(declarations(plate?.body ?? '').get('--wr-window-chrome-action-width')).toBe('1.5rem');
     const touch = all.filter(rule => rule.media && rule.selector.includes('.wr-window'));
     const set = new Map(touch.flatMap(rule => [...declarations(rule.body)]));
     expect(parseFloat(set.get('--wr-window-action-size') ?? '') * 16).toBeGreaterThanOrEqual(24);
