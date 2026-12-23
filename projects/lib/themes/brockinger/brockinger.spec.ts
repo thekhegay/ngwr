@@ -677,7 +677,7 @@ const HOOKS: [
     '1px',
     '.wr-tabs__strip',
     'box-shadow',
-    'inset 0 calc(-1 * var(--wr-tabs-border-width)) 0 var(--wr-tabs-border)',
+    'var(--wr-tabs-strip-shadow, inset 0 calc(-1 * var(--wr-tabs-border-width)) 0 var(--wr-tabs-border))',
   ],
   [
     'toast',

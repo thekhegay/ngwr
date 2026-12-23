@@ -42,6 +42,16 @@
   // What lies under the tabs. A line drawn here with `local` runs with them, over
   // the scrollbar of a strip that has one, and `--wr-tabs-border` runs under it.
   --wr-tabs-strip-bg: none;
+  // The strip as one plate, for a theme that joins the tabs in a capsule: its
+  // corners, a shadow in place of the line under it, a width of its own and the
+  // room beside it.
+  // Unset, the shadow is that line and the strip fills the row.
+  --wr-tabs-strip-radius: 0px;
+  --wr-tabs-strip-shadow: initial;
+  --wr-tabs-strip-inline-size: auto;
+  --wr-tabs-strip-margin: 0px;
+  // A rim on a tab, for a theme whose open tab is a plate of its own.
+  --wr-tabs-tab-shadow: none;
   // A lamp before the open tab's title, drawn once `--wr-tabs-lamp` is `''`.
   --wr-tabs-lamp: none;
   --wr-tabs-lamp-size: 0px;
@@ -91,13 +101,17 @@
     display: flex;
     align-items: stretch;
     gap: var(--wr-tabs-strip-gap);
+    inline-size: var(--wr-tabs-strip-inline-size);
+    max-inline-size: 100%;
+    margin-inline: var(--wr-tabs-strip-margin);
     padding-inline: var(--wr-tabs-strip-padding);
     background: var(--wr-tabs-strip-bg);
+    border-radius: var(--wr-tabs-strip-radius);
     // The hairline is an inset shadow, not `border-bottom` — the strip
     // clips overflow (see below), which would cut off tabs pulled down
     // with a negative margin; the shadow lets the active indicator paint
     // directly over the line instead.
-    box-shadow: inset 0 calc(-1 * var(--wr-tabs-border-width)) 0 var(--wr-tabs-border);
+    box-shadow: var(--wr-tabs-strip-shadow, inset 0 calc(-1 * var(--wr-tabs-border-width)) 0 var(--wr-tabs-border));
     // `overflow-x: auto` alone reserves space for a vertical scrollbar in
     // browsers that don't use overlay scrollbars (Firefox/some Safari) —
     // showing a stray vertical bar on the right of the strip. Force-hide
@@ -155,6 +169,7 @@
     line-height: var(--wr-tabs-line-height);
     border-bottom: var(--wr-tabs-indicator-width) solid transparent;
     border-radius: var(--wr-tabs-tab-radius);
+    box-shadow: var(--wr-tabs-tab-shadow);
     cursor: pointer;
     touch-action: manipulation;
     white-space: nowrap;
@@ -273,16 +288,17 @@
     flex: 0 0 auto;
     flex-direction: column;
     inline-size: var(--wr-tabs-strip-width);
+    max-inline-size: none;
     padding-inline: 0;
     // rtl-ok: an inset shadow has no logical offset; the RTL rule below mirrors it
-    box-shadow: inset calc(-1 * var(--wr-tabs-border-width)) 0 0 var(--wr-tabs-border);
+    box-shadow: var(--wr-tabs-strip-shadow, inset calc(-1 * var(--wr-tabs-border-width)) 0 0 var(--wr-tabs-border));
     overflow-x: hidden;
     overflow-y: auto;
     --wr-tabs-fade-axis: to bottom;
 
     [dir='rtl'] & {
       // rtl-ok: the mirrored half of the pair above
-      box-shadow: inset var(--wr-tabs-border-width) 0 0 var(--wr-tabs-border);
+      box-shadow: var(--wr-tabs-strip-shadow, inset var(--wr-tabs-border-width) 0 0 var(--wr-tabs-border));
     }
   }
 

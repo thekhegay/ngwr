@@ -49,6 +49,8 @@
   // intents carry none either, and adding one would widen every badge in the
   // catalogue by 2px. The neutral RING is the outlined variant's job, below.
   background-color: var(--wr-badge-bg);
+  background-image: var(--wr-badge-image);
+  box-shadow: var(--wr-badge-shadow);
   color: var(--wr-badge-color);
 
   // Defaults — sized modifiers override these
@@ -58,6 +60,9 @@
   --wr-badge-font-size: var(--wr-text-xs);
   --wr-badge-min-height: 1.5rem;
   --wr-badge-font-weight: 600;
+  // A picture over the fill and a shadow, for a theme whose badge is a material.
+  --wr-badge-image: none;
+  --wr-badge-shadow: none;
 
   // Sizes
 

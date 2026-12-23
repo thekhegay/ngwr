@@ -21,6 +21,8 @@
   --wr-donut-chart-slice-gap-width: 1px;
   // The ring with no slice on it: under a state, or with every slice hidden.
   --wr-donut-chart-track-color: var(--wr-chart-track);
+  // A filter over the drawing, for a theme whose ring casts a shadow.
+  --wr-donut-chart-filter: none;
 
   display: inline-flex;
   flex-direction: column;
@@ -47,6 +49,7 @@
     display: block;
     width: 100%;
     height: auto;
+    filter: var(--wr-donut-chart-filter);
   }
 
   // The opacity transition for the hover-dim is the shared rule's, on `data-wr-series`.

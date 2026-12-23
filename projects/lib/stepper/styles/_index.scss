@@ -25,6 +25,9 @@ $header-padding-block: 0.25rem;
   --wr-stepper-accent-ink: var(--wr-color-primary-ink);
   --wr-stepper-accent-soft: var(--wr-color-primary-soft);
   --wr-stepper-indicator-completed-color: var(--wr-color-surface);
+  // The fill of a completed step, for a theme that draws it as a material:
+  // the accent is its border too, so it stays a colour. Unset, it is the accent.
+  --wr-stepper-indicator-completed-bg: initial;
   // The current step, apart from the accent a completed one takes.
   --wr-stepper-indicator-active-bg: var(--wr-stepper-accent-soft);
   --wr-stepper-indicator-active-border: var(--wr-stepper-accent);
@@ -209,7 +212,7 @@ $header-padding-block: 0.25rem;
   }
 
   &__header--completed &__indicator {
-    background: var(--wr-stepper-accent);
+    background: var(--wr-stepper-indicator-completed-bg, var(--wr-stepper-accent));
     border-color: var(--wr-stepper-accent);
     color: var(--wr-stepper-indicator-completed-color);
   }

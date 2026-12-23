@@ -35,6 +35,8 @@
   // The box behind the fallback. Transparent at rest, so an avatar that sets no
   // `tint` paints as it always has; a `--tint-*` modifier below sets it.
   --wr-avatar-bg: transparent;
+  // A picture over that box, for a theme whose fallback is a material.
+  --wr-avatar-image: initial;
   --wr-avatar-initials-color: var(--wr-color-on-surface);
   --wr-avatar-initials-weight: var(--wr-font-weight-semibold);
   // Projected content keeps the colour and the weight of the text around the avatar.
@@ -49,6 +51,7 @@
   overflow: hidden;
   border-radius: var(--wr-avatar-radius);
   background-color: var(--wr-avatar-bg);
+  background-image: var(--wr-avatar-image, none);
   // On the host, so a `color` a consumer sets beside its own background wins.
   color: var(--wr-avatar-content-color, inherit);
   box-shadow: var(--wr-avatar-shadow);
@@ -279,7 +282,7 @@
     // Opaque, so the avatar behind does not show through a `-soft` tint. A tint
     // layered over the surface composites to the colour it has outside a group.
     background-color: var(--wr-avatar-group-ring-color);
-    background-image: linear-gradient(var(--wr-avatar-bg), var(--wr-avatar-bg));
+    background-image: var(--wr-avatar-image, linear-gradient(var(--wr-avatar-bg), var(--wr-avatar-bg)));
     box-shadow:
       inset 0 0 0 var(--wr-avatar-ring-width) var(--wr-avatar-ring),
       0 0 0 var(--wr-avatar-group-ring-width) var(--wr-avatar-group-ring-color);
