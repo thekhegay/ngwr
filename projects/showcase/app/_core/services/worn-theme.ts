@@ -3,6 +3,8 @@ import { type DestroyRef, DOCUMENT, effect, inject, PLATFORM_ID, Service } from 
 
 import { WrTheme, type WrThemeName } from 'ngwr/theme';
 
+import { ThemeStyles } from './theme-styles';
+
 const THEME = 'data-wr-theme';
 /** The theme a prerendered page wears. The pre-paint script in `index.html` reads it too. */
 const WORN = 'data-ngwr-worn';
@@ -12,6 +14,9 @@ const WORN = 'data-ngwr-worn';
  * for the site. The pick itself is neither changed nor stored. Picking another
  * theme while such a page is open takes the worn one off.
  *
+ * It also holds the look the document has until the stylesheet of the next one
+ * is here, so a pick never shows a theme half on.
+ *
  * Created before `WrTheme` (see `app.config.ts`): that service adopts a name it
  * finds on `<html>` as the reader's own, so the worn name steps aside for it.
  */
@@ -19,6 +24,9 @@ const WORN = 'data-ngwr-worn';
 export class WornTheme {
   private readonly root = inject(DOCUMENT).documentElement;
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  private readonly styles = inject(ThemeStyles);
+  /** What the document wears now. */
+  private shown: WrThemeName | null = null;
   private worn = this.takeOff();
   private readonly theme = inject(WrTheme);
   private picked = this.theme.name();
@@ -36,6 +44,8 @@ export class WornTheme {
   wear(name: WrThemeName, page: DestroyRef): void {
     this.picked = this.theme.name();
     this.worn = name;
+    // On the server the link is in at once, and the page is prerendered in its theme.
+    if (!this.isBrowser) void this.styles.load(name);
     this.write();
     if (!this.isBrowser) {
       this.root.setAttribute(WORN, name);
@@ -52,7 +62,10 @@ export class WornTheme {
 
   private write(): void {
     const name = this.worn ?? this.theme.name();
-    if (name) this.root.setAttribute(THEME, name);
+    if (!name || this.styles.has(name)) this.shown = name;
+    else void this.styles.load(name).then(() => this.write());
+    // Written even when it stays: `WrTheme` has just put the picked name here.
+    if (this.shown) this.root.setAttribute(THEME, this.shown);
     else this.root.removeAttribute(THEME);
   }
 

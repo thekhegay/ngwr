@@ -8,7 +8,7 @@ export interface SiteTheme {
   readonly line: string;
 }
 
-/** The looks a reader can put on this site. A named one also needs its stylesheet in `styles.scss`. */
+/** The looks a reader can put on this site. A named one also needs `styles/themes/<name>.scss` and its bundle in `angular.json`. */
 export const SITE_THEMES: readonly SiteTheme[] = [
   { value: null, label: 'Default', line: 'Flat surfaces, thin borders' },
   { value: 'ramsive', label: 'Ramsive', line: 'A tribute to Dieter Rams and Jony Ive' },

@@ -119,7 +119,32 @@
               }
             ],
             "styles": [
-              "projects/showcase/styles.scss"
+              "projects/showcase/styles.scss",
+              {
+                "input": "projects/showcase/styles/themes/ramsive.scss",
+                "bundleName": "theme-ramsive",
+                "inject": false
+              },
+              {
+                "input": "projects/showcase/styles/themes/brockinger.scss",
+                "bundleName": "theme-brockinger",
+                "inject": false
+              },
+              {
+                "input": "projects/showcase/styles/themes/rodkovsky.scss",
+                "bundleName": "theme-rodkovsky",
+                "inject": false
+              },
+              {
+                "input": "projects/showcase/styles/themes/danneburn.scss",
+                "bundleName": "theme-danneburn",
+                "inject": false
+              },
+              {
+                "input": "projects/showcase/styles/themes/tanakoike.scss",
+                "bundleName": "theme-tanakoike",
+                "inject": false
+              }
             ],
             "stylePreprocessorOptions": {
               "includePaths": [
@@ -134,7 +159,7 @@
                 {
                   "type": "initial",
                   "maximumWarning": "1500kB",
-                  "maximumError": "2000kB"
+                  "maximumError": "1800kB"
                 }
               ],
               "outputHashing": "all",

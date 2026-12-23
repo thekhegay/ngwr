@@ -1,0 +1,28 @@
+@use '../../../lib/themes/brockinger';
+
+// What the site draws by hand wears the material of the theme too. Each reader
+// falls back to the default look.
+:root[data-wr-theme='brockinger'] {
+  --ngwr-key-bg: var(--wr-color-surface);
+  --ngwr-key-bg-hover: var(--wr-color-on-surface);
+  --ngwr-key-ink-hover: var(--wr-color-surface);
+  --ngwr-key-border: var(--wr-color-on-surface);
+  --ngwr-key-shadow: none;
+  --ngwr-card-shadow: none;
+  --ngwr-tab-active: var(--wr-color-on-surface);
+  --ngwr-nav-active-bg: var(--wr-color-fill-strong);
+  --ngwr-nav-active-hover-bg: color-mix(in srgb, var(--wr-color-on-surface) 8%, var(--wr-color-fill-strong));
+  // Red is for the main action and the current place, never the pointer.
+  --ngwr-hover-edge: var(--wr-color-on-surface);
+  --ngwr-hover-bg: var(--wr-color-hover);
+  --ngwr-hover-ink: var(--wr-color-on-surface);
+  // No radius, on what the site rounds with a literal of its own.
+  --ngwr-round: 0;
+
+  // The site draws a bar where the theme fills the current row, so its text
+  // stays ink.
+  ngwr-sidebar .wr-sidebar__row--active {
+    --wr-sidebar-row-active-color: var(--wr-color-on-surface);
+    --wr-sidebar-row-active-icon: var(--wr-color-on-surface);
+  }
+}
