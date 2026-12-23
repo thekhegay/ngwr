@@ -43,7 +43,7 @@
   // other themes. White text needs the plane under it.
   ngwr-sidebar .wr-sidebar .wr-sidebar__row--active {
     --wr-sidebar-row-active-bg: var(--wr-color-primary);
-    --wr-sidebar-row-active-badge-bg: color-mix(in srgb, var(--wr-color-primary-contrast) 22%, transparent);
+    --wr-sidebar-row-active-badge-bg: transparent;
   }
 
   // A demo stands on paper, so a table in it is paper.

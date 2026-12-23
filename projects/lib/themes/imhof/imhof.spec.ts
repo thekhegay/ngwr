@@ -406,6 +406,8 @@ describe('imhof theme', { timeout: COMPILE_TIMEOUT }, () => {
   it('keeps a state under the pointer', () => {
     const row = themeOf('.wr-sidebar__row--active');
     expect(row.get('--wr-sidebar-row-hover-bg')).toBe(MAIN);
+    expect(row.get('--wr-sidebar-badge-hover-bg')).toBe('transparent');
+    expect(themeOf('.wr-sidebar__row').get('--wr-sidebar-row-active-badge-bg')).toBe('transparent');
     expect(themeOf('.wr-list__item--selected').get('--wr-list-hover-bg')).toBe(SOFT);
     expect(themeOf('.wr-table').get('--wr-table-row-selected')).toBe(SOFT);
     for (const role of ROLES) {
