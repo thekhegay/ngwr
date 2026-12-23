@@ -1062,6 +1062,9 @@
     },
     "./themes/imhof": {
       "sass": "./themes/imhof/_index.scss"
+    },
+    "./themes/howlivan": {
+      "sass": "./themes/howlivan/_index.scss"
     }
   }
 }

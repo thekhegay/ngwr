@@ -191,7 +191,7 @@ and `setName()` write the attribute, `withTheme({ defaultName })` and
 `wrThemePrePaintScript()` apply it at boot and before first paint, and the
 name is a second switch beside the scheme. `themes/ramsive/ramsive.spec.ts`
 holds the scope, the hook defaults and the custom-properties-only rule.
-Eleven themes ship, `ramsive`, `brockinger`, `rodkovsky`, `danneburn`, `tanakoike`, `beckston`, `ratzlaff`, `kare`, `tufte`, `yamaeda` and `imhof`, and
+Twelve themes ship, `ramsive`, `brockinger`, `rodkovsky`, `danneburn`, `tanakoike`, `beckston`, `ratzlaff`, `kare`, `tufte`, `yamaeda`, `imhof` and `howlivan`, and
 `themes/spec-theme.ts` holds what their specs share. `brockinger` maps `--wr-color-primary` to its ink and
 keeps its red private, and draws a whole `wr-form-field` as one framed cell
 through the `--wr-form-field-*` layout hooks. A control takes its material from
@@ -313,8 +313,27 @@ as its side and moved by a transform, so the picture is twice the plot tall and
 Headings are the italic of a second face through the `-font-style` hooks,
 `inherit` by default, and numbers take the face upright. A dialog, a drawer and
 a window have a double frame: a border of ink and a shadow of two spreads. A
-toast and a tooltip are plates of the night. The site loads a theme's stylesheet
-only when the theme is on. Each theme is
+toast and a tooltip are plates of the night.
+
+`howlivan` draws depth as four lines inside the edge and never as a cast
+shadow or a border. The lines are the private `--wr-howlivan-hi`, `-hi2`, `-lo`
+and `-k`, read where the hook is declared, so a filled button restates the four
+in its own colour and a grey plate that stands on one restates them in grey. A
+button is raised through `--wr-btn-shadow` with `--wr-btn-border-width: 0px`,
+pressed through the same hook with `--wr-btn-label-shift`, and a toggle that is
+on lies over a check of two greys in `--wr-btn-pressed-bg`. A field has a
+transparent border and its sunk frame as background layers, since its
+`box-shadow` belongs to the focus line: `--wr-howlivan-ring` and
+`--wr-howlivan-ring-focus` hold that line, and an invalid container restates
+both. An element that takes the `focus-ring` mixin and carries a relief keeps it
+under the outline through `--wr-focus-ring-shadow`, and a button shows the
+keyboard a dotted line inside the plate through `--wr-focus-ring-style`. The
+title of a dialog is a bar drawn as a picture on the title, and
+`--wr-dialog-padding-x` and `-y` place the close plate on it. The caption
+buttons of a window are plates on the elements that declare the hooks, restated
+for a window that is not in front, and the lights of the macOS preset stay as
+they are. A tooltip is one fixed pair of colours in both schemes. The site loads
+a theme's stylesheet only when the theme is on. Each theme is
 `projects/showcase/styles/themes/<name>.scss` (the theme and what the site draws
 by hand in it) and a bundle `theme-<name>` in `angular.json` with `inject:
 false`. `index.html` links it before the first paint, `ThemeStyles` links it on
