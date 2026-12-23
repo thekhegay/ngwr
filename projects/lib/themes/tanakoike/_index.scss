@@ -342,6 +342,7 @@ $round: ':has(> .wr-btn__label:empty):not(.wr-btn--block, [block]:not([block="fa
     --wr-btn-padding-y: 1.0625rem;
     --wr-btn-padding-x: 2.0625rem;
     --wr-btn-font-size: 1.3125rem;
+    --wr-btn-gap: 0.75rem;
   }
 
   // A toggle that is on is circled in the theme's colour, whatever the
@@ -571,6 +572,14 @@ $round: ':has(> .wr-btn__label:empty):not(.wr-btn--block, [block]:not([block="fa
   --wr-kbd-radius: 9px 12px 8px 13px / 12px 9px 13px 10px;
   --wr-kbd-font-size: 0.875rem;
   --wr-kbd-font-weight: 700;
+
+  &.wr-kbd--sm {
+    --wr-kbd-font-size: 0.75rem;
+  }
+
+  &.wr-kbd--lg {
+    --wr-kbd-font-size: 1rem;
+  }
 }
 
 // Fields. A paper label inside the brush line. The pointer sinks it, work
@@ -717,6 +726,18 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-textarea-resize-color: #{$muted};
   --wr-textarea-clear-hover-bg: #{$sunk};
 
+  &:is(.wr-textarea--sm, [size='sm']) {
+    --wr-textarea-font-size: var(--wr-control-font-size-sm);
+    --wr-textarea-line-height: 1.25rem;
+    --wr-textarea-padding-y: 0.5rem;
+  }
+
+  &:is(.wr-textarea--lg, [size='lg']) {
+    --wr-textarea-font-size: var(--wr-control-font-size-lg);
+    --wr-textarea-line-height: 1.6875rem;
+    --wr-textarea-padding-y: 0.9375rem;
+  }
+
   &:hover:not(.wr-textarea--focused, .wr-textarea--disabled, .wr-textarea--readonly) {
     @include field-hover(textarea);
     --wr-textarea-clear-hover-bg: #{$paper};
@@ -779,6 +800,10 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
   &:is(.wr-select--lg, [size='lg']) {
     --wr-select-padding-y: calc(var(--wr-control-padding-y-lg) - 1px);
+    --wr-select-padding-x: calc(var(--wr-control-padding-x-lg) - 1px);
+  }
+
+  &.wr-select--rounded {
     --wr-select-padding-x: calc(var(--wr-control-padding-x-lg) - 1px);
   }
 
@@ -873,6 +898,18 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-input-otp-disabled-color: #{$muted};
   --wr-input-otp-caret-color: #{$main-ink};
 
+  &:is(.wr-input-otp--sm, [size='sm']) {
+    --wr-input-otp-size: 2.375rem;
+    --wr-input-otp-font: 1.0625rem;
+    --wr-input-otp-gap: 0.375rem;
+  }
+
+  &:is(.wr-input-otp--lg, [size='lg']) {
+    --wr-input-otp-size: 3.625rem;
+    --wr-input-otp-font: 1.625rem;
+    --wr-input-otp-gap: 0.625rem;
+  }
+
   .wr-input-otp__cell {
     --wr-corners: #{$ball};
 
@@ -901,6 +938,12 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-comment-composer-shadow: var(--wr-tanakoike-ring-thin);
   --wr-corners: #{$big};
 
+  &.wr-comment-composer--readonly {
+    --wr-comment-composer-bg: transparent;
+    --wr-comment-composer-border: transparent;
+    --wr-comment-composer-shadow: none;
+  }
+
   &.wr-comment-composer--disabled {
     --wr-comment-composer-bg: #{$sunk};
     --wr-comment-composer-border: var(--wr-tanakoike-edge-off);
@@ -922,6 +965,12 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-editor-tool-active-bg: #{$main-soft};
   --wr-editor-tool-active-color: #{$main-ink};
   --wr-corners: #{$big};
+
+  &.wr-editor--disabled {
+    --wr-editor-bg: #{$sunk};
+    --wr-editor-border: var(--wr-tanakoike-edge-off);
+    --wr-editor-shadow: none;
+  }
 
   &:focus-within {
     --wr-editor-border: var(--wr-tanakoike-edge-focus);
@@ -1255,6 +1304,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
   .wr-segmented__option {
     --wr-corners: #{$a};
+    --wr-segmented-font-weight: 600;
+  }
+
+  .wr-segmented__option--selected {
+    --wr-segmented-font-weight: 700;
   }
 }
 
@@ -1504,6 +1558,12 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-table-filter-active-color: #{$main-ink};
   --wr-table-loading-bar-color: #{$main};
   --wr-table-tree-toggle-hover-bg: #{$sunk};
+
+  &:is(.wr-table--sm, [size='sm']) {
+    --wr-table-font-size: 0.9375rem;
+    --wr-table-cell-padding-y: 0.5625rem;
+    --wr-table-cell-padding-x: 0.625rem;
+  }
 }
 
 // Tabs: a hair under the strip, and a stroke of the brush under the open tab,
@@ -1537,6 +1597,16 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
   .wr-tabs__tab--active {
     --wr-tabs-font-weight: 700;
+  }
+}
+
+// The stroke is the side border of the open tab, and a round corner there would
+// bend it into a bracket.
+#{$scope} .wr-tabs.wr-tabs--vertical {
+  --wr-tabs-tab-radius: 10px 0px 0px 9px;
+
+  &:dir(rtl) {
+    --wr-tabs-tab-radius: 0px 10px 9px 0px;
   }
 }
 
@@ -1681,6 +1751,10 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-sidebar-guide: color-mix(in srgb, var(--wr-tanakoike-side-ink) 30%, transparent);
 }
 
+#{$scope} .wr-sidebar.wr-sidebar--active-neutral {
+  --wr-sidebar-row-active-indicator: var(--wr-tanakoike-side-ink);
+}
+
 #{$scope} .wr-sidebar__row--active {
   --wr-sidebar-row-hover-bg: #{$paper};
 }
@@ -1770,6 +1844,20 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-option-selected-color: #{$main-ink};
   --wr-option-cursor: #{$main-ink};
   --wr-corners: #{$big};
+
+  &.wr-select-panel--sm {
+    --wr-option-font-size: 0.875rem;
+    --wr-option-line-height: 1.25rem;
+    --wr-option-padding-y: 0.4375rem;
+    --wr-option-padding-x: 0.75rem;
+  }
+
+  &.wr-select-panel--lg {
+    --wr-option-font-size: 1.1875rem;
+    --wr-option-line-height: 1.6875rem;
+    --wr-option-padding-y: 0.875rem;
+    --wr-option-padding-x: 1.25rem;
+  }
 }
 
 #{$scope} .wr-select-frame {
@@ -1851,16 +1939,36 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     --wr-alert-icon-radius: 0 33px 24px 0 / 0 25px 35px 0;
   }
 
-  // An icon of the app's own measures its box without the padding.
-  wr-icon.wr-alert__icon {
-    --wr-alert-icon-width: 2.625rem;
-  }
-
   // No role: cardboard.
   &.wr-alert--neutral {
     --wr-alert-bg: #{$sunk};
     --wr-alert-icon-bg: #{$kraft};
     --wr-alert-icon-color: #{$coal};
+  }
+
+  // No connection: the night plate, with a cardboard plane.
+  &.wr-alert--offline {
+    --wr-alert-bg: #{$night};
+    --wr-alert-title: #{$on-night};
+    --wr-alert-message: #{$on-night};
+    --wr-alert-close: #{$on-night};
+    --wr-alert-close-hover-bg: var(--wr-tanakoike-night-hover);
+    --wr-alert-icon-bg: #{$kraft};
+    --wr-alert-icon-color: #{$coal};
+    --wr-focus-ring-color: #{$on-night};
+  }
+}
+
+// A button on the night plate is drawn in its text.
+#{$scope} .wr-alert.wr-alert--offline .wr-btn:not(#{$off}, .wr-btn--pressed) {
+  @include paint($on-night, transparent, $on-night);
+
+  &:is(#{$ghost}) {
+    --wr-btn-border: transparent;
+  }
+
+  &:is(:hover, :active) {
+    @include paint($night, $on-night, $on-night);
   }
 }
 
@@ -1881,10 +1989,6 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     --wr-alert-icon-size: 2rem;
     --wr-alert-icon-width: 4.25rem;
     --wr-alert-icon-padding: 0 1.125rem;
-
-    wr-icon.wr-alert__icon {
-      --wr-alert-icon-width: 2rem;
-    }
   }
 }
 
@@ -1957,6 +2061,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   .wr-bar-chart__value {
     --wr-bar-chart-value-font-size: var(--wr-text-sm);
     --wr-bar-chart-value-color: #{$ink};
+    --wr-chart-label-weight: 700;
   }
 }
 
@@ -1980,7 +2085,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 }
 
 #{$scope} .wr-donut-chart__legend {
-  --wr-chart-legend-side-min-width: min(11rem, 45%);
+  --wr-chart-legend-side-width: 11rem;
 }
 
 // A swatch is a small pebble, and a side legend a list of hairs with the
@@ -2050,6 +2155,17 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     --wr-tag-padding-x: 0.5625rem;
   }
 
+  &:is(.wr-tag--lg, [size='lg']) {
+    --wr-tag-font-size: 1rem;
+    --wr-tag-min-height: 2.25rem;
+    --wr-tag-padding-y: 0.0625rem;
+    --wr-tag-padding-x: 0.9375rem;
+  }
+
+  &:is(.wr-tag--rounded, [rounded]:not([rounded='false'])) {
+    --wr-tag-radius: var(--wr-border-radius-pill);
+  }
+
   &:is(.wr-tag--outlined, [outlined]:not([outlined='false'])) {
     --wr-tag-bg: transparent;
     --wr-tag-border: #{$line};
@@ -2102,11 +2218,16 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     --wr-badge-color: #{$coal};
   }
 
-  &.wr-badge--count {
+  &:is(.wr-badge--count, .wr-badge--dot) {
     --wr-badge-radius: #{$ball};
   }
 
+  &.wr-badge--pill {
+    --wr-badge-radius: var(--wr-border-radius-pill);
+  }
+
   &.wr-badge--outlined {
+    --wr-badge-bg: transparent;
     --wr-badge-border: #{$line};
     --wr-badge-color: #{$ink};
   }
@@ -2131,6 +2252,10 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-avatar-radius: #{$ball};
   --wr-avatar-squircle-radius: 30%;
   --wr-avatar-initials-weight: 700;
+
+  &.wr-avatar--square {
+    --wr-avatar-radius: 0px;
+  }
 
   &.wr-avatar--squircle {
     --wr-corners: #{$a};
@@ -2175,6 +2300,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-collapse-radius: #{$a};
   --wr-collapse-header-font-weight: 700;
   --wr-collapse-header-hover-bg: #{$sunk};
+
+  &.wr-collapse--flat {
+    --wr-collapse-radius: 0px;
+    --wr-collapse-header-hover-bg: transparent;
+  }
 }
 
 // Windows: a sheet of paper in a thick line.
@@ -2192,6 +2322,22 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-dialog-close-hover-bg: #{$sunk};
   --wr-dialog-footer-gap: 0.75rem;
   --wr-corners: var(--wr-tanakoike-window);
+
+  &.wr-dialog-panel--sm {
+    --wr-dialog-padding-x: 1.375rem;
+    --wr-dialog-padding-y: 1.125rem;
+    --wr-dialog-title-font-size: 1.375rem;
+    --wr-dialog-title-line-height: 1.625rem;
+    --wr-dialog-footer-gap: 0.5rem;
+  }
+
+  &.wr-dialog-panel--lg {
+    --wr-dialog-padding-x: 2.625rem;
+    --wr-dialog-padding-y: 2.25rem;
+    --wr-dialog-title-font-size: 2.25rem;
+    --wr-dialog-title-line-height: 2.5rem;
+    --wr-dialog-footer-gap: 1rem;
+  }
 }
 
 #{$scope} .wr-drawer__panel {

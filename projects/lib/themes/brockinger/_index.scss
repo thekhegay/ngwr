@@ -585,6 +585,10 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   // The frame is an inset shadow, and a fill here would cover it.
   --wr-editor-toolbar-bg: transparent;
 
+  &.wr-editor--disabled {
+    --wr-editor-bg: var(--wr-brockinger-field-off);
+  }
+
   &:focus-within {
     --wr-editor-border: var(--wr-brockinger-edge-focus);
     --wr-editor-shadow: var(--wr-brockinger-frame-focus);
@@ -1420,7 +1424,7 @@ $group-not: ':has(.wr-form-field), .wr-schema-form__array > *';
 
 // The figures of a ring need a column to stand in, as far as there is room.
 #{$scope} .wr-donut-chart__legend {
-  --wr-chart-legend-side-min-width: min(11rem, 45%);
+  --wr-chart-legend-side-width: 11rem;
 }
 
 // Beside a chart the legend is a printed table: a rule over each row, the figures at

@@ -478,6 +478,14 @@ $off: ':is([disabled], :disabled, .wr-btn--aria-disabled):not(.wr-btn--loading)'
   --wr-kbd-font-family: #{$cap};
   --wr-kbd-font-weight: 700;
   --wr-kbd-font-size: 1rem;
+
+  &.wr-kbd--sm {
+    --wr-kbd-font-size: 0.875rem;
+  }
+
+  &.wr-kbd--lg {
+    --wr-kbd-font-size: 1.125rem;
+  }
 }
 
 // Fields. The control wears the frame: 3px, and a second line inside it when
@@ -737,6 +745,18 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-input-otp-disabled-bg: var(--wr-rodkovsky-field-off);
   --wr-input-otp-disabled-color: #{$muted};
 
+  &:is(.wr-input-otp--sm, [size='sm']) {
+    --wr-input-otp-size: 2.25rem;
+    --wr-input-otp-font: 1.375rem;
+    --wr-input-otp-gap: 4px;
+  }
+
+  &:is(.wr-input-otp--lg, [size='lg']) {
+    --wr-input-otp-size: 3.25rem;
+    --wr-input-otp-font: 2.125rem;
+    --wr-input-otp-gap: 8px;
+  }
+
   .wr-input-otp__cell:focus {
     --wr-input-otp-bg: #{$blue};
     --wr-input-otp-color: #{$on-blue};
@@ -755,6 +775,12 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-comment-composer-bg: var(--wr-rodkovsky-field);
   --wr-comment-composer-border: var(--wr-rodkovsky-edge);
   --wr-comment-composer-shadow: var(--wr-rodkovsky-field-frame);
+
+  &.wr-comment-composer--readonly {
+    --wr-comment-composer-bg: transparent;
+    --wr-comment-composer-border: transparent;
+    --wr-comment-composer-shadow: var(--wr-rodkovsky-field-line);
+  }
 
   &.wr-comment-composer--disabled {
     --wr-comment-composer-bg: var(--wr-rodkovsky-field-off);
@@ -777,6 +803,12 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-editor-toolbar-border: #{$ink};
   --wr-editor-tool-active-bg: #{$ink};
   --wr-editor-tool-active-color: #{$sheet};
+
+  &.wr-editor--disabled {
+    --wr-editor-bg: var(--wr-rodkovsky-field-off);
+    --wr-editor-border: var(--wr-rodkovsky-edge-off);
+    --wr-editor-shadow: inset 0 0 0 2px var(--wr-rodkovsky-edge-off);
+  }
 
   &:focus-within {
     --wr-editor-border: var(--wr-rodkovsky-edge-focus);
@@ -1471,6 +1503,16 @@ $bars: (
   --wr-tabs-label-shift: #{lift(2.5px)};
   --wr-tabs-padding-x: 1.0625rem;
 
+  &.wr-tabs--sm {
+    --wr-tabs-font-size: 1rem;
+    --wr-tabs-padding-x: 0.75rem;
+  }
+
+  &.wr-tabs--lg {
+    --wr-tabs-font-size: 1.4375rem;
+    --wr-tabs-padding-x: 1.25rem;
+  }
+
   // The pointer leaves the open tab as it is.
   .wr-tabs__tab--active {
     --wr-tabs-hover-bg: #{$ink};
@@ -1645,15 +1687,22 @@ $bars: (
       calc(-1 * var(--wr-alert-padding-y)) 0;
   }
 
-  // An icon of the app's own measures its box without the padding.
-  wr-icon.wr-alert__icon {
-    --wr-alert-icon-width: 2.25rem;
-  }
-
   &.wr-alert--neutral {
     --wr-alert-border: #{$ink};
     --wr-alert-icon-bg: #{$ink};
     --wr-alert-icon-color: #{$sheet};
+  }
+
+  &.wr-alert--offline {
+    --wr-alert-bg: #{$ink};
+    --wr-alert-border: #{$ink};
+    --wr-alert-title: #{$sheet};
+    --wr-alert-message: #{$sheet};
+    --wr-alert-close: #{$sheet};
+    --wr-alert-close-hover-bg: color-mix(in srgb, #{$sheet} 22%, transparent);
+    --wr-alert-icon-bg: #{$sheet};
+    --wr-alert-icon-color: #{$ink};
+    --wr-focus-ring-color: #{$sheet};
   }
 }
 
@@ -1763,7 +1812,7 @@ $bars: (
 
 // The figures of a ring need a column to stand in, as far as there is room.
 #{$scope} .wr-donut-chart__legend {
-  --wr-chart-legend-side-min-width: min(11rem, 45%);
+  --wr-chart-legend-side-width: 11rem;
 }
 
 // Beside a chart the legend is a list: a 2px rule over each row, a square of
@@ -1830,6 +1879,20 @@ $tinted: ();
   --wr-tag-selected-border: #{$ink};
   --wr-tag-selected-color: #{$sheet};
   --wr-tag-remove-hover-bg: transparent;
+
+  &:is(.wr-tag--sm, [size='sm']) {
+    --wr-tag-font-size: 0.875rem;
+    --wr-tag-min-height: 1.375rem;
+    --wr-tag-padding-x: 0.375rem;
+  }
+
+  &:is(.wr-tag--lg, [size='lg']) {
+    --wr-tag-font-size: 1.1875rem;
+    --wr-tag-min-height: 2rem;
+    --wr-tag-line-height: 1;
+    --wr-tag-padding-y: 0.0625rem;
+    --wr-tag-padding-x: 0.625rem;
+  }
 }
 
 @each $name in theme.$colors {
@@ -1873,6 +1936,10 @@ $tinted: ();
   --wr-avatar-squircle-radius: 50%;
   --wr-avatar-content-weight: 700;
   --wr-avatar-initials-weight: 700;
+
+  &.wr-avatar--square {
+    --wr-avatar-radius: 0px;
+  }
 }
 
 #{$scope} .wr-avatar:not(.wr-avatar--loaded, [class*='wr-avatar--tint-'], .wr-avatar-group__more) {
@@ -1916,6 +1983,16 @@ $tinted: ();
   --wr-dialog-intent-success: var(--wr-rodkovsky-success-on-ink);
   --wr-dialog-intent-warning: var(--wr-rodkovsky-warning-on-ink);
   --wr-dialog-intent-danger: var(--wr-rodkovsky-danger-on-ink);
+
+  &.wr-dialog-panel--sm {
+    --wr-dialog-title-font-size: 1.375rem;
+    --wr-dialog-title-line-height: 1.5rem;
+  }
+
+  &.wr-dialog-panel--lg {
+    --wr-dialog-title-font-size: 2.5rem;
+    --wr-dialog-title-line-height: 2.5rem;
+  }
 }
 
 #{$scope} .wr-drawer__panel {
@@ -2061,6 +2138,10 @@ $tinted: ();
 #{$scope} .wr-collapse {
   --wr-collapse-border: #{$ink};
   --wr-collapse-header-hover-bg: #{$tint};
+
+  &.wr-collapse--flat {
+    --wr-collapse-header-hover-bg: transparent;
+  }
 }
 
 #{$scope} .wr-divider {

@@ -426,6 +426,14 @@ $off: ':is([disabled], :disabled, .wr-btn--aria-disabled):not(.wr-btn--loading)'
   --wr-kbd-radius: 0.5rem;
   --wr-kbd-font-size: 0.8125rem;
   --wr-kbd-font-weight: 500;
+
+  &.wr-kbd--sm {
+    --wr-kbd-font-size: 0.75rem;
+  }
+
+  &.wr-kbd--lg {
+    --wr-kbd-font-size: 0.9375rem;
+  }
 }
 
 // Fields. A silver capsule with no line. The line comes when the field is
@@ -551,6 +559,14 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   @include field-rest(textarea);
   --wr-textarea-actions-color: #{$muted};
   --wr-textarea-resize-color: #{$muted};
+
+  &:is(.wr-textarea--sm, [size='sm']) {
+    --wr-textarea-padding-y: 0.375rem;
+  }
+
+  &:is(.wr-textarea--lg, [size='lg']) {
+    --wr-textarea-padding-y: 0.8125rem;
+  }
 
   &:hover:not(.wr-textarea--focused, .wr-textarea--disabled, .wr-textarea--readonly) {
     @include field-hover(textarea);
@@ -702,6 +718,18 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-input-otp-disabled-color: #{$muted};
   --wr-input-otp-caret-color: #{$red};
 
+  &:is(.wr-input-otp--sm, [size='sm']) {
+    --wr-input-otp-size: 2.25rem;
+    --wr-input-otp-font: 1rem;
+    --wr-input-otp-gap: 0.375rem;
+  }
+
+  &:is(.wr-input-otp--lg, [size='lg']) {
+    --wr-input-otp-size: 3.25rem;
+    --wr-input-otp-font: 1.5rem;
+    --wr-input-otp-gap: 0.625rem;
+  }
+
   .wr-input-otp__cell:focus {
     --wr-input-otp-bg: #{$page};
   }
@@ -719,6 +747,10 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-comment-composer-bg: var(--wr-danneburn-field);
   --wr-comment-composer-border: var(--wr-danneburn-edge);
   --wr-comment-composer-shadow: #{line(var(--wr-danneburn-edge))};
+
+  &.wr-comment-composer--readonly {
+    @include field-fixed(comment-composer);
+  }
 
   &.wr-comment-composer--disabled {
     --wr-comment-composer-bg: transparent;
@@ -741,6 +773,12 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-editor-toolbar-border: #{$hair};
   --wr-editor-tool-active-bg: #{$ink};
   --wr-editor-tool-active-color: #{$page};
+
+  &.wr-editor--disabled {
+    --wr-editor-bg: transparent;
+    --wr-editor-border: var(--wr-danneburn-edge-off);
+    --wr-editor-shadow: none;
+  }
 
   &:focus-within {
     --wr-editor-bg: #{$page};
@@ -1063,11 +1101,13 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-slider-label-margin-top: 0.875rem;
 
   &:is(.wr-slider--sm, [size='sm']) {
+    --wr-slider-track-height: 0.1875rem;
     --wr-slider-thumb-size: 1.375rem;
     --wr-slider-thumb: #{lamp($red, 4px, $page)};
   }
 
   &:is(.wr-slider--lg, [size='lg']) {
+    --wr-slider-track-height: 0.3125rem;
     --wr-slider-thumb-size: 1.875rem;
     --wr-slider-thumb: #{lamp($red, 6px, $page)};
   }
@@ -1251,6 +1291,10 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-table-filter-color: #{$muted};
   --wr-table-filter-active-color: #{$red-ink};
   --wr-table-loading-bar-color: #{$red};
+
+  &:is(.wr-table--sm, [size='sm']) {
+    --wr-table-cell-padding-y: 0.5rem;
+  }
 }
 
 // Tabs: the line runs under the strip and goes round the open tab, which
@@ -1464,6 +1508,18 @@ $foot-ring:
   --wr-option-selected-bg: #{$ink};
   --wr-option-selected-color: #{$page};
   --wr-option-cursor: #{$red};
+
+  &.wr-select-panel--sm {
+    --wr-option-font-size: 0.8125rem;
+    --wr-option-padding-y: 0.375rem;
+    --wr-option-padding-x: 0.625rem;
+  }
+
+  &.wr-select-panel--lg {
+    --wr-option-font-size: 1.0625rem;
+    --wr-option-padding-y: 0.75rem;
+    --wr-option-padding-x: 1.125rem;
+  }
 }
 
 #{$scope} .wr-cascader-panel {
@@ -1542,6 +1598,29 @@ $foot-ring:
     --wr-alert-close: #{$on-red};
     --wr-alert-close-hover-bg: rgb(0 0 0 / 22%);
     --wr-alert-icon-color: #{$on-red};
+  }
+
+  &.wr-alert--offline {
+    --wr-alert-bg: #{$ink};
+    --wr-alert-title: #{$page};
+    --wr-alert-message: #{$page};
+    --wr-alert-close: #{$page};
+    --wr-alert-close-hover-bg: color-mix(in srgb, #{$page} 22%, transparent);
+    --wr-alert-icon-color: #{$page};
+    --wr-focus-ring-color: #{$page};
+  }
+}
+
+// A button on the ink plate is drawn in its text.
+#{$scope} .wr-alert.wr-alert--offline .wr-btn:not(#{$off}, .wr-btn--pressed) {
+  @include paint($page, transparent, $page);
+
+  &:is(#{$ghost}) {
+    --wr-btn-border: transparent;
+  }
+
+  &:is(:hover, :active) {
+    @include paint($ink, $page, $page);
   }
 }
 
@@ -1670,7 +1749,7 @@ $foot-ring:
 }
 
 #{$scope} .wr-donut-chart__legend {
-  --wr-chart-legend-side-min-width: min(11rem, 45%);
+  --wr-chart-legend-side-width: 11rem;
 }
 
 // A swatch is a short piece of the line, and a side legend a table of hairs
@@ -1732,6 +1811,19 @@ $tinted: ();
   --wr-tag-selected-border: #{$ink};
   --wr-tag-selected-color: #{$page};
   --wr-tag-remove-hover-bg: #{$silver};
+
+  &:is(.wr-tag--sm, [size='sm']) {
+    --wr-tag-font-size: 0.75rem;
+    --wr-tag-min-height: 1.5rem;
+    --wr-tag-padding-x: 0.5625rem;
+  }
+
+  &:is(.wr-tag--lg, [size='lg']) {
+    --wr-tag-font-size: 0.9375rem;
+    --wr-tag-min-height: 2.25rem;
+    --wr-tag-padding-y: 0.0625rem;
+    --wr-tag-padding-x: 1rem;
+  }
 }
 
 @each $name in theme.$colors {
@@ -1774,6 +1866,10 @@ $tinted: ();
   --wr-avatar-radius: 50%;
   --wr-avatar-squircle-radius: 50%;
   --wr-avatar-initials-weight: 500;
+
+  &.wr-avatar--square {
+    --wr-avatar-radius: 0px;
+  }
 }
 
 #{$scope} .wr-avatar:not(.wr-avatar--loaded, [class*='wr-avatar--tint-'], .wr-avatar-group__more) {
@@ -1795,6 +1891,10 @@ $tinted: ();
 #{$scope} .wr-collapse {
   --wr-collapse-border: #{$hair};
   --wr-collapse-header-hover-bg: #{$silver};
+
+  &.wr-collapse--flat {
+    --wr-collapse-header-hover-bg: transparent;
+  }
 }
 
 // Windows: a sheet of the page in black space, with no shadow.
@@ -1810,6 +1910,20 @@ $tinted: ();
   --wr-dialog-close-radius: var(--wr-border-radius-pill);
   --wr-dialog-close-hover-bg: #{$silver};
   --wr-dialog-intent-info: #{$ink};
+
+  &.wr-dialog-panel--sm {
+    --wr-dialog-padding-x: 1.25rem;
+    --wr-dialog-padding-y: 1rem;
+    --wr-dialog-title-font-size: 1.25rem;
+    --wr-dialog-title-line-height: 1.625rem;
+  }
+
+  &.wr-dialog-panel--lg {
+    --wr-dialog-padding-x: 2.25rem;
+    --wr-dialog-padding-y: 2rem;
+    --wr-dialog-title-font-size: 2.125rem;
+    --wr-dialog-title-line-height: 2.5rem;
+  }
 }
 
 #{$scope} .wr-drawer__panel {

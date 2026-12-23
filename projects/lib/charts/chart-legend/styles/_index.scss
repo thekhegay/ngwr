@@ -36,9 +36,9 @@
   --wr-chart-legend-toggle-hover-bg: var(--wr-color-hover);
   // The room between the legend and the chart it sits beside, on whichever side that is.
   --wr-chart-legend-space: var(--wr-space-md);
-  // At inline start or end: the least width of the column, and the rule and the room
-  // that part its rows.
-  --wr-chart-legend-side-min-width: auto;
+  // At inline start or end: the width of the column while the chart has the room, and the
+  // rule and the room that part its rows. It never goes under the longest row.
+  --wr-chart-legend-side-width: auto;
   --wr-chart-legend-side-rule: none;
   --wr-chart-legend-side-padding-y: 0px;
   // `1` lets the button of a toggleable row fill the column.
@@ -61,10 +61,10 @@
 // At inline start or end the rows run down a column, as wide as the longest of them.
 .wr-chart-legend--start,
 .wr-chart-legend--end {
-  flex: none;
+  flex: 0 1 var(--wr-chart-legend-side-width);
   flex-direction: column;
   flex-wrap: nowrap;
-  min-width: var(--wr-chart-legend-side-min-width);
+  min-width: max-content;
 
   > .wr-chart-legend__item {
     padding-block: var(--wr-chart-legend-side-padding-y);
