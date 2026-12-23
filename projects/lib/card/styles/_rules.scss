@@ -12,6 +12,7 @@
   --wr-card-font-size: var(--wr-text-sm);
   --wr-card-header-font-size: var(--wr-text-base);
   --wr-card-header-font-family: inherit;
+  --wr-card-header-font-style: inherit;
   --wr-card-header-font-weight: var(--wr-font-weight-medium);
   --wr-card-shadow: var(--wr-shadow-xs);
   --wr-card-shadow-hover: var(--wr-shadow-overlay);
@@ -67,6 +68,7 @@
     // Zero specificity: an app's own rule for its heading wins.
     :where(&) {
       font-family: var(--wr-card-header-font-family, inherit);
+      font-style: var(--wr-card-header-font-style, inherit);
     }
   }
 

@@ -67,6 +67,9 @@
   // The fill of what is chosen, apart from the accent: the focus outline takes
   // its colour from the accent, which a gradient or `transparent` here leaves alone.
   --wr-calendar-selected-bg: initial;
+  // The ring of the keyboard on a chosen day or period: the label's colour,
+  // since the fill is the accent.
+  --wr-calendar-selected-focus-color: var(--wr-calendar-accent-contrast);
   --wr-calendar-range-bg: color-mix(in srgb, var(--wr-calendar-accent) 12%, transparent);
   --wr-calendar-range-preview-bg: color-mix(in srgb, var(--wr-calendar-accent) 6%, transparent);
   // A lamp under today's number, drawn once `--wr-calendar-today-lamp` is `''`.
@@ -385,7 +388,7 @@
 
       // The fill is the accent, so the accent ring would vanish into it.
       &:focus-visible {
-        outline-color: var(--wr-calendar-accent-contrast);
+        outline-color: var(--wr-calendar-selected-focus-color);
       }
     }
 
@@ -485,7 +488,7 @@
 
       // The fill is the accent, so the accent ring would vanish into it.
       &:focus-visible {
-        outline-color: var(--wr-calendar-accent-contrast);
+        outline-color: var(--wr-calendar-selected-focus-color);
       }
     }
 

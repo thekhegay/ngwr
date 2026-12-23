@@ -12,6 +12,7 @@
   --wr-page-header-heading-gap: var(--wr-space-sm);
   --wr-page-header-title-font-size: var(--wr-text-3xl);
   --wr-page-header-title-font-family: inherit;
+  --wr-page-header-title-font-style: inherit;
   --wr-page-header-title-font-weight: var(--wr-font-weight-bold);
   --wr-page-header-title-line-height: var(--wr-leading-tight);
   --wr-page-header-subtitle-font-size: var(--wr-text-base);
@@ -146,6 +147,7 @@
     // Zero specificity: an app's own rule for its heading wins.
     :where(&) {
       font-family: var(--wr-page-header-title-font-family, inherit);
+      font-style: var(--wr-page-header-title-font-style, inherit);
     }
   }
 
