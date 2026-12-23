@@ -257,9 +257,10 @@ every token with the page and the ink changed over, so whatever stands on such
 an element and declares its own hooks turns over with it, since a `var()`
 resolves where it is declared: add a selector to that list rather than
 recolour its children one by one. A table rules its rows in dots through
-`--wr-table-row-border-style`, the open tab stands taller through
-`--wr-tabs-tab-margin`, and a pattern laid over a bar or a legend key is sized
-by `--wr-bar-chart-bar-image-size` and `--wr-chart-legend-dot-image-size`.
+`--wr-table-row-line-bg`, sized with `round` so the dots run on from cell to
+cell, the open tab stands taller through `--wr-tabs-tab-margin`, and a pattern
+laid over a bar or a legend key is sized by `--wr-bar-chart-bar-image-size` and
+`--wr-chart-legend-dot-image-size`.
 
 `tufte` has almost no frame and no fill: its primary is ink, red is the mark of
 a fault and of the current place, and what is chosen or heads a part is set in
