@@ -634,6 +634,9 @@ export const INSTALL = {
   "themes/ramsive": [
       { path: "ngwr/typography", symbols: ["WrTypography"], declarables: ["WrTypography"], styled: true },
   ],
+  "themes/tanakoike": [
+      { path: "ngwr/icon", symbols: ["provideWrIcons", "wrSvgIcon"], declarables: [], styled: true },
+  ],
 } satisfies Record<string, readonly DocInstallEntry[]>;
 
 export type DocInstallRoute = keyof typeof INSTALL;
