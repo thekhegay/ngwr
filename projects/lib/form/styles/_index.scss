@@ -57,6 +57,7 @@
   --wr-form-item-gap: var(--wr-space-sm);
   --wr-form-item-label-font-size: var(--wr-text-sm);
   --wr-form-item-label-font-weight: var(--wr-font-weight-medium);
+  --wr-form-item-label-font-style: normal;
   --wr-form-item-label-line-height: var(--wr-text-sm-leading);
   --wr-form-item-label-color: var(--wr-color-on-surface-muted);
   --wr-form-item-error-color: var(--wr-color-danger-ink);
@@ -70,6 +71,7 @@
     color: var(--wr-form-item-label-color);
     font-size: var(--wr-form-item-label-font-size);
     font-weight: var(--wr-form-item-label-font-weight);
+    font-style: var(--wr-form-item-label-font-style);
     line-height: var(--wr-form-item-label-line-height);
     transition: color var(--wr-transition-base);
   }
@@ -104,6 +106,7 @@
   --wr-form-field-label-gap: var(--wr-space-xs);
   --wr-form-field-label-font-size: var(--wr-text-sm);
   --wr-form-field-label-font-weight: var(--wr-font-weight-medium);
+  --wr-form-field-label-font-style: normal;
   --wr-form-field-label-line-height: var(--wr-text-sm-leading);
   --wr-form-field-optional-font-size: var(--wr-text-sm);
   --wr-form-field-optional-font-weight: var(--wr-font-weight-regular);
@@ -166,6 +169,7 @@
     color: var(--wr-form-field-label-color);
     font-size: var(--wr-form-field-label-font-size);
     font-weight: var(--wr-form-field-label-font-weight);
+    font-style: var(--wr-form-field-label-font-style);
     line-height: var(--wr-form-field-label-line-height);
 
     // Zero specificity: an app's own `label` rule wins.

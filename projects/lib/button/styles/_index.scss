@@ -80,6 +80,7 @@
   --wr-btn-font-family: var(--wr-font-family-base);
   --wr-btn-font-size: var(--wr-control-font-size-md);
   --wr-btn-font-weight: var(--wr-font-weight-medium);
+  --wr-btn-font-style: normal;
   --wr-btn-line-height: var(--wr-control-line-height-md);
   // Literal: no global scale sizes an icon box — the 14 / 16 / 18 ramp is the
   // glyph's own geometry, so the hook is the only override point there is.
@@ -98,6 +99,7 @@
   font-family: var(--wr-btn-font-family);
   font-size: var(--wr-btn-font-size);
   font-weight: var(--wr-btn-font-weight);
+  font-style: var(--wr-btn-font-style);
   line-height: var(--wr-btn-line-height);
   // Named rather than `all`: the focus ring is an outline plus a box-shadow, and
   // under `all` it eased in from a 3px outline in the text colour at offset 0.

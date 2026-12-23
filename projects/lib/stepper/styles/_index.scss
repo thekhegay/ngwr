@@ -244,12 +244,14 @@ $header-padding-block: 0.25rem;
     --wr-stepper-label-gap: 0.0625rem;
     --wr-stepper-label-font-size: var(--wr-text-sm);
     --wr-stepper-label-font-weight: var(--wr-font-weight-medium);
+    --wr-stepper-label-font-style: normal;
 
     display: inline-flex;
     flex-direction: column;
     gap: var(--wr-stepper-label-gap);
     font-size: var(--wr-stepper-label-font-size);
     font-weight: var(--wr-stepper-label-font-weight);
+    font-style: var(--wr-stepper-label-font-style);
     line-height: $label-line-height;
     // The other half of the shrink above: a flex item's automatic minimum size
     // is its min-content width, and for a German compound noun that IS the whole

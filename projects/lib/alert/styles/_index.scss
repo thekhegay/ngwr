@@ -81,6 +81,7 @@ $alert-colors: (
   --wr-alert-font-family: var(--wr-font-family-base);
   --wr-alert-title-font-size: var(--wr-text-sm);
   --wr-alert-title-font-weight: var(--wr-font-weight-semibold);
+  --wr-alert-title-font-style: normal;
   --wr-alert-title-line-height: var(--wr-text-sm-leading);
   --wr-alert-message-font-size: var(--wr-text-sm);
   --wr-alert-message-line-height: var(--wr-text-sm-leading);
@@ -150,6 +151,7 @@ $alert-colors: (
     font-family: var(--wr-alert-title-font-family);
     font-size: var(--wr-alert-title-font-size);
     font-weight: var(--wr-alert-title-font-weight);
+    font-style: var(--wr-alert-title-font-style);
     line-height: var(--wr-alert-title-line-height);
 
     // Zero specificity: an app's own `p` rule wins.

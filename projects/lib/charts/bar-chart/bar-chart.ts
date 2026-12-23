@@ -987,6 +987,15 @@ export class WrBarChart {
   protected readonly zero = computed(() => short(this.at(0)));
 
   /**
+   * One step of the grid as a share of the value axis, for a theme whose bar repeats a
+   * pattern at every tick. The whole axis when no tick is drawn.
+   */
+  protected readonly step = computed(() => {
+    const { lo, hi, step } = this.scale();
+    return hi > lo ? short(Math.min(1, step / (hi - lo))) : 1;
+  });
+
+  /**
    * The longest values printed past each end of the axis: the room the plot keeps beyond
    * that end is a hidden copy of these, so it is as large as the largest, in the value's
    * own font. The few longest by length, not every value: ten thousand bars used to

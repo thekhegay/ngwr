@@ -55,6 +55,7 @@
   --wr-segmented-text-transform: none;
   // Unset, an option takes the weight of the text around it.
   --wr-segmented-font-weight: initial;
+  --wr-segmented-selected-font-style: normal;
   --wr-segmented-letter-spacing: normal;
   --wr-segmented-label-shift: 0px;
 
@@ -208,6 +209,7 @@
 
     &--selected {
       color: var(--wr-segmented-selected-color);
+      font-style: var(--wr-segmented-selected-font-style);
 
       @media (forced-colors: active) {
         color: HighlightText;

@@ -63,6 +63,7 @@
   --wr-sidebar-row-active-icon: var(--wr-color-primary);
   --wr-sidebar-row-active-indicator: var(--wr-color-primary);
   --wr-sidebar-row-active-font-weight: var(--wr-font-weight-semibold);
+  --wr-sidebar-row-active-font-style: normal;
   --wr-sidebar-row-active-shadow: none;
   // Below level 1 the bar on the guide is the mark, so the row has no fill.
   --wr-sidebar-row-nested-active-bg: transparent;
@@ -87,6 +88,9 @@
   --wr-sidebar-row-color: var(--wr-color-on-surface);
   --wr-sidebar-row-bg: transparent;
   --wr-sidebar-row-hover-bg: var(--wr-color-hover);
+  // A line under the title of a row under the pointer, for a theme with no hover fill.
+  --wr-sidebar-row-hover-text-decoration: none;
+  --wr-sidebar-row-hover-underline-offset: auto;
   --wr-sidebar-badge-hover-bg: var(--wr-color-fill-strong);
   --wr-sidebar-row-active-badge-bg: var(--wr-color-surface);
   --wr-sidebar-row-ancestor-icon: var(--wr-color-on-surface);
@@ -241,6 +245,11 @@
     &:where(a, button):hover {
       background: var(--wr-sidebar-row-hover-bg);
 
+      .wr-sidebar__title {
+        text-decoration: var(--wr-sidebar-row-hover-text-decoration);
+        text-underline-offset: var(--wr-sidebar-row-hover-underline-offset);
+      }
+
       .wr-sidebar__badge--neutral,
       .wr-sidebar__count {
         background: var(--wr-sidebar-badge-hover-bg);
@@ -258,6 +267,7 @@
     &--active {
       color: var(--wr-sidebar-row-active-color);
       font-weight: var(--wr-sidebar-row-active-font-weight);
+      font-style: var(--wr-sidebar-row-active-font-style);
       box-shadow: var(--wr-sidebar-row-active-shadow);
       cursor: default;
 

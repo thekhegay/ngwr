@@ -16,6 +16,8 @@
   // The horizontal gridlines, the one at zero, and the hover crosshair: the chart
   // theme's, as on every chart.
   --wr-line-chart-grid-color: var(--wr-chart-grid);
+  // The dashes of a gridline, as a `stroke-dasharray`: `1 4` rules the plot in dots.
+  --wr-line-chart-grid-dash: none;
   --wr-line-chart-zero-color: var(--wr-chart-zero);
   --wr-line-chart-crosshair-color: var(--wr-chart-axis);
   // A line's width and a dot's diameter.
@@ -205,6 +207,10 @@
   &__grid-line {
     stroke: var(--wr-line-chart-grid-color);
     stroke-width: 1px;
+  }
+
+  &__grid-line:where(:not(.wr-line-chart__grid-line--zero)) {
+    stroke-dasharray: var(--wr-line-chart-grid-dash);
   }
 
   // Zero, wherever it falls on the axis: the line the values are read against.
