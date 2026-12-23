@@ -232,9 +232,9 @@ inject(WrTheme).setName('tanakoike');`,
   protected readonly field: readonly Change[] = [
     { what: 'At rest', how: 'Paper in a 2px line, 3px along the bottom and the left. 48px tall.' },
     { what: 'Label', how: '15px, bold, above the field.' },
-    { what: 'Under the pointer', how: 'A sunk grey fill, and other corners.' },
+    { what: 'Under the pointer', how: 'A sunk grey fill.' },
     { what: 'Focused', how: 'A 4px burgundy line, 5px along the bottom and the left.' },
-    { what: 'Invalid', how: 'A vermilion line on a vermilion tint, with the error under the field.' },
+    { what: 'Invalid', how: 'A vermilion line on a vermilion tint, with the error on the line of the label.' },
     { what: 'Disabled', how: 'A sunk grey fill and no line.' },
     { what: 'Read-only', how: 'No fill and no line: the value alone.' },
   ];
