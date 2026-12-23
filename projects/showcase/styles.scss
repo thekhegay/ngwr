@@ -6,6 +6,7 @@
 @use '../lib/themes/brockinger';
 @use '../lib/themes/rodkovsky';
 @use '../lib/themes/danneburn';
+@use '../lib/themes/tanakoike';
 
 // Opt-in utilities the showcase relies on.
 @use '../lib/styles/reset';
@@ -261,6 +262,52 @@ html.cdk-global-scrollblock {
       --wr-sidebar-row-active-color: var(--wr-color-on-surface);
       --wr-sidebar-row-active-icon: var(--wr-color-on-surface);
       --wr-sidebar-row-hover-bg: var(--wr-color-hover);
+    }
+  }
+
+  &[data-wr-theme='tanakoike'] {
+    --ngwr-key-bg: var(--wr-color-surface);
+    --ngwr-key-bg-hover: var(--wr-color-hover);
+    --ngwr-key-border: var(--wr-color-on-surface);
+    --ngwr-key-shadow: none;
+    --ngwr-card-shadow: none;
+    --ngwr-tab-active: var(--wr-color-primary-ink);
+    --ngwr-nav-active-bg: var(--wr-tanakoike-kraft);
+    --ngwr-nav-active-hover-bg: var(--wr-tanakoike-kraft);
+    // Burgundy is the main action and what is on, never the pointer.
+    --ngwr-hover-edge: var(--wr-color-on-surface);
+    --ngwr-hover-bg: var(--wr-color-hover);
+    --ngwr-hover-ink: var(--wr-color-on-surface);
+
+    // The site's own navigation lies on the page, where the theme makes a menu
+    // a sheet of cardboard: here the current row is the cardboard.
+    ngwr-sidebar .wr-sidebar {
+      --wr-tanakoike-side-ink: var(--wr-color-on-surface);
+      --wr-sidebar-bg: transparent;
+      --wr-sidebar-padding: 0;
+      --wr-sidebar-row-active-bg: var(--wr-tanakoike-kraft);
+      --wr-sidebar-row-active-color: var(--wr-tanakoike-coal);
+      --wr-sidebar-row-active-icon: var(--wr-tanakoike-coal);
+      --wr-sidebar-row-active-bar-width: 0;
+    }
+
+    // A finger keeps the 44px rows of the theme.
+    @media (pointer: fine) {
+      ngwr-sidebar:not(.ngwr-sidebar--touch) .wr-sidebar {
+        --wr-sidebar-row-height: 2rem;
+        --wr-sidebar-row-padding-y: 0.3125rem;
+        --wr-sidebar-row-padding-x: var(--wr-space-md);
+      }
+    }
+
+    // The row is set here too: the site clears its fill there for the bar it
+    // draws in the other themes.
+    ngwr-sidebar .wr-sidebar__row--active {
+      --wr-sidebar-row-active-bg: var(--wr-tanakoike-kraft);
+      --wr-sidebar-row-nested-active-bg: var(--wr-tanakoike-kraft);
+      --wr-sidebar-row-active-indicator: transparent;
+      --wr-sidebar-row-active-badge-bg: color-mix(in srgb, var(--wr-tanakoike-coal) 14%, transparent);
+      --wr-sidebar-row-hover-bg: var(--wr-tanakoike-kraft);
     }
   }
 }

@@ -416,6 +416,7 @@ export const DOC_ROUTES: Readonly<
   "guides/themes/overview": {"title":"Themes","kind":"Guide","labels":["Core"],"description":"A theme is an opt-in stylesheet that restyles the catalog through tokens and component hooks."},
   "guides/themes/ramsive": {"title":"Ramsive","kind":"Guide","labels":["Core"],"description":"Raised keys, inset wells and nested corners over a warm canvas."},
   "guides/themes/rodkovsky": {"title":"Rodkovsky","kind":"Guide","labels":["Core"],"description":"A poster of the twenties: warm paper, ink, red, blue and ochre, condensed capitals and double frames."},
+  "guides/themes/tanakoike": {"title":"Tanakoike","kind":"Guide","labels":["Core"],"description":"Plain goods: a white page, cardboard, flat planes of colour and one line drawn by hand."},
   "guides/theming": {"title":"Theming","kind":"Guide","labels":["Core"],"description":"Load the theme, switch light and dark, and rebrand the palette."},
   "guides/tokens/colors": {"title":"Colors","kind":"Guide","labels":["Tokens","Reference"],"description":"The `--wr-color-*` tokens, and which one to use for fills, text and borders."},
   "guides/tokens/density": {"title":"Density","kind":"Guide","labels":["Tokens"],"description":"Make every control tighter or roomier with one setting."},
