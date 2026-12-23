@@ -90,7 +90,9 @@ describe('WrChartLegend position stylesheet', { timeout: COMPILE_TIMEOUT }, () =
     const column = rule('.wr-chart-legend--start,\n.wr-chart-legend--end');
     expect(column).toMatch(/flex-direction: column/);
     expect(column).toMatch(/flex-wrap: nowrap/);
-    expect(column).toMatch(/flex: none/);
+    // As wide as the hook says while there is room, and never under the longest row.
+    expect(column).toMatch(/flex: 0 1 var\(--wr-chart-legend-side-width\)/);
+    expect(column).toMatch(/min-width: max-content/);
   });
 
   it('draws nothing under none', () => {

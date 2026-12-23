@@ -50,6 +50,8 @@
   // The case and the spacing of the options, and how far below the middle of
   // its line a label stands, for a face whose letters sit high.
   --wr-segmented-text-transform: none;
+  // Unset, an option takes the weight of the text around it.
+  --wr-segmented-font-weight: initial;
   --wr-segmented-letter-spacing: normal;
   --wr-segmented-label-shift: 0px;
 
@@ -176,6 +178,7 @@
     @include theme.smooth-br(var(--wr-segmented-thumb-radius));
     color: var(--wr-segmented-color);
     font: inherit;
+    font-weight: var(--wr-segmented-font-weight, inherit);
     cursor: pointer;
     touch-action: manipulation;
     transition: color var(--wr-transition-base);
