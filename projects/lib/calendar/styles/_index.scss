@@ -65,8 +65,16 @@
   // A lamp under today's number, drawn once `--wr-calendar-today-lamp` is `''`.
   --wr-calendar-today-lamp: none;
   --wr-calendar-today-lamp-size: 0px;
+  // A lamp that is a stroke is wider than it is tall.
+  --wr-calendar-today-lamp-width: var(--wr-calendar-today-lamp-size);
+  --wr-calendar-today-lamp-radius: 50%;
   --wr-calendar-today-lamp-offset: 0px;
   --wr-calendar-today-lamp-color: currentcolor;
+  // A mark over a closed day, drawn once `--wr-calendar-disabled-mark` is `''`,
+  // so the day does not say closed by its colour alone. Today keeps its lamp.
+  --wr-calendar-disabled-mark: none;
+  --wr-calendar-disabled-mark-inset: 0px;
+  --wr-calendar-disabled-mark-bg: none;
   // One line round a whole range, drawn once `--wr-calendar-range-outline` is
   // `''`: over and under each day of it, and round its two ends.
   --wr-calendar-range-outline: none;
@@ -313,10 +321,10 @@
       content: var(--wr-calendar-today-lamp);
       position: absolute;
       inset-block-end: var(--wr-calendar-today-lamp-offset);
-      inset-inline-start: calc(50% - var(--wr-calendar-today-lamp-size) / 2);
-      inline-size: var(--wr-calendar-today-lamp-size);
+      inset-inline-start: calc(50% - var(--wr-calendar-today-lamp-width) / 2);
+      inline-size: var(--wr-calendar-today-lamp-width);
       block-size: var(--wr-calendar-today-lamp-size);
-      border-radius: 50%;
+      border-radius: var(--wr-calendar-today-lamp-radius);
       background: var(--wr-calendar-today-lamp-color);
       pointer-events: none;
     }
@@ -383,6 +391,14 @@
       // that form so they stay greppable and argued.
       --wr-disabled-opacity: 0.45;
       opacity: var(--wr-disabled-opacity);
+    }
+
+    &:disabled:not(.wr-calendar__day--today)::after {
+      content: var(--wr-calendar-disabled-mark);
+      position: absolute;
+      inset: var(--wr-calendar-disabled-mark-inset);
+      background: var(--wr-calendar-disabled-mark-bg);
+      pointer-events: none;
     }
   }
 

@@ -84,7 +84,9 @@ describe('WrInputOtp rounded', () => {
     expect(base.value).toBe('var(--wr-control-radius-md)');
     expect(rounded.value).toBe('var(--wr-border-radius-pill)');
     expect(rounded.at).toBeGreaterThan(declared('.wr-input-otp--lg', '--wr-input-otp-radius').at);
-    expect(declared('.wr-input-otp__cell', 'border-radius').value).toBe('var(--wr-input-otp-radius)');
+    expect(declared('.wr-input-otp__cell', 'border-radius').value).toBe(
+      'var(--wr-corners, var(--wr-input-otp-radius))'
+    );
     // `corner-shape` does not inherit, so the reset is on the box and not on the host.
     expect(declared('.wr-input-otp--rounded .wr-input-otp__cell', 'corner-shape').value).toBe('round');
   });
