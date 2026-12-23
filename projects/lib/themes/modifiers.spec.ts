@@ -44,6 +44,7 @@ const KEPT_BY: Readonly<Record<string, readonly string[]>> = {
   // Every select is a pill.
   danneburn: ['select--rounded --wr-select-padding-x'],
   tanakoike: [],
+  beckston: [],
 };
 
 function entries(dir: string): string[] {

@@ -191,7 +191,7 @@ and `setName()` write the attribute, `withTheme({ defaultName })` and
 `wrThemePrePaintScript()` apply it at boot and before first paint, and the
 name is a second switch beside the scheme. `themes/ramsive/ramsive.spec.ts`
 holds the scope, the hook defaults and the custom-properties-only rule.
-Five themes ship, `ramsive`, `brockinger`, `rodkovsky`, `danneburn` and `tanakoike`, and
+Six themes ship, `ramsive`, `brockinger`, `rodkovsky`, `danneburn`, `tanakoike` and `beckston`, and
 `themes/spec-theme.ts` holds what their specs share. `brockinger` maps `--wr-color-primary` to its ink and
 keeps its red private, and draws a whole `wr-form-field` as one framed cell
 through the `--wr-form-field-*` layout hooks. A control takes its material from
@@ -224,6 +224,16 @@ pixel more along the bottom and the left, since an uneven `border-width` would
 break the `border` shorthand. The thick side stays on the left in RTL. Every
 role has its own colour in both schemes, and turmeric draws a line or a word in
 its `-ink`.
+`beckston` draws whatever goes in order as one 8px line with a tick for a stop
+and a ring for the current one. A hook takes no element, so each mark is a
+background: the tabs read `--wr-tabs-tab-bg`, a menu row `--wr-sidebar-row-bg`
+and `--wr-sidebar-row-padding-start`, and a background position is restated
+under `:dir(rtl)`, having no logical form. A chosen day is a ring through
+`--wr-calendar-selected-bg`, which leaves `--wr-calendar-accent` a colour for
+the focus outline. A tag is marked by `--wr-tag-mark`, a quiet button is
+underlined through `--wr-btn-text-decoration`, and the separator of the
+breadcrumbs is a bar drawn by `--wr-breadcrumbs-separator-bg` under a glyph the
+theme clears.
 The site loads a theme's stylesheet only when the theme is on. Each theme is
 `projects/showcase/styles/themes/<name>.scss` (the theme and what the site draws
 by hand in it) and a bundle `theme-<name>` in `angular.json` with `inject: false`.
