@@ -145,6 +145,7 @@ export const ROUTES = {
       beckston: { path: 'beckston', title: 'Beckston' },
       ratzlaff: { path: 'ratzlaff', title: 'Ratzlaff' },
       kare: { path: 'kare', title: 'Kare' },
+      tufte: { path: 'tufte', title: 'Tufte' },
     },
     scrollbar: { path: 'scrollbar', title: 'Scrollbar' },
     grid: { path: 'grid', title: 'Grid' },

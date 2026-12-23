@@ -159,6 +159,11 @@
                 "input": "projects/showcase/styles/themes/kare.scss",
                 "bundleName": "theme-kare",
                 "inject": false
+              },
+              {
+                "input": "projects/showcase/styles/themes/tufte.scss",
+                "bundleName": "theme-tufte",
+                "inject": false
               }
             ],
             "stylePreprocessorOptions": {

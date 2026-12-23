@@ -1,0 +1,17 @@
+@use '../../../lib/themes/tufte';
+
+// What the site draws by hand wears the material of the theme too. Each reader
+// falls back to the default look.
+:root[data-wr-theme='tufte'] {
+  --ngwr-key-bg: var(--wr-color-surface);
+  --ngwr-key-bg-hover: var(--wr-color-surface);
+  --ngwr-key-border: var(--wr-border-base);
+  --ngwr-key-shadow: none;
+  --ngwr-card-shadow: none;
+  --ngwr-tab-active: var(--wr-color-on-surface);
+  --ngwr-nav-active-bg: transparent;
+  --ngwr-nav-active-hover-bg: transparent;
+  --ngwr-hover-edge: var(--wr-color-on-surface);
+  --ngwr-hover-bg: var(--wr-color-hover);
+  --ngwr-hover-ink: var(--wr-color-on-surface);
+}
