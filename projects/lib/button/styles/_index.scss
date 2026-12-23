@@ -451,6 +451,9 @@
   // What a filled segment wears in place of its seam while it is raised over
   // its neighbours, for a theme that draws a line inside a button.
   --wr-btn-group-raised-shadow: none;
+  // The whole shadow of a filled segment at rest, in place of its divider. No
+  // value by default.
+  --wr-btn-group-segment-shadow: initial;
 
   display: inline-flex;
   vertical-align: middle;
@@ -498,10 +501,10 @@
       // rtl-ok: `box-shadow` offsets are physical by spec, with no logical form,
       // so the inline-end edge is spelled once per direction. `:dir()` reads the
       // element's own direction, so no ancestor selector is involved.
-      box-shadow: inset -1px 0 0 var(--wr-btn-group-divider);
+      box-shadow: var(--wr-btn-group-segment-shadow, inset -1px 0 0 var(--wr-btn-group-divider));
 
       &:dir(rtl) {
-        box-shadow: inset 1px 0 0 var(--wr-btn-group-divider);
+        box-shadow: var(--wr-btn-group-segment-shadow, inset 1px 0 0 var(--wr-btn-group-divider));
       }
 
       // After the `:dir(rtl)` rule, which it ties on specificity.

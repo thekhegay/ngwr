@@ -59,6 +59,8 @@
   --wr-calendar-header-bg: transparent;
   --wr-calendar-header-color: inherit;
   --wr-calendar-header-padding: 0;
+  --wr-calendar-nav-bg: transparent;
+  --wr-calendar-nav-shadow: none;
   --wr-calendar-label-text-transform: none;
   --wr-calendar-label-letter-spacing: normal;
   --wr-calendar-today-radius: var(--wr-calendar-day-radius);
@@ -195,8 +197,9 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: transparent;
+    background: var(--wr-calendar-nav-bg);
     border: 0;
+    box-shadow: var(--wr-calendar-nav-shadow);
     width: 1.75rem;
     height: 1.75rem;
     border-radius: var(--wr-calendar-day-radius);
