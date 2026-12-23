@@ -145,6 +145,7 @@ export const RELATED: Readonly<Record<string, readonly string[]>> = {
     'guides/themes/danneburn',
     'guides/themes/tanakoike',
     'guides/themes/beckston',
+    'guides/themes/ratzlaff',
     'guides/theming',
     'reference/services/theme',
     'guides/tokens/colors',
@@ -156,6 +157,7 @@ export const RELATED: Readonly<Record<string, readonly string[]>> = {
   'guides/themes/danneburn': ['guides/themes/overview', 'guides/theming', 'reference/services/theme'],
   'guides/themes/tanakoike': ['guides/themes/overview', 'guides/theming', 'reference/services/theme'],
   'guides/themes/beckston': ['guides/themes/overview', 'guides/theming', 'reference/services/theme'],
+  'guides/themes/ratzlaff': ['guides/themes/overview', 'guides/theming', 'reference/services/theme'],
   'guides/scrollbar': [
     'guides/theming',
     'guides/tokens/sizing',
