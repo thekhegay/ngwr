@@ -89,7 +89,7 @@ A region is where it shows. With `LOCALE_ID` `es-MX` and `defaultLocale: 'es'` t
 format: a catalog lookup falls back from `es-MX` to `es`. List that tag in `availableLocales` when
 you set it. `wrLocale()` from `ngwr/utils` is the same rule for your own code.
 
-`wr-pagination`, `wr-badge`, `wr-statistic`, the counters, `wr-file-upload`, `wr-graph` and the charts
+`wr-pagination`, `wr-badge`, `wr-statistic`, the counters, `wr-file-upload` and the charts
 still read `LOCALE_ID`.
 
 ---

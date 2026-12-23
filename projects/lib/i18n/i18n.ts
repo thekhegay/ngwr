@@ -173,8 +173,8 @@ export function wrInterpolate(template: string, params: WrI18nParams | undefined
  * and the `wrNumber`, `wrBytes`, `wrDuration`, `wrRelativeTime`, `wrList` and
  * `wrPlural` pipes follow too, through `wrLocale()`. `use()` does not move
  * `LOCALE_ID`, which is a constant, so what still reads it stays where it was:
- * `wr-pagination`, `wr-badge`, `wr-statistic`, the counters, `wr-file-upload`,
- * `wr-graph` and the charts. `use()` says so once in dev mode.
+ * `wr-pagination`, `wr-badge`, `wr-statistic`, the counters, `wr-file-upload`
+ * and the charts. `use()` says so once in dev mode.
  *
  * @example
  * ```ts
@@ -393,8 +393,8 @@ export class WrI18n {
       `[NGWR] WrI18n.use('${locale}') switched the catalog, but LOCALE_ID is still '${this.localeId}'. ` +
         `Dates follow the switch, unless withDates({ locale }) pinned them, and so do wr-input-number and ` +
         `the wrNumber, wrBytes, wrDuration, wrRelativeTime, wrList and wrPlural pipes. These still format in ` +
-        `'${this.localeId}': wr-pagination, wr-badge, wr-statistic, the counters, wr-file-upload, wr-graph ` +
-        `and the charts. LOCALE_ID is an Angular constant: reload the app with a new one to move those.`
+        `'${this.localeId}': wr-pagination, wr-badge, wr-statistic, the counters, wr-file-upload and ` +
+        `the charts. LOCALE_ID is an Angular constant: reload the app with a new one to move those.`
     );
   }
 

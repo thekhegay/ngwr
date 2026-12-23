@@ -39,8 +39,10 @@
             <td><code>WR_LIVE_LOCALE</code></td>
           </tr>
           <tr>
-            <th scope="row">The locale numbers are written in</th>
-            <td><code>wrLocale()</code> from <code>ngwr/utils</code></td>
+            <th scope="row">The locale the number pipes and <code>wr-input-number</code> write in</th>
+            <td>
+              <code>wrLocale()</code> from <code>ngwr/utils</code>. Other components may read <code>LOCALE_ID</code>
+            </td>
           </tr>
           <tr>
             <th scope="row">The locale dates are written in</th>
