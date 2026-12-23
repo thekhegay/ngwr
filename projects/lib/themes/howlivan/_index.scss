@@ -673,6 +673,11 @@ $any-intent: '#{intent(primary)}, #{intent(success)}, #{intent(warning)}, #{inte
 #{$scope} .wr-btn-group > .wr-btn {
   --wr-btn-group-segment-shadow: var(--wr-btn-shadow);
   --wr-btn-group-raised-shadow: var(--wr-btn-shadow);
+
+  &.wr-btn--pressed {
+    --wr-btn-group-segment-shadow: var(--wr-btn-pressed-shadow);
+    --wr-btn-group-raised-shadow: var(--wr-btn-pressed-shadow);
+  }
 }
 
 // The tool of an editor lies flat on the bar. The pointer lays a plate under
@@ -1708,7 +1713,7 @@ $own-fill: '.wr-tag, .wr-badge, .wr-alert, .wr-btn:not(#{$ghost}), .wr-chip, .wr
   .wr-calendar__day,
   .wr-calendar__chip {
     --wr-calendar-accent: #{$focus};
-    --wr-calendar-selected-focus-color: #{$focus};
+    --wr-calendar-selected-focus-color: #{$on-main};
   }
 
   .wr-calendar__day:disabled {
@@ -2761,9 +2766,9 @@ $title-bar: #{$bar} 3px 3px / calc(100% - 6px) 1.625rem no-repeat;
     }
   }
 
-  // The row is its own mark under the keyboard.
+  // The pointer turns a row blue too, so the keyboard adds its dotted line.
   &:focus-visible {
-    --wr-focus-ring-width: 0px;
+    @include dotted(-3px);
   }
 }
 
@@ -2796,7 +2801,7 @@ $title-bar: #{$bar} 3px 3px / calc(100% - 6px) 1.625rem no-repeat;
   }
 
   &:focus-visible {
-    --wr-focus-ring-width: 0px;
+    @include dotted(-3px);
   }
 }
 
@@ -2992,7 +2997,8 @@ $title-bar: #{$bar} 3px 3px / calc(100% - 6px) 1.625rem no-repeat;
   .wr-window__chrome-action,
   &.wr-window--inactive .wr-window__chrome-action:not(:hover) {
     @include grey;
-    --wr-window-chrome-action-width: 1.3125rem;
+    // 24px from one centre to the next, so that a miss does not hit a neighbour.
+    --wr-window-chrome-action-width: 1.5rem;
     --wr-window-chrome-action-margin: 3px 0px;
     --wr-window-chrome-action-radius: 0px;
     --wr-window-chrome-action-bg: #{$page};
