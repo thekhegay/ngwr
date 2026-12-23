@@ -150,6 +150,7 @@ export const RELATED: Readonly<Record<string, readonly string[]>> = {
     'guides/themes/tufte',
     'guides/themes/yamaeda',
     'guides/themes/imhof',
+    'guides/themes/howlivan',
     'guides/theming',
     'reference/services/theme',
     'guides/tokens/colors',
@@ -166,6 +167,7 @@ export const RELATED: Readonly<Record<string, readonly string[]>> = {
   'guides/themes/tufte': ['guides/themes/overview', 'guides/theming', 'reference/services/theme'],
   'guides/themes/yamaeda': ['guides/themes/overview', 'guides/theming', 'reference/services/theme'],
   'guides/themes/imhof': ['guides/themes/overview', 'guides/theming', 'reference/services/theme'],
+  'guides/themes/howlivan': ['guides/themes/overview', 'guides/theming', 'reference/services/theme'],
   'guides/scrollbar': [
     'guides/theming',
     'guides/tokens/sizing',
