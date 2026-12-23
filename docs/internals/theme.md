@@ -191,7 +191,7 @@ and `setName()` write the attribute, `withTheme({ defaultName })` and
 `wrThemePrePaintScript()` apply it at boot and before first paint, and the
 name is a second switch beside the scheme. `themes/ramsive/ramsive.spec.ts`
 holds the scope, the hook defaults and the custom-properties-only rule.
-Eight themes ship, `ramsive`, `brockinger`, `rodkovsky`, `danneburn`, `tanakoike`, `beckston`, `ratzlaff` and `kare`, and
+Nine themes ship, `ramsive`, `brockinger`, `rodkovsky`, `danneburn`, `tanakoike`, `beckston`, `ratzlaff`, `kare` and `tufte`, and
 `themes/spec-theme.ts` holds what their specs share. `brockinger` maps `--wr-color-primary` to its ink and
 keeps its red private, and draws a whole `wr-form-field` as one framed cell
 through the `--wr-form-field-*` layout hooks. A control takes its material from
@@ -260,6 +260,22 @@ recolour its children one by one. A table rules its rows in dots through
 `--wr-table-row-border-style`, the open tab stands taller through
 `--wr-tabs-tab-margin`, and a pattern laid over a bar or a legend key is sized
 by `--wr-bar-chart-bar-image-size` and `--wr-chart-legend-dot-image-size`.
+
+`tufte` has almost no frame and no fill: its primary is ink, red is the mark of
+a fault and of the current place, and what is chosen or heads a part is set in
+italic. Each of those parts has a `-font-style` hook beside its `-font-weight`,
+`normal` by default. A field is one line under its text: the border hook holds
+one width for all four sides, so the border is transparent and the line is an
+inset shadow, spelled with the colour itself in the private
+`--wr-tufte-rule*` values. A table is ruled above and below through
+`--wr-table-frame-inline-width`, a row of the sidebar is underlined under the pointer
+through `--wr-sidebar-row-hover-text-decoration`, and a knob draws a thin ring
+under a thicker arc through `--wr-knob-track-width` and `-value-width`. The
+grid of a bar chart is cut into the bars by `--wr-bar-chart-bar-mask`: the
+component writes `--wr-bar-chart-step`, one step of the scale as a share of
+the axis, on the track, and the mask repeats at it from zero. A line chart
+dots its grid through `--wr-line-chart-grid-dash`. A toast is the one plate of
+ink, with every token restated the other way round.
 The site loads a theme's stylesheet only when the theme is on. Each theme is
 `projects/showcase/styles/themes/<name>.scss` (the theme and what the site draws
 by hand in it) and a bundle `theme-<name>` in `angular.json` with `inject: false`.

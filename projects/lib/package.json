@@ -1053,6 +1053,9 @@
     },
     "./themes/tanakoike": {
       "sass": "./themes/tanakoike/_index.scss"
+    },
+    "./themes/tufte": {
+      "sass": "./themes/tufte/_index.scss"
     }
   }
 }
