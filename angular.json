@@ -169,6 +169,11 @@
                 "input": "projects/showcase/styles/themes/yamaeda.scss",
                 "bundleName": "theme-yamaeda",
                 "inject": false
+              },
+              {
+                "input": "projects/showcase/styles/themes/imhof.scss",
+                "bundleName": "theme-imhof",
+                "inject": false
               }
             ],
             "stylePreprocessorOptions": {
