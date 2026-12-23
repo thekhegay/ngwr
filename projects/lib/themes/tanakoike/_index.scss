@@ -1079,7 +1079,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 // colour on its tint, and the tick reaches out of its box.
 #{$scope} .wr-checkbox {
   --wr-checkbox-size: 1.5rem;
-  --wr-checkbox-radius: 7px 9px 6px 10px / 9px 7px 10px 7px;
+  --wr-checkbox-radius: 29% 37% 25% 41% / 37% 29% 41% 29%;
   --wr-checkbox-border-width: 2px;
   --wr-checkbox-color: #{$ink};
   --wr-checkbox-font-size: 1rem;
@@ -1124,7 +1124,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 }
 
 #{$scope} .wr-checkbox:not(.wr-checkbox--disabled) .wr-checkbox__label:hover .wr-checkbox__box {
-  --wr-checkbox-radius: 10px 6px 9px 7px / 7px 10px 6px 9px;
+  --wr-checkbox-radius: 41% 25% 37% 29% / 29% 41% 25% 37%;
 }
 
 #{$scope}
