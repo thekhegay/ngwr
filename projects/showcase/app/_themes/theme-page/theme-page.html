@@ -171,7 +171,7 @@
         class="ngwr-theme-page__major ngwr-theme-page__week"
         ariaLabel="Orders by day"
         showValues
-        [showGrid]="false"
+        [showGrid]="charts().grid ?? false"
         [showAxis]="charts().axis"
         [height]="charts().bars"
         [color]="bar"
@@ -195,6 +195,7 @@
         class="ngwr-theme-page__minor"
         ariaLabel="Orders by city"
         legendPosition="end"
+        [showLegend]="!charts().strips"
         [size]="charts().ring"
         [thickness]="charts().thickness"
         [rounded]="charts().round"
@@ -203,6 +204,19 @@
         [segments]="cities"
         [valueFormat]="percent"
       />
+      @if (charts().strips) {
+        <wr-bar-chart
+          class="ngwr-theme-page__strips"
+          ariaLabel="Orders by city, as bars"
+          orientation="horizontal"
+          showValues
+          height="112"
+          [showAxis]="false"
+          [showGrid]="false"
+          [data]="cities"
+          [valueFormat]="percent"
+        />
+      }
     </ngwr-theme-section>
 
     <ngwr-theme-section title="Table" [note]="notes().table" [parts]="parts.table">

@@ -17,6 +17,7 @@ import { RatzlaffCover } from './ratzlaff/cover/cover';
 import { RodkovskyCover } from './rodkovsky/cover/cover';
 import { TanakoikeCover } from './tanakoike/cover/cover';
 import { ThemeSwitch } from './theme-switch';
+import { TufteCover } from './tufte/cover/cover';
 
 import { DocCodeComponent } from '#core/components';
 import { SITE_THEMES } from '#core/constants/themes';
@@ -43,6 +44,7 @@ import { ROUTES, wrPath } from '#routes';
     RatzlaffCover,
     RodkovskyCover,
     TanakoikeCover,
+    TufteCover,
   ],
 })
 export default class ThemesPage {

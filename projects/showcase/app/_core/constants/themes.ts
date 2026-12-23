@@ -39,4 +39,5 @@ export const SITE_THEMES: readonly SiteTheme[] = [
   },
   { value: 'ratzlaff', label: 'Ratzlaff', line: 'A tribute to Cordell Ratzlaff' },
   { value: 'kare', label: 'Kare', line: 'A tribute to Susan Kare' },
+  { value: 'tufte', label: 'Tufte', line: 'A tribute to Edward Tufte' },
 ];

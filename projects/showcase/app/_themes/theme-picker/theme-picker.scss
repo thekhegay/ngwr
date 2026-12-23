@@ -320,6 +320,32 @@
       --art-knob-radius: 0;
       --art-knob-size: 0.875rem;
     }
+
+    &[data-art='tufte'] {
+      --art-ink: light-dark(#161512, #ece8da);
+      --art-paper: light-dark(#fffff8, #17160f);
+      --art-line: light-dark(#a8a392, #5f5a4b);
+      --art-box-radius: 0;
+      --art-canvas: light-dark(#f3f0e2, #25231a);
+      --art-panel: var(--art-paper);
+      --art-panel-edge: 0 0 0 1px var(--art-ink);
+      --art-panel-radius: 0;
+      // One rule in place of a frame.
+      --art-field: none;
+      --art-field-edge: inset 0 -1px 0 var(--art-line);
+      --art-field-radius: 0;
+      --art-key: none;
+      --art-key-edge: inset 0 0 0 1px var(--art-line);
+      --art-key-radius: 0;
+      --art-main: var(--art-ink);
+      --art-track: none;
+      --art-track-edge: inset 0 0 0 1px var(--art-ink);
+      --art-switch-radius: 0;
+      --art-switch-padding: 0.1875rem;
+      --art-knob: var(--art-ink);
+      --art-knob-radius: 0;
+      --art-knob-size: 0.875rem;
+    }
   }
 
   &__panel {
