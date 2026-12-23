@@ -17,6 +17,7 @@ $skip: ':not(:where(.wr-not-typeset, .wr-not-typeset *))';
   --wr-typeset-body: var(--wr-color-on-surface-soft);
   --wr-typeset-headings: var(--wr-color-on-surface);
   // One weight for all six levels, the one the `wrTypography` heading variants draw.
+  --wr-typeset-headings-font-family: inherit;
   --wr-typeset-headings-font-weight: var(--wr-font-weight-bold);
   --wr-typeset-lead: var(--wr-color-on-surface-muted);
   --wr-typeset-links: var(--wr-color-on-surface);
@@ -142,6 +143,11 @@ $skip: ':not(:where(.wr-not-typeset, .wr-not-typeset *))';
     color: var(--wr-typeset-headings);
     font-weight: var(--wr-typeset-headings-font-weight);
     margin-bottom: 0.5em;
+  }
+
+  // Zero specificity: an app's own `h1 { font-family }` wins.
+  :where(& :where(h1, h2, h3, h4, h5, h6)#{$skip}) {
+    font-family: var(--wr-typeset-headings-font-family, inherit);
   }
 
   :where(h1)#{$skip} {

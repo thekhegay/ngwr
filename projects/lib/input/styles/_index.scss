@@ -166,6 +166,9 @@
   --wr-input-group-font-weight: var(--wr-font-weight-medium);
   --wr-input-group-line-height: var(--wr-control-line-height-md);
   --wr-input-group-clear-radius: var(--wr-border-radius-pill);
+  // Empty: each end corner of the toggle follows the group's radius.
+  --wr-input-group-toggle-start-radius: initial;
+  --wr-input-group-toggle-end-radius: initial;
   // The × is a bare `.wr-icon__svg` and the spinner a `sm` `wr-spinner`: both `1em`.
   --wr-input-group-clear-icon-size: var(--wr-control-font-size-md);
   --wr-input-group-action-color: var(--wr-color-on-surface-muted);
@@ -378,13 +381,19 @@
     // the border: the inset focus ring then follows the field instead of cutting
     // a square corner inside it. The button is transparent, so nothing else
     // paints the radius.
-    border-start-end-radius: calc(var(--wr-input-group-radius) - 1px);
-    border-end-end-radius: calc(var(--wr-input-group-radius) - 1px);
+    border-start-end-radius: var(--wr-input-group-toggle-start-radius, calc(var(--wr-input-group-radius) - 1px));
+    border-end-end-radius: var(--wr-input-group-toggle-end-radius, calc(var(--wr-input-group-radius) - 1px));
 
     @supports (corner-shape: squircle) {
       corner-shape: var(--wr-corner-shape);
-      border-start-end-radius: calc(var(--wr-input-group-radius) * var(--wr-corner-scale) - 1px);
-      border-end-end-radius: calc(var(--wr-input-group-radius) * var(--wr-corner-scale) - 1px);
+      border-start-end-radius: var(
+        --wr-input-group-toggle-start-radius,
+        calc(var(--wr-input-group-radius) * var(--wr-corner-scale) - 1px)
+      );
+      border-end-end-radius: var(
+        --wr-input-group-toggle-end-radius,
+        calc(var(--wr-input-group-radius) * var(--wr-corner-scale) - 1px)
+      );
     }
 
     .wr-input-group--rounded &,

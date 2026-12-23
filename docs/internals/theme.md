@@ -191,7 +191,7 @@ and `setName()` write the attribute, `withTheme({ defaultName })` and
 `wrThemePrePaintScript()` apply it at boot and before first paint, and the
 name is a second switch beside the scheme. `themes/ramsive/ramsive.spec.ts`
 holds the scope, the hook defaults and the custom-properties-only rule.
-Nine themes ship, `ramsive`, `brockinger`, `rodkovsky`, `danneburn`, `tanakoike`, `beckston`, `ratzlaff`, `kare` and `tufte`, and
+Ten themes ship, `ramsive`, `brockinger`, `rodkovsky`, `danneburn`, `tanakoike`, `beckston`, `ratzlaff`, `kare`, `tufte` and `yamaeda`, and
 `themes/spec-theme.ts` holds what their specs share. `brockinger` maps `--wr-color-primary` to its ink and
 keeps its red private, and draws a whole `wr-form-field` as one framed cell
 through the `--wr-form-field-*` layout hooks. A control takes its material from
@@ -277,6 +277,23 @@ component writes `--wr-bar-chart-step`, one step of the scale as a share of
 the axis, on the track, and the mask repeats at it from zero. A line chart
 dots its grid through `--wr-line-chart-grid-dash`. A toast is the one plate of
 ink, with every token restated the other way round.
+
+`yamaeda` cuts every corner as a leaf, two round and two sharp. A leaf is a
+whole `border-radius`, which no `calc()` takes, so it goes into `--wr-corners`
+on the element `smooth-br` ran on and into the component's own radius hook
+where that is read bare, and the radius tokens stay single lengths. The leaf
+keeps its hand in RTL: a button group swaps its four corner hooks under
+`:dir(rtl)`. Mint is a material, the sidebar and `--wr-color-overlay`, never a
+role. The chosen day of a calendar is a flower of seven `radial-gradient`
+circles in `--wr-calendar-selected-bg`, and the day under the pointer wears it
+in the tint through `--wr-calendar-hover-bg` set on the day alone, so
+`--wr-calendar-accent` stays a colour. Raspberry and the orange-red of danger
+are both warm, so danger carries a second line: two inset shadows on a button,
+the first in `var(--wr-btn-bg)` so it follows the pointer, and a doubled border
+on an invalid field. The knob of a switch and the thumb of a slider carry a dot
+through `--wr-switch-thumb-image` and `--wr-slider-thumb-image`. Headings, tabs
+and numbers are set in a second face through the `-font-family` hooks of their
+parts, `inherit` by default. A toast and a tooltip are plates of the night.
 The site loads a theme's stylesheet only when the theme is on. Each theme is
 `projects/showcase/styles/themes/<name>.scss` (the theme and what the site draws
 by hand in it) and a bundle `theme-<name>` in `angular.json` with `inject: false`.
