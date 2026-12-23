@@ -1059,6 +1059,9 @@
     },
     "./themes/yamaeda": {
       "sass": "./themes/yamaeda/_index.scss"
+    },
+    "./themes/imhof": {
+      "sass": "./themes/imhof/_index.scss"
     }
   }
 }
