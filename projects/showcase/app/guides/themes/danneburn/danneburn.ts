@@ -177,9 +177,23 @@ export class OrderForm {
     ],
 
     range: `<wr-calendar mode="range" [(range)]="range" />`,
+    rangeTs: `range = signal<WrCalendarRange>([new Date(2026, 11, 15), new Date(2026, 11, 25)]);`,
 
     charts: `<wr-line-chart [series]="years" [xLabels]="months" smooth [showDots]="false" />
 <wr-donut-chart [segments]="cities" [thickness]="16" rounded centerValue="46 %" />`,
+    chartsTs: `months = ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+years: WrLineSeries[] = [
+  { label: '2026', data: [820, 910, 880, 1040, 1010, 1248] },
+  { label: '2025', data: [700, 720, 790, 810, 870, 905] },
+];
+
+cities: WrDonutSegment[] = [
+  { label: 'Almaty', value: 46, color: 'var(--wr-chart-3)' },
+  { label: 'Astana', value: 27, color: 'var(--wr-chart-1)' },
+  { label: 'Shymkent', value: 15, color: 'var(--wr-chart-2)' },
+  { label: 'Karaganda', value: 12, color: 'var(--wr-chart-4)' },
+];`,
 
     styles: `// styles.scss
 @use 'ngwr/theme' as wr;

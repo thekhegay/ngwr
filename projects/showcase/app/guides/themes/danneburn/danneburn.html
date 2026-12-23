@@ -114,7 +114,12 @@
     title="Dates"
     description="Days are round and today carries a lamp. A range is one line round its days, open where a week breaks."
   >
-    <ngwr-doc-snippet [code]="snippets.range">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.range },
+        { label: 'TS', language: 'angular-ts', code: snippets.rangeTs },
+      ]"
+    >
       <wr-calendar mode="range" [(range)]="range" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -156,7 +161,12 @@
     title="Charts"
     description="A theme cannot set an input. `smooth` on the line chart and `rounded` on the donut are set here, on the charts."
   >
-    <ngwr-doc-snippet [code]="snippets.charts">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.charts },
+        { label: 'TS', language: 'angular-ts', code: snippets.chartsTs },
+      ]"
+    >
       <div class="ngwr-demo-pair">
         <wr-line-chart [series]="years" [xLabels]="months" [height]="200" smooth [showDots]="false" />
         <wr-donut-chart [segments]="cities" [thickness]="16" rounded centerValue="46 %" />

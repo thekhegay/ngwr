@@ -31,9 +31,14 @@
   </ngwr-doc-section>
   <ngwr-doc-section
     title="Smooth"
-    description="`smooth` draws each line as a curve through its points. The curve never passes the two values it runs between, so it adds no peak. The fill and the stack follow it; the dots and the tooltip stay on the points."
+    description="`smooth` draws each line as a curve through its points. The curve never passes the two values it runs between, so it adds no peak. The fill and the stack follow it; the dots and the tooltip stay on the points. A series dense enough for `decimate` stays straight."
   >
-    <ngwr-doc-snippet [code]="snippets.smooth">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.smooth },
+        { label: 'TS', language: 'angular-ts', code: snippets.smoothTs },
+      ]"
+    >
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption">

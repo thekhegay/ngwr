@@ -855,6 +855,19 @@ describe('danneburn theme', { timeout: COMPILE_TIMEOUT }, () => {
     expect(root.get('--wr-chart-grid')).toBe('var(--wr-danneburn-hair)');
   });
 
+  it('draws the full line on a closed trigger under the keyboard', () => {
+    for (const [selector, rest] of [
+      ['.wr-select .wr-select__trigger', '1px'],
+      ['.wr-cascader .wr-cascader__trigger', '2px'],
+      ['.wr-tree--combobox .wr-tree__trigger', '2px'],
+    ]) {
+      const trigger = themeOf(selector);
+      expect(trigger.get('--wr-focus-ring-width'), selector).toBe('0px');
+      expect(trigger.get('--wr-focus-ring-offset'), selector).toBe(rest);
+      expect(trigger.get('--wr-focus-ring-halo'), selector).toBe('var(--wr-danneburn-edge-focus)');
+    }
+  });
+
   it('burns a lamp before the text of an error', () => {
     const field = themeOf('.wr-form-field');
     expect(field.get('--wr-form-field-error-lamp')).toBe("''");
