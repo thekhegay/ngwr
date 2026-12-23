@@ -1,0 +1,31 @@
+@use '../../../lib/themes/kare';
+
+// What the site draws by hand wears the material of the theme too. Each reader
+// falls back to the default look.
+:root[data-wr-theme='kare'] {
+  --ngwr-key-bg: var(--wr-color-surface);
+  --ngwr-key-bg-hover: var(--wr-color-surface);
+  --ngwr-key-border: var(--wr-color-on-surface);
+  --ngwr-key-shadow: none;
+  --ngwr-card-shadow: none;
+  --ngwr-tab-active: var(--wr-color-on-surface);
+  --ngwr-nav-active-bg: var(--wr-color-on-surface);
+  --ngwr-nav-active-hover-bg: var(--wr-color-hover);
+  --ngwr-hover-edge: var(--wr-color-on-surface);
+  --ngwr-hover-bg: var(--wr-color-hover);
+  --ngwr-hover-ink: var(--wr-color-on-surface);
+
+  // The current section is the negative, as the current row beside it.
+  ngwr-header a {
+    --ngwr-tab-active: var(--wr-color-surface);
+  }
+
+  // The face is wide: the titles of the site's navigation need a wider column.
+  .ngwr-layout {
+    --ngwr-sidebar-width: 17.5rem;
+  }
+
+  ngwr-sidebar .wr-sidebar {
+    --wr-sidebar-meta-gap: 0.25rem;
+  }
+}
