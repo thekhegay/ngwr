@@ -126,6 +126,7 @@ export const ROUTES = {
     danneburn: { path: 'danneburn', title: 'Danneburn' },
     tanakoike: { path: 'tanakoike', title: 'Tanakoike' },
     beckston: { path: 'beckston', title: 'Beckston' },
+    ratzlaff: { path: 'ratzlaff', title: 'Ratzlaff' },
   },
   guides: {
     path: 'guides',
@@ -142,6 +143,7 @@ export const ROUTES = {
       tanakoike: { path: 'tanakoike', title: 'Tanakoike' },
       beckston: { path: 'beckston', title: 'Beckston' },
       ratzlaff: { path: 'ratzlaff', title: 'Ratzlaff' },
+      kare: { path: 'kare', title: 'Kare' },
     },
     scrollbar: { path: 'scrollbar', title: 'Scrollbar' },
     grid: { path: 'grid', title: 'Grid' },

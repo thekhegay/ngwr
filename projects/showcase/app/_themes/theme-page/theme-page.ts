@@ -49,7 +49,7 @@ import type { ThemeNotes, ThemeSigns } from './theme-notes';
 
 import { ROUTES, wrLink, wrPath } from '#routes';
 
-type Layout = 'poster' | 'banner' | 'panels' | 'manual' | 'label' | 'line';
+type Layout = 'poster' | 'banner' | 'panels' | 'manual' | 'label' | 'line' | 'desk';
 type Period = 'day' | 'week' | 'month' | 'year';
 
 interface Order {
@@ -72,7 +72,10 @@ const STATUS_COLOR: Readonly<Record<string, WrColor>> = {
 
 /** What each layout asks of its charts. */
 const CHARTS: Readonly<
-  Record<Layout, { axis: boolean; bars: number; ring: number; thickness: number; round: boolean; pie?: boolean }>
+  Record<
+    Layout,
+    { axis: boolean; bars: number; ring: number; thickness: number; round: boolean; pie?: boolean; area?: boolean }
+  >
 > = {
   poster: { axis: false, bars: 260, ring: 148, thickness: 40, round: false },
   banner: { axis: false, bars: 260, ring: 200, thickness: 43, round: false },
@@ -80,13 +83,15 @@ const CHARTS: Readonly<
   manual: { axis: false, bars: 260, ring: 180, thickness: 14, round: true },
   label: { axis: false, bars: 270, ring: 220, thickness: 0, round: true, pie: true },
   line: { axis: false, bars: 240, ring: 200, thickness: 32, round: false },
+  desk: { axis: false, bars: 240, ring: 220, thickness: 0, round: true, pie: true, area: true },
 };
 
 /**
  * The page of one theme: its poster, a scene of its own, then the catalog. The
  * layouts are the ways the themes set a page: a poster's ruled columns, a
  * banner over each section, panels on a canvas, a page of a manual, a label with
- * its name large and the words at the far side, and a line of text over a body.
+ * its name large and the words at the far side, a line of text over a body, and
+ * the same line without a rule, for a desk with windows on it.
  */
 @Component({
   selector: 'ngwr-theme-page',

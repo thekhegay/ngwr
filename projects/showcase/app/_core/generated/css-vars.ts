@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2802 hook(s) across 123 page(s). A property is here only when the
+ * 2808 hook(s) across 123 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 85 declaration(s) are one component setting
@@ -236,6 +236,7 @@ export const CSS_VARS = {
       { name: "--wr-bar-chart-axis-gap", default: "var(--wr-space-sm)", scope: ".wr-bar-chart" },
       { name: "--wr-bar-chart-band", default: "var(--wr-chart-band)", scope: ".wr-bar-chart" },
       { name: "--wr-bar-chart-bar-image", default: "none", scope: ".wr-bar-chart" },
+      { name: "--wr-bar-chart-bar-image-size", default: "auto", scope: ".wr-bar-chart" },
       { name: "--wr-bar-chart-bar-mask", default: "none", scope: ".wr-bar-chart" },
       { name: "--wr-bar-chart-bar-max-size", default: "3rem", scope: ".wr-bar-chart" },
       { name: "--wr-bar-chart-bar-radius", default: "var(--wr-chart-bar-radius)", scope: ".wr-bar-chart__bar", overrides: 1 },
@@ -391,6 +392,7 @@ export const CSS_VARS = {
     vars: [
       { name: "--wr-chart-legend-color", default: "var(--wr-color-on-surface)", scope: ":where(.wr-chart-legend)" },
       { name: "--wr-chart-legend-dot-image", default: "none", scope: ":where(.wr-chart-legend)" },
+      { name: "--wr-chart-legend-dot-image-size", default: "auto", scope: ":where(.wr-chart-legend)" },
       { name: "--wr-chart-legend-dot-radius", default: "50%", scope: ":where(.wr-chart-legend)" },
       { name: "--wr-chart-legend-dot-size", default: "0.5rem", scope: ":where(.wr-chart-legend)" },
       { name: "--wr-chart-legend-dot-width", default: "var(--wr-chart-legend-dot-size)", scope: ":where(.wr-chart-legend)" },
@@ -2560,12 +2562,14 @@ export const CSS_VARS = {
       { name: "--wr-sidebar-row-active-bar-width", default: "0", scope: ".wr-sidebar" },
       { name: "--wr-sidebar-row-active-bg", default: "var(--wr-color-primary-soft)", scope: ".wr-sidebar", overrides: 1 },
       { name: "--wr-sidebar-row-active-color", default: "var(--wr-color-primary-ink)", scope: ".wr-sidebar", overrides: 1 },
+      { name: "--wr-sidebar-row-active-font-weight", default: "var(--wr-font-weight-semibold)", scope: ".wr-sidebar" },
       { name: "--wr-sidebar-row-active-icon", default: "var(--wr-color-primary)", scope: ".wr-sidebar", overrides: 1 },
       { name: "--wr-sidebar-row-active-indicator", default: "var(--wr-color-primary)", scope: ".wr-sidebar", overrides: 1 },
       { name: "--wr-sidebar-row-active-lamp", default: "none", scope: ".wr-sidebar" },
       { name: "--wr-sidebar-row-active-lamp-color", default: "currentcolor", scope: ".wr-sidebar" },
       { name: "--wr-sidebar-row-active-lamp-gap", default: "0px", scope: ".wr-sidebar" },
       { name: "--wr-sidebar-row-active-lamp-size", default: "0px", scope: ".wr-sidebar" },
+      { name: "--wr-sidebar-row-active-shadow", default: "none", scope: ".wr-sidebar" },
       { name: "--wr-sidebar-row-ancestor-icon", default: "var(--wr-color-on-surface)", scope: ".wr-sidebar" },
       { name: "--wr-sidebar-row-bg", default: "transparent", scope: ".wr-sidebar" },
       { name: "--wr-sidebar-row-color", default: "var(--wr-color-on-surface)", scope: ".wr-sidebar" },
@@ -2903,6 +2907,7 @@ export const CSS_VARS = {
       { name: "--wr-table-pin-shadow-ink", default: "light-dark(rgb(0 0 0 / 18%), rgb(0 0 0 / 45%))", scope: ".wr-table" },
       { name: "--wr-table-radius", default: "var(--wr-border-radius-base)", scope: ".wr-table" },
       { name: "--wr-table-resize-handle-bg", default: "var(--wr-border-base)", scope: ".wr-table" },
+      { name: "--wr-table-row-border-style", default: "solid", scope: ".wr-table" },
       { name: "--wr-table-row-border-width", default: "1px", scope: ".wr-table" },
       { name: "--wr-table-row-clip", default: "none", scope: ".wr-table" },
       { name: "--wr-table-row-danger", default: "var(--wr-color-danger-soft)", scope: ".wr-table" },
@@ -2983,6 +2988,7 @@ export const CSS_VARS = {
       { name: "--wr-tabs-strip-width", default: "auto", scope: ".wr-tabs" },
       { name: "--wr-tabs-tab-bg", default: "transparent", scope: ".wr-tabs" },
       { name: "--wr-tabs-tab-font-family", default: "inherit", scope: ".wr-tabs" },
+      { name: "--wr-tabs-tab-margin", default: "0px", scope: ".wr-tabs" },
       { name: "--wr-tabs-tab-radius", default: "0px", scope: ".wr-tabs" },
       { name: "--wr-tabs-tab-shadow", default: "none", scope: ".wr-tabs" },
       { name: "--wr-tabs-text-transform", default: "inherit", scope: ".wr-tabs" },

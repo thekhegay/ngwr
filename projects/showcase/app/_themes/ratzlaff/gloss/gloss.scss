@@ -1,0 +1,86 @@
+@use '../gel';
+
+:host {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem 1.75rem;
+
+  @container (width >= 56rem) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}
+
+.ngwr-gloss {
+  &__text {
+    display: grid;
+    gap: 1.125rem;
+
+    p {
+      max-width: 34rem;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    strong {
+      font-weight: 600;
+    }
+  }
+
+  &__label {
+    display: flex;
+    justify-content: space-between;
+    margin-block-end: 0.5rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  // Half of the thumb, which hangs over the end of its track.
+  &__slider {
+    width: calc(100% - 1.375rem);
+    margin-inline: 0.6875rem;
+  }
+
+  &__hint,
+  &__layers {
+    color: var(--wr-color-on-surface-muted);
+  }
+
+  &__layers {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: center;
+
+    @container (width >= 36rem) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  &__layer {
+    --tint: var(--wr-color-primary);
+
+    display: block;
+    height: 3.625rem;
+    margin-block-end: 0.75rem;
+    border-radius: 99px;
+    background: var(--tint);
+
+    &--glow {
+      background: gel.$glow, var(--tint);
+    }
+
+    &--gel {
+      background: gel.$gel;
+    }
+
+    &--shadow {
+      box-shadow:
+        inset 0 0 0 1px gel.$edge,
+        0 5px 9px color-mix(in srgb, var(--tint), #000 20%);
+    }
+  }
+}

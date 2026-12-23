@@ -37,7 +37,9 @@ export class WornTheme {
     this.write();
     // Runs after the effect of `WrTheme` that writes the same attribute, in the same tick.
     effect(() => {
-      this.theme.name();
+      const picked = this.theme.name();
+      // Under a worn theme too, so the pick is ready by the time the page is left.
+      if (picked) void this.styles.load(picked);
       this.write();
     });
   }

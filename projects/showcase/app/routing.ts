@@ -46,6 +46,10 @@ export const routing: Routes = [
     loadComponent: () => import('./_themes/beckston/beckston'),
   },
   {
+    path: `${ROUTES.themes.path}/${ROUTES.themes.ratzlaff.path}`,
+    loadComponent: () => import('./_themes/ratzlaff/ratzlaff'),
+  },
+  {
     path: '',
     loadComponent: () => import('#layout'),
     children: [

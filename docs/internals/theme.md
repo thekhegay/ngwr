@@ -191,7 +191,7 @@ and `setName()` write the attribute, `withTheme({ defaultName })` and
 `wrThemePrePaintScript()` apply it at boot and before first paint, and the
 name is a second switch beside the scheme. `themes/ramsive/ramsive.spec.ts`
 holds the scope, the hook defaults and the custom-properties-only rule.
-Seven themes ship, `ramsive`, `brockinger`, `rodkovsky`, `danneburn`, `tanakoike`, `beckston` and `ratzlaff`, and
+Eight themes ship, `ramsive`, `brockinger`, `rodkovsky`, `danneburn`, `tanakoike`, `beckston`, `ratzlaff` and `kare`, and
 `themes/spec-theme.ts` holds what their specs share. `brockinger` maps `--wr-color-primary` to its ink and
 keeps its red private, and draws a whole `wr-form-field` as one framed cell
 through the `--wr-form-field-*` layout hooks. A control takes its material from
@@ -248,6 +248,18 @@ are one capsule through `--wr-tabs-strip-radius`, `-strip-shadow` and
 and a table is striped by `--wr-table-row-even`, which
 weighs nothing, so every tint of a row lies over it. A label on gel is dark in
 both schemes.
+
+`kare` is black on white in 1px lines, with no grey tone: where one is wanted
+stands a pattern of dots, the private `--wr-kare-dots`, which is a whole
+`background` value and so goes only into a hook a `background` alone reads.
+What is chosen or pressed is its negative. One list of selectors restates
+every token with the page and the ink changed over, so whatever stands on such
+an element and declares its own hooks turns over with it, since a `var()`
+resolves where it is declared: add a selector to that list rather than
+recolour its children one by one. A table rules its rows in dots through
+`--wr-table-row-border-style`, the open tab stands taller through
+`--wr-tabs-tab-margin`, and a pattern laid over a bar or a legend key is sized
+by `--wr-bar-chart-bar-image-size` and `--wr-chart-legend-dot-image-size`.
 The site loads a theme's stylesheet only when the theme is on. Each theme is
 `projects/showcase/styles/themes/<name>.scss` (the theme and what the site draws
 by hand in it) and a bundle `theme-<name>` in `angular.json` with `inject: false`.

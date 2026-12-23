@@ -93,6 +93,15 @@ describe('WornTheme', () => {
     expect(worn.name()).toBeNull();
   });
 
+  it('asks for the stylesheet of a pick while the page still wears its own', () => {
+    TestBed.inject(WornTheme).wear('brockinger', page().ref);
+    missing.set('ramsive', []);
+    TestBed.inject(WrTheme).setName('ramsive');
+    TestBed.tick();
+    expect(missing.get('ramsive')).toHaveLength(1);
+    expect(shown()).toBe('brockinger');
+  });
+
   it('hands over from one such page to the next', () => {
     const worn = TestBed.inject(WornTheme);
     const first = page();

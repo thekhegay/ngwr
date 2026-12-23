@@ -97,6 +97,8 @@ $fill-down: '(var(--wr-bar-chart-zero, 0) - var(--wr-bar-chart-start, 0)) / max(
   // A picture over each bar, for a theme that draws a bar as a tube: a light
   // along one side, laid over the inline colour.
   --wr-bar-chart-bar-image: none;
+  // The size of that picture, for a theme whose picture is a pattern of tiles.
+  --wr-bar-chart-bar-image-size: auto;
   // Beside `lines`: the ring round each point and the halo behind each printed value, so a
   // point reads on the bar under it and a number stays readable where a line crosses it.
   // The surface the chart sits on, by default.
@@ -487,6 +489,7 @@ $fill-down: '(var(--wr-bar-chart-zero, 0) - var(--wr-bar-chart-start, 0)) / max(
     inset: 0;
     border-radius: inherit;
     background-image: var(--wr-bar-chart-bar-image);
+    background-size: var(--wr-bar-chart-bar-image-size);
     pointer-events: none;
   }
 

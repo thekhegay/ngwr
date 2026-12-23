@@ -175,7 +175,7 @@ export const API = {
   ],
   // <wr-breadcrumbs>
   WrBreadcrumbs: [
-    { name: "separator", description: "Separator glyph between items. Any short string.", type: "string", default: "'/'" },
+    { name: "separator", description: "Separator glyph between items. Any short string. On the default, `/`, a theme may draw its own through `--wr-breadcrumbs-separator`.", type: "string", default: "'/'" },
     { name: "ariaLabel", description: "Accessible label for the `nav` landmark. Falls back to `breadcrumbs.label`, then `'Breadcrumbs'`.", type: "string | null", default: "null" },
     { name: "truncate", description: "Keep every item on one line and end a long one in an ellipsis. A linked item is cut at `--wr-breadcrumbs-item-max-width` (16rem). The current item is cut at `--wr-breadcrumbs-current-max-width`, `none` by default, so it is cut only where it is wider than the trail. A cut item shows its full text as a `title` on hover.", type: "boolean", default: "false" },
   ],

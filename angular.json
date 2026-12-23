@@ -154,6 +154,11 @@
                 "input": "projects/showcase/styles/themes/ratzlaff.scss",
                 "bundleName": "theme-ratzlaff",
                 "inject": false
+              },
+              {
+                "input": "projects/showcase/styles/themes/kare.scss",
+                "bundleName": "theme-kare",
+                "inject": false
               }
             ],
             "stylePreprocessorOptions": {
