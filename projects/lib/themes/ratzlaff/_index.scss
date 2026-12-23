@@ -1440,6 +1440,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   // A title cell is 26px tall whatever the rows are.
   .wr-table__th {
     --wr-table-cell-padding-y: 0.1875rem;
+
+    // The frame stands where the last divider would.
+    &:last-child {
+      --wr-table-head-image: var(--wr-ratzlaff-chrome);
+    }
   }
 }
 
@@ -1668,6 +1673,8 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 // The current row keeps its gel under the pointer, a step lighter.
 #{$scope} .wr-sidebar__row--active {
   @include gel-material;
+  --wr-sidebar-row-active-shadow: inset 0 0 0 1px #{$edge};
+  --wr-sidebar-row-active-font-weight: 400;
   --wr-sidebar-row-hover-bg: #{$gel};
   --wr-sidebar-subtitle-color: #{$on-main};
   --wr-sidebar-chevron: #{$on-main};
@@ -2019,6 +2026,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-chart-legend-dot-image: radial-gradient(ellipse 60% 36% at 50% 24%, rgb(255 255 255 / 80%), transparent);
   --wr-chart-legend-color: #{$ink};
   --wr-chart-legend-value-color: #{$ink};
+  --wr-chart-legend-value-margin: auto;
   --wr-chart-legend-value-font-weight: 600;
   --wr-chart-legend-toggle-hover-bg: #{$sunk};
   --wr-chart-legend-toggle-radius: var(--wr-border-radius-pill);

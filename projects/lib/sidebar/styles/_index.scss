@@ -62,6 +62,8 @@
   --wr-sidebar-row-active-color: var(--wr-color-primary-ink);
   --wr-sidebar-row-active-icon: var(--wr-color-primary);
   --wr-sidebar-row-active-indicator: var(--wr-color-primary);
+  --wr-sidebar-row-active-font-weight: var(--wr-font-weight-semibold);
+  --wr-sidebar-row-active-shadow: none;
   // Below level 1 the bar on the guide is the mark, so the row has no fill.
   --wr-sidebar-row-nested-active-bg: transparent;
   // The same mark on a level-1 row, at its start edge: off at 0, a bar at a
@@ -255,7 +257,8 @@
 
     &--active {
       color: var(--wr-sidebar-row-active-color);
-      font-weight: var(--wr-font-weight-semibold);
+      font-weight: var(--wr-sidebar-row-active-font-weight);
+      box-shadow: var(--wr-sidebar-row-active-shadow);
       cursor: default;
 
       .wr-sidebar__icon {

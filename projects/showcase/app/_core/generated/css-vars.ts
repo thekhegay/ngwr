@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2806 hook(s) across 123 page(s). A property is here only when the
+ * 2808 hook(s) across 123 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 85 declaration(s) are one component setting
@@ -2562,12 +2562,14 @@ export const CSS_VARS = {
       { name: "--wr-sidebar-row-active-bar-width", default: "0", scope: ".wr-sidebar" },
       { name: "--wr-sidebar-row-active-bg", default: "var(--wr-color-primary-soft)", scope: ".wr-sidebar", overrides: 1 },
       { name: "--wr-sidebar-row-active-color", default: "var(--wr-color-primary-ink)", scope: ".wr-sidebar", overrides: 1 },
+      { name: "--wr-sidebar-row-active-font-weight", default: "var(--wr-font-weight-semibold)", scope: ".wr-sidebar" },
       { name: "--wr-sidebar-row-active-icon", default: "var(--wr-color-primary)", scope: ".wr-sidebar", overrides: 1 },
       { name: "--wr-sidebar-row-active-indicator", default: "var(--wr-color-primary)", scope: ".wr-sidebar", overrides: 1 },
       { name: "--wr-sidebar-row-active-lamp", default: "none", scope: ".wr-sidebar" },
       { name: "--wr-sidebar-row-active-lamp-color", default: "currentcolor", scope: ".wr-sidebar" },
       { name: "--wr-sidebar-row-active-lamp-gap", default: "0px", scope: ".wr-sidebar" },
       { name: "--wr-sidebar-row-active-lamp-size", default: "0px", scope: ".wr-sidebar" },
+      { name: "--wr-sidebar-row-active-shadow", default: "none", scope: ".wr-sidebar" },
       { name: "--wr-sidebar-row-ancestor-icon", default: "var(--wr-color-on-surface)", scope: ".wr-sidebar" },
       { name: "--wr-sidebar-row-bg", default: "transparent", scope: ".wr-sidebar" },
       { name: "--wr-sidebar-row-color", default: "var(--wr-color-on-surface)", scope: ".wr-sidebar" },
