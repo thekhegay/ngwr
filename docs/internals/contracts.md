@@ -173,6 +173,11 @@ because it is guidance rather than a plan.
 - `wrDate` is an impure pipe on purpose. A pure one is called again only when
   an argument changes, so it cannot follow the zone or the locale; this one
   keeps its last result and compares `adapter.displayKey()`.
+- `wrNumber`, `wrBytes`, `wrDuration`, `wrRelativeTime`, `wrList` and
+  `wrPlural` are impure for the same reason: the locale is not one of their
+  arguments. Each keeps its last text and compares the arguments and
+  `wrLocale()`, `wrRelativeTime` the app's date settings too, so it does not
+  tick with the clock.
 - The date adapter emits single-quoted runs verbatim and treats unquoted
   letters as tokens, the way `DatePipe` and LDML do. `addDays` moves the
   CALENDAR day, not 86 400 000 ms — across a DST change the arithmetic

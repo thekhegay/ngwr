@@ -14,15 +14,14 @@ import {
   imports: [DocPageComponent, DocSectionComponent, DocCodeComponent, DocApiComponent],
 })
 export default class WrLiveLocalePage {
-  protected readonly snippet = `import { LOCALE_ID, computed, inject } from '@angular/core';
-import { WR_LIVE_LOCALE } from 'ngwr/utils';
+  protected readonly snippet = `import { computed } from '@angular/core';
+import { wrLocale } from 'ngwr/utils';
 
-private readonly live = inject(WR_LIVE_LOCALE, { optional: true });
-private readonly fallback = inject(LOCALE_ID);
+private readonly locale = wrLocale();
 
 // Rewritten when the app calls WrI18n.use().
 protected readonly price = computed(() =>
-  new Intl.NumberFormat(this.live?.() ?? this.fallback, { style: 'currency', currency: 'EUR' }).format(this.amount())
+  new Intl.NumberFormat(this.locale(), { style: 'currency', currency: 'EUR' }).format(this.amount())
 );`;
 
   protected readonly api: readonly DocApiRow[] = [
@@ -31,6 +30,13 @@ protected readonly price = computed(() =>
       description:
         'The interface language of `provideWrI18n()`, the signal `WrI18n.locale`. Not provided without `provideWrI18n()`.',
       type: 'InjectionToken<Signal<string>>',
+      default: '-',
+    },
+    {
+      name: 'wrLocale',
+      description:
+        'The interface language while it is a BCP 47 tag, else `LOCALE_ID`. Call it in an injection context. Since 17.12.',
+      type: '() => Signal<string>',
       default: '-',
     },
   ];

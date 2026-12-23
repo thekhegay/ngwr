@@ -5,11 +5,12 @@
  * found in the LICENSE file at https://github.com/thekhegay/ngwr/blob/main/LICENSE
  */
 
-import { LOCALE_ID, Pipe, inject } from '@angular/core';
+import { Pipe } from '@angular/core';
 import type { PipeTransform } from '@angular/core';
 
-import { wrIntlNumberFormat } from 'ngwr/utils';
+import { wrIntlNumberFormat, wrLocale } from 'ngwr/utils';
 
+import { lastText } from './last-text';
 import type { WrNumberStyle } from './types';
 
 /** Digits with one optional point and a sign: the form `Intl` reads exactly. */
@@ -66,8 +67,8 @@ export function wrFormatNumber(
 }
 
 /**
- * Locale-aware number formatting via `Intl.NumberFormat`. Uses Angular's
- * `LOCALE_ID` as the default locale.
+ * Locale-aware number formatting via `Intl.NumberFormat`, in `wrLocale()`: the
+ * interface language of `provideWrI18n()`, or `LOCALE_ID` in an app without it.
  *
  * Accepts either a style shortcut (with optional currency code) or a full
  * `Intl.NumberFormatOptions` object for fine-grained control.
@@ -81,16 +82,21 @@ export function wrFormatNumber(
  * {{ 19.99  | wrNumber: { minimumFractionDigits: 2 } }}
  * ```
  */
-@Pipe({ name: 'wrNumber' })
+// eslint-disable-next-line @angular-eslint/no-pipe-impure -- a pure pipe cannot follow a language switch
+@Pipe({ name: 'wrNumber', pure: false })
 export class WrNumber implements PipeTransform {
-  private readonly locale = inject(LOCALE_ID);
+  private readonly locale = wrLocale();
+  private readonly cached = lastText();
 
   transform(
     value: number | string | null | undefined,
     styleOrOptions: WrNumberStyle | Intl.NumberFormatOptions = 'decimal',
     currency = 'USD'
   ): string {
-    return wrFormatNumber(value, this.locale, styleOrOptions, currency);
+    const locale = this.locale();
+    return this.cached([value, styleOrOptions, currency, locale], () =>
+      wrFormatNumber(value, locale, styleOrOptions, currency)
+    );
   }
 }
 

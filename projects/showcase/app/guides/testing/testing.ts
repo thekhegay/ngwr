@@ -2084,7 +2084,7 @@ export class MyWidgetHarness extends ComponentHarness {
     {
       name: 'getValue(locale?) / getValueText()',
       description:
-        'The number and the shown text. `getValue()` throws on text the control has not accepted; pass your `LOCALE_ID`.',
+        'The number and the shown text. `getValue()` throws on text the control has not accepted; pass the locale the text is written in. A focused field keeps its locale until blur.',
       type: 'Promise<number | null> | Promise<string>',
     },
     {

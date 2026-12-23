@@ -240,7 +240,10 @@
     </div>
     <ul>
       <li>The first row that applies wins.</li>
-      <li>Numbers still follow <code>LOCALE_ID</code>.</li>
+      <li>
+        Number pipes and <code>wr-input-number</code> read <code>wrLocale()</code> from <code>ngwr/utils</code>: the
+        language of <code>provideWrI18n()</code>, else <code>LOCALE_ID</code>. A date pin does not reach them.
+      </li>
       <li>
         Your own adapter, or a component that calls <code>Intl</code> itself, reads <code>wrDateLocale()</code> from
         <code>ngwr/date</code>: the same rule as a signal.

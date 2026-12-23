@@ -114,9 +114,9 @@ export class WrInputNumberHarness extends ComponentHarness {
    * there would report a half-typed `-` as an empty field.
    *
    * `locale` defaults to the test runtime's, which for a stock Node run is the
-   * same `en-US` Angular's `LOCALE_ID` defaults to. The component formats with
-   * `LOCALE_ID` and a harness cannot reach that injector, so an app that provides
-   * its own must pass it: `getValue('de-DE')`. Reading `'1.234,5'` as en-US
+   * same `en-US` Angular's `LOCALE_ID` defaults to. The component formats in
+   * `wrLocale()` and a harness cannot reach that injector, so an app with another
+   * locale must pass it: `getValue('de-DE')`. Reading `'1.234,5'` as en-US
    * silently answers `1.2345`.
    *
    * Under `mode="decimal"` the field draws the same text over a string model,
@@ -134,7 +134,7 @@ export class WrInputNumberHarness extends ComponentHarness {
         `WrInputNumberHarness.getValue(): the field is showing ${JSON.stringify(text)}, which is not a number in ` +
           `${locale ? `locale "${locale}"` : "the test runtime's locale"}. Mid-type the field holds text the ` +
           'control has not accepted — read getValueText() for the characters, or blur() to make it re-render from ' +
-          'the committed value. If the app provides a LOCALE_ID of its own, pass it: getValue("de-DE").'
+          'the committed value. If the app formats in another locale, pass it: getValue("de-DE").'
       );
     }
 

@@ -522,10 +522,10 @@ describe('WrI18n base catalogs under a namespace the app shares', () => {
 });
 
 /**
- * `use()` moves text and dates and nothing else — `LOCALE_ID` is a constant, so
- * numbers stay. That limit is real and cannot be fixed from inside this
- * service; what it CAN do is stop being silent about it. The failure it
- * replaces is a screen of German labels beside `1,234.5`.
+ * `use()` cannot move `LOCALE_ID`, which is a constant, so what still reads it
+ * stays. The service cannot fix that from inside; what it CAN do is stop being
+ * silent about it. The failure it replaces is a screen of German labels beside
+ * `1,234.5`.
  */
 describe('WrI18n runtime-switch warning', () => {
   beforeEach(() => localStorage.clear());
@@ -558,6 +558,8 @@ describe('WrI18n runtime-switch warning', () => {
     expect(message).toContain('de-DE');
     expect(message).toContain('en-US');
     expect(message).toContain('LOCALE_ID');
+    expect(message).toContain('so do wr-input-number and the wrNumber');
+    expect(message).toContain("still format in 'en-US': wr-pagination");
   });
 
   it('says it once, not on every switch', async () => {
