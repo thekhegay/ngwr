@@ -294,6 +294,32 @@
       --art-knob: linear-gradient(#ffffff, #cfd4d9);
       --art-knob-edge: 0 0 0 1px rgb(0 0 0 / 25%), 0 1px 3px rgb(0 0 0 / 40%);
     }
+
+    &[data-art='kare'] {
+      --art-line: light-dark(#000000, #f5f5f5);
+      --art-paper: light-dark(#ffffff, #111111);
+      --art-box-radius: 0;
+      // The panel is a window on a desk of dots.
+      --art-canvas:
+        conic-gradient(from 270deg at 2px 2px, var(--art-line) 25%, transparent 0) 0 0 / 8px 8px,
+        conic-gradient(from 270deg at 2px 2px, var(--art-line) 25%, transparent 0) 4px 4px / 8px 8px var(--art-paper);
+      --art-panel: var(--art-paper);
+      --art-panel-edge: 0 0 0 1px var(--art-line), 3px 3px 0 1px var(--art-line);
+      --art-panel-radius: 0;
+      --art-field: var(--art-paper);
+      --art-field-edge: inset 0 0 0 1px var(--art-line);
+      --art-field-radius: 0;
+      --art-key: var(--art-paper);
+      --art-key-edge: inset 0 0 0 1px var(--art-line);
+      --art-key-radius: 7px;
+      --art-main: var(--art-line);
+      --art-track: var(--art-line);
+      --art-switch-radius: 0;
+      --art-switch-padding: 0.1875rem;
+      --art-knob: var(--art-paper);
+      --art-knob-radius: 0;
+      --art-knob-size: 0.875rem;
+    }
   }
 
   &__panel {

@@ -1,0 +1,36 @@
+// The title bar of a window: lines of ink with a box at the start and the
+// caption cut out of them. Declares no rules, so any sheet may load it.
+$height: 1.4375rem;
+
+@mixin bar {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  height: $height;
+  border-block-end: 1px solid var(--wr-color-on-surface);
+  background: linear-gradient(var(--wr-color-on-surface) 50%, transparent 0) center / calc(100% - 4px) 2px repeat-y
+    var(--wr-color-surface);
+  // The lines keep off both edges of the bar.
+  box-shadow:
+    inset 0 4px var(--wr-color-surface),
+    inset 0 -4px var(--wr-color-surface);
+}
+
+@mixin caption {
+  padding-inline: 0.625rem;
+  background: var(--wr-color-surface);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.375rem;
+}
+
+@mixin box {
+  position: absolute;
+  inset-block-start: 4px;
+  inset-inline-start: 9px;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--wr-color-on-surface);
+  background: var(--wr-color-surface);
+  box-shadow: 0 0 0 2px var(--wr-color-surface);
+}

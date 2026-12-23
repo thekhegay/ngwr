@@ -1,4 +1,5 @@
 @use 'lib/styles/breakpoints' as bp;
+@use '../kare/bar' as kare;
 
 .ngwr-theme-page {
   display: block;
@@ -694,7 +695,8 @@
 
 // The name and the note of a section on one line, and the whole width under them.
 .ngwr-theme-page--line,
-.ngwr-theme-page--desk {
+.ngwr-theme-page--desk,
+.ngwr-theme-page--pixel {
   .ngwr-theme-page__sections {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -796,7 +798,24 @@
   }
 }
 
-// A desk: the office is a window with the name of the shop on its bar.
+// The office is a window with the name of the shop on its bar.
+.ngwr-theme-page--desk,
+.ngwr-theme-page--pixel {
+  .ngwr-shop {
+    position: relative;
+    box-shadow: var(--wr-shadow-overlay);
+
+    &__brand {
+      position: absolute;
+      inset: 0 0 auto;
+      display: block;
+      padding: 0;
+      text-align: center;
+    }
+  }
+}
+
+// A desk under water.
 .ngwr-theme-page--desk {
   --ngwr-theme-bar: #9aa7b5;
   --ngwr-theme-best: var(--wr-chart-1);
@@ -819,22 +838,15 @@
   }
 
   .ngwr-shop {
-    position: relative;
     padding-block-start: 1.75rem;
     background: var(--wr-ratzlaff-stripes, var(--wr-color-surface));
-    box-shadow: var(--wr-shadow-overlay);
 
     &__brand {
-      position: absolute;
-      inset: 0 0 auto;
-      display: block;
       height: 1.75rem;
-      padding: 0;
       border-block-end: 1px solid var(--wr-ratzlaff-chrome-edge, var(--wr-border-base));
       background: var(--wr-ratzlaff-chrome, var(--wr-color-fill));
       font-size: 0.8125rem;
       line-height: 1.6875rem;
-      text-align: center;
 
       // The three lights.
       &::before {
@@ -876,10 +888,6 @@
     display: none;
   }
 
-  .ngwr-theme-section .wr-donut-chart__legend {
-    --wr-chart-legend-value-margin: auto;
-  }
-
   // The dialog lies on the water of the desk.
   .ngwr-theme-page__dialog {
     align-items: center;
@@ -891,4 +899,84 @@
     border-block-start: 1px solid var(--wr-border-strong);
     background: var(--wr-ratzlaff-stripes, var(--wr-color-fill));
   }
+}
+
+// A desk drawn in cells: ink on paper, and a pattern where a grey would be.
+.ngwr-theme-page--pixel {
+  --ngwr-theme-bar: var(--wr-kare-dots, var(--wr-chart-1));
+  --ngwr-theme-best: var(--wr-chart-1);
+  --ngwr-shop-divider: 1px;
+  --ngwr-shop-edge: 1px;
+  --ngwr-shop-radius: 0;
+  --ngwr-shop-title-size: 1.125rem;
+  --ngwr-shop-tracking: 0;
+  --ngwr-shop-weight: 700;
+
+  .ngwr-theme-section__title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .ngwr-shop {
+    padding-block-start: kare.$height;
+
+    &__brand {
+      @include kare.bar;
+
+      position: absolute;
+      display: flex;
+
+      &::before {
+        @include kare.box;
+
+        content: '';
+      }
+
+      span {
+        @include kare.caption;
+      }
+    }
+
+    &__shelf::before {
+      border: 1px solid var(--wr-color-on-surface);
+    }
+  }
+
+  .ngwr-theme-section .wr-statistic.ngwr-theme-page__minor {
+    --wr-statistic-value-letter-spacing: -0.06em;
+    --wr-statistic-value-line-height: 1.2;
+
+    // The face leaves room before a figure, and at this size it shows.
+    .wr-statistic__value {
+      margin-inline-start: -0.1em;
+    }
+  }
+
+  // The dialog lies on the pattern of the desk.
+  .ngwr-theme-page__dialog {
+    position: relative;
+    align-items: center;
+    padding: 2.5rem 1.25rem;
+    border: 1px solid var(--wr-color-on-surface);
+    isolation: isolate;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--wr-color-on-surface);
+      mask: var(--ngwr-kare-pattern) 0 0 / 16px 16px;
+    }
+  }
+
+  .ngwr-theme-page__end {
+    border-block-start: 1px solid var(--wr-color-on-surface);
+  }
+}
+
+// Letters with hard edges, where the platform can draw them. Overlays too.
+body:has(.ngwr-theme-page--pixel) {
+  -webkit-font-smoothing: none;
 }

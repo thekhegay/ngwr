@@ -1,10 +1,9 @@
 import { Component, computed, inject, input, signal, ViewEncapsulation } from '@angular/core';
 
-import { Box, ChartNoAxesColumn, Plus, Search, Settings2, ShoppingCart, Users } from 'lucide';
 import { WrTag } from 'ngwr/badge';
 import { WrButton } from 'ngwr/button';
 import { WrBarChart } from 'ngwr/charts/bar-chart';
-import { provideWrIcons, wrLucideIcons, WrIcon, type WrIconName } from 'ngwr/icon';
+import { WrIcon, type WrIconName } from 'ngwr/icon';
 import { WrInput, WrInputGroup, WrInputPrefix } from 'ngwr/input';
 import { WrProgress } from 'ngwr/progress';
 import { WrSidebar, type WrSidebarEntry } from 'ngwr/sidebar';
@@ -65,19 +64,6 @@ const SHELF: Readonly<Record<string, string>> = {
     WrTable,
     WrTableCell,
     WrTag,
-  ],
-  providers: [
-    provideWrIcons(
-      wrLucideIcons({
-        box: Box,
-        cart: ShoppingCart,
-        chart: ChartNoAxesColumn,
-        plus: Plus,
-        search: Search,
-        settings: Settings2,
-        users: Users,
-      })
-    ),
   ],
 })
 export class Shop {
