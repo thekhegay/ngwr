@@ -1,0 +1,39 @@
+<div class="ngwr-report__prose">
+  <p>
+    1,248 orders came in this week, 95 more than in the last one. What grows is the website
+    <wr-sparkline width="5.75rem" height="1.25rem" strokeWidth="1" color="var(--wr-chart-label)" [data]="website" />
+    24, while the shop
+    <wr-sparkline width="5.75rem" height="1.25rem" strokeWidth="1" color="var(--wr-chart-label)" [data]="store" />
+    15 has been losing buyers since January.<sup>1</sup> The average order is down two percent: people take one cup more
+    often than a set.
+  </p>
+  <p>
+    The cities are steady, but for one. Karaganda has lost seven points of its share in a year,<sup
+      class="ngwr-report__mark"
+      >2</sup
+    >
+    and Almaty has taken six of them.
+  </p>
+  <p>
+    Deliveries are faster:
+    <wr-sparkline width="5.75rem" height="1.25rem" strokeWidth="1" color="var(--wr-chart-label)" [data]="couriers" />
+    31 orders an hour. But at five in the afternoon the couriers ride at half their speed, and the flat lines at the top
+    of this page show it.
+  </p>
+</div>
+
+<div class="ngwr-report__side">
+  <p><sup>1</sup> Hundreds of orders a month, January to December. The red point is the last month.</p>
+  <p><sup class="ngwr-report__mark">2</sup> Shares of the cities, in percent:</p>
+  <svg class="ngwr-report__slope" viewBox="0 0 300 240" role="img" [attr.aria-label]="summary">
+    <text class="ngwr-report__year" x="104" y="10" text-anchor="end">2025</text>
+    <text class="ngwr-report__year" x="196" y="10">2026</text>
+    @for (slope of slopes; track slope.city) {
+      <g [class.ngwr-report__fall]="slope.falls">
+        <path [attr.d]="`M110 ${slope.left}L190 ${slope.right}`" />
+        <text x="104" text-anchor="end" [attr.y]="slope.left + 5">{{ slope.city }} {{ slope.from }}</text>
+        <text x="196" [attr.y]="slope.right + 5">{{ slope.to }} {{ slope.city }}</text>
+      </g>
+    }
+  </svg>
+</div>
