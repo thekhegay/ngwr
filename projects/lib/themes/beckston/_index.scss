@@ -983,6 +983,8 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-segmented-selected-bg: #{$main};
   --wr-segmented-selected-color: #{$on-main};
   --wr-segmented-padding: 5px;
+  --wr-segmented-radius: 4px;
+  --wr-segmented-thumb-radius: 2px;
   --wr-segmented-shadow: #{inset($line, 2px)};
   --wr-segmented-thumb-shadow: none;
 
@@ -1353,7 +1355,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   $rail: #{plane($route)} #{$side} #{$at} top / 8px 100% no-repeat;
   $here: #{ring(26px, 5px, $ink, $card)} #{$side} calc(var(--wr-beckston-rail) - 13px) center / 26px 26px no-repeat;
 
-  --wr-sidebar-bg: #{plane($route)} #{$side} calc(var(--wr-sidebar-padding) + #{$at}) top / 8px 100% no-repeat;
+  --wr-sidebar-list-bg: #{$rail};
   --wr-sidebar-row-bg: #{$tick};
   --wr-sidebar-row-hover-bg: #{$tick}, #{$rail}, #{$sunk};
   --wr-sidebar-row-active-bg: #{$here}, #{$rail};
@@ -1544,11 +1546,13 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 // Messages. No plate: a line in the colour of the kind down the start edge,
 // and the sign in a ring on it.
 @mixin alert-line($color, $side: left) {
-  --wr-alert-bg: #{plane($color)} #{$side} 12px top / 9px 100% no-repeat;
+  --wr-alert-bg: #{plane($color)} #{$side} var(--wr-beckston-alert-line) top / 9px 100% no-repeat;
 }
 
 #{$scope} .wr-alert {
   --wr-beckston-kind: var(--wr-color-info);
+  // Where the line runs: under the middle of the ring.
+  --wr-beckston-alert-line: 12px;
   --wr-alert-border-width: 0px;
   --wr-alert-radius: 0px;
   --wr-alert-title: #{$ink};
@@ -1595,13 +1599,29 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   }
 }
 
-// The sign the alert draws itself has a circle or an octagon of its own. At the
-// size of the whole ring that outline runs inside the rim, and only the sign is
-// left in the middle. A triangle does not fit there and stays small.
-#{$scope} .wr-alert:not(.wr-alert--warning) svg.wr-alert__icon {
+// The sign the alert draws itself drops its outline, and the ring takes over: the
+// drawing is as large as the ring, with the sign alone in the middle of it.
+#{$scope} .wr-alert svg.wr-alert__icon {
+  --wr-alert-icon-frame: none;
   --wr-alert-icon-padding: 0;
   --wr-alert-icon-border: 0;
   --wr-alert-icon-bg: #{eye($ink, 11.5px)};
+}
+
+// With no ring the line moves to the edge, clear of the text.
+#{$scope} .wr-alert:not(:has(> .wr-alert__icon)) {
+  --wr-beckston-alert-line: 0px;
+  --wr-alert-padding-x: 1.375rem;
+}
+
+// These two signs stand off the middle of the outline they had, and the tick is
+// as wide as the ring.
+#{$scope} .wr-alert--success {
+  --wr-alert-icon-sign-transform: translate(12px, 12px) scale(0.75) translate(-15.5px, -9px);
+}
+
+#{$scope} .wr-alert--warning {
+  --wr-alert-icon-sign-transform: translateY(-1px);
 }
 
 @each $name in $intents {
@@ -1723,6 +1743,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-chart-legend-dot-radius: 0px;
   --wr-chart-legend-color: #{$ink};
   --wr-chart-legend-value-color: #{$ink};
+  --wr-chart-legend-value-margin: auto;
   --wr-chart-legend-value-font-weight: 600;
   --wr-chart-legend-toggle-hover-bg: #{$sunk};
 }
@@ -1861,6 +1882,15 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
 // A face is the page in a ring of its role's colour. A face in a chip gets a
 // thinner one, or there is no room for the letters.
+#{$scope} .wr-avatar {
+  --wr-avatar-radius: 50%;
+  --wr-avatar-squircle-radius: 50%;
+
+  &.wr-avatar--square {
+    --wr-avatar-radius: 0px;
+  }
+}
+
 #{$scope} .wr-avatar:not(.wr-avatar--loaded) {
   --wr-avatar-ring: #{$line};
   --wr-avatar-ring-width: clamp(1.5px, var(--wr-avatar-size) / 9, 4px);

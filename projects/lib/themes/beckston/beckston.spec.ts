@@ -412,7 +412,7 @@ describe('beckston theme', { timeout: COMPILE_TIMEOUT }, () => {
         rule => rule.selector.includes(':dir(rtl)') === rtl && (declarations(rule.body).get(hook) ?? '').includes(part)
       );
     for (const rtl of [false, true]) {
-      expect(has('--wr-sidebar-bg', `linear-gradient(${ROUTE}, ${ROUTE})`, rtl), `line, rtl ${rtl}`).toBe(true);
+      expect(has('--wr-sidebar-list-bg', `linear-gradient(${ROUTE}, ${ROUTE})`, rtl), `line, rtl ${rtl}`).toBe(true);
       expect(has('--wr-sidebar-row-bg', 'linear-gradient(', rtl), `tick, rtl ${rtl}`).toBe(true);
       expect(has('--wr-sidebar-row-active-bg', 'radial-gradient(', rtl), `ring, rtl ${rtl}`).toBe(true);
     }
