@@ -32,7 +32,8 @@
   --wr-tabs-cap-feet: none;
   // Where the feet end from the sides of the tab and the corners of their box,
   // for a theme that draws one stroke under the open tab in place of two feet.
-  --wr-tabs-cap-feet-inset: calc(var(--wr-tabs-indicator-width) - var(--wr-tabs-cap-foot));
+  // Unset, a foot lies on the side line of the cap, measured on the tab itself.
+  --wr-tabs-cap-feet-inset: initial;
   --wr-tabs-cap-feet-radius: 0px;
   // The corners of a tab, which show once it has a fill.
   --wr-tabs-tab-radius: 0px;
@@ -202,7 +203,8 @@
 
     &--active::after {
       // The side line of a foot lies under the side line of the cap.
-      inset: auto var(--wr-tabs-cap-feet-inset) calc(-1 * var(--wr-tabs-indicator-width));
+      inset: auto var(--wr-tabs-cap-feet-inset, calc(var(--wr-tabs-indicator-width) - var(--wr-tabs-cap-foot)))
+        calc(-1 * var(--wr-tabs-indicator-width));
       block-size: var(--wr-tabs-cap-foot);
       border-radius: var(--wr-tabs-cap-feet-radius);
       background: var(--wr-tabs-cap-feet);

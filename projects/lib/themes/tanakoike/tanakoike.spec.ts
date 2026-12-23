@@ -182,10 +182,10 @@ const HOOKS: [
     'tabs',
     '.wr-tabs',
     '--wr-tabs-cap-feet-inset',
-    'calc(var(--wr-tabs-indicator-width) - var(--wr-tabs-cap-foot))',
+    'initial',
     '.wr-tabs__tab--active::after',
     'inset',
-    'auto var(--wr-tabs-cap-feet-inset) calc(-1 * var(--wr-tabs-indicator-width))',
+    'auto var(--wr-tabs-cap-feet-inset, calc(var(--wr-tabs-indicator-width) - var(--wr-tabs-cap-foot))) calc(-1 * var(--wr-tabs-indicator-width))',
   ],
   [
     'tabs',
@@ -667,5 +667,23 @@ describe('tanakoike theme', { timeout: COMPILE_TIMEOUT }, () => {
     expect(set.get('--wr-tanakoike-edge-off')).toBe('var(--wr-tanakoike-muted)');
     expect(contrast('#8a7d72', '#ffffff')).toBeGreaterThanOrEqual(3);
     expect(contrast('#8c8176', '#161412')).toBeGreaterThanOrEqual(3);
+
+    // The words of a role on its own tint.
+    for (const role of ['primary', 'danger', 'warning', 'success', 'info']) {
+      const name = `--wr-color-${role}-ink`;
+      const inks = (set.get(name) ?? root.get(name) ?? '').match(/#[0-9a-f]{6}/g) ?? [];
+      const tints = (root.get(`--wr-color-${role}-soft`) ?? '').match(/#[0-9a-f]{6}/g) ?? [];
+      expect(inks, name).toHaveLength(2);
+      inks.forEach((ink, scheme) => expect(contrast(ink, tints[scheme]), `${name} ${ink}`).toBeGreaterThanOrEqual(7));
+    }
+  });
+
+  it('leaves the shape of a rounded control alone', () => {
+    const shaped = themed.filter(
+      rule =>
+        /wr-(select|cascader)__trigger|wr-input-otp__cell/.test(rule.selector) && rule.body.includes('--wr-corners')
+    );
+    expect(shaped.length).toBeGreaterThan(5);
+    for (const rule of shaped) expect(rule.selector).toMatch(/:not\([^)]*--rounded/);
   });
 });

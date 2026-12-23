@@ -285,6 +285,11 @@ $intents: (primary, success, warning, danger, info);
   @media (prefers-contrast: more) {
     --wr-tanakoike-hair: light-dark(#8a7d72, #8c8176);
     --wr-tanakoike-muted: light-dark(#4a3f38, #d3cac0);
+    // The words of a role hold 7:1 on its own tint.
+    --wr-color-danger-ink: light-dark(#8c220a, #ffb59d);
+    --wr-color-warning-ink: light-dark(#694300, #f2c062);
+    --wr-color-success-ink: light-dark(#3b5219, #b0cc7c);
+    --wr-color-info-ink: light-dark(#1f4868, #9dc4e6);
     // What is off takes a thin line.
     --wr-tanakoike-edge-off: #{$muted};
   }
@@ -858,10 +863,13 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
   .wr-#{$name}__trigger {
     @include trigger-ring(3px);
+  }
+
+  &:not(.wr-#{$name}--rounded) .wr-#{$name}__trigger {
     --wr-corners: #{$b};
   }
 
-  &:is(.wr-#{$name}--open, :focus-within):not(.wr-#{$name}--disabled) .wr-#{$name}__trigger {
+  &:is(.wr-#{$name}--open, :focus-within):not(.wr-#{$name}--rounded, .wr-#{$name}--disabled) .wr-#{$name}__trigger {
     --wr-corners: #{$c};
   }
 }
@@ -910,17 +918,17 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     --wr-input-otp-gap: 0.625rem;
   }
 
-  .wr-input-otp__cell {
+  &:not(.wr-input-otp--rounded) .wr-input-otp__cell {
     --wr-corners: #{$ball};
 
     &:nth-child(even) {
       --wr-corners: #{$ball-2};
     }
+  }
 
-    &:disabled {
-      --wr-input-otp-border: var(--wr-tanakoike-edge-off);
-      --wr-input-otp-shadow: none;
-    }
+  .wr-input-otp__cell:disabled {
+    --wr-input-otp-border: var(--wr-tanakoike-edge-off);
+    --wr-input-otp-shadow: none;
   }
 }
 
