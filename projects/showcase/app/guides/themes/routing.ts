@@ -16,4 +16,5 @@ export default [
   { path: t.ratzlaff.path, loadComponent: () => import('./ratzlaff/ratzlaff') },
   { path: t.kare.path, loadComponent: () => import('./kare/kare') },
   { path: t.tufte.path, loadComponent: () => import('./tufte/tufte') },
+  { path: t.yamaeda.path, loadComponent: () => import('./yamaeda/yamaeda') },
 ] satisfies Routes;

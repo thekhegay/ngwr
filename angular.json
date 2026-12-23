@@ -164,6 +164,11 @@
                 "input": "projects/showcase/styles/themes/tufte.scss",
                 "bundleName": "theme-tufte",
                 "inject": false
+              },
+              {
+                "input": "projects/showcase/styles/themes/yamaeda.scss",
+                "bundleName": "theme-yamaeda",
+                "inject": false
               }
             ],
             "stylePreprocessorOptions": {
