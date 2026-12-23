@@ -1861,7 +1861,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-sidebar-row-active-font-weight: 400;
   --wr-sidebar-row-active-indicator: #{$main};
   --wr-sidebar-row-active-shadow: #{contours(1, $main, color-mix(in srgb, #{$on-main} 62%, #{$main}))};
-  --wr-sidebar-row-active-badge-bg: color-mix(in srgb, #{$on-main} 22%, transparent);
+  --wr-sidebar-row-active-badge-bg: transparent;
   --wr-sidebar-badge-bg: color-mix(in srgb, #{$ink} 12%, transparent);
   --wr-sidebar-badge-color: #{$ink};
   --wr-sidebar-badge-hover-bg: color-mix(in srgb, #{$ink} 20%, transparent);
@@ -1881,7 +1881,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-sidebar-subtitle-color: #{$on-main};
   --wr-sidebar-chevron: #{$on-main};
   --wr-sidebar-badge-color: #{$on-main};
-  --wr-sidebar-badge-hover-bg: color-mix(in srgb, #{$on-main} 30%, transparent);
+  --wr-sidebar-badge-hover-bg: transparent;
   --wr-sidebar-toggle-hover-bg: color-mix(in srgb, #{$on-main} 22%, transparent);
   --wr-sidebar-toggle-hover-color: #{$on-main};
   // The ring of the focus stands on blue here.
