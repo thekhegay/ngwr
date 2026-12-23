@@ -93,6 +93,7 @@ $scope: ":root[data-wr-theme='acme']";
     { kind: 'Guide', title: 'Rodkovsky', url: ['/guides/themes', 'rodkovsky'] },
     { kind: 'Guide', title: 'Danneburn', url: ['/guides/themes', 'danneburn'] },
     { kind: 'Guide', title: 'Tanakoike', url: ['/guides/themes', 'tanakoike'] },
+    { kind: 'Guide', title: 'Beckston', url: ['/guides/themes', 'beckston'] },
     { kind: 'Guide', title: 'Theming', url: ['/guides', 'theming'] },
     { kind: 'Service', title: 'WrTheme', url: ['/reference/services', 'theme'] },
   ];
