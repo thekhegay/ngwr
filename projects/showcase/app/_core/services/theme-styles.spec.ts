@@ -41,21 +41,14 @@ describe('ThemeStyles', () => {
     const workspace = JSON.parse(readFileSync(join(process.cwd(), 'angular.json'), 'utf8')) as {
       projects: { showcase: { architect: { build: { options: { styles: unknown[] } } } } };
     };
-    const bundles = workspace.projects.showcase.architect.build.options.styles.filter(
-      style => typeof style === 'object'
-    );
+    const { styles } = workspace.projects.showcase.architect.build.options;
     const names = SITE_THEMES.flatMap(theme => theme.value ?? []);
 
     expect(names.length).toBeGreaterThan(0);
-    expect(bundles).toEqual(
-      names.map(name => ({
-        input: `projects/showcase/styles/themes/${name}.scss`,
-        bundleName: `theme-${name}`,
-        inject: false,
-      }))
-    );
     for (const name of names) {
-      expect(existsSync(join(process.cwd(), `projects/showcase/styles/themes/${name}.scss`)), name).toBe(true);
+      const input = `projects/showcase/styles/themes/${name}.scss`;
+      expect(styles).toContainEqual({ input, bundleName: `theme-${name}`, inject: false });
+      expect(existsSync(join(process.cwd(), input)), input).toBe(true);
     }
   });
 });

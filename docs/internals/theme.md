@@ -224,6 +224,12 @@ pixel more along the bottom and the left, since an uneven `border-width` would
 break the `border` shorthand. The thick side stays on the left in RTL. Every
 role has its own colour in both schemes, and turmeric draws a line or a word in
 its `-ink`.
+The site loads a theme's stylesheet only when the theme is on. Each theme is
+`projects/showcase/styles/themes/<name>.scss` (the theme and what the site draws
+by hand in it) and a bundle `theme-<name>` in `angular.json` with `inject: false`.
+`index.html` links it before the first paint, `ThemeStyles` links it on a pick,
+and both put it ahead of the site's own stylesheet: a theme compiled alone
+carries a copy of the base tokens, which must not land over the site's fonts.
 **Print.** Each piece of app chrome hides itself in its own sheet's
 `@media print` (layout header and sider, sidebar, back-top, speed-dial, toasts,
 loading bar, tour, tooltip pane), with no `!important`, so an app's own rule
