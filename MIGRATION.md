@@ -84,10 +84,9 @@ This reaches an app that calls `provideWrI18n()` with a language that differs fr
 `<wr-input-number>` write in the interface language and follow `WrI18n.use()`, and text typed into
 the field is read in it too. An app without `provideWrI18n()` keeps `LOCALE_ID`.
 
-A region is where it shows. With `LOCALE_ID` `es-MX` and `defaultLocale: 'es'` the field now prints
-`1.234,5` (`wrNumber` prints `1234,5`, as `es` groups from five digits) and reads `1,500` as 1.5. Pass the full tag, `defaultLocale: 'es-MX'`, to keep the regional
-format: a catalog lookup falls back from `es-MX` to `es`. List that tag in `availableLocales` when
-you set it. `wrLocale()` from `ngwr/utils` is the same rule for your own code.
+A region stays. While `LOCALE_ID` is a region of the interface language, numbers keep it: with
+`LOCALE_ID` `de-CH` and `defaultLocale: 'de'` the format is still Swiss, and typed `1.500` is 1.5.
+`wrLocale()` from `ngwr/utils` is the same rule for your own code.
 
 `wr-pagination`, `wr-badge`, `wr-statistic`, the counters, `wr-file-upload` and the charts
 still read `LOCALE_ID`.

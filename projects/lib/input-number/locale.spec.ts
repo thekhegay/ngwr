@@ -139,6 +139,16 @@ describe('WrInputNumber and the interface language', () => {
     expect(field().value).toBe('1.234,5');
   });
 
+  it('keeps the region of LOCALE_ID under an interface in its language', async () => {
+    const host = await mount([{ provide: LOCALE_ID, useValue: 'de-CH' }, i18n(['de', 'fr'])]);
+    await type('1.500');
+    expect(host.value()).toBe(1.5);
+    await blur();
+    expect(field().value).toBe('1.5');
+    await use('fr');
+    expect(field().value).toBe('1,5');
+  });
+
   it('holds LOCALE_ID while the interface language is not a locale tag', async () => {
     const host = await mount([{ provide: LOCALE_ID, useValue: 'de-DE' }, i18n(['en_US'])]);
     await type('1.234,5');

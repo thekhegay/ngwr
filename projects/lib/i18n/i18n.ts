@@ -10,6 +10,7 @@ import { LOCALE_ID, Service, type Signal, computed, effect, inject, isDevMode, s
 import { type Observable, firstValueFrom } from 'rxjs';
 
 import { WrStorage } from 'ngwr/storage';
+import { wrIsLocaleOf } from 'ngwr/utils';
 
 import { WR_I18N_BASE_CATALOGS } from './i18n-base-catalogs';
 import { WR_I18N_CONFIG, type WrI18nCatalog, type WrI18nParams, type WrI18nTranslateOptions } from './i18n-config';
@@ -380,13 +381,13 @@ export class WrI18n {
    * The mismatch is otherwise invisible in the way that costs the most time:
    * most of the screen changes, which reads as "the switch worked", and the
    * numbers that did not are still correct-looking output in the old locale.
-   * Silent when the new locale IS `LOCALE_ID`, because then nothing is out of
-   * step and a warning that fires when everything agrees is one people learn to
-   * ignore. Production builds drop the call entirely via `isDevMode()`
-   * tree-shaking.
+   * Silent when the new locale IS `LOCALE_ID`, or its language, because then
+   * nothing is out of step and a warning that fires when everything agrees is
+   * one people learn to ignore. Production builds drop the call entirely via
+   * `isDevMode()` tree-shaking.
    */
   private warnOnLocaleIdDrift(locale: string): void {
-    if (this.warnedLocaleIdDrift || locale === this.localeId) return;
+    if (this.warnedLocaleIdDrift || locale === this.localeId || wrIsLocaleOf(this.localeId, locale)) return;
     this.warnedLocaleIdDrift = true;
     // eslint-disable-next-line no-console -- dev-mode validation
     console.warn(
