@@ -10,6 +10,7 @@
   // A line round the handle on the arc.
   --wr-knob-handle-border: none;
   --wr-knob-handle-border-width: 0;
+  --wr-knob-linecap: round;
 
   display: inline-block;
   font-family: var(--wr-knob-font-family);
@@ -59,6 +60,10 @@
       // A handle wider than the arc stands past the edge of the dial.
       overflow: visible;
     }
+  }
+
+  :where(&__track, &__value) {
+    stroke-linecap: var(--wr-knob-linecap);
   }
 
   // Zero specificity: an app's own rule for the handle wins.

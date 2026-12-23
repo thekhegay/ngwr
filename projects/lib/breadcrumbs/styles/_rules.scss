@@ -17,6 +17,11 @@
   --wr-breadcrumbs-current-color: var(--wr-color-on-surface);
   --wr-breadcrumbs-link-color: var(--wr-color-primary-ink);
   --wr-breadcrumbs-separator-color: color-mix(in srgb, var(--wr-color-on-surface) 30%, transparent);
+  // The separator as a drawn mark: a size and a fill, under a glyph whose colour
+  // the theme clears.
+  --wr-breadcrumbs-separator-width: auto;
+  --wr-breadcrumbs-separator-height: auto;
+  --wr-breadcrumbs-separator-bg: transparent;
   --wr-breadcrumbs-font-family: var(--wr-font-family-base);
   --wr-breadcrumbs-font-size: var(--wr-text-sm);
   --wr-breadcrumbs-link-gap: var(--wr-space-sm);
@@ -59,6 +64,9 @@
     &:not(:first-child)::before {
       content: var(--wr-breadcrumbs-separator) / '';
       color: var(--wr-breadcrumbs-separator-color);
+      inline-size: var(--wr-breadcrumbs-separator-width);
+      block-size: var(--wr-breadcrumbs-separator-height);
+      background: var(--wr-breadcrumbs-separator-bg);
       user-select: none;
     }
   }

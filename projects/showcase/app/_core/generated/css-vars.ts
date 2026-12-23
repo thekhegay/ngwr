@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2766 hook(s) across 123 page(s). A property is here only when the
+ * 2783 hook(s) across 123 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 85 declaration(s) are one component setting
@@ -793,7 +793,8 @@ export const CSS_VARS = {
       { name: "--wr-avatar-initials-weight", default: "var(--wr-font-weight-semibold)", scope: ".wr-avatar" },
       { name: "--wr-avatar-radius", default: "10%", scope: ".wr-avatar", overrides: 2 },
       { name: "--wr-avatar-ring", default: "var(--wr-border-strong)", scope: ".wr-avatar", overrides: 1 },
-      { name: "--wr-avatar-shadow", default: "inset 0 0 0 1px var(--wr-avatar-ring)", scope: ".wr-avatar" },
+      { name: "--wr-avatar-ring-width", default: "1px", scope: ".wr-avatar" },
+      { name: "--wr-avatar-shadow", default: "inset 0 0 0 var(--wr-avatar-ring-width) var(--wr-avatar-ring)", scope: ".wr-avatar" },
       { name: "--wr-avatar-spinner-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-avatar" },
       { name: "--wr-avatar-squircle-radius", default: "18%", scope: ".wr-avatar" },
     ],
@@ -838,6 +839,12 @@ export const CSS_VARS = {
       { name: "--wr-tag-label-shift", default: "0px", scope: ".wr-tag" },
       { name: "--wr-tag-letter-spacing", default: "inherit", scope: ".wr-tag" },
       { name: "--wr-tag-line-height", default: "normal", scope: ".wr-tag", overrides: 1 },
+      { name: "--wr-tag-mark", default: "none", scope: ".wr-tag" },
+      { name: "--wr-tag-mark-border", default: "0", scope: ".wr-tag" },
+      { name: "--wr-tag-mark-color", default: "currentcolor", scope: ".wr-tag" },
+      { name: "--wr-tag-mark-radius", default: "50%", scope: ".wr-tag" },
+      { name: "--wr-tag-mark-size", default: "0px", scope: ".wr-tag" },
+      { name: "--wr-tag-mark-width", default: "var(--wr-tag-mark-size)", scope: ".wr-tag" },
       { name: "--wr-tag-min-height", default: "1.375rem", scope: ".wr-tag", overrides: 2 },
       { name: "--wr-tag-padding-x", default: "var(--wr-space-sm)", scope: ".wr-tag", overrides: 5 },
       { name: "--wr-tag-padding-y", default: "0.125rem", scope: ".wr-tag", overrides: 2 },
@@ -902,7 +909,10 @@ export const CSS_VARS = {
       { name: "--wr-breadcrumbs-link-gap", default: "var(--wr-space-sm)", scope: ".wr-breadcrumbs" },
       { name: "--wr-breadcrumbs-link-radius", default: "var(--wr-border-radius-sm)", scope: ".wr-breadcrumbs" },
       { name: "--wr-breadcrumbs-separator", default: "'/'", scope: ".wr-breadcrumbs", host: true },
+      { name: "--wr-breadcrumbs-separator-bg", default: "transparent", scope: ".wr-breadcrumbs" },
       { name: "--wr-breadcrumbs-separator-color", default: "color-mix(in srgb, var(--wr-color-on-surface) 30%, transparent)", scope: ".wr-breadcrumbs" },
+      { name: "--wr-breadcrumbs-separator-height", default: "auto", scope: ".wr-breadcrumbs" },
+      { name: "--wr-breadcrumbs-separator-width", default: "auto", scope: ".wr-breadcrumbs" },
     ],
   },
   "reference/components/burger": {
@@ -960,7 +970,10 @@ export const CSS_VARS = {
       { name: "--wr-btn-pressed-color", default: "var(--wr-btn-color)", scope: ".wr-btn", overrides: 1 },
       { name: "--wr-btn-radius", default: "var(--wr-control-radius-md)", scope: ".wr-btn", overrides: 4 },
       { name: "--wr-btn-shadow", default: "none", scope: ".wr-btn" },
+      { name: "--wr-btn-text-decoration", default: "none", scope: ".wr-btn" },
+      { name: "--wr-btn-text-decoration-thickness", default: "auto", scope: ".wr-btn" },
       { name: "--wr-btn-text-transform", default: "inherit", scope: ".wr-btn" },
+      { name: "--wr-btn-text-underline-offset", default: "auto", scope: ".wr-btn" },
     ],
   },
   "reference/components/calendar": {
@@ -2051,6 +2064,7 @@ export const CSS_VARS = {
       { name: "--wr-knob-handle-border-width", default: "0", scope: ".wr-knob" },
       { name: "--wr-knob-handle-color", default: "var(--wr-knob-value-color)", scope: ".wr-knob__surface" },
       { name: "--wr-knob-handle-radius", default: "calc(var(--wr-knob-stroke, 8) * 0.5px)", scope: ".wr-knob__surface" },
+      { name: "--wr-knob-linecap", default: "round", scope: ".wr-knob" },
       { name: "--wr-knob-suffix-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-knob__suffix" },
       { name: "--wr-knob-suffix-font-size", default: "var(--wr-text-sm)", scope: ".wr-knob__suffix" },
       { name: "--wr-knob-suffix-font-weight", default: "var(--wr-font-weight-medium)", scope: ".wr-knob__suffix" },
@@ -2541,6 +2555,7 @@ export const CSS_VARS = {
       { name: "--wr-sidebar-row-active-lamp-gap", default: "0px", scope: ".wr-sidebar" },
       { name: "--wr-sidebar-row-active-lamp-size", default: "0px", scope: ".wr-sidebar" },
       { name: "--wr-sidebar-row-ancestor-icon", default: "var(--wr-color-on-surface)", scope: ".wr-sidebar" },
+      { name: "--wr-sidebar-row-bg", default: "transparent", scope: ".wr-sidebar" },
       { name: "--wr-sidebar-row-color", default: "var(--wr-color-on-surface)", scope: ".wr-sidebar" },
       { name: "--wr-sidebar-row-disabled-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-sidebar" },
       { name: "--wr-sidebar-row-font-size", default: "var(--wr-text-sm)", scope: ".wr-sidebar" },
@@ -2949,6 +2964,7 @@ export const CSS_VARS = {
       { name: "--wr-tabs-strip-gap", default: "var(--wr-space-xs)", scope: ".wr-tabs" },
       { name: "--wr-tabs-strip-padding", default: "0px", scope: ".wr-tabs" },
       { name: "--wr-tabs-strip-width", default: "auto", scope: ".wr-tabs" },
+      { name: "--wr-tabs-tab-bg", default: "transparent", scope: ".wr-tabs" },
       { name: "--wr-tabs-tab-font-family", default: "inherit", scope: ".wr-tabs" },
       { name: "--wr-tabs-tab-radius", default: "0px", scope: ".wr-tabs" },
       { name: "--wr-tabs-text-transform", default: "inherit", scope: ".wr-tabs" },
@@ -3001,6 +3017,7 @@ export const CSS_VARS = {
       { name: "--wr-timeline-gap", default: "var(--wr-space-xl)", scope: ".wr-timeline" },
       { name: "--wr-timeline-item-body-margin-top", default: "var(--wr-space-sm)", scope: ".wr-timeline-item" },
       { name: "--wr-timeline-item-connector", default: "var(--wr-border-base)", scope: ".wr-timeline-item" },
+      { name: "--wr-timeline-item-connector-width", default: "1.5px", scope: ".wr-timeline-item" },
       { name: "--wr-timeline-item-content-color", default: "var(--wr-color-on-surface)", scope: ".wr-timeline-item__content" },
       { name: "--wr-timeline-item-content-font-size", default: "var(--wr-text-sm)", scope: ".wr-timeline-item__content" },
       { name: "--wr-timeline-item-content-line-height", default: "var(--wr-leading-relaxed)", scope: ".wr-timeline-item__content" },

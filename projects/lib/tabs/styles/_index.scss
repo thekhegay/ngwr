@@ -17,6 +17,7 @@
   // spacing of the titles, and how far below the middle of its line a title
   // stands, for a face whose letters sit high.
   --wr-tabs-active-bg: transparent;
+  --wr-tabs-tab-bg: transparent;
   --wr-tabs-hover-bg: transparent;
   --wr-tabs-text-transform: inherit;
   --wr-tabs-letter-spacing: inherit;
@@ -142,7 +143,7 @@
   &__tab {
     position: relative;
     appearance: none;
-    background: transparent;
+    background: var(--wr-tabs-tab-bg);
     border: 0;
     text-decoration: none;
     padding: calc(var(--wr-tabs-padding-y) * var(--wr-density-y, 1)) var(--wr-tabs-padding-x);

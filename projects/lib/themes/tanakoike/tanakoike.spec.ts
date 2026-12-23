@@ -37,7 +37,7 @@ const HOOKS: [
     'avatar',
     '.wr-avatar',
     '--wr-avatar-shadow',
-    'inset 0 0 0 1px var(--wr-avatar-ring)',
+    'inset 0 0 0 var(--wr-avatar-ring-width) var(--wr-avatar-ring)',
     '.wr-avatar',
     'box-shadow',
     'var(--wr-avatar-shadow)',
