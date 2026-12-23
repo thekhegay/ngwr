@@ -228,12 +228,12 @@ its `-ink`.
 and a ring for the current one. A hook takes no element, so each mark is a
 background: the tabs read `--wr-tabs-tab-bg`, a menu row `--wr-sidebar-row-bg`
 and `--wr-sidebar-row-padding-start`, and a background position is restated
-under `:dir(rtl)`, having no logical form. A chosen day is a ring through
-`--wr-calendar-selected-bg`, which leaves `--wr-calendar-accent` a colour for
-the focus outline. A tag is marked by `--wr-tag-mark`, a quiet button is
-underlined through `--wr-btn-text-decoration`, and the separator of the
-breadcrumbs is a bar drawn by `--wr-breadcrumbs-separator-bg` under a glyph the
-theme clears.
+under `:dir(rtl)`, having no logical form. A chosen day is a ring drawn by
+`--wr-calendar-selected-shadow` over a clear `--wr-calendar-selected-bg`, which
+leaves `--wr-calendar-accent` a colour for the focus outline. A tag is marked by
+`--wr-tag-mark`, a quiet button is underlined through
+`--wr-btn-text-decoration`, and the separator of the breadcrumbs is a bar drawn
+by `--wr-breadcrumbs-separator-bg` under a glyph the theme clears.
 The site loads a theme's stylesheet only when the theme is on. Each theme is
 `projects/showcase/styles/themes/<name>.scss` (the theme and what the site draws
 by hand in it) and a bundle `theme-<name>` in `angular.json` with `inject: false`.
