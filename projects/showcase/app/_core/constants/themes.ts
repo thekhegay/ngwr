@@ -27,4 +27,9 @@ export const SITE_THEMES: readonly SiteTheme[] = [
     label: 'Danneburn',
     line: 'A tribute to Richard Danne and Bruce Blackburn',
   },
+  {
+    value: 'tanakoike',
+    label: 'Tanakoike',
+    line: 'A tribute to Ikko Tanaka and Kazuko Koike',
+  },
 ];

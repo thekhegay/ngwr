@@ -12,6 +12,7 @@
     <ngwr-doc-snippet>
       <wr-switch [checked]="applied()" (checkedChange)="apply($event)">Apply Tanakoike to this site</wr-switch>
     </ngwr-doc-snippet>
+    <p><a class="ngwr-doc-link" routerLink="/themes/tanakoike">See the whole theme on one page</a>.</p>
   </ngwr-doc-section>
 
   <ngwr-doc-section title="A tribute" description="The name is Tanaka plus Koike.">
@@ -215,7 +216,7 @@
     >
       <div class="ngwr-demo-pair">
         <wr-line-chart [series]="years" [xLabels]="months" [height]="200" [showDots]="false" />
-        <wr-donut-chart [segments]="cities" pie legendPosition="end" />
+        <wr-donut-chart [segments]="cities" pie legendPosition="end" [size]="140" />
       </div>
     </ngwr-doc-snippet>
     <ngwr-doc-snippet

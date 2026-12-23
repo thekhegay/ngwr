@@ -6,10 +6,29 @@
 
     <ngwr-theme-section title="Messages" data-span="7" [note]="notes().messages" [parts]="parts.messages">
       <div class="ngwr-theme-page__alerts">
-        <wr-alert title="Planned works" message="The service is down from 2:00 to 2:15." />
-        <wr-alert type="success" title="Payment received" message="The receipt is in your email." />
-        <wr-alert type="warning" title="Running out of space" message="2 GB of 50 GB left." />
-        <wr-alert type="danger" title="Not saved" message="No connection. Next try in 10 seconds." />
+        <wr-alert
+          title="Planned works"
+          message="The service is down from 2:00 to 2:15."
+          [iconName]="signs().info ?? null"
+        />
+        <wr-alert
+          type="success"
+          title="Payment received"
+          message="The receipt is in your email."
+          [iconName]="signs().success ?? null"
+        />
+        <wr-alert
+          type="warning"
+          title="Running out of space"
+          message="2 GB of 50 GB left."
+          [iconName]="signs().warning ?? null"
+        />
+        <wr-alert
+          type="danger"
+          title="Not saved"
+          message="No connection. Next try in 10 seconds."
+          [iconName]="signs().danger ?? null"
+        />
       </div>
       <div class="ngwr-theme-page__stack">
         <div class="ngwr-theme-page__loading">
@@ -52,6 +71,7 @@
     </ngwr-theme-section>
 
     <ngwr-theme-section title="Windows" data-span="7" [note]="notes().windows" [parts]="parts.windows">
+      <ng-content select="[themeWindow]" />
       <ngwr-dialog-preview class="ngwr-theme-page__major ngwr-theme-page__dialog" />
       <ngwr-dropdown-preview class="ngwr-theme-page__minor" />
     </ngwr-theme-section>
@@ -148,12 +168,13 @@
         [delta]="8.2"
       />
       <wr-bar-chart
-        class="ngwr-theme-page__major"
+        class="ngwr-theme-page__major ngwr-theme-page__week"
         ariaLabel="Orders by day"
         showValues
         [showGrid]="false"
         [showAxis]="charts().axis"
         [height]="charts().bars"
+        [color]="bar"
         [data]="week"
       />
       <wr-line-chart
@@ -176,6 +197,7 @@
         [size]="charts().ring"
         [thickness]="charts().thickness"
         [rounded]="charts().round"
+        [pie]="charts().pie ?? false"
         [centerValue]="charts().round ? percent(cities[0].value) : ''"
         [segments]="cities"
         [valueFormat]="percent"
@@ -186,7 +208,7 @@
       <div class="ngwr-theme-page__stack">
         <wr-table rowKey="number" rowSelection="multiple" [columns]="columns" [items]="orders" [(selection)]="chosen">
           <ng-template wrTableCell="status" let-value>
-            <wr-tag [color]="statusColor(value)">{{ value }}</wr-tag>
+            <wr-tag [color]="statusColor(value)" [icon]="statusSign(value)">{{ value }}</wr-tag>
           </ng-template>
         </wr-table>
         <wr-pagination [pageSize]="4" [total]="128" [(page)]="page" />
@@ -214,7 +236,12 @@
       <wr-list class="ngwr-theme-page__minor" bordered dividers aria-label="Team">
         @for (person of team; track person.name) {
           <wr-list-item>
-            <wr-avatar ngProjectAs="[wrListItemLeading]" [size]="36" [name]="person.name" />
+            <wr-avatar
+              ngProjectAs="[wrListItemLeading]"
+              [size]="faces().length ? 52 : 36"
+              [url]="faces()[$index] ?? null"
+              [name]="person.name"
+            />
             <span class="ngwr-theme-page__person">
               <strong>{{ person.name }}</strong>
               <span>{{ person.role }}</span>

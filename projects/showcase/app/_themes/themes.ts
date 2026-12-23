@@ -12,6 +12,7 @@ import { BrockingerCover } from './brockinger/cover/cover';
 import { DanneburnCover } from './danneburn/cover/cover';
 import { RamsiveCover } from './ramsive/cover/cover';
 import { RodkovskyCover } from './rodkovsky/cover/cover';
+import { TanakoikeCover } from './tanakoike/cover/cover';
 import { ThemeSwitch } from './theme-switch';
 
 import { DocCodeComponent } from '#core/components';
@@ -35,6 +36,7 @@ import { ROUTES, wrPath } from '#routes';
     Footer,
     RamsiveCover,
     RodkovskyCover,
+    TanakoikeCover,
   ],
 })
 export default class ThemesPage {
@@ -62,7 +64,7 @@ inject(WrTheme).setName('ramsive');`;
     meta.setCanonicalURL();
     meta.setTitle('Themes');
     meta.setDescription('Opt-in themes for ngwr. Switch the whole catalog to another look with one stylesheet.');
-    meta.setKeywords(['themes', 'ramsive', 'brockinger', 'rodkovsky', 'danneburn', 'angular theme', 'data-wr-theme']);
+    meta.setKeywords(['themes', ...this.themes.map(theme => theme.value), 'angular theme', 'data-wr-theme']);
   }
 
   protected toggle(name: WrThemeName, event: Event): void {

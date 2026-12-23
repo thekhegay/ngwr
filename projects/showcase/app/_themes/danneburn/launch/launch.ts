@@ -51,7 +51,8 @@ export class Launch {
   protected readonly speed = computed(() => Math.round(ORBIT_SPEED * this.flown() ** 1.4).toLocaleString('en-US'));
 
   constructor() {
-    inject(DestroyRef).onDestroy(() => cancelAnimationFrame(this.frame));
+    // Runs on the server too, where there is no frame to cancel.
+    inject(DestroyRef).onDestroy(() => this.frame && cancelAnimationFrame(this.frame));
   }
 
   protected check(on: boolean, item: (typeof this.checks)[number]): void {

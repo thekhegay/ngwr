@@ -38,6 +38,10 @@ export const routing: Routes = [
     loadComponent: () => import('./_themes/danneburn/danneburn'),
   },
   {
+    path: `${ROUTES.themes.path}/${ROUTES.themes.tanakoike.path}`,
+    loadComponent: () => import('./_themes/tanakoike/tanakoike'),
+  },
+  {
     path: '',
     loadComponent: () => import('#layout'),
     children: [

@@ -1,0 +1,155 @@
+:host {
+  display: block;
+  container-type: inline-size;
+}
+
+.ngwr-cup {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 2rem 1.5rem;
+
+  @container (width >= 40rem) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  @container (width >= 60rem) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  &__drawing {
+    display: block;
+    width: 100%;
+    max-width: 26rem;
+    fill: none;
+    stroke: light-dark(#2a211c, #161412);
+    stroke-width: 10;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    direction: ltr;
+
+    @container (width < 40rem) {
+      max-width: 17rem;
+    }
+  }
+
+  &__box {
+    fill: light-dark(#dcb57b, #c79a5b);
+  }
+
+  &__bow {
+    fill: light-dark(#cf3a17, #d9542f);
+  }
+
+  &__glaze {
+    fill: light-dark(#2b5d8a, #3f77a8);
+  }
+
+  &__tea {
+    fill: light-dark(#8db04a, #92b253);
+  }
+
+  &__shine {
+    stroke: #ffffff;
+    stroke-width: 5;
+  }
+
+  &__logo {
+    fill: #ffffff;
+    stroke: none;
+  }
+
+  &__extra {
+    transition: opacity var(--wr-transition-short);
+
+    &--off {
+      opacity: 0;
+    }
+  }
+
+  &__extras,
+  &__bill ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  // A name, a rule and a price, as on a price list.
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-variant-numeric: tabular-nums;
+
+    span {
+      display: contents;
+    }
+  }
+
+  &__extras li {
+    min-height: 4rem;
+    border-block-end: 1px solid var(--wr-border-subtle);
+
+    > span {
+      display: block;
+      margin-inline-start: auto;
+    }
+  }
+
+  &__bill {
+    padding: 1.75rem 1.875rem 1.875rem;
+    border: solid var(--wr-border-strong);
+    border-width: 3px 3px 4px 4px; // rtl-ok: one hand draws the line, in RTL too
+    border-radius: 26px 33px 24px 35px / 34px 25px 35px 27px;
+    background: var(--wr-color-surface);
+
+    @container (40rem <= width < 60rem) {
+      grid-column: 1 / -1;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 1.625rem;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.035em;
+    }
+
+    ul {
+      margin-block: 1rem 0.875rem;
+    }
+
+    li {
+      line-height: 1.5;
+
+      span {
+        display: flex;
+        flex: 1;
+        align-items: center;
+        gap: 0.625rem;
+
+        &::before {
+          content: '';
+          flex: 1;
+          border-block-end: 1px solid var(--wr-border-subtle);
+        }
+      }
+    }
+  }
+
+  &__total {
+    margin: 0;
+    padding-block-start: 0.75rem;
+    border-block-start: 3px solid var(--wr-border-strong);
+    font-size: 4rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.055em;
+  }
+
+  &__left {
+    margin: 0.25rem 0 1rem;
+    color: var(--wr-color-on-surface-muted);
+  }
+}

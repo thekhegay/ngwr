@@ -3,7 +3,7 @@ import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 
 import { Download, Plus } from 'lucide';
-import { WrAlert } from 'ngwr/alert';
+import { WrAlert, type WrAlertType } from 'ngwr/alert';
 import { WrAvatar } from 'ngwr/avatar';
 import { WrTag } from 'ngwr/badge';
 import { WrBreadcrumbs, WrBreadcrumbsItem } from 'ngwr/breadcrumbs';
@@ -17,7 +17,7 @@ import { WrCheckbox } from 'ngwr/checkbox';
 import { WrDatePicker } from 'ngwr/date-picker';
 import { WrFileUpload } from 'ngwr/file-upload';
 import { WrForm, WrFormError, WrFormField, WrFormSpan } from 'ngwr/form';
-import { provideWrIcons, wrLucideIcons } from 'ngwr/icon';
+import { provideWrIcons, wrLucideIcons, type WrIconName } from 'ngwr/icon';
 import { WrInput, WrInputGroup, WrInputSuffix } from 'ngwr/input';
 import { WrInputOtp } from 'ngwr/input-otp';
 import { WrKbd } from 'ngwr/keyboard';
@@ -49,7 +49,7 @@ import type { ThemeNotes } from './theme-notes';
 
 import { ROUTES, wrLink, wrPath } from '#routes';
 
-type Layout = 'poster' | 'banner' | 'panels' | 'manual';
+type Layout = 'poster' | 'banner' | 'panels' | 'manual' | 'label';
 type Period = 'day' | 'week' | 'month' | 'year';
 
 interface Order {
@@ -72,18 +72,20 @@ const STATUS_COLOR: Readonly<Record<string, WrColor>> = {
 
 /** What each layout asks of its charts. */
 const CHARTS: Readonly<
-  Record<Layout, { axis: boolean; bars: number; ring: number; thickness: number; round: boolean }>
+  Record<Layout, { axis: boolean; bars: number; ring: number; thickness: number; round: boolean; pie?: boolean }>
 > = {
   poster: { axis: false, bars: 260, ring: 148, thickness: 40, round: false },
   banner: { axis: false, bars: 260, ring: 200, thickness: 43, round: false },
   panels: { axis: true, bars: 200, ring: 148, thickness: 28, round: false },
   manual: { axis: false, bars: 260, ring: 180, thickness: 14, round: true },
+  label: { axis: false, bars: 270, ring: 220, thickness: 0, round: true, pie: true },
 };
 
 /**
  * The page of one theme: its poster, a scene of its own, then the catalog. The
  * layouts are the ways the themes set a page: a poster's ruled columns, a
- * banner over each section, panels on a canvas, and a page of a manual.
+ * banner over each section, panels on a canvas, a page of a manual, and a label
+ * with its name large and the words at the far side.
  */
 @Component({
   selector: 'ngwr-theme-page',
@@ -157,6 +159,10 @@ export class ThemePage {
   readonly notes = input.required<ThemeNotes>();
   /** The theme's page in the guides. */
   readonly guide = input.required<string>();
+  /** Icons of the theme's own for its messages and statuses. The components draw theirs without them. */
+  readonly signs = input<Partial<Record<WrAlertType | 'fresh', WrIconName>>>({});
+  /** A picture for each person of the team. The initials show without them. */
+  readonly faces = input<readonly string[]>([]);
 
   protected readonly all = wrPath(ROUTES.themes);
   protected readonly kept = computed(() => this.theme.name() === this.name());
@@ -267,6 +273,8 @@ export class ThemePage {
     { label: 'Shymkent', value: 15, color: `var(--ngwr-theme-slice-3, ${wrChartColor(2)})` },
     { label: 'Karaganda', value: 12, color: `var(--ngwr-theme-slice-4, ${wrChartColor(3)})` },
   ];
+  /** A theme that keeps its first colour for the best day names the one under the rest. */
+  protected readonly bar = `var(--ngwr-theme-bar, ${wrChartColor(0)})`;
   protected readonly percent = (value: number): string => `${value}%`;
   protected readonly thousands = (value: number): string => `${value}k`;
 
@@ -303,6 +311,11 @@ export class ThemePage {
 
   protected statusColor(status: unknown): WrColor {
     return STATUS_COLOR[String(status)] ?? 'info';
+  }
+
+  protected statusSign(status: unknown): WrIconName | null {
+    const color = this.statusColor(status);
+    return color === 'primary' ? null : (this.signs()[color === 'info' ? 'fresh' : color] ?? null);
   }
 
   protected checkAll(on: boolean): void {

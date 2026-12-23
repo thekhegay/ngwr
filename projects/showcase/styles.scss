@@ -279,6 +279,11 @@ html.cdk-global-scrollblock {
     --ngwr-hover-bg: var(--wr-color-hover);
     --ngwr-hover-ink: var(--wr-color-on-surface);
 
+    // The current section is printed on cardboard, which is light in both schemes.
+    ngwr-header a {
+      --ngwr-tab-active: var(--wr-tanakoike-coal);
+    }
+
     // The site's own navigation lies on the page, where the theme makes a menu
     // a sheet of cardboard: here the current row is the cardboard.
     ngwr-sidebar .wr-sidebar {
