@@ -8,6 +8,7 @@
   --wr-result-padding-x: var(--wr-space-xl);
   --wr-result-title-font-size: var(--wr-text-2xl);
   --wr-result-title-font-family: inherit;
+  --wr-result-title-font-style: inherit;
   --wr-result-title-font-weight: var(--wr-font-weight-semibold);
   --wr-result-title-line-height: var(--wr-leading-tight);
   --wr-result-title-letter-spacing: var(--wr-tracking-tight);
@@ -51,6 +52,7 @@
     // Zero specificity: an app's own rule for its heading wins.
     :where(&) {
       font-family: var(--wr-result-title-font-family, inherit);
+      font-style: var(--wr-result-title-font-style, inherit);
     }
   }
 

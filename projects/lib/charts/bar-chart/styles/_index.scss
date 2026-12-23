@@ -99,6 +99,12 @@ $fill-down: '(var(--wr-bar-chart-zero, 0) - var(--wr-bar-chart-start, 0)) / max(
   --wr-bar-chart-bar-image: none;
   // The size of that picture, for a theme whose picture is a pattern of tiles.
   --wr-bar-chart-bar-image-size: auto;
+  // Where that picture starts, for a theme whose picture belongs to the plot:
+  // a bar is as tall as its side of the axis and moved along it, and writes
+  // `--wr-bar-chart-start` and `--wr-bar-chart-size`, its shares of the axis.
+  --wr-bar-chart-bar-image-position: 0% 0%;
+  // A line round each bar, inside it.
+  --wr-bar-chart-bar-shadow: none;
   // Beside `lines`: the ring round each point and the halo behind each printed value, so a
   // point reads on the bar under it and a number stays readable where a line crosses it.
   // The surface the chart sits on, by default.
@@ -490,7 +496,11 @@ $fill-down: '(var(--wr-bar-chart-zero, 0) - var(--wr-bar-chart-start, 0)) / max(
     border-radius: inherit;
     background-image: var(--wr-bar-chart-bar-image);
     background-size: var(--wr-bar-chart-bar-image-size);
+    background-position: var(--wr-bar-chart-bar-image-position);
+    box-shadow: var(--wr-bar-chart-bar-shadow);
     pointer-events: none;
+    // With the bar, so a picture placed against the plot stays there.
+    transition: background-position var(--wr-bar-chart-duration) var(--wr-chart-ease);
   }
 
   // A pile: every bar is drawn from zero to its own end, the one nearest zero on top. Only

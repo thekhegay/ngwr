@@ -12,6 +12,8 @@ $header-padding-block: 0.25rem;
 .wr-stepper {
   --wr-stepper-indicator-size: 1.75rem;
   --wr-stepper-connector: var(--wr-border-base);
+  // A picture over the line that is still ahead, for a theme that dashes it.
+  --wr-stepper-connector-image: none;
   --wr-stepper-muted: var(--wr-color-on-surface-muted);
   --wr-stepper-error: var(--wr-color-danger);
   --wr-stepper-error-ink: var(--wr-color-danger-ink);
@@ -323,6 +325,7 @@ $header-padding-block: 0.25rem;
     flex: 1 1 auto;
     height: var(--wr-stepper-connector-width);
     background: var(--wr-stepper-connector);
+    background-image: var(--wr-stepper-connector-image);
     min-width: 1rem;
     // The row aligns its children to the block start now, so the line has to
     // place itself on the indicator's centre instead of inheriting the row's.
@@ -357,7 +360,7 @@ $header-padding-block: 0.25rem;
 
   &__header--completed + &__header &__connector,
   &__header--completed &__connector {
-    background: var(--wr-stepper-accent);
+    background-color: var(--wr-stepper-accent);
   }
 
   &__body {

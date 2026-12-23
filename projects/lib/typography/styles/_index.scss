@@ -6,6 +6,8 @@
   --wr-typography-font-family: var(--wr-font-family-base);
   --wr-typography-font-size: var(--wr-text-base);
   --wr-typography-font-weight: var(--wr-font-weight-regular);
+  // Read by the six headings alone.
+  --wr-typography-font-style: inherit;
   --wr-typography-line-height: var(--wr-leading-normal);
   --wr-typography-letter-spacing: var(--wr-tracking-normal);
   --wr-typography-padding-y: 0;
@@ -28,6 +30,11 @@
   margin: 0;
   color: var(--wr-typography-color);
   font-family: var(--wr-typography-font-family);
+
+  // Zero specificity: an app's own rule for its heading wins.
+  @at-root :where(#{&}--h1, #{&}--h2, #{&}--h3, #{&}--h4, #{&}--h5, #{&}--h6) {
+    font-style: var(--wr-typography-font-style, inherit);
+  }
 
   &--display {
     // Flowbite landing heading — 4xl that grows to 6xl on wide screens.

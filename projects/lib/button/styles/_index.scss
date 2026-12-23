@@ -43,6 +43,7 @@
   --wr-btn-pressed-bg: var(--wr-color-fill-strong);
   --wr-btn-pressed-border: var(--wr-btn-color);
   --wr-btn-pressed-color: var(--wr-btn-color);
+  --wr-btn-pressed-shadow: inset 0 0 0 1px var(--wr-btn-pressed-border);
   // Depth, for a theme that draws the button as a raised key: the shadow at
   // rest and how far a press moves it. `none` for both keeps the flat button.
   --wr-btn-shadow: none;
@@ -355,7 +356,7 @@
   &--pressed {
     color: var(--wr-btn-pressed-color);
     background: var(--wr-btn-pressed-bg);
-    box-shadow: inset 0 0 0 1px var(--wr-btn-pressed-border);
+    box-shadow: var(--wr-btn-pressed-shadow);
 
     @media (forced-colors: active) {
       color: HighlightText;
@@ -447,6 +448,9 @@
   // For a theme with raised buttons: `drop-shadow()` outlines the joined shape,
   // where a shadow per button would fall on its neighbour.
   --wr-btn-group-filter: none;
+  // What a filled segment wears in place of its seam while it is raised over
+  // its neighbours, for a theme that draws a line inside a button.
+  --wr-btn-group-raised-shadow: none;
 
   display: inline-flex;
   vertical-align: middle;
@@ -503,7 +507,7 @@
       // After the `:dir(rtl)` rule, which it ties on specificity.
       &:hover,
       &:focus-visible {
-        box-shadow: none;
+        box-shadow: var(--wr-btn-group-raised-shadow);
       }
     }
   }
