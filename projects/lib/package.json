@@ -1039,6 +1039,9 @@
     "./themes/danneburn": {
       "sass": "./themes/danneburn/_index.scss"
     },
+    "./themes/kare": {
+      "sass": "./themes/kare/_index.scss"
+    },
     "./themes/ramsive": {
       "sass": "./themes/ramsive/_index.scss"
     },
