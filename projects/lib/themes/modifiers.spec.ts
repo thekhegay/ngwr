@@ -46,6 +46,7 @@ const KEPT_BY: Readonly<Record<string, readonly string[]>> = {
   tanakoike: [],
   beckston: [],
   ratzlaff: [],
+  kare: [],
 };
 
 function entries(dir: string): string[] {
