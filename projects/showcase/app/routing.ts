@@ -66,6 +66,10 @@ export const routing: Routes = [
     loadComponent: () => import('./_themes/imhof/imhof'),
   },
   {
+    path: `${ROUTES.themes.path}/${ROUTES.themes.howlivan.path}`,
+    loadComponent: () => import('./_themes/howlivan/howlivan'),
+  },
+  {
     path: '',
     loadComponent: () => import('#layout'),
     children: [

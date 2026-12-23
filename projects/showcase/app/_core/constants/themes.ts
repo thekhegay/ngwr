@@ -46,4 +46,9 @@ export const SITE_THEMES: readonly SiteTheme[] = [
     line: 'A tribute to Ayao Yamana and Mitsugu Maeda',
   },
   { value: 'imhof', label: 'Imhof', line: 'A tribute to Eduard Imhof' },
+  {
+    value: 'howlivan',
+    label: 'Howlivan',
+    line: 'A tribute to Virginia Howlett and Kent Sullivan',
+  },
 ];

@@ -1,0 +1,27 @@
+// The reliefs of the `howlivan` theme, for what its page draws by hand. The
+// light is at the top left in both directions of text. Declares no rules, so any
+// sheet may load it.
+$page: var(--wr-howlivan-page);
+$card: var(--wr-howlivan-card);
+$hi: var(--wr-howlivan-hi);
+$hi2: var(--wr-howlivan-hi2);
+$lo: var(--wr-howlivan-lo);
+$k: var(--wr-howlivan-k);
+
+// Out of the page, into it, pressed in, and a dent of 1px.
+$raise: (inset -1px -1px $k, inset 1px 1px $hi, inset -2px -2px $lo, inset 2px 2px $hi2);
+$sink: (inset -1px -1px $hi, inset 1px 1px $lo, inset -2px -2px $hi2, inset 2px 2px $k);
+$press: (inset -1px -1px $hi, inset 1px 1px $k, inset 2px 2px $lo);
+$dent: (inset -1px -1px $hi, inset 1px 1px $lo);
+
+// What is chosen lies on a check of two greys.
+$check: repeating-conic-gradient(#{$hi} 0 25%, #{$page} 0 50%) 0 0 / 2px 2px;
+
+// A line cut into the page: the shade over the light.
+$groove: linear-gradient(#{$lo} 50%, #{$hi} 0);
+
+// The dotted line of the keyboard, inside the plate.
+@mixin focus($offset: -4px) {
+  outline: 1px dotted currentcolor;
+  outline-offset: $offset;
+}

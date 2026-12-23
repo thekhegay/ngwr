@@ -1,0 +1,285 @@
+@use 'lib/styles/breakpoints' as bp;
+@use '../../dyes';
+@use '../relief';
+
+:host {
+  display: block;
+  padding-block-start: 2rem;
+
+  @include bp.media-down(md) {
+    padding-block-start: 1rem;
+  }
+}
+
+.ngwr-poster {
+  // The windows lie one under another on a narrow screen, each with its own
+  // place on the desk on a wide one.
+  &__desk {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 35rem);
+    justify-content: center;
+    gap: 0.875rem;
+    padding: 1.125rem 0.875rem 3.75rem;
+    overflow: clip;
+    background: var(--wr-howlivan-desk);
+    box-shadow: relief.$sink;
+    isolation: isolate;
+
+    @include bp.media-up(lg) {
+      display: block;
+      height: 44rem;
+      padding: 0;
+    }
+  }
+
+  &__icons {
+    display: flex;
+    justify-content: space-around;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include bp.media-up(lg) {
+      position: absolute;
+      inset-block-start: 1.625rem;
+      inset-inline-start: 1.125rem;
+      display: grid;
+      gap: 1.25rem;
+      width: 5.75rem;
+    }
+  }
+
+  &__icon {
+    display: grid;
+    justify-items: center;
+    gap: 0.4375rem;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #ffffff;
+    font: inherit;
+    font-size: 0.875rem;
+    cursor: pointer;
+
+    svg {
+      width: 3rem;
+      height: 3rem;
+    }
+
+    span {
+      padding: 1px 6px 2px;
+    }
+
+    &:is(:hover, :focus-visible) span {
+      background: #0a1277;
+    }
+
+    &:focus-visible {
+      @include relief.focus(3px);
+    }
+  }
+
+  &__desk > &__pane {
+    &:focus {
+      outline: none;
+    }
+
+    &[hidden] {
+      display: none;
+    }
+
+    @include bp.media-down(lg) {
+      // A place it was dragged to on a wide screen is not its place here.
+      transform: none !important;
+    }
+
+    @include bp.media-up(lg) {
+      position: absolute;
+
+      &[data-pane='about'] {
+        inset: 1.5rem auto auto 11%;
+        width: min(35rem, 52%);
+      }
+
+      &[data-pane='moving'] {
+        inset: 26.25rem auto auto 27%;
+        width: 25rem;
+      }
+
+      &[data-pane='mines'] {
+        inset: 6rem auto auto 68%;
+      }
+
+      &:dir(rtl) {
+        &[data-pane='about'] {
+          inset-inline: 11% auto;
+        }
+
+        &[data-pane='moving'] {
+          inset-inline: 27% auto;
+        }
+
+        &[data-pane='mines'] {
+          inset-inline: 68% auto;
+        }
+      }
+
+      &.ngwr-poster__pane--wide {
+        inset: 3px 3px 3.125rem;
+        width: auto;
+      }
+    }
+  }
+
+  // Two colours at a time, mixed by a grid of 8 by 8, as on a screen of 256
+  // colours.
+  &__banner {
+    display: grid;
+    place-items: center;
+    height: 10.75rem;
+    background: url('/images/dither.webp') center / cover;
+    box-shadow: relief.$sink;
+    image-rendering: pixelated;
+
+    @include bp.media-down(md) {
+      height: 7.75rem;
+    }
+  }
+
+  &__name {
+    margin: 0;
+    color: #ffffff;
+    font:
+      700 clamp(2.5rem, 13.5vw, 5.75rem) / 1 verdana,
+      sans-serif;
+    letter-spacing: -0.065em;
+    text-shadow: 3px 3px 0 #06103f;
+
+    @include bp.media-up(lg) {
+      font-size: clamp(4.75rem, 7vw, 5.75rem);
+    }
+  }
+
+  &__text {
+    margin: 0.875rem 0 0;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  &__note {
+    margin: 0.375rem 0 0;
+    color: var(--wr-color-on-surface-muted);
+    font-size: 0.8125rem;
+  }
+
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-block-start: 0.875rem;
+  }
+
+  &__task {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 9;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    height: 2.75rem;
+    padding: 4px 5px;
+    background: relief.$page;
+    box-shadow: inset 0 2px relief.$hi;
+  }
+
+  &__tabs {
+    display: flex;
+    flex: 1;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  &__tab {
+    display: flex;
+    flex: 0 1 10.5rem;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    height: 2.125rem;
+    padding: 0 0.5625rem;
+    border: 0;
+    background: relief.$page;
+    box-shadow: relief.$raise;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+
+    svg {
+      flex: none;
+      width: 1rem;
+      height: 1rem;
+    }
+
+    span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    &:hover {
+      background: relief.$hi2;
+    }
+
+    &[aria-pressed='true'] {
+      background: relief.$check;
+      box-shadow: relief.$press;
+      font-weight: 700;
+    }
+
+    &:focus-visible {
+      @include relief.focus;
+    }
+
+    @include bp.media-down(md) {
+      flex: 0 0 2.5rem;
+      justify-content: center;
+      padding: 0;
+
+      span {
+        position: absolute;
+        clip-path: inset(50%);
+      }
+    }
+  }
+
+  &__clock {
+    min-width: 4.125rem;
+    padding: 0.4375rem 0.75rem;
+    box-shadow: relief.$dent;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.25rem;
+    text-align: center;
+  }
+
+  &__dyes {
+    @include dyes.list;
+  }
+
+  &__dye {
+    @include dyes.dye;
+
+    strong {
+      font-weight: 400;
+    }
+  }
+
+  &__sample {
+    display: block;
+    height: 3.375rem;
+    margin-block-end: 0.5rem;
+    box-shadow: relief.$raise;
+  }
+}

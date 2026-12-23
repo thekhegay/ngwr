@@ -1,0 +1,41 @@
+<div class="ngwr-mines__score">
+  <output class="ngwr-mines__count" aria-label="Mines left">{{ left() }}</output>
+  <button wr-btn type="button" size="sm" (click)="restart()">New game</button>
+  <button
+    wr-btn
+    type="button"
+    size="sm"
+    class="ngwr-mines__flag"
+    aria-label="Plant flags"
+    [attr.aria-pressed]="planting()"
+    (click)="planting.set(!planting())"
+  >
+    <svg ngwr-howlivan-picture="flag"></svg>
+  </button>
+  <span class="ngwr-mines__count" role="timer" aria-label="Seconds">{{ seconds() }}</span>
+</div>
+
+<div class="ngwr-mines__field" role="group" aria-label="Field of 9 by 9, 10 mines" (keydown)="move($event)">
+  @for (cell of cells(); track $index) {
+    <button
+      #cell
+      type="button"
+      class="ngwr-mines__cell"
+      [class.ngwr-mines__cell--hit]="hit() === $index"
+      [attr.data-face]="cell.face"
+      [attr.data-near]="cell.near || null"
+      [attr.aria-label]="cell.label"
+      [attr.tabindex]="current() === $index ? 0 : -1"
+      (click)="press($index)"
+      (contextmenu)="plant($index, $event)"
+    >
+      @if (cell.face === 'mine' || cell.face === 'flag') {
+        <svg [ngwr-howlivan-picture]="cell.face"></svg>
+      } @else {
+        {{ cell.near || '' }}
+      }
+    </button>
+  }
+</div>
+
+<p class="ngwr-mines__said" role="status">{{ said() }}</p>
