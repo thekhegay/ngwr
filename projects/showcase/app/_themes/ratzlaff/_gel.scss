@@ -1,0 +1,18 @@
+// The gel of the `ratzlaff` theme, for what the theme itself does not draw: a
+// light along the top, a glow from below and a dark rim, over `--tint`. It
+// follows the gloss of the page.
+
+$gloss: var(--wr-ratzlaff-gloss, 1);
+$edge: color-mix(in srgb, var(--tint), #000 38%);
+
+@function step($white) {
+  @return color-mix(in srgb, var(--tint), #fff calc(#{$gloss} * #{$white}));
+}
+
+$glow: radial-gradient(
+  ellipse 78% 58% at 50% 106%,
+  color-mix(in srgb, #fff calc(#{$gloss} * 82%), transparent),
+  transparent
+);
+$body: linear-gradient(step(76%), step(46%) 47%, step(8%) 50%, step(42%));
+$gel: $glow, $body;

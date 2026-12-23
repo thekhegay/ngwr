@@ -1,0 +1,130 @@
+<section class="ngwr-poster">
+  <svg class="ngwr-poster__water" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="ngwr-ratzlaff-deep" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#8fd0f5" />
+        <stop offset="0.45" stop-color="#3d86d6" />
+        <stop offset="1" stop-color="#153f8f" />
+      </linearGradient>
+      <filter id="ngwr-ratzlaff-wave" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation="16" />
+      </filter>
+      <filter id="ngwr-ratzlaff-crest" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation="3" />
+      </filter>
+    </defs>
+    <rect width="1440" height="700" fill="url(#ngwr-ratzlaff-deep)" />
+    <g fill="none" stroke="#d6f1ff" filter="url(#ngwr-ratzlaff-wave)">
+      <path d="M-80 520C300 300 620 640 940 420S1350 120 1560 210" stroke-width="86" opacity="0.34" />
+      <path d="M-80 160C260 60 520 330 900 190S1330 20 1560 60" stroke-width="60" opacity="0.3" />
+    </g>
+    <g fill="none" stroke="#ffffff" filter="url(#ngwr-ratzlaff-crest)">
+      <path d="M-80 474C300 254 620 594 940 374S1350 74 1560 164" stroke-width="3" opacity="0.75" />
+      <path d="M-80 130C260 30 520 300 900 160S1330 -10 1560 30" stroke-width="2" opacity="0.6" />
+      <path d="M-80 640C340 460 700 730 1040 560S1380 330 1560 380" stroke-width="2" opacity="0.45" />
+    </g>
+  </svg>
+
+  <div
+    #window
+    class="ngwr-poster__window"
+    cdkDrag
+    cdkDragBoundary=".ngwr-poster"
+    [class.ngwr-poster__window--away]="place() !== 'desk'"
+    [class.ngwr-poster__window--wide]="wide()"
+    [inert]="place() !== 'desk'"
+  >
+    <div class="ngwr-poster__bar" cdkDragHandle>
+      <div class="ngwr-poster__lights">
+        <button #red type="button" aria-label="Throw the window away" (click)="putAway('bin')">
+          <svg viewBox="0 0 8 8" aria-hidden="true"><path d="M1.5 1.5l5 5m0-5l-5 5" /></svg>
+        </button>
+        <button type="button" aria-label="Minimize the window" (click)="putAway('dock')">
+          <svg viewBox="0 0 8 8" aria-hidden="true"><path d="M1 4h6" /></svg>
+        </button>
+        <button type="button" aria-label="Full width" [attr.aria-pressed]="wide()" (click)="zoom()">
+          <svg viewBox="0 0 8 8" aria-hidden="true"><path d="M1 4h6M4 1v6" /></svg>
+        </button>
+      </div>
+      <span class="ngwr-poster__caption">ngwr theme</span>
+    </div>
+
+    <div class="ngwr-poster__body">
+      <h1 class="ngwr-poster__name">
+        <span class="cdk-visually-hidden">ratzlaff</span>
+        <svg viewBox="-16 -4 556 144" aria-hidden="true"><g ngwr-ratzlaff-word></g></svg>
+      </h1>
+      <p>
+        A tribute to Cordell Ratzlaff, who led the team behind the gel interface of 2000. The water, the window and the
+        icons are our own drawing.
+      </p>
+      <p class="ngwr-poster__note">Not affiliated with or endorsed by the designer or any past employer.</p>
+      <div class="ngwr-poster__row">
+        <a wr-btn color="primary" class="ngwr-poster__pulse" [routerLink]="guide">Add it to your app</a>
+        <button wr-btn type="button" (click)="putAway('dock')">Minimize</button>
+      </div>
+    </div>
+  </div>
+
+  <div #dock class="ngwr-poster__dock" (pointermove)="grow($event)" (pointerleave)="shrink()">
+    <nav class="ngwr-poster__orbs" aria-label="Dock">
+      @for (orb of orbs; track orb.name) {
+        <a
+          class="ngwr-poster__orb"
+          [class.ngwr-poster__orb--jump]="pressed() === orb.name"
+          [routerLink]="orb.url"
+          [style.--tint]="orb.tint"
+          (click)="pressed.set(orb.name)"
+        >
+          <span class="ngwr-poster__ball"><wr-icon [name]="orb.icon" /></span>
+          <span class="ngwr-poster__label">{{ orb.name }}</span>
+        </a>
+      }
+    </nav>
+    <span class="ngwr-poster__divider"></span>
+    @if (place() === 'dock') {
+      <button type="button" class="ngwr-poster__orb" data-place="dock" (click)="takeBack()">
+        <span class="ngwr-poster__mini"></span>
+        <span class="ngwr-poster__label">Bring the window back</span>
+      </button>
+    }
+    <button
+      type="button"
+      class="ngwr-poster__orb"
+      data-place="bin"
+      style="--tint: #8a939d"
+      [disabled]="place() !== 'bin'"
+      (click)="takeBack()"
+    >
+      <span class="ngwr-poster__ball">
+        <wr-icon name="bin" />
+        @if (place() === 'bin') {
+          <span class="ngwr-poster__full"></span>
+        }
+      </span>
+      <span class="ngwr-poster__label">{{ place() === 'bin' ? 'Take the window out' : 'Bin' }}</span>
+    </button>
+  </div>
+</section>
+
+<div class="container">
+  <ul class="ngwr-poster__dyes" aria-label="Materials">
+    @for (dye of dyes; track dye.name) {
+      <li class="ngwr-poster__dye" [style.--tint]="dye.tint">
+        <span class="ngwr-poster__sample"></span>
+        <strong>{{ dye.name }}</strong>
+        {{ dye.use }}
+      </li>
+    }
+    <li class="ngwr-poster__dye">
+      <span class="ngwr-poster__sample ngwr-poster__sample--clear"></span>
+      <strong>Clear</strong>
+      Ordinary buttons
+    </li>
+    <li class="ngwr-poster__dye">
+      <span class="ngwr-poster__sample ngwr-poster__sample--stripes"></span>
+      <strong>Stripes</strong>
+      The back of a window
+    </li>
+  </ul>
+</div>

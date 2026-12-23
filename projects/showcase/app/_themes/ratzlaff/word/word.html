@@ -1,0 +1,23 @@
+<svg:defs>
+  <svg:linearGradient id="ngwr-ratzlaff-word-gel" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="132">
+    <svg:stop offset="0.1" stop-color="#cfe6ff" />
+    <svg:stop offset="0.5" stop-color="#5da4ee" />
+    <svg:stop offset="0.54" stop-color="#2473cf" />
+    <svg:stop offset="0.96" stop-color="#8fd2ff" />
+  </svg:linearGradient>
+  <svg:linearGradient id="ngwr-ratzlaff-word-light" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="74">
+    <svg:stop offset="0" stop-color="#ffffff" stop-opacity="0.95" />
+    <svg:stop offset="1" stop-color="#ffffff" stop-opacity="0.12" />
+  </svg:linearGradient>
+  <svg:mask id="ngwr-ratzlaff-word-top" maskUnits="userSpaceOnUse" x="-16" y="-4" width="556" height="144">
+    <svg:path class="ngwr-ratzlaff-word__inner" [attr.d]="letters" />
+  </svg:mask>
+</svg:defs>
+<svg:path class="ngwr-ratzlaff-word__edge" [attr.d]="letters" />
+<svg:path class="ngwr-ratzlaff-word__body" stroke="url(#ngwr-ratzlaff-word-gel)" [attr.d]="letters" />
+<svg:path
+  class="ngwr-ratzlaff-word__light"
+  mask="url(#ngwr-ratzlaff-word-top)"
+  fill="url(#ngwr-ratzlaff-word-light)"
+  d="M-16 -4H540V68Q262 84 -16 68Z"
+/>
