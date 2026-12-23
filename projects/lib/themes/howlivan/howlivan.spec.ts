@@ -26,6 +26,7 @@ const HOOKS: [entry: string, hook: string, value: string, property: string][] = 
   ['drawer', '--wr-drawer-close-shadow', 'none', 'box-shadow'],
   ['drawer', '--wr-drawer-close-top', '1.75rem', 'inset-block-start'],
   ['drawer', '--wr-drawer-close-end', '1.25rem', 'inset-inline-end'],
+  ['stepper', '--wr-stepper-indicator-active-border-width', '3px', 'border-width'],
   ['table', '--wr-table-shadow', 'none', 'box-shadow'],
   ['table', '--wr-table-padding', '0px', 'padding'],
   ['table', '--wr-table-head-shadow', 'none', 'box-shadow'],
@@ -90,6 +91,20 @@ describe('howlivan hooks', { timeout: COMPILE_TIMEOUT }, () => {
       expect(set.get('box-shadow')).toBe(
         'var(--wr-focus-ring-shadow, 0 0 0 var(--wr-focus-ring-offset) var(--wr-focus-ring-halo))'
       );
+    }
+  });
+
+  it('lets a theme take the arrow off every panel', () => {
+    const token = sheet('theme').find(
+      rule => rule.selector === ':root' && declarations(rule.body).has('--wr-overlay-arrow-display')
+    );
+    expect(declarations(token?.body ?? '').get('--wr-overlay-arrow-display')).toBe('block');
+    for (const entry of ['dropdown', 'popover', 'popconfirm']) {
+      const arrows = sheet(entry).filter(rule => declarations(rule.body).get('transform') === 'rotate(45deg)');
+      expect(arrows.length, entry).toBeGreaterThan(0);
+      for (const rule of arrows) {
+        expect(declarations(rule.body).get('display'), rule.selector).toBe('var(--wr-overlay-arrow-display)');
+      }
     }
   });
 
@@ -328,6 +343,27 @@ describe('howlivan theme', { timeout: COMPILE_TIMEOUT }, () => {
         declarations(rule.body).has('--wr-color-primary-ink')
     );
     expect(declarations(own?.body ?? '').get('--wr-color-primary-ink')).toMatch(PAIR);
+  });
+
+  it('cuts no arrow into the relief of a panel', () => {
+    expect(root.get('--wr-overlay-arrow-display')).toBe('none');
+  });
+
+  it('fills the box of the current step to its pressed edge', () => {
+    const stepper = themeOf('.wr-stepper');
+    expect(stepper.get('--wr-stepper-indicator-border-width')).toBe('0px');
+    expect(stepper.get('--wr-stepper-indicator-active-border-width')).toBe('0px');
+  });
+
+  it('draws a step that is not open yet as a dashed box with no relief', () => {
+    const closed = themed.find(
+      rule =>
+        rule.selector.includes('.wr-stepper__header--reachable') && rule.selector.includes('.wr-stepper__indicator')
+    );
+    const set = declarations(closed?.body ?? '');
+    expect(set.get('--wr-stepper-indicator-shadow')).toBe('none');
+    expect(set.get('--wr-stepper-indicator-border-width')).toBe('1px');
+    expect(set.get('--wr-stepper-indicator-border')).toBe('var(--wr-howlivan-line)');
   });
 
   it('puts no plate under the badge of the current row', () => {

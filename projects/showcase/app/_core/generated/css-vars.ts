@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2876 hook(s) across 123 page(s). A property is here only when the
+ * 2877 hook(s) across 123 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 85 declaration(s) are one component setting
@@ -2805,6 +2805,7 @@ export const CSS_VARS = {
       { name: "--wr-stepper-hint-letter-spacing", default: "var(--wr-tracking-normal)", scope: ".wr-stepper__description", overrides: 1 },
       { name: "--wr-stepper-indicator-active-bg", default: "var(--wr-stepper-accent-soft)", scope: ".wr-stepper" },
       { name: "--wr-stepper-indicator-active-border", default: "var(--wr-stepper-accent)", scope: ".wr-stepper" },
+      { name: "--wr-stepper-indicator-active-border-width", default: "3px", scope: ".wr-stepper" },
       { name: "--wr-stepper-indicator-active-color", default: "var(--wr-stepper-accent-ink)", scope: ".wr-stepper" },
       { name: "--wr-stepper-indicator-bg", default: "var(--wr-color-surface)", scope: ".wr-stepper__indicator" },
       { name: "--wr-stepper-indicator-border", default: "var(--wr-border-base)", scope: ".wr-stepper__indicator" },

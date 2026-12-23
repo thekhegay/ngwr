@@ -204,6 +204,7 @@ $placements: (
 
       &::after {
         content: '';
+        display: var(--wr-overlay-arrow-display);
         position: absolute;
         width: $size;
         height: $size;
