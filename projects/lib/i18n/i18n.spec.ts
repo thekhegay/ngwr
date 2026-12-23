@@ -534,11 +534,11 @@ describe('WrI18n runtime-switch warning', () => {
     vi.restoreAllMocks();
   });
 
-  const mount = async (localeId: string): Promise<WrI18n> => {
+  const mount = async (localeId: string, second = 'de-DE'): Promise<WrI18n> => {
     TestBed.configureTestingModule({
       providers: [
         { provide: LOCALE_ID, useValue: localeId },
-        provideWrI18n({ defaultLocale: 'en', availableLocales: ['en', 'de-DE'] }),
+        provideWrI18n({ defaultLocale: 'en', availableLocales: ['en', second] }),
       ],
     });
     const i18n = TestBed.inject(WrI18n);
@@ -580,6 +580,14 @@ describe('WrI18n runtime-switch warning', () => {
     const i18n = await mount('de-DE');
 
     i18n.use('de-DE');
+    expect(warn).not.toHaveBeenCalled();
+  });
+
+  it('stays quiet when LOCALE_ID is a region of the new language', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const i18n = await mount('de-CH', 'de');
+
+    i18n.use('de');
     expect(warn).not.toHaveBeenCalled();
   });
 });

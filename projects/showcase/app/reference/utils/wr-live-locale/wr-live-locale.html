@@ -56,6 +56,10 @@
         The token holds the code the app passes to <code>WrI18n.use()</code>. <code>Intl</code> throws on a code that is
         not a BCP 47 tag; <code>wrLocale()</code> holds <code>LOCALE_ID</code> while the code is one.
       </li>
+      <li>
+        <code>wrLocale()</code> also holds <code>LOCALE_ID</code> while it is a region of the language: with
+        <code>de-CH</code> and an interface in <code>de</code>, numbers stay Swiss.
+      </li>
     </ul>
   </ngwr-doc-section>
 

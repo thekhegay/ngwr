@@ -98,6 +98,13 @@ describe('the pipes and the interface language', () => {
     expect(texts(fixture)).toEqual(ENGLISH);
   });
 
+  it('keep the region of LOCALE_ID under an interface in its language', async () => {
+    TestBed.configureTestingModule({ providers: [{ provide: LOCALE_ID, useValue: 'es-MX' }, i18n(['es'])] });
+    const fixture = TestBed.createComponent(Host);
+    await fixture.whenStable();
+    expect(texts(fixture)[0]).toBe('1,234.5');
+  });
+
   it('follow LOCALE_ID while the interface language is not a locale tag', async () => {
     TestBed.configureTestingModule({ providers: [{ provide: LOCALE_ID, useValue: 'de-DE' }, i18n(['en_US'])] });
     const fixture = TestBed.createComponent(Host);

@@ -4,7 +4,7 @@ import { TestBed } from '@angular/core/testing';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { WR_LIVE_LOCALE } from './live-locale';
-import { wrIsLocaleTag, wrLocale } from './wr-locale';
+import { wrIsLocaleOf, wrIsLocaleTag, wrLocale } from './wr-locale';
 
 describe('wrLocale', () => {
   afterEach(() => TestBed.resetTestingModule());
@@ -32,6 +32,36 @@ describe('wrLocale', () => {
     expect(locale()).toBe('de-DE');
     live.set('es-MX');
     expect(locale()).toBe('es-MX');
+  });
+
+  it('holds LOCALE_ID while it tells the same language more exactly', () => {
+    const live = signal('de');
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: LOCALE_ID, useValue: 'de-CH' },
+        { provide: WR_LIVE_LOCALE, useValue: live },
+      ],
+    });
+    const locale = read();
+    expect(locale()).toBe('de-CH');
+    live.set('de-AT');
+    expect(locale()).toBe('de-AT');
+    live.set('fr');
+    expect(locale()).toBe('fr');
+  });
+
+  it.each([
+    ['de-CH', 'de', true],
+    ['de-CH', 'DE', true],
+    ['zh-Hant-TW', 'zh-Hant', true],
+    ['de', 'de', false],
+    ['de', 'de-CH', false],
+    ['de-CH', 'de-DE', false],
+    ['fil-PH', 'fi', false],
+    ['en_US', 'en', false],
+    ['en-US', '', false],
+  ])('answers whether %s is a locale of %s', (locale, language, expected) => {
+    expect(wrIsLocaleOf(locale, language)).toBe(expected);
   });
 
   it('tells a BCP 47 tag from a code of another shape', () => {
