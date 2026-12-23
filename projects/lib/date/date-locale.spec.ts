@@ -45,7 +45,8 @@ describe('the language dates are written in', () => {
   it('is the interface language with provideWrI18n(), and follows use()', () => {
     TestBed.configureTestingModule({ providers: [i18n(['en', 'ru', 'de'])] });
     const dates = adapter();
-    expect(locale()).toBe('en');
+    // `LOCALE_ID` is `en-US`, a region of the language.
+    expect(locale()).toBe('en-US');
     expect(dates.format(DAY, 'd MMMM yyyy')).toBe('12 November 2026');
     expect(dates.format(DAY, 'mediumDate')).toBe('Nov 12, 2026');
     const english = dates.displayKey();
@@ -81,6 +82,21 @@ describe('the language dates are written in', () => {
     TestBed.inject(WrI18n).use('ru');
     expect(locale()).toBe('de-DE');
     expect(adapter().format(new Date(2026, 2, 12), 'd MMMM yyyy')).toBe('12 März 2026');
+  });
+
+  it('keeps the region of LOCALE_ID under an interface in its language', () => {
+    TestBed.configureTestingModule({
+      providers: [{ provide: LOCALE_ID, useValue: 'en-GB' }, i18n(['en', 'ru'])],
+    });
+    expect(locale()).toBe('en-GB');
+    expect(adapter().format(DAY, 'shortDate')).toBe('12/11/2026');
+    expect(adapter().parse('03/04/2026', 'shortDate')?.getMonth()).toBe(3);
+    expect(adapter().getFirstDayOfWeek()).toBe(1);
+
+    TestBed.inject(WrI18n).use('ru');
+    expect(locale()).toBe('ru');
+    TestBed.inject(WrI18n).use('en');
+    expect(locale()).toBe('en-GB');
   });
 
   it('holds LOCALE_ID while the interface language is not a locale tag', () => {

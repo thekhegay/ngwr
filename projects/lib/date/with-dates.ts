@@ -22,7 +22,8 @@ import { WrDateAdapter, WrNativeDateAdapter } from './wr-date-adapter';
  * {@link WrNativeDateAdapter} in Angular's `LOCALE_ID` and the browser's zone.
  *
  * Omit `locale` and dates follow the interface language of `provideWrI18n()`,
- * `WrI18n.use()` included, and Angular's `LOCALE_ID` in an app without it.
+ * `WrI18n.use()` included, and Angular's `LOCALE_ID` in an app without it or
+ * where it is a region of that language.
  * Pass one only to pin dates to something else, see {@link wrDateLocale}.
  *
  * The one feature that works in a route's `providers` as well: that subtree

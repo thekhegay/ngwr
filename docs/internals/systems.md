@@ -179,7 +179,7 @@ one component folder. Reach for them instead of hand-rolling:
   `wrNumber`, `wrBytes`, `wrDuration`, `wrRelativeTime`, `wrList` and `wrPlural`
   pipes follow `use()` through `wrLocale()` from `ngwr/utils` (17.12): the same
   `WR_LIVE_LOCALE` with no pin, and `LOCALE_ID` while the language is not a tag
-  or `LOCALE_ID` is a region of it (`de-CH` under `de`). Dates have no such rule.
+  or `LOCALE_ID` is a region of it (`de-CH` under `de`), the rule dates keep too.
   A focused `wr-input-number` keeps the locale its text is written in until blur.
   `wr-pagination`, `wr-badge`, `wr-statistic`, the counters, `wr-file-upload`,
   the charts and `wrInitials` still read `LOCALE_ID`.

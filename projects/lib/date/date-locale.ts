@@ -7,7 +7,7 @@
 
 import { type Signal, computed, inject } from '@angular/core';
 
-import { WR_LIVE_LOCALE, wrIsLocaleTag } from 'ngwr/utils';
+import { WR_LIVE_LOCALE, wrIsLocaleOf, wrIsLocaleTag } from 'ngwr/utils';
 
 import { WR_DATE_LOCALE } from './tokens';
 import { WR_DATE_LOCALE_PINNED } from './tokens/wr-date-locale-pinned.token';
@@ -20,8 +20,10 @@ import { WR_DATE_LOCALE_PINNED } from './tokens/wr-date-locale-pinned.token';
  *    language, which `WrI18n.use()` changes at runtime.
  * 3. `LOCALE_ID`.
  *
- * A catalog name that is not a BCP 47 tag (`en_US`) cannot format a date, so
- * the signal holds `LOCALE_ID` while the interface language is one.
+ * `LOCALE_ID` stays while it tells the interface language more exactly: under
+ * `en-GB` an interface in `en` keeps the British order of day and month. It
+ * also stays while the language is not a BCP 47 tag (`en_US`) and cannot format
+ * a date.
  *
  * Must be called in an injection context. The native adapter formats in it; an
  * adapter of your own reads it to follow the same rule.
@@ -40,6 +42,6 @@ export function wrDateLocale(): Signal<string> {
   if (!live) return computed(() => fixed);
   return computed(() => {
     const tag = live();
-    return wrIsLocaleTag(tag) ? tag : fixed;
+    return wrIsLocaleTag(tag) && !wrIsLocaleOf(fixed, tag) ? tag : fixed;
   });
 }

@@ -110,6 +110,11 @@ export default class MigrationPageComponent {
       after:
         "Numbers keep `LOCALE_ID` while it is a region of the interface language: with `de-CH` and `defaultLocale: 'de'` the format stays Swiss.",
     },
+    {
+      before: 'Dates',
+      after:
+        "Keep the region too. With `en-GB` and `defaultLocale: 'en'`, 12 November is `12/11/2026` and the week begins on Monday; it was `11/12/2026` and Sunday.",
+    },
   ];
 
   /** What v17 draws differently. No codemod: nothing in the source changes. */
