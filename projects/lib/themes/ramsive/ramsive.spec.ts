@@ -158,7 +158,7 @@ describe('theme hooks', { timeout: COMPILE_TIMEOUT }, () => {
   });
 
   it('keeps the squircle a button draws where the browser has one', () => {
-    expect(declared('button', '.wr-btn').get('--wr-btn-corner-shape')).toBe('squircle');
+    expect(declared('button', '.wr-btn').get('--wr-btn-corner-shape')).toBe('var(--wr-corner-shape)');
     const supported = sheet('button').filter(rule => rule.media && rule.selector === '.wr-btn');
     expect(supported.map(rule => declarations(rule.body).get('corner-shape'))).toContain('var(--wr-btn-corner-shape)');
   });

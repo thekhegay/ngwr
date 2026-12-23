@@ -932,7 +932,7 @@ export const CSS_VARS = {
       { name: "--wr-btn-border-style", default: "solid", scope: ".wr-btn" },
       { name: "--wr-btn-border-width", default: "1px", scope: ".wr-btn" },
       { name: "--wr-btn-color", default: "var(--wr-color-on-surface)", scope: ".wr-btn", overrides: 7 },
-      { name: "--wr-btn-corner-shape", default: "squircle", scope: ".wr-btn" },
+      { name: "--wr-btn-corner-shape", default: "var(--wr-corner-shape)", scope: ".wr-btn" },
       { name: "--wr-btn-focus-shadow", default: "0 0 0 var(--wr-focus-ring-offset) var(--wr-focus-ring-halo)", scope: ".wr-btn" },
       { name: "--wr-btn-font-family", default: "var(--wr-font-family-base)", scope: ".wr-btn" },
       { name: "--wr-btn-font-size", default: "var(--wr-control-font-size-md)", scope: ".wr-btn", overrides: 2 },

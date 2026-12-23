@@ -576,9 +576,13 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   }
 }
 
-// The ring of a trigger is the line of its field, drawn by the field itself.
-@mixin trigger-ring {
+// The ring of a trigger is the line of its field. Under the keyboard a closed
+// trigger draws the halo in place of its shadow, so the halo is what `$rest` of
+// the line its border leaves.
+@mixin trigger-ring($rest) {
   --wr-focus-ring-width: 0px;
+  --wr-focus-ring-offset: #{$rest};
+  --wr-focus-ring-halo: var(--wr-danneburn-edge-focus);
 }
 
 #{$scope} .wr-select {
@@ -631,7 +635,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   }
 
   .wr-select__trigger {
-    @include trigger-ring;
+    @include trigger-ring(1px);
   }
 }
 
@@ -661,7 +665,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   }
 
   .wr-#{$name}__trigger {
-    @include trigger-ring;
+    @include trigger-ring(2px);
   }
 }
 

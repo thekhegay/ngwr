@@ -62,7 +62,7 @@
   // What keyboard focus puts in place of the shadow: the halo of the ring.
   --wr-btn-focus-shadow: 0 0 0 var(--wr-focus-ring-offset) var(--wr-focus-ring-halo);
   --_border-extra: calc(var(--wr-btn-border-width) - 1px);
-  --wr-btn-corner-shape: squircle;
+  --wr-btn-corner-shape: var(--wr-corner-shape);
   --wr-btn-padding-y: var(--wr-control-padding-y-md);
   // A button's horizontal padding is one step of the space scale wider than a
   // field's `--wr-control-padding-x-*` at the same size: `md` / `lg` / `xl`

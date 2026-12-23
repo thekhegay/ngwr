@@ -115,7 +115,9 @@ $alert-colors: (
 
   // `<wr-icon>` sets `color: inherit` on its own host at equal specificity;
   // the type selector wins it back so a custom icon takes the intent colour.
+  // Its own box is `content-box`, which would add the padding and the ring to the width.
   wr-icon.wr-alert__icon {
+    box-sizing: border-box;
     color: var(--wr-alert-icon-color);
   }
 
