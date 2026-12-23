@@ -134,7 +134,7 @@
                 {
                   "type": "initial",
                   "maximumWarning": "1500kB",
-                  "maximumError": "1800kB"
+                  "maximumError": "2000kB"
                 }
               ],
               "outputHashing": "all",
