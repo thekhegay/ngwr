@@ -108,7 +108,7 @@ export default class MigrationPageComponent {
     {
       before: 'A region',
       after:
-        "With `LOCALE_ID` `es-MX` and `defaultLocale: 'es'` the field prints `1.234,5` and reads `1,500` as 1.5. Pass `defaultLocale: 'es-MX'` (and list it in `availableLocales`, when set) to keep the regional format: a catalog lookup falls back from `es-MX` to `es`.",
+        "Numbers keep `LOCALE_ID` while it is a region of the interface language: with `de-CH` and `defaultLocale: 'de'` the format stays Swiss.",
     },
   ];
 

@@ -35,7 +35,7 @@ protected readonly price = computed(() =>
     {
       name: 'wrLocale',
       description:
-        'The interface language while it is a BCP 47 tag, else `LOCALE_ID`. Call it in an injection context. Since 17.12.',
+        'The interface language, or `LOCALE_ID` while that is a region of it (`de-CH` of `de`) or the language is not a BCP 47 tag. Call it in an injection context. Since 17.12.',
       type: '() => Signal<string>',
       default: '-',
     },

@@ -84,7 +84,7 @@ export { wrFoldSearchText, wrInitials, wrSlug } from './text';
 export type { WrInitialsOptions, WrInitialsOrder, WrInitialsStyle, WrSlugOptions } from './text';
 
 // Locale
-export { WR_LIVE_LOCALE, wrIsLocaleTag, wrLocale } from './locale';
+export { WR_LIVE_LOCALE, wrIsLocaleOf, wrIsLocaleTag, wrLocale } from './locale';
 
 // Feature
 export { wrFeature } from './feature';

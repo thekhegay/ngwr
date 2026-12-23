@@ -18,11 +18,20 @@ export function wrIsLocaleTag(tag: string): boolean {
   }
 }
 
+/** Whether `locale` is `language` told more exactly: `de-CH` of `de`. @internal */
+export function wrIsLocaleOf(locale: string, language: string): boolean {
+  if (!wrIsLocaleTag(locale) || !wrIsLocaleTag(language)) return false;
+  return Intl.getCanonicalLocales(locale)[0].startsWith(`${Intl.getCanonicalLocales(language)[0]}-`);
+}
+
 /**
  * The locale numbers are written in, as a signal: the interface language of
  * `provideWrI18n()`, which follows `WrI18n.use()`, and `LOCALE_ID` in an app
- * without it. A language that is not a BCP 47 tag (`en_US`) cannot format, so
- * the signal holds `LOCALE_ID` while it is one.
+ * without it. The signal also holds `LOCALE_ID` while
+ *
+ * - it tells the language more exactly: under `de-CH` an interface in `de`
+ *   keeps the Swiss format;
+ * - the language is not a BCP 47 tag (`en_US`) and cannot format.
  *
  * Must be called in an injection context. Dates read `wrDateLocale()` from
  * `ngwr/date`, which also honours a pinned locale.
@@ -39,6 +48,6 @@ export function wrLocale(): Signal<string> {
   if (!live) return computed(() => fallback);
   return computed(() => {
     const tag = live();
-    return wrIsLocaleTag(tag) ? tag : fallback;
+    return wrIsLocaleTag(tag) && !wrIsLocaleOf(fallback, tag) ? tag : fallback;
   });
 }
