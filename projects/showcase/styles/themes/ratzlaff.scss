@@ -1,0 +1,35 @@
+@use '../../../lib/themes/ratzlaff';
+
+// What the site draws by hand wears the material of the theme too. Each reader
+// falls back to the default look.
+:root[data-wr-theme='ratzlaff'] {
+  --ngwr-key-bg: var(--wr-ratzlaff-plastic);
+  --ngwr-key-bg-hover: var(--wr-ratzlaff-plastic-hover);
+  --ngwr-key-border: var(--wr-ratzlaff-plastic-edge);
+  --ngwr-key-shadow: var(--wr-ratzlaff-plastic-shadow);
+  --ngwr-card-shadow: var(--wr-shadow-sm);
+  --ngwr-tab-active: var(--wr-color-primary-ink);
+  --ngwr-nav-active-bg: var(--wr-color-primary-soft);
+  --ngwr-nav-active-hover-bg: var(--wr-color-primary-soft);
+  --ngwr-hover-edge: var(--wr-border-strong);
+  --ngwr-hover-bg: var(--wr-color-hover);
+  --ngwr-hover-ink: var(--wr-color-on-surface);
+
+  // The type is wide: a wider column and smaller type keep the titles of the
+  // site's navigation whole.
+  .ngwr-layout {
+    --ngwr-sidebar-width: 16.75rem;
+  }
+
+  ngwr-sidebar .wr-sidebar {
+    --wr-sidebar-badge-font-size: 0.6875rem;
+    --wr-sidebar-meta-gap: 0.25rem;
+  }
+
+  @media (pointer: fine) {
+    ngwr-sidebar:not(.ngwr-sidebar--touch) .wr-sidebar {
+      --wr-sidebar-row-height: 2rem;
+      --wr-sidebar-row-padding-y: 0.25rem;
+    }
+  }
+}
