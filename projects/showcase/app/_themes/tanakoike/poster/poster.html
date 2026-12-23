@@ -1,0 +1,68 @@
+<div class="container">
+  <div class="ngwr-poster">
+    <h1 class="cdk-visually-hidden">Tanakoike</h1>
+
+    <div class="ngwr-poster__text">
+      <p class="ngwr-poster__line" aria-live="polite">{{ line() }}</p>
+      <p class="ngwr-poster__about">
+        An ngwr theme of white labels, cardboard and flat colour. A tribute to Ikko Tanaka, art director, and Kazuko
+        Koike, copywriter. No poster, drawing or phrase of theirs is copied.
+      </p>
+      <p class="ngwr-poster__about">
+        It is not affiliated with or endorsed by them, or by any company they worked for.
+      </p>
+    </div>
+
+    <button
+      class="ngwr-poster__box"
+      type="button"
+      aria-label="Hide the cat in the box"
+      [attr.aria-pressed]="hidden()"
+      (click)="hidden.set(!hidden())"
+    >
+      <svg viewBox="0 -96 1336 786" aria-hidden="true">
+        <!-- One hand draws every line: the filter shakes them all at once. -->
+        <filter id="ngwr-tanakoike-hand" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="2" seed="7" />
+          <feDisplacementMap in="SourceGraphic" scale="6" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <g class="ngwr-poster__drawing" filter="url(#ngwr-tanakoike-hand)">
+          <path class="ngwr-poster__inside" d="M96 306L8 214L52 388L74 392Z" />
+          <path class="ngwr-poster__inside" d="M1240 300L1328 206L1286 380L1262 386Z" />
+          <path class="ngwr-poster__inside" d="M96 306C480 298 860 302 1240 298L1262 344H74Z" />
+          <g class="ngwr-poster__cat" transform="translate(546 -92) scale(1.32)">
+            <g class="ngwr-poster__tail">
+              <path class="ngwr-poster__tail-line" d="M424 372C530 300 506 158 536 112C556 84 590 92 588 120" />
+              <path class="ngwr-poster__tail-fur" d="M424 372C530 300 506 158 536 112C556 84 590 92 588 120" />
+            </g>
+            <g class="ngwr-poster__head"><g ngwr-cat /></g>
+          </g>
+          <path d="M74 352C480 344 860 348 1262 344L1250 676C860 682 480 678 88 682Z" />
+          <path d="M74 352L50 404C480 396 860 400 1288 394L1262 344C860 348 480 344 74 352Z" />
+          <g transform="translate(546 34) scale(1.32)">
+            <g class="ngwr-poster__paws">
+              <path d="M222 250C216 222 270 218 270 248C272 282 224 284 222 250Z" />
+              <path d="M372 247C368 219 420 216 421 245C422 279 374 280 372 247Z" />
+              <path class="ngwr-poster__toes" d="M239 258V270M253 257V269M389 254V266M403 253V265" />
+            </g>
+          </g>
+        </g>
+        <text class="ngwr-poster__small" x="104" y="383">ngwr theme</text>
+        <text class="ngwr-poster__small ngwr-poster__small--end" x="1232" y="378" text-anchor="end">7 colours</text>
+        <!-- As wide as the box in whatever face the system has. -->
+        <text class="ngwr-poster__name" x="98" y="618" textLength="1136" lengthAdjust="spacingAndGlyphs">
+          tanakoike
+        </text>
+      </svg>
+    </button>
+
+    <ul class="ngwr-poster__dyes">
+      @for (dye of dyes; track dye.key) {
+        <li [attr.data-dye]="dye.key">
+          <strong>{{ dye.name }}</strong>
+          {{ dye.says }}
+        </li>
+      }
+    </ul>
+  </div>
+</div>

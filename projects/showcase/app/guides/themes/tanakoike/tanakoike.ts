@@ -183,7 +183,7 @@ export class OrderForm {
     rangeTs: `range = signal<WrCalendarRange>([new Date(2026, 11, 15), new Date(2026, 11, 25)]);`,
 
     charts: `<wr-line-chart [series]="years" [xLabels]="months" [showDots]="false" />
-<wr-donut-chart [segments]="cities" pie legendPosition="end" />`,
+<wr-donut-chart [segments]="cities" pie legendPosition="end" [size]="140" />`,
     chartsTs: `months = ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 years: WrLineSeries[] = [

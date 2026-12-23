@@ -31,7 +31,8 @@
     }
 
     @include bp.media-up(xl) {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      column-gap: 1.25rem;
     }
   }
 
@@ -46,7 +47,7 @@
     align-items: start;
     gap: 1rem;
 
-    // Four in a row leave no room beside the text. The rows are shared, so the
+    // Five in a row leave no room beside the text. The rows are shared, so the
     // buttons stand level under lines of any length.
     @include bp.media-up(xl) {
       grid-template-columns: minmax(0, 1fr);

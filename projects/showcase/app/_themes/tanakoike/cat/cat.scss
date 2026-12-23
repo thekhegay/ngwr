@@ -1,0 +1,29 @@
+:host {
+  --cat-ink: light-dark(#2a211c, #161412);
+
+  fill: none;
+  stroke: var(--cat-ink);
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ngwr-cat {
+  &__fur {
+    fill: light-dark(#f0983c, #d9832b);
+  }
+
+  &__eye {
+    fill: var(--cat-ink);
+    stroke: none;
+  }
+
+  &__nose {
+    fill: light-dark(#d4566a, #c9566a);
+    stroke: none;
+  }
+
+  &__thin {
+    stroke-width: 4.5;
+  }
+}

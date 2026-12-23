@@ -8,16 +8,12 @@
 .ngwr-theme-picker {
   &__set {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1rem;
     min-width: 0;
     margin: 0;
     padding: 0;
     border: 0;
-
-    @include bp.media-down(xl) {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
 
     @include bp.media-down(md) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -219,6 +215,29 @@
       // The lamp in the handle.
       --art-knob: radial-gradient(circle, #d9331f 0 3px, var(--art-panel) 4px);
       --art-knob-size: 0.875rem;
+    }
+
+    &[data-art='tanakoike'] {
+      --art-line: light-dark(#2a211c, #a89c8f);
+      // The brush: a pixel more along the bottom and the left.
+      // rtl-ok: one hand draws the line, so the thick side stays in RTL too.
+      --art-brush: inset 0 0 0 2px var(--art-line), inset 1px -1px 0 2px var(--art-line);
+      --art-box-radius: 20px 26px 17px 21px / 26px 18px 22px 25px;
+      --art-canvas: light-dark(#dcb57b, #c79a5b);
+      --art-panel: light-dark(#ffffff, #211e1b);
+      --art-panel-edge: var(--art-brush);
+      --art-panel-radius: 26px 33px 24px 35px / 34px 25px 35px 27px;
+      --art-field: var(--art-panel);
+      --art-field-edge: var(--art-brush);
+      --art-field-radius: 13px 17px 12px 19px / 14px 12px 16px 13px;
+      --art-key: var(--art-panel);
+      --art-key-edge: var(--art-brush);
+      --art-key-radius: 13px 17px 12px 19px / 14px 12px 16px 13px;
+      --art-main: light-dark(#7c1a20, #b8343c);
+      --art-track: light-dark(#7c1a20, #b8343c);
+      --art-switch-padding: 0.25rem;
+      --art-knob-size: 0.75rem;
+      --art-knob-radius: 48% 52% 46% 54% / 53% 47% 54% 46%;
     }
   }
 

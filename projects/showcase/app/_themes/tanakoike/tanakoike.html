@@ -1,0 +1,38 @@
+<ngwr-theme-page
+  name="tanakoike"
+  label="Tanakoike"
+  layout="label"
+  [notes]="notes"
+  [guide]="guide"
+  [signs]="signs"
+  [faces]="faces"
+>
+  <ngwr-tanakoike-poster themePoster />
+
+  <ngwr-theme-section
+    title="At work"
+    note="An ordinary office screen: a menu, numbers, a chart, the stock and the orders. Add one and watch the cups."
+    [parts]="shop"
+  >
+    <ngwr-tanakoike-shop />
+  </ngwr-theme-section>
+
+  <ngwr-theme-section title="Price" note="Take the extras away, and it gets smaller." [parts]="cup">
+    <ngwr-tanakoike-cup />
+  </ngwr-theme-section>
+
+  <svg class="ngwr-theme-page__behind" themeWindow viewBox="150 24 342 290" aria-hidden="true">
+    <filter
+      id="ngwr-tanakoike-window-hand"
+      x="-4%"
+      y="-4%"
+      width="108%"
+      height="108%"
+      color-interpolation-filters="sRGB"
+    >
+      <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="2" seed="7" />
+      <feDisplacementMap in="SourceGraphic" scale="6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+    <g filter="url(#ngwr-tanakoike-window-hand)"><g ngwr-cat awake /></g>
+  </svg>
+</ngwr-theme-page>

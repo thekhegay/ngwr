@@ -1,0 +1,55 @@
+<div class="ngwr-cup">
+  <svg class="ngwr-cup__drawing" viewBox="0 0 380 320" aria-hidden="true">
+    <filter id="ngwr-tanakoike-cup-hand" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="2" seed="7" />
+      <feDisplacementMap in="SourceGraphic" scale="6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+    <g filter="url(#ngwr-tanakoike-cup-hand)">
+      <g class="ngwr-cup__extra" [class.ngwr-cup__extra--off]="!gift.on()">
+        <path class="ngwr-cup__box" d="M20 66H360V304H20Z" />
+        <path
+          class="ngwr-cup__bow"
+          d="M190 66C150 20 112 14 108 34C104 56 150 66 190 66C230 66 276 56 272 34C268 14 230 20 190 66Z"
+        />
+      </g>
+      <path d="M266 142C326 134 326 216 252 222" />
+      <path class="ngwr-cup__glaze" d="M84 112C84 214 108 276 176 276C244 276 268 214 268 112" />
+      <path class="ngwr-cup__tea" d="M84 112C84 88 268 88 268 112C268 136 84 136 84 112Z" />
+      <path
+        class="ngwr-cup__extra ngwr-cup__shine"
+        [class.ngwr-cup__extra--off]="!gloss.on()"
+        d="M108 152C110 186 116 212 128 236M128 156C130 178 134 194 140 210"
+      />
+      <path
+        class="ngwr-cup__extra ngwr-cup__logo"
+        [class.ngwr-cup__extra--off]="!logo.on()"
+        d="M196 160C208 160 216 170 214 182C226 180 236 190 234 202C232 212 220 216 212 212C208 224 192 226 184 218C178 212 178 202 184 196C174 192 170 180 178 172C182 164 190 160 196 160Z"
+      />
+    </g>
+  </svg>
+
+  <ul class="ngwr-cup__extras">
+    @for (extra of extras; track extra.name) {
+      <li>
+        <wr-switch [(checked)]="extra.on">{{ extra.name }}</wr-switch>
+        <span>${{ extra.cost }}</span>
+      </li>
+    }
+  </ul>
+
+  <div class="ngwr-cup__bill">
+    <h3>Cup, 300 ml</h3>
+    <ul>
+      @for (row of bill(); track row.name) {
+        <li>
+          {{ row.name }}<span>{{ row.cost }}</span>
+        </li>
+      }
+    </ul>
+    <div aria-live="polite">
+      <p class="ngwr-cup__total">${{ total() }}</p>
+      <p class="ngwr-cup__left">{{ left() }}</p>
+    </div>
+    <button wr-btn type="button" color="primary" size="lg" block (click)="order()">Order</button>
+  </div>
+</div>

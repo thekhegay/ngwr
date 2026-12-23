@@ -1,0 +1,44 @@
+:host {
+  display: block;
+}
+
+// Indigo behind the box in both schemes. Under the pointer the cat goes down
+// into it.
+.ngwr-tanakoike-cover {
+  display: block;
+  width: 100%;
+  background: #2b5d8a;
+  color-scheme: light;
+  direction: ltr;
+
+  &__drawing {
+    fill: #dcb57b;
+    stroke: #2a211c;
+    stroke-width: 7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  &__inside {
+    fill: #c99a58;
+  }
+
+  &__cat {
+    transform: translateY(calc(var(--ngwr-cover-live, 0) * 186px));
+    transition: transform 320ms cubic-bezier(0.5, 0, 0.3, 1);
+  }
+
+  &__name {
+    fill: #7c1a20;
+    font-family: 'Avenir Next', 'Segoe UI', roboto, sans-serif;
+    font-size: 66px;
+    font-weight: 800;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__cat {
+      transform: none;
+      transition: none;
+    }
+  }
+}

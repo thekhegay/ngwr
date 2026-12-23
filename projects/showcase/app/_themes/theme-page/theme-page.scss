@@ -547,3 +547,137 @@
     padding: 0 0 5rem;
   }
 }
+
+// A label: the name large at the start, the words small at the far side, and
+// the whole width under them.
+.ngwr-theme-page--label {
+  --ngwr-theme-bar: light-dark(#dcb57b, #c79a5b);
+
+  .ngwr-theme-page__sections {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6.5rem;
+    padding-block: 6.5rem;
+
+    @include bp.media-down(md) {
+      gap: 4.75rem;
+      padding-block: 4.75rem;
+    }
+  }
+
+  .ngwr-theme-section {
+    &__head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem 1.5rem;
+      margin-block-end: 2rem;
+
+      @include bp.media-up(md) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+        align-items: end;
+      }
+    }
+
+    &__title {
+      font-size: 3.75rem;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.045em;
+
+      @include bp.media-up(md) {
+        grid-row: span 2;
+        align-self: start;
+      }
+
+      @include bp.media-down(md) {
+        font-size: 2.875rem;
+      }
+    }
+
+    &__note {
+      color: var(--wr-color-on-surface-muted);
+      font-size: 1.0625rem;
+    }
+
+    &__body {
+      gap: 2.5rem 1.5rem;
+    }
+  }
+
+  // A sheet of cardboard with a window on it, and whoever sits behind.
+  .ngwr-theme-page__behind,
+  .ngwr-theme-page__dialog {
+    grid-area: 1 / 1;
+
+    @container (width >= 36rem) {
+      grid-area: 1 / 1 / auto / span 6;
+    }
+  }
+
+  .ngwr-theme-page__behind {
+    z-index: 1;
+    justify-self: center;
+    width: min(20.5rem, 80%);
+    margin-block-start: 1.625rem;
+    pointer-events: none;
+  }
+
+  .ngwr-theme-page__dialog {
+    align-items: center;
+    padding: 9.25rem 1rem 1.75rem;
+    border-radius: 26px 33px 24px 35px / 34px 25px 35px 27px;
+    background: light-dark(#dcb57b, #c79a5b);
+    color: #2a211c;
+
+    > * {
+      z-index: 2;
+    }
+  }
+
+  .ngwr-theme-section .ngwr-theme-page__dialog ~ .ngwr-theme-page__minor {
+    @container (width >= 36rem) {
+      grid-column: span 3;
+    }
+  }
+
+  .ngwr-theme-section .wr-statistic.ngwr-theme-page__minor {
+    --wr-statistic-value-font-size: clamp(4.5rem, 10cqi, 8.25rem);
+    --wr-statistic-value-line-height: 1;
+  }
+
+  // Square days, so the line around one is a circle.
+  .ngwr-theme-section .ngwr-theme-page__calendar.wr-calendar {
+    --wr-calendar-width: min(100%, 26rem);
+    --wr-calendar-cell-size: min(23.25rem / 7, (100cqi - 2.75rem) / 7);
+
+    justify-self: end;
+
+    // Four columns of the nine.
+    @container (width >= 36rem) {
+      --wr-calendar-cell-size: min(23.25rem / 7, (100cqi * 4 / 9 - 3.625rem) / 7);
+    }
+  }
+
+  // Broad columns that nearly touch.
+  .ngwr-theme-page__week {
+    --wr-bar-chart-bar-max-size: 8rem;
+    --wr-bar-chart-plot-gap: 0.75rem;
+
+    @include bp.media-down(sm) {
+      --wr-bar-chart-plot-gap: 0.375rem;
+    }
+  }
+
+  .ngwr-theme-section .wr-donut-chart {
+    flex-wrap: wrap;
+  }
+
+  .ngwr-theme-section .wr-donut-chart__legend {
+    flex-grow: 1;
+  }
+
+  .ngwr-theme-page__end {
+    padding: 2.5rem 0 3rem;
+    background: var(--wr-tanakoike-tint, var(--wr-color-fill));
+  }
+}
