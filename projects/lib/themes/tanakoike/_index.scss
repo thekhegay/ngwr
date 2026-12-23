@@ -777,6 +777,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-focus-ring-width: 0px;
   --wr-focus-ring-offset: #{$rest};
   --wr-focus-ring-halo: var(--wr-tanakoike-edge-focus);
+
+  // Forced colors drop the halo: there the trigger takes an outline.
+  @media (forced-colors: active) {
+    --wr-focus-ring-width: 3px;
+  }
 }
 
 #{$scope} .wr-select {
