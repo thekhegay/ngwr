@@ -1,0 +1,63 @@
+<div class="ngwr-walk">
+  <div class="ngwr-walk__facts">
+    @for (fact of facts; track fact.label) {
+      <wr-statistic [label]="fact.label" [value]="fact.value" />
+    }
+    <wr-statistic class="ngwr-walk__now" label="Now" [value]="place(step())" />
+  </div>
+
+  <div class="ngwr-walk__lens">
+    <svg
+      ngwr-imhof-map
+      aria-hidden="true"
+      preserveAspectRatio="xMidYMid slice"
+      [attr.viewBox]="lens()"
+      [stop]="stop()"
+    ></svg>
+  </div>
+
+  <div class="ngwr-walk__profile" aria-hidden="true">
+    <svg class="ngwr-walk__side" preserveAspectRatio="none" [attr.viewBox]="`0 0 ${sheet.width} ${sheet.height}`">
+      <defs>
+        <linearGradient
+          id="ngwr-imhof-bands"
+          gradientUnits="userSpaceOnUse"
+          x1="0"
+          y1="0"
+          x2="0"
+          [attr.y2]="sheet.height"
+        >
+          @for (band of bands; track band.tint) {
+            <stop [attr.offset]="`${band.from}%`" [style.stop-color]="band.tint" />
+            <stop [attr.offset]="`${band.to}%`" [style.stop-color]="band.tint" />
+          }
+        </linearGradient>
+      </defs>
+      <path fill="url(#ngwr-imhof-bands)" [attr.d]="fill" />
+      @for (level of levels; track level.y) {
+        <path class="ngwr-walk__level" [attr.d]="`M0 ${level.y}H${sheet.width}`" />
+      }
+      <path class="ngwr-walk__line" [attr.d]="line" />
+    </svg>
+    @for (level of levels; track level.y) {
+      <span class="ngwr-walk__label" [style.top.%]="level.at">{{ level.text }}</span>
+    }
+    <span class="ngwr-walk__pin" [style.inset-inline-start.%]="at().across" [style.height.%]="at().up"></span>
+  </div>
+
+  <div class="ngwr-walk__way">
+    <wr-slider
+      ariaLabel="Place on the trail"
+      [min]="0"
+      [max]="last"
+      [showValue]="false"
+      [labelWith]="place"
+      [value]="step()"
+      (valueChange)="go($event)"
+    />
+    <div class="ngwr-walk__ends" aria-hidden="true">
+      <span>The pier</span>
+      <span>White Crown</span>
+    </div>
+  </div>
+</div>
