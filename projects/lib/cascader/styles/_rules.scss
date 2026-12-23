@@ -40,6 +40,8 @@
   --wr-cascader-border-focus: var(--wr-color-primary);
   --wr-cascader-placeholder: var(--wr-color-placeholder);
   --wr-cascader-chevron-color: var(--wr-color-on-surface-muted);
+  // The room after the chevron, on top of the padding: below zero it moves to the edge.
+  --wr-cascader-chevron-margin: 0px;
   --wr-cascader-clear-color: var(--wr-color-on-surface-muted);
   --wr-cascader-clear-hover-bg: color-mix(in srgb, var(--wr-color-on-surface) 6%, transparent);
   --wr-cascader-clear-hover-color: var(--wr-color-on-surface);
@@ -216,6 +218,7 @@
 
   &__chevron {
     flex: 0 0 auto;
+    margin-inline-end: var(--wr-cascader-chevron-margin);
     color: var(--wr-cascader-chevron-color);
     transition: transform var(--wr-transition-base);
   }

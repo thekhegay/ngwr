@@ -70,6 +70,10 @@ $alert-colors: (
   // The sign in a ring: a line round the box, and how round the box is.
   --wr-alert-icon-border: 0;
   --wr-alert-icon-radius: 0;
+  // The outline round the sign, and a move of the sign in units of its 24 by 24
+  // box: `none` drops the outline, for a theme that draws a disc or a ring.
+  --wr-alert-icon-frame: inline;
+  --wr-alert-icon-sign-transform: none;
   --wr-alert-border-width: 1px;
   --wr-alert-title-font-family: var(--wr-alert-font-family);
   --wr-alert-title-text-transform: inherit;
@@ -85,10 +89,13 @@ $alert-colors: (
   --wr-alert-close-hover-bg: color-mix(in srgb, var(--wr-alert-close) 12%, transparent);
   --wr-alert-actions-gap: var(--wr-space-sm);
   --wr-alert-actions-margin-top: var(--wr-space-xs);
+  // Depth, for a theme that lifts a message off the page.
+  --wr-alert-shadow: none;
 
   background: var(--wr-alert-bg);
   border: var(--wr-alert-border-width) solid var(--wr-alert-border);
   @include theme.smooth-br(var(--wr-alert-radius));
+  box-shadow: var(--wr-alert-shadow);
   padding: var(--wr-alert-padding-y) var(--wr-alert-padding-x);
 
   &--dismissed {
@@ -111,6 +118,14 @@ $alert-colors: (
       border: var(--wr-alert-icon-border);
       border-radius: var(--wr-alert-icon-radius);
     }
+  }
+
+  &__icon-frame {
+    display: var(--wr-alert-icon-frame);
+  }
+
+  &__icon-sign {
+    transform: var(--wr-alert-icon-sign-transform);
   }
 
   // `<wr-icon>` sets `color: inherit` on its own host at equal specificity;

@@ -94,6 +94,9 @@ $fill-down: '(var(--wr-bar-chart-zero, 0) - var(--wr-bar-chart-start, 0)) / max(
   // A mask over each bar, for a theme that builds a bar out of bricks: the colour of a
   // bar is written inline, so a pattern has to cut it rather than paint it.
   --wr-bar-chart-bar-mask: none;
+  // A picture over each bar, for a theme that draws a bar as a tube: a light
+  // along one side, laid over the inline colour.
+  --wr-bar-chart-bar-image: none;
   // Beside `lines`: the ring round each point and the halo behind each printed value, so a
   // point reads on the bar under it and a number stays readable where a line crosses it.
   // The surface the chart sits on, by default.
@@ -473,6 +476,18 @@ $fill-down: '(var(--wr-bar-chart-zero, 0) - var(--wr-bar-chart-start, 0)) / max(
     &:is([data-dash='2 3'], [data-dash='1 4']) {
       outline-style: dotted;
     }
+  }
+
+  // The picture over a bar. A layer of its own: the colour under it is an inline
+  // `background`, which no stylesheet layers over.
+  &__bar::after,
+  &__series-bar::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-image: var(--wr-bar-chart-bar-image);
+    pointer-events: none;
   }
 
   // A pile: every bar is drawn from zero to its own end, the one nearest zero on top. Only

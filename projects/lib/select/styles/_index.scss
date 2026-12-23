@@ -49,6 +49,8 @@
   --wr-select-border-focus: var(--wr-color-primary);
   --wr-select-placeholder: var(--wr-color-placeholder);
   --wr-select-chevron-color: var(--wr-color-on-surface-muted);
+  // The room after the chevron, on top of the padding: below zero it moves to the edge.
+  --wr-select-chevron-margin: 0px;
   --wr-select-chip-bg: var(--wr-color-primary-soft);
   --wr-select-chip-color: var(--wr-color-primary-ink);
   --wr-select-chip-remove-hover-bg: var(--wr-color-primary-active);
@@ -269,6 +271,7 @@
 
   &__chevron {
     flex: 0 0 auto;
+    margin-inline-end: var(--wr-select-chevron-margin);
     color: var(--wr-select-chevron-color);
     transition: transform var(--wr-transition-base);
   }

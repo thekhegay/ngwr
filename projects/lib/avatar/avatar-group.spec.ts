@@ -208,7 +208,9 @@ describe('WrAvatarGroup', () => {
       const rule = /\.wr-avatar-group > \.wr-avatar \{([^}]*)\}/.exec(css)?.[1] ?? '';
 
       expect(rule).toContain('background-color: var(--wr-avatar-group-ring-color)');
-      expect(rule).toContain('background-image: linear-gradient(var(--wr-avatar-bg), var(--wr-avatar-bg))');
+      expect(rule).toContain(
+        'background-image: var(--wr-avatar-image, linear-gradient(var(--wr-avatar-bg), var(--wr-avatar-bg)))'
+      );
       expect(css).toMatch(
         /@media \(forced-colors: active\) \{\s*\.wr-avatar-group > \.wr-avatar \{\s*background-image: none;/
       );

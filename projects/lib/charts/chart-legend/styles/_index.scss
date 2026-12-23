@@ -22,6 +22,8 @@
   // A swatch that is a bar: wider than it is tall.
   --wr-chart-legend-dot-width: var(--wr-chart-legend-dot-size);
   --wr-chart-legend-dot-radius: 50%;
+  // A picture over the dot, for a theme that draws it as a bead.
+  --wr-chart-legend-dot-image: none;
   // The key of a line, eight times as wide as it is thick.
   --wr-chart-legend-line-width: 1rem;
   --wr-chart-legend-marker-size: 0.75rem;
@@ -121,6 +123,15 @@
   width: var(--wr-chart-legend-dot-width);
   height: var(--wr-chart-legend-dot-size);
   border-radius: var(--wr-chart-legend-dot-radius);
+
+  // A layer of its own: the colour under it is an inline `background`.
+  &::after {
+    content: '';
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background-image: var(--wr-chart-legend-dot-image);
+  }
 }
 
 // A short line rather than a dot, because it carries the series' dash pattern and a

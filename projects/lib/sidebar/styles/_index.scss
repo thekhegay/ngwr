@@ -20,6 +20,8 @@
   --wr-sidebar-padding: var(--wr-space-sm);
   --wr-sidebar-bg: transparent;
   --wr-sidebar-shadow: none;
+  // Behind the rows alone, clear of the header and the footer slots.
+  --wr-sidebar-list-bg: none;
   --wr-sidebar-font-family: var(--wr-font-family-base);
   // 2px between rows and above a nested list, 6px under an open group. 2px is
   // below the scale's first step and 6px falls between xs and sm, so both stay
@@ -160,6 +162,10 @@
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+
+  &__inner {
+    background: var(--wr-sidebar-list-bg);
   }
 
   // A nested list draws its guide as its own border: under the parent's first

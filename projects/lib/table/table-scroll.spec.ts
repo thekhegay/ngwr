@@ -242,7 +242,7 @@ const zIndex = (body: string): number => Number(/z-index: (\d+)/.exec(body)![1])
 describe('the scroll area in the compiled stylesheet', () => {
   const OPAQUE_HEAD = [
     /background-color: var\(--wr-table-bg\)/,
-    /background-image: linear-gradient\(var\(--wr-table-head-bg\), var\(--wr-table-head-bg\)\)/,
+    /background-image: (var\(--wr-table-head-image, )?linear-gradient\(var\(--wr-table-head-bg\), var\(--wr-table-head-bg\)\)/,
   ];
 
   it('scrolls the rows inside the height hook', () => {

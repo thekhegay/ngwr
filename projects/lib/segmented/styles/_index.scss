@@ -43,6 +43,9 @@
   --wr-segmented-thumb-count: 1;
   --wr-segmented-thumb-shadow: var(--wr-shadow-xs);
   --wr-segmented-shadow: none;
+  // `hidden` cuts a square thumb to the round ends of the track, for a theme
+  // whose chosen option fills its cell. It cuts an outset focus ring too.
+  --wr-segmented-overflow: visible;
   --wr-segmented-hover-color: var(--wr-color-primary-ink);
   --wr-segmented-hover-bg: transparent;
   // A line between two options, as a whole `border` value.
@@ -64,6 +67,7 @@
   padding: var(--wr-segmented-padding);
   @include theme.smooth-br(var(--wr-segmented-radius));
   box-shadow: var(--wr-segmented-shadow);
+  overflow: var(--wr-segmented-overflow);
   font-family: var(--wr-segmented-font-family);
   font-size: var(--wr-segmented-font-size);
   line-height: var(--wr-segmented-line-height);
