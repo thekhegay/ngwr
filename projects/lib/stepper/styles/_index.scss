@@ -34,6 +34,7 @@ $header-padding-block: 0.25rem;
   --wr-stepper-indicator-active-bg: var(--wr-stepper-accent-soft);
   --wr-stepper-indicator-active-border: var(--wr-stepper-accent);
   --wr-stepper-indicator-active-color: var(--wr-stepper-accent-ink);
+  --wr-stepper-indicator-active-border-width: 3px;
   --wr-stepper-indicator-border-width: 1.5px;
   // The shape of a step's mark and a shadow inside it, for a theme whose line
   // is thicker on one side.
@@ -186,7 +187,7 @@ $header-padding-block: 0.25rem;
   // ring DOUBLES against the base rule's 1.5px, which is a weight rather than a
   // colour and survives both greyscale and forced-colors.
   &__header--active &__indicator {
-    border-width: 3px;
+    border-width: var(--wr-stepper-indicator-active-border-width);
     border-color: var(--wr-stepper-indicator-active-border);
     color: var(--wr-stepper-indicator-active-color);
     background: var(--wr-stepper-indicator-active-bg);

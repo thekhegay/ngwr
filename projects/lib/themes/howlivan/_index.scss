@@ -417,6 +417,7 @@ $on-bar: #ffffff;
   --wr-shadow-float: none;
   --wr-shadow-modal: none;
   --wr-overlay-backdrop-filter: none;
+  --wr-overlay-arrow-display: none;
 
   --wr-focus-ring-width: 2px;
   --wr-focus-ring-offset: 2px;
@@ -1950,6 +1951,7 @@ $own-fill: '.wr-tag, .wr-badge, .wr-alert, .wr-btn:not(#{$ghost}), .wr-chip, .wr
   --wr-stepper-indicator-completed-color: #{$on-main};
   --wr-stepper-indicator-active-bg: #{'linear-gradient(#{$main}, #{$main}) center / 10px 10px no-repeat'}, #{$check};
   --wr-stepper-indicator-active-border: transparent;
+  --wr-stepper-indicator-active-border-width: 0px;
   --wr-stepper-indicator-active-color: #{$ink};
   --wr-stepper-accent: #{$main};
   --wr-stepper-accent-ink: #{$main-ink};
@@ -1972,6 +1974,14 @@ $own-fill: '.wr-tag, .wr-badge, .wr-alert, .wr-btn:not(#{$ghost}), .wr-chip, .wr
 
   .wr-stepper__header--completed .wr-stepper__indicator {
     --wr-stepper-indicator-shadow: #{$dent};
+  }
+
+  // A step that is not open yet is no plate: a dashed box, flat on the page.
+  .wr-stepper__header:not(.wr-stepper__header--reachable, .wr-stepper__header--active, .wr-stepper__header--completed)
+    .wr-stepper__indicator {
+    --wr-stepper-indicator-shadow: none;
+    --wr-stepper-indicator-border-width: 1px;
+    --wr-stepper-indicator-border: #{$line};
   }
 
   // The groove runs the whole way: the component would paint the way done in

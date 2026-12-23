@@ -197,6 +197,8 @@
   --wr-overlay-backdrop-filter: blur(2px);
   // Where the arrow of a panel sits from the corner, for the `-start` and `-end` placements.
   --wr-overlay-arrow-inset: 0.625rem;
+  // `none` takes the arrow off every panel, for a theme whose edges are drawn in relief.
+  --wr-overlay-arrow-display: block;
 
   // Typography
   //
