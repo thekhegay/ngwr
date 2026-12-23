@@ -11,6 +11,7 @@ import { Footer } from '../_layout/footer/footer';
 import { BeckstonCover } from './beckston/cover/cover';
 import { BrockingerCover } from './brockinger/cover/cover';
 import { DanneburnCover } from './danneburn/cover/cover';
+import { ImhofCover } from './imhof/cover/cover';
 import { KareCover } from './kare/cover/cover';
 import { RamsiveCover } from './ramsive/cover/cover';
 import { RatzlaffCover } from './ratzlaff/cover/cover';
@@ -40,6 +41,7 @@ import { ROUTES, wrPath } from '#routes';
     DanneburnCover,
     DocCodeComponent,
     Footer,
+    ImhofCover,
     KareCover,
     RamsiveCover,
     RatzlaffCover,

@@ -1,0 +1,55 @@
+<div class="container">
+  <div class="ngwr-poster">
+    <div class="ngwr-poster__head">
+      <h1 class="ngwr-poster__name">imhof</h1>
+      <div class="ngwr-poster__text">
+        <p>
+          A tribute to Eduard Imhof, the Swiss cartographer who painted mountains with light: the sunny side warm, the
+          shaded side cool. This sheet is made up, and no real mountain is on it.
+        </p>
+        <p>Not affiliated with or endorsed by his estate or publishers.</p>
+      </div>
+    </div>
+
+    <div class="ngwr-poster__sheet">
+      <div class="ngwr-poster__window">
+        <svg
+          ngwr-imhof-map
+          class="ngwr-poster__map"
+          viewBox="0 0 1296 600"
+          role="img"
+          aria-label="A map of made-up mountains: a lake in the west, the White Crown in the east and a trail between them"
+          [stop]="stop()"
+          (pointermove)="read($event)"
+          (pointerleave)="leave()"
+        ></svg>
+      </div>
+    </div>
+
+    <div class="ngwr-poster__scale">
+      <span>Height</span>
+      <div class="ngwr-poster__bar" aria-hidden="true">
+        <div class="ngwr-poster__bands">
+          @for (band of bands; track band.tint) {
+            <span class="ngwr-poster__band" [style.flex-grow]="band.size" [style.background]="band.tint"></span>
+          }
+        </div>
+        @for (tick of ticks; track tick.at) {
+          <span class="ngwr-poster__tick" [style.inset-inline-start.%]="tick.at">{{ tick.text }}</span>
+        }
+        <span class="ngwr-poster__mark" [style.inset-inline-start.%]="mark()"></span>
+      </div>
+      <span class="ngwr-poster__height">{{ metres(height()) }}</span>
+    </div>
+
+    <ul class="ngwr-poster__dyes" aria-label="Colours">
+      @for (dye of dyes; track dye.name) {
+        <li class="ngwr-poster__dye">
+          <span class="ngwr-poster__sample" [style.background]="dye.tint"></span>
+          <strong>{{ dye.name }}</strong>
+          {{ dye.use }}
+        </li>
+      }
+    </ul>
+  </div>
+</div>

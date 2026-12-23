@@ -1,0 +1,10 @@
+// The tints of a height, from the valley up. The theme paints the bars of a
+// chart with the same six.
+@mixin tints {
+  --height-0: light-dark(#b1cda0, #48644c);
+  --height-1: light-dark(#cfdba9, #66734a);
+  --height-2: light-dark(#efe5b6, #85794c);
+  --height-3: light-dark(#eccf9f, #8b6c43);
+  --height-4: light-dark(#dfb999, #8a6350);
+  --height-5: light-dark(#fbf7f1, #d5dad9);
+}

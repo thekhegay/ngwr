@@ -1,0 +1,73 @@
+:host {
+  display: block;
+}
+
+// A folded sheet with the last part of a trail. Under the pointer the walker
+// goes up to the top.
+.ngwr-imhof-cover {
+  --ink: #232a2c;
+
+  display: block;
+  width: 100%;
+  background: #f7f6ec;
+  direction: ltr;
+
+  &__title {
+    fill: var(--ink);
+    font-family: baskerville, 'Book Antiqua', georgia, serif;
+    font-size: 132px;
+    letter-spacing: 0.01em;
+  }
+
+  &__frame {
+    fill: none;
+    stroke: var(--ink);
+  }
+
+  &__edge {
+    stroke-width: 7;
+    stroke-dasharray: 16;
+  }
+
+  &__trail {
+    fill: none;
+    stroke: #b92e14;
+    stroke-width: 3;
+    stroke-dasharray: 9 5;
+
+    &--under {
+      stroke: rgb(255 252 236 / 0.6);
+      stroke-width: 6;
+      stroke-dasharray: none;
+    }
+  }
+
+  &__peaks {
+    fill: #1d2224;
+  }
+
+  &__top {
+    paint-order: stroke;
+    stroke: rgb(255 252 236 / 0.72);
+    stroke-width: 3.5px;
+    stroke-linejoin: round;
+    font:
+      italic 27px/1 baskerville,
+      'Book Antiqua',
+      georgia,
+      serif;
+  }
+
+  &__walker {
+    offset-distance: calc(var(--ngwr-cover-live, 0) * 93%);
+    offset-rotate: 0deg;
+    fill: #b92e14;
+    stroke: #fffdf4;
+    stroke-width: 3;
+    transition: offset-distance 1600ms ease-in-out;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+}

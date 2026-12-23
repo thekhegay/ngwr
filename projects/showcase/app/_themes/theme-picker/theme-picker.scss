@@ -366,6 +366,37 @@
       --art-track: var(--art-main);
       --art-knob: light-dark(#ffffff, #33060f);
     }
+
+    // The tints of height, from a snowy top down to the valley, under a sheet in
+    // a double frame.
+    &[data-art='imhof'] {
+      --art-line: light-dark(#9a8c6c, #867f66);
+      --art-ink: light-dark(#232a2c, #eceadd);
+      --art-paper: light-dark(#fdfcf5, #1f2524);
+      --art-main: light-dark(#0f6690, #6fb6d6);
+      --art-box-radius: 0.25rem;
+      --art-canvas: radial-gradient(
+        ellipse at 82% 12%,
+        light-dark(#fbf7f1, #d5dad9) 0 9%,
+        light-dark(#dfb999, #8a6350) 9.4% 22%,
+        light-dark(#eccf9f, #8b6c43) 22.4% 38%,
+        light-dark(#efe5b6, #85794c) 38.4% 56%,
+        light-dark(#cfdba9, #66734a) 56.4% 76%,
+        light-dark(#b1cda0, #48644c) 76.4%
+      );
+      --art-panel: var(--art-paper);
+      --art-panel-edge: 0 0 0 1px var(--art-ink), 0 0 0 4px var(--art-paper), 0 0 0 5px var(--art-ink);
+      --art-panel-radius: 0;
+      --art-field: var(--art-paper);
+      --art-field-edge: inset 0 0 0 1px var(--art-line);
+      --art-field-radius: 0.25rem;
+      --art-key: var(--art-paper);
+      --art-key-edge: inset 0 0 0 1px var(--art-line);
+      --art-key-radius: 0.5rem;
+      --art-main-edge: inset 0 0 0 2px var(--art-main), inset 0 0 0 3px light-dark(#9fc2d3, #2c5a70);
+      --art-track: var(--art-main);
+      --art-knob: light-dark(#ffffff, #04202d);
+    }
   }
 
   &__panel {

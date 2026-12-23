@@ -45,4 +45,5 @@ export const SITE_THEMES: readonly SiteTheme[] = [
     label: 'Yamaeda',
     line: 'A tribute to Ayao Yamana and Mitsugu Maeda',
   },
+  { value: 'imhof', label: 'Imhof', line: 'A tribute to Eduard Imhof' },
 ];

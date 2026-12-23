@@ -62,6 +62,10 @@ export const routing: Routes = [
     loadComponent: () => import('./_themes/yamaeda/yamaeda'),
   },
   {
+    path: `${ROUTES.themes.path}/${ROUTES.themes.imhof.path}`,
+    loadComponent: () => import('./_themes/imhof/imhof'),
+  },
+  {
     path: '',
     loadComponent: () => import('#layout'),
     children: [

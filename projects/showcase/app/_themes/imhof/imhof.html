@@ -1,0 +1,28 @@
+<ngwr-theme-page name="imhof" label="Imhof" layout="sheet" [notes]="notes" [guide]="guide">
+  <ngwr-imhof-poster themePoster [stop]="stop()" />
+
+  <ngwr-theme-section
+    title="The trail"
+    note="The slider leads the red point along the trail on the map."
+    [parts]="walk"
+  >
+    <ngwr-imhof-walk [(step)]="step" />
+  </ngwr-theme-section>
+
+  <ngwr-theme-section
+    title="At work"
+    note="No relief here, only the colours of a map, its italic and the frame of its sheet."
+    [parts]="shop"
+  >
+    <ngwr-theme-shop [url]="url" />
+  </ngwr-theme-section>
+
+  <svg
+    ngwr-imhof-map
+    class="ngwr-theme-page__behind"
+    themeWindow
+    viewBox="440 150 700 360"
+    preserveAspectRatio="xMidYMid slice"
+    aria-hidden="true"
+  ></svg>
+</ngwr-theme-page>

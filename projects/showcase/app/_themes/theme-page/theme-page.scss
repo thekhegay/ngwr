@@ -698,7 +698,8 @@
 .ngwr-theme-page--desk,
 .ngwr-theme-page--pixel,
 .ngwr-theme-page--book,
-.ngwr-theme-page--leaf {
+.ngwr-theme-page--leaf,
+.ngwr-theme-page--sheet {
   .ngwr-theme-page__sections {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -1185,6 +1186,134 @@
 
   .ngwr-theme-page__end {
     background: var(--wr-yamaeda-mint, var(--wr-color-fill));
+  }
+}
+
+// A sheet of a map: names in italic over a line that ends in a scale, and what
+// matters in a double frame.
+.ngwr-theme-page--sheet {
+  --ngwr-shop-brand-indent: 0.625rem;
+  --ngwr-shop-edge: 1px;
+  --ngwr-shop-radius: 0;
+  --ngwr-shop-title-size: 2rem;
+  --ngwr-shop-tracking: 0;
+  --ngwr-shop-weight: 400;
+
+  .ngwr-theme-section {
+    &__head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+
+      @include bp.media-up(md) {
+        grid-template-columns: auto minmax(0, max-content) minmax(10rem, 1fr);
+
+        &::after {
+          content: '';
+          grid-area: 1 / 3;
+          height: 6px;
+          background:
+            repeating-linear-gradient(90deg, var(--wr-color-on-surface) 0 20px, transparent 0 40px) 100% 0 / 160px 100%
+              no-repeat,
+            linear-gradient(var(--wr-color-on-surface) 0 0) 100% 0 / 160px 1px no-repeat,
+            linear-gradient(var(--wr-color-on-surface) 0 0) 0 100% / 100% 1px no-repeat;
+        }
+
+        &:dir(rtl)::after {
+          scale: -1 1;
+        }
+      }
+    }
+
+    &__title {
+      font-family: var(--wr-imhof-serif, inherit);
+      font-size: 2.5rem;
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    &__parts {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .ngwr-theme-page__person strong {
+    font-weight: 400;
+  }
+
+  .ngwr-theme-page__end h2,
+  .ngwr-shop :is(h3, h4, .ngwr-shop__brand) {
+    font-family: var(--wr-imhof-serif, inherit);
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  // The table is on the paper of the shop.
+  .ngwr-theme-section .ngwr-shop .wr-table {
+    --wr-table-bg: var(--wr-color-surface);
+  }
+
+  .ngwr-shop {
+    margin: 4px;
+    box-shadow:
+      0 0 0 3px var(--wr-color-canvas),
+      0 0 0 4px var(--wr-color-on-surface);
+
+    h4 {
+      font-size: 1.3125rem;
+    }
+  }
+
+  .ngwr-shop__brand {
+    font-size: 1.75rem;
+  }
+
+  .ngwr-theme-section .wr-statistic.ngwr-theme-page__minor {
+    --wr-statistic-value-letter-spacing: -0.02em;
+
+    // The face leaves room before a figure, and at this size it shows.
+    .wr-statistic__value {
+      margin-inline-start: -0.1em;
+    }
+  }
+
+  // The peak over the best day.
+  .ngwr-theme-page__week .wr-bar-chart__column[data-wr-index='4'] .wr-bar-chart__value::before {
+    content: '';
+    display: inline-block;
+    width: 10px;
+    height: 9px;
+    margin-inline-end: 6px;
+    background: currentcolor;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+
+  // Relief under a window.
+  .ngwr-theme-page__behind,
+  .ngwr-theme-page__dialog {
+    grid-area: 1 / 1;
+
+    @container (width >= 36rem) {
+      grid-area: 1 / 1 / auto / span 5;
+    }
+  }
+
+  // As tall as the window's sheet, whatever the drawing measures.
+  .ngwr-theme-page__behind {
+    contain: size;
+    align-self: stretch;
+    width: 100%;
+    height: 100%;
+    border: 1px solid var(--wr-color-on-surface);
+  }
+
+  .ngwr-theme-page__dialog {
+    position: relative;
+    align-items: center;
+    padding: 4rem 1.25rem;
+  }
+
+  .ngwr-theme-page__end {
+    background: var(--wr-imhof-side, var(--wr-color-fill));
   }
 }
 
