@@ -34,6 +34,10 @@ export const routing: Routes = [
     loadComponent: () => import('./_themes/rodkovsky/rodkovsky'),
   },
   {
+    path: `${ROUTES.themes.path}/${ROUTES.themes.danneburn.path}`,
+    loadComponent: () => import('./_themes/danneburn/danneburn'),
+  },
+  {
     path: '',
     loadComponent: () => import('#layout'),
     children: [

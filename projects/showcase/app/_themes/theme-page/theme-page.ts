@@ -49,6 +49,7 @@ import type { ThemeNotes } from './theme-notes';
 
 import { ROUTES, wrLink, wrPath } from '#routes';
 
+type Layout = 'poster' | 'banner' | 'panels' | 'manual';
 type Period = 'day' | 'week' | 'month' | 'year';
 
 interface Order {
@@ -69,10 +70,20 @@ const STATUS_COLOR: Readonly<Record<string, WrColor>> = {
   Cancelled: 'danger',
 };
 
+/** What each layout asks of its charts. */
+const CHARTS: Readonly<
+  Record<Layout, { axis: boolean; bars: number; ring: number; thickness: number; round: boolean }>
+> = {
+  poster: { axis: false, bars: 260, ring: 148, thickness: 40, round: false },
+  banner: { axis: false, bars: 260, ring: 200, thickness: 43, round: false },
+  panels: { axis: true, bars: 200, ring: 148, thickness: 28, round: false },
+  manual: { axis: false, bars: 260, ring: 180, thickness: 14, round: true },
+};
+
 /**
  * The page of one theme: its poster, a scene of its own, then the catalog. The
  * layouts are the ways the themes set a page: a poster's ruled columns, a
- * banner over each section, and panels on a canvas.
+ * banner over each section, panels on a canvas, and a page of a manual.
  */
 @Component({
   selector: 'ngwr-theme-page',
@@ -142,7 +153,7 @@ export class ThemePage {
 
   readonly name = input.required<WrThemeName>();
   readonly label = input.required<string>();
-  readonly layout = input<'poster' | 'banner' | 'panels'>('poster');
+  readonly layout = input<Layout>('poster');
   readonly notes = input.required<ThemeNotes>();
   /** The theme's page in the guides. */
   readonly guide = input.required<string>();
@@ -233,6 +244,7 @@ export class ThemePage {
   ];
 
   // Charts
+  protected readonly charts = computed(() => CHARTS[this.layout()]);
   protected readonly week = [
     { label: 'Mon', value: 142 },
     { label: 'Tue', value: 168 },

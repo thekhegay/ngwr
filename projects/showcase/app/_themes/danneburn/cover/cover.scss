@@ -1,0 +1,55 @@
+:host {
+  display: block;
+}
+
+// Black in both schemes. The lamp flies two lines ahead of the line, on the same
+// path. Under the pointer both come back down to the letter.
+.ngwr-danneburn-cover {
+  --back: calc(var(--ngwr-cover-live, 0) * 189px);
+
+  display: block;
+  width: 100%;
+  background: #000000;
+  direction: ltr;
+
+  &__guides {
+    fill: none;
+    stroke: #4b4f54;
+    stroke-width: 1;
+  }
+
+  &__line {
+    fill: none;
+    stroke: #f3f3f1;
+    stroke-width: 33;
+
+    &--flight {
+      stroke-dasharray: calc(421px - var(--back)) 500px;
+      transition: stroke-dasharray 700ms cubic-bezier(0.6, 0, 0.2, 1);
+    }
+  }
+
+  &__lamp {
+    fill: #d9331f;
+    offset-path: path('M169.5 398V138a90 90 0 0 1 90-90h85.5');
+    offset-distance: calc(487px - var(--back));
+    transition: offset-distance 700ms cubic-bezier(0.6, 0, 0.2, 1);
+  }
+
+  &__title {
+    fill: #f3f3f1;
+    font-family: 'Helvetica Neue', helvetica, 'Segoe UI', arial, sans-serif;
+    font-size: 81px;
+    font-weight: 300;
+    letter-spacing: -0.035em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    --back: 0px;
+
+    &__line--flight,
+    &__lamp {
+      transition: none;
+    }
+  }
+}

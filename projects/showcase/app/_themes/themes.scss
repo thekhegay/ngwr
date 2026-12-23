@@ -30,8 +30,8 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    @include bp.media-up(lg) {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+    @include bp.media-up(xl) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 
@@ -45,6 +45,14 @@
     align-content: start;
     align-items: start;
     gap: 1rem;
+
+    // Four in a row leave no room beside the text. The rows are shared, so the
+    // buttons stand level under lines of any length.
+    @include bp.media-up(xl) {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: subgrid;
+      grid-row: span 3;
+    }
 
     &:is(:hover, :has(.ngwr-themes__link:focus-visible)) {
       --ngwr-cover-live: 1;
@@ -87,6 +95,7 @@
 
   &__apply {
     position: relative;
+    justify-self: start;
   }
 
   &__use {
