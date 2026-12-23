@@ -55,6 +55,7 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
   --wr-table-head-font-family: inherit;
   // The line under each row, and a mark on the first cell of a selected one.
   --wr-table-row-border-width: 1px;
+  --wr-table-row-border-style: solid;
   --wr-table-row-selected-shadow: none;
   // The text of a selected row, for a theme whose selection is a dark plate,
   // and the fill of every other row, for one that stripes a table.
@@ -203,7 +204,7 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
       calc(var(--wr-table-cell-padding-x) * var(--wr-density-x, 1));
     text-align: start;
     vertical-align: middle;
-    border-bottom: var(--wr-table-row-border-width) solid var(--wr-table-border);
+    border-bottom: var(--wr-table-row-border-width) var(--wr-table-row-border-style) var(--wr-table-border);
   }
 
   &__th {

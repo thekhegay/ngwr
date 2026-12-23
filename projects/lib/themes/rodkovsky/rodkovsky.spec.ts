@@ -539,7 +539,7 @@ const HOOKS: [
     '1px',
     '.wr-table__th, .wr-table__td',
     'border-bottom',
-    'var(--wr-table-row-border-width) solid var(--wr-table-border)',
+    'var(--wr-table-row-border-width) var(--wr-table-row-border-style) var(--wr-table-border)',
   ],
   [
     'table',

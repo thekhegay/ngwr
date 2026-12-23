@@ -24,6 +24,7 @@
   --wr-chart-legend-dot-radius: 50%;
   // A picture over the dot, for a theme that draws it as a bead.
   --wr-chart-legend-dot-image: none;
+  --wr-chart-legend-dot-image-size: auto;
   // The key of a line, eight times as wide as it is thick.
   --wr-chart-legend-line-width: 1rem;
   --wr-chart-legend-marker-size: 0.75rem;
@@ -131,6 +132,7 @@
     height: 100%;
     border-radius: inherit;
     background-image: var(--wr-chart-legend-dot-image);
+    background-size: var(--wr-chart-legend-dot-image-size);
   }
 }
 
