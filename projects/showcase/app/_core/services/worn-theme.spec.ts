@@ -76,16 +76,21 @@ describe('WornTheme', () => {
     expect(shown()).toBeNull();
   });
 
-  it('comes off when another theme is picked, and leaving does not bring anything back', () => {
+  it('stays on when another theme is picked, which shows once the page is left', () => {
     const worn = TestBed.inject(WornTheme);
+    const theme = TestBed.inject(WrTheme);
     const open = page();
     worn.wear('brockinger', open.ref);
-    TestBed.inject(WrTheme).setName('ramsive');
-    TestBed.tick();
-    expect(shown()).toBe('ramsive');
+    for (const pick of ['ramsive', null, 'brockinger', 'ramsive'] as const) {
+      theme.setName(pick);
+      TestBed.tick();
+      expect(shown()).toBe('brockinger');
+      expect(worn.name()).toBe('brockinger');
+    }
 
     open.leave();
     expect(shown()).toBe('ramsive');
+    expect(worn.name()).toBeNull();
   });
 
   it('hands over from one such page to the next', () => {

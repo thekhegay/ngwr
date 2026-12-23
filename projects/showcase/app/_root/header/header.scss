@@ -299,6 +299,19 @@
       font-size: var(--wr-text-xs);
       font-weight: var(--wr-font-weight-medium);
     }
+
+    // Does not widen the panel: the controls set its width.
+    &-note {
+      width: 0;
+      min-width: 100%;
+      color: var(--wr-color-on-surface-muted);
+      font-size: var(--wr-text-xs);
+      line-height: 1.4;
+    }
+  }
+
+  &__theme {
+    --wr-btn-justify: space-between;
   }
 
   // The animated menu toggle replaces the inline nav below `xl`, and below

@@ -41,6 +41,15 @@
   --ngwr-doc-swatch-ring: inset 0 0 0 1px color-mix(in srgb, var(--wr-color-on-surface) 12%, transparent);
 }
 
+// The menu of themes in the settings, as wide as its button. The overlay holds
+// it, out of reach of the header's own sheet.
+.ngwr-theme-menu .wr-dropdown-menu {
+  --wr-dropdown-min-width: calc(12.25rem - 2px);
+
+  max-height: 60dvh;
+  overflow-y: auto;
+}
+
 // The new look is drawn over the old one and opens as a circle, so neither
 // snapshot fades. The class is on the root only while a pick is running.
 .ngwr-theme-switching {

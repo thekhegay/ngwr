@@ -20,6 +20,7 @@ import { filter } from 'rxjs';
 
 import { ChevronDown, Search, Settings } from 'lucide';
 import { WrBurger } from 'ngwr/burger';
+import { WrButton } from 'ngwr/button';
 import { WrCommandPalette, type WrCommandItem } from 'ngwr/command-palette';
 import { WrDensity, type WrDensityValue } from 'ngwr/density';
 import { WrDrawer } from 'ngwr/drawer';
@@ -28,7 +29,7 @@ import { WrHotkey } from 'ngwr/hotkey';
 import { wrLucideIcons, provideWrIcons, WrIcon } from 'ngwr/icon';
 import { WrPopover } from 'ngwr/popover';
 import { WrSegmented, type WrSegmentedOption } from 'ngwr/segmented';
-import { WrTheme, type WrThemeMode } from 'ngwr/theme';
+import { WrTheme, type WrThemeMode, type WrThemeName } from 'ngwr/theme';
 import { NGWR_VERSION_TOKEN } from 'ngwr/version';
 
 import { Sidebar } from '../../_layout/sidebar/sidebar';
@@ -37,7 +38,7 @@ import { NGWR_PACKAGE } from '../../docs/package-spec';
 import { SITE_THEMES } from '#core/constants/themes';
 import { QUALITY } from '#core/generated/quality';
 import { BRAND_ICONS } from '#core/icons';
-import { DocsSearch, SiteDirection } from '#core/services';
+import { DocsSearch, SiteDirection, WornTheme } from '#core/services';
 import { ROUTES, wrPath } from '#routes';
 
 /**
@@ -108,6 +109,10 @@ function docVersionList(version: string, next: boolean): readonly DocVersion[] {
     : [{ label: `${version} · latest`, url: '/', active: true }, ...archived(major)];
 }
 
+function themeLabel(name: WrThemeName | null): string {
+  return SITE_THEMES.find(theme => theme.value === name)?.label ?? 'Default';
+}
+
 @Component({
   selector: 'ngwr-header',
   templateUrl: './header.html',
@@ -118,6 +123,7 @@ function docVersionList(version: string, next: boolean): readonly DocVersion[] {
     RouterLinkActive,
     Sidebar,
     WrBurger,
+    WrButton,
     WrCommandPalette,
     WrDrawer,
     WrIcon,
@@ -243,6 +249,10 @@ export class Header {
   ];
 
   protected readonly themeOptions = SITE_THEMES;
+  private readonly worn = inject(WornTheme).name;
+  protected readonly pickedLabel = computed(() => themeLabel(this.theme.name()));
+  /** The theme a theme's own page keeps whatever is picked, `null` elsewhere. */
+  protected readonly wornLabel = computed(() => (this.worn() ? themeLabel(this.worn()) : null));
 
   /**
    * Direction segmented — the switch that makes RTL reviewable at all.
