@@ -63,6 +63,15 @@
       }
     </wr-dropdown-menu>
 
+    <!-- Grows with every theme, so it is a menu, not a strip of choices. -->
+    <wr-dropdown-menu #themeMenu>
+      @for (option of themeOptions; track option.value) {
+        <wr-dropdown-item radio [checked]="theme.name() === option.value" (click)="theme.setName(option.value)">
+          {{ option.label }}
+        </wr-dropdown-item>
+      }
+    </wr-dropdown-menu>
+
     <!-- A popover, not a dropdown: the panel holds three radio groups, which are
          not menu items, and a menu closes on Tab — so nobody could reach the
          second group. A popover is a non-modal dialog that takes focus on open
@@ -93,13 +102,28 @@
 
         <div class="ngwr-header__settings-group">
           <span class="ngwr-header__settings-label" id="ngwr-settings-theme">Theme</span>
-          <wr-segmented
+          <button
+            wr-btn
+            type="button"
             size="sm"
-            aria-labelledby="ngwr-settings-theme"
-            [options]="themeOptions"
-            [value]="theme.name()"
-            (valueChange)="theme.setName($event)"
-          />
+            block
+            icon="chevron-down"
+            iconPosition="end"
+            class="ngwr-header__theme"
+            id="ngwr-settings-theme-pick"
+            aria-labelledby="ngwr-settings-theme ngwr-settings-theme-pick"
+            [attr.aria-describedby]="wornLabel() ? 'ngwr-settings-theme-note' : null"
+            panelClass="ngwr-theme-menu"
+            [wrDropdown]="themeMenu"
+            [arrow]="false"
+          >
+            {{ pickedLabel() }}
+          </button>
+          @if (wornLabel(); as label) {
+            <small class="ngwr-header__settings-note" id="ngwr-settings-theme-note">
+              This page stays in {{ label }}. The rest of the site takes your pick.
+            </small>
+          }
         </div>
 
         <div class="ngwr-header__settings-group">
