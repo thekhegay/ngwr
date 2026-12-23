@@ -45,6 +45,7 @@ const KEPT_BY: Readonly<Record<string, readonly string[]>> = {
   danneburn: ['select--rounded --wr-select-padding-x'],
   tanakoike: [],
   beckston: [],
+  ratzlaff: [],
 };
 
 function entries(dir: string): string[] {
