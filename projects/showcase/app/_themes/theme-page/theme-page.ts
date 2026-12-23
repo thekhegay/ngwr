@@ -48,7 +48,7 @@ import type { ThemeNotes, ThemeSigns } from './theme-notes';
 
 import { ROUTES, wrLink, wrPath } from '#routes';
 
-type Layout = 'poster' | 'banner' | 'panels' | 'manual' | 'label' | 'line' | 'desk' | 'pixel' | 'book';
+type Layout = 'poster' | 'banner' | 'panels' | 'manual' | 'label' | 'line' | 'desk' | 'pixel' | 'book' | 'leaf';
 type Period = 'day' | 'week' | 'month' | 'year';
 
 interface Order {
@@ -79,6 +79,8 @@ const CHARTS: Readonly<
       ring: number;
       thickness: number;
       round: boolean;
+      /** Slices with straight ends, for a thick ring under a smooth line. */
+      sliced?: boolean;
       pie?: boolean;
       area?: boolean;
       /** A grid under the week, for a theme that cuts it into the bars. */
@@ -97,6 +99,7 @@ const CHARTS: Readonly<
   desk: { axis: false, bars: 240, ring: 220, thickness: 0, round: true, pie: true, area: true },
   pixel: { axis: false, bars: 240, ring: 200, thickness: 0, round: false, pie: true },
   book: { axis: false, bars: 260, ring: 130, thickness: 0, round: false, pie: true, grid: true, strips: true },
+  leaf: { axis: false, bars: 260, ring: 216, thickness: 42, round: true, sliced: true, area: true },
 };
 
 /**
@@ -105,7 +108,8 @@ const CHARTS: Readonly<
  * banner over each section, panels on a canvas, a page of a manual, a label with
  * its name large and the words at the far side, a line of text over a body, and
  * the same line without a rule, for a desk with windows on it or for one drawn in
- * single cells, and a page of a book in one weight and italic.
+ * single cells, a page of a book in one weight and italic, and a leaflet with a curl at the
+ * end of every rule.
  */
 @Component({
   selector: 'ngwr-theme-page',

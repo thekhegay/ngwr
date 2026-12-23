@@ -697,7 +697,8 @@
 .ngwr-theme-page--line,
 .ngwr-theme-page--desk,
 .ngwr-theme-page--pixel,
-.ngwr-theme-page--book {
+.ngwr-theme-page--book,
+.ngwr-theme-page--leaf {
   .ngwr-theme-page__sections {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -763,6 +764,11 @@
   // The table beside the ring ends where the grid does.
   .ngwr-theme-section .wr-donut-chart__legend {
     flex-grow: 1;
+  }
+
+  // The area is under this year only.
+  .wr-line-chart__area:not([data-wr-series='0']) {
+    display: none;
   }
 
   .ngwr-theme-page__end {
@@ -882,11 +888,6 @@
     .wr-statistic__value {
       margin-inline-start: -0.08em;
     }
-  }
-
-  // The area is under this year only.
-  .wr-line-chart__area:not([data-wr-series='0']) {
-    display: none;
   }
 
   // The dialog lies on the water of the desk.
@@ -1070,6 +1071,120 @@
 
   .ngwr-theme-page__end {
     border-block-start: 1px solid var(--wr-color-on-surface);
+  }
+}
+
+// A leaflet: names in a book face, a rule that ends in a curl, and drawings only
+// where nothing is read.
+.ngwr-theme-page--leaf {
+  --ngwr-theme-bar: var(--wr-yamaeda-bar, var(--wr-chart-1));
+  --ngwr-theme-best: var(--wr-color-primary);
+  --ngwr-shop-edge: 1px;
+  --ngwr-shop-radius: 44px 6px;
+  --ngwr-shop-swatch-radius: 5px 1px;
+  --ngwr-shop-title-size: 2rem;
+  --ngwr-shop-tracking: 0;
+  --ngwr-shop-weight: 400;
+
+  .ngwr-theme-section {
+    &__head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+
+      @include bp.media-up(md) {
+        grid-template-columns: auto minmax(0, max-content) minmax(5.625rem, 1fr);
+
+        &::after {
+          content: '';
+          grid-area: 1 / 3;
+          height: 1.625rem;
+          background: var(--wr-color-primary);
+          mask:
+            linear-gradient(#000000 0 0) 0 23px / calc(100% - 39px) 1.5px no-repeat,
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 26'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.3' d='M0 24.3C20 24.3 36 19 36 10S20 .8 18.5 9.5 28 16.5 28.5 11'/%3E%3Ccircle cx='28.3' cy='10' r='2.3'/%3E%3C/svg%3E")
+              100% 0 / 40px 26px no-repeat;
+        }
+
+        &:dir(rtl)::after {
+          scale: -1 1;
+        }
+      }
+    }
+
+    &__title {
+      font-family: var(--wr-yamaeda-serif, inherit);
+      font-weight: 400;
+    }
+
+    &__parts {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .ngwr-theme-page__person strong,
+  .ngwr-shop__brand {
+    font-weight: 400;
+  }
+
+  .ngwr-theme-page__end h2,
+  .ngwr-shop :is(h3, h4, .ngwr-shop__brand) {
+    font-family: var(--wr-yamaeda-serif, inherit);
+    font-weight: 400;
+  }
+
+  // The table is on the paper of the shop.
+  .ngwr-theme-section .ngwr-shop .wr-table {
+    --wr-table-bg: var(--wr-color-surface);
+  }
+
+  .ngwr-shop {
+    border-color: var(--wr-border-base);
+
+    h4 {
+      font-size: 1.3125rem;
+    }
+  }
+
+  .ngwr-shop__brand {
+    font-size: 1.75rem;
+  }
+
+  .ngwr-theme-section .wr-statistic.ngwr-theme-page__minor {
+    --wr-statistic-value-font-family: didot, 'Bodoni 72', var(--wr-yamaeda-serif, serif);
+    --wr-statistic-value-letter-spacing: -0.03em;
+  }
+
+  // A sheet of mint with a drawing on it, and the window over both.
+  .ngwr-theme-page__behind,
+  .ngwr-theme-page__dialog {
+    grid-area: 1 / 1;
+
+    @container (width >= 36rem) {
+      grid-area: 1 / 1 / auto / span 5;
+    }
+  }
+
+  // As tall as the window's sheet, whatever the drawing measures.
+  .ngwr-theme-page__behind {
+    contain: size;
+    align-self: stretch;
+    width: 100%;
+    height: 100%;
+    border-radius: 56px 8px;
+
+    &:dir(rtl) {
+      scale: -1 1;
+    }
+  }
+
+  .ngwr-theme-page__dialog {
+    position: relative;
+    align-items: center;
+    padding: 3.5rem 1.25rem 9rem;
+  }
+
+  .ngwr-theme-page__end {
+    background: var(--wr-yamaeda-mint, var(--wr-color-fill));
   }
 }
 

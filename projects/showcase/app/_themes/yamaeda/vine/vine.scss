@@ -1,0 +1,31 @@
+.ngwr-vine {
+  &__lines,
+  &__veins {
+    fill: none;
+    stroke: var(--lid-line);
+    transition: stroke 300ms;
+  }
+
+  &__veins {
+    stroke: var(--lid-ground);
+  }
+
+  &__leaves,
+  &__stems {
+    fill: var(--lid-leaf);
+    transition: fill 300ms;
+  }
+
+  &__stems {
+    fill: var(--lid-stem);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__lines,
+    &__veins,
+    &__leaves,
+    &__stems {
+      transition: none;
+    }
+  }
+}

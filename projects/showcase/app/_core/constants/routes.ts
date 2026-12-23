@@ -129,6 +129,7 @@ export const ROUTES = {
     ratzlaff: { path: 'ratzlaff', title: 'Ratzlaff' },
     kare: { path: 'kare', title: 'Kare' },
     tufte: { path: 'tufte', title: 'Tufte' },
+    yamaeda: { path: 'yamaeda', title: 'Yamaeda' },
   },
   guides: {
     path: 'guides',

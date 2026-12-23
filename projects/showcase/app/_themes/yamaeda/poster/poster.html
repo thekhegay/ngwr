@@ -1,0 +1,45 @@
+<div class="container">
+  <div class="ngwr-poster">
+    <div [class]="`ngwr-poster__lid ngwr-poster__lid--${lid()}`">
+      <svg class="ngwr-poster__art" viewBox="0 0 1296 640" preserveAspectRatio="xMinYMax slice" aria-hidden="true">
+        <g class="ngwr-poster__high">
+          @for (branch of high; track $index) {
+            <g ngwr-yamaeda-vine [vine]="branch"></g>
+          }
+        </g>
+        <g ngwr-yamaeda-vine [vine]="low"></g>
+        <g ngwr-yamaeda-camellia [flower]="large" [leaves]="leaves"></g>
+        <g ngwr-yamaeda-camellia [flower]="small"></g>
+      </svg>
+
+      <div class="ngwr-poster__text">
+        <h1 class="ngwr-poster__name">yamaeda</h1>
+        <p>
+          A tribute to Ayao Yamana and Mitsugu Maeda, who drew advertisements and boxes for Japanese cosmetics in the
+          1920s and 1930s. The flower and the tendrils are drawn anew.
+        </p>
+        <p>Not affiliated with or endorsed by their estates or any company they worked for.</p>
+        <div class="ngwr-poster__ways">
+          <span id="ngwr-yamaeda-lid">Colour of the lid</span>
+          <wr-radio-group class="ngwr-poster__choice" aria-labelledby="ngwr-yamaeda-lid" [(value)]="lid">
+            @for (way of lids; track way.value) {
+              <wr-radio [class]="`ngwr-poster__way ngwr-poster__way--${way.value}`" [value]="way.value">
+                {{ way.name }}
+              </wr-radio>
+            }
+          </wr-radio-group>
+        </div>
+      </div>
+    </div>
+
+    <ul class="ngwr-poster__dyes" aria-label="Colours">
+      @for (dye of dyes; track dye.name) {
+        <li class="ngwr-poster__dye">
+          <span class="ngwr-poster__sample" [style.background]="dye.tint"></span>
+          <strong>{{ dye.name }}</strong>
+          {{ dye.use }}
+        </li>
+      }
+    </ul>
+  </div>
+</div>

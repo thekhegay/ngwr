@@ -1,0 +1,21 @@
+@for (leaf of leaves(); track $index) {
+  <svg:path class="ngwr-camellia__leaf" [attr.d]="leaf.outline" />
+  <svg:path class="ngwr-camellia__ribs" [attr.d]="leaf.ribs" />
+}
+<svg:g class="ngwr-camellia__flower">
+  <svg:g class="ngwr-camellia__round" [style.transform-origin]="flower().origin">
+    @for (petal of flower().outer; track $index) {
+      <svg:path class="ngwr-camellia__petal" [attr.d]="petal.outline" />
+      <svg:path class="ngwr-camellia__folds" [attr.d]="petal.folds" />
+    }
+  </svg:g>
+  <svg:g class="ngwr-camellia__round ngwr-camellia__round--inner" [style.transform-origin]="flower().origin">
+    @for (petal of flower().inner; track $index) {
+      <svg:path class="ngwr-camellia__petal" [attr.d]="petal.outline" />
+      <svg:path class="ngwr-camellia__folds" [attr.d]="petal.folds" />
+    }
+  </svg:g>
+  <svg:path class="ngwr-camellia__stamens" [attr.d]="flower().stamens" />
+  <svg:path class="ngwr-camellia__pollen" [attr.d]="flower().pollen" />
+  <svg:path class="ngwr-camellia__eye" [attr.d]="flower().eye" />
+</svg:g>
