@@ -124,6 +124,12 @@ describe('WrBreadcrumbs', () => {
     expect(root().querySelector('.wr-breadcrumbs__separator')).toBeNull();
   });
 
+  it('leaves the default separator to the stylesheet, where a theme can reach it', () => {
+    expect(
+      root().querySelector<HTMLElement>('wr-breadcrumbs')!.style.getPropertyValue('--wr-breadcrumbs-separator')
+    ).toBe('');
+  });
+
   it('gives the drawn separator empty alternative text, so it is never announced', () => {
     // A SOURCE assertion: jsdom builds no accessibility tree and computes no
     // generated content. In a browser the trail read "Home, slash, Components,

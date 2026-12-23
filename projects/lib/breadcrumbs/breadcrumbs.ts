@@ -50,7 +50,11 @@ function cssString(value: string): string {
   },
 })
 export class WrBreadcrumbs {
-  /** Separator glyph between items. Any short string. @default '/' */
+  /**
+   * Separator glyph between items. Any short string. On the default, `/`, a theme
+   * may draw its own through `--wr-breadcrumbs-separator`.
+   * @default '/'
+   */
   readonly separator = input('/');
 
   /**
@@ -80,5 +84,8 @@ export class WrBreadcrumbs {
   // and the rest of the value is parsed as CSS — `/" url("…") "` computes to
   // `content: "/" url("…") ""`, an image the browser fetches. Escaping is the
   // whole fix, and it is lossless: a separator that IS a quote still renders.
-  protected readonly separatorValue = computed(() => `"${cssString(this.separator())}"`);
+  // The default stays in the stylesheet: inline, it would outrank a theme.
+  protected readonly separatorValue = computed(() =>
+    this.separator() === '/' ? null : `"${cssString(this.separator())}"`
+  );
 }
