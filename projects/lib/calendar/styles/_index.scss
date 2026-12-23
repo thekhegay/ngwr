@@ -60,6 +60,9 @@
   --wr-calendar-label-letter-spacing: normal;
   --wr-calendar-today-radius: var(--wr-calendar-day-radius);
   --wr-calendar-selected-shadow: none;
+  // The fill of what is chosen, apart from the accent: the focus outline takes
+  // its colour from the accent, which a gradient or `transparent` here leaves alone.
+  --wr-calendar-selected-bg: initial;
   --wr-calendar-range-bg: color-mix(in srgb, var(--wr-calendar-accent) 12%, transparent);
   --wr-calendar-range-preview-bg: color-mix(in srgb, var(--wr-calendar-accent) 6%, transparent);
   // A lamp under today's number, drawn once `--wr-calendar-today-lamp` is `''`.
@@ -362,7 +365,7 @@
     }
 
     &--selected {
-      background: var(--wr-calendar-accent);
+      background: var(--wr-calendar-selected-bg, var(--wr-calendar-accent));
       color: var(--wr-calendar-accent-contrast);
       font-weight: var(--wr-calendar-day-font-weight);
       box-shadow: var(--wr-calendar-selected-shadow);
@@ -467,7 +470,7 @@
     }
 
     &--selected {
-      background: var(--wr-calendar-accent);
+      background: var(--wr-calendar-selected-bg, var(--wr-calendar-accent));
       color: var(--wr-calendar-accent-contrast);
       font-weight: var(--wr-calendar-chip-font-weight);
       box-shadow: var(--wr-calendar-selected-shadow);

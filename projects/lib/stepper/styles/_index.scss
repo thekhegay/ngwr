@@ -345,7 +345,7 @@ $header-padding-block: 0.25rem;
     // and the line paints flush against the row's right edge, half an indicator
     // (14px) clear of every circle it is supposed to join.
     margin-block: var(--wr-stepper-connector-margin-block);
-    margin-inline: calc(var(--wr-stepper-indicator-size) / 2) 0;
+    margin-inline: calc((var(--wr-stepper-indicator-size) - var(--wr-stepper-connector-width)) / 2) 0;
     align-self: stretch;
     flex: 0 0 auto;
   }
@@ -382,7 +382,7 @@ $header-padding-block: 0.25rem;
     height: auto;
     // Logical for the same reason as the `--vertical` rule above.
     margin-block: var(--wr-stepper-connector-margin-block);
-    margin-inline: calc(var(--wr-stepper-indicator-size) / 2) 0;
+    margin-inline: calc((var(--wr-stepper-indicator-size) - var(--wr-stepper-connector-width)) / 2) 0;
     align-self: stretch;
     flex: 0 0 auto;
   }
