@@ -77,6 +77,8 @@ describe('WrCascader rounded', () => {
     expect(rounded.value).toBe('var(--wr-border-radius-pill)');
     expect(rounded.at).toBeGreaterThan(declared('.wr-cascader--lg', '--wr-cascader-radius').at);
     // The trigger is the box that draws it.
-    expect(declared('.wr-cascader__trigger', 'border-radius').value).toBe('var(--wr-cascader-radius)');
+    expect(declared('.wr-cascader__trigger', 'border-radius').value).toBe(
+      'var(--wr-corners, var(--wr-cascader-radius))'
+    );
   });
 });

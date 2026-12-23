@@ -23,6 +23,7 @@
   --wr-avatar-squircle-radius: 18%;
   --wr-avatar-img-opacity: 0;
   --wr-avatar-ring: var(--wr-border-strong);
+  --wr-avatar-shadow: inset 0 0 0 1px var(--wr-avatar-ring);
   // The most of the box projected initials may take, as a share of the size the
   // host publishes as `--wr-avatar-size`. Measured rather than picked: at 0.375
   // the widest capital pairs (`ЖШ`, `WW`) in Inter, Geist and the system face, at
@@ -49,7 +50,7 @@
   background-color: var(--wr-avatar-bg);
   // On the host, so a `color` a consumer sets beside its own background wins.
   color: var(--wr-avatar-content-color, inherit);
-  box-shadow: inset 0 0 0 1px var(--wr-avatar-ring);
+  box-shadow: var(--wr-avatar-shadow);
 
   // Zero specificity: a weight an app sets on its avatar wins.
   :where(&) {

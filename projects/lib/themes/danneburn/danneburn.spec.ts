@@ -73,8 +73,8 @@ const HOOKS: [
     '--wr-calendar-today-lamp-size',
     '0px',
     '.wr-calendar__day--today::after',
-    'inset-inline-start',
-    'calc(50% - var(--wr-calendar-today-lamp-size) / 2)',
+    'block-size',
+    'var(--wr-calendar-today-lamp-size)',
   ],
   [
     'calendar',
@@ -542,7 +542,7 @@ describe('danneburn hooks', { timeout: COMPILE_TIMEOUT }, () => {
     expect(tokens.get('--wr-corner-shape')).toBe('squircle');
     expect(tokens.get('--wr-corner-scale')).toBe('1.85');
     const css = compileSass("@use 'button/styles';");
-    expect(css).toContain('border-radius: calc(var(--wr-btn-radius) * var(--wr-corner-scale))');
+    expect(css).toContain('border-radius: var(--wr-corners, calc(var(--wr-btn-radius) * var(--wr-corner-scale)))');
     expect(css).not.toContain('* 1.85');
   });
 
@@ -570,8 +570,11 @@ describe('danneburn hooks', { timeout: COMPILE_TIMEOUT }, () => {
   });
 
   it('lays a foot of the cap on the side line of the cap, so the joint shows no step', () => {
+    expect(declared('tabs', '.wr-tabs').get('--wr-tabs-cap-feet-inset')).toBe(
+      'calc(var(--wr-tabs-indicator-width) - var(--wr-tabs-cap-foot))'
+    );
     expect(declared('tabs', '.wr-tabs__tab--active::after').get('inset')).toBe(
-      'auto calc(var(--wr-tabs-indicator-width) - var(--wr-tabs-cap-foot)) calc(-1 * var(--wr-tabs-indicator-width))'
+      'auto var(--wr-tabs-cap-feet-inset) calc(-1 * var(--wr-tabs-indicator-width))'
     );
   });
 

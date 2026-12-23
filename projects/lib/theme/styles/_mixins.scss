@@ -62,16 +62,23 @@
 /// control painted a near-rectangle — 2px of corner where a stadium
 /// wants 18.
 ///
+/// **A whole `border-radius` in place of the radius.** `--wr-corners` on the
+/// element the mixin ran on replaces both declarations, for a corner one length
+/// cannot say: `17px 22px 16px 25px / 23px 16px 25px 18px` is invalid inside
+/// the `calc()` above. The property is registered as non-inheriting in
+/// `_variables.scss`, so a child that runs the mixin keeps its own radius, and
+/// a pseudo-element needs the value on itself.
+///
 /// @example scss
 ///   .thing {
 ///     @include smooth-br(0.625rem);
 ///   }
 @mixin smooth-br($br) {
-  border-radius: $br;
+  border-radius: var(--wr-corners, #{$br});
 
   @supports (corner-shape: squircle) {
     corner-shape: var(--wr-corner-shape);
-    border-radius: calc(#{$br} * var(--wr-corner-scale));
+    border-radius: var(--wr-corners, calc(#{$br} * var(--wr-corner-scale)));
   }
 }
 

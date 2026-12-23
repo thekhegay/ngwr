@@ -3,6 +3,13 @@
 // These are the canonical knobs every component reads from. Consumers
 // override them on `:root` (or any subtree) without touching SCSS.
 
+// A whole `border-radius` for the element `smooth-br` ran on. Registered so it
+// does not inherit: set on a panel, it leaves the corners of what is inside.
+@property --wr-corners {
+  syntax: '*';
+  inherits: false;
+}
+
 :root {
   // Spacing — one scale for padding, margin AND gap.
   //

@@ -245,7 +245,7 @@ const HOOKS: [
     '18%',
     '.wr-avatar--squircle',
     'border-radius',
-    'var(--wr-avatar-squircle-radius)',
+    'var(--wr-corners, var(--wr-avatar-squircle-radius))',
   ],
   [
     'calendar',

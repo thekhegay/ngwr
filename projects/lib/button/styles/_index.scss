@@ -445,18 +445,26 @@
   filter: var(--wr-btn-group-filter);
 
   > .wr-btn {
+    // One hook a corner, for a theme whose corner is not one length: a corner
+    // takes `17px 23px`. Declared on the button, where its size sets
+    // `--wr-btn-radius`.
+    --wr-btn-group-start-start-radius: var(--wr-btn-radius);
+    --wr-btn-group-end-start-radius: var(--wr-btn-radius);
+    --wr-btn-group-start-end-radius: var(--wr-btn-radius);
+    --wr-btn-group-end-end-radius: var(--wr-btn-radius);
+
     border-radius: 0;
     margin-inline-start: calc(-1 * var(--wr-btn-border-width));
 
     &:first-child {
       margin-inline-start: 0;
-      border-start-start-radius: var(--wr-btn-radius);
-      border-end-start-radius: var(--wr-btn-radius);
+      border-start-start-radius: var(--wr-btn-group-start-start-radius);
+      border-end-start-radius: var(--wr-btn-group-end-start-radius);
     }
 
     &:last-child {
-      border-start-end-radius: var(--wr-btn-radius);
-      border-end-end-radius: var(--wr-btn-radius);
+      border-start-end-radius: var(--wr-btn-group-start-end-radius);
+      border-end-end-radius: var(--wr-btn-group-end-end-radius);
     }
 
     &:hover,

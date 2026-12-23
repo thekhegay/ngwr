@@ -58,6 +58,8 @@
   --wr-sidebar-row-active-color: var(--wr-color-primary-ink);
   --wr-sidebar-row-active-icon: var(--wr-color-primary);
   --wr-sidebar-row-active-indicator: var(--wr-color-primary);
+  // Below level 1 the bar on the guide is the mark, so the row has no fill.
+  --wr-sidebar-row-nested-active-bg: transparent;
   // The same mark on a level-1 row, at its start edge: off at 0, a bar at a
   // width. For a flat menu, which has no guide to carry one.
   --wr-sidebar-row-active-bar-width: 0;
@@ -297,7 +299,7 @@
   // as the guide and as tall as the row. The list's padding plus the guide is
   // exactly how far the guide sits behind the row's start.
   &__list &__row--active {
-    background: transparent;
+    background: var(--wr-sidebar-row-nested-active-bg);
 
     &::before {
       content: '';
