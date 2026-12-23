@@ -106,6 +106,13 @@ interface PlaceholderTally {
   indistinct: number;
 }
 
+/**
+ * Lands every change of state at once. Reduced motion does not stop a transition: a
+ * button that a demo turns on after the page went quiet fades its `opacity` from 0.6 to
+ * 1, and axe reports the contrast of a frame in the middle.
+ */
+const NO_TRANSITIONS = '*, *::before, *::after { transition: none !important; }';
+
 const THEMES = ['light', 'dark'] as const;
 type Theme = (typeof THEMES)[number];
 
@@ -198,6 +205,7 @@ async function audit(
     label: 'contrast',
     reason: 'refusing to report a theme that was never painted',
   });
+  await page.addStyleTag({ content: NO_TRANSITIONS });
 
   const results = await runAxe(page, null, {
     resultTypes: ['violations'],
