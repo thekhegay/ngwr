@@ -383,7 +383,9 @@ describe('WrBottomNav stylesheet', { timeout: COMPILE_TIMEOUT }, () => {
 
   it('draws the focus ring inset on items and rows', () => {
     for (const selector of ['.wr-bottom-nav__item:focus-visible', '.wr-bottom-nav__row:focus-visible']) {
-      expect(rule(css(), selector)).toContain('outline: var(--wr-focus-ring-width) solid var(--wr-focus-ring-color);');
+      expect(rule(css(), selector)).toContain(
+        'outline: var(--wr-focus-ring-width) var(--wr-focus-ring-style, solid) var(--wr-focus-ring-color);'
+      );
       expect(rule(css(), selector)).toContain('outline-offset: -2px;');
     }
   });

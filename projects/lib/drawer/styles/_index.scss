@@ -244,7 +244,6 @@
 
     margin: 0;
     padding: var(--wr-drawer-title-padding-y) var(--wr-drawer-title-padding-x);
-    background: var(--wr-drawer-title-bg);
     color: var(--wr-drawer-title-color);
     font-size: var(--wr-drawer-title-font-size);
     font-weight: var(--wr-drawer-title-font-weight);
@@ -254,6 +253,7 @@
 
     // Zero specificity: an app's own rule for its heading wins.
     :where(&) {
+      background: var(--wr-drawer-title-bg);
       font-family: var(--wr-drawer-title-font-family, inherit);
     }
   }
