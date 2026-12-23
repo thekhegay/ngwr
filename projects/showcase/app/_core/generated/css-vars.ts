@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2767 hook(s) across 123 page(s). A property is here only when the
+ * 2766 hook(s) across 123 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 85 declaration(s) are one component setting
@@ -2915,7 +2915,6 @@ export const CSS_VARS = {
       { name: "--wr-tabs-cap", default: "none", scope: ".wr-tabs" },
       { name: "--wr-tabs-cap-border", default: "0", scope: ".wr-tabs" },
       { name: "--wr-tabs-cap-feet", default: "none", scope: ".wr-tabs" },
-      { name: "--wr-tabs-cap-feet-inset", default: "calc(var(--wr-tabs-indicator-width) - var(--wr-tabs-cap-foot))", scope: ".wr-tabs" },
       { name: "--wr-tabs-cap-feet-radius", default: "0px", scope: ".wr-tabs" },
       { name: "--wr-tabs-cap-foot", default: "0px", scope: ".wr-tabs" },
       { name: "--wr-tabs-cap-radius", default: "0px", scope: ".wr-tabs" },

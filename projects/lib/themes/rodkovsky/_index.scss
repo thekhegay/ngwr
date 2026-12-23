@@ -1706,6 +1706,11 @@ $bars: (
   }
 }
 
+// A quiet button has no plate of its own, so on ink its text is the sheet.
+#{$scope} .wr-alert.wr-alert--offline .wr-btn:is(#{$ghost}):not(#{$off}, :hover, :active) {
+  --wr-btn-color: #{$sheet};
+}
+
 @each $name in (success, warning, danger) {
   #{$scope} .wr-alert.wr-alert--#{$name} {
     --wr-alert-border: var(--wr-color-#{$name});

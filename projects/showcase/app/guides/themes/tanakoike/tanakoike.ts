@@ -126,13 +126,13 @@ export default class ThemesTanakoikeGuidePageComponent {
 
   /** Cardboard bars, and the best day in the first colour of the palette. */
   protected readonly week: readonly WrBarChartDatum[] = [
-    { label: 'Mon', value: 142, color: 'var(--wr-tanakoike-kraft)' },
-    { label: 'Tue', value: 168, color: 'var(--wr-tanakoike-kraft)' },
-    { label: 'Wed', value: 155, color: 'var(--wr-tanakoike-kraft)' },
-    { label: 'Thu', value: 201, color: 'var(--wr-tanakoike-kraft)' },
+    { label: 'Mon', value: 142, color: 'var(--wr-tanakoike-kraft, var(--wr-chart-1))' },
+    { label: 'Tue', value: 168, color: 'var(--wr-tanakoike-kraft, var(--wr-chart-1))' },
+    { label: 'Wed', value: 155, color: 'var(--wr-tanakoike-kraft, var(--wr-chart-1))' },
+    { label: 'Thu', value: 201, color: 'var(--wr-tanakoike-kraft, var(--wr-chart-1))' },
     { label: 'Fri', value: 236 },
-    { label: 'Sat', value: 198, color: 'var(--wr-tanakoike-kraft)' },
-    { label: 'Sun', value: 148, color: 'var(--wr-tanakoike-kraft)' },
+    { label: 'Sat', value: 198, color: 'var(--wr-tanakoike-kraft, var(--wr-chart-1))' },
+    { label: 'Sun', value: 148, color: 'var(--wr-tanakoike-kraft, var(--wr-chart-1))' },
   ];
 
   protected readonly snippets = {
@@ -201,13 +201,13 @@ cities: WrDonutSegment[] = [
     bars: `<wr-bar-chart [data]="week" showValues />`,
     barsTs: `// Cardboard is a colour of the theme, so the bars name it.
 week: WrBarChartDatum[] = [
-  { label: 'Mon', value: 142, color: 'var(--wr-tanakoike-kraft)' },
-  { label: 'Tue', value: 168, color: 'var(--wr-tanakoike-kraft)' },
-  { label: 'Wed', value: 155, color: 'var(--wr-tanakoike-kraft)' },
-  { label: 'Thu', value: 201, color: 'var(--wr-tanakoike-kraft)' },
+  { label: 'Mon', value: 142, color: 'var(--wr-tanakoike-kraft, var(--wr-chart-1))' },
+  { label: 'Tue', value: 168, color: 'var(--wr-tanakoike-kraft, var(--wr-chart-1))' },
+  { label: 'Wed', value: 155, color: 'var(--wr-tanakoike-kraft, var(--wr-chart-1))' },
+  { label: 'Thu', value: 201, color: 'var(--wr-tanakoike-kraft, var(--wr-chart-1))' },
   { label: 'Fri', value: 236 },
-  { label: 'Sat', value: 198, color: 'var(--wr-tanakoike-kraft)' },
-  { label: 'Sun', value: 148, color: 'var(--wr-tanakoike-kraft)' },
+  { label: 'Sat', value: 198, color: 'var(--wr-tanakoike-kraft, var(--wr-chart-1))' },
+  { label: 'Sun', value: 148, color: 'var(--wr-tanakoike-kraft, var(--wr-chart-1))' },
 ];`,
 
     styles: `// styles.scss

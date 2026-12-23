@@ -570,11 +570,9 @@ describe('danneburn hooks', { timeout: COMPILE_TIMEOUT }, () => {
   });
 
   it('lays a foot of the cap on the side line of the cap, so the joint shows no step', () => {
-    expect(declared('tabs', '.wr-tabs').get('--wr-tabs-cap-feet-inset')).toBe(
-      'calc(var(--wr-tabs-indicator-width) - var(--wr-tabs-cap-foot))'
-    );
+    expect(declared('tabs', '.wr-tabs').get('--wr-tabs-cap-feet-inset')).toBe('initial');
     expect(declared('tabs', '.wr-tabs__tab--active::after').get('inset')).toBe(
-      'auto var(--wr-tabs-cap-feet-inset) calc(-1 * var(--wr-tabs-indicator-width))'
+      'auto var(--wr-tabs-cap-feet-inset, calc(var(--wr-tabs-indicator-width) - var(--wr-tabs-cap-foot))) calc(-1 * var(--wr-tabs-indicator-width))'
     );
   });
 
