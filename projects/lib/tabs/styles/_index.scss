@@ -52,6 +52,8 @@
   --wr-tabs-strip-margin: 0px;
   // A rim on a tab, for a theme whose open tab is a plate of its own.
   --wr-tabs-tab-shadow: none;
+  // Room round a tab, for a theme whose open tab stands taller than the rest.
+  --wr-tabs-tab-margin: 0px;
   // A lamp before the open tab's title, drawn once `--wr-tabs-lamp` is `''`.
   --wr-tabs-lamp: none;
   --wr-tabs-lamp-size: 0px;
@@ -170,6 +172,7 @@
     border-bottom: var(--wr-tabs-indicator-width) solid transparent;
     border-radius: var(--wr-tabs-tab-radius);
     box-shadow: var(--wr-tabs-tab-shadow);
+    margin: var(--wr-tabs-tab-margin);
     cursor: pointer;
     touch-action: manipulation;
     white-space: nowrap;
