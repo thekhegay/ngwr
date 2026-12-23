@@ -63,6 +63,9 @@
   --wr-tabs-tab-font-family: inherit;
   --wr-tabs-font-size: var(--wr-control-font-size-md);
   --wr-tabs-font-weight: var(--wr-font-weight-medium);
+  // The slant of a tab, and of the open one apart from the rest.
+  --wr-tabs-font-style: normal;
+  --wr-tabs-active-font-style: var(--wr-tabs-font-style);
   --wr-tabs-line-height: var(--wr-control-line-height-md);
   --wr-tabs-padding-y: var(--wr-space-md);
   --wr-tabs-padding-x: var(--wr-space-lg);
@@ -168,6 +171,7 @@
     font-family: var(--wr-tabs-tab-font-family, inherit);
     font-size: var(--wr-tabs-font-size);
     font-weight: var(--wr-tabs-font-weight);
+    font-style: var(--wr-tabs-font-style);
     line-height: var(--wr-tabs-line-height);
     border-bottom: var(--wr-tabs-indicator-width) solid transparent;
     border-radius: var(--wr-tabs-tab-radius);
@@ -201,6 +205,7 @@
       color: var(--wr-tabs-color-active);
       background: var(--wr-tabs-active-bg);
       border-bottom-color: var(--wr-tabs-indicator);
+      font-style: var(--wr-tabs-active-font-style);
     }
 
     &--active::before,

@@ -41,6 +41,8 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
   // A table flush inside a card sets the width to 0.
   --wr-table-frame-width: 1px;
   --wr-table-frame-color: var(--wr-table-border);
+  // The two sides of the frame, for a theme that rules a table above and below only.
+  --wr-table-frame-inline-width: var(--wr-table-frame-width);
   --wr-table-radius: var(--wr-border-radius-base);
   --wr-table-font-family: var(--wr-font-family-base);
   --wr-table-font-size: var(--wr-text-sm);
@@ -55,7 +57,9 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
   --wr-table-head-font-family: inherit;
   // The line under each row, and a mark on the first cell of a selected one.
   --wr-table-row-border-width: 1px;
-  --wr-table-row-border-style: solid;
+  // The same line as a whole `background` value, for a theme whose line is a
+  // pattern: a dotted border starts again in every cell and shows the joints.
+  --wr-table-row-line-bg: none;
   --wr-table-row-selected-shadow: none;
   // The text of a selected row, for a theme whose selection is a dark plate,
   // and the fill of every other row, for one that stripes a table.
@@ -66,6 +70,7 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
   --wr-table-row-clip: none;
   --wr-table-head-font-size: var(--wr-text-xs);
   --wr-table-head-font-weight: var(--wr-font-weight-semibold);
+  --wr-table-head-font-style: normal;
   --wr-table-row-hover: var(--wr-color-fill-subtle);
   // The padding of a header, body and footer cell at density 1, each multiplied
   // by `--wr-density-y` / `-x` where it is read. On the spacing scale, so a cell
@@ -174,6 +179,7 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
   isolation: isolate;
   width: 100%;
   border: var(--wr-table-frame-width) solid var(--wr-table-frame-color);
+  border-inline-width: var(--wr-table-frame-inline-width);
   @include theme.smooth-br(var(--wr-table-radius));
   overflow: hidden;
   font-family: var(--wr-table-font-family);
@@ -204,7 +210,12 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
       calc(var(--wr-table-cell-padding-x) * var(--wr-density-x, 1));
     text-align: start;
     vertical-align: middle;
-    border-bottom: var(--wr-table-row-border-width) var(--wr-table-row-border-style) var(--wr-table-border);
+    border-bottom: var(--wr-table-row-border-width) solid var(--wr-table-border);
+  }
+
+  // Zero specificity: an app's own `td` rule wins.
+  :where(&__td) {
+    background: var(--wr-table-row-line-bg);
   }
 
   &__th {
@@ -214,6 +225,7 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     border-bottom: var(--wr-table-head-border-width) solid var(--wr-table-head-border);
     color: var(--wr-table-head-color);
     font-weight: var(--wr-table-head-font-weight);
+    font-style: var(--wr-table-head-font-style);
     font-size: var(--wr-table-head-font-size);
     letter-spacing: var(--wr-table-head-letter-spacing);
     text-transform: var(--wr-table-head-transform);
@@ -655,6 +667,7 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     border-bottom: 1px solid var(--wr-table-border);
     color: var(--wr-table-head-color);
     font-weight: var(--wr-table-head-font-weight);
+    font-style: var(--wr-table-head-font-style);
     font-size: var(--wr-table-head-font-size);
     letter-spacing: var(--wr-table-head-letter-spacing);
     text-align: center;
@@ -862,8 +875,12 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
       }
     }
 
-    &:last-child .wr-table__td {
-      border-bottom: 0;
+    &:last-child {
+      --wr-table-row-line-bg: none;
+
+      .wr-table__td {
+        border-bottom: 0;
+      }
     }
   }
 
@@ -1441,6 +1458,8 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
 
   // One card per row.
   .wr-table--responsive .wr-table__tr {
+    --wr-table-row-line-bg: none;
+
     padding: var(--wr-table-card-row-padding-y) 0;
     border-bottom: 1px solid var(--wr-table-border);
   }
@@ -1467,6 +1486,7 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     font-family: var(--wr-table-head-font-family, inherit);
     font-size: var(--wr-table-head-font-size);
     font-weight: var(--wr-table-head-font-weight);
+    font-style: var(--wr-table-head-font-style);
     // Route through the same tokens as `&__th` instead of re-hard-coding the
     // treatment — card mode used to ignore `--wr-table-head-transform` entirely,
     // so a consumer who opted out still got capitals on mobile.
@@ -1846,6 +1866,7 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
   color: var(--wr-table-head-color, var(--wr-color-on-surface-muted));
   font-family: var(--wr-table-head-font-family, var(--wr-table-font-family, var(--wr-font-family-base)));
   font-weight: var(--wr-table-head-font-weight, var(--wr-font-weight-semibold));
+  font-style: var(--wr-table-head-font-style, normal);
   font-size: var(--wr-table-head-font-size, var(--wr-text-xs));
   letter-spacing: var(--wr-table-head-letter-spacing, var(--wr-tracking-normal));
   text-transform: var(--wr-table-head-transform, none);

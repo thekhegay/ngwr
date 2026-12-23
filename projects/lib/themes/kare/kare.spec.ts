@@ -47,11 +47,11 @@ const HOOKS: [
   [
     'table',
     '.wr-table',
-    '--wr-table-row-border-style',
-    'solid',
-    '.wr-table__th, .wr-table__td',
-    'border-bottom',
-    'var(--wr-table-row-border-width) var(--wr-table-row-border-style) var(--wr-table-border)',
+    '--wr-table-row-line-bg',
+    'none',
+    ':where(.wr-table__td)',
+    'background',
+    'var(--wr-table-row-line-bg)',
   ],
   ['tabs', '.wr-tabs', '--wr-tabs-tab-margin', '0px', '.wr-tabs__tab', 'margin', 'var(--wr-tabs-tab-margin)'],
 ];
@@ -327,7 +327,7 @@ describe('kare theme', { timeout: COMPILE_TIMEOUT }, () => {
     const patterns = new Set<string>();
     for (let index = 1; index <= 5; index++) {
       const bar = themeOf(`.wr-bar-chart__series-bar[data-wr-series="${index}"]`);
-      const key = themeOf(`.wr-chart-legend__item[data-wr-series="${index}"]`);
+      const key = themeOf(`.wr-bar-chart .wr-chart-legend__item[data-wr-series="${index}"]`);
       expect(bar.get('--wr-bar-chart-bar-image-size'), `${index}`).toMatch(/, 4px 4px$/);
       const pattern = (bar.get('--wr-bar-chart-bar-image') ?? '').split('transparent 0), ').at(-1) ?? '';
       expect(key.get('--wr-chart-legend-dot-image'), `${index}`).toContain(pattern);
@@ -337,7 +337,7 @@ describe('kare theme', { timeout: COMPILE_TIMEOUT }, () => {
   });
 
   it('draws the lines of a table in dots, and the track of what is ahead in the pattern', () => {
-    expect(themeOf('.wr-table').get('--wr-table-row-border-style')).toBe('dotted');
+    expect(themeOf('.wr-table').get('--wr-table-row-line-bg')).toMatch(/ 2px 1px round no-repeat$/);
     expect(themeOf('.wr-progress').get('--wr-progress-bar')).toBe(DOTS);
   });
 

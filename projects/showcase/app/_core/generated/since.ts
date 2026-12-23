@@ -72,6 +72,7 @@ export const SINCE = {
   "guides/themes/ratzlaff": "17.12.0",
   "guides/themes/rodkovsky": "17.12.0",
   "guides/themes/tanakoike": "17.12.0",
+  "guides/themes/tufte": "17.12.0",
   "reference/components/bottom-nav": "17.2.0",
   "reference/components/comment": "15.5.0",
   "reference/components/copy-value": "16.0.0",

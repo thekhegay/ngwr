@@ -29,11 +29,13 @@
   --wr-calendar-label-padding-x: var(--wr-space-sm);
   --wr-calendar-label-font-size: var(--wr-text-sm);
   --wr-calendar-label-font-weight: var(--wr-font-weight-semibold);
+  --wr-calendar-label-font-style: normal;
   --wr-calendar-label-line-height: var(--wr-text-base-leading);
   // The `Today` button under the grid.
   --wr-calendar-today-button-font-size: var(--wr-calendar-label-font-size);
   --wr-calendar-weekday-font-size: var(--wr-text-xs);
   --wr-calendar-weekday-font-weight: var(--wr-font-weight-semibold);
+  --wr-calendar-weekday-font-style: normal;
   --wr-calendar-weekday-line-height: var(--wr-text-base-leading);
   --wr-calendar-weekday-letter-spacing: var(--wr-tracking-wider);
   --wr-calendar-weekday-text-transform: uppercase;
@@ -59,6 +61,7 @@
   --wr-calendar-label-text-transform: none;
   --wr-calendar-label-letter-spacing: normal;
   --wr-calendar-today-radius: var(--wr-calendar-day-radius);
+  --wr-calendar-today-font-style: normal;
   --wr-calendar-selected-shadow: none;
   // The fill of what is chosen, apart from the accent: the focus outline takes
   // its colour from the accent, which a gradient or `transparent` here leaves alone.
@@ -126,6 +129,7 @@
     font-family: inherit;
     font-size: var(--wr-calendar-label-font-size);
     font-weight: var(--wr-calendar-label-font-weight);
+    font-style: var(--wr-calendar-label-font-style);
     line-height: var(--wr-calendar-label-line-height);
     border-radius: var(--wr-calendar-day-radius);
     cursor: pointer;
@@ -158,6 +162,7 @@
     font-family: inherit;
     font-size: var(--wr-calendar-today-button-font-size);
     font-weight: var(--wr-calendar-label-font-weight);
+    font-style: var(--wr-calendar-label-font-style);
     line-height: var(--wr-calendar-cell-size);
     border-radius: var(--wr-calendar-day-radius);
     cursor: pointer;
@@ -239,6 +244,7 @@
     color: var(--wr-calendar-muted);
     font-size: var(--wr-calendar-weekday-font-size);
     font-weight: var(--wr-calendar-weekday-font-weight);
+    font-style: var(--wr-calendar-weekday-font-style);
     line-height: var(--wr-calendar-weekday-line-height);
     text-transform: var(--wr-calendar-weekday-text-transform);
     letter-spacing: var(--wr-calendar-weekday-letter-spacing);
@@ -310,6 +316,7 @@
       // keeps the bare accent: a 1px border is a graphic, held to 3:1.
       color: var(--wr-calendar-today-color);
       font-weight: var(--wr-calendar-day-font-weight);
+      font-style: var(--wr-calendar-today-font-style);
 
       // The ring is a shadow, which forced colors drops. The focus ring wins while focused.
       @media (forced-colors: active) {

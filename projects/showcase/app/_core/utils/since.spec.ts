@@ -334,6 +334,7 @@ describe('the surfaces that draw it', () => {
       'Beckston',
       'Ratzlaff',
       'Kare',
+      'Tufte',
       'Scrollbar',
       'State in the address',
       'Eject a component',

@@ -1297,7 +1297,8 @@ $bar:
   --wr-table-bg: #{$page};
   --wr-table-color: #{$ink};
   --wr-table-border: #{$ink};
-  --wr-table-row-border-style: dotted;
+  --wr-table-row-border-width: 0px;
+  --wr-table-row-line-bg: linear-gradient(90deg, #{$ink} 50%, transparent 0) 0 100% / 2px 1px round no-repeat;
   --wr-table-head-bg: #{$page};
   --wr-table-head-color: #{$ink};
   --wr-table-head-border: #{$ink};
@@ -1718,7 +1719,8 @@ $patterns: (
     --wr-bar-chart-bar-image-size: #{$frame-all-size}, 4px 4px;
   }
 
-  #{$scope} .wr-chart-legend__item[data-wr-series='#{$index}'] {
+  // The key of a bar alone: a slice and a line are flat colour.
+  #{$scope} .wr-bar-chart .wr-chart-legend__item[data-wr-series='#{$index}'] {
     --wr-chart-legend-dot-image: #{$frame-all}, #{$pattern};
     --wr-chart-legend-dot-image-size: #{$frame-all-size}, 4px 4px;
   }

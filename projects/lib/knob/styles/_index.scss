@@ -22,6 +22,10 @@
     // which the component writes on this element.
     --wr-knob-handle-radius: calc(var(--wr-knob-stroke, 8) * 0.5px);
     --wr-knob-handle-color: var(--wr-knob-value-color);
+    // The width of the ring and of the arc on it, in the same units: both are
+    // `strokeWidth` wide unless a theme draws a thin ring under a thicker arc.
+    --wr-knob-track-width: calc(var(--wr-knob-stroke, 8) * 1px);
+    --wr-knob-value-width: calc(var(--wr-knob-stroke, 8) * 1px);
 
     position: relative;
     display: inline-block;
@@ -64,6 +68,14 @@
 
   :where(&__track, &__value) {
     stroke-linecap: var(--wr-knob-linecap);
+  }
+
+  :where(&__track) {
+    stroke-width: var(--wr-knob-track-width);
+  }
+
+  :where(&__value) {
+    stroke-width: var(--wr-knob-value-width);
   }
 
   // Zero specificity: an app's own rule for the handle wins.

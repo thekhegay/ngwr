@@ -420,6 +420,7 @@ export const DOC_ROUTES: Readonly<
   "guides/themes/ratzlaff": {"title":"Ratzlaff","kind":"Guide","labels":["Core"],"description":"What has a colour is gel, what is plain is white plastic, and one number sets the gloss of both."},
   "guides/themes/rodkovsky": {"title":"Rodkovsky","kind":"Guide","labels":["Core"],"description":"A poster of the twenties: warm paper, ink, red, blue and ochre, condensed capitals and double frames."},
   "guides/themes/tanakoike": {"title":"Tanakoike","kind":"Guide","labels":["Core"],"description":"A white page, cardboard, flat planes of colour and one line drawn by hand."},
+  "guides/themes/tufte": {"title":"Tufte","kind":"Guide","labels":["Core"],"description":"Ink on the data alone: almost no frame and no fill. What is chosen is set in italic, over a red rule where a mark is wanted."},
   "guides/theming": {"title":"Theming","kind":"Guide","labels":["Core"],"description":"Load the theme, switch light and dark, and rebrand the palette."},
   "guides/tokens/colors": {"title":"Colors","kind":"Guide","labels":["Tokens","Reference"],"description":"The `--wr-color-*` tokens, and which one to use for fills, text and borders."},
   "guides/tokens/density": {"title":"Density","kind":"Guide","labels":["Tokens"],"description":"Make every control tighter or roomier with one setting."},

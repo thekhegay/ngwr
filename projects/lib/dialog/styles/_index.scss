@@ -93,6 +93,7 @@
   --wr-dialog-font-family: var(--wr-font-family-base);
   --wr-dialog-title-font-size: var(--wr-text-lg);
   --wr-dialog-title-font-weight: var(--wr-font-weight-semibold);
+  --wr-dialog-title-font-style: normal;
   --wr-dialog-title-line-height: var(--wr-text-base-leading);
   // The title as a plate across the window.
   --wr-dialog-title-bg: transparent;
@@ -250,6 +251,7 @@
     color: var(--wr-dialog-title-color);
     font-size: var(--wr-dialog-title-font-size);
     font-weight: var(--wr-dialog-title-font-weight);
+    font-style: var(--wr-dialog-title-font-style);
     line-height: var(--wr-dialog-title-line-height);
     border-bottom: 1px solid var(--wr-dialog-border);
 

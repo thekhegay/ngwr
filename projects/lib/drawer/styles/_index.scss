@@ -230,6 +230,7 @@
     --wr-drawer-title-padding-x: var(--wr-space-xl);
     --wr-drawer-title-font-size: var(--wr-text-lg);
     --wr-drawer-title-font-weight: var(--wr-font-weight-semibold);
+    --wr-drawer-title-font-style: normal;
     // The 1rem text box, not the one paired with an 18px font: `__close` is
     // centred on this line box by hand (see `inset-block-start` below), so the
     // two are a solved pair.
@@ -244,6 +245,7 @@
     color: var(--wr-drawer-title-color);
     font-size: var(--wr-drawer-title-font-size);
     font-weight: var(--wr-drawer-title-font-weight);
+    font-style: var(--wr-drawer-title-font-style);
     line-height: var(--wr-drawer-title-line-height);
     border-bottom: 1px solid var(--wr-drawer-title-border);
   }

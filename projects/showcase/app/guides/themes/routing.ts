@@ -15,4 +15,5 @@ export default [
   { path: t.beckston.path, loadComponent: () => import('./beckston/beckston') },
   { path: t.ratzlaff.path, loadComponent: () => import('./ratzlaff/ratzlaff') },
   { path: t.kare.path, loadComponent: () => import('./kare/kare') },
+  { path: t.tufte.path, loadComponent: () => import('./tufte/tufte') },
 ] satisfies Routes;

@@ -27,6 +27,7 @@
   --wr-tag-font-family: var(--wr-font-family-base);
   --wr-tag-font-size: var(--wr-text-xs);
   --wr-tag-font-weight: var(--wr-font-weight-medium);
+  --wr-tag-font-style: normal;
   // `normal`, not a fixed `1rem`: a 16px line box against the font's own 15px
   // content area leaves half a pixel of leading per side, Blink floors it, and
   // the label paints 1px high — 3px above / 4px below, while an adornment icon
@@ -74,6 +75,7 @@
   font-family: var(--wr-tag-font-family);
   font-size: var(--wr-tag-font-size);
   font-weight: var(--wr-tag-font-weight);
+  font-style: var(--wr-tag-font-style);
   line-height: var(--wr-tag-line-height);
   transition:
     color var(--wr-transition-base),

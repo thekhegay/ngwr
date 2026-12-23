@@ -75,7 +75,13 @@
         }
       </div>
     }
-    <div #trackEl class="wr-bar-chart__track" data-wr-hold [style.--wr-bar-chart-zero]="zero()">
+    <div
+      #trackEl
+      class="wr-bar-chart__track"
+      data-wr-hold
+      [style.--wr-bar-chart-zero]="zero()"
+      [style.--wr-bar-chart-step]="step()"
+    >
       @if (showGrid()) {
         <!-- Under the bars: a line at every tick of the value axis. -->
         <div class="wr-bar-chart__grid" aria-hidden="true">
