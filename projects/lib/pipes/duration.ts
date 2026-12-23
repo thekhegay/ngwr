@@ -5,11 +5,12 @@
  * found in the LICENSE file at https://github.com/thekhegay/ngwr/blob/main/LICENSE
  */
 
-import { LOCALE_ID, Pipe, inject } from '@angular/core';
+import { Pipe } from '@angular/core';
 import type { PipeTransform } from '@angular/core';
 
-import { wrIntlListFormat, wrIntlNumberFormat } from 'ngwr/utils';
+import { wrIntlListFormat, wrIntlNumberFormat, wrLocale } from 'ngwr/utils';
 
+import { lastText } from './last-text';
 import type { WrDurationStyle, WrDurationUnit } from './types';
 
 /** Each unit's length in milliseconds, largest first. */
@@ -136,9 +137,10 @@ export function wrFormatDuration(
 }
 
 /**
- * A span of milliseconds as clock digits, as units or as a timer, in Angular's
- * `LOCALE_ID`. See {@link wrFormatDuration} for the three styles and the edge
- * cases.
+ * A span of milliseconds as clock digits, as units or as a timer, in
+ * `wrLocale()`: the interface language of `provideWrI18n()`, or `LOCALE_ID` in
+ * an app without it. See {@link wrFormatDuration} for the three styles and the
+ * edge cases.
  *
  * @example
  * ```html
@@ -148,12 +150,15 @@ export function wrFormatDuration(
  * {{ 3723000 | wrDuration: 'timer' }}   <!-- "01:02:03"     -->
  * ```
  */
-@Pipe({ name: 'wrDuration' })
+// eslint-disable-next-line @angular-eslint/no-pipe-impure -- a pure pipe cannot follow a language switch
+@Pipe({ name: 'wrDuration', pure: false })
 export class WrDuration implements PipeTransform {
-  private readonly locale = inject(LOCALE_ID);
+  private readonly locale = wrLocale();
+  private readonly cached = lastText();
 
   transform(value: number | string | null | undefined, style: WrDurationStyle = 'clock'): string {
-    return wrFormatDuration(value, this.locale, style);
+    const locale = this.locale();
+    return this.cached([value, style, locale], () => wrFormatDuration(value, locale, style));
   }
 }
 

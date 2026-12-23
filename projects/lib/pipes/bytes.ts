@@ -5,10 +5,12 @@
  * found in the LICENSE file at https://github.com/thekhegay/ngwr/blob/main/LICENSE
  */
 
-import { LOCALE_ID, Pipe, inject } from '@angular/core';
+import { Pipe } from '@angular/core';
 import type { PipeTransform } from '@angular/core';
 
-import { wrIntlNumberFormat } from 'ngwr/utils';
+import { wrIntlNumberFormat, wrLocale } from 'ngwr/utils';
+
+import { lastText } from './last-text';
 
 /**
  * Binary magnitudes, as the `Intl` unit that labels each one. The COUNTING is
@@ -63,33 +65,21 @@ function format(locale: string, value: number, unit: number, fractionDigits: num
  * {{ 0 | wrBytes }}               <!-- en: "0 B"      ru: "0 Б"                   -->
  * ```
  *
- * **Both halves come from `Intl`, and the unit table is not the catalog's.** The
- * number always did need `LOCALE_ID` — it went through `toFixed`, which writes a
- * full stop in every language, so a German page read `1.2 KB` beside its own
- * `1,2` everywhere else — and the three formatting pipes beside this one
- * (`wrDate`, `wrNumber`, `wrPlural`) had injected it since they shipped.
- *
- * The unit could not follow them into `ngwr/i18n`, and the reason is the pipe
- * rather than the strings: a PURE pipe is re-invoked only when its argument
- * changes, so a catalog that lands after the first render — which is every
- * `provideWrI18nHttpLoader` app — would never reach it, and the pipe would be
- * correct under the static loader and silently English under the other one.
- * `LOCALE_ID` is a constant, so `Intl` has no such failure mode, and it knows
- * every locale ICU ships rather than the twenty-two this package translates.
- *
- * One visible change in English and it is the only one: `KB` became `kB`, which
- * is what CLDR calls that unit. `B`, the space before it and every other
- * magnitude read exactly as they did — see `format` for the part of that which
- * is not free.
+ * **Both halves come from `Intl`, and the unit table is not the catalog's**, so
+ * every locale ICU ships is covered. The locale is `wrLocale()`: the interface
+ * language of `provideWrI18n()`, or `LOCALE_ID` in an app without it.
  *
  * {@link wrFormatBytes} is the same output as a function.
  */
-@Pipe({ name: 'wrBytes' })
+// eslint-disable-next-line @angular-eslint/no-pipe-impure -- a pure pipe cannot follow a language switch
+@Pipe({ name: 'wrBytes', pure: false })
 export class WrBytes implements PipeTransform {
-  private readonly locale = inject(LOCALE_ID);
+  private readonly locale = wrLocale();
+  private readonly cached = lastText();
 
   transform(value: number | string | null | undefined, decimals = 1): string {
-    return wrFormatBytes(value, this.locale, decimals);
+    const locale = this.locale();
+    return this.cached([value, decimals, locale], () => wrFormatBytes(value, locale, decimals));
   }
 }
 

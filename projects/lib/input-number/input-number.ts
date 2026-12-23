@@ -9,11 +9,9 @@ import { coerceBooleanProperty, coerceNumberProperty } from '@angular/cdk/coerci
 import {
   Component,
   type ElementRef,
-  LOCALE_ID,
   ViewEncapsulation,
   computed,
   effect,
-  inject,
   input,
   model,
   output,
@@ -33,6 +31,7 @@ import {
   wrDecimalCompare,
   wrDecimalMultiply,
   wrDecimalRound,
+  wrLocale,
 } from 'ngwr/utils';
 
 import type { WrInputNumberMode, WrInputNumberValue } from './types';
@@ -106,8 +105,9 @@ function asBound<M extends WrInputNumberMode>(bound: number): NonNullable<WrInpu
  * default, `string | null` under `mode="decimal"`, where the digits are kept
  * exact (see `WrInputNumberValue`).
  *
- * Locale comes from Angular's `LOCALE_ID` — input-number intentionally does
- * NOT depend on `ngwr/date` so it can be used in date-free apps.
+ * The separators and digits are those of `wrLocale()`: the interface language
+ * of `provideWrI18n()`, or `LOCALE_ID` in an app without it. A language switch
+ * prints the value again, a focused field on blur, and leaves `value` alone.
  *
  * @example
  * ```html
@@ -283,10 +283,10 @@ export class WrInputNumber<M extends WrInputNumberMode = 'number'> implements Fo
   /** Emitted on blur, and by the clear (×) button, so a bound field can mark itself touched. */
   readonly touch = output<void>();
 
-  private readonly locale = inject(LOCALE_ID);
-  private readonly separators = resolveSeparators(this.locale);
-  private readonly numerals = resolveNumerals(this.locale);
-  private readonly group = groupPattern(this.separators.group);
+  private readonly locale = wrLocale();
+  private readonly separators = computed(() => resolveSeparators(this.locale()));
+  private readonly numerals = computed(() => resolveNumerals(this.locale()));
+  private readonly group = computed(() => groupPattern(this.separators().group));
 
   /** Text currently in the input (may be partial / invalid mid-type). */
   protected readonly text = signal<string>('');
@@ -537,9 +537,10 @@ export class WrInputNumber<M extends WrInputNumberMode = 'number'> implements Fo
    * come out as their ASCII forms.
    */
   private toAscii(text: string): string {
+    const numerals = this.numerals();
     return [...text]
       .map(ch => {
-        const digit = this.numerals.indexOf(ch);
+        const digit = numerals.indexOf(ch);
         return digit < 0 ? ch : String(digit);
       })
       .join('')
@@ -559,7 +560,7 @@ export class WrInputNumber<M extends WrInputNumberMode = 'number'> implements Fo
    */
   private parseDecimal(raw: string): string | null {
     // fa and ar-EG write U+066B and U+066C, which the `.` and `,` rule never sees.
-    const { decimal, group } = this.separators;
+    const { decimal, group } = this.separators();
     const ownMarks = decimal !== '.' && decimal !== ',';
     let text = this.toAscii(raw.trim()).replace(/[\s'\u2019]/g, '');
     if (ownMarks) text = text.replaceAll(group, '').replaceAll(decimal, '.');
@@ -593,13 +594,14 @@ export class WrInputNumber<M extends WrInputNumberMode = 'number'> implements Fo
   private parse(raw: string): number | null {
     const trimmed = raw.trim();
     if (!trimmed) return null;
-    const halves = this.toAscii(trimmed).split(this.separators.decimal);
+    const halves = this.toAscii(trimmed).split(this.separators().decimal);
     if (halves.length > 2) return null;
     let whole = halves[0];
-    if (this.group) {
-      const groups = whole.split(this.group);
+    const group = this.group();
+    if (group) {
+      const groups = whole.split(group);
       if (groups.length > 1) {
-        if (!this.groupedLikeLocale(groups)) return null;
+        if (!this.groupedLikeLocale(groups, group)) return null;
         whole = groups.join('');
       }
     }
@@ -616,16 +618,16 @@ export class WrInputNumber<M extends WrInputNumberMode = 'number'> implements Fo
    * the locale itself would print for those digits: threes in en-US, `1,23,456`
    * in en-IN.
    */
-  private groupedLikeLocale(groups: string[]): boolean {
+  private groupedLikeLocale(groups: string[], group: RegExp): boolean {
     const sign = /^[+-]/.exec(groups[0])?.[0] ?? '';
     const lead = groups[0].slice(sign.length);
     const digits = [lead, ...groups.slice(1)].join('');
     if (!lead || !/^\d+$/.test(digits)) return false;
-    const printed = new Intl.NumberFormat(this.locale, {
+    const printed = new Intl.NumberFormat(this.locale(), {
       useGrouping: 'always',
       maximumFractionDigits: 0,
     } as unknown as Intl.NumberFormatOptions).format(BigInt(digits));
-    const expected = this.toAscii(printed).split(this.group!);
+    const expected = this.toAscii(printed).split(group);
     return expected.length === groups.length && expected.every((g, i) => g === (i === 0 ? lead : groups[i]));
   }
 
@@ -638,7 +640,7 @@ export class WrInputNumber<M extends WrInputNumberMode = 'number'> implements Fo
       // The string's own places, so `'1.50'` shows as typed; `decimals` fixes them.
       const point = canonical.indexOf('.');
       const places = d ?? Math.min(100, point < 0 ? 0 : canonical.length - point - 1);
-      const formatter = new Intl.NumberFormat(this.locale, {
+      const formatter = new Intl.NumberFormat(this.locale(), {
         minimumFractionDigits: places,
         maximumFractionDigits: places,
         useGrouping: true,
@@ -646,7 +648,7 @@ export class WrInputNumber<M extends WrInputNumberMode = 'number'> implements Fo
       // ES2023 formats a decimal string exactly; the lib typings here stop at ES2022.
       return formatter.format(canonical as unknown as number);
     }
-    const formatter = new Intl.NumberFormat(this.locale, {
+    const formatter = new Intl.NumberFormat(this.locale(), {
       minimumFractionDigits: d ?? 0,
       maximumFractionDigits: d ?? 20,
       useGrouping: true,
