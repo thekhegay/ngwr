@@ -37,7 +37,7 @@ import type { FormValueControl } from '@angular/forms/signals';
 import { finalize, from, isObservable, take, tap } from 'rxjs';
 
 import { WrEmpty } from 'ngwr/empty';
-import { useFormFieldAria } from 'ngwr/form';
+import { WR_FORM_FIELD, useFormFieldAria } from 'ngwr/form';
 import { useI18nFormatter, useI18nText, wrReadI18nText } from 'ngwr/i18n';
 import { WR_OVERLAY, WrOutsideClick, wrFollowDirection } from 'ngwr/overlay';
 import { WrMark } from 'ngwr/pipes';
@@ -254,6 +254,8 @@ export class WrTree<TId = string> implements FormValueControl<unknown> {
   /** The surrounding `<wr-form-field>`'s error state. @internal */
   protected readonly fieldAria = useFormFieldAria();
 
+  private readonly field = inject(WR_FORM_FIELD, { optional: true });
+
   // Overlay-mode inputs (ignored when openOn='inline')
 
   /** Render shape. @default 'inline' */
@@ -292,6 +294,12 @@ export class WrTree<TId = string> implements FormValueControl<unknown> {
     const placeholder = this.resolvedPlaceholder();
     return placeholder ? placeholder : this.labelText();
   });
+
+  /** The field's label, which names the overlay trigger unless `[ariaLabel]` was set. */
+  protected readonly triggerLabelledBy = computed(() => (this.ariaLabel() ? null : this.fieldAria.labelledBy()));
+
+  /** Id the field's `<label for>` points at. Only the overlay trigger takes it. */
+  protected readonly controlId = computed(() => this.field?.controlId() ?? null);
 
   /** Show a clear-all (×) button on the trigger when at least one node is selected. @default true */
   readonly clearable = input(true, { transform: coerceBooleanProperty });
