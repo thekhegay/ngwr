@@ -126,6 +126,26 @@ describe('a date panel with a time row', () => {
   });
 });
 
+describe('a read-only field with something beside it', () => {
+  it.each([
+    ['tanakoike', 'var(--wr-tanakoike-edge-focus)'],
+    ['ratzlaff', 'var(--wr-ratzlaff-focus)'],
+  ])('%s still shows its focus', (theme, border) => {
+    const focus = setOn(theme, /\.wr-input-group:has\(> \.wr-input\[readonly\]\):focus-within$/);
+    expect(focus.get('--wr-input-group-border')).toBe(border);
+  });
+});
+
+describe('the count over the icon of a collapsed sidebar', () => {
+  it.each(['ratzlaff', 'tanakoike', 'yamaeda', 'imhof', 'tufte'])('%s puts it on an opaque plate', theme => {
+    const row = setOn(theme, /\.wr-sidebar--collapsed \.wr-sidebar__row$/);
+    for (const state of ['badge-bg', 'badge-hover-bg']) {
+      expect(row.get(`--wr-sidebar-${state}`)).toBeDefined();
+      expect(row.get(`--wr-sidebar-${state}`)).not.toContain('transparent');
+    }
+  });
+});
+
 describe('the chips of a field', () => {
   it('beckston gives them no plate, so none shows on the fill of the pointer', () => {
     const { of } = themeSheet('beckston');

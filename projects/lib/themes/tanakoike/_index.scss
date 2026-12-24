@@ -692,6 +692,7 @@ $pill: ".wr-input--rounded, [rounded]:not([rounded='false'])";
   }
 
   &:has(> .wr-input[readonly]):focus-within {
+    @include field-focus(input-group);
     --wr-input-group-bg: transparent;
   }
 
@@ -1793,6 +1794,12 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 // The full inset would leave an icon a row narrower than itself.
 #{$scope} .wr-sidebar--collapsed {
   --wr-sidebar-padding: 0.25rem;
+}
+
+// A count over the corner of an icon hides it: the same tints, opaque.
+#{$scope} .wr-sidebar--collapsed .wr-sidebar__row {
+  --wr-sidebar-badge-bg: color-mix(in srgb, var(--wr-tanakoike-side-ink) 12%, var(--wr-sidebar-bg));
+  --wr-sidebar-badge-hover-bg: color-mix(in srgb, var(--wr-tanakoike-side-ink) 28%, var(--wr-sidebar-bg));
 }
 
 #{$scope} .wr-sidebar__row--active {
