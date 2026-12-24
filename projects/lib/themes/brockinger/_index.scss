@@ -1690,6 +1690,11 @@ $tinted: ();
   --wr-btn-ghost-bg-hover: #{$fill-strong};
 }
 
+
+  // A label in ink has the contrast to spare for a press darker than that.
+  &:not(#{intent(primary)}, #{intent(success)}, #{intent(warning)}, #{intent(danger)}, #{intent(info)}) {
+    --wr-btn-ghost-bg-active: color-mix(in srgb, #{$ink} 10%, #{$fill-strong});
+  }
 // A pressed quiet button stands on a fill its role's ink is short of 4.5:1 on.
 @each $name in success, danger {
   #{$scope} .wr-btn:is(#{intent($name)}):is(#{$ghost}):not(#{$off}, .wr-btn--pressed):active,

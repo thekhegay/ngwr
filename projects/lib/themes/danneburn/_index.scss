@@ -1991,6 +1991,11 @@ $tinted: ();
   --wr-btn-ghost-bg-hover: #{$silver-2};
 }
 
+
+  // A label in ink has the contrast to spare for a press darker than that.
+  &:not(#{intent(success)}, #{intent(warning)}, #{intent(danger)}, #{intent(info)}) {
+    --wr-btn-ghost-bg-active: color-mix(in srgb, #{$ink} 10%, #{$silver-2});
+  }
 // A pressed quiet button stands on a fill its warning ink is short of 4.5:1 on.
 #{$scope} .wr-btn:is(#{intent(warning)}):is(#{$ghost}):not(#{$off}, .wr-btn--pressed):active,
 #{$scope} .wr-table__tr .wr-btn:is(#{intent(warning)}):is(#{$ghost}):not(#{$off}, .wr-btn--pressed):hover {
