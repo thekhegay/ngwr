@@ -669,18 +669,18 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 // second pixel is inside it.
 @mixin trigger($block, $name) {
   --wr-#{$block}-color: #{$ink};
-  --wr-#{$block}-bg: var(--wr-danneburn-field);
+  --wr-#{$block}-bg: var(--wr-danneburn-field) padding-box;
   --wr-#{$block}-border: var(--wr-danneburn-edge);
   --wr-#{$block}-border-focus: var(--wr-danneburn-edge-focus);
   --wr-#{$block}-shadow: #{line(var(--wr-danneburn-edge))};
   --wr-#{$block}-focus-shadow: #{line(var(--wr-danneburn-edge-focus), 2px)};
 
   &:hover:not(.wr-#{$name}--disabled, .wr-#{$name}--readonly, .wr-#{$name}--open, :focus-within) {
-    --wr-#{$block}-bg: var(--wr-danneburn-field-hover);
+    --wr-#{$block}-bg: var(--wr-danneburn-field-hover) padding-box;
   }
 
   &:is(.wr-#{$name}--open, :focus-within):not(.wr-#{$name}--disabled, .wr-#{$name}--readonly) {
-    --wr-#{$block}-bg: #{$page};
+    --wr-#{$block}-bg: #{$page} padding-box;
   }
 
   &.wr-#{$name}--disabled {
@@ -815,6 +815,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-table-filter-search-border: transparent;
   --wr-table-filter-search-shadow: none;
   --wr-table-filter-search-focus-shadow: #{line($ink, 2px)};
+  --wr-table-filter-check-radius: 0.375rem;
   --wr-table-filter-check-bg: #{$page};
   --wr-table-filter-check-border: #{$ink};
   --wr-table-filter-item-hover-bg: #{$silver};

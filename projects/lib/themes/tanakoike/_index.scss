@@ -1009,6 +1009,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-table-filter-search-border: #{$line};
   --wr-table-filter-search-shadow: #{brush($line, 1px)};
   --wr-table-filter-search-focus-shadow: #{brush($main-ink, 3px)};
+  --wr-table-filter-check-radius: 29% 37% 25% 41% / 37% 29% 41% 29%;
   --wr-table-filter-check-bg: #{$paper};
   --wr-table-filter-check-border: #{$line};
   --wr-table-filter-item-hover-bg: #{$tint};

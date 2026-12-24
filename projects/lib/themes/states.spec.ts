@@ -96,3 +96,17 @@ describe('the selection bar', () => {
     expect(bars).toEqual([]);
   });
 });
+
+describe('shapes', () => {
+  it.each(['danneburn', 'tanakoike'])('%s rounds a tick box of a table filter as its checkbox', theme => {
+    const radius = setOn(theme, /\.wr-table-filter__panel$/).get('--wr-table-filter-check-radius');
+    const boxes = setOn(theme, /\.wr-checkbox(:is\(\.wr-checkbox--sm, \[size=sm\]\))?$/);
+    expect(radius).toBe(boxes.get('--wr-checkbox-radius'));
+  });
+
+  it.each(['cascader', 'tree-trigger'])('danneburn keeps the fill of %s inside its line', name => {
+    const block = name === 'tree-trigger' ? 'tree--combobox' : name;
+    const rest = setOn('danneburn', new RegExp(`\\.wr-${block}$`));
+    expect(rest.get(`--wr-${name}-bg`)).toBe('var(--wr-danneburn-field) padding-box');
+  });
+});
