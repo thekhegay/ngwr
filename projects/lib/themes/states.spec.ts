@@ -117,6 +117,21 @@ describe('a date panel with a time row', () => {
     }
   );
 
+  it('ratzlaff draws it as the one plate a range with times is', () => {
+    const { of } = themeSheet('ratzlaff');
+    const calendar = of('.wr-date-time-panel .wr-calendar');
+    const frame = of('.wr-date-range-panel').get('--wr-date-range-panel-border');
+    expect(calendar.get('--wr-calendar-bg')).toBe('var(--wr-color-surface)');
+    expect(calendar.get('--wr-calendar-border')).toBe(frame);
+    expect(of('.wr-date-time-panel__time').get('--wr-date-time-panel-time-border')).toBe(frame);
+  });
+
+  it('kare leaves the shadow to the pane, which would cut it off inside', () => {
+    const { of } = themeSheet('kare');
+    expect(of('.wr-date-picker-overlay .wr-calendar').get('--wr-calendar-shadow')).toBe('none');
+    expect(of('.wr-date-picker-overlay:has(.wr-calendar)').get('--wr-date-picker-panel-shadow')).toBeUndefined();
+  });
+
   it.each(['tanakoike', 'yamaeda', 'imhof'])('%s closes it in the corners of its pane', theme => {
     const { of } = themeSheet(theme);
     const corners = of('.wr-calendar').get('--wr-corners');

@@ -1258,9 +1258,10 @@ $bar:
   }
 }
 
-// A calendar that opens from a field brings its line and its shadow.
-#{$scope} .wr-date-picker-overlay:has(.wr-calendar) {
-  --wr-date-picker-panel-shadow: none;
+// The pane of a field scrolls, which cuts the shadow of what it holds, so the
+// pane has the shadow and the calendar in it has none.
+#{$scope} .wr-date-picker-overlay .wr-calendar {
+  --wr-calendar-shadow: none;
 }
 
 #{$scope} .wr-date-time-panel__time {

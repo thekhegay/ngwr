@@ -1369,8 +1369,14 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   }
 }
 
+// With a time row the two are one plate, as a range with times is.
+#{$scope} .wr-date-time-panel .wr-calendar {
+  --wr-calendar-bg: var(--wr-color-surface);
+  --wr-calendar-border: #{$line};
+}
+
 #{$scope} .wr-date-time-panel__time {
-  --wr-date-time-panel-time-border: #{$hair};
+  --wr-date-time-panel-time-border: #{$line};
 }
 
 #{$scope} .wr-date-range-panel {
