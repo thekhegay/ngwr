@@ -1410,6 +1410,16 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-sidebar-row-active-indicator: #{$ink};
 }
 
+// Icons alone leave no room beside the line, so there is none: the ring goes
+// around the current icon.
+#{$scope} .wr-sidebar.wr-sidebar--collapsed {
+  --wr-sidebar-list-bg: none;
+  --wr-sidebar-row-bg: transparent;
+  --wr-sidebar-row-hover-bg: #{$sunk};
+  --wr-sidebar-row-active-bg: #{ring(36px, 4px, $ink, $card)} center / 36px 36px no-repeat;
+  --wr-beckston-row-here: var(--wr-sidebar-row-active-bg);
+}
+
 // The current row keeps its ring under the pointer.
 #{$scope} .wr-sidebar__row--active {
   --wr-sidebar-row-hover-bg: var(--wr-beckston-row-here);

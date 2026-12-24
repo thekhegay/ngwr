@@ -1112,6 +1112,8 @@ describe('WrSidebar collapsed', () => {
     expect(components.getAttribute('aria-expanded')).toBe('true');
     expect(panel()!.classList).toContain('wr-sidebar');
     expect(panel()!.querySelector('.wr-sidebar__heading')!.textContent).toBe('Components');
+    // Level 1 of the panel's own list, so the current page wears a fill and not a bar on a guide.
+    expect(panel()!.querySelectorAll('.wr-sidebar__inner > li > .wr-sidebar__row--level-1').length).toBeGreaterThan(0);
     const graph = [...panel()!.querySelectorAll('a')].find(a => a.textContent.includes('Graph'))!;
 
     graph.click();
@@ -1141,7 +1143,9 @@ describe('WrSidebar collapsed', () => {
     await settle();
 
     const [, components] = rows();
-    expect(components.classList).toContain('wr-sidebar__row--holds-active');
+    expect([...components.classList]).toEqual(
+      expect.arrayContaining(['wr-sidebar__row--holds-active', 'wr-sidebar__row--active'])
+    );
     expect(spoken(components)).toBe('Components, 12 pages, contains the current page');
   });
 

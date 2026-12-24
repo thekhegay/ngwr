@@ -565,18 +565,13 @@
       display: none;
     }
 
-    // No room for the dot, so the group wears the current page's own tint.
-    .wr-sidebar__row--holds-active {
-      background: var(--wr-sidebar-row-active-bg);
-      color: var(--wr-sidebar-row-active-color);
+    .wr-sidebar__row--group {
+      cursor: pointer;
+    }
 
-      .wr-sidebar__icon {
-        color: var(--wr-sidebar-row-active-icon);
-      }
-
-      .wr-sidebar__count {
-        background: var(--wr-sidebar-row-active-badge-bg);
-      }
+    // Over the ancestor's icon colour: a group holding the current page has both.
+    .wr-sidebar__row--active .wr-sidebar__icon {
+      color: var(--wr-sidebar-row-active-icon);
     }
   }
 
@@ -586,8 +581,7 @@
     text-transform: uppercase;
   }
 
-  // The pages of a collapsed group. No guide beside them, so the current one
-  // wears the tint a level-1 row does.
+  // Over the pages of a collapsed group.
   &__heading {
     padding: var(--wr-sidebar-row-padding-y) var(--wr-sidebar-row-padding-x);
     color: var(--wr-sidebar-row-color);
@@ -599,10 +593,6 @@
     &:where(a):hover {
       text-decoration: underline;
     }
-  }
-
-  &--panel &__row--level-2.wr-sidebar__row--active {
-    background: var(--wr-sidebar-row-active-bg);
   }
 }
 

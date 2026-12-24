@@ -455,8 +455,10 @@ export class WrSidebar {
         const id = `${parentId}-${index}`;
         const group = isGroup(entry);
         const open = group && opened.has(key);
-        const rail = collapsed && level === 1;
-        const sub = group ? build(entry.children, level + 1, key, id, visible && (open || rail)) : null;
+        const rail = collapsed && parentKey === '';
+        // The pages of a panel are the first level of a list of their own.
+        const subLevel = rail ? level : level + 1;
+        const sub = group ? build(entry.children, subLevel, key, id, visible && (open || rail)) : null;
         const isActive = active.has(key);
         const below = sub?.holds ?? false;
         holds ||= isActive || below;
@@ -472,7 +474,8 @@ export class WrSidebar {
         if (group) classes.push('wr-sidebar__row--group');
         if (isAction(entry)) classes.push('wr-sidebar__row--action');
         if (!group && !url && !action) classes.push('wr-sidebar__row--disabled');
-        if (isActive) classes.push('wr-sidebar__row--active');
+        // A collapsed group has no room for a dot, so it wears the current row's look.
+        if (isActive || (rail && holdsActive)) classes.push('wr-sidebar__row--active');
         if (ancestor) classes.push('wr-sidebar__row--ancestor');
         if (holdsActive) classes.push('wr-sidebar__row--holds-active');
 
