@@ -58,7 +58,7 @@
 
   <ngwr-doc-section
     title="Overlays are not no-ops on the server"
-    description="`WrToast.show()` and `WrDialog.open()` also run on the server and ship the overlay in the HTML, so call them from `afterNextRender`."
+    description="`WrToast.show()` and `WrDialog.open()` also run on the server and ship the overlay in the HTML, so call them from `afterNextRender`. A `<wr-drawer>` that is open there draws nothing and opens in the browser."
   >
     <ngwr-doc-code [code]="snippets.overlayGuard" language="angular-ts" />
   </ngwr-doc-section>
