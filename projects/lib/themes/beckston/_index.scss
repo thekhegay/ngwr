@@ -596,7 +596,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-select-focus-shadow: #{inset($focus)};
   --wr-select-padding-y: calc(var(--wr-control-padding-y-md) - 1px);
   --wr-select-padding-x: calc(var(--wr-control-padding-x-md) - 1px);
-  --wr-select-chip-bg: #{$card};
+  --wr-select-chip-bg: transparent;
   --wr-select-chip-color: #{$ink};
   --wr-select-chip-remove-hover-bg: #{$hair};
   --wr-select-chip-more-bg: transparent;
@@ -675,7 +675,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 }
 
 #{$scope} .wr-tree--combobox {
-  --wr-tree-chip-bg: #{$card};
+  --wr-tree-chip-bg: transparent;
   --wr-tree-chip-color: #{$ink};
   --wr-tree-chip-remove-hover-bg: #{$hair};
   --wr-tree-chip-more-bg: transparent;
