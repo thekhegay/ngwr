@@ -1817,11 +1817,6 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     .wr-stepper__indicator {
     --wr-stepper-indicator-font-size: 0px;
   }
-
-  // The component paints the line after the current step too.
-  .wr-stepper__header:not(.wr-stepper__header--completed) .wr-stepper__connector {
-    --wr-stepper-accent: #{$hair};
-  }
 }
 
 // The way is told by green dots, whatever sign the app names.

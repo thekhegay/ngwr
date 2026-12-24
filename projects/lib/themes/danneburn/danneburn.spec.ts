@@ -903,11 +903,7 @@ describe('danneburn theme', { timeout: COMPILE_TIMEOUT }, () => {
 
   it('leaves the line ahead of the current step a hair', () => {
     expect(themeOf('.wr-stepper').get('--wr-stepper-accent')).toBe(INK);
-    expect(
-      themeOf('.wr-stepper .wr-stepper__header:not(.wr-stepper__header--completed) .wr-stepper__connector').get(
-        '--wr-stepper-accent'
-      )
-    ).toBe('var(--wr-danneburn-hair)');
+    expect(themeOf('.wr-stepper').get('--wr-stepper-connector')).toBe('var(--wr-danneburn-hair)');
   });
 
   it('darkens the hair and the muted text under prefers-contrast: more', () => {
