@@ -112,10 +112,10 @@ export class WrTheme {
   /** The named theme on top of the scheme, or `null` for the default look. Change it with {@link setName}. */
   readonly name: Signal<WrThemeName | null>;
 
-  private readonly _name = signal<WrThemeName | null>(this.initialName());
+  private readonly nameState = signal<WrThemeName | null>(this.initialName());
 
   constructor() {
-    this.name = this._name.asReadonly();
+    this.name = this.nameState.asReadonly();
 
     // Browser only. A server write would serialise into the prerendered
     // `<html style>` and pin every visitor to the server's guess — `auto` there
@@ -142,7 +142,7 @@ export class WrTheme {
     // The name is an attribute rather than a style, so a theme stylesheet can
     // scope to it and an overlay under `<body>` is inside the scope.
     effect(() => {
-      const name = this._name();
+      const name = this.nameState();
       const root = this.doc.documentElement;
       if (name) root.setAttribute(WR_THEME_ATTRIBUTE, name);
       else root.removeAttribute(WR_THEME_ATTRIBUTE);
@@ -166,7 +166,7 @@ export class WrTheme {
    */
   setName(name: WrThemeName | null): void {
     if (name !== null && !isThemeName(name)) return;
-    this._name.set(name);
+    this.nameState.set(name);
     const key = this.nameStorageKey();
     // An empty string is the stored form of "no theme": a removed key would
     // hand the next visit back to `defaultName`.

@@ -93,12 +93,12 @@ export class WrDialogRef<C, R = unknown> {
   private readonly focusMonitor: FocusMonitor | null;
 
   /**
-   * @param _overlayRef the overlay the dialog is mounted in.
    * @param injector what `closeWhen()` runs its watcher in. `WrDialog.open()`
    *   passes the root injector; a ref built without one cannot watch.
    */
   constructor(
-    private readonly _overlayRef: OverlayRef,
+    /** Underlying overlay ref — escape hatch for advanced cases. */
+    public readonly overlayRef: OverlayRef,
     private readonly injector?: Injector
   ) {
     // Resolved now: the injector may be gone by the time the dialog closes.
@@ -148,7 +148,7 @@ export class WrDialogRef<C, R = unknown> {
     this.focusTrap = null;
     const restore = this.previouslyFocused;
     this.previouslyFocused = null;
-    this._overlayRef.dispose();
+    this.overlayRef.dispose();
     // Drop the destroyed component so a retained ref doesn't pin its instance,
     // host element and view in memory.
     this.componentRef = null;
@@ -270,10 +270,5 @@ export class WrDialogRef<C, R = unknown> {
         complete: () => resolve(undefined),
       });
     });
-  }
-
-  /** Underlying overlay ref — escape hatch for advanced cases. */
-  get overlayRef(): OverlayRef {
-    return this._overlayRef;
   }
 }
