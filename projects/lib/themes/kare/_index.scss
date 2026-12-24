@@ -1449,6 +1449,10 @@ $bar:
   &:dir(rtl) {
     --wr-breadcrumbs-separator: '◂';
   }
+
+  .wr-breadcrumbs__link:hover {
+    --wr-breadcrumbs-link-decoration: underline 2px;
+  }
 }
 
 // The current item of a menu is the negative, and the pointer frames a row.

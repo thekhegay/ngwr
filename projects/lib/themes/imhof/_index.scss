@@ -1832,6 +1832,10 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     linear-gradient(to bottom left, transparent 50%, #{$muted} 50.5%) right / 50% 100% no-repeat;
   --wr-breadcrumbs-separator-width: 10px;
   --wr-breadcrumbs-separator-height: 8px;
+
+  .wr-breadcrumbs__link:hover {
+    --wr-breadcrumbs-link-decoration: underline 2px;
+  }
 }
 
 // A menu at the side is the green of a slope. The current row is a plane of

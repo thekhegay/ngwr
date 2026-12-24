@@ -601,8 +601,12 @@ $bare: ':has(> .wr-btn__label:empty)';
 #{$scope} .wr-btn:not(#{$quiet}, #{$off}, .wr-btn--pressed) {
   @include paint($ink, $card, $line);
 
-  &:is(:hover, :active) {
+  &:hover {
     @include paint($ink, $main-soft, $main);
+  }
+
+  &:active {
+    @include paint($ink, $sunk, $main);
   }
 }
 
@@ -629,8 +633,12 @@ $bare: ':has(> .wr-btn__label:empty)';
   #{$scope} .wr-btn:is(#{intent($name)}):is(#{$outlined}):not(#{$quiet}, #{$off}, .wr-btn--pressed) {
     @include paint($word, $card, $word);
 
-    &:is(:hover, :active) {
+    &:hover {
       @include paint($word, $tint, $word);
+    }
+
+    &:active {
+      @include paint($word, $sunk, $word);
     }
   }
 
@@ -1822,6 +1830,10 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-breadcrumbs-separator-bg: #{dot(var(--wr-color-success), 3px)};
   --wr-breadcrumbs-separator-width: 6px;
   --wr-breadcrumbs-separator-height: 6px;
+
+  .wr-breadcrumbs__link:hover {
+    --wr-breadcrumbs-link-decoration: underline 2px;
+  }
 }
 
 // A menu at the side is mint. Its rows are leaves, and the current one is a

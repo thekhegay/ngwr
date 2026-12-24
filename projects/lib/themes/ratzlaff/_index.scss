@@ -1636,6 +1636,10 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-breadcrumbs-link-decoration: underline;
   --wr-breadcrumbs-separator-color: #{$muted};
   --wr-breadcrumbs-current-font-weight: 400;
+
+  .wr-breadcrumbs__link:hover {
+    --wr-breadcrumbs-link-decoration: underline 2px;
+  }
 }
 
 // A menu down the side: a pale blue plane, each row a capsule, and the current

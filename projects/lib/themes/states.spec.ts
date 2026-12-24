@@ -1,0 +1,73 @@
+/**
+ * @license
+ *
+ * Use of this source code is governed by an MIT-style license that can be
+ * found in the LICENSE file at https://github.com/thekhegay/ngwr/blob/main/LICENSE
+ */
+
+import { describe, expect, it } from 'vitest';
+
+import { declarations, selectors, sheet, themeSheet } from './spec-theme';
+
+/** What the theme sets on the selectors that end in `end`, under any scope. */
+function setOn(theme: string, end: RegExp): Map<string, string> {
+  const found = new Map<string, string>();
+  for (const rule of themeSheet(theme).themed) {
+    if (!selectors(rule.selector).some(selector => end.test(selector))) continue;
+    for (const [property, value] of declarations(rule.body)) found.set(property, value);
+  }
+  return found;
+}
+
+describe('a field answers the pointer', () => {
+  it.each(['input', 'input-group', 'textarea', 'select', 'cascader', 'tree-trigger'])(
+    'beckston sinks %s, which a light scheme can show',
+    name => {
+      const block = name === 'tree-trigger' ? 'tree--combobox' : name;
+      const hover = setOn('beckston', new RegExp(`\\.wr-${block}(:not\\([^)]*\\))?(:where\\()?:hover:not`));
+      expect(hover.get(`--wr-${name}-bg`)).toBe('var(--wr-beckston-sunk)');
+    }
+  );
+
+  it('tufte draws the line of a text area', () => {
+    const hover = setOn('tufte', /\.wr-textarea:not\([^)]*\):hover/);
+    expect(hover.get('--wr-textarea-border')).toBe('var(--wr-tufte-line)');
+  });
+});
+
+describe('a button answers the pointer and a press', () => {
+  it('danneburn turns an info button, which is ink already, to silver', () => {
+    const hover = setOn('danneburn', /:is\(\.wr-btn--info, \[color=info\]\):not\(.*\):hover$/);
+    expect(hover.get('--wr-btn-bg')).toBe('var(--wr-danneburn-silver)');
+  });
+
+  it.each([
+    ['beckston', 'outlined', /\.wr-btn--outlined.*:hover$/, /\.wr-btn--outlined.*:active$/],
+    ['yamaeda', 'outlined', /\.wr-btn--outlined.*:hover$/, /\.wr-btn--outlined.*:active$/],
+    ['yamaeda', 'default', /\.wr-btn:not\(\.wr-btn--ghost.*\):hover$/, /\.wr-btn:not\(\.wr-btn--ghost.*\):active$/],
+  ])('%s presses its %s button apart from its hover', (theme, _, hover, active) => {
+    expect(setOn(theme, active).get('--wr-btn-bg')).not.toBe(setOn(theme, hover).get('--wr-btn-bg'));
+  });
+
+  it('howlivan moves the label of a quiet button under a press', () => {
+    const press = setOn('howlivan', /\.wr-btn--ghost.*:not\(:has\(.*\)\):active:not\(.*\)$/);
+    expect(press.get('--wr-btn-label-shift')).toBe('1px');
+  });
+});
+
+describe('a breadcrumb link answers the pointer', () => {
+  it('takes its line from the hook under the pointer', () => {
+    const hover = sheet('breadcrumbs').filter(rule => rule.selector.includes('.wr-breadcrumbs__link:hover'));
+    expect(hover.map(rule => declarations(rule.body).get('text-decoration')).filter(Boolean)).toEqual([
+      'var(--wr-breadcrumbs-link-decoration)',
+    ]);
+  });
+
+  it.each(['tanakoike', 'beckston', 'ratzlaff', 'kare', 'tufte', 'yamaeda', 'imhof', 'howlivan'])(
+    '%s thickens it',
+    theme => {
+      const hover = setOn(theme, /\.wr-breadcrumbs__link:hover$/);
+      expect(hover.get('--wr-breadcrumbs-link-decoration')).toMatch(/^underline [23]px$/);
+    }
+  );
+});

@@ -256,7 +256,10 @@ inject(WrTheme).setName('beckston');`,
   protected readonly field: readonly Change[] = [
     { what: 'At rest', how: 'A plate in a 2px line with 4px corners. 40px tall.' },
     { what: 'Label', how: 'Semibold, above the field. The hint stands at the far end of the same line.' },
-    { what: 'Under the pointer', how: 'The line darkens. It shows in the dark scheme, where the line is grey.' },
+    {
+      what: 'Under the pointer',
+      how: 'A sunk fill. In the dark scheme, where the line is grey, the line darkens too.',
+    },
     { what: 'Focused', how: 'A 3px line in the colour of focus, drawn inward.' },
     { what: 'Invalid', how: 'A red line, with the error in red at the far end of the label.' },
     { what: 'Disabled', how: 'A sunk fill in a hair, with muted text.' },

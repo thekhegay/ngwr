@@ -641,6 +641,10 @@ $any-intent: '#{intent(primary)}, #{intent(success)}, #{intent(warning)}, #{inte
 
   &:not(#{$bare}) {
     --wr-btn-label-shift: 0px;
+
+    &:active:not(#{$off}, .wr-btn--pressed) {
+      --wr-btn-label-shift: 1px;
+    }
   }
 
   &#{$bare}:hover:not(#{$off}, .wr-btn--pressed) {
@@ -2019,6 +2023,10 @@ $own-fill: '.wr-tag, .wr-badge, .wr-alert, .wr-btn:not(#{$ghost}), .wr-chip, .wr
 
   &:dir(rtl) {
     --wr-breadcrumbs-separator: '/';
+  }
+
+  .wr-breadcrumbs__link:hover {
+    --wr-breadcrumbs-link-decoration: underline 2px;
   }
 }
 

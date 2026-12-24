@@ -923,7 +923,7 @@ export const CSS_VARS = {
       { name: "--wr-breadcrumbs-gap", default: "var(--wr-space-sm)", scope: ".wr-breadcrumbs" },
       { name: "--wr-breadcrumbs-item-max-width", default: "16rem", scope: ".wr-breadcrumbs" },
       { name: "--wr-breadcrumbs-link-color", default: "var(--wr-color-primary-ink)", scope: ".wr-breadcrumbs" },
-      { name: "--wr-breadcrumbs-link-decoration", default: "none", scope: ".wr-breadcrumbs" },
+      { name: "--wr-breadcrumbs-link-decoration", default: "none", scope: ".wr-breadcrumbs", overrides: 1 },
       { name: "--wr-breadcrumbs-link-gap", default: "var(--wr-space-sm)", scope: ".wr-breadcrumbs" },
       { name: "--wr-breadcrumbs-link-radius", default: "var(--wr-border-radius-sm)", scope: ".wr-breadcrumbs" },
       { name: "--wr-breadcrumbs-separator", default: "'/'", scope: ".wr-breadcrumbs", host: true },

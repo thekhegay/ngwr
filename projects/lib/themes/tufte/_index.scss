@@ -736,6 +736,10 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-textarea-border-hover: #{$line};
   --wr-textarea-shadow: none;
 
+  &:hover:not(.wr-textarea--readonly, .wr-textarea--disabled, .wr-textarea--focused) {
+    --wr-textarea-border: #{$line};
+  }
+
   &.wr-textarea--readonly {
     --wr-textarea-bg: transparent;
     --wr-textarea-border: transparent;
@@ -1464,6 +1468,10 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
   &:dir(rtl) {
     --wr-breadcrumbs-separator: '‹';
+  }
+
+  .wr-breadcrumbs__link:hover {
+    --wr-breadcrumbs-link-decoration: underline 2px;
   }
 }
 

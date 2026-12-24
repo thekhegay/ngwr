@@ -251,7 +251,7 @@ $intents: (primary, success, warning, danger, info);
 
 // Buttons. A plate in the line. A colour is a plane that darkens a step under
 // the pointer and one more under a press, an outlined one takes the tint of its
-// role, and a quiet one is underlined text.
+// role and a hair under a press, and a quiet one is underlined text.
 $ghost: ".wr-btn--ghost, [ghost]:not([ghost='false'])";
 $outlined: ".wr-btn--outlined, [outlined]:not([outlined='false'])";
 // A toolbar button draws its own flat states.
@@ -331,8 +331,12 @@ $large: ".wr-btn--lg, [size='lg']";
   #{$scope} .wr-btn:is(#{intent($name)}):is(#{$outlined}):not(#{$quiet}, #{$off}, .wr-btn--pressed) {
     @include paint(var(--wr-color-#{$name}-ink), $card, var(--wr-color-#{$name}-ink));
 
-    &:is(:hover, :active) {
+    &:hover {
       @include paint(var(--wr-color-#{$name}-ink), var(--wr-color-#{$name}-soft), var(--wr-color-#{$name}-ink));
+    }
+
+    &:active {
+      @include paint(var(--wr-color-#{$name}-ink), $hair, var(--wr-color-#{$name}-ink));
     }
   }
 
@@ -435,14 +439,20 @@ $large: ".wr-btn--lg, [size='lg']";
   --wr-kbd-radius: 0.25rem;
 }
 
-// Fields. A plate in the line, 40px tall. The pointer darkens the line, work
-// draws it 3px in the colour of focus, and a wrong value turns it red.
+// Fields. A plate in the line, 40px tall. The pointer sinks the fill and
+// darkens a grey line, work draws it 3px in the colour of focus, and a wrong
+// value turns it red.
 @mixin field-rest($block) {
   --wr-#{$block}-bg: #{$card};
   --wr-#{$block}-border: var(--wr-beckston-edge);
   --wr-#{$block}-border-hover: var(--wr-beckston-edge-hover);
   --wr-#{$block}-border-width: 2px;
   --wr-#{$block}-shadow: none;
+}
+
+@mixin field-hover($block) {
+  --wr-#{$block}-bg: #{$sunk};
+  --wr-#{$block}-border: var(--wr-beckston-edge-hover);
 }
 
 // Read only: no fill, in a hair.
@@ -469,6 +479,11 @@ $large: ".wr-btn--lg, [size='lg']";
   --wr-input-color: #{$ink};
   @include field-rest(input);
 
+  // `:where`, so the field of a group keeps the group's fill.
+  &:where(:hover:not(:focus, :disabled, [readonly])) {
+    @include field-hover(input);
+  }
+
   &[readonly] {
     @include field-fixed(input);
   }
@@ -492,6 +507,10 @@ $large: ".wr-btn--lg, [size='lg']";
   --wr-input-group-clear-hover-color: #{$ink};
   --wr-input-group-toggle-hover-bg: #{$sunk};
   --wr-input-group-toggle-hover-color: #{$ink};
+
+  &:hover:not(:focus-within, :has(> .wr-input:disabled), :has(> .wr-input[readonly])) {
+    @include field-hover(input-group);
+  }
 
   &:has(> .wr-input[readonly]) {
     @include field-fixed(input-group);
@@ -533,6 +552,10 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-textarea-actions-color: #{$muted};
   --wr-textarea-resize-color: #{$muted};
   --wr-textarea-clear-hover-bg: #{$sunk};
+
+  &:hover:not(.wr-textarea--readonly, .wr-textarea--disabled, .wr-textarea--focused) {
+    @include field-hover(textarea);
+  }
 
   &.wr-textarea--readonly {
     @include field-fixed(textarea);
@@ -593,6 +616,10 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     --wr-select-padding-x: calc(var(--wr-control-padding-x-lg) - 1px);
   }
 
+  &:hover:not(.wr-select--disabled, .wr-select--readonly, .wr-select--open, :focus-within) {
+    @include field-hover(select);
+  }
+
   &.wr-select--readonly {
     @include field-fixed(select);
   }
@@ -619,7 +646,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-#{$block}-focus-shadow: #{inset($focus, 2px)};
 
   &:hover:not(.wr-#{$name}--disabled, .wr-#{$name}--readonly, .wr-#{$name}--open, :focus-within) {
-    --wr-#{$block}-border: var(--wr-beckston-edge-hover);
+    @include field-hover($block);
     --wr-#{$block}-shadow: inset 0 0 0 1px var(--wr-beckston-edge-hover);
   }
 
@@ -1347,6 +1374,10 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-breadcrumbs-separator-bg: #{$route};
   --wr-breadcrumbs-separator-width: 26px;
   --wr-breadcrumbs-separator-height: 6px;
+
+  .wr-breadcrumbs__link:hover {
+    --wr-breadcrumbs-link-decoration: underline 2px;
+  }
 }
 
 // A menu: the line runs down its start edge, each row has a tick on it and the

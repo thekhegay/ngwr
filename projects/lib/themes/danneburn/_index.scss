@@ -315,7 +315,12 @@ $off: ':is([disabled], :disabled, .wr-btn--aria-disabled):not(.wr-btn--loading)'
     @include paint(var(--wr-color-#{$name}-contrast), var(--wr-color-#{$name}), var(--wr-color-#{$name}));
 
     &:hover {
-      @include negative;
+      // Info is ink already, so it takes the silver of a quiet button.
+      @if $name == info {
+        @include paint($ink, $silver, $ink);
+      } @else {
+        @include negative;
+      }
     }
 
     &:active {
