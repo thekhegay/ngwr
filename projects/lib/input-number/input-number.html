@@ -6,7 +6,7 @@
   (cleared)="touch.emit()"
 >
   @if (prefix(); as p) {
-    <span wrInputPrefix>{{ p }}</span>
+    <span wrInputPrefix [attr.id]="prefixId">{{ p }}</span>
   }
   <input
     #input
@@ -28,7 +28,7 @@
     (keydown)="onKeydown($event)"
   />
   @if (suffix(); as s) {
-    <span wrInputSuffix>{{ s }}</span>
+    <span wrInputSuffix [attr.id]="suffixId">{{ s }}</span>
   }
   @if (showSteppers()) {
     <div class="wr-input-number__steppers" wrInputSuffix>
