@@ -1941,8 +1941,8 @@ $own-fill: '.wr-tag, .wr-badge, .wr-alert, .wr-btn:not(#{$ghost}), .wr-chip, .wr
 #{$scope} .wr-stepper {
   // A groove whichever way it lies: the shade, and the light a pixel down and
   // a pixel along.
-  --wr-stepper-connector: #{'1px 1px / 100% 100% no-repeat'} #{$lo};
-  --wr-stepper-connector-image: linear-gradient(#{$hi}, #{$hi});
+  --wr-stepper-connector: #{$lo};
+  --wr-stepper-connector-image: linear-gradient(#{$hi}, #{$hi}) #{'1px 1px / 100% 100% no-repeat'};
   --wr-stepper-connector-width: 2px;
   --wr-stepper-indicator-size: 1.75rem;
   --wr-stepper-indicator-radius: 0px;

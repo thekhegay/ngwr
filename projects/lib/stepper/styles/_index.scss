@@ -360,7 +360,7 @@ $header-padding-block: 0.25rem;
 
   &__header--completed + &__header &__connector,
   &__header--completed &__connector {
-    background-color: var(--wr-stepper-accent);
+    background: var(--wr-stepper-connector-image), var(--wr-stepper-accent);
   }
 
   &__body {
