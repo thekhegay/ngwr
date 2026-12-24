@@ -52,6 +52,19 @@ describe('WrQr', () => {
     expect(host().style.background).toBe('rgb(238, 238, 238)');
   });
 
+  it('has its size before anything is painted', () => {
+    // A server paints nothing, and a canvas with no size is 300 by 150.
+    mount('server');
+
+    expect(canvas().style.width).toBe('160px');
+    expect(canvas().style.height).toBe('160px');
+
+    fixture.componentInstance.size.set(240);
+    fixture.detectChanges();
+
+    expect(canvas().style.width).toBe('240px');
+  });
+
   it('announces itself as an image with a name', () => {
     // Without this the code is nothing at all to a screen reader: a bare `<canvas>` has
     // no implicit role worth reading and no text alternative.
