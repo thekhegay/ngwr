@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Dialog"
-  updated="17.7.0"
+  updated="17.13.0"
   description="Open any component as a modal dialog and await its result."
   [keywords]="[
     'dialog',
@@ -124,6 +124,25 @@
       default, and the content scrolls. In <code>withDialog()</code> it applies to <code>open()</code>,
       <code>confirm()</code> and <code>alert()</code>; <code>sheetAt: null</code> on one call keeps that dialog centred.
       While the query matches, the panel has the <code>wr-dialog-panel--sheet</code> class.
+    </p>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Full screen on a phone"
+    description="`fullscreenAt` takes a media query. While it matches, the dialog takes the whole screen. The rest of the time it is the centred box."
+  >
+    <ngwr-doc-snippet [code]="snippets.fullscreen" language="typescript">
+      <wr-btn (click)="openFullscreen()">Open</wr-btn>
+      <span style="color: var(--wr-color-on-surface-muted); font-size: 0.875rem; align-self: center">
+        Full screen under 40rem. Narrow the window while it is open.
+      </span>
+    </ngwr-doc-snippet>
+
+    <p>
+      The content scrolls and the footer stays at the bottom. <code>width</code>, <code>minWidth</code>,
+      <code>maxWidth</code>, <code>height</code> and <code>maxHeight</code> are ignored. It takes <code>null</code> and
+      <code>withDialog()</code> the way <code>sheetAt</code> does, and wins while both queries match. The panel then has
+      the <code>wr-dialog-panel--fullscreen</code> class.
     </p>
   </ngwr-doc-section>
 
