@@ -821,6 +821,12 @@ describe('WrDialog panel gutter', () => {
     expect(hooks('lg')).toEqual(['--wr-dialog-close-font-size', ...scaled]);
   });
 
+  it('centres the dismiss button on the first line of the title', () => {
+    expect(rules('.wr-dialog__close')).toMatch(
+      /inset-block-start:\s*calc\(var\(--wr-dialog-padding-y\) \+ var\(--wr-dialog-title-line-height\) \/ 2\)/
+    );
+  });
+
   it('keeps the dismiss button a 24px target at sm', () => {
     // The box is the glyph plus the padding on both sides: 0.875rem + (1.5rem - 0.875rem).
     expect(rules('.wr-dialog-panel--sm')).toMatch(/--wr-dialog-close-font-size:\s*var\(--wr-text-sm\)/);
