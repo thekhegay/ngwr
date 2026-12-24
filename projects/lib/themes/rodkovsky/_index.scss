@@ -2024,6 +2024,11 @@ $tinted: ();
     --wr-dialog-title-font-size: 2.5rem;
     --wr-dialog-title-line-height: 2.5rem;
   }
+
+  // In the middle of the plate, whose padding is not the window's.
+  .wr-dialog__close {
+    --wr-dialog-padding-y: 0.75rem;
+  }
 }
 
 #{$scope} .wr-drawer__panel {

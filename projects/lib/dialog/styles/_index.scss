@@ -293,9 +293,8 @@
   // adds it — and `--closable` alongside it — unless `closable: false`.
   &__close {
     position: absolute;
-    // Centre on the title's first line: its text box starts one padding-y down
-    // and is 1.5rem tall.
-    inset-block-start: calc(var(--wr-dialog-padding-y) + 0.75rem);
+    // Centre on the title's first line, which starts one padding-y down.
+    inset-block-start: calc(var(--wr-dialog-padding-y) + var(--wr-dialog-title-line-height) / 2);
     inset-inline-end: var(--wr-dialog-padding-x);
     transform: translateY(-50%);
     z-index: 1;

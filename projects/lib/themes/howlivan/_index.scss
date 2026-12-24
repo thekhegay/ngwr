@@ -2626,7 +2626,7 @@ $title-bar: #{$bar} 3px 3px / calc(100% - 6px) 1.625rem no-repeat;
   --wr-dialog-shadow: #{$raise};
   // The two place the button on the bar.
   --wr-dialog-padding-x: 6px;
-  --wr-dialog-padding-y: 4px;
+  --wr-dialog-padding-y: 3px;
   --wr-dialog-title-bg: #{$title-bar};
   --wr-dialog-title-color: #{$on-bar};
   --wr-dialog-title-font-size: 0.875rem;
@@ -2653,7 +2653,7 @@ $title-bar: #{$bar} 3px 3px / calc(100% - 6px) 1.625rem no-repeat;
 
   &.wr-dialog-panel--sm {
     --wr-dialog-padding-x: 6px;
-    --wr-dialog-padding-y: 4px;
+    --wr-dialog-padding-y: 3px;
     --wr-dialog-title-font-size: 0.875rem;
     --wr-dialog-content-font-size: 0.9375rem;
     --wr-dialog-content-line-height: 1.375rem;
@@ -2665,7 +2665,7 @@ $title-bar: #{$bar} 3px 3px / calc(100% - 6px) 1.625rem no-repeat;
 
   &.wr-dialog-panel--lg {
     --wr-dialog-padding-x: 6px;
-    --wr-dialog-padding-y: 4px;
+    --wr-dialog-padding-y: 3px;
     --wr-dialog-title-font-size: 0.875rem;
     --wr-dialog-content-font-size: 0.9375rem;
     --wr-dialog-content-line-height: 1.375rem;
