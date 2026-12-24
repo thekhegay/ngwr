@@ -1696,7 +1696,9 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
       if (!isPlatformBrowser(this.platformId)) return;
       if (cells.length === 0 || !scroll) return; // the view is not up yet; this re-runs when it is
       untracked(() => {
-        this.freezeColumnWidths(); // captured while still auto-layout = natural widths
+        // Captured while still auto-layout = natural widths, except that a column squeezed
+        // under its `width` by a narrow box gets it back, and the table scrolls.
+        this.freezeColumnWidths(true);
         this.virtualFixed.set(true); // now fixed, with those exact widths (no jump)
         if (this.rowHeight() === 0) {
           const row = scroll.nativeElement.querySelector<HTMLElement>('.wr-table__tr');
@@ -2172,15 +2174,18 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
     this.editHold = null;
   }
 
-  /** Freeze every column at its current rendered header width (skips frozen keys). */
-  private freezeColumnWidths(): void {
+  /**
+   * Freeze every column at its current rendered header width (skips frozen keys), or,
+   * with `keepDeclared`, at its `width` if that is wider.
+   */
+  private freezeColumnWidths(keepDeclared = false): void {
     const cols = this.displayColumns();
     const cells = this.headerCells();
     const frozen = new Map(this.resizeWidths());
     for (let i = 0; i < cols.length; i++) {
       if (!frozen.has(cols[i].key)) {
         const width = cells[i]?.nativeElement.offsetWidth;
-        if (width) frozen.set(cols[i].key, width);
+        if (width) frozen.set(cols[i].key, keepDeclared ? Math.max(width, cols[i].column.width ?? 0) : width);
       }
     }
     this.resizeWidths.set(frozen);

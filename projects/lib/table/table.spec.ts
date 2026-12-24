@@ -647,6 +647,15 @@ describe('WrTable with virtual scrolling on from the start', () => {
       cols.map(c => c.style.width).join()
     ).toBe(true);
   });
+
+  it('freezes a column squeezed under its declared width at that width', async () => {
+    // Every header measures 120px, as in a box too narrow for the columns.
+    fixture.componentInstance.columns.set({ name: { title: 'Name', width: 200 }, id: { title: 'Id', width: 90 } });
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect([...root().querySelectorAll<HTMLElement>('col')].map(col => col.style.width)).toEqual(['200px', '120px']);
+  });
 });
 
 const HEADER_COLUMNS: WrTableColumns = {
