@@ -49,6 +49,34 @@
     </ngwr-doc-snippet>
   </ngwr-doc-section>
 
+  <ngwr-doc-section
+    title="Button inside a field"
+    description="A `ghost` button of size `sm` as `wrInputSuffix` draws no border inside the field's border."
+  >
+    <ngwr-doc-snippet [code]="snippets.button">
+      <wr-input-group>
+        <input wrInput readonly aria-label="Invite link" [value]="invite" />
+        <button
+          wr-btn
+          ghost
+          size="sm"
+          type="button"
+          icon="copy"
+          aria-label="Copy the link"
+          wrInputSuffix
+          style="align-self: center; margin-inline-end: var(--wr-space-xs)"
+          [wrCopyToClipboard]="invite"
+        ></button>
+      </wr-input-group>
+    </ngwr-doc-snippet>
+    <ul>
+      <li>Use a native <code>&lt;button wr-btn&gt;</code>: an affix on any other element lets clicks through.</li>
+      <li>
+        For a password reveal or a clear button, use <code>&lt;wr-password-toggle&gt;</code> and <code>clearable</code>.
+      </li>
+    </ul>
+  </ngwr-doc-section>
+
   <ngwr-doc-section title="Rounded">
     <ngwr-doc-snippet [code]="snippets.rounded">
       <input wrInput rounded placeholder="Rounded" />

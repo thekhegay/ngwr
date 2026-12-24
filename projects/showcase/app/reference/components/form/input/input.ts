@@ -1,6 +1,10 @@
 import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
+import { Copy } from 'lucide';
+import { WrButton } from 'ngwr/button';
+import { WrCopyToClipboard } from 'ngwr/directives';
+import { provideWrIcons, wrLucideIcons } from 'ngwr/icon';
 import { WrInput, WrInputGroup, WrInputPrefix, WrInputSuffix, WrPasswordToggle } from 'ngwr/input';
 import { NgxMaskDirective, provideNgxMask } from 'ngx-mask';
 
@@ -21,12 +25,14 @@ import {
   selector: 'ngwr-input-page',
   templateUrl: './input.html',
   // Component-level, so ngx-mask stays out of the root providers and the main bundle.
-  providers: [provideNgxMask()],
+  providers: [provideNgxMask(), provideWrIcons(wrLucideIcons({ copy: Copy }))],
   imports: [
     InputPreview,
     DocOverviewComponent,
     FormsModule,
     NgxMaskDirective,
+    WrButton,
+    WrCopyToClipboard,
     WrInput,
     WrInputGroup,
     WrInputPrefix,
@@ -45,6 +51,7 @@ export default class InputComponent {
   protected readonly typed = signal('');
   protected readonly amount = signal(0);
   protected readonly password = signal('');
+  protected readonly invite = 'https://example.com/invite/7Q2K';
   protected readonly query = signal('ngwr');
   protected readonly phone = signal('');
   protected readonly card = signal('');
@@ -127,6 +134,21 @@ export class MyForm {}`,
 <wr-input-group>
   <span wrInputPrefix>$</span>
   <input wrInput mask="separator.2" [(ngModel)]="money" placeholder="1,234.56" />
+</wr-input-group>`,
+
+    button: `<wr-input-group>
+  <input wrInput readonly aria-label="Invite link" [value]="invite" />
+  <button
+    wr-btn
+    ghost
+    size="sm"
+    type="button"
+    icon="copy"
+    aria-label="Copy the link"
+    wrInputSuffix
+    style="align-self: center; margin-inline-end: var(--wr-space-xs)"
+    [wrCopyToClipboard]="invite"
+  ></button>
 </wr-input-group>`,
 
     disabled: `<input wrInput placeholder="Disabled" disabled />`,
