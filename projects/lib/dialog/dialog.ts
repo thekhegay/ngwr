@@ -25,7 +25,7 @@ import {
 } from '@angular/core';
 
 import { WR_BUTTON_SIZE } from 'ngwr/button';
-import { WrI18n } from 'ngwr/i18n';
+import { wrReadI18nText } from 'ngwr/i18n';
 import { WrMeta } from 'ngwr/meta';
 import {
   WR_OVERLAY,
@@ -82,7 +82,7 @@ export class WrDialog {
   private readonly parentInjector = inject(EnvironmentInjector);
   private readonly focusTrapFactory = inject(ConfigurableFocusTrapFactory);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
-  private readonly i18n = inject(WrI18n, { optional: true });
+  private readonly closeText = wrReadI18nText('dialog.close', 'Close dialog');
   private readonly dir = inject(Directionality, { optional: true });
   // Resolvable wherever the CDK's own `Overlay` is — it injects the same thing
   // to implement `disposeOnNavigation`.
@@ -184,8 +184,11 @@ export class WrDialog {
       // it, and marked on the panel so the title reserves the corner gutter.
       if (options.closable !== false) {
         host.classList.add('wr-dialog-panel--closable');
-        const label = options.closeLabel ?? this.closeLabel();
-        dialogRef.closeButton = wrAppendOverlayClose(host, 'wr-dialog__close', label, () => dialogRef.dismiss());
+        const label = (): string => options.closeLabel ?? this.closeLabel();
+        const close = wrAppendOverlayClose(host, 'wr-dialog__close', untracked(label), () => dialogRef.dismiss());
+        dialogRef.closeButton = close;
+        const follow = effect(() => close.setAttribute('aria-label', label()), { injector: this.parentInjector });
+        overlayRef.detachments().subscribe(() => follow.destroy());
       }
       // Wire aria-labelledby to wrDialogTitle's auto-id once content is in DOM.
       // Has to wait for a render, not a microtask: attaching the portal only
@@ -393,19 +396,13 @@ export class WrDialog {
   }
 
   /**
-   * The dismiss button's accessible name.
-   *
-   * Two failure modes, and resolving PER OPEN is what covers both. `t()` hands
-   * back the KEY on a miss, and `WrI18n` is root-provided with an empty catalog
-   * by default, so an app that never configured i18n named its dismiss button
-   * "dialog.close" — a name axe cannot fault, because a name is present, and a
-   * screen reader reads out verbatim. Resolving once at injection time fixed
-   * that but froze the answer: this is a root service, constructed before an
-   * async catalog has loaded, so a localized app got the English fallback on
-   * every dialog it ever opened.
+   * The dismiss button's accessible name, read reactively: an async catalog lands
+   * after this root service is built, and a language can switch while the dialog
+   * is open. A miss answers the English name, since `WrI18n` is root-provided
+   * with an empty catalog by default and `t()` would hand back "dialog.close", a name
+   * axe cannot fault and a screen reader reads out verbatim.
    */
   private closeLabel(): string {
-    const resolved = this.i18n?.t('dialog.close', undefined, { fallback: '' });
-    return resolved === undefined || resolved === '' ? 'Close dialog' : resolved;
+    return this.closeText() || 'Close dialog';
   }
 }

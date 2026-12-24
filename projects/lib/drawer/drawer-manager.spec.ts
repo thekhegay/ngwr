@@ -5,7 +5,7 @@ import { Component, type Type, inject, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import { WrButton } from 'ngwr/button';
-import { provideWrI18n, provideWrI18nStaticLoader } from 'ngwr/i18n';
+import { WrI18n, provideWrI18n, provideWrI18nStaticLoader } from 'ngwr/i18n';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { compileSass } from '../spec-sass';
@@ -810,5 +810,42 @@ describe('WrDrawerRef.keepOpenWhile', () => {
     expect(() => new WrDrawerRef<unknown, unknown>({} as never).keepOpenWhile(signal(true))).toThrow(
       /opened by WrDrawerManager/
     );
+  });
+});
+
+describe('the dismiss button of a drawer', () => {
+  afterEach(() => TestBed.resetTestingModule());
+
+  it('follows a language switched while it is open', async () => {
+    const settle = async (): Promise<void> => {
+      TestBed.tick();
+      await Promise.resolve();
+      await Promise.resolve();
+      TestBed.tick();
+    };
+
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [
+        provideWrI18n({ defaultLocale: 'en', availableLocales: ['en', 'de'] }),
+        provideWrI18nStaticLoader({ en: { drawer: { close: 'Close it' } }, de: { drawer: { close: 'Schließen' } } }),
+      ],
+    });
+    const service = TestBed.inject(WrDrawerManager);
+    await settle();
+    const ref = service.open(Panel);
+    await settle();
+    const button = (): string | null => document.querySelector('.wr-drawer__close')!.getAttribute('aria-label');
+    expect(button()).toBe('Close it');
+
+    TestBed.inject(WrI18n).use('de');
+    await settle();
+    expect(button()).toBe('Schließen');
+    ref.close();
+
+    const named = service.open(Panel, { closeLabel: 'Mine' });
+    await settle();
+    expect(button()).toBe('Mine');
+    named.close();
   });
 });

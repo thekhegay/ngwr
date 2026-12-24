@@ -525,6 +525,12 @@ export class WrDateRangePicker implements FormValueControl<WrDateRange | null> {
   private lastFormat: string | null = null;
 
   constructor() {
+    // The pane is named at open by hand, so a language switched since is carried over.
+    effect(() => {
+      const label = this.resolvedPanelLabel();
+      if (this.overlayOpen()) this.overlayRef?.overlayElement.setAttribute('aria-label', label);
+    });
+
     if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('date-picker');
     this.destroyRef.onDestroy(() => {
       this.dispose();

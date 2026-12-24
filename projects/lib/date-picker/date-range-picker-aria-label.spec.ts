@@ -2,7 +2,8 @@ import { Component, signal } from '@angular/core';
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { WrFormField } from 'ngwr/form';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { WrI18n, provideWrI18n, provideWrI18nStaticLoader } from 'ngwr/i18n';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { WrDateRangePicker } from './date-range-picker';
 
@@ -73,5 +74,42 @@ describe('WrDateRangePicker ariaLabel', () => {
 
     expect(group('bound').hasAttribute('role')).toBe(false);
     expect(group('bound').hasAttribute('aria-label')).toBe(false);
+  });
+});
+
+describe('the name of the open panel of WrDateRangePicker', () => {
+  afterEach(() => TestBed.resetTestingModule());
+
+  it('follows a language switched while it is open', async () => {
+    const settle = async (): Promise<void> => {
+      TestBed.tick();
+      await Promise.resolve();
+      await Promise.resolve();
+      TestBed.tick();
+    };
+
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [
+        provideWrI18n({ defaultLocale: 'en', availableLocales: ['en', 'de'] }),
+        provideWrI18nStaticLoader({
+          en: { datePicker: { panelRange: 'Range panel' } },
+          de: { datePicker: { panelRange: 'Zeitraum' } },
+        }),
+      ],
+    });
+    const i18n = TestBed.inject(WrI18n);
+    await settle();
+    const fixture = TestBed.createComponent(WrDateRangePicker);
+    await settle();
+    fixture.componentInstance.open();
+    await settle();
+    const name = (): string | null => document.querySelector('.wr-date-picker-overlay')!.getAttribute('aria-label');
+    expect(name()).toBe('Range panel');
+
+    i18n.use('de');
+    await settle();
+    expect(name()).toBe('Zeitraum');
+    fixture.destroy();
   });
 });
