@@ -615,6 +615,8 @@ describe('tanakoike theme', { timeout: COMPILE_TIMEOUT }, () => {
   it('makes a menu a sheet of cardboard whose current row is a paper label', () => {
     const sidebar = themeOf('.wr-sidebar');
     expect(sidebar.get('--wr-sidebar-bg')).toBe('light-dark(#dcb57b, #2b241b)');
+    // The current row is paper, so the panel of a collapsed group is not.
+    expect(sidebar.get('--wr-sidebar-panel-bg')).toBe('var(--wr-sidebar-bg)');
     expect(sidebar.get('--wr-sidebar-row-active-bg')).toBe(PAPER);
     expect(sidebar.get('--wr-sidebar-row-nested-active-bg')).toBe(PAPER);
     expect(sidebar.get('--wr-sidebar-row-active-color')).toBe(INK);
