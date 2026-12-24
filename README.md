@@ -60,8 +60,8 @@ reactive forms bind too, with limits the
 - Opt-in [themes](https://ngwr.dev/themes) that restyle the whole catalog, each
   in light and dark.
 - Keyboard and screen reader support based on the WAI-ARIA patterns.
-- Built-in [translations](https://ngwr.dev/guides/translations), dates and
-  numbers that follow the chosen language, and right-to-left layouts.
+- Built-in [translations](https://ngwr.dev/guides/translations) and
+  right-to-left layouts.
 - Angular CDK [test harnesses](https://ngwr.dev/guides/testing) for form
   controls, overlays, tables, navigation and charts.
 
