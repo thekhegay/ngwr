@@ -244,6 +244,9 @@ export const wrCs: WrI18nCatalog = {
     movedTo: 'Přesunuto do: {{list}}. {{index}} z {{total}}.',
     listPosition: 'seznam {{index}} z {{total}}',
   },
+  cascader: {
+    back: 'Zpět: {{label}}',
+  },
   colorPicker: {
     area: 'Sytost a jas, {{saturation}} % a {{brightness}} %',
     hue: 'Odstín',

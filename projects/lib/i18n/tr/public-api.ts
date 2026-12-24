@@ -252,6 +252,9 @@ export const wrTr: WrI18nCatalog = {
     movedTo: 'Şuraya taşındı: {{list}}. {{index}} / {{total}}.',
     listPosition: 'liste {{index}} / {{total}}',
   },
+  cascader: {
+    back: 'Geri: {{label}}',
+  },
   colorPicker: {
     area: 'Doygunluk ve parlaklık, %{{saturation}} ve %{{brightness}}',
     hue: 'Ton',

@@ -253,6 +253,9 @@ export const wrVi: WrI18nCatalog = {
     movedTo: 'Đã chuyển sang {{list}}. {{index}} trên {{total}}.',
     listPosition: 'danh sách {{index}} trên {{total}}',
   },
+  cascader: {
+    back: 'Quay lại {{label}}',
+  },
   colorPicker: {
     area: 'Độ bão hòa và độ sáng, {{saturation}}% và {{brightness}}%',
     hue: 'Tông màu',

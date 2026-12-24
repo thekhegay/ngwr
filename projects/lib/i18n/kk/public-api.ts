@@ -248,6 +248,9 @@ export const wrKk: WrI18nCatalog = {
     movedTo: 'Жылжытылды: {{list}}. {{index}} / {{total}}.',
     listPosition: '{{index}} / {{total}} тізім',
   },
+  cascader: {
+    back: 'Артқа: {{label}}',
+  },
   colorPicker: {
     area: 'Қанықтық пен жарықтық, {{saturation}}% және {{brightness}}%',
     hue: 'Реңк',

@@ -254,6 +254,9 @@ export const wrHe: WrI18nCatalog = {
     movedTo: 'הועבר אל {{list}}. {{index}} מתוך {{total}}.',
     listPosition: 'רשימה {{index}} מתוך {{total}}',
   },
+  cascader: {
+    back: 'חזרה אל {{label}}',
+  },
   colorPicker: {
     area: 'רוויה ובהירות, {{saturation}}% ו-{{brightness}}%',
     hue: 'גוון',

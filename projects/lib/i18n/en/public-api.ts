@@ -322,6 +322,10 @@ export const wrEn: WrI18nCatalog = {
     movedTo: 'Moved to {{list}}. {{index}} of {{total}}.',
     listPosition: 'list {{index}} of {{total}}',
   },
+  cascader: {
+    // Accessible name of the button above a level on a narrow screen.
+    back: 'Back to {{label}}',
+  },
   colorPicker: {
     // The saturation / brightness canvas is a `role="group"`, which has no
     // `aria-valuenow` — so its two values ride in its name.

@@ -238,6 +238,9 @@ export const wrZh: WrI18nCatalog = {
     movedTo: '已移至{{list}}。第 {{index}} 项，共 {{total}} 项。',
     listPosition: '第 {{index}} 个列表，共 {{total}} 个',
   },
+  cascader: {
+    back: '返回{{label}}',
+  },
   colorPicker: {
     area: '饱和度 {{saturation}}%，明度 {{brightness}}%',
     hue: '色相',

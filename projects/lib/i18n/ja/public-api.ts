@@ -248,6 +248,9 @@ export const wrJa: WrI18nCatalog = {
     movedTo: '{{list}}に移動しました。{{total}}件中{{index}}件目。',
     listPosition: 'リスト {{index}}/{{total}}',
   },
+  cascader: {
+    back: '{{label}}に戻る',
+  },
   colorPicker: {
     area: '彩度{{saturation}}%、明度{{brightness}}%',
     hue: '色相',

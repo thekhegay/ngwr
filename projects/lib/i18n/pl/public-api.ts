@@ -256,6 +256,9 @@ export const wrPl: WrI18nCatalog = {
     movedTo: 'Przeniesiono do: {{list}}. {{index}} z {{total}}.',
     listPosition: 'lista {{index}} z {{total}}',
   },
+  cascader: {
+    back: 'Wstecz: {{label}}',
+  },
   colorPicker: {
     area: 'Nasycenie i jasność, {{saturation}}% i {{brightness}}%',
     // „Barwa” to polska nazwa składowej H modelu HSL — tak nazywają ją narzędzia
