@@ -1,7 +1,7 @@
 import { Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-import { Pencil, Trash2 } from 'lucide';
+import { Pencil, Trash2, Users } from 'lucide';
 import { WrTag } from 'ngwr/badge';
 import { WrButton } from 'ngwr/button';
 import { WrCopyValue } from 'ngwr/copy-value';
@@ -195,7 +195,7 @@ const WIDE_ROWS: readonly Record<string, unknown>[] = [
     DocCodeComponent,
     DocApiComponent,
   ],
-  providers: [provideWrIcons(wrLucideIcons({ pencil: Pencil, trash: Trash2 }))],
+  providers: [provideWrIcons(wrLucideIcons({ pencil: Pencil, trash: Trash2, users: Users }))],
 })
 export default class TablePageComponent {
   protected readonly columns: WrTableColumns = {
@@ -351,6 +351,11 @@ export default class TablePageComponent {
     note: { title: 'Note', width: 220, truncate: 'tooltip' },
     seats: { title: 'Seats', align: 'end', sortable: true, headerHint: 'Paid seats on the current plan' },
     alarm: { title: '', width: 56, sortable: true, headerHint: 'Needs attention' },
+  };
+
+  protected readonly iconColumns: WrTableColumns = {
+    name: { title: 'Name', sortable: true },
+    seats: { title: 'Seats', headerIcon: 'users', align: 'end', sortable: true, width: 96 },
   };
 
   protected readonly layoutColumns: WrTableColumns = {
@@ -707,6 +712,13 @@ protected readonly pageLink = (page: Page) =>
   seats: { title: 'Seats', align: 'end', sortable: true, headerHint: 'Paid seats on the current plan' },
   // No title: the hint names the column and its sort button.
   alarm: { title: '', width: 56, sortable: true, headerHint: 'Needs attention' },
+};`,
+    headerIcon: `providers: [provideWrIcons(wrLucideIcons({ users: Users }))];
+
+protected readonly columns: WrTableColumns = {
+  name: { title: 'Name', sortable: true },
+  // Drawn as the icon, named "Seats".
+  seats: { title: 'Seats', headerIcon: 'users', align: 'end', sortable: true, width: 96 },
 };`,
     layout: `<wr-table layout="fixed" [columns]="columns" [items]="rows" />
 
@@ -1203,6 +1215,7 @@ const columns: WrTableColumns = {
 interface WrTableColumn<T = object> {
   title: string;
   headerHint?: string;
+  headerIcon?: string;
   sortable?: boolean;
   filterItems?: readonly WrTableFilterItem[];
   pin?: 'left' | 'right';
@@ -1306,6 +1319,12 @@ type WrTableSummaryContext =
       name: 'headerHint',
       description:
         'Tooltip on the header, added to the names of the sort and filter controls. Names the column when `title` is empty. Since v16.1.',
+      type: 'string',
+      sub: true,
+    },
+    {
+      name: 'headerIcon',
+      description: 'Registered icon drawn in the header in place of the `title`, which stays the name and the tooltip.',
       type: 'string',
       sub: true,
     },

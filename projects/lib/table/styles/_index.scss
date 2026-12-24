@@ -15,6 +15,7 @@
 @use '../../button/styles' as button-styles; // WrButton
 @use '../../checkbox/styles' as checkbox-styles; // WrCheckbox
 @use '../../dropdown/styles' as dropdown-styles; // WrDropdown
+@use '../../icon/styles' as icon-styles; // WrIcon
 @use '../../pagination/styles' as pagination-styles; // WrPagination
 @use '../../popover/styles' as popover-styles; // WrPopover
 @use '../../spinner/styles' as spinner-styles; // WrSpinner
@@ -109,6 +110,8 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
   // A column's place in a multi-column sort, drawn after its indicator.
   --wr-table-sort-order-font-size: var(--wr-table-head-font-size);
   --wr-table-sort-order-font-weight: var(--wr-font-weight-semibold);
+  // A column's `headerIcon`.
+  --wr-table-head-icon-size: var(--wr-icon-size-md);
   --wr-table-actions-gap: var(--wr-space-xs);
   --wr-table-tree-lead-margin-end: var(--wr-space-xs);
   --wr-table-tree-toggle-radius: var(--wr-border-radius-sm);
@@ -762,6 +765,11 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     flex: 0 1 auto;
   }
 
+  &__head-icon {
+    --wr-icon-size: var(--wr-table-head-icon-size);
+    vertical-align: middle;
+  }
+
   &__sort-btn {
     appearance: none;
     background: transparent;
@@ -1274,6 +1282,7 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
   --wr-table-cell-padding-y: var(--wr-space-xs);
   --wr-table-cell-padding-x: var(--wr-space-sm);
   --wr-table-group-inner-padding-y: var(--wr-space-xs);
+  --wr-table-head-icon-size: var(--wr-icon-size-sm);
 }
 
 // --- Own scroll area --------------------------------------------------------

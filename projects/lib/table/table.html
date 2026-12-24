@@ -255,7 +255,14 @@
       </ng-template>
       <ng-template #headContent let-col="col" let-th="th">
         <div class="wr-table__th-inner">
-          <span class="wr-table__title">{{ col.column.title }}</span>
+          <span class="wr-table__title">
+            @if (col.column.headerIcon; as icon) {
+              <wr-icon class="wr-table__head-icon" [name]="icon" />
+              <span class="wr-table__sr-only">{{ col.column.title }}</span>
+            } @else {
+              {{ col.column.title }}
+            }
+          </span>
 
           @if (col.column.sortable) {
             <button

@@ -66,6 +66,14 @@ export interface WrTableColumn<T extends WrTableRow = WrTableRow> {
    */
   readonly headerHint?: string;
   /**
+   * Name of an icon registered with `provideWrIcons()`, drawn in the header in
+   * place of the `title`. The title stays the column's accessible name and
+   * shows as a tooltip on the header, on hover and on focus. Everywhere else it
+   * is the text it always was: card labels, the column chooser, the CSV export,
+   * the sort button and the filter.
+   */
+  readonly headerIcon?: string;
+  /**
    * `false` keeps the column out of the table's `search`. A column takes part
    * by default, through its `format` or its value; an `actions` column never does.
    */

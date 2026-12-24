@@ -47,6 +47,7 @@ import {
 import { WrButton } from 'ngwr/button';
 import { WrCheckbox } from 'ngwr/checkbox';
 import { useI18nFormatter, useI18nText } from 'ngwr/i18n';
+import { WrIcon } from 'ngwr/icon';
 import { WrPagination, type WrPaginationSize } from 'ngwr/pagination';
 import { WrPopover } from 'ngwr/popover';
 import { WrSpinner } from 'ngwr/spinner';
@@ -402,6 +403,7 @@ function flatRow(row: Record<string, unknown>, id: string, posinset: number, set
     CdkDrag,
     WrButton,
     WrCheckbox,
+    WrIcon,
     WrPagination,
     WrTableColumnChooser,
     WrPopover,
@@ -1561,6 +1563,17 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
           console.warn(`[NGWR] <wr-table>: \`childrenKey\` cannot be combined with ${pair}.`);
         }
       });
+      const untitled = new Set<string>();
+      effect(() => {
+        for (const [key, column] of Object.entries(this.columns())) {
+          if (!column.headerIcon || column.title || untitled.has(key)) continue;
+          untitled.add(key);
+          // eslint-disable-next-line no-console -- dev-mode validation
+          console.warn(
+            `[NGWR] <wr-table>: column "${key}" sets \`headerIcon\` without a \`title\`, so the icon has no name.`
+          );
+        }
+      });
       let scopeWarned = false;
       effect(() => {
         if (scopeWarned || this.selectAllScope() !== 'all' || this.total() === null) return;
@@ -2113,7 +2126,7 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
   private readonly hasTips = computed<boolean>(
     () =>
       this.truncate() === 'tooltip' ||
-      this.displayColumns().some(c => !!c.column.headerHint || c.column.truncate === 'tooltip')
+      this.displayColumns().some(c => !!c.column.headerHint || !!c.column.headerIcon || c.column.truncate === 'tooltip')
   );
 
   /**
@@ -2136,7 +2149,9 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
     let text = '';
     if (cell.classList.contains('wr-table__th')) {
       const index = this.headerCells().findIndex(th => th.nativeElement === cell);
-      text = this.displayColumns()[index]?.column.headerHint ?? '';
+      const column = this.displayColumns()[index]?.column;
+      // An icon header draws no title, so its tooltip says it.
+      text = (column?.headerIcon ? this.headerName(column) : column?.headerHint) ?? '';
     } else if (cell.scrollWidth > cell.clientWidth) {
       text = cell.textContent.trim();
     }
