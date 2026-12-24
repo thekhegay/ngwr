@@ -249,6 +249,8 @@ $intents: (primary, success, warning, danger, info);
   --wr-color-primary-light: light-dark(#6ea9eb, #72aded);
   --wr-color-primary-lighter: light-dark(#92bff0, #95c1f1);
   --wr-color-primary-ink: light-dark(#1757a6, #8fc2fa);
+  // The same ink by another name, for what stands on a plate in a row that turns it white.
+  --wr-ratzlaff-main-ink: var(--wr-color-primary-ink);
   --wr-color-primary-soft: light-dark(#dcebfb, #233a55);
   --wr-color-danger: light-dark(#ea6156, #ec6a5f);
   --wr-color-danger-contrast: #2d0503;
@@ -1475,6 +1477,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-table-tree-toggle-hover-bg: rgb(255 255 255 / 18%);
   --wr-table-expand-btn-color: #{$on-row};
   --wr-table-expand-btn-hover-color: #{$on-row};
+
+  // This one stands on a plate of its own.
+  .wr-btn:is(#{$outlined}) {
+    --wr-color-primary-ink: var(--wr-ratzlaff-main-ink);
+  }
 
   .wr-btn:is(#{$ghost}):not(#{$off}) {
     &,
