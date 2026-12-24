@@ -1,13 +1,14 @@
 @switch (loadingForm()) {
   @case ('overlay') {
-    <div class="wr-table__loading" role="status">
-      <span class="wr-table__sr-only">{{ resolvedLoadingLabel() }}</span>
-      <wr-spinner size="lg" />
+    <!-- The status box at the end says the load; these two are its picture. -->
+    <div class="wr-table__loading">
+      <span class="wr-table__sr-only" aria-hidden="true">{{ resolvedLoadingLabel() }}</span>
+      <wr-spinner size="lg" aria-hidden="true" />
     </div>
   }
   @case ('bar') {
-    <div class="wr-table__loading-bar" role="status">
-      <span class="wr-table__sr-only">{{ resolvedLoadingLabel() }}</span>
+    <div class="wr-table__loading-bar">
+      <span class="wr-table__sr-only" aria-hidden="true">{{ resolvedLoadingLabel() }}</span>
     </div>
   }
 }
@@ -584,11 +585,7 @@
         <tr>
           <td class="wr-table__empty" [attr.colspan]="totalCols()">
             @if (error()) {
-              <div
-                class="wr-table__empty-label wr-table__empty-label--error"
-                [style.inline-size.px]="emptyWidth()"
-                role="status"
-              >
+              <div class="wr-table__empty-label wr-table__empty-label--error" [style.inline-size.px]="emptyWidth()">
                 <span>{{ resolvedErrorLabel() }}</span>
                 <button wr-btn type="button" size="sm" (click)="retry.emit()">{{ resolvedRetryLabel() }}</button>
               </div>
@@ -673,3 +670,6 @@
     }
   </div>
 }
+
+<!-- In the DOM before it has anything to say: a region born with its text is not read. -->
+<span #status class="wr-table__sr-only" role="status">{{ statusText() }}</span>

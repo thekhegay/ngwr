@@ -204,6 +204,7 @@ describe('WrCommandPalette', () => {
     type('zzzz');
     const listbox = root().querySelector<HTMLElement>('[role="listbox"]')!;
     const empty = root().querySelector<HTMLElement>('.wr-command-palette__empty')!;
+    const status = root().querySelector<HTMLElement>('[role="status"]')!;
 
     // A listbox may own only `option` and `group` children — the rule the buckets
     // already follow — so this row inside it was an axe `aria-required-children`
@@ -212,8 +213,9 @@ describe('WrCommandPalette', () => {
     expect(listbox.contains(empty)).toBe(false);
     expect(listbox.children).toHaveLength(0);
     // Focus stays in the search input while the query is typed, so nothing would
-    // read the row out unless it is a live region.
-    expect(empty.getAttribute('role')).toBe('status');
+    // read the row out unless a live region does.
+    expect(empty.hasAttribute('role')).toBe(false);
+    expect(status.textContent.trim()).toBe('No results');
   });
 
   it('sends the highlight back to the top on every keystroke', () => {
@@ -729,7 +731,8 @@ describe('WrCommandPalette backed by a server', () => {
     // Open, empty, no items — and silent. The client-filtered palette cannot
     // reach this state (an empty query matches everything), so the empty row was
     // only ever written for a list that had been searched.
-    expect(status()).toBeNull();
+    expect(status()!.textContent.trim()).toBe('');
+    expect(root().querySelector('.wr-command-palette__empty')).toBeNull();
 
     type('zzzz');
     expect(status()!.textContent.trim()).toBe('No results');

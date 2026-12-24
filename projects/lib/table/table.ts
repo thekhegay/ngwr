@@ -63,6 +63,7 @@ import {
   wrIsComposing,
   wrIsPrintableKey,
   wrWatchDragCancel,
+  wrStatusText,
 } from 'ngwr/utils';
 
 import { WrTableCell } from './table-cell';
@@ -802,6 +803,13 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
    * never read.
    */
   protected readonly resolvedLoadingLabel = useI18nText(this.loadingLabel, 'table.loading', 'Loading…');
+  private readonly statusEl = viewChild<ElementRef<HTMLElement>>('status');
+
+  /** What the one status box says: a load in flight, or its failure. The "no data" row stays quiet. */
+  protected readonly statusText = wrStatusText(this.statusEl, () => {
+    if (this.loading()) return this.resolvedLoadingLabel();
+    return this.error() && !this.renderRows().length ? this.resolvedErrorLabel() : '';
+  });
   protected readonly resolvedColumnsLabel = useI18nText(this.columnsLabel, 'table.columns', 'Columns');
   protected readonly resolvedClearSelectionLabel = useI18nText(
     this.clearSelectionLabel,

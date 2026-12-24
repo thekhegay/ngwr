@@ -43,8 +43,24 @@ describe('WrTable error state', () => {
   it('shows the failure in the empty row, header kept, instead of the empty text', () => {
     expect(row()!.textContent).toContain('Could not load');
     expect(row()!.textContent).not.toContain('No data');
-    expect(row()!.getAttribute('role')).toBe('status');
     expect(el().querySelector('thead')!.textContent).toContain('Name');
+  });
+
+  it('says the failure from a status box that was there before it', async () => {
+    const status = (): HTMLElement => el().querySelector<HTMLElement>('[role="status"]')!;
+    fixture.componentInstance.error.set(false);
+    // This table was born failed, so its box holds back for a moment.
+    await new Promise(resolve => setTimeout(resolve, 150));
+    await fixture.whenStable();
+    const box = status();
+    expect(box.textContent.trim()).toBe('');
+
+    fixture.componentInstance.error.set(true);
+    await fixture.whenStable();
+
+    expect(status()).toBe(box);
+    expect(box.textContent.trim()).toBe('Could not load');
+    expect(row()!.hasAttribute('role')).toBe(false);
   });
 
   it('takes the label from the input', () => {
