@@ -1869,7 +1869,6 @@ $patterns: (
   // The second line runs round the whole window, so nothing crosses it.
   --wr-dialog-border: transparent;
   --wr-dialog-radius: 0px;
-  --wr-dialog-backdrop-bg: var(--wr-kare-veil);
   --wr-dialog-shadow: #{$lift}, #{inset($page, 3px)}, #{inset($ink, 5px)};
   --wr-dialog-title-bg: transparent;
   --wr-dialog-title-font-weight: 700;

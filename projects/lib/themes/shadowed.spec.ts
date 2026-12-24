@@ -36,6 +36,7 @@ const INSIDE: readonly (readonly [prefix: string, ancestor: string])[] = [
   ['wr-dialog__', 'wr-dialog-panel'],
   ['wr-donut-chart__legend', 'wr-chart-legend'],
   ['wr-chart-legend', 'wr-donut-chart__legend'],
+  ['wr-chart-tooltip', 'wr-tooltip'],
 ];
 
 /** `wr-icon`'s own hook: each component sets it for the slot it draws an icon in. */
@@ -77,6 +78,9 @@ const elements = (compound: string): string[] =>
 /** hook to the component rules that declare it, by element. */
 const declaring = new Map<string, Map<string, string>>();
 
+/** `element hook` pairs where a component reads the hook with no declaration of its own. */
+const reading = new Set<string>();
+
 beforeAll(() => {
   // The global tokens are inherited by design; a component that sets one does so for itself.
   const tokens = new Set([...SHARED, ...sheet('theme').flatMap(rule => [...declarations(rule.body).keys()])]);
@@ -85,6 +89,7 @@ beforeAll(() => {
       const hooks = [...declarations(rule.body).keys()].filter(hook => hook.startsWith('--wr-') && !tokens.has(hook));
       for (const selector of selectors(rule.selector)) {
         for (const element of elements(compounds(selector).at(-1) ?? '')) {
+          for (const [, hook] of rule.body.matchAll(/var\((--wr-[a-z0-9-]+)/g)) reading.add(`${element} ${hook}`);
           for (const hook of hooks) {
             const found = declaring.get(hook) ?? new Map<string, string>();
             if (!found.has(element)) found.set(element, selector);
@@ -107,13 +112,6 @@ describe.each(THEMES)('%s sets each hook where it is declared', name => {
           .map(hook => ({ hook, chain, selector: chain.join(' ') || ':root' }));
       })
     );
-    const reached = new Set(
-      set.flatMap(({ hook, chain }) =>
-        elements(chain.at(-1) ?? '')
-          .filter(element => declaring.get(hook)?.has(element))
-          .map(() => hook)
-      )
-    );
     const shadowed = set
       .filter(({ hook, chain }) => {
         const found = [...declaring.get(hook)!.keys()];
@@ -122,7 +120,8 @@ describe.each(THEMES)('%s sets each hook where it is declared', name => {
         const above =
           chain.some(compound => elements(compound).some(element => found.includes(element))) ||
           (subject.length > 0 && subject.every(element => found.some(outer => holds(outer, element))));
-        return !reached.has(hook) && !above;
+        const own = subject.some(element => found.includes(element) || reading.has(`${element} ${hook}`));
+        return !own && !above;
       })
       .filter(({ hook, selector }) => !ALLOWED.has(`${selector} ${hook}`))
       .map(
