@@ -121,6 +121,7 @@ const CONTAINERS: Readonly<Record<string, readonly string[]>> = {
   '.wr-switch__input': ['.wr-switch'],
   '.wr-table__selection-status': ['.wr-table__selection'],
   '.wr-table__sr-only': ['.wr-table__loading', '.wr-table__loading-bar'],
+  '.wr-time-picker__sr-only': ['.wr-time-picker'],
   '.wr-tree__sr-only': ['.wr-tree', '.wr-tree-panel'],
   '.wr-typewriter__sr': ['.wr-typewriter'],
   '.wr-window__sr-only': ['.wr-window'],
