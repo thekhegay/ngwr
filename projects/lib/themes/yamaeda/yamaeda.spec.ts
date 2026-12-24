@@ -24,8 +24,8 @@ const HOOKS: [entry: string, hook: string, value: string, property: string][] = 
   ['page-header', '--wr-page-header-title-font-family', 'inherit', 'font-family'],
   ['result', '--wr-result-title-font-family', 'inherit', 'font-family'],
   ['slider', '--wr-slider-thumb-border-width', '2px', 'border'],
-  ['slider', '--wr-slider-thumb-image', 'none', 'background-image'],
-  ['switch', '--wr-switch-thumb-image', 'none', 'background-image'],
+  ['slider', '--wr-slider-thumb-image', 'none', 'background'],
+  ['switch', '--wr-switch-thumb-image', 'none', 'background'],
   ['typography', '--wr-typeset-headings-font-family', 'inherit', 'font-family'],
 ];
 

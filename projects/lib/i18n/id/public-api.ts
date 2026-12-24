@@ -112,6 +112,8 @@ export const wrId: WrI18nCatalog = {
     empty: 'Tidak ada pilihan',
     clearSelection: 'Hapus pilihan',
     removeItem: 'Hapus {{label}}',
+    added: '{{label}} ditambahkan',
+    removed: '{{label}} dihapus',
     noResults: 'Tidak ada hasil',
     results: 'Jumlah hasil: {{count}}',
     loading: 'Memuat…',
@@ -241,6 +243,9 @@ export const wrId: WrI18nCatalog = {
       'Tekan Spasi lagi untuk melepaskannya, atau Escape untuk mengembalikannya.',
     movedTo: 'Dipindahkan ke {{list}}. {{index}} dari {{total}}.',
     listPosition: 'daftar {{index}} dari {{total}}',
+  },
+  cascader: {
+    back: 'Kembali ke {{label}}',
   },
   colorPicker: {
     area: 'Saturasi dan kecerahan, {{saturation}}% dan {{brightness}}%',
@@ -395,6 +400,7 @@ export const wrId: WrI18nCatalog = {
     restoreDown: 'Pulihkan ke bawah',
     restoreWindow: 'Pulihkan {{title}}',
     closeWindow: 'Tutup jendela',
+    closeNamed: 'Tutup {{title}}',
     untitled: 'Tanpa judul',
     taskbar: 'Jendela yang diminimalkan',
     taskbarAll: 'Jendela yang terbuka',

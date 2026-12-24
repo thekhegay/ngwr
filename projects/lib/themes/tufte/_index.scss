@@ -736,6 +736,10 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-textarea-border-hover: #{$line};
   --wr-textarea-shadow: none;
 
+  &:hover:not(.wr-textarea--readonly, .wr-textarea--disabled, .wr-textarea--focused) {
+    --wr-textarea-border: #{$line};
+  }
+
   &.wr-textarea--readonly {
     --wr-textarea-bg: transparent;
     --wr-textarea-border: transparent;
@@ -1316,6 +1320,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-date-range-panel-border: #{$ink};
 }
 
+// The calendar of a range does not shrink with its pane, so it takes what a phone has.
+#{$scope} .wr-date-range-panel .wr-calendar {
+  --wr-calendar-width: min(21rem, 100vw - 3.25rem);
+}
+
 #{$scope} .wr-date-range-presets {
   --wr-date-range-presets-border: #{$hair};
   --wr-date-range-presets-hover-bg: #{$sunk};
@@ -1366,10 +1375,6 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-table-group-bg: #{$page};
   --wr-table-detail-bg: #{$page};
   --wr-table-pin-shadow-ink: transparent;
-  --wr-table-sort-color: #{$muted};
-  --wr-table-sort-active-color: #{$ink};
-  --wr-table-filter-color: #{$muted};
-  --wr-table-filter-active-color: #{$ink};
 
   &.wr-table--sm {
     --wr-table-cell-padding-y: 0.1875rem;
@@ -1380,6 +1385,16 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     --wr-table-cell-padding-y: 0.75rem;
     --wr-table-cell-padding-x: 1.125rem;
   }
+}
+
+#{$scope} .wr-table-sort {
+  --wr-table-sort-color: #{$muted};
+  --wr-table-sort-active-color: #{$ink};
+}
+
+#{$scope} .wr-table-filter {
+  --wr-table-filter-color: #{$muted};
+  --wr-table-filter-active-color: #{$ink};
 }
 
 // Navigation. Words on a sand line, and a red rule of 2px under the open one,
@@ -1459,6 +1474,10 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   &:dir(rtl) {
     --wr-breadcrumbs-separator: '‹';
   }
+
+  .wr-breadcrumbs__link:hover {
+    --wr-breadcrumbs-link-decoration: underline 2px;
+  }
 }
 
 // A menu at the side: the page, with a hairline at its end. The current item
@@ -1498,6 +1517,13 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 #{$scope} .wr-sidebar__row--active {
   --wr-sidebar-row-active-indicator: transparent;
   --wr-sidebar-row-hover-text-decoration: none;
+}
+
+// A count over the corner of an icon hides it.
+#{$scope} .wr-sidebar--collapsed .wr-sidebar__row {
+  --wr-sidebar-badge-bg: #{$page};
+  --wr-sidebar-badge-hover-bg: #{$page};
+  --wr-sidebar-row-active-badge-bg: #{$page};
 }
 
 #{$scope} :is(.wr-bottom-nav, .wr-bottom-nav__sheet) {
@@ -1582,6 +1608,14 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   }
 }
 
+// The alert has no side padding, so the touch area of the close button would
+// pass the gutter of a page. A wider button keeps it in.
+@media (pointer: coarse) {
+  #{$scope} .wr-alert {
+    --wr-alert-close-padding: 0.25rem 0.5rem;
+  }
+}
+
 @each $name in $intents {
   #{$scope} .wr-alert.wr-alert--#{$name} {
     --wr-alert-bg: transparent;
@@ -1662,7 +1696,6 @@ $step-down: 'var(--wr-bar-chart-step, 1) / max(var(--wr-bar-chart-zero, 0), 0.00
 #{$scope} .wr-bar-chart {
   --wr-bar-chart-bar-max-size: 1.875rem;
   --wr-bar-chart-grid-color: transparent;
-  --wr-bar-chart-plot-border: #{$line};
   --wr-bar-chart-separator: #{$page};
   --wr-bar-chart-halo: #{$page};
 
@@ -1694,6 +1727,10 @@ $step-down: 'var(--wr-bar-chart-step, 1) / max(var(--wr-bar-chart-zero, 0), 0.00
         --wr-bar-chart-bar-mask: #{cuts(90deg, $bar-down, $step-down)};
       }
     }
+  }
+
+  .wr-bar-chart__plot {
+    --wr-bar-chart-plot-border: #{$line};
   }
 }
 
@@ -1851,6 +1888,9 @@ $framed: ":has(> .wr-tag__remove), [aria-pressed], .wr-tag--outlined, [outlined]
 
 #{$scope} .wr-drawer__panel {
   --wr-drawer-panel-border: #{$ink};
+}
+
+#{$scope} .wr-drawer__close {
   --wr-drawer-close-hover-bg: #{$sunk};
 }
 
@@ -1911,6 +1951,9 @@ $framed: ":has(> .wr-tag__remove), [aria-pressed], .wr-tag--outlined, [outlined]
 
 #{$scope} .wr-context-menu {
   --wr-context-menu-border: #{$ink};
+}
+
+#{$scope} .wr-context-menu-divider {
   --wr-context-menu-divider-bg: #{$hair};
 }
 
@@ -1922,10 +1965,16 @@ $framed: ":has(> .wr-tag__remove), [aria-pressed], .wr-tag--outlined, [outlined]
 
 #{$scope} .wr-command-palette__panel {
   --wr-command-palette-panel-border: #{$ink};
-  --wr-command-palette-search-border: #{$hair};
-  --wr-command-palette-footer-border: #{$hair};
   --wr-control-padding-x-sm: 0.5rem;
   --wr-control-padding-x-md: 0.75rem;
+}
+
+#{$scope} .wr-command-palette__search {
+  --wr-command-palette-search-border: #{$hair};
+}
+
+#{$scope} .wr-command-palette__footer {
+  --wr-command-palette-footer-border: #{$hair};
 }
 
 #{$scope} .wr-command-palette__backdrop {
@@ -1936,6 +1985,9 @@ $framed: ":has(> .wr-tag__remove), [aria-pressed], .wr-tag--outlined, [outlined]
   --wr-command-palette-option-active-bg: #{$sunk};
   --wr-command-palette-option-active-color: #{$ink};
   --wr-command-palette-option-icon-active-color: #{$ink};
+}
+
+#{$scope} .wr-command-palette__option-shortcut {
   --wr-command-palette-option-shortcut-active-bg: #{$page};
 }
 
@@ -2023,11 +2075,20 @@ $framed: ":has(> .wr-tag__remove), [aria-pressed], .wr-tag--outlined, [outlined]
   --wr-toolbar-shadow: none;
 }
 
-#{$scope} .wr-transfer {
-  --wr-transfer-pane-border: #{$line};
-  --wr-transfer-head-border: #{$hair};
-  --wr-transfer-search-border: #{$hair};
+#{$scope} .wr-transfer__item {
   --wr-transfer-item-hover-bg: #{$sunk};
+}
+
+#{$scope} .wr-transfer__head {
+  --wr-transfer-head-border: #{$hair};
+}
+
+#{$scope} .wr-transfer__pane {
+  --wr-transfer-pane-border: #{$line};
+}
+
+#{$scope} .wr-transfer__search {
+  --wr-transfer-search-border: #{$hair};
 }
 
 #{$scope} .wr-descriptions {
@@ -2040,7 +2101,7 @@ $framed: ":has(> .wr-tag__remove), [aria-pressed], .wr-tag--outlined, [outlined]
   --wr-rating-empty: #{$line};
 }
 
-#{$scope} .wr-timeline {
+#{$scope} .wr-timeline-item {
   --wr-timeline-item-connector: #{$line};
   --wr-timeline-item-dot-color: #{$ink};
   --wr-timeline-item-dot-halo: #{$page};

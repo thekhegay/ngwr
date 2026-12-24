@@ -6,7 +6,10 @@ import { WrButton } from 'ngwr/button';
 import { WrButtonHarness } from 'ngwr/button/testing';
 import { provideWrI18n, provideWrI18nStaticLoader } from 'ngwr/i18n';
 import { wrRu } from 'ngwr/i18n/ru';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { compileSass } from '../spec-sass';
+import { declarations, rules, strip } from '../themes/spec-theme';
 
 import { WrTable } from './table';
 import { WrTableSelectionBar } from './table-selection-bar';
@@ -292,5 +295,131 @@ describe('WrTable selection bar in another language', () => {
     expect(el.querySelector('.wr-table__selection-count')!.textContent.trim()).toBe('Выбрано: 2');
     expect(el.querySelector('.wr-table__selection-clear')!.textContent.trim()).toBe('Снять выделение');
     fixture.destroy();
+  });
+});
+
+describe('WrTable selection bar beside a wide checkbox cell', () => {
+  let width = 61;
+
+  beforeEach(() => {
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        observe(): void {
+          /* measured once, on creation */
+        }
+        unobserve(): void {
+          /* nothing observed */
+        }
+        disconnect(): void {
+          /* nothing observed */
+        }
+      }
+    );
+    vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockImplementation(function (this: HTMLElement) {
+      return this.classList.contains('wr-table__th--select') ? width : 0;
+    });
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
+
+  const bar = async (): Promise<HTMLElement> => {
+    TestBed.resetTestingModule();
+    const fixture = TestBed.createComponent(Host);
+    fixture.componentInstance.selection.set([1]);
+    await fixture.whenStable();
+    return (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('.wr-table__selection-bar')!;
+  };
+
+  it('starts after the measured cell', async () => {
+    width = 61;
+    expect((await bar()).style.getPropertyValue('--wr-table-selection-bar-inset')).toBe('61px');
+  });
+
+  it('keeps the hook while there is nothing to measure', async () => {
+    width = 0;
+    expect((await bar()).style.getPropertyValue('--wr-table-selection-bar-inset')).toBe('');
+  });
+});
+
+describe('WrTable selection bar over the line of the head', () => {
+  beforeEach(() => {
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        readonly observe = vi.fn();
+        readonly unobserve = vi.fn();
+        readonly disconnect = vi.fn();
+      }
+    );
+    vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(function (this: HTMLElement) {
+      return this.tagName === 'THEAD' ? 40 : 0;
+    });
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+    document.head.querySelector('#line')?.remove();
+  });
+
+  // Half of a collapsed border lies below the cell it belongs to.
+  it.each([
+    ['1px', '40px'],
+    ['2px', '41px'],
+  ])('ends where a line of %s ends', async (line, height) => {
+    const style = document.createElement('style');
+    style.id = 'line';
+    style.textContent = `th { border-bottom: ${line} solid red; }`;
+    document.head.append(style);
+
+    TestBed.resetTestingModule();
+    const fixture = TestBed.createComponent(Host);
+    fixture.componentInstance.selection.set([1]);
+    await fixture.whenStable();
+
+    const bar = (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('.wr-table__selection-bar')!;
+    expect(bar.style.getPropertyValue('--wr-table-selection-bar-height')).toBe(height);
+  });
+});
+
+describe('the selection bar on a phone', () => {
+  const sheetRules = rules(strip(compileSass(`@use 'table/styles';`)));
+  const of = (selector: string): Map<string, string> => {
+    const map = new Map<string, string>();
+    for (const rule of sheetRules) {
+      if (rule.selector !== selector) continue;
+      for (const [property, value] of declarations(rule.body)) map.set(property, value);
+    }
+    return map;
+  };
+
+  it('scrolls sideways, its children at their own width', () => {
+    const bar = of('.wr-table__selection-bar');
+    expect(bar.get('overflow')).toBe('auto hidden');
+    expect(of('.wr-table__selection-bar > *').get('flex')).toBe('none');
+  });
+
+  it('keeps the actions at the end without cutting off the start', () => {
+    // Grows into the room there is and never shrinks: an overflow is the bar's to scroll.
+    expect(of('.wr-table__selection-actions').get('flex')).toBe('1 0 auto');
+  });
+
+  it('paints the select-all cell beside the bar with the fill of the bar', () => {
+    const cell = of(
+      '.wr-table--selection-bar .wr-table__th--select, .wr-table--selection-bar .wr-table__head-cell--select'
+    );
+    expect(cell.get('background-image')).toBe(
+      'linear-gradient(var(--wr-table-selection-bar-bg), var(--wr-table-selection-bar-bg))'
+    );
+  });
+
+  it('leaves card mode wrapping', () => {
+    expect(of('.wr-table--responsive .wr-table__selection-bar').get('overflow')).toBe('visible');
+    expect(of('.wr-table--responsive .wr-table__selection-bar > *').get('flex')).toBe('0 1 auto');
+    expect(of('.wr-table--responsive .wr-table__selection-actions').get('flex')).toBe('1 1 auto');
   });
 });

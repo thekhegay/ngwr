@@ -15,7 +15,6 @@ import FormPreview from './form.preview';
 import {
   DocApiComponent,
   type DocApiRow,
-  DocCodeComponent,
   DocOverviewComponent,
   DocPageComponent,
   DocSectionComponent,
@@ -50,7 +49,6 @@ import { API } from '#core/generated/api';
     DocPageComponent,
     DocSectionComponent,
     DocSnippetComponent,
-    DocCodeComponent,
     DocApiComponent,
     DocSeeAlsoComponent,
   ],

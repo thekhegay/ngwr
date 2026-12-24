@@ -1171,6 +1171,35 @@ describe('WrEventCalendar time grid on DST days', () => {
     });
   });
 
+  describe('today', () => {
+    afterEach(() => vi.useRealTimers());
+
+    const current = (): Element[] => [...root().querySelectorAll('[aria-current="date"]')];
+
+    it('is the current date as a column head', () => {
+      vi.useFakeTimers({ toFake: ['Date'] });
+      vi.setSystemTime(new Date(2026, 5, 10, 12, 0));
+      mount([], new Date(2026, 5, 10, 12, 0));
+
+      expect(current()).toEqual([root().querySelector('.wr-event-calendar__colhead--today')]);
+    });
+
+    it('is the current date as a month cell', () => {
+      vi.useFakeTimers({ toFake: ['Date'] });
+      vi.setSystemTime(new Date(2026, 5, 10, 12, 0));
+      TestBed.resetTestingModule();
+      const month = TestBed.createComponent(Host);
+      month.componentInstance.date.set(new Date(2026, 5, 10, 12, 0));
+      month.detectChanges();
+      const el = month.nativeElement as HTMLElement;
+
+      expect([...el.querySelectorAll('[aria-current="date"]')]).toEqual([
+        el.querySelector('.wr-event-calendar__cell--today'),
+      ]);
+      month.destroy();
+    });
+  });
+
   describe('on the fall-back day', () => {
     // 25 hours long: the last hour is 23:00 to 24:00 Berlin time, which ends 24 hours and 60 minutes after midnight.
     const lateEvent: WrCalendarEvent = {

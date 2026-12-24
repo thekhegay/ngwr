@@ -115,6 +115,8 @@ export const wrHe: WrI18nCatalog = {
     empty: 'אין אפשרויות',
     clearSelection: 'ניקוי הבחירה',
     removeItem: 'הסרת {{label}}',
+    added: '{{label}} נוסף',
+    removed: '{{label}} הוסר',
     noResults: 'אין תוצאות',
     results: 'תוצאות שנמצאו: {{count}}',
     loading: 'טוען…',
@@ -251,6 +253,9 @@ export const wrHe: WrI18nCatalog = {
       'רווח נוסף מניח אותו, ו-Escape מחזיר אותו למקומו.',
     movedTo: 'הועבר אל {{list}}. {{index}} מתוך {{total}}.',
     listPosition: 'רשימה {{index}} מתוך {{total}}',
+  },
+  cascader: {
+    back: 'חזרה אל {{label}}',
   },
   colorPicker: {
     area: 'רוויה ובהירות, {{saturation}}% ו-{{brightness}}%',
@@ -408,6 +413,7 @@ export const wrHe: WrI18nCatalog = {
     restoreDown: 'שחזור הגודל',
     restoreWindow: 'שחזור {{title}}',
     closeWindow: 'סגירת החלון',
+    closeNamed: 'סגירת {{title}}',
     untitled: 'ללא שם',
     taskbar: 'חלונות ממוזערים',
     taskbarAll: 'חלונות פתוחים',

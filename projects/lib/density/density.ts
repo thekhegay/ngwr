@@ -50,12 +50,12 @@ export class WrDensity {
   /** Active density. */
   readonly current: Signal<WrDensityValue>;
 
-  private readonly _current = signal<WrDensityValue>(this.readPersisted() ?? this.defaultDensity());
+  private readonly currentState = signal<WrDensityValue>(this.readPersisted() ?? this.defaultDensity());
 
   constructor() {
-    this.current = this._current.asReadonly();
+    this.current = this.currentState.asReadonly();
     effect(() => {
-      const value = this._current();
+      const value = this.currentState();
       const html = this.doc.documentElement;
       if (html) html.setAttribute(this.config.attribute, value);
     });
@@ -64,16 +64,16 @@ export class WrDensity {
   /** Switch the active density. Ignores unknown values. */
   set(density: WrDensityValue): void {
     if (!isDensity(density)) return;
-    this._current.set(density);
+    this.currentState.set(density);
     this.persist(density);
   }
 
   /** Cycle sm → md → lg → touch → sm … */
   cycle(): void {
     const order: readonly WrDensityValue[] = ['sm', 'md', 'lg', 'touch'];
-    const i = order.indexOf(this._current());
+    const i = order.indexOf(this.currentState());
     const next = order[(i + 1) % order.length];
-    this._current.set(next);
+    this.currentState.set(next);
     this.persist(next);
   }
 

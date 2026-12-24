@@ -25,7 +25,7 @@ import {
 } from '@angular/core';
 
 import { WR_BUTTON_SIZE } from 'ngwr/button';
-import { WrI18n } from 'ngwr/i18n';
+import { wrReadI18nText } from 'ngwr/i18n';
 import { WrMeta } from 'ngwr/meta';
 import {
   WR_OVERLAY,
@@ -53,6 +53,10 @@ import type {
 const DEFAULT_PANEL_CLASS = 'wr-dialog-panel';
 const DEFAULT_BACKDROP_CLASS = 'wr-dialog-backdrop';
 const SHEET_CLASS = 'wr-dialog-panel--sheet';
+const FULLSCREEN_CLASS = 'wr-dialog-panel--fullscreen';
+
+/** What the panel is under its `sheetAt` and `fullscreenAt` queries. */
+type Shape = 'box' | 'sheet' | 'fullscreen';
 
 /**
  * Opens dialog components in an isolated ngwr overlay.
@@ -82,7 +86,7 @@ export class WrDialog {
   private readonly parentInjector = inject(EnvironmentInjector);
   private readonly focusTrapFactory = inject(ConfigurableFocusTrapFactory);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
-  private readonly i18n = inject(WrI18n, { optional: true });
+  private readonly closeText = wrReadI18nText('dialog.close', 'Close dialog');
   private readonly dir = inject(Directionality, { optional: true });
   // Resolvable wherever the CDK's own `Overlay` is — it injects the same thing
   // to implement `disposeOnNavigation`.
@@ -101,11 +105,11 @@ export class WrDialog {
     size: WrDialogSize | undefined
   ): WrDialogRef<C, R> {
     const sheetAt = options.sheetAt === undefined ? this.defaults.sheetAt : options.sheetAt;
-    // Resolved only for a dialog that asks: constructing `WrPlatform` attaches listeners.
-    const sheet = sheetAt ? this.parentInjector.get(WrPlatform).media(sheetAt) : null;
-    const asSheet = sheet ? untracked(sheet) : false;
+    const fullscreenAt = options.fullscreenAt === undefined ? this.defaults.fullscreenAt : options.fullscreenAt;
+    const shape = this.shapeOf(sheetAt, fullscreenAt);
+    const initial = shape ? untracked(shape) : 'box';
     const overlayRef: OverlayRef = this.overlay.create({
-      positionStrategy: this.positionOf(asSheet),
+      positionStrategy: this.positionOf(initial),
       scrollStrategy: this.scrollBlock.strategy(),
       hasBackdrop: true,
       backdropClass: DEFAULT_BACKDROP_CLASS,
@@ -114,9 +118,9 @@ export class WrDialog {
         size ? `${DEFAULT_PANEL_CLASS}--${size}` : false,
         options.panelClass
       ),
-      ...this.sizeOf(options, asSheet),
+      ...this.sizeOf(options, initial),
     });
-    if (sheet) this.followSheet(overlayRef, sheet, asSheet, options);
+    if (shape) this.followShape(overlayRef, shape, initial, options);
 
     // The CDK captures the direction as a string at create and never looks
     // again, so an app that flips while a dialog is up leaves the panel behind.
@@ -184,8 +188,11 @@ export class WrDialog {
       // it, and marked on the panel so the title reserves the corner gutter.
       if (options.closable !== false) {
         host.classList.add('wr-dialog-panel--closable');
-        const label = options.closeLabel ?? this.closeLabel();
-        dialogRef.closeButton = wrAppendOverlayClose(host, 'wr-dialog__close', label, () => dialogRef.dismiss());
+        const label = (): string => options.closeLabel ?? this.closeLabel();
+        const close = wrAppendOverlayClose(host, 'wr-dialog__close', untracked(label), () => dialogRef.dismiss());
+        dialogRef.closeButton = close;
+        const follow = effect(() => close.setAttribute('aria-label', label()), { injector: this.parentInjector });
+        overlayRef.detachments().subscribe(() => follow.destroy());
       }
       // Wire aria-labelledby to wrDialogTitle's auto-id once content is in DOM.
       // Has to wait for a render, not a microtask: attaching the portal only
@@ -294,31 +301,50 @@ export class WrDialog {
     await this.ask(rest, { title, message, confirmLabel: okLabel, intent, alert: true });
   }
 
-  private positionOf(sheet: boolean): PositionStrategy {
+  /** `null` for a dialog that names no query: constructing `WrPlatform` attaches listeners. */
+  private shapeOf(sheetAt?: string | null, fullscreenAt?: string | null): (() => Shape) | null {
+    if (!sheetAt && !fullscreenAt) return null;
+    const platform = this.parentInjector.get(WrPlatform);
+    const sheet = sheetAt ? platform.media(sheetAt) : null;
+    const fullscreen = fullscreenAt ? platform.media(fullscreenAt) : null;
+    return () => (fullscreen?.() ? 'fullscreen' : sheet?.() ? 'sheet' : 'box');
+  }
+
+  private positionOf(shape: Shape): PositionStrategy {
     const position = this.overlay.position().global().centerHorizontally();
-    return sheet ? position.bottom('0') : position.centerVertically();
+    if (shape === 'sheet') return position.bottom('0');
+    return shape === 'fullscreen' ? position.top('0') : position.centerVertically();
   }
 
-  /** A sheet spans the viewport, so the width options wait for the centred box. */
-  private sizeOf(options: WrDialogOptions, sheet: boolean): OverlaySizeConfig {
+  /**
+   * A sheet and a full screen span the viewport, so the width options wait for the
+   * centred box. The height of a full screen is the stylesheet's.
+   */
+  private sizeOf(options: WrDialogOptions, shape: Shape): OverlaySizeConfig {
     const { width, minWidth, maxWidth, height, maxHeight } = options;
-    return sheet
-      ? { width: '100%', minWidth: undefined, maxWidth: '100%', height, maxHeight }
-      : { width, minWidth, maxWidth, height, maxHeight };
+    if (shape === 'box') return { width, minWidth, maxWidth, height, maxHeight };
+    const spanned = { width: '100%', minWidth: undefined, maxWidth: '100%' };
+    return shape === 'sheet'
+      ? { ...spanned, height, maxHeight }
+      : { ...spanned, height: undefined, maxHeight: undefined };
   }
 
-  /** Move an open dialog between the centred box and the bottom sheet as `sheet` flips. */
-  private followSheet(overlayRef: OverlayRef, sheet: () => boolean, shown: boolean, options: WrDialogOptions): void {
+  /** Move an open dialog between the centred box, the bottom sheet and the full screen. */
+  private followShape(overlayRef: OverlayRef, shape: () => Shape, shown: Shape, options: WrDialogOptions): void {
     const panel = overlayRef.overlayElement;
-    panel.classList.toggle(SHEET_CLASS, shown);
+    const mark = (next: Shape): void => {
+      panel.classList.toggle(SHEET_CLASS, next === 'sheet');
+      panel.classList.toggle(FULLSCREEN_CLASS, next === 'fullscreen');
+    };
+    mark(shown);
     const watcher = effect(
       () => {
-        const next = sheet();
+        const next = shape();
         if (next === shown) return;
         shown = next;
         // The class swaps the enter animation, which would replay on a dialog already open.
         panel.style.animation = 'none';
-        panel.classList.toggle(SHEET_CLASS, next);
+        mark(next);
         // Size first: the strategy reads it to decide whether the pane is flush.
         overlayRef.updateSize(this.sizeOf(options, next));
         overlayRef.updatePositionStrategy(this.positionOf(next));
@@ -393,19 +419,13 @@ export class WrDialog {
   }
 
   /**
-   * The dismiss button's accessible name.
-   *
-   * Two failure modes, and resolving PER OPEN is what covers both. `t()` hands
-   * back the KEY on a miss, and `WrI18n` is root-provided with an empty catalog
-   * by default, so an app that never configured i18n named its dismiss button
-   * "dialog.close" — a name axe cannot fault, because a name is present, and a
-   * screen reader reads out verbatim. Resolving once at injection time fixed
-   * that but froze the answer: this is a root service, constructed before an
-   * async catalog has loaded, so a localized app got the English fallback on
-   * every dialog it ever opened.
+   * The dismiss button's accessible name, read reactively: an async catalog lands
+   * after this root service is built, and a language can switch while the dialog
+   * is open. A miss answers the English name, since `WrI18n` is root-provided
+   * with an empty catalog by default and `t()` would hand back "dialog.close", a name
+   * axe cannot fault and a screen reader reads out verbatim.
    */
   private closeLabel(): string {
-    const resolved = this.i18n?.t('dialog.close', undefined, { fallback: '' });
-    return resolved === undefined || resolved === '' ? 'Close dialog' : resolved;
+    return this.closeText() || 'Close dialog';
   }
 }

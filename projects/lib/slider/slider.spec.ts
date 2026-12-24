@@ -12,6 +12,8 @@ import { provideWrI18n, provideWrI18nStaticLoader } from 'ngwr/i18n';
 import { wrRu } from 'ngwr/i18n/ru';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { compileSass } from '../spec-sass';
+
 import { WrSlider } from './slider';
 import type { WrSliderMark, WrSliderValue } from './types';
 
@@ -1304,5 +1306,121 @@ describe('WrSlider vertical', () => {
       press('ArrowUp', 0);
       expect(press('ArrowUp', 0)).toEqual([80, 80]);
     });
+  });
+});
+
+describe('the tap area of a thumb', () => {
+  const at = (root: HTMLElement): string[] =>
+    [...root.querySelectorAll<HTMLElement>('.wr-slider__thumb')].map(thumb =>
+      thumb.style.getPropertyValue('--_thumb-at')
+    );
+
+  it('learns where each thumb stands on the rail', () => {
+    const fixture = TestBed.createComponent(RangeHost);
+    fixture.detectChanges();
+
+    expect(at(fixture.nativeElement as HTMLElement)).toEqual(['0.2', '0.8']);
+  });
+
+  it.each([
+    { pressed: 'high', clientX: 181, grabbed: 'low' },
+    { pressed: 'high', clientX: 196, grabbed: 'high' },
+    { pressed: 'low', clientX: 190, grabbed: 'low' },
+    { pressed: 'high', clientX: 190, grabbed: 'high' },
+  ])('gives a press at $clientX on the $pressed thumb to the $grabbed one', ({ pressed, clientX, grabbed }) => {
+    const fixture = TestBed.createComponent(RangeHost);
+    fixture.componentInstance.span.set([90, 100]);
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    const track = root.querySelector<HTMLElement>('.wr-slider__track')!;
+    track.getBoundingClientRect = (): DOMRect => ({ left: 0, right: 200, width: 200 }) as DOMRect;
+    allowCapture(track);
+
+    root
+      .querySelector(`.wr-slider__thumb--${pressed}`)!
+      .dispatchEvent(new MouseEvent('pointerdown', { bubbles: true, cancelable: true, clientX }));
+
+    expect(document.activeElement).toBe(root.querySelector(`.wr-slider__thumb--${grabbed}`));
+  });
+
+  describe('two thumbs on one value', () => {
+    const setup = (value: number): { drag: (from: number, to: number) => void; host: RangeHost; root: HTMLElement } => {
+      const fixture = TestBed.createComponent(RangeHost);
+      fixture.componentInstance.span.set([value, value]);
+      fixture.detectChanges();
+      const root = fixture.nativeElement as HTMLElement;
+      const track = root.querySelector<HTMLElement>('.wr-slider__track')!;
+      track.getBoundingClientRect = (): DOMRect => ({ left: 0, right: 200, width: 200 }) as DOMRect;
+      allowCapture(track);
+      const high = root.querySelector('.wr-slider__thumb--high')!;
+      const send = (type: string, clientX: number): boolean =>
+        high.dispatchEvent(new MouseEvent(type, { bubbles: true, cancelable: true, clientX }));
+      return {
+        root,
+        host: fixture.componentInstance,
+        drag: (from, to) => {
+          send('pointerdown', from);
+          send('pointermove', to);
+          send('pointerup', to);
+          fixture.detectChanges();
+        },
+      };
+    };
+
+    it.each([
+      { name: 'back from the end', value: 100, from: 200, to: 120, result: [60, 100], focused: 'low' },
+      {
+        name: 'back in the middle, held right of centre',
+        value: 50,
+        from: 104,
+        to: 60,
+        result: [30, 50],
+        focused: 'low',
+      },
+      {
+        name: 'forward in the middle, held left of centre',
+        value: 50,
+        from: 96,
+        to: 160,
+        result: [50, 80],
+        focused: 'high',
+      },
+    ])('come apart: $name', ({ value, from, to, result, focused }) => {
+      const { drag, host, root } = setup(value);
+      drag(from, to);
+
+      expect(host.span()).toEqual(result);
+      expect(document.activeElement).toBe(root.querySelector(`.wr-slider__thumb--${focused}`));
+    });
+
+    it('stay together under a press that goes nowhere', () => {
+      const { drag, host } = setup(50);
+      drag(96, 96);
+
+      expect(host.span()).toEqual([50, 50]);
+    });
+
+    it.each([
+      { clientX: 160, result: [50, 80] },
+      { clientX: 40, result: [20, 50] },
+    ])('come apart under a press on the rail at $clientX', ({ clientX, result }) => {
+      const { host, root } = setup(50);
+      root
+        .querySelector('.wr-slider__track')!
+        .dispatchEvent(new MouseEvent('pointerdown', { bubbles: true, cancelable: true, clientX }));
+
+      expect(host.span()).toEqual(result);
+    });
+  });
+
+  it('shifts inward by it for a finger, the other way right to left', () => {
+    const css = compileSass(`@use 'slider/styles';`);
+    const coarse = css.slice(css.indexOf('--_reach') - 200);
+
+    expect(css).toContain(
+      '--_reach: calc((0.5 - var(--_thumb-at, 0.5)) * max(0px, 44px - var(--wr-slider-thumb-width)))'
+    );
+    expect(coarse).toMatch(/\.wr-slider__thumb::after \{[^}]*left: calc\(50% \+ var\(--_reach\)\)/);
+    expect(coarse).toMatch(/\[dir=rtl\] \.wr-slider__thumb::after \{[^}]*left: calc\(50% - var\(--_reach\)\)/);
   });
 });

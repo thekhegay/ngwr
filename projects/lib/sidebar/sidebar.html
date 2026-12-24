@@ -14,13 +14,51 @@
   <ng-content select="[wrSidebarFooter]" />
 </div>
 
+<!-- The one tooltip of a collapsed sidebar (see `tip`). -->
+@if (tip(); as shown) {
+  <span hidden mode="tooltip" position="right" [wrPopover]="shown.text" [wrPopoverOrigin]="shown.el"></span>
+}
+
 <ng-template #rows let-list>
   @for (node of asNodes(list); track node.key) {
     <li
       [class.wr-sidebar__group]="!!node.children"
       [class.wr-sidebar__group--collapsed]="!!node.children && !node.open"
     >
-      @if (node.children) {
+      @if (node.rail) {
+        <button
+          type="button"
+          position="right-start"
+          trigger="hover"
+          wrPopoverAutoFocus="first-tabbable"
+          [ariaLabel]="node.title"
+          [class]="node.rowClass"
+          [wrPopover]="panel"
+        >
+          <ng-container [ngTemplateOutlet]="row" [ngTemplateOutletContext]="{ $implicit: node }" />
+        </button>
+        <!-- Rendered outside the host, so it wears the block's class for its hooks. -->
+        <ng-template #panel>
+          <div class="wr-sidebar wr-sidebar--panel" [class.wr-sidebar--active-neutral]="activeTone() === 'neutral'">
+            @if (node.url) {
+              <a
+                class="wr-sidebar__heading"
+                [routerLink]="node.url"
+                [queryParams]="node.queryParams"
+                [queryParamsHandling]="node.queryParamsHandling"
+                [fragment]="node.fragment"
+                [attr.aria-current]="node.active ? 'page' : null"
+                >{{ node.title }}</a
+              >
+            } @else {
+              <div class="wr-sidebar__heading">{{ node.title }}</div>
+            }
+            <ul class="wr-sidebar__inner">
+              <ng-container [ngTemplateOutlet]="rows" [ngTemplateOutletContext]="{ $implicit: node.children }" />
+            </ul>
+          </div>
+        </ng-template>
+      } @else if (node.children) {
         @if (node.url) {
           <!-- A group that is also a page: two targets, the title a link and the
                arrow a button of its own. -->
@@ -111,6 +149,8 @@
   @let node = asNode(value);
   @if (node.icon) {
     <wr-icon class="wr-sidebar__icon" [name]="node.icon" />
+  } @else if (node.letter) {
+    <span class="wr-sidebar__letter" aria-hidden="true">{{ node.letter }}</span>
   }
   <span class="wr-sidebar__title"
     >{{ node.title }}<span class="wr-sidebar__comma">{{ node.titleTail }}</span></span

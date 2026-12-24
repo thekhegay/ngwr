@@ -1180,6 +1180,11 @@ $group-not: ':has(.wr-form-field), .wr-schema-form__array > *';
   --wr-calendar-weekday-letter-spacing: 0;
   --wr-calendar-weekdays-border: 2px solid #{$ink};
   --wr-calendar-day-font-weight: var(--wr-font-weight-bold);
+
+  // Today's red on the fill of a range is short of 4.5:1 in the light scheme.
+  :is(.wr-calendar__day--in-range, .wr-calendar__day--range-preview) {
+    --wr-calendar-today-color: color-mix(in srgb, #{$red-ink} 90%, #{$ink});
+  }
 }
 
 // A calendar that opens from a field brings its frame, so the pane adds none.
@@ -1193,10 +1198,12 @@ $group-not: ':has(.wr-form-field), .wr-schema-form__array > *';
 
 #{$scope} .wr-date-time-panel__time {
   --wr-date-time-panel-time-border: #{$ink};
+  --wr-date-time-panel-time-border-width: 4px;
 }
 
 #{$scope} .wr-date-range-panel {
   --wr-date-range-panel-border: #{$ink};
+  --wr-date-range-panel-border-width: 4px;
 }
 
 #{$scope} .wr-date-range-presets {
@@ -1213,6 +1220,7 @@ $group-not: ':has(.wr-form-field), .wr-schema-form__array > *';
   --wr-table-row-hover: #{$fill};
   --wr-table-row-selected: #{$fill};
   --wr-table-selection-bar-bg: #{$fill};
+  --wr-table-tree-toggle-hover-bg: #{$fill-strong};
   --wr-table-group-bg: #{$fill};
   --wr-table-detail-bg: #{$fill};
   --wr-table-pin-shadow-ink: transparent;
@@ -1677,4 +1685,22 @@ $tinted: ();
 
 #{$scope} .wr-image-cropper__handle {
   --wr-image-cropper-handle-radius: 0px;
+}
+
+// A row under the pointer or chosen has the fill of a quiet button's hover.
+#{$scope} .wr-table__tr .wr-btn:is(#{$ghost}):not(#{$off}, .wr-btn--pressed) {
+  --wr-btn-ghost-bg-hover: #{$fill-strong};
+
+  // A label in ink has the contrast to spare for a press darker than that.
+  &:not(#{intent(primary)}, #{intent(success)}, #{intent(warning)}, #{intent(danger)}, #{intent(info)}) {
+    --wr-btn-ghost-bg-active: color-mix(in srgb, #{$ink} 10%, #{$fill-strong});
+  }
+}
+
+// A pressed quiet button stands on a fill its role's ink is short of 4.5:1 on.
+@each $name in success, danger {
+  #{$scope} .wr-btn:is(#{intent($name)}):is(#{$ghost}):not(#{$off}, .wr-btn--pressed):active,
+  #{$scope} .wr-table__tr .wr-btn:is(#{intent($name)}):is(#{$ghost}):not(#{$off}, .wr-btn--pressed):hover {
+    --wr-btn-color: color-mix(in srgb, var(--wr-color-#{$name}-ink) 86%, #{$ink});
+  }
 }

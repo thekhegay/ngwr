@@ -1,13 +1,14 @@
 @switch (loadingForm()) {
   @case ('overlay') {
-    <div class="wr-table__loading" role="status">
-      <span class="wr-table__sr-only">{{ resolvedLoadingLabel() }}</span>
-      <wr-spinner size="lg" />
+    <!-- The status box at the end says the load; these two are its picture. -->
+    <div class="wr-table__loading">
+      <span class="wr-table__sr-only" aria-hidden="true">{{ resolvedLoadingLabel() }}</span>
+      <wr-spinner size="lg" aria-hidden="true" />
     </div>
   }
   @case ('bar') {
-    <div class="wr-table__loading-bar" role="status">
-      <span class="wr-table__sr-only">{{ resolvedLoadingLabel() }}</span>
+    <div class="wr-table__loading-bar">
+      <span class="wr-table__sr-only" aria-hidden="true">{{ resolvedLoadingLabel() }}</span>
     </div>
   }
 }
@@ -47,6 +48,7 @@
         class="wr-table__selection-bar"
         [class.wr-table__selection-bar--inset]="rowSelection() === 'multiple'"
         [style.--wr-table-selection-bar-height.px]="selectionBarHeight()"
+        [style.--wr-table-selection-bar-inset.px]="selectionBarInset()"
       >
         <span class="wr-table__selection-count" aria-hidden="true">{{ selectionCountText() }}</span>
         <button wr-btn type="button" size="sm" class="wr-table__selection-clear" (click)="clearSelection()">
@@ -228,7 +230,7 @@
       }
       <ng-template #headLead>
         @if (rowSelection()) {
-          <th class="wr-table__th wr-table__th--select">
+          <th #selectCell class="wr-table__th wr-table__th--select">
             @if (rowSelection() === 'multiple') {
               <!-- Disabled with nothing to sweep, the way `wr-transfer` guards its
                    own select-all. `[checked]` is a one-way binding over a checkbox
@@ -253,7 +255,14 @@
       </ng-template>
       <ng-template #headContent let-col="col" let-th="th">
         <div class="wr-table__th-inner">
-          <span class="wr-table__title">{{ col.column.title }}</span>
+          <span class="wr-table__title">
+            @if (col.column.headerIcon; as icon) {
+              <wr-icon class="wr-table__head-icon" [name]="icon" />
+              <span class="wr-table__sr-only">{{ col.column.title }}</span>
+            } @else {
+              {{ col.column.title }}
+            }
+          </span>
 
           @if (col.column.sortable) {
             <button
@@ -583,13 +592,11 @@
         <tr>
           <td class="wr-table__empty" [attr.colspan]="totalCols()">
             @if (error()) {
-              <div
-                class="wr-table__empty-label wr-table__empty-label--error"
-                [style.inline-size.px]="emptyWidth()"
-                role="status"
-              >
+              <div class="wr-table__empty-label wr-table__empty-label--error" [style.inline-size.px]="emptyWidth()">
                 <span>{{ resolvedErrorLabel() }}</span>
-                <button wr-btn type="button" size="sm" (click)="retry.emit()">{{ resolvedRetryLabel() }}</button>
+                <button #retryButton wr-btn type="button" size="sm" (click)="retry.emit()">
+                  {{ resolvedRetryLabel() }}
+                </button>
               </div>
             } @else {
               <div class="wr-table__empty-label" [style.inline-size.px]="emptyWidth()">{{ resolvedEmptyLabel() }}</div>
@@ -672,3 +679,6 @@
     }
   </div>
 }
+
+<!-- In the DOM before it has anything to say: a region born with its text is not read. -->
+<span #status class="wr-table__sr-only" role="status">{{ statusText() }}</span>

@@ -142,14 +142,14 @@ describe('WrWindowManager', () => {
   });
 
   describe('the beforeClose veto', () => {
-    const chromeClose = (ref: { _overlayRef: { overlayElement: HTMLElement } }): HTMLElement => {
-      const button = ref._overlayRef.overlayElement.querySelector<HTMLElement>('.wr-window__chrome-action--close');
+    const chromeClose = (ref: { overlayRef: { overlayElement: HTMLElement } }): HTMLElement => {
+      const button = ref.overlayRef.overlayElement.querySelector<HTMLElement>('.wr-window__chrome-action--close');
       expect(button, 'the window chrome renders no close button').not.toBeNull();
       return button!;
     };
 
-    const windowEl = (ref: { _overlayRef: { overlayElement: HTMLElement } }): HTMLElement =>
-      ref._overlayRef.overlayElement.querySelector<HTMLElement>('.wr-window')!;
+    const windowEl = (ref: { overlayRef: { overlayElement: HTMLElement } }): HTMLElement =>
+      ref.overlayRef.overlayElement.querySelector<HTMLElement>('.wr-window')!;
 
     it('leaves a vetoed window on screen when the chrome button is what asked', async () => {
       const ref = manager.open(Body, { title: 'Untitled' });
@@ -193,7 +193,7 @@ describe('WrWindowManager', () => {
       ref.beforeClose(hook);
 
       void ref.close();
-      // No keyboard and no timing race: `_doClose` is what drops the ref from
+      // No keyboard and no timing race: `doClose` is what drops the ref from
       // the manager's list, and it has not run yet, so `closeAll()` walks
       // straight back into the same pending close.
       manager.closeAll();
@@ -272,7 +272,7 @@ describe('WrWindowManager', () => {
       // was measured in Chromium with `elementFromPoint` over the overlap:
       // before the fix, clicking the older window raised its z from 1001 to
       // 1003 and the hit test still returned the newer one.
-      const hostZ = (ref: typeof first): number => Number(ref._overlayRef.hostElement.style.zIndex);
+      const hostZ = (ref: typeof first): number => Number(ref.overlayRef.hostElement.style.zIndex);
 
       expect(hostZ(first)).toBeGreaterThan(hostZ(second));
     });
@@ -307,7 +307,7 @@ describe('WrWindowManager', () => {
 
       // Focus beats the stack: the user is IN B, so B is what Escape dismisses
       // even though A paints over it.
-      const inside = b._overlayRef.overlayElement.querySelector<HTMLElement>('button');
+      const inside = b.overlayRef.overlayElement.querySelector<HTMLElement>('button');
       expect(inside, 'the window chrome renders no focusable control').not.toBeNull();
       inside!.focus();
 
@@ -363,7 +363,7 @@ describe('WrWindowManager', () => {
       const ref = manager.open(Body, { title: 'Named' });
       TestBed.tick();
 
-      const pane = ref._overlayRef.overlayElement;
+      const pane = ref.overlayRef.overlayElement;
       const dialogs = [pane, ...pane.querySelectorAll('*')].filter(el => el.getAttribute('role') === 'dialog');
       expect(dialogs).toHaveLength(1);
       expect(dialogs[0].tagName.toLowerCase()).toBe('wr-window');

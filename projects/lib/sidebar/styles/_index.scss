@@ -9,6 +9,7 @@
 // emits it once.
 @use '../../icon/styles' as icon-styles; // WrIcon
 @use '../../keyboard/styles' as keyboard-styles; // WrKbd
+@use '../../popover/styles' as popover-styles; // WrPopover
 @include theme.loaded('sidebar');
 
 .wr-sidebar {
@@ -20,6 +21,9 @@
   --wr-sidebar-padding: var(--wr-space-sm);
   --wr-sidebar-bg: transparent;
   --wr-sidebar-shadow: none;
+  // Behind the pages of a collapsed group, which open over the page: opaque, and
+  // the pair of a row colour set for a dark sidebar.
+  --wr-sidebar-panel-bg: var(--wr-color-surface);
   // Behind the rows alone, clear of the header and the footer slots.
   --wr-sidebar-list-bg: none;
   --wr-sidebar-font-family: var(--wr-font-family-base);
@@ -117,6 +121,12 @@
   :where(&) {
     background: var(--wr-sidebar-bg);
     box-shadow: var(--wr-sidebar-shadow);
+  }
+
+  // Alone in a sider it fills the sider, so its ground and its footer slot reach
+  // the bottom. With a sibling it keeps its own height: the sider clips.
+  :where(.wr-layout-sider > &:only-child) {
+    min-height: 100%;
   }
 
   // A grey current row, for a shell that keeps its primary for the page's own
@@ -519,8 +529,11 @@
     white-space: nowrap;
   }
 
-  // The count's spoken form and "contains the current page": heard, not seen.
-  &__sr {
+  // The count's spoken form and "contains the current page": heard, not seen. So
+  // is the text of a collapsed row.
+  &__sr,
+  &--collapsed &__title,
+  &--collapsed &__meta {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -530,6 +543,80 @@
     clip-path: inset(50%);
     white-space: nowrap;
     border: 0;
+  }
+
+  // Level 1 as icons: one centred column, with the count over the icon's corner.
+  &--collapsed {
+    .wr-sidebar__row {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
+      padding-inline: 0;
+    }
+
+    .wr-sidebar__icon {
+      margin-inline-end: 0;
+    }
+
+    // The ring goes round the outside here: inside, the count covers its corner.
+    .wr-sidebar__row:focus-visible {
+      z-index: 1;
+      outline-offset: 0;
+    }
+
+    .wr-sidebar__end {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-end: 0;
+      height: auto;
+      margin-inline-start: 0;
+    }
+
+    .wr-sidebar__shortcut,
+    .wr-sidebar__dot,
+    .wr-sidebar__chevron {
+      display: none;
+    }
+
+    .wr-sidebar__row--group {
+      cursor: pointer;
+    }
+
+    // Over the ancestor's icon colour: a group holding the current page has both.
+    .wr-sidebar__row--active .wr-sidebar__icon {
+      color: var(--wr-sidebar-row-active-icon);
+    }
+  }
+
+  &__letter {
+    grid-area: 1 / 1;
+    font-weight: var(--wr-font-weight-semibold);
+    text-transform: uppercase;
+  }
+
+  // Over the pages of a collapsed group.
+  &__heading {
+    padding: var(--wr-sidebar-row-padding-y) var(--wr-sidebar-row-padding-x);
+    color: var(--wr-sidebar-row-color);
+    font-size: var(--wr-sidebar-row-font-size);
+    font-weight: var(--wr-font-weight-semibold);
+    line-height: var(--wr-sidebar-row-line-height);
+    text-decoration: none;
+
+    &:where(a):hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+// The panel of a `wr-popover`, over the fill and the arrow that draws itself. Both
+// classes, to win whichever sheet comes last.
+.wr-popover-overlay > .wr-sidebar--panel {
+  display: flex;
+  min-width: 12rem;
+  background: var(--wr-sidebar-panel-bg);
+
+  &::after {
+    content: none;
   }
 }
 

@@ -69,10 +69,10 @@ export class WrStep {
    */
   readonly status = input<WrStepStatus | null>(null);
 
-  /** Stepper-assigned index. Set by the parent when contentChildren updates. */
-  readonly _index = signal(-1);
+  /** @internal Stepper-assigned index. Set by the parent when contentChildren updates. */
+  readonly index = signal(-1);
 
   private readonly stepper = inject(WR_STEPPER);
 
-  protected readonly isActive = computed(() => this._index() === this.stepper.active());
+  protected readonly isActive = computed(() => this.index() === this.stepper.active());
 }

@@ -112,6 +112,8 @@ export const wrCs: WrI18nCatalog = {
     empty: 'Žádné možnosti',
     clearSelection: 'Zrušit výběr',
     removeItem: 'Odebrat {{label}}',
+    added: 'Přidáno: {{label}}',
+    removed: 'Odebráno: {{label}}',
     noResults: 'Žádné výsledky',
     results: 'Počet výsledků: {{count}}',
     loading: 'Načítání…',
@@ -241,6 +243,9 @@ export const wrCs: WrI18nCatalog = {
       'Dalším stisknutím mezerníku ji položíte, klávesou Escape ji vrátíte zpět.',
     movedTo: 'Přesunuto do: {{list}}. {{index}} z {{total}}.',
     listPosition: 'seznam {{index}} z {{total}}',
+  },
+  cascader: {
+    back: 'Zpět: {{label}}',
   },
   colorPicker: {
     area: 'Sytost a jas, {{saturation}} % a {{brightness}} %',
@@ -395,6 +400,7 @@ export const wrCs: WrI18nCatalog = {
     restoreDown: 'Obnovit velikost',
     restoreWindow: 'Obnovit {{title}}',
     closeWindow: 'Zavřít okno',
+    closeNamed: 'Zavřít {{title}}',
     untitled: 'Bez názvu',
     taskbar: 'Minimalizovaná okna',
     taskbarAll: 'Otevřená okna',

@@ -112,6 +112,8 @@ export const wrNl: WrI18nCatalog = {
     empty: 'Geen opties',
     clearSelection: 'Selectie wissen',
     removeItem: '{{label}} verwijderen',
+    added: '{{label}} toegevoegd',
+    removed: '{{label}} verwijderd',
     noResults: 'Geen resultaten',
     results: 'Aantal resultaten: {{count}}',
     loading: 'Laden…',
@@ -246,6 +248,9 @@ export const wrNl: WrI18nCatalog = {
       'Druk nogmaals op de spatiebalk om het neer te zetten, of op Escape om het terug te zetten.',
     movedTo: 'Verplaatst naar {{list}}. {{index}} van {{total}}.',
     listPosition: 'lijst {{index}} van {{total}}',
+  },
+  cascader: {
+    back: 'Terug naar {{label}}',
   },
   colorPicker: {
     area: 'Verzadiging en helderheid, {{saturation}}% en {{brightness}}%',
@@ -403,6 +408,7 @@ export const wrNl: WrI18nCatalog = {
     restoreDown: 'Vorig formaat',
     restoreWindow: '{{title}} herstellen',
     closeWindow: 'Venster sluiten',
+    closeNamed: '{{title}} sluiten',
     untitled: 'Naamloos',
     taskbar: 'Geminimaliseerde vensters',
     taskbarAll: 'Geopende vensters',

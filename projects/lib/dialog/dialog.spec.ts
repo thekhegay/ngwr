@@ -6,7 +6,7 @@ import { TestBed } from '@angular/core/testing';
 
 import { provideWr } from 'ngwr';
 import { WrButton } from 'ngwr/button';
-import { provideWrI18n, provideWrI18nStaticLoader } from 'ngwr/i18n';
+import { WrI18n, provideWrI18n, provideWrI18nStaticLoader } from 'ngwr/i18n';
 import { WrMeta, withMeta } from 'ngwr/meta';
 import { WrOverlayOrder } from 'ngwr/overlay';
 import type { WrFeature } from 'ngwr/utils';
@@ -821,12 +821,26 @@ describe('WrDialog panel gutter', () => {
     expect(hooks('lg')).toEqual(['--wr-dialog-close-font-size', ...scaled]);
   });
 
+  it('centres the dismiss button on the first line of the title', () => {
+    expect(rules('.wr-dialog__close')).toMatch(
+      /inset-block-start:\s*calc\(var\(--wr-dialog-padding-y\) \+ var\(--wr-dialog-title-line-height\) \/ 2\)/
+    );
+  });
+
   it('keeps the dismiss button a 24px target at sm', () => {
     // The box is the glyph plus the padding on both sides: 0.875rem + (1.5rem - 0.875rem).
     expect(rules('.wr-dialog-panel--sm')).toMatch(/--wr-dialog-close-font-size:\s*var\(--wr-text-sm\)/);
     expect(rules('.wr-dialog-panel--sm')).toMatch(
       /--wr-dialog-close-padding:\s*calc\(\(1\.5rem - var\(--wr-text-sm\)\) \/ 2\)/
     );
+  });
+
+  it.each(['title', 'content', 'footer'])('resolves the paddings of the %s on the part itself', part => {
+    // Resolved on the panel, a `--wr-dialog-padding-*` set on the part would be ignored.
+    expect(rules(`.wr-dialog__${part}`)).toMatch(
+      new RegExp(`padding:\\s*var\\(\\s*--wr-dialog-${part}-padding,[^;]*var\\(--wr-dialog-padding-x\\)`)
+    );
+    expect(rules('.wr-dialog-panel')).toMatch(new RegExp(`--wr-dialog-${part}-padding:\\s*initial;`));
   });
 
   it('grows the content into the room a height leaves', () => {
@@ -2284,5 +2298,42 @@ describe('WrDialog autoFocus', () => {
   it('draws no ring on the panel', () => {
     const css = compileSass("@use 'dialog/styles';");
     expect(css).toMatch(/\.wr-dialog-panel:focus\s*\{\s*outline:\s*none/);
+  });
+});
+
+describe('the dismiss button of a dialog', () => {
+  afterEach(() => TestBed.resetTestingModule());
+
+  it('follows a language switched while it is open', async () => {
+    const settle = async (): Promise<void> => {
+      TestBed.tick();
+      await Promise.resolve();
+      await Promise.resolve();
+      TestBed.tick();
+    };
+
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [
+        provideWrI18n({ defaultLocale: 'en', availableLocales: ['en', 'de'], storageKey: null }),
+        provideWrI18nStaticLoader({ en: { dialog: { close: 'Close it' } }, de: { dialog: { close: 'Schließen' } } }),
+      ],
+    });
+    const service = TestBed.inject(WrDialog);
+    await settle();
+    const ref = service.open(Confirm);
+    await settle();
+    const button = (): string | null => document.querySelector('.wr-dialog__close')!.getAttribute('aria-label');
+    expect(button()).toBe('Close it');
+
+    TestBed.inject(WrI18n).use('de');
+    await settle();
+    expect(button()).toBe('Schließen');
+    ref.close();
+
+    const named = service.open(Confirm, { closeLabel: 'Mine' });
+    await settle();
+    expect(button()).toBe('Mine');
+    named.close();
   });
 });

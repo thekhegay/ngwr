@@ -81,6 +81,9 @@ import { blankComments } from './ts-lex';
  */
 const TOKEN_LAYER = new Set(['theme']);
 
+/** A component's hook the token layer also sets, which stays the component's. */
+const REPEATED_BY_THEME = new Set(['--wr-density-field-font-min']);
+
 interface RawDeclaration {
   readonly name: string;
   readonly value: string;
@@ -141,6 +144,29 @@ function isBaseSelector(selector: string): boolean {
 }
 
 /**
+ * Unset on the block and defaulted where it is read, so the default resolves on
+ * that element. The table still lists it, with the fallback.
+ */
+const DEFAULTED_WHERE_READ = new Set([
+  '--wr-dialog-title-padding',
+  '--wr-dialog-content-padding',
+  '--wr-dialog-footer-padding',
+]);
+
+/** The fallback of the first `var(<name>, …)` in `src`. */
+function fallbackOf(src: string, name: string): string {
+  const open = new RegExp(`var\\(\\s*${name}\\s*,`).exec(src);
+  if (!open) return 'initial';
+  const from = open.index + open[0].length;
+  let depth = 0;
+  for (let at = from; at < src.length; at++) {
+    if (src[at] === '(') depth++;
+    else if (src[at] === ')' && depth-- === 0) return src.slice(from, at).trim();
+  }
+  return 'initial';
+}
+
+/**
  * Every `--wr-*` declaration in one stylesheet, with the selector it lands on.
  *
  * A character state machine rather than a line scan, for the reason
@@ -173,19 +199,18 @@ function declarationsIn(file: string): { declarations: RawDeclaration[]; blocks:
     if (!/^--wr-[a-z0-9-]+$/.test(name)) return;
     // Unsetting a variable publishes nothing: it is what stops a nested instance
     // inheriting what an input wrote on its parent, and a consumer has no use for it.
-    if (text.slice(colon + 1).trim() === 'initial') return;
+    let value = text.slice(colon + 1).trim();
+    if (value === 'initial') {
+      if (!DEFAULTED_WHERE_READ.has(name)) return;
+      value = fallbackOf(src, name);
+    }
     const scope = stack.length > 0 ? stack[stack.length - 1].selector : '';
     out.push({
       name,
       // Collapsed to one line, and tidied inside the parentheses: a
       // `light-dark(` pair with a colour per line is the usual way a themed
       // hook is written, and collapsing alone printed `light-dark( #fff, #000 )`.
-      value: text
-        .slice(colon + 1)
-        .trim()
-        .replace(/\s+/g, ' ')
-        .replace(/\( /g, '(')
-        .replace(/ \)/g, ')'),
+      value: value.replace(/\s+/g, ' ').replace(/\( /g, '(').replace(/ \)/g, ')'),
       scope,
       base:
         scope !== '' &&
@@ -444,7 +469,7 @@ export function buildCssVarMap(): WrCssVarMap {
 
   const owner = new Map<string, string>();
   for (const [name, candidates] of declarers) {
-    if (themeTokens.has(name)) continue;
+    if (themeTokens.has(name) && !REPEATED_BY_THEME.has(name)) continue;
     const scored = [...candidates]
       .map(entry => {
         const prefixes = [...(blocks.get(entry) ?? [])].filter(b => name.startsWith(`--${b}-`));

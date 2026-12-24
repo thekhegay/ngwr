@@ -161,6 +161,8 @@ export const wrEn: WrI18nCatalog = {
     empty: 'No options',
     clearSelection: 'Clear selection',
     removeItem: 'Remove {{label}}',
+    added: '{{label}} added',
+    removed: '{{label}} removed',
     noResults: 'No results',
     results: 'Results available: {{count}}',
     loading: 'Loading…',
@@ -319,6 +321,10 @@ export const wrEn: WrI18nCatalog = {
       'Press Space again to drop it, or Escape to put it back.',
     movedTo: 'Moved to {{list}}. {{index}} of {{total}}.',
     listPosition: 'list {{index}} of {{total}}',
+  },
+  cascader: {
+    // Accessible name of the button above a level on a narrow screen.
+    back: 'Back to {{label}}',
   },
   colorPicker: {
     // The saturation / brightness canvas is a `role="group"`, which has no
@@ -498,6 +504,7 @@ export const wrEn: WrI18nCatalog = {
     restoreDown: 'Restore down',
     restoreWindow: 'Restore {{title}}',
     closeWindow: 'Close window',
+    closeNamed: 'Close {{title}}',
     untitled: 'Untitled',
     taskbar: 'Minimized windows',
     taskbarAll: 'Open windows',

@@ -49,6 +49,8 @@
       <path d="m9 18 6-6-6-6" />
     </svg>
   </button>
+  <!-- Not on the label: it is a button, where a live region is not read reliably. -->
+  <span class="wr-calendar__sr-only" role="status">{{ navigated() }}</span>
 </div>
 
 @switch (viewMode()) {
@@ -93,6 +95,7 @@
                 [disabled]="isDisabled(day)"
                 [attr.tabindex]="isFocused(day) ? 0 : -1"
                 [attr.aria-label]="dayLabel(day)"
+                [attr.aria-current]="isToday(day) ? 'date' : null"
                 [attr.aria-selected]="isAriaSelected(day)"
                 [attr.aria-disabled]="isDisabled(day)"
                 (click)="onCellClick(day)"

@@ -1,6 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
 
+import { provideWrIcons } from 'ngwr/icon';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { compileSass } from '../spec-sass';
@@ -385,6 +386,74 @@ describe('WrTable with no hint and no truncation', () => {
 
     expect(added.mock.calls.map(([type]) => type)).not.toContain('mouseover');
     fixture.destroy();
+  });
+});
+
+describe('WrTable headerIcon', () => {
+  const ICON = '<svg viewBox="0 0 24 24"><path d="M4 12h16" /></svg>';
+
+  let fixture: ComponentFixture<Host>;
+
+  const th = (index: number): HTMLElement =>
+    (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLElement>('thead th')[index];
+  const tooltipText = (): string | null =>
+    document.querySelector<HTMLElement>('[role="tooltip"]')?.textContent?.trim() ?? null;
+
+  function hover(el: HTMLElement): void {
+    el.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
+    fixture.detectChanges();
+    vi.advanceTimersByTime(200);
+    fixture.detectChanges();
+  }
+
+  function render(columns: WrTableColumns): void {
+    fixture = TestBed.createComponent(Host);
+    fixture.componentInstance.columns.set(columns);
+    fixture.detectChanges();
+  }
+
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'requestAnimationFrame', 'cancelAnimationFrame'] });
+    TestBed.configureTestingModule({ providers: [provideWrIcons([{ name: 'bell', data: ICON }])] });
+  });
+
+  afterEach(() => {
+    fixture.destroy();
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+    TestBed.resetTestingModule();
+  });
+
+  it('draws the icon in place of the title and keeps the title as the name', () => {
+    render({ alarm: { title: 'Alarm', headerIcon: 'bell', sortable: true, resizable: true } });
+
+    expect(th(0).querySelector('wr-icon.wr-table__head-icon svg')).not.toBeNull();
+    expect(th(0).querySelector('.wr-table__title .wr-table__sr-only')!.textContent).toBe('Alarm');
+    expect(th(0).querySelector('.wr-table__sort-btn')!.getAttribute('aria-label')).toBe('Sort Alarm');
+    expect(th(0).querySelector('.wr-table__resize-handle')).not.toBeNull();
+    expect((fixture.nativeElement as HTMLElement).querySelector('tbody td')!.getAttribute('data-label')).toBe('Alarm');
+  });
+
+  it('shows the title as the tooltip, with the hint after it', () => {
+    render({
+      alarm: { title: 'Alarm', headerIcon: 'bell' },
+      role: { title: 'Role', headerIcon: 'bell', headerHint: 'What the account may do' },
+    });
+
+    hover(th(0));
+    expect(tooltipText()).toBe('Alarm');
+
+    hover(th(1));
+    expect(tooltipText()).toBe('Role, What the account may do');
+  });
+
+  it('warns once about an icon with no title', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    render({ alarm: { title: '', headerIcon: 'bell' } });
+    fixture.componentInstance.columns.set({ alarm: { title: '', headerIcon: 'bell' } });
+    fixture.detectChanges();
+
+    expect(warn.mock.calls.filter(([message]) => String(message).includes('headerIcon'))).toHaveLength(1);
   });
 });
 

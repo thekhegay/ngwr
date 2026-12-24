@@ -57,6 +57,7 @@
           <path d="m9 18 6-6-6-6" />
         </svg>
       </button>
+      <span class="wr-event-calendar__sr-only" role="status">{{ navigated() }}</span>
     </div>
 
     <h2 class="wr-event-calendar__title">{{ title() }}</h2>
@@ -103,6 +104,7 @@
             class="wr-event-calendar__cell wr-event-calendar__cell--day"
             [class.wr-event-calendar__cell--muted]="!cell.inMonth"
             [class.wr-event-calendar__cell--today]="cell.isToday"
+            [attr.aria-current]="cell.isToday ? 'date' : null"
             [attr.tabindex]="isCursor(index, -1) ? 0 : -1"
             [attr.data-cell-date]="stamp(cell.date)"
             [attr.data-cell-minutes]="-1"
@@ -150,6 +152,7 @@
           role="columnheader"
           class="wr-event-calendar__colhead"
           [class.wr-event-calendar__colhead--today]="column.isToday"
+          [attr.aria-current]="column.isToday ? 'date' : null"
         >
           <span class="wr-event-calendar__colhead-weekday">{{ column.weekday }}</span>
           <span class="wr-event-calendar__colhead-day">{{ column.day }}</span>

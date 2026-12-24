@@ -647,6 +647,37 @@ describe('WrTable with virtual scrolling on from the start', () => {
       cols.map(c => c.style.width).join()
     ).toBe(true);
   });
+
+  it('freezes a column squeezed under its declared width at that width', async () => {
+    // Every header measures 120px, as in a box too narrow for the columns.
+    fixture.componentInstance.columns.set({ name: { title: 'Name', width: 200 }, id: { title: 'Id', width: 90 } });
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect([...root().querySelectorAll<HTMLElement>('col')].map(col => col.style.width)).toEqual(['200px', '120px']);
+  });
+
+  it('keeps the fraction of a measured row height', async () => {
+    const real = window.getComputedStyle.bind(window);
+    const spy = vi
+      .spyOn(window, 'getComputedStyle')
+      .mockImplementation((element, pseudo) =>
+        element.classList.contains('wr-table__tr')
+          ? ({ height: '35.5px' } as CSSStyleDeclaration)
+          : real(element, pseudo)
+      );
+    fixture.componentInstance.size.set('sm');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    spy.mockRestore();
+    fixture.detectChanges();
+
+    const gaps = [...root().querySelectorAll<HTMLElement>('.wr-table__spacer td')].map(td =>
+      Number.parseFloat(td.style.height)
+    );
+    const rendered = root().querySelectorAll('tbody tr:not(.wr-table__spacer)').length;
+    expect(gaps.reduce((a, b) => a + b, 0) + rendered * 35.5).toBe(100 * 35.5);
+  });
 });
 
 const HEADER_COLUMNS: WrTableColumns = {
@@ -952,12 +983,17 @@ describe('WrTable loading overlay', () => {
     return (fixture.nativeElement as HTMLElement).querySelector('.wr-table__loading');
   };
 
-  it('announces itself, in English by default', () => {
+  it('announces itself, in English by default', async () => {
     TestBed.configureTestingModule({ providers: [] });
-    const el = overlay();
+    const fixture = TestBed.createComponent(LoadingHost);
+    await fixture.whenStable();
+    // Born loading, so the status box holds back for a moment.
+    await new Promise(resolve => setTimeout(resolve, 150));
+    await fixture.whenStable();
 
-    expect(el?.getAttribute('role')).toBe('status');
-    expect(el?.textContent.trim()).toBe('Loading…');
+    const box = (fixture.nativeElement as HTMLElement).querySelector('span[role="status"]');
+    expect(box?.textContent.trim()).toBe('Loading…');
+    expect(overlay()?.textContent.trim()).toBe('Loading…');
   });
 
   it('marks the TABLE busy, not only the veil', () => {

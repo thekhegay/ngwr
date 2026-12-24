@@ -303,6 +303,12 @@
     );
   }
 
+  // Hold the hidden status line, which otherwise stretches an outer scroller.
+  &__trigger--search,
+  &__trigger--tag {
+    position: relative;
+  }
+
   // Search-mode trigger: inline text input + chevron + clear
   &__trigger--search {
     cursor: text;
@@ -632,7 +638,7 @@
     padding-block: calc(var(--wr-option-padding-y) * var(--wr-density-y, 1) + var(--wr-select-panel-padding))
       calc(var(--wr-option-padding-y) * var(--wr-density-y, 1));
     padding-inline: calc(var(--wr-option-padding-x) + var(--wr-select-panel-padding));
-    background-color: var(--wr-select-panel-bg);
+    background: var(--wr-select-panel-bg);
     box-shadow: 0 1px 0 var(--wr-select-panel-border);
     color: var(--wr-select-panel-select-all-color);
     font-size: var(--wr-option-font-size);
@@ -661,7 +667,7 @@
       opacity: var(--wr-disabled-opacity);
 
       &:hover {
-        background-image: none;
+        background: var(--wr-select-panel-bg);
       }
     }
   }

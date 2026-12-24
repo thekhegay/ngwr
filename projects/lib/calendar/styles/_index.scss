@@ -110,12 +110,19 @@
 
   // Header
   &__header {
+    position: relative;
     display: flex;
     align-items: center;
     gap: var(--wr-calendar-header-gap);
     padding: var(--wr-calendar-header-padding);
     background: var(--wr-calendar-header-bg);
     color: var(--wr-calendar-header-color, inherit);
+  }
+
+  &__sr-only {
+    @include theme.visually-hidden;
+
+    clip-path: inset(50%);
   }
 
   // Zero specificity: an app's own `button` rule wins.

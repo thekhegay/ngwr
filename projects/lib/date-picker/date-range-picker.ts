@@ -154,7 +154,8 @@ export class WrDateRangePicker implements FormValueControl<WrDateRange | null> {
 
   /**
    * Accessible name of the pair of fields, which become a `role="group"` under
-   * it. Each field keeps its own "Range start" / "Range end" name.
+   * it. Each field keeps its own "Range start" / "Range end" name. Without
+   * it, the label of a surrounding `<wr-form-field>` names the group.
    */
   readonly ariaLabel = input<string | null>(null);
 
@@ -494,6 +495,11 @@ export class WrDateRangePicker implements FormValueControl<WrDateRange | null> {
     this.shownErrors()[1]?.message && this.announcement() ? this.statusId : null
   );
 
+  /** The field's label, which names the pair unless `[ariaLabel]` was set. */
+  protected readonly groupLabelledBy = computed(() =>
+    this.ariaLabel() ? null : (this.inputField.outer?.labelId?.() ?? null)
+  );
+
   protected readonly classes = computed(() => {
     const parts = [`wr-date-range-picker--${this.mode()}`];
     const size = this.size();
@@ -519,6 +525,12 @@ export class WrDateRangePicker implements FormValueControl<WrDateRange | null> {
   private lastFormat: string | null = null;
 
   constructor() {
+    // The pane is named at open by hand, so a language switched since is carried over.
+    effect(() => {
+      const label = this.resolvedPanelLabel();
+      if (this.overlayOpen()) this.overlayRef?.overlayElement.setAttribute('aria-label', label);
+    });
+
     if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('date-picker');
     this.destroyRef.onDestroy(() => {
       this.dispose();

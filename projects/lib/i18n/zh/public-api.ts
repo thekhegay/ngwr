@@ -112,6 +112,8 @@ export const wrZh: WrI18nCatalog = {
     empty: '暂无选项',
     clearSelection: '清除选择',
     removeItem: '移除 {{label}}',
+    added: '已添加{{label}}',
+    removed: '已移除{{label}}',
     noResults: '无搜索结果',
     results: '结果：{{count}}',
     loading: '加载中…',
@@ -235,6 +237,9 @@ export const wrZh: WrI18nCatalog = {
       '按空格键拿起此项，然后用方向键在列表内移动或移到相邻列表。' + '再次按空格键放下，或按 Esc 键放回原位。',
     movedTo: '已移至{{list}}。第 {{index}} 项，共 {{total}} 项。',
     listPosition: '第 {{index}} 个列表，共 {{total}} 个',
+  },
+  cascader: {
+    back: '返回{{label}}',
   },
   colorPicker: {
     area: '饱和度 {{saturation}}%，明度 {{brightness}}%',
@@ -389,6 +394,7 @@ export const wrZh: WrI18nCatalog = {
     restoreDown: '向下还原',
     restoreWindow: '还原 {{title}}',
     closeWindow: '关闭窗口',
+    closeNamed: '关闭{{title}}',
     untitled: '无标题',
     taskbar: '已最小化的窗口',
     taskbarAll: '已打开的窗口',

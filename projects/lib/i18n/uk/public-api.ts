@@ -120,6 +120,8 @@ export const wrUk: WrI18nCatalog = {
     empty: 'Немає варіантів',
     clearSelection: 'Очистити вибір',
     removeItem: 'Вилучити {{label}}',
+    added: 'Додано: {{label}}',
+    removed: 'Видалено: {{label}}',
     noResults: 'Нічого не знайдено',
     results: 'Знайдено результатів: {{count}}',
     loading: 'Завантаження…',
@@ -254,6 +256,9 @@ export const wrUk: WrI18nCatalog = {
       'Натисніть пробіл ще раз, щоб відпустити, або Escape, щоб повернути на місце.',
     movedTo: 'Переміщено: {{list}}. {{index}} з {{total}}.',
     listPosition: 'список {{index}} з {{total}}',
+  },
+  cascader: {
+    back: 'Назад: {{label}}',
   },
   colorPicker: {
     area: 'Насиченість і яскравість, {{saturation}}% і {{brightness}}%',
@@ -410,6 +415,7 @@ export const wrUk: WrI18nCatalog = {
     restoreDown: 'Відновити розмір',
     restoreWindow: 'Відновити {{title}}',
     closeWindow: 'Закрити вікно',
+    closeNamed: 'Закрити {{title}}',
     untitled: 'Без назви',
     taskbar: 'Згорнуті вікна',
     taskbarAll: 'Відкриті вікна',

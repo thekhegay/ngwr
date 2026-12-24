@@ -9,6 +9,7 @@ import { Directionality } from '@angular/cdk/bidi';
 import { coerceBooleanProperty } from '@angular/cdk/coercion';
 import { type OverlayRef, ScrollStrategyOptions } from '@angular/cdk/overlay';
 import { TemplatePortal } from '@angular/cdk/portal';
+import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
   DestroyRef,
@@ -32,13 +33,17 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import type { FormValueControl } from '@angular/forms/signals';
 
 import { useFormFieldAria } from 'ngwr/form';
-import { useI18nText } from 'ngwr/i18n';
+import { useI18nFormatter, useI18nText } from 'ngwr/i18n';
 import { WR_OVERLAY, WrOutsideClick, wrFollowDirection } from 'ngwr/overlay';
+import { WrPlatform } from 'ngwr/platform';
 import { WR_LIVE_LOCALE, wrIsPrintableKey, wrToClassList, wrTypeahead, type WrClassInput } from 'ngwr/utils';
 
 import type { WrCascaderOption } from './types';
 
 let panelUid = 0;
+
+/** Narrower than this, the columns have no room to stand side by side. */
+const NARROW = '(max-width: 39.99rem)';
 
 /**
  * Whether a keydown is a Tab that takes focus out of the open panel. The pane
@@ -64,7 +69,8 @@ function tabLeavesPane(pane: HTMLElement, event: KeyboardEvent): boolean {
  * Multi-level select — drills down through hierarchical categories
  * (e.g. country → state → city). Each level renders as a column; clicks
  * advance to the next column. Selecting a leaf (no children) commits
- * the full path.
+ * the full path. On a viewport narrower than 40rem the panel shows one level
+ * at a time, under a button that goes back to the parent.
  *
  * A signal-forms native control: it implements `FormValueControl<unknown>`,
  * so `[formField]` binds straight to its `value` model — no
@@ -101,6 +107,7 @@ export type WrCascaderSize = 'sm' | 'md' | 'lg';
   selector: 'wr-cascader',
   templateUrl: './cascader.html',
   styleUrl: './cascader.scss',
+  imports: [NgTemplateOutlet],
   encapsulation: ViewEncapsulation.None,
   host: { class: 'wr-cascader', '[class]': 'classes()' },
 })
@@ -268,19 +275,20 @@ export class WrCascader<T = string> implements FormValueControl<unknown> {
     const enabledAt = (col: number, value: T): boolean => !!cols[col]?.some(o => o.value === value && !o.disabled);
 
     const at = this.cursor();
-    if (at && enabledAt(at.col, at.value)) return at;
+    if (at && at.col >= this.firstShown() && enabledAt(at.col, at.value)) return at;
 
     const path = this.path();
     const active = this.activePath();
-    for (let col = Math.min(path.length, cols.length) - 1; col >= 0; col--) {
+    const from = this.firstShown();
+    for (let col = Math.min(path.length, cols.length) - 1; col >= from; col--) {
       // Column `col` lists the children of the ACTIVE path above it, so the path's
       // node at that depth is on screen only while the two agree that far down.
       if (!this.pathsEqual(path.slice(0, col), active.slice(0, col))) continue;
       if (enabledAt(col, path[col])) return { col, value: path[col] };
     }
 
-    const first = cols[0]?.find(o => !o.disabled);
-    return first ? { col: 0, value: first.value } : null;
+    const first = cols[from]?.find(o => !o.disabled);
+    return first ? { col: from, value: first.value } : null;
   });
 
   private readonly liveLocale = inject(WR_LIVE_LOCALE, { optional: true });
@@ -308,6 +316,22 @@ export class WrCascader<T = string> implements FormValueControl<unknown> {
     }
     return cols;
   });
+
+  private readonly narrow = inject(WrPlatform).media(NARROW);
+
+  /** Whether the panel draws the deepest open level alone. */
+  protected readonly drilled = computed(() => this.narrow() && this.columns().length > 1);
+
+  /** Index of the first column the panel draws. */
+  protected readonly firstShown = computed(() => (this.drilled() ? this.columns().length - 1 : 0));
+
+  /** Label of the option whose children a drilled panel shows. */
+  protected readonly parentLabel = computed(() => {
+    const level = this.firstShown();
+    return level ? (this.columns()[level - 1].find(o => this.isActiveAt(level - 1, o.value))?.label ?? '') : '';
+  });
+
+  protected readonly backLabel = useI18nFormatter('cascader.back', 'Back to {{label}}');
 
   /** Label trail joined by `separator()` — what the trigger shows. */
   protected readonly displayLabel = computed(() => {
@@ -405,7 +429,7 @@ export class WrCascader<T = string> implements FormValueControl<unknown> {
   /** Open the panel on the selected path, as the trigger does. Refused while disabled or read-only. */
   open(): void {
     if (this.disabled() || this.readonly() || this.isOpen()) return;
-    this.activePath.set(this.path());
+    this.activePath.set(this.openPath());
     this.openState.set(true);
   }
 
@@ -418,7 +442,7 @@ export class WrCascader<T = string> implements FormValueControl<unknown> {
 
   protected onTriggerClick(): void {
     if (this.disabled() || this.readonly()) return;
-    if (!this.isOpen()) this.activePath.set(this.path());
+    if (!this.isOpen()) this.activePath.set(this.openPath());
     this.openState.update(v => !v);
   }
 
@@ -454,7 +478,7 @@ export class WrCascader<T = string> implements FormValueControl<unknown> {
 
     if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
     event.preventDefault();
-    this.activePath.set(this.path());
+    this.activePath.set(this.openPath());
     this.openState.set(true);
   }
 
@@ -511,6 +535,13 @@ export class WrCascader<T = string> implements FormValueControl<unknown> {
       // Close once we hit a true leaf — parent commits keep the panel open.
       if (!hasChildren) this.openState.set(false);
     }
+
+    // The tapped row leaves the screen with its level.
+    if (hasChildren && this.narrow()) this.focusLevel(colIndex + 1, (event as UIEvent).detail === 0);
+  }
+
+  protected goBack(event: Event): void {
+    this.showParent(this.firstShown(), (event as UIEvent).detail === 0);
   }
 
   /**
@@ -559,20 +590,13 @@ export class WrCascader<T = string> implements FormValueControl<unknown> {
       case inward: {
         if (opt.disabled || !opt.children?.length || this.disabled() || this.readonly()) break;
         this.activePath.set([...this.activePath().slice(0, colIndex), opt.value]);
-        // The column is not in the DOM until the render this write schedules.
-        afterNextRender(
-          () =>
-            this.overlayRef?.overlayElement
-              .querySelector<HTMLElement>(
-                `#${this.columnId(colIndex + 1)} [role="treeitem"]:not([aria-disabled="true"])`
-              )
-              ?.focus({ focusVisible: true }),
-          { injector: this.injector }
-        );
+        this.focusLevel(colIndex + 1, true);
         break;
       }
       case outward: {
-        if (colIndex > 0) {
+        if (colIndex > 0 && this.drilled()) {
+          this.showParent(colIndex, true);
+        } else if (colIndex > 0) {
           const parent = this.parentOptionId(colIndex);
           if (parent)
             this.overlayRef?.overlayElement.querySelector<HTMLElement>(`#${parent}`)?.focus({ focusVisible: true });
@@ -589,6 +613,69 @@ export class WrCascader<T = string> implements FormValueControl<unknown> {
         return;
     }
     event.preventDefault();
+  }
+
+  /** Drop the level a drilled panel shows and land on the row that opened it. */
+  private showParent(level: number, focusVisible: boolean): void {
+    const parent = this.parentOptionId(level);
+    this.activePath.set(this.activePath().slice(0, level - 1));
+    this.focusAfterRender(`#${parent}`, focusVisible);
+  }
+
+  private focusLevel(level: number, focusVisible: boolean): void {
+    this.focusAfterRender(`#${this.columnId(level)} [role="treeitem"]:not([aria-disabled="true"])`, focusVisible);
+  }
+
+  /** The row is not in the DOM until the render the path's write schedules. */
+  private focusAfterRender(selector: string, focusVisible: boolean): void {
+    afterNextRender(
+      () => {
+        const pane = this.overlayRef?.overlayElement;
+        if (!pane) return;
+        // A drilled panel is wider than the columns it took the place of.
+        if (this.narrow()) this.overlayRef?.updatePosition();
+        const target =
+          pane.querySelector<HTMLElement>(selector) ?? pane.querySelector<HTMLElement>('.wr-cascader__back');
+        target?.focus({ focusVisible });
+      },
+      { injector: this.injector }
+    );
+  }
+
+  /** What an opening panel expands: a narrow one stops at the level of the chosen option. */
+  private openPath(): readonly T[] {
+    const path = this.path();
+    if (!this.narrow()) return path;
+    let list: readonly WrCascaderOption<T>[] = this.options();
+    let branch = false;
+    for (const value of path) {
+      const node = list.find(o => o.value === value);
+      branch = !!node?.children?.length;
+      list = node?.children ?? [];
+    }
+    return branch ? path.slice(0, -1) : path;
+  }
+
+  /**
+   * A drilled panel has two tab stops, the back button and the tree's.
+   *
+   * @returns whether the key moved between them.
+   */
+  private tabWithinPane(pane: HTMLElement, event: KeyboardEvent): boolean {
+    if (event.key !== 'Tab' || event.altKey || event.ctrlKey || event.metaKey) return false;
+    const back = pane.querySelector<HTMLElement>('.wr-cascader__back');
+    if (!back) return false;
+    const active = pane.ownerDocument.activeElement;
+    let target: HTMLElement | null = null;
+    if (event.shiftKey) {
+      if (active?.getAttribute('role') === 'treeitem') target = back;
+    } else if (active === back) {
+      target = pane.querySelector<HTMLElement>('[role="treeitem"][tabindex="0"]');
+    }
+    if (!target) return false;
+    event.preventDefault();
+    target.focus({ focusVisible: true });
+    return true;
   }
 
   /** The caret reached an option, by whatever route — the tab stop follows it. */
@@ -698,6 +785,7 @@ export class WrCascader<T = string> implements FormValueControl<unknown> {
         { originX: 'start', originY: 'bottom', overlayX: 'start', overlayY: 'top' },
         { originX: 'start', originY: 'top', overlayX: 'start', overlayY: 'bottom' },
       ])
+      .withViewportMargin(untracked(this.narrow) ? 8 : 0)
       .withPush(true);
 
     this.overlayRef = this.overlay.create({
@@ -741,6 +829,7 @@ export class WrCascader<T = string> implements FormValueControl<unknown> {
           this.openState.set(false);
           return;
         }
+        if (this.overlayRef && this.tabWithinPane(this.overlayRef.overlayElement, event)) return;
         if (this.overlayRef && tabLeavesPane(this.overlayRef.overlayElement, event)) {
           this.host.nativeElement.querySelector<HTMLElement>('.wr-cascader__trigger')?.focus();
           this.openState.set(false);

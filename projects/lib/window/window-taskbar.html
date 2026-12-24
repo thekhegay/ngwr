@@ -36,7 +36,7 @@
         <button
           type="button"
           class="wr-window-taskbar__tab-close"
-          [attr.aria-label]="closeLabel()"
+          [attr.aria-label]="closeName(ref)"
           [attr.tabindex]="tabIndex(slot < 0 ? -1 : slot * 2 + 1)"
           (click)="close(ref, $event)"
         >

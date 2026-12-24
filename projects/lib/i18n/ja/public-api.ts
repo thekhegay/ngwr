@@ -114,6 +114,8 @@ export const wrJa: WrI18nCatalog = {
     empty: '選択肢がありません',
     clearSelection: '選択をクリア',
     removeItem: '{{label}}を削除',
+    added: '{{label}}を追加しました',
+    removed: '{{label}}を削除しました',
     noResults: '該当なし',
     results: '結果{{count}}件',
     loading: '読み込み中…',
@@ -245,6 +247,9 @@ export const wrJa: WrI18nCatalog = {
       'もう一度スペースキーでドロップ、Escape キーで元の位置に戻します。',
     movedTo: '{{list}}に移動しました。{{total}}件中{{index}}件目。',
     listPosition: 'リスト {{index}}/{{total}}',
+  },
+  cascader: {
+    back: '{{label}}に戻る',
   },
   colorPicker: {
     area: '彩度{{saturation}}%、明度{{brightness}}%',
@@ -399,6 +404,7 @@ export const wrJa: WrI18nCatalog = {
     restoreDown: '元に戻す（縮小）',
     restoreWindow: '{{title}}を元に戻す',
     closeWindow: 'ウィンドウを閉じる',
+    closeNamed: '{{title}}を閉じる',
     untitled: '無題',
     taskbar: '最小化されたウィンドウ',
     taskbarAll: '開いているウィンドウ',

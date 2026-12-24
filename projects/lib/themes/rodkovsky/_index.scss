@@ -1271,6 +1271,12 @@ $bang:
   }
 }
 
+// The thumb is wider than the gutter of a page leaves room for, so the rail
+// stops short of the edges by the difference.
+#{$scope} .wr-slider:not(.wr-slider--vertical, [orientation='vertical']) {
+  --wr-slider-padding-x: max(0px, var(--wr-slider-thumb-size) / 2 - 1rem);
+}
+
 // The colours of a knob are inputs that default to two roles: here the ring
 // is ink and the arc red.
 #{$scope} .wr-knob {
@@ -1384,6 +1390,11 @@ $bars: (
     --wr-calendar-muted: #{$coal};
   }
 
+  // The "Today" button under the grid takes the same ochre.
+  .wr-calendar__today:where(:hover:not(:disabled)) {
+    --wr-calendar-accent-ink: #{$coal};
+  }
+
   // On the plate of the header, the focus ring included.
   .wr-calendar__header {
     --wr-calendar-accent: #{$sheet};
@@ -1412,10 +1423,12 @@ $bars: (
 
 #{$scope} .wr-date-time-panel__time {
   --wr-date-time-panel-time-border: #{$ink};
+  --wr-date-time-panel-time-border-width: 3px;
 }
 
 #{$scope} .wr-date-range-panel {
   --wr-date-range-panel-border: #{$ink};
+  --wr-date-range-panel-border-width: 3px;
 }
 
 #{$scope} .wr-date-range-presets {
@@ -1456,10 +1469,6 @@ $bars: (
   --wr-table-group-bg: #{$paper};
   --wr-table-detail-bg: #{$paper};
   --wr-table-pin-shadow-ink: transparent;
-  --wr-table-sort-color: #{$muted};
-  --wr-table-sort-active-color: #{$sheet};
-  --wr-table-filter-color: #{$sheet};
-  --wr-table-filter-active-color: var(--wr-rodkovsky-on-ink);
 
   &:dir(rtl) {
     --wr-table-row-selected-shadow: inset -7px 0 0 #{$blue};
@@ -1469,6 +1478,16 @@ $bars: (
   .wr-table__th .wr-checkbox {
     --wr-checkbox-shadow: 0 0 0 1px #{$sheet};
   }
+}
+
+#{$scope} .wr-table-sort {
+  --wr-table-sort-color: #{$sheet};
+  --wr-table-sort-active-color: #{$sheet};
+}
+
+#{$scope} .wr-table-filter {
+  --wr-table-filter-color: #{$sheet};
+  --wr-table-filter-active-color: var(--wr-rodkovsky-on-ink);
 }
 
 // A card of a responsive table names each value itself, on the sheet.
@@ -1527,8 +1546,6 @@ $bars: (
   --wr-stepper-connector-width: 6px;
   --wr-stepper-indicator-size: 2.5rem;
   --wr-stepper-indicator-border-width: 5px;
-  --wr-stepper-indicator-font-size: 1.3125rem;
-  --wr-stepper-indicator-font-weight: 700;
   --wr-stepper-indicator-completed-color: #{$sheet};
   // A line of cream inside the red rim, which is the border.
   --wr-stepper-indicator-active-bg: radial-gradient(
@@ -1545,6 +1562,8 @@ $bars: (
   .wr-stepper__indicator {
     --wr-stepper-indicator-border: #{$ink};
     --wr-stepper-indicator-bg: #{$sheet};
+    --wr-stepper-indicator-font-size: 1.3125rem;
+    --wr-stepper-indicator-font-weight: 700;
   }
 
   // The component inks the line after the current step too.
@@ -1591,6 +1610,13 @@ $bars: (
 #{$scope} .wr-sidebar__row--active:not(.wr-sidebar__row--level-1) {
   --wr-sidebar-row-active-color: #{$ink};
   --wr-sidebar-row-active-icon: #{$ink};
+}
+
+// Under the pointer a word badge stands on the sheet: on the tint of the row
+// its ink is short of 4.5:1.
+#{$scope} .wr-sidebar__row:hover:not(.wr-sidebar__row--active) {
+  --wr-sidebar-badge-primary-bg: #{$sheet};
+  --wr-sidebar-badge-danger-bg: #{$sheet};
 }
 
 // The pointer leaves the plate as it is.
@@ -1998,13 +2024,27 @@ $tinted: ();
     --wr-dialog-title-font-size: 2.5rem;
     --wr-dialog-title-line-height: 2.5rem;
   }
+
+  // In the middle of the plate, whose padding is not the window's.
+  .wr-dialog__close {
+    --wr-dialog-padding-y: 0.75rem;
+  }
 }
 
 #{$scope} .wr-drawer__panel {
   --wr-drawer-panel-border: #{$ink};
-  --wr-drawer-title-border: #{$ink};
-  --wr-drawer-footer-border: #{$ink};
+}
+
+#{$scope} .wr-drawer__close {
   --wr-drawer-close-hover-bg: #{$tint};
+}
+
+#{$scope} .wr-drawer__footer {
+  --wr-drawer-footer-border: #{$ink};
+}
+
+#{$scope} .wr-drawer__title {
+  --wr-drawer-title-border: #{$ink};
 }
 
 #{$scope} .wr-popover-overlay > * {
@@ -2024,8 +2064,6 @@ $tinted: ();
 #{$scope} .wr-dropdown-menu {
   --wr-dropdown-border: #{$ink};
   --wr-dropdown-padding: 3px;
-  --wr-dropdown-divider-height: 3px;
-  --wr-dropdown-divider-margin-y: 0px;
   --wr-dropdown-font-family: #{$cap};
 }
 
@@ -2048,10 +2086,15 @@ $tinted: ();
 
 #{$scope} .wr-dropdown-divider {
   --wr-dropdown-divider-bg: #{$ink};
+  --wr-dropdown-divider-height: 3px;
+  --wr-dropdown-divider-margin-y: 0px;
 }
 
 #{$scope} .wr-context-menu {
   --wr-context-menu-border: #{$ink};
+}
+
+#{$scope} .wr-context-menu-divider {
   --wr-context-menu-divider-bg: #{$ink};
 }
 
@@ -2063,7 +2106,13 @@ $tinted: ();
 
 #{$scope} .wr-command-palette__panel {
   --wr-command-palette-panel-border: #{$ink};
+}
+
+#{$scope} .wr-command-palette__search {
   --wr-command-palette-search-border: #{$ink};
+}
+
+#{$scope} .wr-command-palette__footer {
   --wr-command-palette-footer-border: #{$ink};
 }
 
@@ -2071,10 +2120,13 @@ $tinted: ();
   --wr-command-palette-option-active-bg: #{$ink};
   --wr-command-palette-option-active-color: #{$sheet};
   --wr-command-palette-option-icon-active-color: #{$sheet};
-  --wr-command-palette-option-shortcut-active-bg: #{$sheet};
 
   .wr-command-palette__option-description {
     --wr-command-palette-option-description-color: #{$sheet};
+  }
+
+  .wr-command-palette__option-shortcut {
+    --wr-command-palette-option-shortcut-active-bg: #{$sheet};
   }
 }
 
@@ -2158,11 +2210,20 @@ $tinted: ();
   --wr-toolbar-shadow: #{frame()};
 }
 
-#{$scope} .wr-transfer {
-  --wr-transfer-pane-border: #{$ink};
-  --wr-transfer-head-border: #{$ink};
-  --wr-transfer-search-border: #{$ink};
+#{$scope} .wr-transfer__item {
   --wr-transfer-item-hover-bg: #{$tint};
+}
+
+#{$scope} .wr-transfer__head {
+  --wr-transfer-head-border: #{$ink};
+}
+
+#{$scope} .wr-transfer__pane {
+  --wr-transfer-pane-border: #{$ink};
+}
+
+#{$scope} .wr-transfer__search {
+  --wr-transfer-search-border: #{$ink};
 }
 
 #{$scope} .wr-descriptions {
@@ -2175,7 +2236,7 @@ $tinted: ();
   --wr-rating-empty: #{$rule};
 }
 
-#{$scope} .wr-timeline {
+#{$scope} .wr-timeline-item {
   --wr-timeline-item-connector: #{$ink};
   --wr-timeline-item-dot-color: #{$ink};
   --wr-timeline-item-dot-halo: #{$sheet};

@@ -112,6 +112,8 @@ export const wrHi: WrI18nCatalog = {
     empty: 'कोई विकल्प नहीं',
     clearSelection: 'चयन हटाएं',
     removeItem: '{{label}} हटाएं',
+    added: '{{label}} जोड़ा गया',
+    removed: '{{label}} हटाया गया',
     noResults: 'कोई नतीजा नहीं',
     results: 'उपलब्ध नतीजे: {{count}}',
     loading: 'लोड हो रहा है…',
@@ -240,6 +242,9 @@ export const wrHi: WrI18nCatalog = {
       'छोड़ने के लिए फिर से स्पेस दबाएं, या वापस रखने के लिए Escape दबाएं।',
     movedTo: '{{list}} में ले जाया गया। {{total}} में से {{index}}।',
     listPosition: '{{total}} में से सूची {{index}}',
+  },
+  cascader: {
+    back: '{{label}} पर वापस जाएँ',
   },
   colorPicker: {
     area: 'संतृप्ति और चमक, {{saturation}}% और {{brightness}}%',
@@ -394,6 +399,7 @@ export const wrHi: WrI18nCatalog = {
     restoreDown: 'आकार पुनर्स्थापित करें',
     restoreWindow: '{{title}} पुनर्स्थापित करें',
     closeWindow: 'विंडो बंद करें',
+    closeNamed: '{{title}} बंद करें',
     untitled: 'बिना शीर्षक',
     taskbar: 'छोटी की गई विंडो',
     taskbarAll: 'खुली विंडो',

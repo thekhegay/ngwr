@@ -316,6 +316,10 @@
     font-weight: var(--wr-command-palette-option-shortcut-font-weight);
   }
 
+  &__sr-only {
+    @include theme.visually-hidden;
+  }
+
   &__empty {
     --wr-command-palette-empty-padding-y: var(--wr-space-xl);
     --wr-command-palette-empty-padding-x: var(--wr-space-lg);

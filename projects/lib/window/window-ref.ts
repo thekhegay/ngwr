@@ -20,9 +20,9 @@ import { type WrWindowKeyboardMode, WrWindowModel, readViewport, resolveOptions 
  */
 export interface WrWindowRefHost {
   /** Raise the window, mark it active and, unless told otherwise, move focus into it. */
-  _activate(ref: WrWindowRef<unknown, unknown>, options?: { readonly focus?: boolean }): void;
+  activate(ref: WrWindowRef<unknown, unknown>, options?: { readonly focus?: boolean }): void;
   /** Raise the window without touching focus. */
-  _raise(ref: WrWindowRef<unknown, unknown>): void;
+  raise(ref: WrWindowRef<unknown, unknown>): void;
 }
 
 /**
@@ -65,13 +65,13 @@ export class WrWindowRef<C, R = unknown> {
    * hands it nothing but `complete`: the promise resolved `undefined` and a
    * saved result was indistinguishable from a dismissal.
    */
-  readonly _closed = new ReplaySubject<R | undefined>(1);
+  readonly closedSubject = new ReplaySubject<R | undefined>(1);
 
   /** @internal — the window's state and geometry; the signals below read through it. */
-  readonly _model: WrWindowModel;
+  readonly model: WrWindowModel;
 
   /** @internal — emits whenever the state changes; `stateChanges` is its public face. */
-  readonly _stateChanged: Subject<WrWindowState>;
+  readonly stateChanged: Subject<WrWindowState>;
 
   /** @internal — set by the container right after attach. */
   componentRef: ComponentRef<C> | null = null;
@@ -80,29 +80,29 @@ export class WrWindowRef<C, R = unknown> {
   taskbarVisible = true;
 
   /** @internal — the manager that opened the window. */
-  _host: WrWindowRefHost | null = null;
+  host: WrWindowRefHost | null = null;
 
   /** @internal — close the overlay and settle the result; wired by the manager. */
-  _doClose: ((result: R | undefined) => void) | null = null;
+  doClose: ((result: R | undefined) => void) | null = null;
 
   /**
    * @internal — move focus into the window after the next render: to the control
    * it had last (`'last'`, falling back to the first one) or to the first one.
    * Wired by the container once the window is on the page.
    */
-  _focusWindow: ((mode: 'initial' | 'last') => void) | null = null;
+  focusWindow: ((mode: 'initial' | 'last') => void) | null = null;
 
   /** @internal — enter keyboard move / resize; wired by the container. */
-  _startKeyboard: ((mode: WrWindowKeyboardMode) => void) | null = null;
+  enterKeyboard: ((mode: WrWindowKeyboardMode) => void) | null = null;
 
   /** @internal — a keyboard mode asked for before the window was on the page. */
-  _pendingKeyboard: WrWindowKeyboardMode | null = null;
+  pendingKeyboard: WrWindowKeyboardMode | null = null;
 
   /**
    * @internal — what had focus when `open()` was called, and where closing the
    * window sends it back. `null` when focus was on nothing.
    */
-  _returnFocus: HTMLElement | null = null;
+  returnFocus: HTMLElement | null = null;
 
   /** Window state. A snapped window is `normal`; read {@link snap} for which half. */
   readonly state: Signal<WrWindowState>;
@@ -141,18 +141,19 @@ export class WrWindowRef<C, R = unknown> {
   readonly stateChanges: Observable<WrWindowState>;
 
   // Hooks
-  private _beforeCloseHook: WrWindowBeforeCloseHook<R> | null = null;
+  private beforeCloseHook: WrWindowBeforeCloseHook<R> | null = null;
 
   /**
    * A ref built by hand — a test double for `WR_WINDOW_REF`. It answers every
    * call with a window of its own that nothing renders.
    */
-  constructor(id: string, _overlayRef: OverlayRef);
+  constructor(id: string, overlayRef: OverlayRef);
   /** @internal The manager's form: the window's model, built before anything renders. */
-  constructor(id: string, _overlayRef: OverlayRef, model: WrWindowModel);
+  constructor(id: string, overlayRef: OverlayRef, model: WrWindowModel);
   constructor(
     id: string,
-    public readonly _overlayRef: OverlayRef,
+    /** Escape hatch — the underlying CDK overlay ref. */
+    public readonly overlayRef: OverlayRef,
     model?: WrWindowModel
   ) {
     this.id = id;
@@ -163,8 +164,8 @@ export class WrWindowRef<C, R = unknown> {
         options: resolveOptions({}),
         workArea: signal({ left: 0, top: 0, ...readViewport() }),
       });
-    this._model = m;
-    this._stateChanged = m.stateChanges;
+    this.model = m;
+    this.stateChanged = m.stateChanges;
     this.state = m.state.asReadonly();
     this.x = computed(() => m.rect().left);
     this.y = computed(() => m.rect().top);
@@ -174,7 +175,7 @@ export class WrWindowRef<C, R = unknown> {
     this.title = m.title.asReadonly();
     this.snap = m.snap.asReadonly();
     this.isActive = m.isActive.asReadonly();
-    this.closed = this._closed.asObservable();
+    this.closed = this.closedSubject.asObservable();
     this.moved = m.moved.asObservable();
     this.resized = m.resized.asObservable();
     this.stateChanges = m.stateChanges.asObservable();
@@ -203,14 +204,14 @@ export class WrWindowRef<C, R = unknown> {
     // so it is the
     // only one a second call can enter mid-flight and run the hook again. Two
     // Escapes in a row do it, and so does `manager.closeAll()` while a hook is
-    // pending — `_doClose` is what removes the ref from the manager's list, and
+    // pending — `doClose` is what removes the ref from the manager's list, and
     // it has not run yet.
     if (this.isClosed) return;
     this.isClosed = true;
 
     let proceed = false;
     try {
-      proceed = this._beforeCloseHook ? !!(await this._beforeCloseHook(result)) : true;
+      proceed = this.beforeCloseHook ? !!(await this.beforeCloseHook(result)) : true;
     } finally {
       // A veto is not a close, and neither is a hook that threw — release the
       // latch in both cases, or a declined close would disable the window for
@@ -218,22 +219,22 @@ export class WrWindowRef<C, R = unknown> {
       if (!proceed) this.isClosed = false;
     }
 
-    if (proceed) this._doClose?.(result);
+    if (proceed) this.doClose?.(result);
   }
 
   /** Toggle the minimized state. Leaving it returns to the state it was minimized from. */
   minimize(): void {
-    this._model.minimize();
+    this.model.minimize();
   }
 
   /** Toggle the maximized state. Restoring down returns to where the window was, a snapped half included. */
   maximize(): void {
-    this._model.maximize();
+    this.model.maximize();
   }
 
   /** Back to `normal` at the window's own geometry — from minimized, maximized or snapped. */
   restore(): void {
-    this._model.restore();
+    this.model.restore();
   }
 
   /**
@@ -241,7 +242,7 @@ export class WrWindowRef<C, R = unknown> {
    * where it is. Use {@link activate} to switch to the window.
    */
   focus(): void {
-    this._host?._raise(this as WrWindowRef<unknown, unknown>);
+    this.host?.raise(this as WrWindowRef<unknown, unknown>);
   }
 
   /**
@@ -250,8 +251,8 @@ export class WrWindowRef<C, R = unknown> {
    * last (its first control when it never had one) (since v15.1).
    */
   activate(): void {
-    if (this._host) this._host._activate(this as WrWindowRef<unknown, unknown>);
-    else this._model.unminimize();
+    if (this.host) this.host.activate(this as WrWindowRef<unknown, unknown>);
+    else this.model.unminimize();
   }
 
   // Programmatic geometry
@@ -262,27 +263,27 @@ export class WrWindowRef<C, R = unknown> {
    * leaves the snap.
    */
   moveTo(x: number, y: number): void {
-    this._model.moveTo(x, y);
+    this.model.moveTo(x, y);
   }
 
   /** Resize the window, held to `minWidth`…`maxWidth` and `minHeight`…`maxHeight`. */
   resizeTo(width: number, height: number): void {
-    this._model.resizeTo(width, height);
+    this.model.resizeTo(width, height);
   }
 
   /** Re-position the window so it sits centered in its work area. */
   center(): void {
-    this._model.center();
+    this.model.center();
   }
 
   /** Snap to a half or a quarter of the work area; `'top'` maximizes, `null` un-snaps (since v15.1). */
   snapTo(target: WrWindowSnapTarget | null): void {
-    this._model.snapTo(target);
+    this.model.snapTo(target);
   }
 
   /** Update the title-bar text, and with it the window's accessible name. */
   setTitle(title: string): void {
-    this._model.title.set(title);
+    this.model.title.set(title);
   }
 
   /**
@@ -291,7 +292,7 @@ export class WrWindowRef<C, R = unknown> {
    * (since v15.1).
    */
   update(patch: WrWindowUpdate): void {
-    this._model.update(patch);
+    this.model.update(patch);
   }
 
   /**
@@ -310,8 +311,8 @@ export class WrWindowRef<C, R = unknown> {
   }
 
   private startKeyboard(mode: WrWindowKeyboardMode): void {
-    if (this._startKeyboard) this._startKeyboard(mode);
-    else this._pendingKeyboard = mode;
+    if (this.enterKeyboard) this.enterKeyboard(mode);
+    else this.pendingKeyboard = mode;
   }
 
   // Hooks
@@ -322,13 +323,13 @@ export class WrWindowRef<C, R = unknown> {
    * subsequent calls replace the previous.
    */
   beforeClose(hook: WrWindowBeforeCloseHook<R>): void {
-    this._beforeCloseHook = hook;
+    this.beforeCloseHook = hook;
   }
 
   /** Resolves with the result passed to `close()` (or `undefined`). */
   afterClosed(): Promise<R | undefined> {
     return new Promise(resolve => {
-      this._closed.subscribe({
+      this.closedSubject.subscribe({
         next: value => resolve(value),
         complete: () => resolve(undefined),
       });
@@ -338,11 +339,6 @@ export class WrWindowRef<C, R = unknown> {
   /** The same promise as {@link afterClosed}, under the name `WrDialogRef` uses (since v15.1). */
   awaitClose(): Promise<R | undefined> {
     return this.afterClosed();
-  }
-
-  /** Escape hatch — the underlying CDK overlay ref. */
-  get overlayRef(): OverlayRef {
-    return this._overlayRef;
   }
 }
 

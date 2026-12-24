@@ -88,6 +88,11 @@ this.dialog.open(RenameLampComponent, { size: 'sm', sheetAt: '(max-width: 40rem)
 
 // Every dialog in the app, confirm() and alert() included.
 provideWr(withDialog({ sheetAt: '(max-width: 40rem)' }));`,
+    fullscreen: `// The whole screen while it is 40rem wide or less.
+this.dialog.open(EditLampComponent, { fullscreenAt: '(max-width: 40rem)' });
+
+// Every dialog in the app, confirm() and alert() included.
+provideWr(withDialog({ fullscreenAt: '(max-width: 40rem)' }));`,
     template: `<!-- Inside the opened component.
      imports: [WrDialogTitle, WrDialogContent, WrDialogFooter, WrDialogClose] -->
 <h2 wrDialogTitle>Delete</h2>
@@ -232,7 +237,7 @@ const result = await ref.awaitClose(); // 'uploaded', or undefined when dismisse
     {
       name: 'withDialog(defaults)',
       description:
-        'App-wide defaults, as a feature of `provideWr()`. Takes `tabTitle`, `autoFocus`, `size` and `sheetAt`.',
+        'App-wide defaults, as a feature of `provideWr()`. Takes `tabTitle`, `autoFocus`, `size`, `sheetAt` and `fullscreenAt`.',
       type: '(WrDialogDefaults) => WrFeature',
       default: '-',
     },
@@ -375,7 +380,7 @@ export const routes: Routes = [
     {
       name: 'WrDialogConfirmOptions',
       description:
-        'Argument of `confirm()`. Also takes `size`, `width`, `maxWidth`, `panelClass`, `closeOnBackdropClick`, `closeOnEscape`, `closeOnNavigation`, `tabTitle`, `autoFocus`, `toasts` and `sheetAt` from `WrDialogOptions`.',
+        'Argument of `confirm()`. Also takes `size`, `width`, `maxWidth`, `panelClass`, `closeOnBackdropClick`, `closeOnEscape`, `closeOnNavigation`, `tabTitle`, `autoFocus`, `toasts`, `sheetAt` and `fullscreenAt` from `WrDialogOptions`.',
       type: 'interface',
       default: '-',
     },
@@ -423,7 +428,7 @@ export const routes: Routes = [
     {
       name: 'WrDialogAlertOptions',
       description:
-        'Argument of `alert()`. Also takes `size`, `width`, `maxWidth`, `panelClass`, `closeOnBackdropClick`, `closeOnEscape`, `closeOnNavigation`, `tabTitle`, `autoFocus`, `toasts` and `sheetAt` from `WrDialogOptions`.',
+        'Argument of `alert()`. Also takes `size`, `width`, `maxWidth`, `panelClass`, `closeOnBackdropClick`, `closeOnEscape`, `closeOnNavigation`, `tabTitle`, `autoFocus`, `toasts`, `sheetAt` and `fullscreenAt` from `WrDialogOptions`.',
       type: 'interface',
       default: '-',
     },
@@ -538,6 +543,14 @@ export const routes: Routes = [
         'A media query. While it matches, the dialog is a bottom sheet: full width, on the bottom edge. `null` turns off the default from `withDialog()`.',
       type: 'string | null',
       default: '—',
+      sub: true,
+    },
+    {
+      name: 'fullscreenAt',
+      description:
+        'A media query. While it matches, the dialog takes the whole viewport. Wins over `sheetAt`. `null` turns off the default from `withDialog()`.',
+      type: 'string | null',
+      default: '-',
       sub: true,
     },
     {
@@ -720,6 +733,13 @@ export const routes: Routes = [
       data: 'sm',
       size: 'sm',
       sheetAt: '(max-width: 40rem)',
+    });
+  }
+
+  protected openFullscreen(): void {
+    this.dialog.open<SizedDialogComponent, boolean, WrDialogSize>(SizedDialogComponent, {
+      data: 'md',
+      fullscreenAt: '(max-width: 40rem)',
     });
   }
 

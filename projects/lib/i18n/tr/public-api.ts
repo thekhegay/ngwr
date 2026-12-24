@@ -115,6 +115,8 @@ export const wrTr: WrI18nCatalog = {
     empty: 'Seçenek yok',
     clearSelection: 'Seçimi temizle',
     removeItem: '{{label}} öğesini kaldır',
+    added: '{{label}} eklendi',
+    removed: '{{label}} kaldırıldı',
     noResults: 'Sonuç yok',
     results: 'Bulunan sonuç: {{count}}',
     loading: 'Yükleniyor…',
@@ -249,6 +251,9 @@ export const wrTr: WrI18nCatalog = {
       'Bırakmak için Boşluk tuşuna yeniden basın, geri koymak için Escape tuşuna basın.',
     movedTo: 'Şuraya taşındı: {{list}}. {{index}} / {{total}}.',
     listPosition: 'liste {{index}} / {{total}}',
+  },
+  cascader: {
+    back: 'Geri: {{label}}',
   },
   colorPicker: {
     area: 'Doygunluk ve parlaklık, %{{saturation}} ve %{{brightness}}',
@@ -410,6 +415,7 @@ export const wrTr: WrI18nCatalog = {
     restoreDown: 'Eski boyutuna getir',
     restoreWindow: '{{title}} penceresini geri yükle',
     closeWindow: 'Pencereyi kapat',
+    closeNamed: '{{title}} penceresini kapat',
     untitled: 'Adsız',
     taskbar: 'Küçültülmüş pencereler',
     taskbarAll: 'Açık pencereler',

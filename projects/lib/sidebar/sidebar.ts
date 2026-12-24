@@ -5,12 +5,14 @@
  * found in the LICENSE file at https://github.com/thekhegay/ngwr/blob/main/LICENSE
  */
 
+import { InputModalityDetector } from '@angular/cdk/a11y';
 import { coerceBooleanProperty } from '@angular/cdk/coercion';
-import { NgTemplateOutlet } from '@angular/common';
+import { NgTemplateOutlet, isPlatformBrowser } from '@angular/common';
 import {
   Component,
   DestroyRef,
   ElementRef,
+  PLATFORM_ID,
   ViewEncapsulation,
   afterNextRender,
   afterRenderEffect,
@@ -21,6 +23,7 @@ import {
   isDevMode,
   signal,
   untracked,
+  viewChildren,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import {
@@ -40,6 +43,7 @@ import { wrParseHotkeySpec } from 'ngwr/hotkey';
 import { wrReadI18nText, useI18nFormatter, useI18nText } from 'ngwr/i18n';
 import { WrIcon } from 'ngwr/icon';
 import { WrKbd } from 'ngwr/keyboard';
+import { WrPopover } from 'ngwr/popover';
 import { WR_KEYS, wrCheckStyles } from 'ngwr/utils';
 
 import type {
@@ -153,6 +157,15 @@ function pathOf(url: string): string {
  */
 let sidebarUid = 0;
 
+/** The text an element holds itself, without the hidden comma nested in it. */
+function ownText(el: Element): string {
+  return [...el.childNodes]
+    .filter(node => node.nodeType === Node.TEXT_NODE)
+    .map(node => node.textContent)
+    .join('')
+    .trim();
+}
+
 /**
  * Whether `url` is `route` or something below it. A bare `startsWith` matched a
  * SIBLING whose path merely began the same way, so visiting `/table` expanded the
@@ -175,6 +188,8 @@ interface SidebarNode {
   readonly title: string;
   readonly subtitle: string | null;
   readonly icon: string | null;
+  /** Stands in for the icon of a collapsed row that has none. */
+  readonly letter: string | null;
   readonly badge: { readonly text: string; readonly tone: WrSidebarBadgeTone } | null;
   readonly count: string | null;
   readonly countLabel: string | null;
@@ -194,8 +209,10 @@ interface SidebarNode {
   readonly keyShortcuts: string | null;
   readonly children: readonly SidebarNode[] | null;
   readonly open: boolean;
+  /** A group of a collapsed sidebar: an icon whose pages open in a panel. */
+  readonly rail: boolean;
   readonly active: boolean;
-  /** A collapsed, visible group with the current page somewhere below it. */
+  /** A closed, visible group with the current page somewhere below it. */
   readonly holdsActive: boolean;
   readonly rowClass: string;
 }
@@ -227,6 +244,13 @@ interface SidebarNode {
  * collapsed group), primary by default. `activeTone="neutral"` sets all four to
  * the neutral roles. `--wr-sidebar-row-active-bar-width` (`0`) draws that bar
  * at the start edge of a level-1 row too, for a flat menu.
+ *
+ * `[collapsed]` leaves the icons of level 1, for a narrow sider. A title shows as
+ * a tooltip, and a group opens its pages in a `wr-popover` beside the icon: on
+ * hover, or with Enter or Space, which also moves focus to the first page. The
+ * panel renders outside the host and wears the `wr-sidebar` class, so hooks set
+ * on `.wr-sidebar` reach it; its fill is `--wr-sidebar-panel-bg`. The slots stay
+ * the app's: it swaps what they hold for something that fits.
  *
  * Two slots take any content: `[wrSidebarHeader]` above the rows (a workspace
  * switcher, a search field) and `[wrSidebarFooter]` below them (the signed-in
@@ -265,6 +289,13 @@ interface SidebarNode {
  * </wr-sidebar>
  * ```
  *
+ * @example
+ * ```html
+ * <wr-layout-sider [(collapsed)]="collapsed">
+ *   <wr-sidebar [entries]="entries" [collapsed]="collapsed()" />
+ * </wr-layout-sider>
+ * ```
+ *
  * @see https://ngwr.dev/reference/components/sidebar
  */
 @Component({
@@ -276,8 +307,9 @@ interface SidebarNode {
     role: 'navigation',
     '[attr.aria-label]': 'resolvedAriaLabel()',
     '[class.wr-sidebar--active-neutral]': "activeTone() === 'neutral'",
+    '[class.wr-sidebar--collapsed]': 'collapsed()',
   },
-  imports: [NgTemplateOutlet, RouterLink, WrIcon, WrKbd],
+  imports: [NgTemplateOutlet, RouterLink, WrIcon, WrKbd, WrPopover],
 })
 export class WrSidebar {
   /**
@@ -322,7 +354,16 @@ export class WrSidebar {
    */
   readonly activeTone = input<WrSidebarActiveTone>('primary');
 
-  /** Spoken after a collapsed group that holds the current page. */
+  /**
+   * Draw level 1 as icons alone, for a narrow sider: bind it to the sider's own
+   * `collapsed`. A title becomes a tooltip, a group opens its pages in a panel
+   * beside the icon, and a count moves to the icon's corner. The badge and the
+   * subtitle wait for the full width. A row with no icon shows the first letter
+   * of its title. @default false
+   */
+  readonly collapsed = input(false, { transform: coerceBooleanProperty });
+
+  /** Spoken after a closed group that holds the current page. */
   protected readonly containsCurrentLabel = wrReadI18nText('sidebar.containsCurrent', 'contains the current page');
 
   /** The split arrow's name: the group's title is the link beside it. */
@@ -339,6 +380,8 @@ export class WrSidebar {
   private readonly uid = ++sidebarUid;
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly modality = inject(InputModalityDetector);
+  private readonly onBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute, { optional: true });
   private readonly currentUrl = toSignal(
@@ -381,12 +424,22 @@ export class WrSidebar {
     return out;
   });
 
+  /**
+   * The collapsed row its one tooltip is for, and the title it shows. A group
+   * has none: its panel opens with the title.
+   */
+  protected readonly tip = signal<{ readonly el: HTMLElement; readonly text: string } | null>(null);
+
+  /** The panels of a collapsed sidebar's groups, and its tooltip. */
+  private readonly panels = viewChildren(WrPopover);
+
   /** The tree as the template draws it. */
   protected readonly nodes = computed<readonly SidebarNode[]>(() => {
     const opened = this.opened();
     const active = this.activeKeys();
     const groupIcon = this.defaultGroupIcon();
     const itemIcon = this.defaultItemIcon();
+    const collapsed = this.collapsed();
     const sep = this.separator();
 
     const build = (
@@ -402,13 +455,18 @@ export class WrSidebar {
         const id = `${parentId}-${index}`;
         const group = isGroup(entry);
         const open = group && opened.has(key);
-        const sub = group ? build(entry.children, level + 1, key, id, visible && open) : null;
+        const rail = collapsed && parentKey === '';
+        // The pages of a panel are the first level of a list of their own.
+        const subLevel = rail ? level : level + 1;
+        const sub = group ? build(entry.children, subLevel, key, id, visible && (open || rail)) : null;
         const isActive = active.has(key);
         const below = sub?.holds ?? false;
         holds ||= isActive || below;
 
-        const holdsActive = group && !open && below && visible;
-        const ancestor = group && open && below;
+        // A collapsed group is a button even when it has a page of its own, so
+        // it holds that page too.
+        const holdsActive = group && (rail ? below || isActive : !open && below && visible);
+        const ancestor = group && open && below && !rail;
         const url = linkOf(entry);
         const action = isAction(entry) && !entry.disabled ? entry.action : null;
         const shortcut = action && isAction(entry) ? filled(entry.shortcut) : null;
@@ -416,13 +474,15 @@ export class WrSidebar {
         if (group) classes.push('wr-sidebar__row--group');
         if (isAction(entry)) classes.push('wr-sidebar__row--action');
         if (!group && !url && !action) classes.push('wr-sidebar__row--disabled');
-        if (isActive) classes.push('wr-sidebar__row--active');
+        // A collapsed group has no room for a dot, so it wears the current row's look.
+        if (isActive || (rail && holdsActive)) classes.push('wr-sidebar__row--active');
         if (ancestor) classes.push('wr-sidebar__row--ancestor');
         if (holdsActive) classes.push('wr-sidebar__row--holds-active');
 
         const raw = entry.count ?? null;
         const count = raw === null ? null : String(raw);
         const subtitle = filled(entry.subtitle);
+        const icon = filled(entry.icon) ?? filled(group ? groupIcon : itemIcon);
         const badge = entry.badge?.text ? { text: entry.badge.text, tone: entry.badge.tone ?? 'neutral' } : null;
         return {
           key,
@@ -430,7 +490,8 @@ export class WrSidebar {
           subtitleId: subtitle === null ? null : `${id}-subtitle`,
           title: entry.title,
           subtitle,
-          icon: filled(entry.icon) ?? filled(group ? groupIcon : itemIcon),
+          icon,
+          letter: rail && icon === null ? ([...entry.title.trim()][0] ?? null) : null,
           badge,
           count,
           countLabel: count === null ? null : filled(entry.countLabel),
@@ -446,6 +507,7 @@ export class WrSidebar {
           keyShortcuts: shortcut === null ? null : ariaKeyShortcuts(shortcut),
           children: sub?.nodes ?? null,
           open,
+          rail: group && rail,
           active: isActive,
           holdsActive,
           rowClass: classes.join(' '),
@@ -540,6 +602,29 @@ export class WrSidebar {
       });
     }
 
+    // Native and delegated, as in `wr-table`: a template listener would run
+    // change detection on every `mouseover`.
+    effect(onCleanup => {
+      if (!this.collapsed() || !this.onBrowser) return;
+      const host = this.host.nativeElement;
+      const listener = (event: Event): void => this.onTipTarget(event);
+      host.addEventListener('mouseover', listener);
+      host.addEventListener('focusin', listener);
+      onCleanup(() => {
+        host.removeEventListener('mouseover', listener);
+        host.removeEventListener('focusin', listener);
+        this.tip.set(null);
+      });
+    });
+
+    // A panel opened by hover stays under the pointer that followed its link.
+    effect(() => {
+      this.currentUrl();
+      untracked(() => {
+        for (const panel of this.panels()) panel.close();
+      });
+    });
+
     // A tooltip only where the text is actually cut, and on the cut text itself.
     // A `title` on the row would also become the row's description, so a row
     // named "Charts, 18 pages" would read its title a second time.
@@ -621,17 +706,22 @@ export class WrSidebar {
     return deepest;
   }
 
+  private onTipTarget(event: Event): void {
+    // A focus the keyboard did not move shows no tooltip, as on any `wrPopover` one.
+    if (event.type === 'focusin' && this.modality.mostRecentModality !== 'keyboard') return;
+    const row = (event.target as Element).closest<HTMLElement>('.wr-sidebar__row');
+    if (!row || row.classList.contains('wr-sidebar__row--group') || row === this.tip()?.el) return;
+    const title = row.querySelector('.wr-sidebar__title');
+    if (title) this.tip.set({ el: row, text: ownText(title) });
+  }
+
   private markCut(): void {
     const cuttable = this.host.nativeElement.querySelectorAll<HTMLElement>('.wr-sidebar__title, .wr-sidebar__subtitle');
     for (const el of cuttable) {
       // A pixel of slack: a fractional width rounds the two reads apart. The
       // tooltip is the element's own text, without the hidden comma inside it.
-      if (el.scrollWidth > el.clientWidth + 1) {
-        el.title = [...el.childNodes]
-          .filter(node => node.nodeType === Node.TEXT_NODE)
-          .map(node => node.textContent)
-          .join('')
-          .trim();
+      if (!this.collapsed() && el.scrollWidth > el.clientWidth + 1) {
+        el.title = ownText(el);
       } else {
         el.removeAttribute('title');
       }

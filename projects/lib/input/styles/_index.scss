@@ -267,6 +267,15 @@
     line-height: var(--wr-input-group-line-height);
   }
 
+  // A pressed button may fill itself, so its label takes the ink of that fill.
+  &__affix.wr-btn:active:not(.wr-btn--pressed) {
+    color: var(--wr-btn-color);
+  }
+
+  &__affix.wr-btn--pressed {
+    color: var(--wr-btn-pressed-color);
+  }
+
   // Decorative affixes (`<span wrInputSuffix>USD</span>`) should let clicks
   // fall through to the input. Interactive affixes (`<button>`) keep their
   // own pointer behaviour — applies to date / date-time picker triggers.

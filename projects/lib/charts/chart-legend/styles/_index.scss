@@ -105,6 +105,8 @@
 }
 
 .wr-chart-legend__item {
+  // Holds the hidden text.
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: var(--wr-chart-legend-item-gap);

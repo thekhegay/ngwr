@@ -436,15 +436,20 @@ export class WrSlider implements FormValueControl<WrSliderValue> {
   // Interaction
 
   protected onPointerDown(event: PointerEvent, thumb: 'low' | 'high'): void {
-    this.startDrag(event, event.currentTarget as HTMLElement, thumb);
+    // Two thumbs on one value: the first move says which of them goes.
+    if (this.range() && this.low() === this.high()) this.startDrag(event, thumb, true);
+    // The tap areas of two close thumbs overlap, and the one on top takes every press.
+    else this.startDrag(event, this.nearestThumb(event, thumb));
   }
 
   protected onTrackPointerDown(event: PointerEvent): void {
     if (this.disabled() || this.readonly() || !this.isPrimaryPress(event)) return;
     if ((event.target as HTMLElement).closest('.wr-slider__thumb')) return;
-    const thumb = this.nearestThumb(event);
-    const el = this.track().nativeElement.querySelector<HTMLElement>(`.wr-slider__thumb--${thumb}`);
-    if (el) this.startDrag(event, el, thumb);
+    this.startDrag(event, this.nearestThumb(event, 'low'));
+  }
+
+  private thumbElement(thumb: 'low' | 'high'): HTMLElement | null {
+    return this.track().nativeElement.querySelector<HTMLElement>(`.wr-slider__thumb--${thumb}`);
   }
 
   /** Primary button of the primary pointer: a right-click or a second finger starts nothing. */
@@ -452,17 +457,27 @@ export class WrSlider implements FormValueControl<WrSliderValue> {
     return event.button === 0 && event.isPrimary !== false;
   }
 
-  private startDrag(event: PointerEvent, target: HTMLElement, thumb: 'low' | 'high'): void {
-    if (this.disabled() || this.readonly() || !this.isPrimaryPress(event)) return;
+  /** `undecided`: `thumb` holds the focus, and the direction of the first move picks the one to drag. */
+  private startDrag(event: PointerEvent, thumb: 'low' | 'high', undecided = false): void {
+    const target = this.thumbElement(thumb);
+    if (!target || this.disabled() || this.readonly() || !this.isPrimaryPress(event)) return;
     event.preventDefault();
     target.setPointerCapture?.(event.pointerId);
     // `preventDefault` above also suppresses the default focus, so the arrows
     // did nothing after a mouse drag until the thumb was found again with Tab.
     target.focus();
 
+    const pressed = this.valueAt(event);
     const move = (e: PointerEvent): void => {
       if (e.pointerId !== event.pointerId) return;
       if (this.disabled() || this.readonly()) return;
+      if (undecided) {
+        const moved = this.valueAt(e) - pressed;
+        if (!moved) return;
+        undecided = false;
+        thumb = moved < 0 ? 'low' : 'high';
+        this.thumbElement(thumb)?.focus();
+      }
       this.updateFromEvent(e, thumb);
     };
     const cleanup = (e: PointerEvent): void => {
@@ -480,7 +495,7 @@ export class WrSlider implements FormValueControl<WrSliderValue> {
     // move listener outlived the drag: the thumb kept following a pointer that
     // was merely hovering over it, with no button held.
     target.addEventListener('pointercancel', cleanup);
-    this.updateFromEvent(event, thumb);
+    if (!undecided) this.updateFromEvent(event, thumb);
   }
 
   protected onKey(event: KeyboardEvent, thumb: 'low' | 'high'): void {
@@ -571,16 +586,21 @@ export class WrSlider implements FormValueControl<WrSliderValue> {
   }
 
   /**
-   * Which thumb a track click grabs: the one nearest the pointer ON SCREEN.
+   * Which thumb a press grabs: the one nearest the pointer ON SCREEN, or
+   * `pressed` when both are as near.
    *
    * Value distance is the same thing as visual distance once {@link valueAt}
    * has mirrored the ratio — in RTL the low thumb is the RIGHT one, and a click
    * near the right edge lands close to `low` in value space too.
    */
-  private nearestThumb(event: PointerEvent): 'low' | 'high' {
+  private nearestThumb(event: PointerEvent, pressed: 'low' | 'high'): 'low' | 'high' {
     if (!this.range()) return 'low';
     const raw = this.valueAt(event);
-    return Math.abs(raw - this.low()) <= Math.abs(raw - this.high()) ? 'low' : 'high';
+    // On one value both are as near, and only one of them can go to that side.
+    if (this.low() === this.high() && raw !== this.low()) return raw < this.low() ? 'low' : 'high';
+    const closer = Math.abs(raw - this.high()) - Math.abs(raw - this.low());
+    if (closer > 0) return 'low';
+    return closer < 0 ? 'high' : pressed;
   }
 
   private setThumb(thumb: 'low' | 'high', raw: number): void {

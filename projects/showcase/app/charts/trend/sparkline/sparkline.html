@@ -81,7 +81,7 @@
         { label: 'TS', language: 'angular-ts', code: snippets.statesTs },
       ]"
     >
-      <div style="display: flex; align-items: center; gap: 1.5rem">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem">
         <wr-sparkline [data]="data" ariaLabel="Signups" loading />
         <wr-sparkline [data]="data" ariaLabel="Signups" error />
         <wr-sparkline [data]="[]" ariaLabel="Signups" />

@@ -53,6 +53,7 @@
 }
 
 .code {
-  --ngwr-doc-code-radius: 0;
+  // The frame clips nothing, so its last row follows the bottom corners itself.
+  --ngwr-doc-code-radius: 0 0 calc(var(--wr-border-radius-base) - 1px) calc(var(--wr-border-radius-base) - 1px);
   display: block;
 }

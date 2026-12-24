@@ -86,7 +86,7 @@ export class WrWindowContainer<C> {
     // appearing — and only then. It used to re-run on every geometry write,
     // repeating the clamp the drag handler had just done on each pointer move.
     effect(() => {
-      const model = this.ref._model;
+      const model = this.ref.model;
       model.workArea();
       untracked(() => model.clamp());
     });
@@ -109,8 +109,8 @@ export class WrWindowContainer<C> {
     //    until its class updates.
     const w = this.wrWindow();
     w.initialFocus = this.autoFocus || 'dialog';
-    const model = this.ref._model;
-    this.ref._focusWindow = mode =>
+    const model = this.ref.model;
+    this.ref.focusWindow = mode =>
       afterNextRender(
         () => {
           if (mode === 'initial') {
@@ -125,7 +125,7 @@ export class WrWindowContainer<C> {
         },
         { injector: this.hostInjector }
       );
-    this.ref._startKeyboard = mode => {
+    this.ref.enterKeyboard = mode => {
       if (model.state() !== 'minimized') {
         w.startKeyboard(mode);
         return;
@@ -137,8 +137,8 @@ export class WrWindowContainer<C> {
     // A ref outlives its window; a render hook must not be registered on an
     // injector that is gone.
     this.destroyRef.onDestroy(() => {
-      this.ref._focusWindow = null;
-      this.ref._startKeyboard = null;
+      this.ref.focusWindow = null;
+      this.ref.enterKeyboard = null;
       model.onMinimizedWithFocus = null;
     });
 
@@ -147,20 +147,20 @@ export class WrWindowContainer<C> {
     if (this.config.storage) this.installAutosave();
 
     // 4. Focus — never into a window that opened straight into the taskbar.
-    if (this.autoFocus && model.state() !== 'minimized') this.ref._focusWindow('initial');
+    if (this.autoFocus && model.state() !== 'minimized') this.ref.focusWindow('initial');
 
     // 5. A keyboard mode asked for before the window was on the page.
-    const pending = this.ref._pendingKeyboard;
+    const pending = this.ref.pendingKeyboard;
     if (pending) {
-      this.ref._pendingKeyboard = null;
-      this.ref._startKeyboard(pending);
+      this.ref.pendingKeyboard = null;
+      this.ref.enterKeyboard(pending);
     }
   }
 
   /** The window was minimized while it held focus: hand focus to its taskbar tab. */
   private onMinimizedWithFocus(): void {
     // After the render that lists the window in the taskbar.
-    afterNextRender(() => this.manager._focusAfterMinimize(this.ref as WrWindowRef<unknown, unknown>), {
+    afterNextRender(() => this.manager.focusAfterMinimize(this.ref as WrWindowRef<unknown, unknown>), {
       injector: this.hostInjector,
     });
   }
@@ -171,7 +171,7 @@ export class WrWindowContainer<C> {
     if (!cfg) return;
     const persist = cfg.persist ?? 'all';
     const key = storageKey(cfg);
-    const model = this.ref._model;
+    const model = this.ref.model;
 
     runInInjectionContext(this.hostInjector, () => {
       effect(() => {

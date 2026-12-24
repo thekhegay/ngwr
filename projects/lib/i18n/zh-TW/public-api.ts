@@ -112,6 +112,8 @@ export const wrZhTw: WrI18nCatalog = {
     empty: '沒有選項',
     clearSelection: '清除選取',
     removeItem: '移除 {{label}}',
+    added: '已新增{{label}}',
+    removed: '已移除{{label}}',
     noResults: '找不到結果',
     results: '結果：{{count}}',
     loading: '載入中…',
@@ -240,6 +242,9 @@ export const wrZhTw: WrI18nCatalog = {
       '按空白鍵拿起這個項目，再用方向鍵在清單內移動或移到相鄰清單。' + '再按一次空白鍵放下，或按 Escape 放回原位。',
     movedTo: '已移至{{list}}。第 {{index}} 項，共 {{total}} 項。',
     listPosition: '第 {{index}} 個清單，共 {{total}} 個',
+  },
+  cascader: {
+    back: '返回{{label}}',
   },
   colorPicker: {
     area: '飽和度 {{saturation}}%，亮度 {{brightness}}%',
@@ -396,6 +401,7 @@ export const wrZhTw: WrI18nCatalog = {
     restoreDown: '向下還原',
     restoreWindow: '還原 {{title}}',
     closeWindow: '關閉視窗',
+    closeNamed: '關閉{{title}}',
     untitled: '未命名',
     taskbar: '已最小化的視窗',
     taskbarAll: '已開啟的視窗',

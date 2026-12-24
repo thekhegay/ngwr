@@ -112,6 +112,8 @@ export const wrRu: WrI18nCatalog = {
     empty: 'Нет вариантов',
     clearSelection: 'Очистить выбор',
     removeItem: 'Удалить {{label}}',
+    added: 'Добавлено: {{label}}',
+    removed: 'Удалено: {{label}}',
     noResults: 'Ничего не найдено',
     results: 'Найдено результатов: {{count}}',
     loading: 'Загрузка…',
@@ -246,6 +248,9 @@ export const wrRu: WrI18nCatalog = {
       'Нажмите пробел ещё раз, чтобы отпустить, или Escape, чтобы вернуть на место.',
     movedTo: 'Перемещено: {{list}}. {{index}} из {{total}}.',
     listPosition: 'список {{index}} из {{total}}',
+  },
+  cascader: {
+    back: 'Назад: {{label}}',
   },
   colorPicker: {
     area: 'Насыщенность и яркость, {{saturation}}% и {{brightness}}%',
@@ -402,6 +407,7 @@ export const wrRu: WrI18nCatalog = {
     restoreDown: 'Восстановить размер',
     restoreWindow: 'Восстановить {{title}}',
     closeWindow: 'Закрыть окно',
+    closeNamed: 'Закрыть {{title}}',
     untitled: 'Без названия',
     taskbar: 'Свёрнутые окна',
     taskbarAll: 'Открытые окна',

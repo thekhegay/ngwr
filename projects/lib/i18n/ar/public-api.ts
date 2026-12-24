@@ -116,6 +116,8 @@ export const wrAr: WrI18nCatalog = {
     empty: 'لا توجد خيارات',
     clearSelection: 'مسح التحديد',
     removeItem: 'إزالة {{label}}',
+    added: 'تمت إضافة {{label}}',
+    removed: 'تمت إزالة {{label}}',
     noResults: 'لا توجد نتائج',
     results: 'النتائج المتاحة: {{count}}',
     loading: 'جارٍ التحميل…',
@@ -250,6 +252,9 @@ export const wrAr: WrI18nCatalog = {
       'اضغط مفتاح المسافة مرة أخرى لإفلاته، أو Escape لإعادته إلى مكانه.',
     movedTo: 'تم النقل إلى {{list}}. {{index}} من {{total}}.',
     listPosition: 'القائمة {{index}} من {{total}}',
+  },
+  cascader: {
+    back: 'العودة إلى {{label}}',
   },
   colorPicker: {
     area: 'التشبع والسطوع، {{saturation}}% و{{brightness}}%',
@@ -407,6 +412,7 @@ export const wrAr: WrI18nCatalog = {
     restoreDown: 'استعادة لأسفل',
     restoreWindow: 'استعادة {{title}}',
     closeWindow: 'إغلاق النافذة',
+    closeNamed: 'إغلاق {{title}}',
     untitled: 'بلا عنوان',
     taskbar: 'النوافذ المصغّرة',
     taskbarAll: 'النوافذ المفتوحة',

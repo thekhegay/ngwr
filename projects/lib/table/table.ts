@@ -47,6 +47,7 @@ import {
 import { WrButton } from 'ngwr/button';
 import { WrCheckbox } from 'ngwr/checkbox';
 import { useI18nFormatter, useI18nText } from 'ngwr/i18n';
+import { WrIcon } from 'ngwr/icon';
 import { WrPagination, type WrPaginationSize } from 'ngwr/pagination';
 import { WrPopover } from 'ngwr/popover';
 import { WrSpinner } from 'ngwr/spinner';
@@ -63,6 +64,8 @@ import {
   wrIsComposing,
   wrIsPrintableKey,
   wrWatchDragCancel,
+  wrStatusText,
+  wrRestoreFocus,
 } from 'ngwr/utils';
 
 import { WrTableCell } from './table-cell';
@@ -400,6 +403,7 @@ function flatRow(row: Record<string, unknown>, id: string, posinset: number, set
     CdkDrag,
     WrButton,
     WrCheckbox,
+    WrIcon,
     WrPagination,
     WrTableColumnChooser,
     WrPopover,
@@ -802,6 +806,13 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
    * never read.
    */
   protected readonly resolvedLoadingLabel = useI18nText(this.loadingLabel, 'table.loading', 'Loading…');
+  private readonly statusEl = viewChild<ElementRef<HTMLElement>>('status');
+
+  /** What the one status box says: a load in flight, or its failure. The "no data" row stays quiet. */
+  protected readonly statusText = wrStatusText(this.statusEl, () => {
+    if (this.loading()) return this.resolvedLoadingLabel();
+    return this.error() && !this.renderRows().length ? this.resolvedErrorLabel() : '';
+  });
   protected readonly resolvedColumnsLabel = useI18nText(this.columnsLabel, 'table.columns', 'Columns');
   protected readonly resolvedClearSelectionLabel = useI18nText(
     this.clearSelectionLabel,
@@ -1552,6 +1563,17 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
           console.warn(`[NGWR] <wr-table>: \`childrenKey\` cannot be combined with ${pair}.`);
         }
       });
+      const untitled = new Set<string>();
+      effect(() => {
+        for (const [key, column] of Object.entries(this.columns())) {
+          if (!column.headerIcon || column.title || untitled.has(key)) continue;
+          untitled.add(key);
+          // eslint-disable-next-line no-console -- dev-mode validation
+          console.warn(
+            `[NGWR] <wr-table>: column "${key}" sets \`headerIcon\` without a \`title\`, so the icon has no name.`
+          );
+        }
+      });
       let scopeWarned = false;
       effect(() => {
         if (scopeWarned || this.selectAllScope() !== 'all' || this.total() === null) return;
@@ -1601,7 +1623,8 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
       untracked(() => this.restoreState(state));
     });
 
-    // The bar takes the header's height, which only the browser knows.
+    // The bar takes the header's height and starts after the checkbox cell, which lies
+    // over it. Only the browser knows either.
     effect(onCleanup => {
       const head = this.headEl()?.nativeElement;
       if (
@@ -1611,12 +1634,22 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
         typeof ResizeObserver === 'undefined'
       ) {
         this.selectionBarHeight.set(null);
+        this.selectionBarInset.set(null);
         return;
       }
-      // A header hidden by card mode measures 0, and the bar keeps its own height.
-      const measure = (): void => this.selectionBarHeight.set(head.offsetHeight > 0 ? head.offsetHeight : null);
+      const cell = this.selectCell()?.nativeElement;
+      // A header hidden by card mode measures 0, and the bar keeps its own sizes.
+      const measure = (): void => {
+        const width = cell?.offsetWidth ?? 0;
+        // The borders of a `<table>` collapse, so half of the head's line lies below the head.
+        const th = head.querySelector('th');
+        const below = th ? Math.floor(parseFloat(getComputedStyle(th).borderBottomWidth) / 2) || 0 : 0;
+        this.selectionBarHeight.set(head.offsetHeight > 0 ? head.offsetHeight + below : null);
+        this.selectionBarInset.set(width > 0 ? width : null);
+      };
       const observer = new ResizeObserver(measure);
       observer.observe(head);
+      if (cell) observer.observe(cell);
       measure();
       onCleanup(() => observer.disconnect());
     });
@@ -1629,6 +1662,22 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
       const bar = untracked(this.selectionBarEl)?.nativeElement;
       if (!bar?.contains(bar.ownerDocument.activeElement)) return;
       afterNextRender(() => this.focusTable(), { injector: this.injector });
+    });
+
+    // "Try again" leaves with the error row. Focus that was on it would fall to
+    // the document, so the scroll area takes it. This runs before the view drops
+    // the button, while it still holds the focus.
+    effect(() => {
+      if (!this.loading() && this.error() && !this.renderRows().length) return;
+      const button = untracked(this.retryEl)?.nativeElement;
+      if (!button?.matches(':focus')) return;
+      afterNextRender(
+        () => {
+          const scroll = this.scrollEl()?.nativeElement;
+          if (scroll) wrRestoreFocus(scroll);
+        },
+        { injector: this.injector }
+      );
     });
 
     // Re-measure whenever the columns or their rendered widths change. Tables
@@ -1688,13 +1737,11 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
       if (!isPlatformBrowser(this.platformId)) return;
       if (cells.length === 0 || !scroll) return; // the view is not up yet; this re-runs when it is
       untracked(() => {
-        this.freezeColumnWidths(); // captured while still auto-layout = natural widths
+        // Captured while still auto-layout = natural widths, except that a column squeezed
+        // under its `width` by a narrow box gets it back, and the table scrolls.
+        this.freezeColumnWidths(true);
         this.virtualFixed.set(true); // now fixed, with those exact widths (no jump)
-        if (this.rowHeight() === 0) {
-          const row = scroll.nativeElement.querySelector<HTMLElement>('.wr-table__tr');
-          const h = row?.offsetHeight ?? 0;
-          if (h > 0) this.measuredRowPx.set(h);
-        }
+        if (this.rowHeight() === 0) this.measureRow(scroll.nativeElement);
       });
     });
 
@@ -1717,9 +1764,8 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
       this.remeasuring.set(true);
       afterNextRender(
         () => {
-          const row = this.scrollEl()?.nativeElement.querySelector<HTMLElement>('.wr-table__tr');
-          const h = row?.offsetHeight ?? 0;
-          if (h > 0) this.measuredRowPx.set(h);
+          const scrollBox = this.scrollEl()?.nativeElement;
+          if (scrollBox) this.measureRow(scrollBox);
           this.remeasuring.set(false);
         },
         { injector: this.injector }
@@ -2083,7 +2129,7 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
   private readonly hasTips = computed<boolean>(
     () =>
       this.truncate() === 'tooltip' ||
-      this.displayColumns().some(c => !!c.column.headerHint || c.column.truncate === 'tooltip')
+      this.displayColumns().some(c => !!c.column.headerHint || !!c.column.headerIcon || c.column.truncate === 'tooltip')
   );
 
   /**
@@ -2106,7 +2152,9 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
     let text = '';
     if (cell.classList.contains('wr-table__th')) {
       const index = this.headerCells().findIndex(th => th.nativeElement === cell);
-      text = this.displayColumns()[index]?.column.headerHint ?? '';
+      const column = this.displayColumns()[index]?.column;
+      // An icon header draws no title, so its tooltip says it.
+      text = (column?.headerIcon ? this.headerName(column) : column?.headerHint) ?? '';
     } else if (cell.scrollWidth > cell.clientWidth) {
       text = cell.textContent.trim();
     }
@@ -2164,15 +2212,30 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
     this.editHold = null;
   }
 
-  /** Freeze every column at its current rendered header width (skips frozen keys). */
-  private freezeColumnWidths(): void {
+  /**
+   * The computed height, not `offsetHeight`: whole pixels drift the scroll on a long
+   * list. Not the bounding box either, which a dialog's opening animation scales.
+   */
+  private measureRow(scroll: HTMLElement): void {
+    const row = scroll.querySelector<HTMLElement>('.wr-table__tr');
+    if (!row) return;
+    const computed = Number.parseFloat(getComputedStyle(row).height);
+    const height = computed > 0 ? computed : row.offsetHeight;
+    if (height > 0) this.measuredRowPx.set(height);
+  }
+
+  /**
+   * Freeze every column at its current rendered header width (skips frozen keys), or,
+   * with `keepDeclared`, at its `width` if that is wider.
+   */
+  private freezeColumnWidths(keepDeclared = false): void {
     const cols = this.displayColumns();
     const cells = this.headerCells();
     const frozen = new Map(this.resizeWidths());
     for (let i = 0; i < cols.length; i++) {
       if (!frozen.has(cols[i].key)) {
         const width = cells[i]?.nativeElement.offsetWidth;
-        if (width) frozen.set(cols[i].key, width);
+        if (width) frozen.set(cols[i].key, keepDeclared ? Math.max(width, cols[i].column.width ?? 0) : width);
       }
     }
     this.resizeWidths.set(frozen);
@@ -2574,6 +2637,10 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
 
   private readonly selectionBarTpl = contentChild(WrTableSelectionBar);
   private readonly selectionBarEl = viewChild<ElementRef<HTMLElement>>('selectionBarEl');
+  private readonly retryEl = viewChild<ElementRef<HTMLButtonElement>, ElementRef<HTMLButtonElement>>('retryButton', {
+    read: ElementRef,
+  });
+  private readonly selectCell = viewChild<ElementRef<HTMLElement>>('selectCell');
 
   /** Whether a `[wrTableSelectionBar]` template was projected. */
   protected readonly hasSelectionBar = computed<boolean>(() => !!this.selectionBarTpl());
@@ -2585,6 +2652,8 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
 
   /** The header's measured height in px for the bar to match; `null` until measured. */
   protected readonly selectionBarHeight = signal<number | null>(null);
+
+  protected readonly selectionBarInset = signal<number | null>(null);
 
   protected readonly selectionCountText = computed<string>(() => {
     const count = this.selection().length;

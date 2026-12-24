@@ -1,4 +1,7 @@
-import { compileSass } from '../spec-sass';
+import { readdirSync, statSync } from 'node:fs';
+import { join, relative } from 'node:path';
+
+import { compileSass, LIB } from '../spec-sass';
 
 /**
  * What the theme specs share. They read COMPILED CSS: jsdom applies no
@@ -87,6 +90,16 @@ function sheet(entry: string): Rule[] {
   return found;
 }
 
+/** Every entry point under `dir` that ships a stylesheet, the themes aside. */
+function entries(dir: string = LIB): string[] {
+  return readdirSync(dir).flatMap(name => {
+    const path = join(dir, name);
+    if (name === 'node_modules' || name === 'themes' || !statSync(path).isDirectory()) return [];
+    const own = readdirSync(path).includes('styles') && readdirSync(join(path, 'styles')).includes('_index.scss');
+    return [...(own ? [relative(LIB, path)] : []), ...entries(path)];
+  });
+}
+
 /** What the rules with exactly this selector, outside any at-rule, declare. */
 function declared(entry: string, selector: string): Map<string, string> {
   const map = new Map<string, string>();
@@ -123,5 +136,5 @@ function themeSheet(name: string): ThemeSheet {
   return { scope, all, themed, root: exact(scope), of: selector => exact(`${scope} ${selector}`) };
 }
 
-export { declarations, declared, rules, selectors, sheet, strip, themeSheet };
+export { declarations, declared, entries, rules, selectors, sheet, strip, themeSheet };
 export type { Rule, ThemeSheet };

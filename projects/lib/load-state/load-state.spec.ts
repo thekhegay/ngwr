@@ -1,6 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, resource, signal } from '@angular/core';
-import { TestBed } from '@angular/core/testing';
+import { type ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
@@ -569,5 +569,56 @@ describe('WrLoadState reason', () => {
     expect(text(root(), '.my-error')).toContain('404');
     expect(root().querySelector('.wr-result')).toBeNull();
     expect(announce()).toBe('Could not load');
+  });
+});
+
+@Component({
+  imports: [WrLoadState],
+  template: `
+    <button type="button" class="elsewhere">Elsewhere</button>
+    <wr-load-state [status]="status()" (retry)="status.set('loading')" />
+  `,
+})
+class RetryFocusHost {
+  readonly status = signal<WrLoadStateStatus>('error');
+}
+
+describe('WrLoadState focus after "Try again"', () => {
+  let fixture: ComponentFixture<RetryFocusHost>;
+
+  const root = (): HTMLElement => fixture.nativeElement as HTMLElement;
+  const box = (): HTMLElement => root().querySelector<HTMLElement>('wr-load-state')!;
+  const retry = (): HTMLElement => root().querySelector<HTMLElement>('.wr-load-state__retry')!;
+
+  beforeEach(async () => {
+    fixture = TestBed.createComponent(RetryFocusHost);
+    document.body.append(root());
+    await fixture.whenStable();
+  });
+
+  afterEach(() => {
+    fixture.destroy();
+    root().remove();
+  });
+
+  it('moves to the box when the error view leaves', async () => {
+    retry().focus();
+
+    retry().click();
+    await fixture.whenStable();
+
+    expect(document.activeElement).toBe(box());
+    expect(box().getAttribute('tabindex')).toBe('-1');
+  });
+
+  it('leaves focus that is elsewhere alone', async () => {
+    const elsewhere = root().querySelector<HTMLButtonElement>('.elsewhere')!;
+    elsewhere.focus();
+
+    retry().click();
+    await fixture.whenStable();
+
+    expect(document.activeElement).toBe(elsewhere);
+    expect(box().hasAttribute('tabindex')).toBe(false);
   });
 });

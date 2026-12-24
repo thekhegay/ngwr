@@ -17,12 +17,14 @@ const REACHABLE = ':not(.wr-sidebar__group-wrap[inert] *)';
 /**
  * Test harness for `<wr-sidebar>`, the navigation drawn from data.
  *
- * The sidebar has no collapsed state of its own: its groups open and close,
- * each through a {@link WrSidebarGroupHarness}. A closed group keeps its rows
+ * Its groups open and close, each through a {@link WrSidebarGroupHarness}. A closed group keeps its rows
  * in the DOM so its height can animate, which means a plain query finds links
  * nobody can reach. {@link getItems} and {@link getGroups} answer with what is
  * reachable, the rows outside every closed group, and `clickItem()` on a row
  * inside one fails and names the rows that are there.
+ *
+ * In a collapsed sidebar, {@link isCollapsed}, the reachable rows are the icons:
+ * the pages of a group are in a panel, and `getGroup()` reaches them.
  *
  * The current page is asked for separately, across every row, because a
  * collapsed group can hold it: see {@link getCurrentTitles}.
@@ -51,6 +53,11 @@ export class WrSidebarHarness extends ComponentHarness {
   /** The accessible name of the navigation landmark. */
   async getLabel(): Promise<string | null> {
     return (await this.host()).getAttribute('aria-label');
+  }
+
+  /** Whether the sidebar is collapsed to its icons. */
+  async isCollapsed(): Promise<boolean> {
+    return (await this.host()).hasClass('wr-sidebar--collapsed');
   }
 
   /** The text projected into `[wrSidebarHeader]`, or `null` when the slot is unfilled. */

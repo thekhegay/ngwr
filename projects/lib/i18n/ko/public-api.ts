@@ -112,6 +112,8 @@ export const wrKo: WrI18nCatalog = {
     empty: '옵션 없음',
     clearSelection: '선택 해제',
     removeItem: '{{label}} 제거',
+    added: '{{label}} 추가됨',
+    removed: '{{label}} 삭제됨',
     noResults: '검색 결과 없음',
     results: '검색 결과 {{count}}개',
     loading: '불러오는 중…',
@@ -246,6 +248,9 @@ export const wrKo: WrI18nCatalog = {
       '스페이스 키를 다시 누르면 내려놓고, Esc 키를 누르면 제자리로 되돌립니다.',
     movedTo: '{{list}}(으)로 옮겼습니다. {{total}}개 중 {{index}}번째.',
     listPosition: '목록 {{total}}개 중 {{index}}번째',
+  },
+  cascader: {
+    back: '뒤로: {{label}}',
   },
   colorPicker: {
     area: '채도 {{saturation}}%, 명도 {{brightness}}%',
@@ -402,6 +407,7 @@ export const wrKo: WrI18nCatalog = {
     restoreDown: '이전 크기로 복원',
     restoreWindow: '{{title}} 복원',
     closeWindow: '창 닫기',
+    closeNamed: '{{title}} 닫기',
     untitled: '제목 없음',
     taskbar: '최소화된 창',
     taskbarAll: '열린 창',

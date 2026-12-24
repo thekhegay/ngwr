@@ -1,11 +1,6 @@
-import { readdirSync, statSync } from 'node:fs';
-import { join, relative } from 'node:path';
-
 import { beforeAll, describe, expect, it } from 'vitest';
 
-import { LIB } from '../spec-sass';
-
-import { declarations, selectors, sheet, themeSheet } from './spec-theme';
+import { declarations, entries, selectors, sheet, themeSheet } from './spec-theme';
 
 /**
  * A theme's rest rule outranks the component's own modifiers: a hook set on
@@ -53,21 +48,12 @@ const KEPT_BY: Readonly<Record<string, readonly string[]>> = {
   howlivan: [],
 };
 
-function entries(dir: string): string[] {
-  return readdirSync(dir).flatMap(name => {
-    const path = join(dir, name);
-    if (name === 'node_modules' || name === 'themes' || !statSync(path).isDirectory()) return [];
-    const own = readdirSync(path).includes('styles') && readdirSync(join(path, 'styles')).includes('_index.scss');
-    return [...(own ? [relative(LIB, path)] : []), ...entries(path)];
-  });
-}
-
 /** `[block, modifier, hook]` of every hook a component's own modifier sets. */
 let modified: (readonly [string, string, string])[] = [];
 
 beforeAll(() => {
   const found = new Map<string, readonly [string, string, string]>();
-  for (const entry of entries(LIB)) {
+  for (const entry of entries()) {
     for (const rule of sheet(entry)) {
       for (const selector of selectors(rule.selector)) {
         const match = /^\.wr-([a-z]+(?:-[a-z]+)*)--([a-z]+)$/.exec(selector);

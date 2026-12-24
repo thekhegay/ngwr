@@ -226,14 +226,14 @@ export class WrI18n {
   private readonly scopes = new Set<string>();
 
   /** Active locale. Writes go through `use()` so storage stays in sync. */
-  private readonly _locale = signal<string>(this.initialLocale());
-  readonly locale: Signal<string> = this._locale.asReadonly();
+  private readonly localeState = signal<string>(this.initialLocale());
+  readonly locale: Signal<string> = this.localeState.asReadonly();
 
   constructor() {
     // Eagerly load the root catalog + every registered scope for the
     // current locale. Subsequent locale changes refire the same effect.
     effect(() => {
-      const lc = this._locale();
+      const lc = this.localeState();
       void this.loadChain(lc, null);
       for (const sc of this.scopes) void this.loadChain(lc, sc);
     });
@@ -251,8 +251,8 @@ export class WrI18n {
    */
   use(locale: string): void {
     if (!this.config.availableLocales.includes(locale)) return;
-    const previous = this._locale();
-    this._locale.set(locale);
+    const previous = this.localeState();
+    this.localeState.set(locale);
     if (this.config.storageKey) this.storage.set(this.config.storageKey, locale);
     void this.loadChain(locale, null);
     for (const sc of this.scopes) void this.loadChain(locale, sc);
@@ -273,7 +273,7 @@ export class WrI18n {
    */
   registerScope(scope: string): Promise<WrI18nCatalog> {
     this.scopes.add(scope);
-    const lc = this._locale();
+    const lc = this.localeState();
     // Resolve on the exact tag: the promise is what a `canActivate` waits on,
     // and the base-language catalog is only ever a fallback under it.
     const exact = this.loadCatalog(lc, scope);
@@ -301,7 +301,7 @@ export class WrI18n {
   t(key: string, params?: WrI18nParams, scopeOrOptions?: string | WrI18nTranslateOptions): string {
     // Read revision so callers inside computed/effect re-run on updates.
     this.revision();
-    const lc = this._locale();
+    const lc = this.localeState();
     const options = typeof scopeOrOptions === 'string' ? { scope: scopeOrOptions } : scopeOrOptions;
     const scope = options?.scope;
 

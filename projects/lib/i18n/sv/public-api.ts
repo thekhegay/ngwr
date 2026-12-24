@@ -112,6 +112,8 @@ export const wrSv: WrI18nCatalog = {
     empty: 'Inga alternativ',
     clearSelection: 'Rensa valet',
     removeItem: 'Ta bort {{label}}',
+    added: '{{label}} har lagts till',
+    removed: '{{label}} har tagits bort',
     noResults: 'Inga resultat',
     results: 'Antal resultat: {{count}}',
     loading: 'Läser in…',
@@ -240,6 +242,9 @@ export const wrSv: WrI18nCatalog = {
       'Tryck på blanksteg igen för att släppa det, eller Escape för att lägga tillbaka det.',
     movedTo: 'Flyttat till {{list}}. {{index}} av {{total}}.',
     listPosition: 'lista {{index}} av {{total}}',
+  },
+  cascader: {
+    back: 'Tillbaka till {{label}}',
   },
   colorPicker: {
     area: 'Mättnad och ljusstyrka, {{saturation}} % och {{brightness}} %',
@@ -394,6 +399,7 @@ export const wrSv: WrI18nCatalog = {
     restoreDown: 'Återställ nedåt',
     restoreWindow: 'Återställ {{title}}',
     closeWindow: 'Stäng fönstret',
+    closeNamed: 'Stäng {{title}}',
     untitled: 'Namnlös',
     taskbar: 'Minimerade fönster',
     taskbarAll: 'Öppna fönster',

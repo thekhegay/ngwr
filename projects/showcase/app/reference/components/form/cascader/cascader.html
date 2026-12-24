@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Cascader"
-  updated="16.6.0"
+  updated="17.13.0"
   description="Pick a path through nested options, one column per level."
   [keywords]="['cascader', 'wr-cascader', 'multi-level', 'select']"
   [labels]="['Component']"
@@ -28,6 +28,22 @@
         </span>
       </div>
     </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Narrow screens"
+    description="Under 40rem the panel shows one level at a time. There is no input for it."
+  >
+    <ngwr-doc-snippet [code]="snippets.basic" language="angular-ts">
+      <div style="width: 100%; max-width: 30rem">
+        <wr-cascader [options]="locations" [(value)]="picked" placeholder="Pick a location" />
+      </div>
+    </ngwr-doc-snippet>
+    <ul>
+      <li>A branch opens its level. The button above it names the parent and goes back.</li>
+      <li>A reopened panel shows the level of the chosen value.</li>
+      <li>The width is <code>--wr-cascader-level-width</code>. Reach it through <code>panelClass</code>.</li>
+    </ul>
   </ngwr-doc-section>
 
   <ngwr-doc-section

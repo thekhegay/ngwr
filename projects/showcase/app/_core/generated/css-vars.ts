@@ -13,10 +13,10 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2877 hook(s) across 123 page(s). A property is here only when the
+ * 2885 hook(s) across 123 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
- * declares it also owns it: 85 declaration(s) are one component setting
+ * declares it also owns it: 86 declaration(s) are one component setting
  * another's hook (`--wr-icon-size` inside its own `<wr-icon>`) and belong on
  * the owner's page, not on the setter's. A row marked `host` is one the
  * component writes on its own host, from an input or from its state, and never
@@ -855,6 +855,7 @@ export const CSS_VARS = {
       { name: "--wr-tag-label-shift", default: "0px", scope: ".wr-tag" },
       { name: "--wr-tag-letter-spacing", default: "inherit", scope: ".wr-tag" },
       { name: "--wr-tag-line-height", default: "normal", scope: ".wr-tag", overrides: 1 },
+      { name: "--wr-tag-loading-opacity", default: "0.85", scope: ".wr-tag" },
       { name: "--wr-tag-mark", default: "none", scope: ".wr-tag" },
       { name: "--wr-tag-mark-border", default: "0", scope: ".wr-tag" },
       { name: "--wr-tag-mark-color", default: "currentcolor", scope: ".wr-tag" },
@@ -923,7 +924,7 @@ export const CSS_VARS = {
       { name: "--wr-breadcrumbs-gap", default: "var(--wr-space-sm)", scope: ".wr-breadcrumbs" },
       { name: "--wr-breadcrumbs-item-max-width", default: "16rem", scope: ".wr-breadcrumbs" },
       { name: "--wr-breadcrumbs-link-color", default: "var(--wr-color-primary-ink)", scope: ".wr-breadcrumbs" },
-      { name: "--wr-breadcrumbs-link-decoration", default: "none", scope: ".wr-breadcrumbs" },
+      { name: "--wr-breadcrumbs-link-decoration", default: "none", scope: ".wr-breadcrumbs", overrides: 1 },
       { name: "--wr-breadcrumbs-link-gap", default: "var(--wr-space-sm)", scope: ".wr-breadcrumbs" },
       { name: "--wr-breadcrumbs-link-radius", default: "var(--wr-border-radius-sm)", scope: ".wr-breadcrumbs" },
       { name: "--wr-breadcrumbs-separator", default: "'/'", scope: ".wr-breadcrumbs", host: true },
@@ -1138,6 +1139,7 @@ export const CSS_VARS = {
       { name: "--wr-cascader-font-family", default: "var(--wr-font-family-base)", scope: ".wr-cascader" },
       { name: "--wr-cascader-font-size", default: "var(--wr-control-font-size-md)", scope: ".wr-cascader", overrides: 2 },
       { name: "--wr-cascader-gap", default: "var(--wr-space-sm)", scope: ".wr-cascader" },
+      { name: "--wr-cascader-level-width", default: "min(calc(100vw - 2rem), 24rem)", scope: ".wr-cascader-panel" },
       { name: "--wr-cascader-line-height", default: "var(--wr-control-line-height-md)", scope: ".wr-cascader", overrides: 2 },
       { name: "--wr-cascader-max-height", default: "16rem", scope: ".wr-cascader-panel" },
       { name: "--wr-cascader-min-width", default: "12rem", scope: ".wr-cascader" },
@@ -1441,6 +1443,8 @@ export const CSS_VARS = {
       { name: "--wr-date-picker-trigger-icon-size", default: "var(--wr-control-font-size-md)", scope: ".wr-date-picker__trigger", overrides: 2 },
       { name: "--wr-date-range-panel-bg", default: "var(--wr-color-surface)", scope: ".wr-date-range-panel--timed", base: false },
       { name: "--wr-date-range-panel-border", default: "var(--wr-border-base)", scope: ".wr-date-range-panel--timed", base: false },
+      { name: "--wr-date-range-panel-border-width", default: "1px", scope: ".wr-date-range-panel--timed", base: false },
+      { name: "--wr-date-range-panel-calendar-bg", default: "transparent", scope: ".wr-date-range-panel--timed", base: false },
       { name: "--wr-date-range-panel-radius", default: "var(--wr-border-radius-base)", scope: ".wr-date-range-panel--timed", base: false },
       { name: "--wr-date-range-panel-time-gap", default: "var(--wr-space-xs)", scope: ".wr-date-range-panel__time" },
       { name: "--wr-date-range-panel-time-label-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-date-range-panel__time-label" },
@@ -1469,6 +1473,7 @@ export const CSS_VARS = {
       { name: "--wr-date-range-presets-width", default: "9rem", scope: ".wr-date-range-presets" },
       { name: "--wr-date-time-panel-time-bg", default: "var(--wr-color-surface)", scope: ".wr-date-time-panel__time" },
       { name: "--wr-date-time-panel-time-border", default: "var(--wr-border-base)", scope: ".wr-date-time-panel__time" },
+      { name: "--wr-date-time-panel-time-border-width", default: "1px", scope: ".wr-date-time-panel__time" },
       { name: "--wr-date-time-panel-time-padding", default: "var(--wr-space-md)", scope: ".wr-date-time-panel__time" },
       { name: "--wr-date-time-panel-time-radius", default: "var(--wr-border-radius-base)", scope: ".wr-date-time-panel__time" },
       { name: "--wr-time-picker-bg", default: "var(--wr-color-surface)", scope: ".wr-time-picker" },
@@ -2601,6 +2606,7 @@ export const CSS_VARS = {
       { name: "--wr-sidebar-list-bg", default: "none", scope: ".wr-sidebar" },
       { name: "--wr-sidebar-meta-gap", default: "0.375rem", scope: ".wr-sidebar" },
       { name: "--wr-sidebar-padding", default: "var(--wr-space-sm)", scope: ".wr-sidebar" },
+      { name: "--wr-sidebar-panel-bg", default: "var(--wr-color-surface)", scope: ".wr-sidebar" },
       { name: "--wr-sidebar-row-active-badge-bg", default: "var(--wr-color-surface)", scope: ".wr-sidebar" },
       { name: "--wr-sidebar-row-active-bar-width", default: "0", scope: ".wr-sidebar" },
       { name: "--wr-sidebar-row-active-bg", default: "var(--wr-color-primary-soft)", scope: ".wr-sidebar", overrides: 1 },
@@ -2667,6 +2673,7 @@ export const CSS_VARS = {
       { name: "--wr-slider-mark-label-line-height", default: "var(--wr-text-xs-leading)", scope: ".wr-slider", overrides: 1 },
       { name: "--wr-slider-mark-radius", default: "50%", scope: ".wr-slider" },
       { name: "--wr-slider-mark-size", default: "var(--wr-space-sm)", scope: ".wr-slider", overrides: 2 },
+      { name: "--wr-slider-padding-x", default: "0px", scope: ".wr-slider" },
       { name: "--wr-slider-thumb", default: "var(--wr-color-surface)", scope: ".wr-slider" },
       { name: "--wr-slider-thumb-border", default: "var(--wr-color-primary)", scope: ".wr-slider", overrides: 1 },
       { name: "--wr-slider-thumb-border-width", default: "2px", scope: ".wr-slider" },
@@ -2947,6 +2954,7 @@ export const CSS_VARS = {
       { name: "--wr-table-head-font-style", default: "normal", scope: ".wr-table" },
       { name: "--wr-table-head-font-weight", default: "var(--wr-font-weight-semibold)", scope: ".wr-table" },
       { name: "--wr-table-head-height", default: "2.5rem", scope: ".wr-table" },
+      { name: "--wr-table-head-icon-size", default: "var(--wr-icon-size-md)", scope: ".wr-table", overrides: 1 },
       { name: "--wr-table-head-letter-spacing", default: "var(--wr-tracking-normal)", scope: ".wr-table" },
       { name: "--wr-table-head-shadow", default: "none", scope: ".wr-table" },
       { name: "--wr-table-head-transform", default: "none", scope: ".wr-table" },

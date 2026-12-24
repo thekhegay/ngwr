@@ -596,7 +596,7 @@ export const API = {
     { name: "format", description: "Format used for both display and parsing, on both ends. When `null` (default), it is derived from `mode` (`shortDate` / `shortDateTime`), with the hour cycle of `timeFormat` and the seconds of `showSeconds` (`shortDateTime24hSeconds`, …). Pass a named key or raw token string to override. A period mode writes the period when this is `null`.", type: "WrDateFormat | string | null", default: "null" },
     { name: "startPlaceholder", description: "Placeholder for the start input.", type: "string", default: "''" },
     { name: "endPlaceholder", description: "Placeholder for the end input.", type: "string", default: "''" },
-    { name: "ariaLabel", description: "Accessible name of the pair of fields, which become a `role=\"group\"` under it. Each field keeps its own \"Range start\" / \"Range end\" name.", type: "string | null", default: "null" },
+    { name: "ariaLabel", description: "Accessible name of the pair of fields, which become a `role=\"group\"` under it. Each field keeps its own \"Range start\" / \"Range end\" name. Without it, the label of a surrounding `<wr-form-field>` names the group.", type: "string | null", default: "null" },
     { name: "separator", description: "Glyph rendered between the two inputs.", type: "string", default: "'–'" },
     { name: "minDate", description: "Min selectable date, applied to both ends.", type: "Date | null", default: "null" },
     { name: "maxDate", description: "Max selectable date, applied to both ends.", type: "Date | null", default: "null" },
@@ -1585,6 +1585,7 @@ export const API = {
     { name: "autoExpand", description: "Open every group above the current route, once per navigation: a group the user closes stays closed until the route changes.", type: "boolean", default: "true" },
     { name: "autoCollapse", description: "Close the groups the previous navigation opened when the next one leaves them, so a long nav does not keep every visited section expanded. A group the user opened or closed by hand is never closed for them. Needs `autoExpand`.", type: "boolean", default: "false" },
     { name: "activeTone", description: "How the current page is painted: the primary tint, or with `'neutral'` a grey one that leaves the primary to the page's own actions. Either way the four `--wr-sidebar-row-active-*` hooks take any colour.", type: "WrSidebarActiveTone", default: "'primary'" },
+    { name: "collapsed", description: "Draw level 1 as icons alone, for a narrow sider: bind it to the sider's own `collapsed`. A title becomes a tooltip, a group opens its pages in a panel beside the icon, and a count moves to the icon's corner. The badge and the subtitle wait for the full width. A row with no icon shows the first letter of its title.", type: "boolean", default: "false" },
   ],
   // <wr-skeleton>
   WrSkeleton: [

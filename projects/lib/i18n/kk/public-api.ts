@@ -112,6 +112,8 @@ export const wrKk: WrI18nCatalog = {
     empty: 'Нұсқалар жоқ',
     clearSelection: 'Таңдауды тазалау',
     removeItem: '{{label}} жою',
+    added: '{{label}} қосылды',
+    removed: '{{label}} жойылды',
     noResults: 'Ештеңе табылмады',
     results: 'Табылған нәтиже: {{count}}',
     loading: 'Жүктелуде…',
@@ -245,6 +247,9 @@ export const wrKk: WrI18nCatalog = {
       'Қою үшін бос орын пернесін қайта басыңыз, орнына қайтару үшін Escape басыңыз.',
     movedTo: 'Жылжытылды: {{list}}. {{index}} / {{total}}.',
     listPosition: '{{index}} / {{total}} тізім',
+  },
+  cascader: {
+    back: 'Артқа: {{label}}',
   },
   colorPicker: {
     area: 'Қанықтық пен жарықтық, {{saturation}}% және {{brightness}}%',
@@ -401,6 +406,7 @@ export const wrKk: WrI18nCatalog = {
     restoreDown: 'Өлшемін қалпына келтіру',
     restoreWindow: '{{title}} қалпына келтіру',
     closeWindow: 'Терезені жабу',
+    closeNamed: '{{title}} жабу',
     untitled: 'Атауы жоқ',
     taskbar: 'Жиылған терезелер',
     taskbarAll: 'Ашық терезелер',

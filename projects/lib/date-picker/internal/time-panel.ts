@@ -15,6 +15,7 @@ import {
   effect,
   inject,
   input,
+  linkedSignal,
   model,
   output,
   signal,
@@ -260,6 +261,16 @@ export class WrTimePanel implements FormValueControl<Date | null> {
   protected readonly minutesDisplay = computed(() => padLocale(this.minutes(), this.locale));
   protected readonly secondsDisplay = computed(() => padLocale(this.seconds(), this.locale));
 
+  /** The time as the columns write it, without the meridiem. */
+  private readonly timeText = computed(() => {
+    const parts = [this.hoursDisplay(), this.minutesDisplay()];
+    if (this.showSeconds()) parts.push(this.secondsDisplay());
+    return parts.join(this.separator());
+  });
+
+  /** What a stepper press says. Empty again once the time changes by any other route. */
+  protected readonly stepped = linkedSignal({ source: this.timeText, computation: () => '' });
+
   protected readonly classes = computed(() => {
     const parts: string[] = [];
     if (this.is12h()) parts.push('wr-time-picker--12h');
@@ -329,20 +340,25 @@ export class WrTimePanel implements FormValueControl<Date | null> {
 
   protected stepHours(direction: 1 | -1): void {
     if (!this.interactive()) return;
+    const wasPm = this.isPm();
     this.hours.set(wrap(this.hours() + direction, 24));
     this.emit();
+    // A meridiem that changed is read by its own live region.
+    this.sayTime(this.is12h() && wasPm === this.isPm());
   }
 
   protected stepMinutes(direction: 1 | -1): void {
     if (!this.interactive()) return;
     this.minutes.set(wrap(this.minutes() + direction * this.step(), 60));
     this.emit();
+    this.sayTime(this.is12h());
   }
 
   protected stepSeconds(direction: 1 | -1): void {
     if (!this.interactive()) return;
     this.seconds.set(wrap(this.seconds() + direction * this.step(), 60));
     this.emit();
+    this.sayTime(this.is12h());
   }
 
   protected toggleAmPm(): void {
@@ -350,6 +366,13 @@ export class WrTimePanel implements FormValueControl<Date | null> {
     // ±12 hours flips AM ↔ PM; wrap handles overflow.
     this.hours.set(wrap(this.hours() + 12, 24));
     this.emit();
+    this.stepped.set('');
+  }
+
+  private sayTime(withMeridiem: boolean): void {
+    const text = withMeridiem ? `${this.timeText()} ${this.amPmLabel()}` : this.timeText();
+    // A live region is silent about the text it already holds.
+    this.stepped.set(this.stepped() === text ? `${text}\u00a0` : text);
   }
 
   // Emission

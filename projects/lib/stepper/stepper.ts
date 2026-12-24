@@ -139,7 +139,7 @@ export class WrStepper implements WrStepperContext {
     if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('stepper');
     // Push each step's index down so it can compute its own active state.
     effect(() => {
-      this.steps().forEach((step, i) => step._index.set(i));
+      this.steps().forEach((step, i) => step.index.set(i));
     });
 
     // `active` is a plain `model`, so `[(active)]` and an `@if`-shrunk step list

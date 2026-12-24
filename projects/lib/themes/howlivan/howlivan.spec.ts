@@ -355,6 +355,12 @@ describe('howlivan theme', { timeout: COMPILE_TIMEOUT }, () => {
     expect(stepper.get('--wr-stepper-indicator-active-border-width')).toBe('0px');
   });
 
+  it('places the light of the groove with the image, so the shade shows beside it', () => {
+    const stepper = themeOf('.wr-stepper');
+    expect(stepper.get('--wr-stepper-connector')).toBe('var(--wr-howlivan-lo)');
+    expect(stepper.get('--wr-stepper-connector-image')).toContain('1px 1px / 100% 100% no-repeat');
+  });
+
   it('draws a step that is not open yet as a dashed box with no relief', () => {
     const closed = themed.find(
       rule =>

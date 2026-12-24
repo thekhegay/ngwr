@@ -15,6 +15,7 @@
 @use '../../button/styles' as button-styles; // WrButton
 @use '../../checkbox/styles' as checkbox-styles; // WrCheckbox
 @use '../../dropdown/styles' as dropdown-styles; // WrDropdown
+@use '../../icon/styles' as icon-styles; // WrIcon
 @use '../../pagination/styles' as pagination-styles; // WrPagination
 @use '../../popover/styles' as popover-styles; // WrPopover
 @use '../../spinner/styles' as spinner-styles; // WrSpinner
@@ -109,6 +110,8 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
   // A column's place in a multi-column sort, drawn after its indicator.
   --wr-table-sort-order-font-size: var(--wr-table-head-font-size);
   --wr-table-sort-order-font-weight: var(--wr-font-weight-semibold);
+  // A column's `headerIcon`.
+  --wr-table-head-icon-size: var(--wr-icon-size-md);
   --wr-table-actions-gap: var(--wr-space-xs);
   --wr-table-tree-lead-margin-end: var(--wr-space-xs);
   --wr-table-tree-toggle-radius: var(--wr-border-radius-sm);
@@ -762,6 +765,11 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     flex: 0 1 auto;
   }
 
+  &__head-icon {
+    --wr-icon-size: var(--wr-table-head-icon-size);
+    vertical-align: middle;
+  }
+
   &__sort-btn {
     appearance: none;
     background: transparent;
@@ -1056,13 +1064,20 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     box-sizing: border-box;
     min-height: var(--wr-table-selection-bar-height);
     padding-inline: var(--wr-table-selection-bar-padding-x);
-    border-bottom: 1px solid var(--wr-table-border);
+    // The head's own line, so it runs on under the select cell beside the bar.
+    border-bottom: var(--wr-table-head-border-width) solid var(--wr-table-head-border);
     // Opaque under the tint, so the header does not show through.
     background-color: var(--wr-table-bg);
     background-image: linear-gradient(var(--wr-table-selection-bar-bg), var(--wr-table-selection-bar-bg));
     color: var(--wr-table-selection-bar-color);
     font-size: var(--wr-table-font-size);
     line-height: var(--wr-table-line-height);
+    // A row wider than the table, on a phone, scrolls rather than overlapping.
+    overflow: auto hidden;
+
+    > * {
+      flex: none;
+    }
 
     &--inset {
       inset-inline-start: var(--wr-table-selection-bar-inset);
@@ -1076,7 +1091,8 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
 
   &__selection-actions {
     display: flex;
-    flex: 1 1 auto;
+    // Never shrinks, so `flex-end` has no overflow to push past the start.
+    flex: 1 0 auto;
     align-items: center;
     justify-content: flex-end;
     gap: var(--wr-table-selection-bar-gap);
@@ -1267,6 +1283,7 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
   --wr-table-cell-padding-y: var(--wr-space-xs);
   --wr-table-cell-padding-x: var(--wr-space-sm);
   --wr-table-group-inner-padding-y: var(--wr-space-xs);
+  --wr-table-head-icon-size: var(--wr-icon-size-sm);
 }
 
 // --- Own scroll area --------------------------------------------------------
@@ -1375,14 +1392,15 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
 // and loading layers these outrank.
 .wr-table--selection-bar {
   // The select-all cell stays in view beside the bar while the columns scroll
-  // under it, opaque and above the bar.
+  // under it, opaque and above the bar. It wears the bar's fill, which is the
+  // head's unless a theme tints the bar.
   .wr-table__th--select,
   .wr-table__head-cell--select {
     position: sticky;
     inset-inline-start: 0;
     z-index: 5;
     background-color: var(--wr-table-bg);
-    background-image: linear-gradient(var(--wr-table-head-bg), var(--wr-table-head-bg));
+    background-image: linear-gradient(var(--wr-table-selection-bar-bg), var(--wr-table-selection-bar-bg));
   }
 
   .wr-table__loading,
@@ -1458,6 +1476,15 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     position: static;
     flex-wrap: wrap;
     padding-block: var(--wr-space-sm);
+    overflow: visible;
+  }
+
+  .wr-table--responsive .wr-table__selection-bar > * {
+    flex: 0 1 auto;
+  }
+
+  .wr-table--responsive .wr-table__selection-actions {
+    flex: 1 1 auto;
   }
 
   .wr-table--responsive .wr-table__table thead {

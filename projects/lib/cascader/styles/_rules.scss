@@ -287,6 +287,8 @@
   // fallback and no change. Reach them through `panelClass`.
   --wr-cascader-col-width: 12rem;
   --wr-cascader-max-height: 16rem;
+  // The width of the panel while it shows one level of a narrow screen.
+  --wr-cascader-level-width: min(calc(100vw - 2rem), 24rem);
   --wr-cascader-col-padding: var(--wr-space-xs);
   --wr-cascader-col-gap: var(--wr-space-xs);
   --wr-cascader-col-border: var(--wr-border-base);
@@ -368,6 +370,15 @@
       font-weight: var(--wr-cascader-opt-active-font-weight);
     }
 
+    // The column clips what leaves its padding, so the ring stays inside it.
+    &:focus-visible {
+      @include focus.focus-ring;
+      outline-offset: min(
+        var(--wr-focus-ring-offset),
+        calc(var(--wr-cascader-col-padding) - var(--wr-focus-ring-width))
+      );
+    }
+
     &--disabled {
       color: var(--wr-cascader-opt-disabled-color);
       cursor: not-allowed;
@@ -401,6 +412,36 @@
   // right, so turn it around with them, the way the carousel's arrows do.
   [dir='rtl'] & .wr-cascader__opt-arrow {
     transform: scaleX(-1);
+  }
+
+  // `--drilled`: one level, under the button that goes back to its parent.
+  &--drilled {
+    flex-direction: column;
+    width: var(--wr-cascader-level-width);
+
+    .wr-cascader__col {
+      width: auto;
+    }
+  }
+
+  // It is a `__opt` too, so it wears what a theme gives a row.
+  .wr-cascader__back {
+    appearance: none;
+    margin: var(--wr-cascader-col-padding);
+    border: 0;
+    background: transparent;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    text-align: start;
+
+    &:hover {
+      background: var(--wr-cascader-opt-hover-bg);
+    }
+  }
+
+  .wr-cascader__level {
+    border-block-start: 1px solid var(--wr-cascader-col-border);
   }
 }
 

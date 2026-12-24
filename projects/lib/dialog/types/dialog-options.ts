@@ -88,6 +88,17 @@ export interface WrDialogOptions<D = unknown> {
    * @default undefined, or what `withDialog()` sets
    */
   readonly sheetAt?: string | null;
+  /**
+   * A media query. While it matches, the dialog takes the whole viewport: full
+   * width and height (`100dvh`), no radius and no gutter. `[wrDialogContent]`
+   * scrolls and the footer stays at the bottom. Crossing the breakpoint moves an
+   * open dialog without closing it, and it wins over `sheetAt` while both
+   * match. A full screen dialog ignores `width`, `minWidth`, `maxWidth`,
+   * `height` and `maxHeight`. `null` turns off the app-wide default for one
+   * dialog. Nothing is full screen on the server.
+   * @default undefined, or what `withDialog()` sets
+   */
+  readonly fullscreenAt?: string | null;
   /** Width applied to the panel — any valid CSS length. Wins over the width of a `size`. */
   readonly width?: string;
   /**

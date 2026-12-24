@@ -29,6 +29,10 @@ import type { WrCascaderOptionHarness } from './wr-cascader-option-harness';
  * option in the column to its left. That relationship is the component, so it is
  * what {@link getColumns} and {@link getColumnLabels} are for.
  *
+ * On a viewport narrower than 40rem the panel draws the deepest open level
+ * alone, so both answer with one column there. {@link selectPath} walks a path
+ * in either form.
+ *
  * The panel is NOT inside the cascader: it is a template portal in the overlay
  * container, a sibling of the whole app. Every read of it goes through the
  * document root scoped by the `aria-controls` id the trigger publishes, so two
@@ -303,14 +307,7 @@ export class WrCascaderHarness extends ComponentHarness {
 
     for (let level = 0; level < labels.length; level++) {
       const label = labels[level];
-      const columns = await this.getColumns();
-      const column = columns[level];
-      if (!column) {
-        throw new Error(
-          `WrCascaderHarness.selectPath(): "${label}" would be at level ${level}, but the panel is ` +
-            `showing ${columns.length} column(s) — the step before it opened no deeper level.`
-        );
-      }
+      const column = await this.columnAtLevel(level, label);
 
       const option = await column.getOption({ text: label });
       if (await option.isDisabled()) {
@@ -327,6 +324,33 @@ export class WrCascaderHarness extends ComponentHarness {
 
       await option.click();
     }
+  }
+
+  /** The column of a level, going back first when the panel shows a deeper one alone. */
+  private async columnAtLevel(level: number, label: string): Promise<WrCascaderColumnHarness> {
+    const back = this.documentRootLocatorFactory().locatorForOptional(
+      `.wr-cascader-panel:has(#${await this.panelId()}) > .wr-cascader__back`
+    );
+    let columns = await this.getColumns();
+    for (let button = await back(); button && (await this.levelOf(columns[0])) > level; button = await back()) {
+      await button.click();
+      columns = await this.getColumns();
+    }
+
+    for (const [index, column] of columns.entries()) {
+      // A drilled panel's one column is not at its own index.
+      if (((await back()) ? await this.levelOf(column) : index) === level) return column;
+    }
+
+    throw new Error(
+      `WrCascaderHarness.selectPath(): "${label}" would be at level ${level}, but the panel is ` +
+        `showing ${columns.length} column(s) - the step before it opened no deeper level.`
+    );
+  }
+
+  private async levelOf(column: WrCascaderColumnHarness): Promise<number> {
+    const [option] = await column.getOptions();
+    return ((await option?.getLevel()) ?? 1) - 1;
   }
 
   /**

@@ -114,6 +114,8 @@ export const wrVi: WrI18nCatalog = {
     empty: 'Không có lựa chọn',
     clearSelection: 'Xóa lựa chọn',
     removeItem: 'Xóa {{label}}',
+    added: 'Đã thêm {{label}}',
+    removed: 'Đã xóa {{label}}',
     noResults: 'Không có kết quả',
     results: 'Số kết quả: {{count}}',
     loading: 'Đang tải…',
@@ -250,6 +252,9 @@ export const wrVi: WrI18nCatalog = {
       'Nhấn phím cách lần nữa để thả, hoặc nhấn Escape để trả về chỗ cũ.',
     movedTo: 'Đã chuyển sang {{list}}. {{index}} trên {{total}}.',
     listPosition: 'danh sách {{index}} trên {{total}}',
+  },
+  cascader: {
+    back: 'Quay lại {{label}}',
   },
   colorPicker: {
     area: 'Độ bão hòa và độ sáng, {{saturation}}% và {{brightness}}%',
@@ -407,6 +412,7 @@ export const wrVi: WrI18nCatalog = {
     restoreDown: 'Khôi phục kích thước',
     restoreWindow: 'Khôi phục {{title}}',
     closeWindow: 'Đóng cửa sổ',
+    closeNamed: 'Đóng {{title}}',
     untitled: 'Không có tiêu đề',
     taskbar: 'Cửa sổ đã thu nhỏ',
     taskbarAll: 'Cửa sổ đang mở',

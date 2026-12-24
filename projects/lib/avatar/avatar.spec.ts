@@ -843,3 +843,20 @@ describe('WrAvatar emits a modifier for every documented shape', () => {
     else expect(el.classList).toContain(`wr-avatar--${shape}`);
   });
 });
+
+describe('WrAvatar in a flex row', () => {
+  it('keeps its box beside a long line, and yields to a flex of the app', { timeout: COMPILE_TIMEOUT }, () => {
+    const style = document.createElement('style');
+    style.textContent = compileSass("@use 'avatar/styles';");
+    document.head.append(style);
+    const avatar = document.createElement('div');
+    avatar.className = 'wr-avatar';
+    document.body.append(avatar);
+
+    expect(getComputedStyle(avatar).flexShrink).toBe('0');
+    expect(style.textContent).toMatch(/:where\(\.wr-avatar\) \{\s*flex-shrink: 0;/);
+
+    avatar.remove();
+    style.remove();
+  });
+});

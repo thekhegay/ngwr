@@ -118,6 +118,8 @@ export const wrPl: WrI18nCatalog = {
     empty: 'Brak opcji',
     clearSelection: 'Wyczyść wybór',
     removeItem: 'Usuń {{label}}',
+    added: 'Dodano: {{label}}',
+    removed: 'Usunięto: {{label}}',
     noResults: 'Brak wyników',
     results: 'Liczba wyników: {{count}}',
     loading: 'Ładowanie…',
@@ -253,6 +255,9 @@ export const wrPl: WrI18nCatalog = {
       'Naciśnij spację ponownie, aby go upuścić, albo Escape, aby cofnąć przenoszenie.',
     movedTo: 'Przeniesiono do: {{list}}. {{index}} z {{total}}.',
     listPosition: 'lista {{index}} z {{total}}',
+  },
+  cascader: {
+    back: 'Wstecz: {{label}}',
   },
   colorPicker: {
     area: 'Nasycenie i jasność, {{saturation}}% i {{brightness}}%',
@@ -412,6 +417,7 @@ export const wrPl: WrI18nCatalog = {
     restoreDown: 'Przywróć w dół',
     restoreWindow: 'Przywróć {{title}}',
     closeWindow: 'Zamknij okno',
+    closeNamed: 'Zamknij {{title}}',
     untitled: 'Bez nazwy',
     taskbar: 'Zminimalizowane okna',
     taskbarAll: 'Otwarte okna',

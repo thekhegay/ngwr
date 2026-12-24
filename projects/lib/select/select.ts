@@ -104,6 +104,14 @@ const SELECT_ALL_INDEX = -2;
  */
 const ANNOUNCE_DELAY = 500;
 
+/** One pick added or removed: `label` is the removed chip's, `null` for an added one. */
+interface SelectPick {
+  readonly value: unknown;
+  readonly label: string | null;
+  /** The value the edit asked for. */
+  readonly next: readonly unknown[];
+}
+
 /** Pads follow from `start`, `end`, the row height and the total, so a scroll inside one row changes nothing. */
 function sameWindow(
   a: { start: number; end: number; padTop: number; padBottom: number },
@@ -284,6 +292,9 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
    * reading "ещё 3" from the same string. @internal
    */
   protected readonly moreLabel = useI18nFormatter('select.more', '+{{count}} more');
+
+  private readonly pickAdded = useI18nFormatter('select.added', '{{label}} added');
+  private readonly pickRemoved = useI18nFormatter('select.removed', '{{label}} removed');
 
   private readonly field = inject(WR_FORM_FIELD, { optional: true });
 
@@ -1027,6 +1038,20 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
     return cap > 0 && total > cap ? total - cap : 0;
   });
 
+  /** Id of the drawn chip at `index`, or of the "+N more" one, for the input's description. */
+  protected chipId(index: number | 'more'): string {
+    return `${this.listboxId}-chip-${index}`;
+  }
+
+  /** The chip input's description: the field's hint or error, then what is picked. */
+  protected readonly chipsDescribedBy = computed(() => {
+    const ids = this.visibleChips().map((_, index) => this.chipId(index));
+    if (this.hiddenChipCount()) ids.push(this.chipId('more'));
+    const field = this.describedBy();
+    if (field) ids.unshift(field);
+    return ids.join(' ') || null;
+  });
+
   protected readonly hasSelection = computed(() => {
     if (this.hasChips()) return this.selectedChips().length > 0;
     return this.value() != null;
@@ -1401,6 +1426,32 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
       this.announced = status.text;
       this.announcement.set(status.text);
     }, ANNOUNCE_DELAY);
+  }
+
+  /** A controlled select's pick, said once the app binds the value it asked for. */
+  private readonly askedPick = signal<SelectPick | null>(null);
+
+  /**
+   * Says one added or removed pick through the status box of a chip trigger.
+   * The latest event wins, so a search status still waiting is dropped. A bulk
+   * change does not come here.
+   */
+  private announcePick(pick: SelectPick): void {
+    if (!this.isTag() && !this.hasChipSearch()) return;
+    if (this.controlled()) this.askedPick.set(pick);
+    else this.sayPick(pick);
+  }
+
+  private sayPick({ value, label }: SelectPick): void {
+    // A removed pick brings its label: once it is gone there is no chip to read it from.
+    const added = label === null;
+    const text = added
+      ? this.pickAdded({ label: this.selectedChips().find(chip => chip.value === value)?.label ?? String(value) })
+      : this.pickRemoved({ label });
+    if (this.announceTimer !== null) clearTimeout(this.announceTimer);
+    this.announceTimer = null;
+    // A live region is silent about the text it already holds.
+    this.announcement.set(this.announcement() === text ? `${text}\u00a0` : text);
   }
 
   /** Search mode: the error row, in place of "no results", after a failed load and through its retry. */
@@ -1895,6 +1946,18 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
     });
 
     effect(() => {
+      const current = this.asArray(this.value());
+      untracked(() => {
+        const pick = this.askedPick();
+        if (!pick) return;
+        const { next } = pick;
+        if (current.length !== next.length || current.some((value, i) => value !== next[i])) return;
+        this.askedPick.set(null);
+        this.sayPick(pick);
+      });
+    });
+
+    effect(() => {
       const status = this.searchStatus();
       const open = this.isSearchable() && this.isOpen();
       untracked(() => this.announceStatus(status, open));
@@ -2128,7 +2191,9 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
         if (cap > 0 && current.length >= cap) return;
         next = [...current, value];
       }
+      const label = idx >= 0 ? (this.selectedChips()[idx]?.label ?? String(value)) : null;
       this.commitValue(next as readonly V[]);
+      this.announcePick({ value, label, next });
       this.touch.emit();
       // Keep the panel open in multi mode so the user can keep picking.
       return;
@@ -2199,7 +2264,10 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
     if (this.isDisabled() || this.isReadonly() || !this.hasChips()) return;
     const current = this.asArray(this.value());
     if (index < 0 || index >= current.length) return;
-    this.commitValue([...current.slice(0, index), ...current.slice(index + 1)] as readonly V[]);
+    const chip = this.selectedChips()[index];
+    const next = [...current.slice(0, index), ...current.slice(index + 1)];
+    this.commitValue(next as readonly V[]);
+    this.announcePick({ value: chip.value, label: chip.label, next });
     this.touch.emit();
   }
 
@@ -2316,6 +2384,7 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
 
     if (added === 0) return;
     this.commitValue(list as unknown as readonly V[]);
+    if (added === 1) this.announcePick({ value: list[list.length - 1], label: null, next: list });
     this.touch.emit();
   }
 

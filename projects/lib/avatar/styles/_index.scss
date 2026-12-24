@@ -56,6 +56,12 @@
   color: var(--wr-avatar-content-color, inherit);
   box-shadow: var(--wr-avatar-shadow);
 
+  // A long line beside the avatar in a flex row must not squash it. Zero
+  // specificity, so a `flex` of the app's own wins.
+  :where(&) {
+    flex-shrink: 0;
+  }
+
   // Zero specificity: a weight an app sets on its avatar wins.
   :where(&) {
     font-weight: var(--wr-avatar-content-weight, inherit);

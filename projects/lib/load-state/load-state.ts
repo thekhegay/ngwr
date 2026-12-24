@@ -8,12 +8,15 @@
 import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
+  ElementRef,
   Injector,
   type Resource,
   ViewEncapsulation,
   type WritableResource,
+  afterNextRender,
   computed,
   contentChild,
+  effect,
   inject,
   input,
   linkedSignal,
@@ -25,7 +28,7 @@ import { WrEmpty } from 'ngwr/empty';
 import { useI18nText, wrHttpErrorText, wrHttpStatus } from 'ngwr/i18n';
 import { WrResult } from 'ngwr/result';
 import { WrSkeleton } from 'ngwr/skeleton';
-import { wrNumAttr, type WrSafeAny, wrCheckStyles } from 'ngwr/utils';
+import { wrNumAttr, type WrSafeAny, wrCheckStyles, wrRestoreFocus } from 'ngwr/utils';
 
 import { WrLoadStateContent, WrLoadStateEmpty, WrLoadStateError, WrLoadStateLoading } from './load-state-templates';
 import type {
@@ -95,6 +98,21 @@ const isEmptyValue = (value: unknown): boolean => value == null || (Array.isArra
 export class WrLoadState<T = WrSafeAny> {
   constructor() {
     if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('load-state');
+
+    // The error view leaves with the retry button. Focus that was in it would
+    // fall to the document, so the box takes it. This runs before the view drops
+    // the error view, while it still holds the focus.
+    const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+    let failed = false;
+    effect(() => {
+      const state = this.state();
+      const left = failed && state !== 'error';
+      failed = state === 'error';
+      if (!left) return;
+      const active = host.ownerDocument.activeElement;
+      if (active === host || !host.contains(active)) return;
+      afterNextRender(() => wrRestoreFocus(host), { injector: this.injector });
+    });
   }
 
   /**

@@ -126,6 +126,7 @@ export class WrWindowTaskbar {
   private readonly minimizedLabel = useI18nText(NO_OVERRIDE, 'window.taskbar', 'Minimized windows');
   private readonly allLabel = useI18nText(NO_OVERRIDE, 'window.taskbarAll', 'Open windows');
   /** @internal */ protected readonly closeLabel = useI18nText(NO_OVERRIDE, 'window.closeWindow', 'Close window');
+  private readonly closeNamed = useI18nFormatter('window.closeNamed', 'Close {{title}}');
   /** @internal */ protected readonly untitled = useI18nText(NO_OVERRIDE, 'window.untitled', 'Untitled');
   /** @internal */ protected readonly restoreLabel = useI18nFormatter('window.restoreWindow', 'Restore {{title}}');
   /** @internal */ protected readonly moreLabel = useI18nFormatter('window.taskbarMore', 'More windows: {{count}}');
@@ -239,7 +240,7 @@ export class WrWindowTaskbar {
     // So a window minimized with focus inside can hand it to its tab here, a
     // window closed from its tab knows the focus there was its own, and a
     // maximized window stops short of the rail.
-    const unregister = this.manager._registerTaskbar({
+    const unregister = this.manager.registerTaskbar({
       // A folded window's place in the rail is the "+N" button it sits under.
       tabFor: ref => {
         if (this.folded().includes(ref)) return this.more()?.nativeElement ?? null;
@@ -294,6 +295,12 @@ export class WrWindowTaskbar {
   /** A window with no title still needs a name in the rail. */
   protected tabTitle(ref: AnyRef): string {
     return ref.title() || this.untitled();
+  }
+
+  /** Named after its window; "Close window" for one with no title. */
+  protected closeName(ref: AnyRef): string {
+    const title = ref.title();
+    return title ? this.closeNamed({ title }) : this.closeLabel();
   }
 
   /** Whether `ref` is the active window and on screen — what `show="all"` marks. */
