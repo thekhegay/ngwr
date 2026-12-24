@@ -1322,6 +1322,27 @@ describe('the tap area of a thumb', () => {
     expect(at(fixture.nativeElement as HTMLElement)).toEqual(['0.2', '0.8']);
   });
 
+  it.each([
+    { pressed: 'high', clientX: 181, grabbed: 'low' },
+    { pressed: 'high', clientX: 196, grabbed: 'high' },
+    { pressed: 'low', clientX: 190, grabbed: 'low' },
+    { pressed: 'high', clientX: 190, grabbed: 'high' },
+  ])('gives a press at $clientX on the $pressed thumb to the $grabbed one', ({ pressed, clientX, grabbed }) => {
+    const fixture = TestBed.createComponent(RangeHost);
+    fixture.componentInstance.span.set([90, 100]);
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    const track = root.querySelector<HTMLElement>('.wr-slider__track')!;
+    track.getBoundingClientRect = (): DOMRect => ({ left: 0, right: 200, width: 200 }) as DOMRect;
+    allowCapture(track);
+
+    root
+      .querySelector(`.wr-slider__thumb--${pressed}`)!
+      .dispatchEvent(new MouseEvent('pointerdown', { bubbles: true, cancelable: true, clientX }));
+
+    expect(document.activeElement).toBe(root.querySelector(`.wr-slider__thumb--${grabbed}`));
+  });
+
   it('shifts inward by it for a finger, the other way right to left', () => {
     const css = compileSass(`@use 'slider/styles';`);
     const coarse = css.slice(css.indexOf('--_reach') - 200);

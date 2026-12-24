@@ -526,6 +526,11 @@ $large: ".wr-btn--lg, [size='lg']";
   }
 }
 
+// A pressed quiet button stands on a fill its success ink is short of 4.5:1 on.
+#{$scope} .wr-btn:is(#{intent(success)}):is(#{$ghost}):not(#{$off}, .wr-btn--pressed):active {
+  --wr-btn-color: color-mix(in srgb, var(--wr-color-success-ink) 92%, #{$ink});
+}
+
 // A quiet button is underlined text. One with an icon alone has no text.
 #{$scope} .wr-btn:is(#{$ghost}):not(.wr-editor__tool) {
   --wr-btn-text-decoration: underline;
@@ -2326,9 +2331,4 @@ $tag-quiet: ".wr-tag--transparent, [transparent]:not([transparent='false'])";
 #{$scope} .wr-tour-popup {
   --wr-tour-popup-border: #{$line};
   --wr-tour-popup-title-font-weight: 600;
-}
-
-// A pressed quiet button stands on a fill its success ink is short of 4.5:1 on.
-#{$scope} .wr-btn:is(#{intent(success)}):is(#{$ghost}):not(#{$off}, .wr-btn--pressed):active {
-  --wr-btn-color: color-mix(in srgb, var(--wr-color-success-ink) 92%, #{$ink});
 }

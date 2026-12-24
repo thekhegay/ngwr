@@ -150,6 +150,19 @@ describe('text holds 4.5:1', () => {
     expect(pressed.get('--wr-btn-color')).toMatch(new RegExp(`^color-mix\\(in srgb, var\\(--wr-color-${name}-ink\\)`));
   });
 
+  it('ratzlaff keeps the white label of a quiet button on a chosen row', () => {
+    const { themed } = themeSheet('ratzlaff');
+    const shift = themed.findIndex(rule => /\.wr-btn--success.*:active$/.test(rule.selector));
+    const row = themed.findIndex(rule => /tr--selected .*\.wr-btn.*:active/.test(rule.selector));
+    expect(shift).toBeGreaterThan(-1);
+    expect(row).toBeGreaterThan(shift);
+  });
+
+  it('kare flips the plate under the chevron of a chosen row with the chevron', () => {
+    const row = setOn('kare', /\.wr-table \.wr-table__tr--selected$/);
+    expect(row.get('--wr-table-tree-toggle-hover-bg')).toBe('var(--wr-kare-sunk)');
+  });
+
   it('brockinger shifts the red of today inside a chosen range', () => {
     const today = setOn('brockinger', /\.wr-calendar__day--in-range, \.wr-calendar__day--range-preview\)$/);
     expect(today.get('--wr-calendar-today-color')).toMatch(/^color-mix/);

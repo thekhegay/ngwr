@@ -436,13 +436,17 @@ export class WrSlider implements FormValueControl<WrSliderValue> {
   // Interaction
 
   protected onPointerDown(event: PointerEvent, thumb: 'low' | 'high'): void {
-    this.startDrag(event, event.currentTarget as HTMLElement, thumb);
+    // The tap areas of two close thumbs overlap, and the one on top takes every press.
+    this.grab(event, this.nearestThumb(event, thumb));
   }
 
   protected onTrackPointerDown(event: PointerEvent): void {
     if (this.disabled() || this.readonly() || !this.isPrimaryPress(event)) return;
     if ((event.target as HTMLElement).closest('.wr-slider__thumb')) return;
-    const thumb = this.nearestThumb(event);
+    this.grab(event, this.nearestThumb(event, 'low'));
+  }
+
+  private grab(event: PointerEvent, thumb: 'low' | 'high'): void {
     const el = this.track().nativeElement.querySelector<HTMLElement>(`.wr-slider__thumb--${thumb}`);
     if (el) this.startDrag(event, el, thumb);
   }
@@ -571,16 +575,19 @@ export class WrSlider implements FormValueControl<WrSliderValue> {
   }
 
   /**
-   * Which thumb a track click grabs: the one nearest the pointer ON SCREEN.
+   * Which thumb a press grabs: the one nearest the pointer ON SCREEN, or
+   * `pressed` when both are as near.
    *
    * Value distance is the same thing as visual distance once {@link valueAt}
    * has mirrored the ratio — in RTL the low thumb is the RIGHT one, and a click
    * near the right edge lands close to `low` in value space too.
    */
-  private nearestThumb(event: PointerEvent): 'low' | 'high' {
+  private nearestThumb(event: PointerEvent, pressed: 'low' | 'high'): 'low' | 'high' {
     if (!this.range()) return 'low';
     const raw = this.valueAt(event);
-    return Math.abs(raw - this.low()) <= Math.abs(raw - this.high()) ? 'low' : 'high';
+    const closer = Math.abs(raw - this.high()) - Math.abs(raw - this.low());
+    if (closer > 0) return 'low';
+    return closer < 0 ? 'high' : pressed;
   }
 
   private setThumb(thumb: 'low' | 'high', raw: number): void {
