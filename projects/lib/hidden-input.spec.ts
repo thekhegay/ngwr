@@ -112,7 +112,7 @@ const CONTAINERS: Readonly<Record<string, readonly string[]>> = {
   '.wr-radio__input': ['.wr-radio'],
   '.wr-reveal__sr': ['.wr-reveal'],
   '.wr-rotate-reveal__sr': ['.wr-rotate-reveal'],
-  '.wr-select__status': ['.wr-select__trigger--search'],
+  '.wr-select__status': ['.wr-select__trigger--search', '.wr-select__trigger--tag'],
   '.wr-sidebar__sr': ['.wr-sidebar__row'],
   '.wr-sortable-list__sr-only': ['.wr-sortable-list'],
   '.wr-statistic__final': ['.wr-statistic--pressable'],

@@ -303,10 +303,14 @@
     );
   }
 
+  // Hold the hidden status line, which otherwise stretches an outer scroller.
+  &__trigger--search,
+  &__trigger--tag {
+    position: relative;
+  }
+
   // Search-mode trigger: inline text input + chevron + clear
   &__trigger--search {
-    // Holds the hidden status line, which otherwise stretches an outer scroller.
-    position: relative;
     cursor: text;
     // The FIELD owns the padding here — it is the click target and has to be
     // typable edge to edge — but the chevron and the × are siblings of it, not
