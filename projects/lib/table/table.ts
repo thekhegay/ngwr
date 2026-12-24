@@ -1601,7 +1601,8 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
       untracked(() => this.restoreState(state));
     });
 
-    // The bar takes the header's height, which only the browser knows.
+    // The bar takes the header's height and starts after the checkbox cell, which lies
+    // over it. Only the browser knows either.
     effect(onCleanup => {
       const head = this.headEl()?.nativeElement;
       if (
@@ -1611,12 +1612,19 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
         typeof ResizeObserver === 'undefined'
       ) {
         this.selectionBarHeight.set(null);
+        this.selectionBarInset.set(null);
         return;
       }
-      // A header hidden by card mode measures 0, and the bar keeps its own height.
-      const measure = (): void => this.selectionBarHeight.set(head.offsetHeight > 0 ? head.offsetHeight : null);
+      const cell = this.selectCell()?.nativeElement;
+      // A header hidden by card mode measures 0, and the bar keeps its own sizes.
+      const measure = (): void => {
+        const width = cell?.offsetWidth ?? 0;
+        this.selectionBarHeight.set(head.offsetHeight > 0 ? head.offsetHeight : null);
+        this.selectionBarInset.set(width > 0 ? width : null);
+      };
       const observer = new ResizeObserver(measure);
       observer.observe(head);
+      if (cell) observer.observe(cell);
       measure();
       onCleanup(() => observer.disconnect());
     });
@@ -2574,6 +2582,7 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
 
   private readonly selectionBarTpl = contentChild(WrTableSelectionBar);
   private readonly selectionBarEl = viewChild<ElementRef<HTMLElement>>('selectionBarEl');
+  private readonly selectCell = viewChild<ElementRef<HTMLElement>>('selectCell');
 
   /** Whether a `[wrTableSelectionBar]` template was projected. */
   protected readonly hasSelectionBar = computed<boolean>(() => !!this.selectionBarTpl());
@@ -2585,6 +2594,8 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
 
   /** The header's measured height in px for the bar to match; `null` until measured. */
   protected readonly selectionBarHeight = signal<number | null>(null);
+
+  protected readonly selectionBarInset = signal<number | null>(null);
 
   protected readonly selectionCountText = computed<string>(() => {
     const count = this.selection().length;
