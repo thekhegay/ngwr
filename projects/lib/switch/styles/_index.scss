@@ -93,8 +93,7 @@
     transform: translateY(-50%);
     width: var(--wr-switch-thumb-size);
     height: var(--wr-switch-thumb-size);
-    background: var(--wr-switch-thumb);
-    background-image: var(--wr-switch-thumb-image);
+    background: var(--wr-switch-thumb-image), var(--wr-switch-thumb);
     border-radius: var(--wr-switch-thumb-radius);
     box-shadow: var(--wr-switch-thumb-shadow);
 

@@ -30,7 +30,7 @@ const HOOKS: [entry: string, hook: string, value: string, property: string][] = 
   ['charts/bar-chart', '--wr-bar-chart-bar-shadow', 'none', 'box-shadow'],
   ['page-header', '--wr-page-header-title-font-style', 'inherit', 'font-style'],
   ['result', '--wr-result-title-font-style', 'inherit', 'font-style'],
-  ['stepper', '--wr-stepper-connector-image', 'none', 'background-image'],
+  ['stepper', '--wr-stepper-connector-image', 'none', 'background'],
   ['typography', '--wr-typography-font-style', 'inherit', 'font-style'],
   ['typography', '--wr-typeset-headings-font-style', 'inherit', 'font-style'],
 ];
