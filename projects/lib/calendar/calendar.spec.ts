@@ -885,6 +885,20 @@ describe('WrCalendar today in a display time zone', () => {
   });
 });
 
+describe('WrCalendar today', () => {
+  it('is the one day announced as the current date', () => {
+    TestBed.resetTestingModule();
+    const fixture = TestBed.createComponent(WritebackHost);
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+
+    const current = [...root.querySelectorAll('[aria-current="date"]')];
+
+    expect(current).toHaveLength(1);
+    expect(current[0]).toBe(root.querySelector('.wr-calendar__day--today'));
+  });
+});
+
 describe('WrCalendar range hover cost', () => {
   it('does not format the day labels again while the preview moves', () => {
     TestBed.resetTestingModule();
