@@ -253,6 +253,9 @@ export const wrAr: WrI18nCatalog = {
     movedTo: 'تم النقل إلى {{list}}. {{index}} من {{total}}.',
     listPosition: 'القائمة {{index}} من {{total}}',
   },
+  cascader: {
+    back: 'العودة إلى {{label}}',
+  },
   colorPicker: {
     area: 'التشبع والسطوع، {{saturation}}% و{{brightness}}%',
     hue: 'درجة اللون',

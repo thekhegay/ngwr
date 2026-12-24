@@ -249,6 +249,9 @@ export const wrRu: WrI18nCatalog = {
     movedTo: 'Перемещено: {{list}}. {{index}} из {{total}}.',
     listPosition: 'список {{index}} из {{total}}',
   },
+  cascader: {
+    back: 'Назад: {{label}}',
+  },
   colorPicker: {
     area: 'Насыщенность и яркость, {{saturation}}% и {{brightness}}%',
     hue: 'Оттенок',

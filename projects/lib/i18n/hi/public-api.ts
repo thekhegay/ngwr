@@ -243,6 +243,9 @@ export const wrHi: WrI18nCatalog = {
     movedTo: '{{list}} में ले जाया गया। {{total}} में से {{index}}।',
     listPosition: '{{total}} में से सूची {{index}}',
   },
+  cascader: {
+    back: '{{label}} पर वापस जाएँ',
+  },
   colorPicker: {
     area: 'संतृप्ति और चमक, {{saturation}}% और {{brightness}}%',
     hue: 'रंगत',

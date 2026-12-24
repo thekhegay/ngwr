@@ -163,7 +163,7 @@ export const UPDATED = {
   "reference/components/calendar": "17.0.0",
   "reference/components/card": "17.3.0",
   "reference/components/carousel": "17.0.0",
-  "reference/components/cascader": "16.6.0",
+  "reference/components/cascader": "17.13.0",
   "reference/components/checkbox": "17.8.0",
   "reference/components/collapse": "17.0.0",
   "reference/components/color-picker": "17.8.0",

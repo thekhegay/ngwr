@@ -243,6 +243,9 @@ export const wrSv: WrI18nCatalog = {
     movedTo: 'Flyttat till {{list}}. {{index}} av {{total}}.',
     listPosition: 'lista {{index}} av {{total}}',
   },
+  cascader: {
+    back: 'Tillbaka till {{label}}',
+  },
   colorPicker: {
     area: 'Mättnad och ljusstyrka, {{saturation}} % och {{brightness}} %',
     hue: 'Nyans',

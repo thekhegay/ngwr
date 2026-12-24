@@ -249,6 +249,9 @@ export const wrKo: WrI18nCatalog = {
     movedTo: '{{list}}(으)로 옮겼습니다. {{total}}개 중 {{index}}번째.',
     listPosition: '목록 {{total}}개 중 {{index}}번째',
   },
+  cascader: {
+    back: '뒤로: {{label}}',
+  },
   colorPicker: {
     area: '채도 {{saturation}}%, 명도 {{brightness}}%',
     hue: '색조',

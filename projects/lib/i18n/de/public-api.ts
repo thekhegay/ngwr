@@ -252,6 +252,9 @@ export const wrDe: WrI18nCatalog = {
     movedTo: 'Verschoben nach {{list}}. {{index}} von {{total}}.',
     listPosition: 'Liste {{index}} von {{total}}',
   },
+  cascader: {
+    back: 'Zurück zu {{label}}',
+  },
   colorPicker: {
     area: 'Sättigung und Helligkeit, {{saturation}} % und {{brightness}} %',
     hue: 'Farbton',

@@ -257,6 +257,9 @@ export const wrUk: WrI18nCatalog = {
     movedTo: 'Переміщено: {{list}}. {{index}} з {{total}}.',
     listPosition: 'список {{index}} з {{total}}',
   },
+  cascader: {
+    back: 'Назад: {{label}}',
+  },
   colorPicker: {
     area: 'Насиченість і яскравість, {{saturation}}% і {{brightness}}%',
     hue: 'Відтінок',

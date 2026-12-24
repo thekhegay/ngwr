@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2881 hook(s) across 123 page(s). A property is here only when the
+ * 2882 hook(s) across 123 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 86 declaration(s) are one component setting
@@ -1139,6 +1139,7 @@ export const CSS_VARS = {
       { name: "--wr-cascader-font-family", default: "var(--wr-font-family-base)", scope: ".wr-cascader" },
       { name: "--wr-cascader-font-size", default: "var(--wr-control-font-size-md)", scope: ".wr-cascader", overrides: 2 },
       { name: "--wr-cascader-gap", default: "var(--wr-space-sm)", scope: ".wr-cascader" },
+      { name: "--wr-cascader-level-width", default: "min(calc(100vw - 2rem), 24rem)", scope: ".wr-cascader-panel" },
       { name: "--wr-cascader-line-height", default: "var(--wr-control-line-height-md)", scope: ".wr-cascader", overrides: 2 },
       { name: "--wr-cascader-max-height", default: "16rem", scope: ".wr-cascader-panel" },
       { name: "--wr-cascader-min-width", default: "12rem", scope: ".wr-cascader" },

@@ -249,6 +249,9 @@ export const wrIt: WrI18nCatalog = {
     movedTo: 'Spostato in {{list}}. {{index}} di {{total}}.',
     listPosition: 'elenco {{index}} di {{total}}',
   },
+  cascader: {
+    back: 'Torna a {{label}}',
+  },
   colorPicker: {
     area: 'Saturazione e luminosità, {{saturation}}% e {{brightness}}%',
     hue: 'Tonalità',

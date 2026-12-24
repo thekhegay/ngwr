@@ -244,6 +244,9 @@ export const wrId: WrI18nCatalog = {
     movedTo: 'Dipindahkan ke {{list}}. {{index}} dari {{total}}.',
     listPosition: 'daftar {{index}} dari {{total}}',
   },
+  cascader: {
+    back: 'Kembali ke {{label}}',
+  },
   colorPicker: {
     area: 'Saturasi dan kecerahan, {{saturation}}% dan {{brightness}}%',
     hue: 'Rona',

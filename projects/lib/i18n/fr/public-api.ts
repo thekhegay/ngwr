@@ -250,6 +250,9 @@ export const wrFr: WrI18nCatalog = {
     movedTo: 'Déplacé vers {{list}}. {{index}} sur {{total}}.',
     listPosition: 'liste {{index}} sur {{total}}',
   },
+  cascader: {
+    back: 'Retour à {{label}}',
+  },
   colorPicker: {
     area: 'Saturation et luminosité, {{saturation}}% et {{brightness}}%',
     hue: 'Teinte',
