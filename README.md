@@ -124,6 +124,23 @@ load the token layer too:
 
 ## Themes
 
+The same components in every theme. A card opens the whole theme on ngwr.dev.
+
+<p align="center">
+  <a href="https://ngwr.dev/themes/ramsive"><picture><source media="(prefers-color-scheme: dark)" srcset="projects/showcase/public/images/themes/ramsive-dark.webp"><img src="projects/showcase/public/images/themes/ramsive-light.webp" alt="Ramsive theme" width="49%"></picture></a>
+  <a href="https://ngwr.dev/themes/brockinger"><picture><source media="(prefers-color-scheme: dark)" srcset="projects/showcase/public/images/themes/brockinger-dark.webp"><img src="projects/showcase/public/images/themes/brockinger-light.webp" alt="Brockinger theme" width="49%"></picture></a>
+  <a href="https://ngwr.dev/themes/rodkovsky"><picture><source media="(prefers-color-scheme: dark)" srcset="projects/showcase/public/images/themes/rodkovsky-dark.webp"><img src="projects/showcase/public/images/themes/rodkovsky-light.webp" alt="Rodkovsky theme" width="49%"></picture></a>
+  <a href="https://ngwr.dev/themes/danneburn"><picture><source media="(prefers-color-scheme: dark)" srcset="projects/showcase/public/images/themes/danneburn-dark.webp"><img src="projects/showcase/public/images/themes/danneburn-light.webp" alt="Danneburn theme" width="49%"></picture></a>
+  <a href="https://ngwr.dev/themes/tanakoike"><picture><source media="(prefers-color-scheme: dark)" srcset="projects/showcase/public/images/themes/tanakoike-dark.webp"><img src="projects/showcase/public/images/themes/tanakoike-light.webp" alt="Tanakoike theme" width="49%"></picture></a>
+  <a href="https://ngwr.dev/themes/beckston"><picture><source media="(prefers-color-scheme: dark)" srcset="projects/showcase/public/images/themes/beckston-dark.webp"><img src="projects/showcase/public/images/themes/beckston-light.webp" alt="Beckston theme" width="49%"></picture></a>
+  <a href="https://ngwr.dev/themes/ratzlaff"><picture><source media="(prefers-color-scheme: dark)" srcset="projects/showcase/public/images/themes/ratzlaff-dark.webp"><img src="projects/showcase/public/images/themes/ratzlaff-light.webp" alt="Ratzlaff theme" width="49%"></picture></a>
+  <a href="https://ngwr.dev/themes/kare"><picture><source media="(prefers-color-scheme: dark)" srcset="projects/showcase/public/images/themes/kare-dark.webp"><img src="projects/showcase/public/images/themes/kare-light.webp" alt="Kare theme" width="49%"></picture></a>
+  <a href="https://ngwr.dev/themes/tufte"><picture><source media="(prefers-color-scheme: dark)" srcset="projects/showcase/public/images/themes/tufte-dark.webp"><img src="projects/showcase/public/images/themes/tufte-light.webp" alt="Tufte theme" width="49%"></picture></a>
+  <a href="https://ngwr.dev/themes/yamaeda"><picture><source media="(prefers-color-scheme: dark)" srcset="projects/showcase/public/images/themes/yamaeda-dark.webp"><img src="projects/showcase/public/images/themes/yamaeda-light.webp" alt="Yamaeda theme" width="49%"></picture></a>
+  <a href="https://ngwr.dev/themes/imhof"><picture><source media="(prefers-color-scheme: dark)" srcset="projects/showcase/public/images/themes/imhof-dark.webp"><img src="projects/showcase/public/images/themes/imhof-light.webp" alt="Imhof theme" width="49%"></picture></a>
+  <a href="https://ngwr.dev/themes/howlivan"><picture><source media="(prefers-color-scheme: dark)" srcset="projects/showcase/public/images/themes/howlivan-dark.webp"><img src="projects/showcase/public/images/themes/howlivan-light.webp" alt="Howlivan theme" width="49%"></picture></a>
+</p>
+
 A theme is one more stylesheet, loaded after `ngwr/theme`:
 
 ```scss
@@ -134,8 +151,7 @@ Put `data-wr-theme="ramsive"` on `<html>` to turn it on. Without the attribute
 you get the default look. To let people switch, inject `WrTheme` from
 `ngwr/theme` and call `setName('ramsive')`, or `setName(null)` to go back.
 
-See them all at [ngwr.dev/themes](https://ngwr.dev/themes). The
-[themes guide](https://ngwr.dev/guides/themes) shows how to write your own.
+The [themes guide](https://ngwr.dev/guides/themes) shows how to write your own.
 
 ## Configuration
 

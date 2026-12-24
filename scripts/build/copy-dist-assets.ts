@@ -20,6 +20,7 @@
  *   pnpm tsx scripts/build/copy-dist-assets.ts
  */
 
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 import { copyInto } from '../lib/fs/copy-into';
@@ -45,6 +46,16 @@ const ASSET_DIRS = ['skills'] as const;
 for (const name of ASSETS) {
   copyInto(resolve(ROOT_PATH, name), resolve(DIST_LIB_PATH, name), { label: name, optional: true });
 }
+
+// GitHub finds the pictures by their path in the repository. npm would look for them under `projects/lib`.
+const readme = resolve(DIST_LIB_PATH, 'README.md');
+const text = readFileSync(readme, 'utf8').replace(/projects\/showcase\/public\/([\w./-]+)/g, (path, file) => {
+  if (!existsSync(resolve(ROOT_PATH, path))) throw new Error(`README.md: ${path} does not exist`);
+  return `https://ngwr.dev/${file}`;
+});
+const relative = /(?:src|srcset)="(?!https:)[^"]*"/.exec(text);
+if (relative) throw new Error(`README.md: ${relative[0]} is a dead link on npm`);
+writeFileSync(readme, text);
 
 for (const name of ASSET_DIRS) {
   copyInto(resolve(ROOT_PATH, name), resolve(DIST_LIB_PATH, name), {
