@@ -4,4 +4,10 @@
   different structures, which breaks hydration; a bare canvas costs nothing
   and matches how the other canvas-backed components behave.
 -->
-<canvas #canvas role="img" [attr.aria-label]="resolvedAriaLabel()"></canvas>
+<canvas
+  #canvas
+  role="img"
+  [attr.aria-label]="resolvedAriaLabel()"
+  [style.width.px]="size()"
+  [style.height.px]="size()"
+></canvas>
