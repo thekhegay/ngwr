@@ -110,3 +110,26 @@ describe('shapes', () => {
     expect(rest.get(`--wr-${name}-bg`)).toBe('var(--wr-danneburn-field) padding-box');
   });
 });
+
+describe('a phone', () => {
+  /** What the rules inside an at-rule set on the selectors that end in `end`. */
+  const inMedia = (theme: string, end: RegExp): Map<string, string> =>
+    new Map(
+      themeSheet(theme)
+        .themed.filter(rule => rule.media && selectors(rule.selector).some(selector => end.test(selector)))
+        .flatMap(rule => [...declarations(rule.body)])
+    );
+
+  it.each(['howlivan', 'imhof', 'yamaeda', 'danneburn'])('%s keeps 44px sidebar rows for a finger', theme => {
+    expect(inMedia(theme, /\.wr-sidebar$/).get('--wr-sidebar-row-height')).toBe('2.75rem');
+  });
+
+  it.each(['tanakoike', 'tufte', 'yamaeda', 'imhof'])('%s keeps the calendar of a range on the screen', theme => {
+    const width = setOn(theme, /\.wr-date-range-panel \.wr-calendar$/).get('--wr-calendar-width');
+    expect(width).toMatch(/^min\([\d.]+rem, 100vw - 3\.25rem\)$/);
+  });
+
+  it.each(['beckston', 'tufte'])('%s widens the close button of an alert for a finger', theme => {
+    expect(inMedia(theme, /\.wr-alert$/).get('--wr-alert-close-padding')).toBe('0.25rem 0.5rem');
+  });
+});

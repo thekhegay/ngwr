@@ -1633,6 +1633,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-corners: 0px;
 }
 
+// The calendar of a range does not shrink with its pane, so it takes what a phone has.
+#{$scope} .wr-date-range-panel .wr-calendar {
+  --wr-calendar-width: min(24.625rem, 100vw - 3.25rem);
+}
+
 #{$scope} .wr-date-range-presets {
   --wr-date-range-presets-border: #{$hair};
   --wr-date-range-presets-hover-bg: #{$main-soft};
@@ -1847,6 +1852,13 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-sidebar-row-height: 2.5rem;
   --wr-sidebar-row-radius: 9px;
   --wr-sidebar-badge-radius: var(--wr-border-radius-pill);
+}
+
+// The row above outranks the component's own height for a finger.
+@media (pointer: coarse) {
+  #{$scope} .wr-sidebar {
+    --wr-sidebar-row-height: 2.75rem;
+  }
 }
 
 #{$scope} .wr-sidebar__row {

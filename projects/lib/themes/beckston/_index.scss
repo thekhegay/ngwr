@@ -1645,6 +1645,14 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   }
 }
 
+// The alert has no side padding, so the touch area of the close button would
+// pass the gutter of a page. A wider button keeps it in.
+@media (pointer: coarse) {
+  #{$scope} .wr-alert {
+    --wr-alert-close-padding: 0.25rem 0.5rem;
+  }
+}
+
 // The sign the alert draws itself drops its outline, and the ring takes over: the
 // drawing is as large as the ring, with the sign alone in the middle of it.
 #{$scope} .wr-alert svg.wr-alert__icon {

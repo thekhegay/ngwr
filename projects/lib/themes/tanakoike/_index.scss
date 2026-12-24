@@ -1519,6 +1519,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-date-range-panel-border: #{$line};
 }
 
+// The calendar of a range does not shrink with its pane, so it takes what a phone has.
+#{$scope} .wr-date-range-panel .wr-calendar {
+  --wr-calendar-width: min(22.75rem, 100vw - 3.25rem);
+}
+
 #{$scope} .wr-date-range-presets {
   --wr-date-range-presets-border: #{$hair};
   --wr-date-range-presets-hover-bg: #{$tint};
