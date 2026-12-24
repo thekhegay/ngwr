@@ -1382,14 +1382,15 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
 // and loading layers these outrank.
 .wr-table--selection-bar {
   // The select-all cell stays in view beside the bar while the columns scroll
-  // under it, opaque and above the bar.
+  // under it, opaque and above the bar. It wears the bar's fill, which is the
+  // head's unless a theme tints the bar.
   .wr-table__th--select,
   .wr-table__head-cell--select {
     position: sticky;
     inset-inline-start: 0;
     z-index: 5;
     background-color: var(--wr-table-bg);
-    background-image: linear-gradient(var(--wr-table-head-bg), var(--wr-table-head-bg));
+    background-image: linear-gradient(var(--wr-table-selection-bar-bg), var(--wr-table-selection-bar-bg));
   }
 
   .wr-table__loading,

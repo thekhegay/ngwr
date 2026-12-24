@@ -367,6 +367,15 @@ describe('the selection bar on a phone', () => {
     expect(of('.wr-table__selection-actions').get('flex')).toBe('1 0 auto');
   });
 
+  it('paints the select-all cell beside the bar with the fill of the bar', () => {
+    const cell = of(
+      '.wr-table--selection-bar .wr-table__th--select, .wr-table--selection-bar .wr-table__head-cell--select'
+    );
+    expect(cell.get('background-image')).toBe(
+      'linear-gradient(var(--wr-table-selection-bar-bg), var(--wr-table-selection-bar-bg))'
+    );
+  });
+
   it('leaves card mode wrapping', () => {
     expect(of('.wr-table--responsive .wr-table__selection-bar').get('overflow')).toBe('visible');
     expect(of('.wr-table--responsive .wr-table__selection-bar > *').get('flex')).toBe('0 1 auto');

@@ -87,3 +87,12 @@ describe('the chevron of a chosen row', () => {
     expect(row.get('--wr-cascader-opt-arrow-color')).toBe('var(--wr-ratzlaff-on-row)');
   });
 });
+
+describe('the selection bar', () => {
+  it('is no negative in kare, whose bar is white', () => {
+    const bars = themeSheet('kare').themed.filter(rule =>
+      selectors(rule.selector).some(selector => selector.endsWith(' .wr-table__selection-bar'))
+    );
+    expect(bars).toEqual([]);
+  });
+});
