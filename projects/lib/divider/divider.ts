@@ -6,6 +6,7 @@
  */
 
 import { coerceNumberProperty } from '@angular/cdk/coercion';
+import { isPlatformBrowser } from '@angular/common';
 import {
   Component,
   ElementRef,
@@ -15,10 +16,11 @@ import {
   effect,
   inject,
   input,
+  PLATFORM_ID,
 } from '@angular/core';
 
 import type { WrColor } from 'ngwr/theme';
-import { wrCheckStyles, wrWatchContent } from 'ngwr/utils';
+import { wrCheckStyles, wrWatchContent, wrDropServerAttrs, wrMarkServerAttrs } from 'ngwr/utils';
 
 import type { WrDividerAlign, WrDividerType } from './types';
 
@@ -96,6 +98,8 @@ export class WrDivider {
    */
   private authored: string | null | undefined;
 
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+
   constructor() {
     if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('divider');
     // `afterEveryRender` is a hard NO-OP under SSR, so while it was the only
@@ -128,10 +132,14 @@ export class WrDivider {
    */
   private syncLabel(): void {
     const el = this.host.nativeElement;
-    if (this.authored === undefined) this.authored = el.getAttribute('aria-label');
+    if (this.authored === undefined) {
+      if (this.isBrowser) wrDropServerAttrs(el, ['aria-label']);
+      this.authored = el.getAttribute('aria-label');
+    }
     if (this.authored !== null) return;
 
     const label = el.textContent?.trim();
+    if (label && !this.isBrowser) wrMarkServerAttrs(el, ['aria-label']);
     if (!label) el.removeAttribute('aria-label');
     else if (el.getAttribute('aria-label') !== label) el.setAttribute('aria-label', label);
   }

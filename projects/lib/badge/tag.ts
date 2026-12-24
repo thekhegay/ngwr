@@ -6,6 +6,7 @@
  */
 
 import { coerceBooleanProperty } from '@angular/cdk/coercion';
+import { isPlatformBrowser } from '@angular/common';
 import {
   Component,
   ElementRef,
@@ -20,13 +21,14 @@ import {
   model,
   output,
   signal,
+  PLATFORM_ID,
 } from '@angular/core';
 
 import { useI18nFormatter, wrReadI18nText } from 'ngwr/i18n';
 import { WrIcon, type WrIconName } from 'ngwr/icon';
 import { WrSpinner } from 'ngwr/spinner';
 import type { WrColor } from 'ngwr/theme';
-import { wrCheckStyles, wrGetFocusableElements } from 'ngwr/utils';
+import { wrCheckStyles, wrGetFocusableElements, wrDropServerAttrs, wrMarkServerAttrs } from 'ngwr/utils';
 
 import type { WrTagIconPosition, WrTagSize } from './types';
 
@@ -84,8 +86,10 @@ export class WrTag {
     // `[attr.tabindex]` or `[attr.aria-pressed]` from a plain tag.
     const renderer = inject(Renderer2);
     const el = this.host.nativeElement;
+    const isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
     let before: Record<string, string | null> | null = null;
     let ownTabStop = false;
+    let first = true;
     const restore = (name: string): void => {
       const value = before?.[name] ?? null;
       if (value === null) renderer.removeAttribute(el, name);
@@ -93,6 +97,8 @@ export class WrTag {
     };
     effect(() => {
       const selected = this.selected();
+      if (first && isBrowser) wrDropServerAttrs(el, TOGGLE_ATTRS);
+      first = false;
       if (selected === undefined) {
         if (before) {
           for (const name of Object.keys(before)) if (name !== 'tabindex') restore(name);
@@ -107,12 +113,15 @@ export class WrTag {
         // Written once, on entering the mode: a tab stop the consumer sets, before
         // or after, such as a roving `-1`, stays theirs.
         ownTabStop = before['tabindex'] === null;
+        if (!isBrowser) wrMarkServerAttrs(el, ['role', 'aria-pressed', 'tabindex']);
         if (ownTabStop) renderer.setAttribute(el, 'tabindex', '0');
       }
       renderer.setAttribute(el, 'role', 'button');
       renderer.setAttribute(el, 'aria-pressed', String(selected));
-      if (this.loading()) renderer.setAttribute(el, 'aria-disabled', 'true');
-      else restore('aria-disabled');
+      if (this.loading()) {
+        if (!isBrowser) wrMarkServerAttrs(el, ['aria-disabled']);
+        renderer.setAttribute(el, 'aria-disabled', 'true');
+      } else restore('aria-disabled');
     });
   }
 

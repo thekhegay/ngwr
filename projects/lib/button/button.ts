@@ -6,6 +6,7 @@
  */
 
 import { coerceBooleanProperty } from '@angular/cdk/coercion';
+import { isPlatformBrowser } from '@angular/common';
 import {
   Component,
   DestroyRef,
@@ -19,12 +20,13 @@ import {
   inject,
   input,
   model,
+  PLATFORM_ID,
 } from '@angular/core';
 
 import { WrIcon, type WrIconName } from 'ngwr/icon';
 import { WrSpinner } from 'ngwr/spinner';
 import type { WrColor } from 'ngwr/theme';
-import { wrCheckStyles } from 'ngwr/utils';
+import { wrCheckStyles, wrDropServerAttrs, wrMarkServerAttrs } from 'ngwr/utils';
 
 import { WR_BUTTON_GROUP, WR_BUTTON_SIZE } from './tokens';
 import type { WrButtonIconPosition, WrButtonShape, WrButtonSize } from './types';
@@ -356,11 +358,16 @@ export class WrButton {
     // writes on a plain button. Only toggle mode touches the attribute.
     let wrotePressed = false;
     let consumerPressed: string | null = null;
+    const isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+    let first = true;
     effect(() => {
       const pressed = this.ariaPressed();
       const el = this.hostEl.nativeElement;
+      if (first && isBrowser) wrDropServerAttrs(el, ['aria-pressed']);
+      first = false;
       if (pressed !== null) {
         if (!wrotePressed) consumerPressed = el.getAttribute('aria-pressed');
+        if (!isBrowser) wrMarkServerAttrs(el, ['aria-pressed']);
         renderer.setAttribute(el, 'aria-pressed', pressed);
         wrotePressed = true;
       } else if (wrotePressed) {

@@ -22,3 +22,4 @@ export { wrWatchNavigation } from './watch-navigation';
 export { wrWatchContent } from './watch-content';
 export { wrSetAttribute } from './set-attribute';
 export { wrHostAriaLabel } from './host-aria-label';
+export { wrMarkServerAttrs, wrDropServerAttrs } from './server-attrs';

@@ -53,6 +53,8 @@ export {
   wrWatchContent,
   wrSetAttribute,
   wrHostAriaLabel,
+  wrMarkServerAttrs,
+  wrDropServerAttrs,
 } from './dom';
 export type { WrWatchColorSchemeOptions, WrColorScheme, WrElementSize, WrFocusFirstInvalidOptions } from './dom';
 
