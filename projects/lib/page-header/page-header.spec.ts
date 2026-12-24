@@ -341,3 +341,22 @@ describe('WrPageHeader, tags projected into the extra row through an ng-containe
     fixture.destroy();
   });
 });
+
+describe('the actions of a narrow page header', () => {
+  // jsdom lays nothing out: the declarations are what make the row wrap.
+  it('shrinks to its row, so its own wrap works', () => {
+    const style = document.createElement('style');
+    style.textContent = compileSass(`@use 'page-header/styles';`);
+    document.head.append(style);
+    const actions = document.createElement('div');
+    actions.className = 'wr-page-header__actions';
+    document.body.append(actions);
+
+    const { flexShrink, flexBasis, flexGrow, minWidth, flexWrap } = getComputedStyle(actions);
+    expect([flexGrow, flexShrink, flexBasis, flexWrap]).toEqual(['0', '1', 'auto', 'wrap']);
+    expect(minWidth).toBe('0px');
+
+    actions.remove();
+    style.remove();
+  });
+});

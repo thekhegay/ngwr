@@ -165,7 +165,10 @@
     // fingertip, `sm` tightens it. `md` resolves to the 8px it always was.
     gap: calc(var(--wr-page-header-actions-gap) * var(--wr-density-gap, 1));
     flex-wrap: wrap;
-    flex: 0 0 auto;
+    // Shrinks only on a line of its own: lines break on the content width, so a
+    // long title still sends the actions down first.
+    flex: 0 1 auto;
+    min-width: 0;
 
     &:empty {
       display: none;
