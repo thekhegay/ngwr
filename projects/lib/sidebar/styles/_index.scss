@@ -123,6 +123,12 @@
     box-shadow: var(--wr-sidebar-shadow);
   }
 
+  // Alone in a sider it fills the sider, so its ground and its footer slot reach
+  // the bottom. With a sibling it keeps its own height: the sider clips.
+  :where(.wr-layout-sider > &:only-child) {
+    min-height: 100%;
+  }
+
   // A grey current row, for a shell that keeps its primary for the page's own
   // actions. One step above the hover fill, so the current row and a hovered
   // one stay apart. By attribute as well, so a static `activeTone="neutral"`
@@ -549,6 +555,12 @@
 
     .wr-sidebar__icon {
       margin-inline-end: 0;
+    }
+
+    // The ring goes round the outside here: inside, the count covers its corner.
+    .wr-sidebar__row:focus-visible {
+      z-index: 1;
+      outline-offset: 0;
     }
 
     .wr-sidebar__end {

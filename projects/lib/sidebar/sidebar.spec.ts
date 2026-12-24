@@ -1404,6 +1404,16 @@ describe('WrSidebar stylesheet', { timeout: COMPILE_TIMEOUT }, () => {
     expect(rule(css(), '.wr-sidebar__footer')).toContain('padding-block-start: var(--wr-sidebar-slot-gap)');
   });
 
+  it('fills a sider it is alone in', () => {
+    expect(rule(css(), ':where(.wr-layout-sider > .wr-sidebar:only-child)')).toBe('min-height: 100%;');
+  });
+
+  it('draws the ring of a collapsed row outside it, clear of the count', () => {
+    const ring = rule(css(), '.wr-sidebar--collapsed .wr-sidebar__row:focus-visible');
+    expect(ring).toContain('outline-offset: 0');
+    expect(ring).toContain('z-index: 1');
+  });
+
   it("defaults the current row's hooks to the primary roles it painted with before them", () => {
     const base = rule(css(), '.wr-sidebar');
 
