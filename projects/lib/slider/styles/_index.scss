@@ -146,8 +146,7 @@
     // The block half is symmetric and stays put.
     transform: translate(-50%, -50%);
     appearance: none;
-    background: var(--wr-slider-thumb);
-    background-image: var(--wr-slider-thumb-image);
+    background: var(--wr-slider-thumb-image), var(--wr-slider-thumb);
     border: var(--wr-slider-thumb-border-width) solid var(--wr-slider-thumb-border);
     border-radius: var(--wr-slider-thumb-radius);
     box-shadow: var(--wr-slider-thumb-shadow);

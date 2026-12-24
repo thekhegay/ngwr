@@ -325,8 +325,7 @@ $header-padding-block: 0.25rem;
 
     flex: 1 1 auto;
     height: var(--wr-stepper-connector-width);
-    background: var(--wr-stepper-connector);
-    background-image: var(--wr-stepper-connector-image);
+    background: var(--wr-stepper-connector-image), var(--wr-stepper-connector);
     min-width: 1rem;
     // The row aligns its children to the block start now, so the line has to
     // place itself on the indicator's centre instead of inheriting the row's.
