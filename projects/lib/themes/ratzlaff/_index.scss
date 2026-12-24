@@ -1475,7 +1475,8 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-focus-ring-color: #{$on-row};
   --wr-table-tree-toggle-color: #{$on-row};
   --wr-table-tree-toggle-hover-color: #{$on-row};
-  --wr-table-tree-toggle-hover-bg: rgb(255 255 255 / 18%);
+  // A plate darker than the row: a lighter one takes the contrast of the label.
+  --wr-table-tree-toggle-hover-bg: rgb(0 0 0 / 18%);
   --wr-table-expand-btn-color: #{$on-row};
   --wr-table-expand-btn-hover-color: #{$on-row};
 
@@ -1492,13 +1493,18 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     }
 
     &:hover {
-      --wr-btn-bg: rgb(255 255 255 / 18%);
+      --wr-btn-bg: rgb(0 0 0 / 18%);
     }
 
     &:active {
-      --wr-btn-bg: rgb(255 255 255 / 28%);
+      --wr-btn-bg: rgb(0 0 0 / 28%);
     }
   }
+}
+
+// As low as the title cells it covers, a small button included.
+#{$scope} .wr-table__selection-bar {
+  --wr-control-padding-y-sm: 0.1875rem;
 }
 
 // Tabs are one capsule of plastic with a line between the tabs, and the open
@@ -1719,6 +1725,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-sidebar-badge-bg: color-mix(in srgb, #{$ink} 10%, var(--wr-ratzlaff-side));
   --wr-sidebar-badge-hover-bg: color-mix(in srgb, #{$ink} 24%, var(--wr-ratzlaff-side));
   --wr-sidebar-row-active-badge-bg: color-mix(in srgb, #fff 45%, #{$main});
+}
+
+// The ring of a collapsed row runs outside it, on the ground of the sidebar.
+#{$scope} .wr-sidebar--collapsed .wr-sidebar__row--active {
+  --wr-focus-ring-color: #{$focus};
 }
 
 // The gel lies behind the icon of the current item, and its label stands on

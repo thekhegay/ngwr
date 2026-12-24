@@ -136,6 +136,18 @@ describe('a read-only field with something beside it', () => {
   });
 });
 
+describe('a focus ring that runs outside the current row', () => {
+  it.each(['howlivan', 'imhof', 'ratzlaff'])('%s draws it for the sidebar and not for the row', theme => {
+    const ring = setOn(theme, /\.wr-sidebar--collapsed \.wr-sidebar__row--active$/);
+    expect(ring.get('--wr-focus-ring-color')).toBe(`var(--wr-${theme}-focus)`);
+  });
+
+  it('kare draws it for the page and not for the negative', () => {
+    const ring = setOn('kare', /\.wr-cascader__opt--active, \.wr-tree__row--selected\)$/);
+    expect(ring.get('--wr-focus-ring-color')).toBe('light-dark(#1648cd, #7ca9ff)');
+  });
+});
+
 describe('the count over the icon of a collapsed sidebar', () => {
   it.each(['ratzlaff', 'tanakoike', 'yamaeda', 'imhof', 'tufte'])('%s puts it on an opaque plate', theme => {
     const row = setOn(theme, /\.wr-sidebar--collapsed \.wr-sidebar__row$/);
