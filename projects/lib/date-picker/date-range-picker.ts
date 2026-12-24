@@ -154,7 +154,8 @@ export class WrDateRangePicker implements FormValueControl<WrDateRange | null> {
 
   /**
    * Accessible name of the pair of fields, which become a `role="group"` under
-   * it. Each field keeps its own "Range start" / "Range end" name.
+   * it. Each field keeps its own "Range start" / "Range end" name. Without
+   * it, the label of a surrounding `<wr-form-field>` names the group.
    */
   readonly ariaLabel = input<string | null>(null);
 
@@ -492,6 +493,11 @@ export class WrDateRangePicker implements FormValueControl<WrDateRange | null> {
   );
   protected readonly endDescribedBy = computed(() =>
     this.shownErrors()[1]?.message && this.announcement() ? this.statusId : null
+  );
+
+  /** The field's label, which names the pair unless `[ariaLabel]` was set. */
+  protected readonly groupLabelledBy = computed(() =>
+    this.ariaLabel() ? null : (this.inputField.outer?.labelId?.() ?? null)
   );
 
   protected readonly classes = computed(() => {

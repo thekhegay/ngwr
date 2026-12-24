@@ -1,4 +1,9 @@
-<wr-input-group [rounded]="rounded()" [attr.role]="ariaLabel() ? 'group' : null" [attr.aria-label]="ariaLabel()">
+<wr-input-group
+  [rounded]="rounded()"
+  [attr.role]="ariaLabel() || groupLabelledBy() ? 'group' : null"
+  [attr.aria-label]="ariaLabel()"
+  [attr.aria-labelledby]="groupLabelledBy()"
+>
   <input
     #startInput
     wrInput
