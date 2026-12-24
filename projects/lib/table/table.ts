@@ -1700,11 +1700,7 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
         // under its `width` by a narrow box gets it back, and the table scrolls.
         this.freezeColumnWidths(true);
         this.virtualFixed.set(true); // now fixed, with those exact widths (no jump)
-        if (this.rowHeight() === 0) {
-          const row = scroll.nativeElement.querySelector<HTMLElement>('.wr-table__tr');
-          const h = row?.offsetHeight ?? 0;
-          if (h > 0) this.measuredRowPx.set(h);
-        }
+        if (this.rowHeight() === 0) this.measureRow(scroll.nativeElement);
       });
     });
 
@@ -1727,9 +1723,8 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
       this.remeasuring.set(true);
       afterNextRender(
         () => {
-          const row = this.scrollEl()?.nativeElement.querySelector<HTMLElement>('.wr-table__tr');
-          const h = row?.offsetHeight ?? 0;
-          if (h > 0) this.measuredRowPx.set(h);
+          const scrollBox = this.scrollEl()?.nativeElement;
+          if (scrollBox) this.measureRow(scrollBox);
           this.remeasuring.set(false);
         },
         { injector: this.injector }
@@ -2172,6 +2167,18 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
     // A resize that began during the edit made the layout fixed for good: its widths stay.
     if (this.editHold && !this.fixedLayout()) this.resizeWidths.set(this.editHold);
     this.editHold = null;
+  }
+
+  /**
+   * The computed height, not `offsetHeight`: whole pixels drift the scroll on a long
+   * list. Not the bounding box either, which a dialog's opening animation scales.
+   */
+  private measureRow(scroll: HTMLElement): void {
+    const row = scroll.querySelector<HTMLElement>('.wr-table__tr');
+    if (!row) return;
+    const computed = Number.parseFloat(getComputedStyle(row).height);
+    const height = computed > 0 ? computed : row.offsetHeight;
+    if (height > 0) this.measuredRowPx.set(height);
   }
 
   /**
