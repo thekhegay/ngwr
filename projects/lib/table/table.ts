@@ -1641,7 +1641,10 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
       // A header hidden by card mode measures 0, and the bar keeps its own sizes.
       const measure = (): void => {
         const width = cell?.offsetWidth ?? 0;
-        this.selectionBarHeight.set(head.offsetHeight > 0 ? head.offsetHeight : null);
+        // The borders of a `<table>` collapse, so half of the head's line lies below the head.
+        const th = head.querySelector('th');
+        const below = th ? Math.floor(parseFloat(getComputedStyle(th).borderBottomWidth) / 2) || 0 : 0;
+        this.selectionBarHeight.set(head.offsetHeight > 0 ? head.offsetHeight + below : null);
         this.selectionBarInset.set(width > 0 ? width : null);
       };
       const observer = new ResizeObserver(measure);
