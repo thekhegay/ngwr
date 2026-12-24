@@ -120,6 +120,8 @@ export const wrUk: WrI18nCatalog = {
     empty: 'Немає варіантів',
     clearSelection: 'Очистити вибір',
     removeItem: 'Вилучити {{label}}',
+    added: 'Додано: {{label}}',
+    removed: 'Видалено: {{label}}',
     noResults: 'Нічого не знайдено',
     results: 'Знайдено результатів: {{count}}',
     loading: 'Завантаження…',

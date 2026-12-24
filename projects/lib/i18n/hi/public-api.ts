@@ -112,6 +112,8 @@ export const wrHi: WrI18nCatalog = {
     empty: 'कोई विकल्प नहीं',
     clearSelection: 'चयन हटाएं',
     removeItem: '{{label}} हटाएं',
+    added: '{{label}} जोड़ा गया',
+    removed: '{{label}} हटाया गया',
     noResults: 'कोई नतीजा नहीं',
     results: 'उपलब्ध नतीजे: {{count}}',
     loading: 'लोड हो रहा है…',

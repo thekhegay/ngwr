@@ -112,6 +112,8 @@ export const wrPt: WrI18nCatalog = {
     empty: 'Sem opções',
     clearSelection: 'Limpar seleção',
     removeItem: 'Remover {{label}}',
+    added: '{{label}} adicionado',
+    removed: '{{label}} removido',
     noResults: 'Sem resultados',
     results: 'Resultados disponíveis: {{count}}',
     loading: 'A carregar…',

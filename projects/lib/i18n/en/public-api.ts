@@ -161,6 +161,8 @@ export const wrEn: WrI18nCatalog = {
     empty: 'No options',
     clearSelection: 'Clear selection',
     removeItem: 'Remove {{label}}',
+    added: '{{label}} added',
+    removed: '{{label}} removed',
     noResults: 'No results',
     results: 'Results available: {{count}}',
     loading: 'Loading…',

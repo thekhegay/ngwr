@@ -112,6 +112,8 @@ export const wrZhTw: WrI18nCatalog = {
     empty: '沒有選項',
     clearSelection: '清除選取',
     removeItem: '移除 {{label}}',
+    added: '已新增{{label}}',
+    removed: '已移除{{label}}',
     noResults: '找不到結果',
     results: '結果：{{count}}',
     loading: '載入中…',

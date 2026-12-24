@@ -135,7 +135,7 @@
               />
             </span>
           }
-          <span class="wr-select__chip-label">{{ chip.label }}</span>
+          <span class="wr-select__chip-label" [attr.id]="chipId($index)">{{ chip.label }}</span>
           @if (!isReadonly()) {
             <span
               class="wr-select__chip-remove"
@@ -163,7 +163,9 @@
         </span>
       }
       @if (hiddenChipCount(); as extra) {
-        <span class="wr-select__chip wr-select__chip--more">{{ moreLabel({ count: extra }) }}</span>
+        <span class="wr-select__chip wr-select__chip--more" [attr.id]="chipId('more')">{{
+          moreLabel({ count: extra })
+        }}</span>
       }
       <!-- At `maxItems` this input goes READONLY, never disabled: it is the only
            tab stop in the whole control (the chip × and the clear button are
@@ -184,7 +186,7 @@
         [attr.id]="controlId()"
         [attr.aria-label]="nameLabel()"
         [attr.aria-labelledby]="labelledBy()"
-        [attr.aria-describedby]="describedBy()"
+        [attr.aria-describedby]="chipsDescribedBy()"
         [attr.aria-invalid]="ariaInvalid()"
         [attr.aria-required]="ariaRequired()"
         spellcheck="false"
@@ -254,8 +256,8 @@
       >
         <path d="m6 9 6 6 6-6" />
       </svg>
-      <ng-container [ngTemplateOutlet]="statusTpl" />
     }
+    <ng-container [ngTemplateOutlet]="statusTpl" />
   </div>
 } @else {
   <button
@@ -387,8 +389,9 @@
   </button>
 }
 
-<!-- The one live region for the search status, drawn by whichever of the two
-     search triggers is up, in the DOM before its text changes. Not in the panel,
+<!-- The one live region for the search status and for the picks of a chip
+     trigger, drawn by the search and chip triggers, in the DOM before its text
+     changes. Not in the panel,
      since the listbox may own only options, and inside the trigger, which stays
      the host's only element. -->
 <ng-template #statusTpl>

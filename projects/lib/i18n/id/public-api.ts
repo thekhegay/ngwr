@@ -112,6 +112,8 @@ export const wrId: WrI18nCatalog = {
     empty: 'Tidak ada pilihan',
     clearSelection: 'Hapus pilihan',
     removeItem: 'Hapus {{label}}',
+    added: '{{label}} ditambahkan',
+    removed: '{{label}} dihapus',
     noResults: 'Tidak ada hasil',
     results: 'Jumlah hasil: {{count}}',
     loading: 'Memuat…',

@@ -112,6 +112,8 @@ export const wrCs: WrI18nCatalog = {
     empty: 'Žádné možnosti',
     clearSelection: 'Zrušit výběr',
     removeItem: 'Odebrat {{label}}',
+    added: 'Přidáno: {{label}}',
+    removed: 'Odebráno: {{label}}',
     noResults: 'Žádné výsledky',
     results: 'Počet výsledků: {{count}}',
     loading: 'Načítání…',

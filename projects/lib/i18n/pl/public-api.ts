@@ -118,6 +118,8 @@ export const wrPl: WrI18nCatalog = {
     empty: 'Brak opcji',
     clearSelection: 'Wyczyść wybór',
     removeItem: 'Usuń {{label}}',
+    added: 'Dodano: {{label}}',
+    removed: 'Usunięto: {{label}}',
     noResults: 'Brak wyników',
     results: 'Liczba wyników: {{count}}',
     loading: 'Ładowanie…',

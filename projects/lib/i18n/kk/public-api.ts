@@ -112,6 +112,8 @@ export const wrKk: WrI18nCatalog = {
     empty: 'Нұсқалар жоқ',
     clearSelection: 'Таңдауды тазалау',
     removeItem: '{{label}} жою',
+    added: '{{label}} қосылды',
+    removed: '{{label}} жойылды',
     noResults: 'Ештеңе табылмады',
     results: 'Табылған нәтиже: {{count}}',
     loading: 'Жүктелуде…',

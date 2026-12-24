@@ -116,6 +116,8 @@ export const wrAr: WrI18nCatalog = {
     empty: 'لا توجد خيارات',
     clearSelection: 'مسح التحديد',
     removeItem: 'إزالة {{label}}',
+    added: 'تمت إضافة {{label}}',
+    removed: 'تمت إزالة {{label}}',
     noResults: 'لا توجد نتائج',
     results: 'النتائج المتاحة: {{count}}',
     loading: 'جارٍ التحميل…',

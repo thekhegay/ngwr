@@ -114,6 +114,8 @@ export const wrVi: WrI18nCatalog = {
     empty: 'Không có lựa chọn',
     clearSelection: 'Xóa lựa chọn',
     removeItem: 'Xóa {{label}}',
+    added: 'Đã thêm {{label}}',
+    removed: 'Đã xóa {{label}}',
     noResults: 'Không có kết quả',
     results: 'Số kết quả: {{count}}',
     loading: 'Đang tải…',
