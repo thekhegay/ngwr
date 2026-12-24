@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Table"
-  updated="17.9.0"
+  updated="17.13.0"
   description="Rows of data with sorting, filtering, paging and custom cells."
   [keywords]="['table', 'wr-table', 'wrSortRows', 'wrReadField', 'sort']"
   [labels]="['Component', 'Directive']"
@@ -288,6 +288,24 @@
         The tooltip opens on hover, and on keyboard focus of a control in the header or the cell. A table holds one
         tooltip, created on first use.
       </li>
+    </ul>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Icon headers"
+    description="`headerIcon` draws a registered icon in the header in place of the `title`."
+  >
+    <ngwr-doc-snippet [code]="snippets.headerIcon" language="angular-ts">
+      <div style="width: 100%">
+        <wr-table [columns]="iconColumns" [items]="hintRows" />
+      </div>
+    </ngwr-doc-snippet>
+    <ul>
+      <li>
+        The title stays the column's name and shows as a tooltip on the header. A <code>headerHint</code> follows it.
+      </li>
+      <li>Card labels, the column chooser, the CSV export, sorting and filtering use the title as before.</li>
+      <li>The size is <code>--wr-table-head-icon-size</code>.</li>
     </ul>
   </ngwr-doc-section>
 

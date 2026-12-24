@@ -13,10 +13,10 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2880 hook(s) across 123 page(s). A property is here only when the
+ * 2881 hook(s) across 123 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
- * declares it also owns it: 85 declaration(s) are one component setting
+ * declares it also owns it: 86 declaration(s) are one component setting
  * another's hook (`--wr-icon-size` inside its own `<wr-icon>`) and belong on
  * the owner's page, not on the setter's. A row marked `host` is one the
  * component writes on its own host, from an input or from its state, and never
@@ -2950,6 +2950,7 @@ export const CSS_VARS = {
       { name: "--wr-table-head-font-style", default: "normal", scope: ".wr-table" },
       { name: "--wr-table-head-font-weight", default: "var(--wr-font-weight-semibold)", scope: ".wr-table" },
       { name: "--wr-table-head-height", default: "2.5rem", scope: ".wr-table" },
+      { name: "--wr-table-head-icon-size", default: "var(--wr-icon-size-md)", scope: ".wr-table", overrides: 1 },
       { name: "--wr-table-head-letter-spacing", default: "var(--wr-tracking-normal)", scope: ".wr-table" },
       { name: "--wr-table-head-shadow", default: "none", scope: ".wr-table" },
       { name: "--wr-table-head-transform", default: "none", scope: ".wr-table" },
