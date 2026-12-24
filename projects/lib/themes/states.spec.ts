@@ -88,7 +88,38 @@ describe('the chevron of a chosen row', () => {
   });
 });
 
+describe('a button on a chosen row', () => {
+  it('ratzlaff keeps the ink of an outlined one, which has a plate of its own', () => {
+    const button = setOn('ratzlaff', /\.wr-table__tr--selected \.wr-btn:is\(\.wr-btn--outlined[^ ]* ?[^ ]*\)$/);
+    expect(button.get('--wr-color-primary-ink')).toBe('var(--wr-ratzlaff-main-ink)');
+  });
+
+  it.each([
+    ['brockinger', 'var(--wr-brockinger-fill-strong)'],
+    ['danneburn', 'var(--wr-danneburn-silver-2)'],
+  ])('%s answers the pointer in more than the fill of the row', (theme, fill) => {
+    const table = themeSheet(theme).of('.wr-table');
+    expect(table.get('--wr-table-tree-toggle-hover-bg')).toBe(fill);
+    expect(table.get('--wr-table-row-selected')).not.toBe(fill);
+    expect(setOn(theme, /\.wr-table__tr \.wr-btn.*pressed\)$/).get('--wr-btn-ghost-bg-hover')).toBe(fill);
+  });
+});
+
+describe('the chips of a field', () => {
+  it('beckston gives them no plate, so none shows on the fill of the pointer', () => {
+    const { of } = themeSheet('beckston');
+    expect(of('.wr-select').get('--wr-select-chip-bg')).toBe('transparent');
+  });
+});
+
 describe('the selection bar', () => {
+  it('ends in the line of the head it covers', () => {
+    const bar = sheet('table').filter(rule => rule.selector.endsWith('.wr-table__selection-bar'));
+    expect(bar.map(rule => declarations(rule.body).get('border-bottom')).filter(Boolean)).toEqual([
+      'var(--wr-table-head-border-width) solid var(--wr-table-head-border)',
+    ]);
+  });
+
   it('is no negative in kare, whose bar is white', () => {
     const bars = themeSheet('kare').themed.filter(rule =>
       selectors(rule.selector).some(selector => selector.endsWith(' .wr-table__selection-bar'))

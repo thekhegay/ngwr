@@ -1295,6 +1295,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-table-row-selected: #{$silver};
   --wr-table-row-clip: inset(0 round 1.5625rem);
   --wr-table-selection-bar-bg: #{$silver};
+  --wr-table-tree-toggle-hover-bg: #{$silver-2};
   --wr-table-group-bg: #{$silver};
   --wr-table-detail-bg: transparent;
   --wr-table-loading-bar-color: #{$red};
@@ -1985,7 +1986,13 @@ $tinted: ();
   --wr-tour-popup-border: #{$ink};
 }
 
+// A row under the pointer or chosen has the fill of a quiet button's hover.
+#{$scope} .wr-table__tr .wr-btn:is(#{$ghost}):not(#{$off}, .wr-btn--pressed) {
+  --wr-btn-ghost-bg-hover: #{$silver-2};
+}
+
 // A pressed quiet button stands on a fill its warning ink is short of 4.5:1 on.
-#{$scope} .wr-btn:is(#{intent(warning)}):is(#{$ghost}):not(#{$off}, .wr-btn--pressed):active {
+#{$scope} .wr-btn:is(#{intent(warning)}):is(#{$ghost}):not(#{$off}, .wr-btn--pressed):active,
+#{$scope} .wr-table__tr .wr-btn:is(#{intent(warning)}):is(#{$ghost}):not(#{$off}, .wr-btn--pressed):hover {
   --wr-btn-color: color-mix(in srgb, var(--wr-color-warning-ink) 90%, #{$ink});
 }

@@ -1218,6 +1218,7 @@ $group-not: ':has(.wr-form-field), .wr-schema-form__array > *';
   --wr-table-row-hover: #{$fill};
   --wr-table-row-selected: #{$fill};
   --wr-table-selection-bar-bg: #{$fill};
+  --wr-table-tree-toggle-hover-bg: #{$fill-strong};
   --wr-table-group-bg: #{$fill};
   --wr-table-detail-bg: #{$fill};
   --wr-table-pin-shadow-ink: transparent;
@@ -1684,9 +1685,15 @@ $tinted: ();
   --wr-image-cropper-handle-radius: 0px;
 }
 
+// A row under the pointer or chosen has the fill of a quiet button's hover.
+#{$scope} .wr-table__tr .wr-btn:is(#{$ghost}):not(#{$off}, .wr-btn--pressed) {
+  --wr-btn-ghost-bg-hover: #{$fill-strong};
+}
+
 // A pressed quiet button stands on a fill its role's ink is short of 4.5:1 on.
 @each $name in success, danger {
-  #{$scope} .wr-btn:is(#{intent($name)}):is(#{$ghost}):not(#{$off}, .wr-btn--pressed):active {
+  #{$scope} .wr-btn:is(#{intent($name)}):is(#{$ghost}):not(#{$off}, .wr-btn--pressed):active,
+  #{$scope} .wr-table__tr .wr-btn:is(#{intent($name)}):is(#{$ghost}):not(#{$off}, .wr-btn--pressed):hover {
     --wr-btn-color: color-mix(in srgb, var(--wr-color-#{$name}-ink) 86%, #{$ink});
   }
 }
