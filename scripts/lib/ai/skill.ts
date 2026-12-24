@@ -201,6 +201,13 @@ guess gets backwards.
   your own dark values as \`light-dark(<light>, <dark>)\`. There are no \`-rgb\`
   tokens either: \`color-mix(in srgb, var(--wr-color-primary) 12%, transparent)\`,
   never \`rgba(var(--wr-color-primary-rgb), 0.12)\`.
+- **Another look is one sheet and one attribute.** Twelve themes ship:
+  \`ramsive\`, \`brockinger\`, \`rodkovsky\`, \`danneburn\`, \`tanakoike\`, \`beckston\`,
+  \`ratzlaff\`, \`kare\`, \`tufte\`, \`yamaeda\`, \`imhof\` and \`howlivan\`. Load
+  \`@use 'ngwr/themes/<name>'\` after \`@use 'ngwr/theme'\`, then set
+  \`data-wr-theme="<name>"\` on \`<html>\`, or call \`setName('<name>')\` on
+  \`inject(WrTheme)\` from \`ngwr/theme\`. The sheet without the attribute changes
+  nothing. Each theme has a light and a dark scheme.
 - **Never hard-code user-facing text in a wrapper component.** Strings route
   through \`ngwr/i18n\`; every component takes overridable \`*Label\` inputs.
 - **Prefer the library over hand-rolling.** \`ngwr/utils\` (coercion, dom,
@@ -234,6 +241,17 @@ Apps on ngwr keep writing these, and each one already ships.
 - An \`@if\` chain or a state component for loading, error and empty:
   \`<wr-load-state [resource]="items">\` or \`[status]\`,
   \`import { WrLoadState } from 'ngwr/load-state'\`.
+- \`new Intl.NumberFormat(…)\` or \`Intl.DateTimeFormat(…)\` with the app's locale:
+  the \`wrNumber\` and \`wrDate\` pipes, which follow the interface language,
+  \`import { WrNumber, WrDate } from 'ngwr/pipes'\`. In TypeScript,
+  \`wrFormatNumber\` and \`wrFormatDate\` take a locale.
+- CSS that turns a dialog into a bottom sheet on a phone:
+  \`dialog.open(Edit, { sheetAt: '(max-width: 40rem)' })\`, or
+  \`withDialog({ sheetAt })\` for every dialog.
+- CSS that lets a table header wrap: \`--wr-table-head-white-space: normal\` on
+  the table. A title too long for a fixed column shrinks with \`layout="fixed"\`.
+- \`backdrop-filter: none\` on \`.wr-dialog-backdrop\`:
+  \`--wr-dialog-backdrop-filter: none\`.
 
 ## Setting a component up
 
