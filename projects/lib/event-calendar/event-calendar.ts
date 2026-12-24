@@ -22,6 +22,7 @@ import {
   effect,
   inject,
   input,
+  linkedSignal,
   model,
   output,
   signal,
@@ -451,6 +452,18 @@ export class WrEventCalendar {
   });
 
   /**
+   * What the header buttons last moved to, for the hidden status. Empty again as
+   * soon as the title changes by any other route.
+   */
+  protected readonly navigated = linkedSignal({ source: this.title, computation: () => '' });
+
+  private sayTitle(): void {
+    const title = this.title();
+    // A live region is silent about the text it already holds.
+    this.navigated.set(this.navigated() === title ? `${title}\u00a0` : title);
+  }
+
+  /**
    * The adapter contract is "names ordered from `getFirstDayOfWeek()` onwards",
    * so the list is ALREADY rotated. Rotating it again here put every column one
    * day out for every locale whose week does not start on Sunday — invisible in
@@ -588,10 +601,12 @@ export class WrEventCalendar {
       default:
         this.date.set(this.adapter.addMonths(anchor, direction));
     }
+    this.sayTitle();
   }
 
   protected goToday(): void {
     this.date.set(this.adapter.today());
+    this.sayTitle();
   }
 
   protected setView(view: WrCalendarView): void {

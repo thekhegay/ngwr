@@ -80,6 +80,7 @@
   &__nav {
     --wr-event-calendar-nav-gap: var(--wr-space-xs);
 
+    position: relative;
     display: flex;
     align-items: center;
     gap: var(--wr-event-calendar-nav-gap);
