@@ -2430,7 +2430,7 @@ describe('the name of the open panel of WrDatePicker', () => {
     TestBed.resetTestingModule();
     TestBed.configureTestingModule({
       providers: [
-        provideWrI18n({ defaultLocale: 'en', availableLocales: ['en', 'de'] }),
+        provideWrI18n({ defaultLocale: 'en', availableLocales: ['en', 'de'], storageKey: null }),
         provideWrI18nStaticLoader({
           en: { datePicker: { panel: 'Date panel' } },
           de: { datePicker: { panel: 'Datum' } },

@@ -827,7 +827,7 @@ describe('the dismiss button of a drawer', () => {
     TestBed.resetTestingModule();
     TestBed.configureTestingModule({
       providers: [
-        provideWrI18n({ defaultLocale: 'en', availableLocales: ['en', 'de'] }),
+        provideWrI18n({ defaultLocale: 'en', availableLocales: ['en', 'de'], storageKey: null }),
         provideWrI18nStaticLoader({ en: { drawer: { close: 'Close it' } }, de: { drawer: { close: 'Schließen' } } }),
       ],
     });

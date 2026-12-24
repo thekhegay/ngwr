@@ -91,7 +91,7 @@ describe('the name of the open panel of WrDateRangePicker', () => {
     TestBed.resetTestingModule();
     TestBed.configureTestingModule({
       providers: [
-        provideWrI18n({ defaultLocale: 'en', availableLocales: ['en', 'de'] }),
+        provideWrI18n({ defaultLocale: 'en', availableLocales: ['en', 'de'], storageKey: null }),
         provideWrI18nStaticLoader({
           en: { datePicker: { panelRange: 'Range panel' } },
           de: { datePicker: { panelRange: 'Zeitraum' } },

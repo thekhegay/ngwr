@@ -2309,7 +2309,7 @@ describe('the dismiss button of a dialog', () => {
     TestBed.resetTestingModule();
     TestBed.configureTestingModule({
       providers: [
-        provideWrI18n({ defaultLocale: 'en', availableLocales: ['en', 'de'] }),
+        provideWrI18n({ defaultLocale: 'en', availableLocales: ['en', 'de'], storageKey: null }),
         provideWrI18nStaticLoader({ en: { dialog: { close: 'Close it' } }, de: { dialog: { close: 'Schließen' } } }),
       ],
     });
