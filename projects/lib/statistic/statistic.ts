@@ -6,6 +6,7 @@
  */
 
 import { coerceBooleanProperty, coerceNumberProperty } from '@angular/cdk/coercion';
+import { isPlatformBrowser } from '@angular/common';
 import {
   Component,
   DestroyRef,
@@ -21,12 +22,13 @@ import {
   output,
   signal,
   untracked,
+  PLATFORM_ID,
 } from '@angular/core';
 
 import { WrCountUp } from 'ngwr/counter';
 import { useI18nFormatter, useI18nText } from 'ngwr/i18n';
 import { WrPlatform } from 'ngwr/platform';
-import { wrNumAttr, wrCheckStyles } from 'ngwr/utils';
+import { wrNumAttr, wrCheckStyles, wrDropServerAttrs, wrMarkServerAttrs } from 'ngwr/utils';
 
 /** Digits with one optional point and a sign: the form `Intl` reads exactly. */
 const PLAIN_DECIMAL = /^[+-]?(?:\d+\.?\d*|\.\d+)$/;
@@ -218,9 +220,13 @@ export class WrStatistic {
       if (value === null) renderer.removeAttribute(el, name);
       else renderer.setAttribute(el, name, value);
     };
+    const isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+    let first = true;
     effect(() => {
       const pressed = this.pressed();
       const off = this.disabled();
+      if (first && isBrowser) wrDropServerAttrs(el, TOGGLE_ATTRS);
+      first = false;
       if (pressed === undefined) {
         if (before) {
           for (const name of ['role', 'aria-pressed']) restore(name);
@@ -238,6 +244,7 @@ export class WrStatistic {
         // Written once, on entering the mode: a tab stop the consumer sets, such
         // as a roving `-1`, stays theirs.
         ownTabStop = before['tabindex'] === null;
+        if (!isBrowser) wrMarkServerAttrs(el, ['role', 'aria-pressed', 'tabindex']);
         if (ownTabStop) renderer.setAttribute(el, 'tabindex', '0');
       }
       renderer.setAttribute(el, 'role', 'button');
@@ -253,6 +260,7 @@ export class WrStatistic {
       }
       if (off && !marked) {
         ariaBefore = el.getAttribute('aria-disabled');
+        if (!isBrowser) wrMarkServerAttrs(el, ['aria-disabled']);
         if (typeof MutationObserver !== 'undefined') {
           watcher = new MutationObserver(() => {
             ariaBefore = el.getAttribute('aria-disabled');

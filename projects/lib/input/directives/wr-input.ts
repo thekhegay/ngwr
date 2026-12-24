@@ -6,7 +6,7 @@
  */
 
 import { coerceBooleanProperty } from '@angular/cdk/coercion';
-import { Directive, ElementRef, computed, inject, input, output } from '@angular/core';
+import { Directive, ElementRef, computed, inject, input, output, HostAttributeToken } from '@angular/core';
 
 import { WR_FORM_FIELD, useFormFieldAria } from 'ngwr/form';
 import { wrCheckStyles } from 'ngwr/utils';
@@ -106,8 +106,11 @@ export class WrInput {
     this.valueInput.emit((this.host.nativeElement as HTMLInputElement).value);
   }
 
-  /** The element's own `aria-required`, read once: a hand-written one wins over the field's. */
-  private readonly ownAriaRequired = this.host.nativeElement.getAttribute('aria-required');
+  /**
+   * The template's own `aria-required`, which wins over the field's. Not read off the
+   * element, where a server render has left the field's.
+   */
+  private readonly ownAriaRequired = inject(new HostAttributeToken('aria-required'), { optional: true });
 
   /**
    * Native `required` (including the one Signal Forms binds) already announces it,
