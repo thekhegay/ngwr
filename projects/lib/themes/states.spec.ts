@@ -171,3 +171,10 @@ describe('text holds 4.5:1', () => {
     expect(tag.some(body => body.get('opacity') === 'var(--wr-tag-loading-opacity)')).toBe(true);
   });
 });
+
+describe('a slider at its end on a phone', () => {
+  it.each(['rodkovsky', 'tanakoike'])('%s pulls the rail in by what the thumb is wider than the gutter', theme => {
+    const slider = setOn(theme, /\.wr-slider:not\(\.wr-slider--vertical, \[orientation=vertical\]\)$/);
+    expect(slider.get('--wr-slider-padding-x')).toBe('max(0px, var(--wr-slider-thumb-size) / 2 - 1rem)');
+  });
+});

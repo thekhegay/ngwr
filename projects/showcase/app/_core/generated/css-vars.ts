@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2878 hook(s) across 123 page(s). A property is here only when the
+ * 2879 hook(s) across 123 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 85 declaration(s) are one component setting
@@ -2668,6 +2668,7 @@ export const CSS_VARS = {
       { name: "--wr-slider-mark-label-line-height", default: "var(--wr-text-xs-leading)", scope: ".wr-slider", overrides: 1 },
       { name: "--wr-slider-mark-radius", default: "50%", scope: ".wr-slider" },
       { name: "--wr-slider-mark-size", default: "var(--wr-space-sm)", scope: ".wr-slider", overrides: 2 },
+      { name: "--wr-slider-padding-x", default: "0px", scope: ".wr-slider" },
       { name: "--wr-slider-thumb", default: "var(--wr-color-surface)", scope: ".wr-slider" },
       { name: "--wr-slider-thumb-border", default: "var(--wr-color-primary)", scope: ".wr-slider", overrides: 1 },
       { name: "--wr-slider-thumb-border-width", default: "2px", scope: ".wr-slider" },

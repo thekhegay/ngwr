@@ -1271,6 +1271,12 @@ $bang:
   }
 }
 
+// The thumb is wider than the gutter of a page leaves room for, so the rail
+// stops short of the edges by the difference.
+#{$scope} .wr-slider:not(.wr-slider--vertical, [orientation='vertical']) {
+  --wr-slider-padding-x: max(0px, var(--wr-slider-thumb-size) / 2 - 1rem);
+}
+
 // The colours of a knob are inputs that default to two roles: here the ring
 // is ink and the arc red.
 #{$scope} .wr-knob {
