@@ -1,8 +1,10 @@
 import { Component, signal } from '@angular/core';
 
-import { Archive, BookOpen, Layers, Plus, Search } from 'lucide';
+import { Archive, BookOpen, Layers, PanelLeft, Plus, Search } from 'lucide';
 import { WrButton } from 'ngwr/button';
 import { wrLucideIcons, provideWrIcons } from 'ngwr/icon';
+import { WrLayout, WrLayoutContent, WrLayoutSider } from 'ngwr/layout';
+import { WrTooltip } from 'ngwr/popover';
 import { WrSidebar, type WrSidebarEntry } from 'ngwr/sidebar';
 
 import SidebarPreview from './sidebar.preview';
@@ -27,6 +29,10 @@ import {
     DocOverviewComponent,
     WrSidebar,
     WrButton,
+    WrLayout,
+    WrLayoutContent,
+    WrLayoutSider,
+    WrTooltip,
     DocPageComponent,
     DocSectionComponent,
     DocSnippetComponent,
@@ -34,7 +40,16 @@ import {
     DocApiComponent,
   ],
   providers: [
-    provideWrIcons(wrLucideIcons({ book: BookOpen, layers: Layers, archive: Archive, search: Search, plus: Plus })),
+    provideWrIcons(
+      wrLucideIcons({
+        book: BookOpen,
+        layers: Layers,
+        archive: Archive,
+        search: Search,
+        plus: Plus,
+        panel: PanelLeft,
+      })
+    ),
   ],
 })
 export default class SidebarPage {
@@ -111,6 +126,23 @@ export default class SidebarPage {
     { title: 'Breadcrumbs', url: ['/reference/components', 'breadcrumbs'] },
   ];
 
+  protected readonly collapsed = signal(true);
+
+  protected readonly railEntries: readonly WrSidebarEntry[] = [
+    { title: 'Introduction', icon: 'book', count: 3, url: ['/reference/components', 'button'] },
+    {
+      title: 'Navigation',
+      icon: 'layers',
+      children: [
+        { title: 'Breadcrumbs', url: ['/reference/components', 'breadcrumbs'] },
+        { title: 'Sidebar', url: ['/reference/components', 'sidebar'] },
+        { title: 'Tabs', url: ['/reference/components', 'tabs'] },
+      ],
+    },
+    { title: 'Archive', icon: 'archive', url: ['/reference/components', 'sortable-list'] },
+    { title: 'Table', url: ['/reference/components', 'table'] },
+  ];
+
   /** The current page twice: a level-1 row wears the tint, a nested one the bar. */
   protected readonly toneEntries: readonly WrSidebarEntry[] = [
     { title: 'Sidebar', icon: 'layers', url: ['/reference/components', 'sidebar'] },
@@ -153,6 +185,22 @@ export default class SidebarPage {
   <button wr-btn wrSidebarHeader block color="primary" (click)="create()">New page</button>
   <button wr-btn wrSidebarFooter block outlined (click)="signOut()">Sign out</button>
 </wr-sidebar>`,
+    collapsed: `<wr-layout-sider [(collapsed)]="collapsed" collapsedWidth="3.25rem">
+  <wr-sidebar [entries]="entries" [collapsed]="collapsed()">
+    <wr-btn
+      wrSidebarHeader
+      icon="panel"
+      ghost
+      [attr.aria-expanded]="!collapsed()"
+      [wrTooltip]="collapsed() ? 'Expand' : 'Collapse'"
+      (click)="collapsed.set(!collapsed())"
+    />
+  </wr-sidebar>
+</wr-layout-sider>`,
+    panelHook: `.wr-sidebar {
+  --wr-sidebar-row-color: #fff;
+  --wr-sidebar-panel-bg: #1c2936; // the pages of a collapsed group
+}`,
     tone: `<wr-sidebar [entries]="entries" activeTone="neutral" />`,
     toneHooks: `.wr-sidebar {
   --wr-sidebar-row-active-bg: var(--wr-color-success-soft); // level-1 tint
@@ -245,6 +293,12 @@ export default class SidebarPage {
       description: 'How the current page is painted: the primary tint or a neutral grey.',
       type: "'primary' | 'neutral'",
       default: "'primary'",
+    },
+    {
+      name: 'collapsed',
+      description: 'Icons of level 1 alone: titles as tooltips, groups in a panel beside the icon.',
+      type: 'boolean',
+      default: 'false',
     },
     {
       name: '[wrSidebarHeader]',

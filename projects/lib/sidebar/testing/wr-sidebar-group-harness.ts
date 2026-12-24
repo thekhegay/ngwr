@@ -5,7 +5,7 @@
  * found in the LICENSE file at https://github.com/thekhegay/ngwr/blob/main/LICENSE
  */
 
-import { ComponentHarness, HarnessPredicate } from '@angular/cdk/testing';
+import { ComponentHarness, HarnessPredicate, TestKey } from '@angular/cdk/testing';
 
 import type { WrSidebarGroupHarnessFilters, WrSidebarItemHarnessFilters } from './types';
 import { WrSidebarItemHarness } from './wr-sidebar-item-harness';
@@ -18,6 +18,10 @@ import { WrSidebarItemHarness } from './wr-sidebar-item-harness';
  * its own the whole title row is the toggle. With one, the title is a link and
  * the arrow beside it is a separate button: {@link isLink} tells them apart,
  * and {@link toggle} presses whichever element carries `aria-expanded`.
+ *
+ * In a collapsed sidebar the group is an icon and its rows open in a panel
+ * beside it: {@link open} hovers the icon, {@link close} presses Escape, and
+ * {@link getItems} finds rows only while the panel is open.
  *
  * Open and closed are read from that attribute. The rows of a closed group
  * stay in the DOM, so {@link isContentHidden} is how a spec checks they are out
@@ -39,7 +43,7 @@ export class WrSidebarGroupHarness extends ComponentHarness {
   // come before its body, and the groups nested in it are inside that body.
   private readonly row = this.locatorFor(WrSidebarItemHarness);
   private readonly toggleElement = this.locatorFor('[aria-expanded]');
-  private readonly body = this.locatorFor('.wr-sidebar__group-wrap');
+  private readonly body = this.locatorForOptional('.wr-sidebar__group-wrap');
 
   /** The group's title, trimmed. */
   async getTitle(): Promise<string> {
@@ -76,7 +80,8 @@ export class WrSidebarGroupHarness extends ComponentHarness {
 
   /** Whether the group's rows are out of reach of the keyboard, from `inert` on its body. */
   async isContentHidden(): Promise<boolean> {
-    return (await (await this.body()).getAttribute('inert')) !== null;
+    const body = await this.body();
+    return body ? (await body.getAttribute('inert')) !== null : !(await this.isOpen());
   }
 
   /**
@@ -85,7 +90,10 @@ export class WrSidebarGroupHarness extends ComponentHarness {
    * the question is what a user can reach.
    */
   async getItems(filters: WrSidebarItemHarnessFilters = {}): Promise<WrSidebarItemHarness[]> {
-    return this.locatorForAll(WrSidebarItemHarness.with({ ...filters, ancestor: await this.bodySelector() }))();
+    const items = WrSidebarItemHarness.with({ ...filters, ancestor: await this.bodySelector() });
+    // The panel of a collapsed group renders outside the sidebar.
+    if (await this.isCollapsed()) return this.documentRootLocatorFactory().locatorForAll(items)();
+    return this.locatorForAll(items)();
   }
 
   /** The titles of the rows under this group, in order. */
@@ -94,9 +102,17 @@ export class WrSidebarGroupHarness extends ComponentHarness {
     return Promise.all(items.map(item => item.getTitle()));
   }
 
-  /** Press the toggle. */
+  /** Whether the group is an icon of a collapsed sidebar. */
+  async isCollapsed(): Promise<boolean> {
+    return (await this.toggleElement()).hasClass('wr-popover-trigger');
+  }
+
+  /** Press the toggle, or hover the icon of a collapsed group and press Escape to close it. */
   async toggle(): Promise<void> {
-    await (await this.toggleElement()).click();
+    const toggle = await this.toggleElement();
+    if (!(await this.isCollapsed())) await toggle.click();
+    else if (await this.isOpen()) await toggle.sendKeys(TestKey.ESCAPE);
+    else await toggle.hover();
   }
 
   /** Open the group. An already-open one is left alone. */

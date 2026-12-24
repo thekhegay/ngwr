@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Sidebar"
-  updated="17.2.0"
+  updated="17.13.0"
   description="Navigation drawn from data: pages and groups, three levels deep."
   [keywords]="['sidebar', 'navigation', 'nav', 'wr-sidebar']"
   [labels]="['Component']"
@@ -70,6 +70,38 @@
     <p>
       Behind <code>&#64;if</code>, give each slot element a block of its own: Angular projects a block into a slot only
       when it has one root element.
+    </p>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Collapsed to icons"
+    description="`[collapsed]` leaves the icons of level 1: a title becomes a tooltip, a group opens its pages beside the icon. Bind it to the sider's own `collapsed`."
+  >
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.collapsed },
+        { label: 'SCSS', language: 'scss', code: snippets.panelHook },
+      ]"
+    >
+      <wr-layout class="ngwr-demo-frame ngwr-demo-frame--outlined ngwr-demo-frame--clip" style="height: 20rem">
+        <wr-layout-sider width="15rem" collapsedWidth="3.25rem" [(collapsed)]="collapsed">
+          <wr-sidebar ariaLabel="Collapsed demo" [entries]="railEntries" [collapsed]="collapsed()">
+            <wr-btn
+              wrSidebarHeader
+              icon="panel"
+              ghost
+              [attr.aria-expanded]="!collapsed()"
+              [wrTooltip]="collapsed() ? 'Expand' : 'Collapse'"
+              (click)="collapsed.set(!collapsed())"
+            />
+          </wr-sidebar>
+        </wr-layout-sider>
+        <wr-layout-content>Main content area</wr-layout-content>
+      </wr-layout>
+    </ngwr-doc-snippet>
+    <p>
+      The pages of a group open in a <code>wr-popover</code>, outside the host. Hooks set on
+      <code>.wr-sidebar</code> reach them; a dark sidebar sets <code>--wr-sidebar-panel-bg</code> as well.
     </p>
   </ngwr-doc-section>
 
