@@ -257,6 +257,15 @@ idiom rather than inventing one.
 Because components are `ViewEncapsulation.None`, those classes are **public API** —
 choose them deliberately and don't rename them on a whim.
 
+In TypeScript, `pnpm lint` holds the first of these:
+
+- Members carry no leading or trailing `_`, types carry no `I` or `E` prefix. A
+  private signal behind a public one is `<name>State`, a subject is `<name>Subject`.
+- What must be public but is not for consumers is marked `@internal`, not `_`.
+- A member only its template reads is `protected`. No `enum`: a union.
+- A new observable ends with `$`. The public streams of the refs (`closed`, `moved`,
+  `resized`, `stateChanges`) keep their names.
+
 **Strings & i18n.** Never hard-code user-facing text. Expose overridable `*Label`
 inputs and route built-in strings (including ARIA labels) through the `ngwr/i18n`
 catalog (`wrT`) so consuming apps can localize. Validation messages are the

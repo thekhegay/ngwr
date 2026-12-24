@@ -1,5 +1,5 @@
 <wr-window
-  [model]="ref._model"
+  [model]="ref.model"
   [windowRef]="ref"
   [injector]="childInjector"
   [titleExtra]="config.titleExtra ?? null"
@@ -18,15 +18,15 @@
   hint was a CSS 50% of the layout viewport and the snap was half of
   `innerWidth`, 7.5px apart with a classic scrollbar showing.
 -->
-@if (ref._model.previewRect(); as box) {
+@if (ref.model.previewRect(); as box) {
   <div
     class="wr-window__snap-hint"
-    [attr.data-target]="ref._model.dragTarget()"
+    [attr.data-target]="ref.model.dragTarget()"
     [style.left.px]="box.left"
     [style.top.px]="box.top"
     [style.width.px]="box.width"
     [style.height.px]="box.height"
-    [style.z-index]="ref._model.z() + 1"
+    [style.z-index]="ref.model.z() + 1"
     aria-hidden="true"
   ></div>
 }

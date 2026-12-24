@@ -387,7 +387,7 @@ export class WrWindow implements OnInit {
     // browser; a synthetic one must not bring it back either.
     if (model.state() === 'minimized') return;
     const ref = this.windowRef();
-    if (ref) this.manager._activate(ref, { focus: grab });
+    if (ref) this.manager.activate(ref, { focus: grab });
     if (grab) this.startMove(event);
   }
 
@@ -609,7 +609,7 @@ export class WrWindow implements OnInit {
     event.stopPropagation();
     if (model.keyboardMode()) this.commitKeyboard();
     const ref = this.windowRef();
-    if (ref) this.manager._activate(ref, { focus: true });
+    if (ref) this.manager.activate(ref, { focus: true });
     model.unsnapInPlace();
     const target = event.currentTarget as HTMLElement;
     target.setPointerCapture?.(event.pointerId);
@@ -703,7 +703,7 @@ export class WrWindow implements OnInit {
   startKeyboard(mode: WrWindowKeyboardMode): boolean {
     const model = this.model();
     const ref = this.windowRef();
-    if (ref) this.manager._activate(ref, { focus: false });
+    if (ref) this.manager.activate(ref, { focus: false });
     if (!model.startKeyboard(mode)) return false;
     // Onto the window itself for the length of the mode, the way a desktop
     // does it: left on a button in the body, the Enter that ends the mode

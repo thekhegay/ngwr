@@ -96,13 +96,13 @@ export class WrDrawerRef<C, R = unknown> {
   private readonly focusMonitor: FocusMonitor | null;
 
   /**
-   * @param _overlayRef the overlay the drawer is mounted in.
    * @param injector where the focus hand-back finds the CDK `FocusMonitor`, and
    *   what `keepOpenWhile()` runs its watcher in. `WrDrawerManager.open()` passes
    *   the root injector; a ref built without one cannot be held.
    */
   constructor(
-    private readonly _overlayRef: OverlayRef,
+    /** Underlying overlay ref — escape hatch for advanced cases. */
+    public readonly overlayRef: OverlayRef,
     private readonly injector?: Injector
   ) {
     // Resolved now: the injector may be gone by the time the drawer closes.
@@ -156,8 +156,8 @@ export class WrDrawerRef<C, R = unknown> {
     // A non-modal drawer sends focus back only from inside itself, or when it
     // has been lost: a reader already working on the page stays there. Read
     // before disposal, which takes the focused element out of the page.
-    const returnFocus = this.modal || drawerHasFocus(this._overlayRef) || focusIsLost();
-    this._overlayRef.dispose();
+    const returnFocus = this.modal || drawerHasFocus(this.overlayRef) || focusIsLost();
+    this.overlayRef.dispose();
     // Drop the destroyed component so a retained ref doesn't pin its instance,
     // host element and view in memory.
     this.componentRef = null;
@@ -242,10 +242,5 @@ export class WrDrawerRef<C, R = unknown> {
         complete: () => resolve(undefined),
       });
     });
-  }
-
-  /** Underlying overlay ref — escape hatch for advanced cases. */
-  get overlayRef(): OverlayRef {
-    return this._overlayRef;
   }
 }

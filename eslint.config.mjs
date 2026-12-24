@@ -113,6 +113,31 @@ export default tsEslint.config(
           overrides: { parameterProperties: 'explicit' },
         },
       ],
+      // Google: no `_` on members, no `I` or `E` prefix on types.
+      '@typescript-eslint/naming-convention': [
+        'error',
+        {
+          selector: 'classProperty',
+          format: ['camelCase', 'UPPER_CASE'],
+          leadingUnderscore: 'forbid',
+          trailingUnderscore: 'forbid',
+        },
+        {
+          selector: ['classMethod', 'classicAccessor', 'autoAccessor', 'parameterProperty'],
+          format: ['camelCase'],
+          leadingUnderscore: 'forbid',
+          trailingUnderscore: 'forbid',
+        },
+        // The name belongs to the base class: `_createContainer` is CDK's.
+        { selector: ['classProperty', 'classMethod'], modifiers: ['override'], format: null },
+        { selector: ['class', 'typeParameter'], format: ['PascalCase'] },
+        // Apart from the entry above: a shared one hides `custom`, and `IUser` passes.
+        {
+          selector: ['interface', 'typeAlias'],
+          format: ['PascalCase'],
+          custom: { regex: '^I[A-Z][a-z]', match: false },
+        },
+      ],
 
       // ───── Imports ─────
       'import-x/no-empty-named-blocks': 'error',

@@ -42,12 +42,12 @@ export class WrLoadingBar {
   private readonly count = signal(0);
 
   /** Tween value `[0, 1]` — the bar's actual width. */
-  private readonly _progress = signal(0);
-  readonly progress: Signal<number> = this._progress.asReadonly();
+  private readonly progressState = signal(0);
+  readonly progress: Signal<number> = this.progressState.asReadonly();
 
   readonly state: Signal<WrLoadingState> = computed(() => {
     if (this.count() > 0) return 'running';
-    return this._progress() > 0 ? 'completing' : 'idle';
+    return this.progressState() > 0 ? 'completing' : 'idle';
   });
 
   private timer: ReturnType<typeof setInterval> | null = null;
@@ -76,7 +76,7 @@ export class WrLoadingBar {
     this.count.set(0);
     this.stopTrickle();
     this.clearHold();
-    this._progress.set(0);
+    this.progressState.set(0);
   }
 
   // Internals
@@ -96,13 +96,13 @@ export class WrLoadingBar {
     // `p + (0.9 - p) * 0.08` approaches 0.9 from above, so the bar sat at ~99%
     // and crept backwards for the whole task. A redirecting route guard hits
     // that window on every navigation.
-    this._progress.set(0.08);
+    this.progressState.set(0.08);
     this.timer = setInterval(() => {
-      const p = this._progress();
+      const p = this.progressState();
       // Approach 90% asymptotically — we want the user-visible final jump
       // to clearly indicate completion.
       const next = p + (0.9 - p) * 0.08;
-      this._progress.set(next);
+      this.progressState.set(next);
     }, 150);
   }
 
@@ -126,17 +126,17 @@ export class WrLoadingBar {
     // the HTML is serialized, so there is no 100% worth holding — go straight
     // to rest and leave the markup clean.
     if (!this.isBrowser) {
-      this._progress.set(0);
+      this.progressState.set(0);
       return;
     }
 
-    this._progress.set(1);
+    this.progressState.set(1);
     // Give the bar a moment to render the final 100% width before resetting.
     // The handle is kept so a later cycle's hold is not cut short by this
     // one's leftover timer.
     this.holdTimer = setTimeout(() => {
       this.holdTimer = null;
-      if (this.count() === 0) this._progress.set(0);
+      if (this.count() === 0) this.progressState.set(0);
     }, 220);
   }
 }

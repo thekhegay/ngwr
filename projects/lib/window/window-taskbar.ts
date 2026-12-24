@@ -240,7 +240,7 @@ export class WrWindowTaskbar {
     // So a window minimized with focus inside can hand it to its tab here, a
     // window closed from its tab knows the focus there was its own, and a
     // maximized window stops short of the rail.
-    const unregister = this.manager._registerTaskbar({
+    const unregister = this.manager.registerTaskbar({
       // A folded window's place in the rail is the "+N" button it sits under.
       tabFor: ref => {
         if (this.folded().includes(ref)) return this.more()?.nativeElement ?? null;

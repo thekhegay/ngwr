@@ -122,10 +122,10 @@ export class WrWindowManager implements WrWindowRefHost {
   private openCount = 0;
 
   /** All open windows, in the order they opened. */
-  private readonly _windows = signal<readonly AnyRef[]>([]);
+  private readonly windowsState = signal<readonly AnyRef[]>([]);
 
   /** The window that has the keyboard, or `null`. */
-  private readonly _active = signal<AnyRef | null>(null);
+  private readonly activeState = signal<AnyRef | null>(null);
 
   /**
    * Filled by `restoreLayout` right before it invokes the consumer's
@@ -177,7 +177,7 @@ export class WrWindowManager implements WrWindowRefHost {
   /** All currently-open windows, in the order they opened. */
   // Spelled out rather than `AnyRef` on every public member: the alias is not
   // exported, so the published typings would name `AnyRef$1` to a consumer.
-  readonly windows: Signal<readonly WrWindowRef<unknown, unknown>[]> = this._windows.asReadonly();
+  readonly windows: Signal<readonly WrWindowRef<unknown, unknown>[]> = this.windowsState.asReadonly();
 
   /**
    * The active window — the one that has the keyboard: the last one focused,
@@ -185,11 +185,11 @@ export class WrWindowManager implements WrWindowRefHost {
    * moves to something on the page outside every window, and while the active
    * window is minimized.
    */
-  readonly active: Signal<WrWindowRef<unknown, unknown> | null> = this._active.asReadonly();
+  readonly active: Signal<WrWindowRef<unknown, unknown> | null> = this.activeState.asReadonly();
 
   /** Windows that are minimized AND opted into the taskbar. */
   readonly minimized: Signal<WrWindowRef<unknown, unknown>[]> = computed(() =>
-    this._windows().filter(w => w.taskbarVisible && w.state() === 'minimized')
+    this.windowsState().filter(w => w.taskbarVisible && w.state() === 'minimized')
   );
 
   /** Reserve the next z-index. Strictly increasing across the app's lifetime. */
@@ -232,11 +232,11 @@ export class WrWindowManager implements WrWindowRefHost {
         // A second open is still an open: focus goes to the window, and back to
         // whatever asked for it this time — unless that was the window itself.
         if (config.autoFocus !== false) {
-          if (opener && !existing._overlayRef.overlayElement?.contains(opener)) existing._returnFocus = opener;
-          this._activate(existing);
+          if (opener && !existing.overlayRef.overlayElement?.contains(opener)) existing.returnFocus = opener;
+          this.activate(existing);
         } else {
-          existing._model.unminimize();
-          this._raise(existing);
+          existing.model.unminimize();
+          this.raise(existing);
         }
         return existing as WrWindowRef<C, R>;
       }
@@ -335,7 +335,7 @@ export class WrWindowManager implements WrWindowRefHost {
     // the resize grips, deliberately), the chrome is not: the macOS title bar
     // parks its button cluster with `row-reverse`, which resolves against `dir`,
     // so a stale attribute leaves the dots and the gutter that counterbalances
-    // them on opposite edges. Each `open()` has its own ref, and `_doClose`
+    // them on opposite edges. Each `open()` has its own ref, and `doClose`
     // disposes it, which is what ends this follower.
     wrFollowDirection(overlayRef, this.dir, this.parentInjector);
 
@@ -343,13 +343,13 @@ export class WrWindowManager implements WrWindowRefHost {
     const ref = new WrWindowRef<C, R>(id, overlayRef, model);
     const any = ref as unknown as AnyRef;
     self = any;
-    ref._host = this;
+    ref.host = this;
     ref.taskbarVisible = taskbarOptIn;
 
     // A minimized window is not the one with the keyboard: focus has gone to
     // its taskbar tab, or back to where the window was opened from.
     model.stateChanges.subscribe(state => {
-      if (state === 'minimized' && this._active() === any) this.setActive(null);
+      if (state === 'minimized' && this.activeState() === any) this.setActive(null);
     });
 
     // Provide WR_WINDOW_REF + WR_WINDOW_DATA inside the projected
@@ -374,7 +374,7 @@ export class WrWindowManager implements WrWindowRefHost {
     // pull focus through each of them and leave it in whichever came last.
     const autoFocus = config.autoFocus ?? (pending ? false : 'dialog');
     container.autoFocus = autoFocus === true ? 'dialog' : autoFocus;
-    ref._returnFocus = opener;
+    ref.returnFocus = opener;
 
     // No role on the pane: `<wr-window>` inside it is the named `role="dialog"`,
     // and a second, unnamed one around it read as "dialog > dialog" and tripped
@@ -392,25 +392,25 @@ export class WrWindowManager implements WrWindowRefHost {
     // Wire close → disposal + completion of the result subject. The
     // ref's `close()` already runs the beforeClose hook before reaching
     // this bridge.
-    ref._doClose = result => {
+    ref.doClose = result => {
       // Read before disposal takes the focused element out of the page. Focus
       // goes back only when it was the window's to give: inside it, on its
       // taskbar tab, or already lost. A window closed by code while the reader
       // works elsewhere leaves them there.
-      const back = this.holdsFocus(any) ? ref._returnFocus : null;
-      ref._returnFocus = null;
+      const back = this.holdsFocus(any) ? ref.returnFocus : null;
+      ref.returnFocus = null;
       overlayRef.dispose();
       releaseBounds?.();
-      ref._closed.next(result);
-      ref._closed.complete();
+      ref.closedSubject.next(result);
+      ref.closedSubject.complete();
       model.complete();
-      this._windows.update(list => list.filter(r => r !== any));
-      if (this._active() === any) this.setActive(null);
-      if (this._windows().length === 0) this.unlisten();
+      this.windowsState.update(list => list.filter(r => r !== any));
+      if (this.activeState() === any) this.setActive(null);
+      if (this.windowsState().length === 0) this.unlisten();
       if (back?.isConnected) wrRestoreFocus(back, this.focusMonitor);
     };
 
-    this._windows.update(list => [...list, any]);
+    this.windowsState.update(list => [...list, any]);
 
     return ref;
   }
@@ -421,12 +421,12 @@ export class WrWindowManager implements WrWindowRefHost {
    *
    * @internal
    */
-  _activate(ref: AnyRef, options: { readonly focus?: boolean } = {}): void {
-    if (!this._windows().includes(ref)) return;
-    ref._model.unminimize();
-    this._raise(ref);
+  activate(ref: AnyRef, options: { readonly focus?: boolean } = {}): void {
+    if (!this.windowsState().includes(ref)) return;
+    ref.model.unminimize();
+    this.raise(ref);
     this.setActive(ref);
-    if (options.focus !== false && !ref._model.hasFocus()) ref._focusWindow?.('last');
+    if (options.focus !== false && !ref.model.hasFocus()) ref.focusWindow?.('last');
   }
 
   /**
@@ -436,20 +436,20 @@ export class WrWindowManager implements WrWindowRefHost {
    *
    * @internal
    */
-  _raise(ref: AnyRef): void {
+  raise(ref: AnyRef): void {
     if (ref.z() >= this.topZ) return;
     const z = this.bringToFront();
-    ref._model.z.set(z);
-    const host = ref._overlayRef.hostElement;
+    ref.model.z.set(z);
+    const host = ref.overlayRef.hostElement;
     if (host) host.style.zIndex = String(z);
   }
 
   private setActive(ref: AnyRef | null): void {
-    const previous = this._active();
+    const previous = this.activeState();
     if (previous === ref) return;
-    previous?._model.isActive.set(false);
-    ref?._model.isActive.set(true);
-    this._active.set(ref);
+    previous?.model.isActive.set(false);
+    ref?.model.isActive.set(true);
+    this.activeState.set(ref);
   }
 
   /**
@@ -463,9 +463,9 @@ export class WrWindowManager implements WrWindowRefHost {
   private readonly onFocusIn = (event: FocusEvent): void => {
     const target = event.target;
     if (!(target instanceof Node)) return;
-    const ref = this._windows().find(w => w._overlayRef.overlayElement?.contains(target));
+    const ref = this.windowsState().find(w => w.overlayRef.overlayElement?.contains(target));
     if (ref) {
-      this._raise(ref);
+      this.raise(ref);
       this.setActive(ref);
       return;
     }
@@ -586,12 +586,12 @@ export class WrWindowManager implements WrWindowRefHost {
    */
   private ownsKeyboard(ref: AnyRef): boolean {
     if (!this.isBrowser) return false;
-    const open = this._windows();
+    const open = this.windowsState();
     const active = document.activeElement;
-    const focused = active ? open.find(w => w._overlayRef.overlayElement?.contains(active)) : undefined;
+    const focused = active ? open.find(w => w.overlayRef.overlayElement?.contains(active)) : undefined;
     if (focused) return focused === ref;
     if (active && active !== document.body) return false;
-    const current = this._active();
+    const current = this.activeState();
     if (current && current.state() !== 'minimized') return current === ref;
     let front: AnyRef | null = null;
     for (const w of open) {
@@ -606,7 +606,7 @@ export class WrWindowManager implements WrWindowRefHost {
    *
    * @internal
    */
-  _registerTaskbar(taskbar: WrWindowTaskbarTabs): () => void {
+  registerTaskbar(taskbar: WrWindowTaskbarTabs): () => void {
     this.taskbars.update(list => [...list, taskbar]);
     return () => this.taskbars.update(list => list.filter(t => t !== taskbar));
   }
@@ -619,14 +619,14 @@ export class WrWindowManager implements WrWindowRefHost {
    *
    * @internal
    */
-  _focusAfterMinimize(ref: AnyRef, attempt = 0): void {
+  focusAfterMinimize(ref: AnyRef, attempt = 0): void {
     // A tab the rail has not measured yet can fold on the next pass, and its
     // "+N" is not drawn until the pass after. Wait for those, a few at most,
     // rather than focus what is about to hide or fall back to the opener.
     if (attempt < 3 && this.taskbars().some(taskbar => taskbar.settling(ref))) {
       const active = this.focusedElement();
-      if (active && ref._overlayRef.overlayElement?.contains(active)) active.blur();
-      afterNextRender(() => this._focusAfterMinimize(ref, attempt + 1), { injector: this.parentInjector });
+      if (active && ref.overlayRef.overlayElement?.contains(active)) active.blur();
+      afterNextRender(() => this.focusAfterMinimize(ref, attempt + 1), { injector: this.parentInjector });
       return;
     }
     // The restore button is the row's first: the close button sits after it. A
@@ -634,12 +634,12 @@ export class WrWindowManager implements WrWindowRefHost {
     const tab = this.taskbarTab(ref);
     const restore = tab?.matches('button') ? tab : tab?.querySelector<HTMLElement>('button');
     if (restore) restore.focus();
-    else if (ref._returnFocus?.isConnected) wrRestoreFocus(ref._returnFocus, this.focusMonitor);
+    else if (ref.returnFocus?.isConnected) wrRestoreFocus(ref.returnFocus, this.focusMonitor);
     // Nowhere to go: at least never leave focus parked inside a window that is
     // `display: none`, where it would keep claiming every Escape. Browsers
     // that run the focus fixup rule have already done this.
     const active = this.focusedElement();
-    if (active && ref._overlayRef.overlayElement?.contains(active)) active.blur();
+    if (active && ref.overlayRef.overlayElement?.contains(active)) active.blur();
   }
 
   private taskbarTab(ref: AnyRef): HTMLElement | null {
@@ -662,14 +662,14 @@ export class WrWindowManager implements WrWindowRefHost {
     if (!this.isBrowser) return false;
     const active = this.focusedElement();
     if (!active) return true;
-    return !!ref._overlayRef.overlayElement?.contains(active) || !!this.taskbarTab(ref)?.contains(active);
+    return !!ref.overlayRef.overlayElement?.contains(active) || !!this.taskbarTab(ref)?.contains(active);
   }
 
   // Arranging
 
   /** Windows on screen — not minimized. */
   private onScreen(): AnyRef[] {
-    return this._windows().filter(w => w.state() !== 'minimized');
+    return this.windowsState().filter(w => w.state() !== 'minimized');
   }
 
   /**
@@ -681,7 +681,7 @@ export class WrWindowManager implements WrWindowRefHost {
     const rtl = this.dir?.value === 'rtl';
     const list = this.onScreen().sort((a, b) => a.z() - b.z());
     list.forEach((ref, index) => {
-      const m = ref._model;
+      const m = ref.model;
       m.restore();
       const wa = m.workArea();
       const o = m.options();
@@ -697,7 +697,7 @@ export class WrWindowManager implements WrWindowRefHost {
         width,
         height,
       });
-      this._raise(ref);
+      this.raise(ref);
     });
   }
 
@@ -716,7 +716,7 @@ export class WrWindowManager implements WrWindowRefHost {
     const cols = mode === 'columns' ? n : mode === 'rows' ? 1 : Math.ceil(Math.sqrt(n));
     const rows = Math.ceil(n / cols);
     list.forEach((ref, index) => {
-      const m = ref._model;
+      const m = ref.model;
       m.restore();
       const wa = m.workArea();
       const o = m.options();
@@ -740,12 +740,12 @@ export class WrWindowManager implements WrWindowRefHost {
 
   /** Minimize every window on screen (since v15.1). */
   minimizeAll(): void {
-    for (const ref of this.onScreen()) ref._model.minimize();
+    for (const ref of this.onScreen()) ref.model.minimize();
   }
 
   /** Bring every minimized window back, each to the state it was minimized from (since v15.1). */
   restoreAll(): void {
-    for (const ref of this._windows()) ref._model.unminimize();
+    for (const ref of this.windowsState()) ref.model.unminimize();
   }
 
   /**
@@ -763,24 +763,24 @@ export class WrWindowManager implements WrWindowRefHost {
   }
 
   private cycle(step: 1 | -1): void {
-    const list = this._windows();
+    const list = this.windowsState();
     if (list.length === 0) return;
-    const current = this._active();
+    const current = this.activeState();
     const index = current ? list.indexOf(current) : -1;
     const next = index < 0 ? list[step > 0 ? 0 : list.length - 1] : list[(index + step + list.length) % list.length];
-    this._activate(next);
+    this.activate(next);
   }
 
   /** Close every programmatically-opened window. */
   closeAll(): void {
-    for (const ref of [...this._windows()]) {
+    for (const ref of [...this.windowsState()]) {
       void ref.close();
     }
   }
 
   /** Look up an open window by its `config.id`. Returns `null` when no match. */
   findById(id: string): WrWindowRef<unknown, unknown> | null {
-    return this._windows().find(r => r.id === id) ?? null;
+    return this.windowsState().find(r => r.id === id) ?? null;
   }
 
   /**
@@ -817,15 +817,15 @@ export class WrWindowManager implements WrWindowRefHost {
     // "restore" geometry, and "Restore down" left the window filling the screen
     // with no way back; a minimized window came back from the taskbar as a stub
     // clamped to `minHeight`. The window knows the real numbers all along.
-    const snapshot: WrWindowLayoutSnapshot[] = this._windows().map(ref => ({
+    const snapshot: WrWindowLayoutSnapshot[] = this.windowsState().map(ref => ({
       id: ref.id,
       state: ref.state(),
-      x: ref._model.x(),
-      y: ref._model.y(),
-      width: ref._model.width(),
-      height: ref._model.height(),
+      x: ref.model.x(),
+      y: ref.model.y(),
+      width: ref.model.width(),
+      height: ref.model.height(),
       title: ref.title(),
-      snap: ref._model.snap(),
+      snap: ref.model.snap(),
     }));
     this.storage.set(this.layoutKey(name), snapshot);
   }
@@ -880,7 +880,7 @@ export class WrWindowManager implements WrWindowRefHost {
     // Back to a known 'normal' baseline first, then the geometry, the snap and
     // the state, each written once — the toggles would un-minimize a window
     // that was already minimized.
-    const m = ref._model;
+    const m = ref.model;
     m.restore();
     if (snap.title) m.title.set(snap.title);
     m.resizeTo(snap.width, snap.height);
