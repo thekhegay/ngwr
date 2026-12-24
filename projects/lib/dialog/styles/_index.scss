@@ -97,9 +97,11 @@
   --wr-dialog-title-line-height: var(--wr-text-base-leading);
   // The title as a plate across the window.
   --wr-dialog-title-bg: transparent;
-  --wr-dialog-title-padding: var(--wr-dialog-padding-y) var(--wr-dialog-padding-x);
-  --wr-dialog-content-padding: var(--wr-dialog-padding-y) var(--wr-dialog-padding-x);
-  --wr-dialog-footer-padding: calc(var(--wr-dialog-padding-y) * 0.75) var(--wr-dialog-padding-x);
+  // Unset here: each part falls back to the pair, which resolved on the panel would
+  // ignore a `--wr-dialog-padding-*` set on the part.
+  --wr-dialog-title-padding: initial;
+  --wr-dialog-content-padding: initial;
+  --wr-dialog-footer-padding: initial;
   --wr-dialog-title-font-family: inherit;
   --wr-dialog-title-text-transform: inherit;
   --wr-dialog-title-letter-spacing: inherit;
@@ -251,7 +253,7 @@
 .wr-dialog {
   &__title {
     margin: 0;
-    padding: var(--wr-dialog-title-padding);
+    padding: var(--wr-dialog-title-padding, var(--wr-dialog-padding-y) var(--wr-dialog-padding-x));
     color: var(--wr-dialog-title-color);
     font-size: var(--wr-dialog-title-font-size);
     font-weight: var(--wr-dialog-title-font-weight);
@@ -331,7 +333,7 @@
   &__content {
     // Takes the room a `height` leaves, so the footer sits on the panel's edge.
     flex: 1 1 auto;
-    padding: var(--wr-dialog-content-padding);
+    padding: var(--wr-dialog-content-padding, var(--wr-dialog-padding-y) var(--wr-dialog-padding-x));
     overflow: auto;
     color: var(--wr-dialog-content-color);
     font-size: var(--wr-dialog-content-font-size);
@@ -343,7 +345,7 @@
     align-items: center;
     flex-wrap: wrap;
     gap: var(--wr-dialog-footer-gap);
-    padding: var(--wr-dialog-footer-padding);
+    padding: var(--wr-dialog-footer-padding, calc(var(--wr-dialog-padding-y) * 0.75) var(--wr-dialog-padding-x));
     border-top: 1px solid var(--wr-dialog-border);
 
     &--start {
