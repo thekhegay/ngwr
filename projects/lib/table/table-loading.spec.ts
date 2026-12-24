@@ -121,14 +121,24 @@ describe('WrTable loading modes', () => {
     expect(host().getAttribute('aria-busy')).toBeNull();
   });
 
-  it('announces the loading label as text inside both forms', () => {
-    drawn('overlay', ROWS);
-    expect(overlay()!.getAttribute('role')).toBe('status');
-    expect(overlay()!.textContent).toContain('Refreshing');
+  it('announces the loading label from one status box, whichever form is drawn', async () => {
+    const status = (): HTMLElement[] => [...host().querySelectorAll<HTMLElement>('[role="status"]:not([aria-hidden])')];
+    fixture.componentInstance.loading.set(false);
+    // This table was born loading, so its box holds back for a moment.
+    await new Promise(resolve => setTimeout(resolve, 150));
+    await fixture.whenStable();
+    const [box] = status();
+    expect(box.textContent.trim()).toBe('');
 
-    drawn('bar', ROWS);
-    expect(bar()!.getAttribute('role')).toBe('status');
-    expect(bar()!.textContent.trim()).toBe('Refreshing');
+    fixture.componentInstance.loading.set(true);
+    for (const mode of ['overlay', 'bar'] as const) {
+      drawn(mode, ROWS);
+      await fixture.whenStable();
+      expect(status()).toEqual([box]);
+      expect(box.textContent.trim()).toBe('Refreshing');
+    }
+    // The copy in the veil would be read a second time.
+    expect(bar()!.querySelector('.wr-table__sr-only')!.getAttribute('aria-hidden')).toBe('true');
   });
 
   it('keeps the "no data" row out while a bar runs over an empty table', () => {

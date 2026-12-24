@@ -33,7 +33,7 @@ import { WrHotkey, type WrHotkeyHandle, type WrHotkeySpec } from 'ngwr/hotkey';
 import { wrReadI18nText, useI18nText } from 'ngwr/i18n';
 import { WrIcon } from 'ngwr/icon';
 import { WR_OVERLAY_CONTAINER, WrScrollBlock } from 'ngwr/overlay';
-import { wrIsComposing, wrCheckStyles, wrFoldSearchText, wrRestoreFocus } from 'ngwr/utils';
+import { wrIsComposing, wrCheckStyles, wrFoldSearchText, wrRestoreFocus, wrStatusText } from 'ngwr/utils';
 
 import type { WrCommandItem } from './types';
 
@@ -266,6 +266,16 @@ export class WrCommandPalette {
   protected readonly awaitingQuery = computed(() => this.serverSearch() && this.query().trim().length === 0);
 
   /** Grouped view — what the template renders. */
+  /** The row in place of the list: loading, then a failure, then nothing found. */
+  protected readonly message = computed(() => {
+    if (this.loading()) return this.resolvedLoading();
+    if (this.error()) return this.resolvedError();
+    return this.filtered().length === 0 && !this.awaitingQuery() ? this.resolvedEmpty() : '';
+  });
+
+  private readonly statusEl = viewChild<ElementRef<HTMLElement>>('status');
+  protected readonly statusText = wrStatusText(this.statusEl, () => this.message());
+
   protected readonly buckets = computed<readonly Bucket[]>(() =>
     bucketize(this.clientFilter() ? this.items().filter(item => matches(item, this.query())) : this.items())
   );

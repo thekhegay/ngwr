@@ -30,18 +30,13 @@
         <kbd class="wr-command-palette__hint">{{ resolvedEscHint() }}</kbd>
       </div>
 
-      <!-- The empty row sits OUTSIDE the listbox below, and is a live region.
-           A listbox may only own `option` and `group` children — the same rule
-           the buckets already follow — so this row inside it was an
-           `aria-required-children` critical for every query that matched
-           nothing, and an empty listbox on its own is not. `role="status"` also
-           gets the message spoken while focus stays in the search input. -->
-      @if (loading()) {
-        <div class="wr-command-palette__empty" role="status">{{ resolvedLoading() }}</div>
-      } @else if (error()) {
-        <div class="wr-command-palette__empty" role="status">{{ resolvedError() }}</div>
-      } @else if (filtered().length === 0 && !awaitingQuery()) {
-        <div class="wr-command-palette__empty" role="status">{{ resolvedEmpty() }}</div>
+      <!-- The empty row sits OUTSIDE the listbox below. A listbox may only own
+           `option` and `group` children — the same rule the buckets already
+           follow — so this row inside it was an `aria-required-children`
+           critical for every query that matched nothing, and an empty listbox on
+           its own is not. The status box under the footer says its text. -->
+      @if (message(); as text) {
+        <div class="wr-command-palette__empty">{{ text }}</div>
       }
 
       <div class="wr-command-palette__body" role="listbox" [attr.id]="listboxId">
@@ -101,6 +96,9 @@
       <div class="wr-command-palette__footer">
         <ng-content select="[wrCommandPaletteFooter]" />
       </div>
+
+      <!-- Focus stays in the search input, so a live region is what speaks. -->
+      <span #status class="wr-command-palette__sr-only" role="status">{{ statusText() }}</span>
     </div>
   </div>
 }

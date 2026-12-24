@@ -983,12 +983,17 @@ describe('WrTable loading overlay', () => {
     return (fixture.nativeElement as HTMLElement).querySelector('.wr-table__loading');
   };
 
-  it('announces itself, in English by default', () => {
+  it('announces itself, in English by default', async () => {
     TestBed.configureTestingModule({ providers: [] });
-    const el = overlay();
+    const fixture = TestBed.createComponent(LoadingHost);
+    await fixture.whenStable();
+    // Born loading, so the status box holds back for a moment.
+    await new Promise(resolve => setTimeout(resolve, 150));
+    await fixture.whenStable();
 
-    expect(el?.getAttribute('role')).toBe('status');
-    expect(el?.textContent.trim()).toBe('Loading…');
+    const box = (fixture.nativeElement as HTMLElement).querySelector('span[role="status"]');
+    expect(box?.textContent.trim()).toBe('Loading…');
+    expect(overlay()?.textContent.trim()).toBe('Loading…');
   });
 
   it('marks the TABLE busy, not only the veil', () => {

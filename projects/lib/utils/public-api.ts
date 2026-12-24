@@ -55,6 +55,7 @@ export {
   wrHostAriaLabel,
   wrMarkServerAttrs,
   wrDropServerAttrs,
+  wrStatusText,
 } from './dom';
 export type { WrWatchColorSchemeOptions, WrColorScheme, WrElementSize, WrFocusFirstInvalidOptions } from './dom';
 
