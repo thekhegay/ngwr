@@ -785,7 +785,7 @@ export class WrCascader<T = string> implements FormValueControl<unknown> {
         { originX: 'start', originY: 'bottom', overlayX: 'start', overlayY: 'top' },
         { originX: 'start', originY: 'top', overlayX: 'start', overlayY: 'bottom' },
       ])
-      .withViewportMargin(8)
+      .withViewportMargin(untracked(this.narrow) ? 8 : 0)
       .withPush(true);
 
     this.overlayRef = this.overlay.create({
