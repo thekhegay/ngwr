@@ -105,6 +105,27 @@ describe('a button on a chosen row', () => {
   });
 });
 
+describe('a date panel with a time row', () => {
+  it.each(['brockinger', 'rodkovsky', 'danneburn', 'beckston', 'tanakoike'])(
+    '%s frames both halves in the line of the calendar',
+    theme => {
+      const { of } = themeSheet(theme);
+      const width = of('.wr-calendar').get('--wr-calendar-border-width');
+      expect(width).toBeDefined();
+      expect(of('.wr-date-time-panel__time').get('--wr-date-time-panel-time-border-width')).toBe(width);
+      expect(of('.wr-date-range-panel').get('--wr-date-range-panel-border-width')).toBe(width);
+    }
+  );
+
+  it.each(['tanakoike', 'yamaeda', 'imhof'])('%s closes it in the corners of its pane', theme => {
+    const { of } = themeSheet(theme);
+    const corners = of('.wr-calendar').get('--wr-corners');
+    expect(corners).toBeDefined();
+    expect(of('.wr-date-time-panel__time').get('--wr-corners')).toBe(corners);
+    expect(of('.wr-date-range-panel').get('--wr-corners')).toBe(corners);
+  });
+});
+
 describe('the chips of a field', () => {
   it('beckston gives them no plate, so none shows on the fill of the pointer', () => {
     const { of } = themeSheet('beckston');

@@ -1423,10 +1423,12 @@ $bars: (
 
 #{$scope} .wr-date-time-panel__time {
   --wr-date-time-panel-time-border: #{$ink};
+  --wr-date-time-panel-time-border-width: 3px;
 }
 
 #{$scope} .wr-date-range-panel {
   --wr-date-range-panel-border: #{$ink};
+  --wr-date-range-panel-border-width: 3px;
 }
 
 #{$scope} .wr-date-range-presets {

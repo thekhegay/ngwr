@@ -1626,6 +1626,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
 #{$scope} .wr-date-time-panel__time {
   --wr-date-time-panel-time-border: #{$line};
+  --wr-corners: 0px;
 }
 
 #{$scope} .wr-date-range-panel {
