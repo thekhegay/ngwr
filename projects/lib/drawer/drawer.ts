@@ -400,6 +400,9 @@ export class WrDrawer {
    * reads the backdrop once, in `create()`.
    */
   private show(): void {
+    // A server's overlay outlives hydration when the browser docks: it makes no container of its own to replace it.
+    if (!this.isBrowser) return;
+
     const dock = this.docks();
     const modal = this.hasBackdrop();
 
@@ -413,8 +416,7 @@ export class WrDrawer {
     }
 
     const moving = !!this.surface();
-    // `HTMLElement` is read only in the browser: the server has no such global.
-    const active = this.isBrowser && document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const active = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     // The focused element inside a drawer that moves: it moves along.
     const kept = moving && active && this.surfaceHasFocus() ? active : null;
     if (!moving) this.previouslyFocused = active;
@@ -424,7 +426,7 @@ export class WrDrawer {
     else this.openOverlay(modal, moving);
 
     const surface = this.surface();
-    if (!this.isBrowser || !surface || !this.focusTrap) return;
+    if (!surface || !this.focusTrap) return;
     if (!moving) {
       wrFocusOverlay(surface, this.focusTrap, this.autoFocus(), this.injector);
       return;
@@ -445,7 +447,6 @@ export class WrDrawer {
     this.dockView = this.dockOutlet().createEmbeddedView(this.panelTpl());
     this.syncDock();
     this.host.setAttribute('role', 'complementary');
-    if (!this.isBrowser) return;
 
     this.focusTrap = this.plainFocusTrapFactory.create(this.host, true);
     // On the document, after the overlays' own dispatcher on `<body>`: an Escape
@@ -502,17 +503,15 @@ export class WrDrawer {
     this.overlayRef.attach(portal);
     this.overlayRef.detachments().subscribe(this.order.add(this.overlayRef.hostElement, this.toasts()));
 
-    if (this.isBrowser) {
-      const host = this.overlayRef.overlayElement;
-      // A drawer that was open already does not slide in a second time.
-      if (moving) host.querySelector<HTMLElement>('.wr-drawer__panel')?.style.setProperty('animation', 'none');
-      host.setAttribute('role', 'dialog');
-      if (modal) host.setAttribute('aria-modal', 'true');
-      // Non-modal: a trap with no anchors and no inert strategy, which only
-      // moves focus in — `cdkFocusInitial` honoured the same way — and then
-      // lets Tab carry on out into the page.
-      this.focusTrap = modal ? this.focusTrapFactory.create(host) : this.plainFocusTrapFactory.create(host, true);
-    }
+    const host = this.overlayRef.overlayElement;
+    // A drawer that was open already does not slide in a second time.
+    if (moving) host.querySelector<HTMLElement>('.wr-drawer__panel')?.style.setProperty('animation', 'none');
+    host.setAttribute('role', 'dialog');
+    if (modal) host.setAttribute('aria-modal', 'true');
+    // Non-modal: a trap with no anchors and no inert strategy, which only
+    // moves focus in — `cdkFocusInitial` honoured the same way — and then
+    // lets Tab carry on out into the page.
+    this.focusTrap = modal ? this.focusTrapFactory.create(host) : this.plainFocusTrapFactory.create(host, true);
 
     if (this.closeOnBackdropClick()) {
       this.overlayRef

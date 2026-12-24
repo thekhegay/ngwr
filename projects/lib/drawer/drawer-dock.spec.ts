@@ -253,6 +253,18 @@ describe('WrDrawer dockAt', () => {
     expect(drawer().querySelector('.inside')).toBeNull();
   });
 
+  it.each([WIDE, null])('draws no overlay on the server and keeps the drawer open, dockAt %s', async dockAt => {
+    setup(true, [{ provide: PLATFORM_ID, useValue: 'server' }]);
+    host.dockAt.set(dockAt);
+    host.open.set(true);
+    await fixture.whenStable();
+
+    expect(document.querySelector('.cdk-overlay-container')).toBeNull();
+    expect(backdrop()).toBeNull();
+    expect(pane()).toBeNull();
+    expect(host.open()).toBe(true);
+  });
+
   it('changes the backdrop of an open drawer at once, around the same content', async () => {
     setup(false);
     await openFrom(q('.opener'));
