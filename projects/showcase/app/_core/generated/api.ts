@@ -596,7 +596,7 @@ export const API = {
     { name: "format", description: "Format used for both display and parsing, on both ends. When `null` (default), it is derived from `mode` (`shortDate` / `shortDateTime`), with the hour cycle of `timeFormat` and the seconds of `showSeconds` (`shortDateTime24hSeconds`, …). Pass a named key or raw token string to override. A period mode writes the period when this is `null`.", type: "WrDateFormat | string | null", default: "null" },
     { name: "startPlaceholder", description: "Placeholder for the start input.", type: "string", default: "''" },
     { name: "endPlaceholder", description: "Placeholder for the end input.", type: "string", default: "''" },
-    { name: "ariaLabel", description: "Accessible name of the pair of fields, which become a `role=\"group\"` under it. Each field keeps its own \"Range start\" / \"Range end\" name.", type: "string | null", default: "null" },
+    { name: "ariaLabel", description: "Accessible name of the pair of fields, which become a `role=\"group\"` under it. Each field keeps its own \"Range start\" / \"Range end\" name. Without it, the label of a surrounding `<wr-form-field>` names the group.", type: "string | null", default: "null" },
     { name: "separator", description: "Glyph rendered between the two inputs.", type: "string", default: "'–'" },
     { name: "minDate", description: "Min selectable date, applied to both ends.", type: "Date | null", default: "null" },
     { name: "maxDate", description: "Max selectable date, applied to both ends.", type: "Date | null", default: "null" },
