@@ -383,3 +383,9 @@
     --wr-file-upload-preview-size: 2.5rem;
   }
 }
+
+// Holds the hidden text, or it lies against an outer box and stretches it. No
+// specificity, so a consumer's own `position` wins.
+:where(.wr-file-upload) {
+  position: relative;
+}

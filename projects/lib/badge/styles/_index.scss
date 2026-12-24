@@ -229,3 +229,9 @@
   display: inline-flex;
   vertical-align: middle;
 }
+
+// Holds the hidden text, or it lies against an outer box and stretches it. No
+// specificity, so a consumer's own `position` wins.
+:where(.wr-badge) {
+  position: relative;
+}

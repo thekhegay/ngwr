@@ -642,3 +642,9 @@
     border-block-end: 1px solid var(--wr-date-range-presets-border);
   }
 }
+
+// Holds the hidden text, or it lies against an outer box and stretches it. No
+// specificity, so a consumer's own `position` wins.
+:where(.wr-date-picker, .wr-date-range-picker) {
+  position: relative;
+}
