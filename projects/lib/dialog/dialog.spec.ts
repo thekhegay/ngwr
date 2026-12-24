@@ -829,6 +829,14 @@ describe('WrDialog panel gutter', () => {
     );
   });
 
+  it.each(['title', 'content', 'footer'])('resolves the paddings of the %s on the part itself', part => {
+    // Resolved on the panel, a `--wr-dialog-padding-*` set on the part would be ignored.
+    expect(rules(`.wr-dialog__${part}`)).toMatch(
+      new RegExp(`padding:\\s*var\\(\\s*--wr-dialog-${part}-padding,[^;]*var\\(--wr-dialog-padding-x\\)`)
+    );
+    expect(rules('.wr-dialog-panel')).toMatch(new RegExp(`--wr-dialog-${part}-padding:\\s*initial;`));
+  });
+
   it('grows the content into the room a height leaves', () => {
     expect(rules('.wr-dialog__content')).toMatch(/flex:\s*1 1 auto/);
     expect(rules('.wr-dialog__content')).toMatch(/overflow:\s*auto/);
