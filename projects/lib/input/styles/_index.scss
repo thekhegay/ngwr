@@ -268,7 +268,7 @@
   }
 
   // A pressed button may fill itself, so its label takes the ink of that fill.
-  &__affix.wr-btn:active {
+  &__affix.wr-btn:active:not(.wr-btn--pressed) {
     color: var(--wr-btn-color);
   }
 
