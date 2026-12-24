@@ -587,7 +587,9 @@
             @if (error()) {
               <div class="wr-table__empty-label wr-table__empty-label--error" [style.inline-size.px]="emptyWidth()">
                 <span>{{ resolvedErrorLabel() }}</span>
-                <button wr-btn type="button" size="sm" (click)="retry.emit()">{{ resolvedRetryLabel() }}</button>
+                <button #retryButton wr-btn type="button" size="sm" (click)="retry.emit()">
+                  {{ resolvedRetryLabel() }}
+                </button>
               </div>
             } @else {
               <div class="wr-table__empty-label" [style.inline-size.px]="emptyWidth()">{{ resolvedEmptyLabel() }}</div>

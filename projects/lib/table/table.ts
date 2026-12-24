@@ -64,6 +64,7 @@ import {
   wrIsPrintableKey,
   wrWatchDragCancel,
   wrStatusText,
+  wrRestoreFocus,
 } from 'ngwr/utils';
 
 import { WrTableCell } from './table-cell';
@@ -1647,6 +1648,22 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
       afterNextRender(() => this.focusTable(), { injector: this.injector });
     });
 
+    // "Try again" leaves with the error row. Focus that was on it would fall to
+    // the document, so the scroll area takes it. This runs before the view drops
+    // the button, while it still holds the focus.
+    effect(() => {
+      if (!this.loading() && this.error() && !this.renderRows().length) return;
+      const button = untracked(this.retryEl)?.nativeElement;
+      if (!button?.matches(':focus')) return;
+      afterNextRender(
+        () => {
+          const scroll = this.scrollEl()?.nativeElement;
+          if (scroll) wrRestoreFocus(scroll);
+        },
+        { injector: this.injector }
+      );
+    });
+
     // Re-measure whenever the columns or their rendered widths change. Tables
     // with no pinned column skip the observer entirely.
     effect(onCleanup => {
@@ -2602,6 +2619,9 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
 
   private readonly selectionBarTpl = contentChild(WrTableSelectionBar);
   private readonly selectionBarEl = viewChild<ElementRef<HTMLElement>>('selectionBarEl');
+  private readonly retryEl = viewChild<ElementRef<HTMLButtonElement>, ElementRef<HTMLButtonElement>>('retryButton', {
+    read: ElementRef,
+  });
   private readonly selectCell = viewChild<ElementRef<HTMLElement>>('selectCell');
 
   /** Whether a `[wrTableSelectionBar]` template was projected. */
