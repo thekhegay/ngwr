@@ -1064,7 +1064,8 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     box-sizing: border-box;
     min-height: var(--wr-table-selection-bar-height);
     padding-inline: var(--wr-table-selection-bar-padding-x);
-    border-bottom: 1px solid var(--wr-table-border);
+    // The head's own line, so it runs on under the select cell beside the bar.
+    border-bottom: var(--wr-table-head-border-width) solid var(--wr-table-head-border);
     // Opaque under the tint, so the header does not show through.
     background-color: var(--wr-table-bg);
     background-image: linear-gradient(var(--wr-table-selection-bar-bg), var(--wr-table-selection-bar-bg));
