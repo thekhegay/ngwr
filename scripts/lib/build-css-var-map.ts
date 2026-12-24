@@ -81,6 +81,9 @@ import { blankComments } from './ts-lex';
  */
 const TOKEN_LAYER = new Set(['theme']);
 
+/** A component's hook the token layer also sets, which stays the component's. */
+const REPEATED_BY_THEME = new Set(['--wr-density-field-font-min']);
+
 interface RawDeclaration {
   readonly name: string;
   readonly value: string;
@@ -444,7 +447,7 @@ export function buildCssVarMap(): WrCssVarMap {
 
   const owner = new Map<string, string>();
   for (const [name, candidates] of declarers) {
-    if (themeTokens.has(name)) continue;
+    if (themeTokens.has(name) && !REPEATED_BY_THEME.has(name)) continue;
     const scored = [...candidates]
       .map(entry => {
         const prefixes = [...(blocks.get(entry) ?? [])].filter(b => name.startsWith(`--${b}-`));
