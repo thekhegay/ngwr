@@ -1198,10 +1198,12 @@ $group-not: ':has(.wr-form-field), .wr-schema-form__array > *';
 
 #{$scope} .wr-date-time-panel__time {
   --wr-date-time-panel-time-border: #{$ink};
+  --wr-date-time-panel-time-border-width: 4px;
 }
 
 #{$scope} .wr-date-range-panel {
   --wr-date-range-panel-border: #{$ink};
+  --wr-date-range-panel-border-width: 4px;
 }
 
 #{$scope} .wr-date-range-presets {
@@ -1688,13 +1690,13 @@ $tinted: ();
 // A row under the pointer or chosen has the fill of a quiet button's hover.
 #{$scope} .wr-table__tr .wr-btn:is(#{$ghost}):not(#{$off}, .wr-btn--pressed) {
   --wr-btn-ghost-bg-hover: #{$fill-strong};
-}
-
 
   // A label in ink has the contrast to spare for a press darker than that.
   &:not(#{intent(primary)}, #{intent(success)}, #{intent(warning)}, #{intent(danger)}, #{intent(info)}) {
     --wr-btn-ghost-bg-active: color-mix(in srgb, #{$ink} 10%, #{$fill-strong});
   }
+}
+
 // A pressed quiet button stands on a fill its role's ink is short of 4.5:1 on.
 @each $name in success, danger {
   #{$scope} .wr-btn:is(#{intent($name)}):is(#{$ghost}):not(#{$off}, .wr-btn--pressed):active,

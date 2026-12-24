@@ -1518,10 +1518,14 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
 #{$scope} .wr-date-time-panel__time {
   --wr-date-time-panel-time-border: #{$line};
+  --wr-date-time-panel-time-border-width: 2px;
+  --wr-corners: #{$big};
 }
 
 #{$scope} .wr-date-range-panel {
   --wr-date-range-panel-border: #{$line};
+  --wr-date-range-panel-border-width: 2px;
+  --wr-corners: #{$big};
 }
 
 // The calendar of a range does not shrink with its pane, so it takes what a phone has.

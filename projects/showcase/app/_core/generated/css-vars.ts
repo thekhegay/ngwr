@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2882 hook(s) across 123 page(s). A property is here only when the
+ * 2885 hook(s) across 123 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 86 declaration(s) are one component setting
@@ -1443,6 +1443,8 @@ export const CSS_VARS = {
       { name: "--wr-date-picker-trigger-icon-size", default: "var(--wr-control-font-size-md)", scope: ".wr-date-picker__trigger", overrides: 2 },
       { name: "--wr-date-range-panel-bg", default: "var(--wr-color-surface)", scope: ".wr-date-range-panel--timed", base: false },
       { name: "--wr-date-range-panel-border", default: "var(--wr-border-base)", scope: ".wr-date-range-panel--timed", base: false },
+      { name: "--wr-date-range-panel-border-width", default: "1px", scope: ".wr-date-range-panel--timed", base: false },
+      { name: "--wr-date-range-panel-calendar-bg", default: "transparent", scope: ".wr-date-range-panel--timed", base: false },
       { name: "--wr-date-range-panel-radius", default: "var(--wr-border-radius-base)", scope: ".wr-date-range-panel--timed", base: false },
       { name: "--wr-date-range-panel-time-gap", default: "var(--wr-space-xs)", scope: ".wr-date-range-panel__time" },
       { name: "--wr-date-range-panel-time-label-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-date-range-panel__time-label" },
@@ -1471,6 +1473,7 @@ export const CSS_VARS = {
       { name: "--wr-date-range-presets-width", default: "9rem", scope: ".wr-date-range-presets" },
       { name: "--wr-date-time-panel-time-bg", default: "var(--wr-color-surface)", scope: ".wr-date-time-panel__time" },
       { name: "--wr-date-time-panel-time-border", default: "var(--wr-border-base)", scope: ".wr-date-time-panel__time" },
+      { name: "--wr-date-time-panel-time-border-width", default: "1px", scope: ".wr-date-time-panel__time" },
       { name: "--wr-date-time-panel-time-padding", default: "var(--wr-space-md)", scope: ".wr-date-time-panel__time" },
       { name: "--wr-date-time-panel-time-radius", default: "var(--wr-border-radius-base)", scope: ".wr-date-time-panel__time" },
       { name: "--wr-time-picker-bg", default: "var(--wr-color-surface)", scope: ".wr-time-picker" },

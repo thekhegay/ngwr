@@ -1750,6 +1750,7 @@ $own-fill: '.wr-tag, .wr-badge, .wr-alert, .wr-btn:not(#{$ghost}), .wr-chip, .wr
 
 #{$scope} .wr-date-range-panel {
   --wr-date-range-panel-bg: #{$page};
+  --wr-date-range-panel-calendar-bg: #{$card};
   --wr-date-range-panel-border: #{$k};
   --wr-corners: 0px;
 }

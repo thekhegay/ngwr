@@ -477,6 +477,7 @@
   &__time {
     --wr-date-time-panel-time-padding: var(--wr-space-md);
     --wr-date-time-panel-time-border: var(--wr-border-base);
+    --wr-date-time-panel-time-border-width: 1px;
     --wr-date-time-panel-time-radius: var(--wr-border-radius-base);
     --wr-date-time-panel-time-bg: var(--wr-color-surface);
 
@@ -484,16 +485,15 @@
     justify-content: center;
     padding: var(--wr-date-time-panel-time-padding);
     background: var(--wr-date-time-panel-time-bg);
-    border: 1px solid var(--wr-date-time-panel-time-border);
+    border: var(--wr-date-time-panel-time-border-width) solid var(--wr-date-time-panel-time-border);
     border-top: 0;
-    border-radius: 0 0 var(--wr-date-time-panel-time-radius) var(--wr-date-time-panel-time-radius);
+    @include theme.smooth-br(var(--wr-date-time-panel-time-radius));
+  }
 
-    // The squircle of `theme.smooth-br`, on the two corners the row closes.
-    @supports (corner-shape: squircle) {
-      corner-shape: var(--wr-corner-shape);
-      border-radius: 0 0 calc(var(--wr-date-time-panel-time-radius) * var(--wr-corner-scale))
-        calc(var(--wr-date-time-panel-time-radius) * var(--wr-corner-scale));
-    }
+  // The row closes the two lower corners, the calendar has the upper ones.
+  > .wr-date-time-panel__time {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
   }
 }
 
@@ -511,17 +511,19 @@
   &--presets {
     --wr-date-range-panel-bg: var(--wr-color-surface);
     --wr-date-range-panel-border: var(--wr-border-base);
+    --wr-date-range-panel-border-width: 1px;
+    --wr-date-range-panel-calendar-bg: transparent;
     --wr-date-range-panel-radius: var(--wr-border-radius-base);
 
     background: var(--wr-date-range-panel-bg);
-    border: 1px solid var(--wr-date-range-panel-border);
+    border: var(--wr-date-range-panel-border-width) solid var(--wr-date-range-panel-border);
     @include theme.smooth-br(var(--wr-date-range-panel-radius));
     max-width: 100%;
 
     > .wr-calendar {
       width: auto;
       min-width: var(--wr-calendar-width);
-      background: transparent;
+      background: var(--wr-date-range-panel-calendar-bg);
       border: 0;
       border-radius: 0;
     }
