@@ -73,6 +73,7 @@ const NESTED: readonly WrSidebarEntry[] = [
     [defaultGroupIcon]="defaultGroupIcon()"
     [defaultItemIcon]="defaultItemIcon()"
     [activeTone]="activeTone()"
+    [collapsed]="collapsed()"
   />`,
 })
 class Host {
@@ -83,6 +84,7 @@ class Host {
   readonly defaultGroupIcon = signal<string | null>(null);
   readonly defaultItemIcon = signal<string | null>(null);
   readonly activeTone = signal<WrSidebarActiveTone>('primary');
+  readonly collapsed = signal(false);
 }
 
 /**
@@ -1048,6 +1050,140 @@ describe('WrSidebar', () => {
       expect(isOpen('Controls')).toBe(true);
       expect(isOpen('Data')).toBe(false);
     });
+  });
+});
+
+describe('WrSidebar collapsed', () => {
+  let fixture: ReturnType<typeof TestBed.createComponent<Host>>;
+  let router: Router;
+
+  const host = (): HTMLElement => (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('wr-sidebar')!;
+  const rows = (): HTMLElement[] => [...host().querySelectorAll<HTMLElement>('.wr-sidebar__row')];
+  const panel = (): HTMLElement | null => document.querySelector<HTMLElement>('.wr-sidebar--panel');
+  const tooltip = (): string | undefined => document.querySelector('.wr-tooltip')?.textContent.trim();
+  const settle = async (): Promise<void> => {
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+  };
+  const hover = async (el: HTMLElement): Promise<void> => {
+    el.dispatchEvent(new MouseEvent('mouseenter'));
+    el.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
+    await settle();
+  };
+
+  beforeEach(async () => {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter(['', 'components', 'input', 'editor', 'graph'].map(path => ({ path, component: Page }))),
+        provideWrIcons([wrSvgIcon('folder', ICON)]),
+      ],
+    });
+    router = TestBed.inject(Router);
+    fixture = TestBed.createComponent(Host);
+    fixture.componentInstance.entries.set(NESTED);
+    fixture.componentInstance.collapsed.set(true);
+    await settle();
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    fixture.destroy();
+  });
+
+  it('draws level 1 alone and keeps every name', () => {
+    expect(host().classList).toContain('wr-sidebar--collapsed');
+    expect(rows().map(spoken)).toEqual(['Home', 'Components, 12 pages']);
+  });
+
+  it('stands the first letter of the title in for a missing icon', () => {
+    const [home, components] = rows();
+    expect(home.querySelector('.wr-sidebar__letter')!.textContent).toBe('H');
+    expect(components.querySelector('.wr-sidebar__letter')).toBeNull();
+    expect(components.querySelector('wr-icon')).not.toBeNull();
+  });
+
+  it('opens the pages of a group beside its icon, and closes them after the navigation', async () => {
+    const [, components] = rows();
+    expect([components.getAttribute('aria-expanded'), panel()]).toEqual(['false', null]);
+
+    await hover(components);
+
+    expect(components.getAttribute('aria-expanded')).toBe('true');
+    expect(panel()!.classList).toContain('wr-sidebar');
+    expect(panel()!.querySelector('.wr-sidebar__heading')!.textContent).toBe('Components');
+    const graph = [...panel()!.querySelectorAll('a')].find(a => a.textContent.includes('Graph'))!;
+
+    graph.click();
+    await settle();
+
+    expect([router.url, panel()]).toEqual(['/graph', null]);
+  });
+
+  it('opens a nested group inside the panel', async () => {
+    await hover(rows()[1]);
+    const form = panel()!.querySelector<HTMLButtonElement>('button[aria-controls]')!;
+    expect(form.getAttribute('aria-expanded')).toBe('false');
+
+    form.click();
+    await settle();
+
+    expect(form.getAttribute('aria-expanded')).toBe('true');
+    expect(
+      panel()!
+        .querySelector(`#${form.getAttribute('aria-controls')!}`)!
+        .hasAttribute('inert')
+    ).toBe(false);
+  });
+
+  it('marks and announces the group that holds the current page, open or not at full width', async () => {
+    await router.navigateByUrl('/input');
+    await settle();
+
+    const [, components] = rows();
+    expect(components.classList).toContain('wr-sidebar__row--holds-active');
+    expect(spoken(components)).toBe('Components, 12 pages, contains the current page');
+  });
+
+  it('puts the page of a group with a url on the heading of its panel', async () => {
+    fixture.componentInstance.entries.set([
+      { title: 'Components', url: ['/components'], children: [{ title: 'Graph', url: ['/graph'] }] },
+    ]);
+    await router.navigateByUrl('/components');
+    await settle();
+    expect(rows()[0].classList).toContain('wr-sidebar__row--holds-active');
+
+    await hover(rows()[0]);
+
+    const heading = panel()!.querySelector('a.wr-sidebar__heading')!;
+    expect([heading.getAttribute('href'), heading.getAttribute('aria-current')]).toEqual(['/components', 'page']);
+  });
+
+  it('shows the title of a page as a tooltip, and none for a group', () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    const [home, components] = rows();
+
+    components.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
+    fixture.detectChanges();
+    vi.advanceTimersByTime(500);
+    fixture.detectChanges();
+    expect(tooltip()).toBeUndefined();
+
+    home.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
+    fixture.detectChanges();
+    vi.advanceTimersByTime(500);
+    fixture.detectChanges();
+    expect(tooltip()).toBe('Home');
+  });
+
+  it('goes back to the open groups at full width', async () => {
+    await router.navigateByUrl('/graph');
+    fixture.componentInstance.collapsed.set(false);
+    await settle();
+
+    expect(host().classList).not.toContain('wr-sidebar--collapsed');
+    expect(host().querySelector('button[aria-controls]')!.getAttribute('aria-expanded')).toBe('true');
+    expect(host().querySelector('.wr-sidebar__letter')).toBeNull();
   });
 });
 

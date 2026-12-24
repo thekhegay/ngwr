@@ -1585,6 +1585,7 @@ export const API = {
     { name: "autoExpand", description: "Open every group above the current route, once per navigation: a group the user closes stays closed until the route changes.", type: "boolean", default: "true" },
     { name: "autoCollapse", description: "Close the groups the previous navigation opened when the next one leaves them, so a long nav does not keep every visited section expanded. A group the user opened or closed by hand is never closed for them. Needs `autoExpand`.", type: "boolean", default: "false" },
     { name: "activeTone", description: "How the current page is painted: the primary tint, or with `'neutral'` a grey one that leaves the primary to the page's own actions. Either way the four `--wr-sidebar-row-active-*` hooks take any colour.", type: "WrSidebarActiveTone", default: "'primary'" },
+    { name: "collapsed", description: "Draw level 1 as icons alone, for a narrow sider: bind it to the sider's own `collapsed`. A title becomes a tooltip, a group opens its pages in a panel beside the icon, and a count moves to the icon's corner. The badge and the subtitle wait for the full width. A row with no icon shows the first letter of its title.", type: "boolean", default: "false" },
   ],
   // <wr-skeleton>
   WrSkeleton: [
