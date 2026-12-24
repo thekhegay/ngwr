@@ -57,14 +57,18 @@ reactive forms bind too, with limits the
   dependencies.
 - [Theming](https://ngwr.dev/guides/theming) through `--wr-*` CSS custom
   properties, with light and dark modes that follow `color-scheme`.
+- Opt-in [themes](https://ngwr.dev/themes) that restyle the whole catalog, each
+  in light and dark.
 - Keyboard and screen reader support based on the WAI-ARIA patterns.
-- Translatable built-in labels and right-to-left layouts.
-- Angular CDK [test harnesses](https://ngwr.dev/guides/testing) for the form
-  controls and overlays.
+- Built-in [translations](https://ngwr.dev/guides/translations), dates and
+  numbers that follow the chosen language, and right-to-left layouts.
+- Angular CDK [test harnesses](https://ngwr.dev/guides/testing) for form
+  controls, overlays, tables, navigation and charts.
 
-Browse the [components](https://ngwr.dev/reference/components) and
-[charts](https://ngwr.dev/charts) with live demos. Directives, pipes, services
-and validators are in the [reference](https://ngwr.dev/reference).
+Browse the [components](https://ngwr.dev/reference/components),
+[charts](https://ngwr.dev/charts) and [animations](https://ngwr.dev/animations)
+with live demos. Directives, pipes, services and validators are in the
+[reference](https://ngwr.dev/reference).
 
 ## Installation
 
@@ -104,6 +108,9 @@ where `$base-colors` goes.
 @use 'ngwr/checkbox';
 ```
 
+`ng g ngwr:component-style select` adds the line for a component in the right
+place.
+
 Utilities are opt-in. Write them below `@use 'ngwr/theme'`, since some of them
 load the token layer too:
 
@@ -114,6 +121,21 @@ load the token layer too:
 @use 'ngwr/typography-utilities'; // .wr-text-*, .wr-font-* classes
 @use 'ngwr/breakpoints' as bp; // Sass mixins only, no CSS output
 ```
+
+## Themes
+
+A theme is one more stylesheet, loaded after `ngwr/theme`:
+
+```scss
+@use 'ngwr/themes/ramsive';
+```
+
+Put `data-wr-theme="ramsive"` on `<html>` to turn it on. Without the attribute
+you get the default look. To let people switch, inject `WrTheme` from
+`ngwr/theme` and call `setName('ramsive')`, or `setName(null)` to go back.
+
+See them all at [ngwr.dev/themes](https://ngwr.dev/themes). The
+[themes guide](https://ngwr.dev/guides/themes) shows how to write your own.
 
 ## Configuration
 
