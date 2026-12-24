@@ -1441,11 +1441,6 @@ $bar:
   .wr-stepper__header--active:not(.wr-stepper__header--completed) .wr-stepper__indicator {
     --wr-stepper-indicator-shadow: #{inset($page, 3px)};
   }
-
-  // The component inks the line after the current step too.
-  .wr-stepper__header:not(.wr-stepper__header--completed) .wr-stepper__connector {
-    --wr-stepper-accent: #{$dots};
-  }
 }
 
 #{$scope} .wr-breadcrumbs {

@@ -1801,14 +1801,9 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     --wr-stepper-label-font-weight: 400;
   }
 
-  // The way behind is a solid line. The way ahead of the current step keeps
-  // its dashes, which the component would paint over in the accent.
+  // The way behind is a solid line, the way ahead keeps its dashes.
   .wr-stepper__header--completed .wr-stepper__connector {
     --wr-stepper-connector-image: none;
-  }
-
-  .wr-stepper__header:not(.wr-stepper__header--completed) .wr-stepper__connector {
-    --wr-stepper-accent: transparent;
   }
 
   // The dot stands for the number of the current step. A fault and a done

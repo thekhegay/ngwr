@@ -1456,11 +1456,6 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   .wr-stepper__header--active .wr-stepper__label {
     --wr-stepper-label-font-style: italic;
   }
-
-  // The component inks the line after the current step too.
-  .wr-stepper__header:not(.wr-stepper__header--completed) .wr-stepper__connector {
-    --wr-stepper-accent: #{$line};
-  }
 }
 
 #{$scope} .wr-breadcrumbs {

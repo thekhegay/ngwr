@@ -5,6 +5,9 @@ import { provideWrI18n, provideWrI18nStaticLoader } from 'ngwr/i18n';
 import { wrRu } from 'ngwr/i18n/ru';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
+import { compileSass } from '../spec-sass';
+import { declarations, rules, strip } from '../themes/spec-theme';
+
 import { WrStep } from './step';
 import { WrStepper } from './stepper';
 import type { WrStepStatus } from './types';
@@ -489,5 +492,23 @@ describe('WrStepper step status', () => {
     expect(fixture.componentInstance.active()).toBe(0);
     expect(items()[0].classList.contains('wr-stepper__header--error')).toBe(true);
     expect(items()[0].classList.contains('wr-stepper__header--active')).toBe(true);
+  });
+});
+
+describe('the line between two steps', () => {
+  const painted = rules(strip(compileSass(`@use 'stepper/styles';`))).filter(
+    rule =>
+      declarations(rule.body).get('background')?.includes('--wr-stepper-accent') && rule.selector.includes('connector')
+  );
+
+  it('takes the accent after a completed step and not after the current one', async () => {
+    TestBed.configureTestingModule({ imports: [Host] });
+    const fixture = TestBed.createComponent(Host);
+    fixture.componentInstance.active.set(1);
+    await fixture.whenStable();
+
+    const root = fixture.nativeElement as HTMLElement;
+    const lines = [...root.querySelectorAll('.wr-stepper__connector')];
+    expect(lines.map(line => painted.some(rule => line.matches(rule.selector)))).toEqual([true, false]);
   });
 });

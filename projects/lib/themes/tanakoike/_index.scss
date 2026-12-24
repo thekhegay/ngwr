@@ -1723,11 +1723,6 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   .wr-stepper__header--completed .wr-stepper__connector {
     --wr-stepper-connector-width: 7px;
   }
-
-  // The line after the step at work is still ahead.
-  .wr-stepper__header:not(.wr-stepper__header--completed) .wr-stepper__connector {
-    --wr-stepper-accent: #{$hair};
-  }
 }
 
 #{$scope} .wr-breadcrumbs {

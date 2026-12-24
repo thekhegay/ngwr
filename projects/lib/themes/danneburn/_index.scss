@@ -1405,11 +1405,6 @@ $foot-ring:
   .wr-stepper__connector {
     --wr-stepper-connector-margin-inline: 0px;
   }
-
-  // The line after the step at work is still ahead.
-  .wr-stepper__header:not(.wr-stepper__header--completed) .wr-stepper__connector {
-    --wr-stepper-accent: #{$hair};
-  }
 }
 
 #{$scope} .wr-breadcrumbs {

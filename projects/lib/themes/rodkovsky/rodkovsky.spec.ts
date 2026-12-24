@@ -1020,11 +1020,6 @@ describe('rodkovsky theme', { timeout: COMPILE_TIMEOUT }, () => {
 
   it('hatches the line ahead of the current step', () => {
     expect(themeOf('.wr-stepper').get('--wr-stepper-connector')).toBe('var(--wr-rodkovsky-hatch)');
-    expect(
-      themeOf('.wr-stepper .wr-stepper__header:not(.wr-stepper__header--completed) .wr-stepper__connector').get(
-        '--wr-stepper-accent'
-      )
-    ).toBe('var(--wr-rodkovsky-hatch)');
   });
 
   it('keeps the rings of a radar, which are its scale', () => {
