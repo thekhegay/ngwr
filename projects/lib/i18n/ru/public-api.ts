@@ -404,6 +404,7 @@ export const wrRu: WrI18nCatalog = {
     restoreDown: 'Восстановить размер',
     restoreWindow: 'Восстановить {{title}}',
     closeWindow: 'Закрыть окно',
+    closeNamed: 'Закрыть {{title}}',
     untitled: 'Без названия',
     taskbar: 'Свёрнутые окна',
     taskbarAll: 'Открытые окна',

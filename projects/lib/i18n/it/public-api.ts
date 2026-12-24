@@ -405,6 +405,7 @@ export const wrIt: WrI18nCatalog = {
     restoreDown: 'Ripristina le dimensioni',
     restoreWindow: 'Ripristina {{title}}',
     closeWindow: 'Chiudi finestra',
+    closeNamed: 'Chiudi {{title}}',
     untitled: 'Senza titolo',
     taskbar: 'Finestre ridotte a icona',
     taskbarAll: 'Finestre aperte',

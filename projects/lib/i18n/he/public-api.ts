@@ -410,6 +410,7 @@ export const wrHe: WrI18nCatalog = {
     restoreDown: 'שחזור הגודל',
     restoreWindow: 'שחזור {{title}}',
     closeWindow: 'סגירת החלון',
+    closeNamed: 'סגירת {{title}}',
     untitled: 'ללא שם',
     taskbar: 'חלונות ממוזערים',
     taskbarAll: 'חלונות פתוחים',

@@ -500,6 +500,7 @@ export const wrEn: WrI18nCatalog = {
     restoreDown: 'Restore down',
     restoreWindow: 'Restore {{title}}',
     closeWindow: 'Close window',
+    closeNamed: 'Close {{title}}',
     untitled: 'Untitled',
     taskbar: 'Minimized windows',
     taskbarAll: 'Open windows',

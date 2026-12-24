@@ -401,6 +401,7 @@ export const wrPt: WrI18nCatalog = {
     restoreDown: 'Restaurar tamanho',
     restoreWindow: 'Restaurar {{title}}',
     closeWindow: 'Fechar janela',
+    closeNamed: 'Fechar {{title}}',
     untitled: 'Sem título',
     taskbar: 'Janelas minimizadas',
     taskbarAll: 'Janelas abertas',

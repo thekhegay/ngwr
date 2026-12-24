@@ -916,6 +916,21 @@ describe('WrWindow focus', () => {
       expect(manager.windows().map(w => `${w.id}:${w.state()}`)).toEqual(['inbox:normal', 'editor:minimized']);
     });
 
+    it('names each tab’s close button after its window', () => {
+      const ref = manager.open(FormBody, { title: 'Inbox', os: 'windows' });
+      TestBed.tick();
+      q('.wr-window__chrome-action--minimize')!.click();
+      TestBed.tick();
+      const close = q('.wr-window-taskbar__tab-close')!;
+
+      expect(close.getAttribute('aria-label')).toBe('Close Inbox');
+
+      ref.setTitle('');
+      TestBed.tick();
+
+      expect(close.getAttribute('aria-label')).toBe('Close window');
+    });
+
     it('returns to the opener when the window is closed from its tab', () => {
       manager.open(FormBody, { title: 'Inbox', os: 'windows' });
       TestBed.tick();

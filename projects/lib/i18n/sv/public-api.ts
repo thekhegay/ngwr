@@ -396,6 +396,7 @@ export const wrSv: WrI18nCatalog = {
     restoreDown: 'Återställ nedåt',
     restoreWindow: 'Återställ {{title}}',
     closeWindow: 'Stäng fönstret',
+    closeNamed: 'Stäng {{title}}',
     untitled: 'Namnlös',
     taskbar: 'Minimerade fönster',
     taskbarAll: 'Öppna fönster',

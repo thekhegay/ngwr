@@ -391,6 +391,7 @@ export const wrZh: WrI18nCatalog = {
     restoreDown: '向下还原',
     restoreWindow: '还原 {{title}}',
     closeWindow: '关闭窗口',
+    closeNamed: '关闭{{title}}',
     untitled: '无标题',
     taskbar: '已最小化的窗口',
     taskbarAll: '已打开的窗口',

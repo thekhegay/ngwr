@@ -412,6 +412,7 @@ export const wrTr: WrI18nCatalog = {
     restoreDown: 'Eski boyutuna getir',
     restoreWindow: '{{title}} penceresini geri yükle',
     closeWindow: 'Pencereyi kapat',
+    closeNamed: '{{title}} penceresini kapat',
     untitled: 'Adsız',
     taskbar: 'Küçültülmüş pencereler',
     taskbarAll: 'Açık pencereler',

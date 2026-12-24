@@ -397,6 +397,7 @@ export const wrEs: WrI18nCatalog = {
     restoreDown: 'Restaurar tamaño',
     restoreWindow: 'Restaurar {{title}}',
     closeWindow: 'Cerrar la ventana',
+    closeNamed: 'Cerrar {{title}}',
     untitled: 'Sin título',
     taskbar: 'Ventanas minimizadas',
     taskbarAll: 'Ventanas abiertas',
