@@ -19,7 +19,8 @@
 // The refusal's live region — a screen reader's copy of what the border says. One
 // element per block, since a BEM class is public API: the range picker's is its own.
 .wr-date-picker__sr-only,
-.wr-date-range-picker__sr-only {
+.wr-date-range-picker__sr-only,
+.wr-time-picker__sr-only {
   @include theme.visually-hidden;
 }
 
@@ -315,6 +316,7 @@
   --wr-time-picker-label-font-size: var(--wr-text-sm);
   --wr-time-picker-label-font-weight: var(--wr-font-weight-semibold);
 
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: var(--wr-time-picker-gap);
