@@ -17,6 +17,7 @@ import {
   effect,
   inject,
   input,
+  linkedSignal,
   model,
   output,
   signal,
@@ -376,6 +377,18 @@ export class WrCalendar implements FormValueControl<WrCalendarValue> {
     }
   });
 
+  /**
+   * What the header buttons last moved to, for the hidden status. Empty again as
+   * soon as the title changes by any other route.
+   */
+  protected readonly navigated = linkedSignal({ source: this.headerLabel, computation: () => '' });
+
+  private sayTitle(): void {
+    const title = this.headerLabel();
+    // A live region is silent about the text it already holds.
+    this.navigated.set(this.navigated() === title ? `${title}\u00a0` : title);
+  }
+
   private readonly headerText = useI18nFormatter('calendar.header', '{{month}} {{year}}');
   private readonly yearRangeText = useI18nFormatter('calendar.yearRange', '{{from}} – {{to}}');
   private readonly dayLabelText = useI18nFormatter('calendar.dayLabel', '{{weekday}}, {{date}}');
@@ -578,12 +591,14 @@ export class WrCalendar implements FormValueControl<WrCalendarValue> {
   protected prev(): void {
     this.viewDate.set(this.stepViewDate(-1));
     this.carryCursorIntoView();
+    this.sayTitle();
   }
 
   /** Header `›` button — steps by month / year / decade based on the active view. */
   protected next(): void {
     this.viewDate.set(this.stepViewDate(1));
     this.carryCursorIntoView();
+    this.sayTitle();
   }
 
   /**
@@ -771,6 +786,7 @@ export class WrCalendar implements FormValueControl<WrCalendarValue> {
     this.onCellClick(today);
     this.viewDate.set(today);
     this.setViewMode('day');
+    this.sayTitle();
   }
 
   protected isToday(date: Date): boolean {
