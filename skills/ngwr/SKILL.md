@@ -179,9 +179,9 @@ Apps on ngwr keep writing these, and each one already ships.
   the `wrNumber` and `wrDate` pipes, which follow the interface language,
   `import { WrNumber, WrDate } from 'ngwr/pipes'`. In TypeScript,
   `wrFormatNumber` and `wrFormatDate` take a locale.
-- CSS that turns a dialog into a bottom sheet on a phone:
-  `dialog.open(Edit, { sheetAt: '(max-width: 40rem)' })`, or
-  `withDialog({ sheetAt })` for every dialog.
+- CSS that turns a dialog into a bottom sheet or a full screen on a phone:
+  `dialog.open(Edit, { sheetAt: '(max-width: 40rem)' })` or `fullscreenAt`,
+  and `withDialog()` takes both for every dialog.
 - CSS that lets a table header wrap: `--wr-table-head-white-space: normal` on
   the table. A title too long for a fixed column shrinks with `layout="fixed"`.
 - `backdrop-filter: none` on `.wr-dialog-backdrop`:

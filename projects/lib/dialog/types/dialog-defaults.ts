@@ -10,6 +10,6 @@ import type { WrDialogOptions } from './dialog-options';
 /**
  * App-wide dialog defaults, passed to `provideWr(withDialog(...))`. `size`
  * applies to `open()` only: `confirm()` and `alert()` take their own.
- * `sheetAt` applies to all three.
+ * `sheetAt` and `fullscreenAt` apply to all three.
  */
-export type WrDialogDefaults = Pick<WrDialogOptions, 'tabTitle' | 'autoFocus' | 'size' | 'sheetAt'>;
+export type WrDialogDefaults = Pick<WrDialogOptions, 'tabTitle' | 'autoFocus' | 'size' | 'sheetAt' | 'fullscreenAt'>;

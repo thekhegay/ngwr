@@ -53,6 +53,10 @@ import type {
 const DEFAULT_PANEL_CLASS = 'wr-dialog-panel';
 const DEFAULT_BACKDROP_CLASS = 'wr-dialog-backdrop';
 const SHEET_CLASS = 'wr-dialog-panel--sheet';
+const FULLSCREEN_CLASS = 'wr-dialog-panel--fullscreen';
+
+/** What the panel is under its `sheetAt` and `fullscreenAt` queries. */
+type Shape = 'box' | 'sheet' | 'fullscreen';
 
 /**
  * Opens dialog components in an isolated ngwr overlay.
@@ -101,11 +105,11 @@ export class WrDialog {
     size: WrDialogSize | undefined
   ): WrDialogRef<C, R> {
     const sheetAt = options.sheetAt === undefined ? this.defaults.sheetAt : options.sheetAt;
-    // Resolved only for a dialog that asks: constructing `WrPlatform` attaches listeners.
-    const sheet = sheetAt ? this.parentInjector.get(WrPlatform).media(sheetAt) : null;
-    const asSheet = sheet ? untracked(sheet) : false;
+    const fullscreenAt = options.fullscreenAt === undefined ? this.defaults.fullscreenAt : options.fullscreenAt;
+    const shape = this.shapeOf(sheetAt, fullscreenAt);
+    const initial = shape ? untracked(shape) : 'box';
     const overlayRef: OverlayRef = this.overlay.create({
-      positionStrategy: this.positionOf(asSheet),
+      positionStrategy: this.positionOf(initial),
       scrollStrategy: this.scrollBlock.strategy(),
       hasBackdrop: true,
       backdropClass: DEFAULT_BACKDROP_CLASS,
@@ -114,9 +118,9 @@ export class WrDialog {
         size ? `${DEFAULT_PANEL_CLASS}--${size}` : false,
         options.panelClass
       ),
-      ...this.sizeOf(options, asSheet),
+      ...this.sizeOf(options, initial),
     });
-    if (sheet) this.followSheet(overlayRef, sheet, asSheet, options);
+    if (shape) this.followShape(overlayRef, shape, initial, options);
 
     // The CDK captures the direction as a string at create and never looks
     // again, so an app that flips while a dialog is up leaves the panel behind.
@@ -297,31 +301,50 @@ export class WrDialog {
     await this.ask(rest, { title, message, confirmLabel: okLabel, intent, alert: true });
   }
 
-  private positionOf(sheet: boolean): PositionStrategy {
+  /** `null` for a dialog that names no query: constructing `WrPlatform` attaches listeners. */
+  private shapeOf(sheetAt?: string | null, fullscreenAt?: string | null): (() => Shape) | null {
+    if (!sheetAt && !fullscreenAt) return null;
+    const platform = this.parentInjector.get(WrPlatform);
+    const sheet = sheetAt ? platform.media(sheetAt) : null;
+    const fullscreen = fullscreenAt ? platform.media(fullscreenAt) : null;
+    return () => (fullscreen?.() ? 'fullscreen' : sheet?.() ? 'sheet' : 'box');
+  }
+
+  private positionOf(shape: Shape): PositionStrategy {
     const position = this.overlay.position().global().centerHorizontally();
-    return sheet ? position.bottom('0') : position.centerVertically();
+    if (shape === 'sheet') return position.bottom('0');
+    return shape === 'fullscreen' ? position.top('0') : position.centerVertically();
   }
 
-  /** A sheet spans the viewport, so the width options wait for the centred box. */
-  private sizeOf(options: WrDialogOptions, sheet: boolean): OverlaySizeConfig {
+  /**
+   * A sheet and a full screen span the viewport, so the width options wait for the
+   * centred box. The height of a full screen is the stylesheet's.
+   */
+  private sizeOf(options: WrDialogOptions, shape: Shape): OverlaySizeConfig {
     const { width, minWidth, maxWidth, height, maxHeight } = options;
-    return sheet
-      ? { width: '100%', minWidth: undefined, maxWidth: '100%', height, maxHeight }
-      : { width, minWidth, maxWidth, height, maxHeight };
+    if (shape === 'box') return { width, minWidth, maxWidth, height, maxHeight };
+    const spanned = { width: '100%', minWidth: undefined, maxWidth: '100%' };
+    return shape === 'sheet'
+      ? { ...spanned, height, maxHeight }
+      : { ...spanned, height: undefined, maxHeight: undefined };
   }
 
-  /** Move an open dialog between the centred box and the bottom sheet as `sheet` flips. */
-  private followSheet(overlayRef: OverlayRef, sheet: () => boolean, shown: boolean, options: WrDialogOptions): void {
+  /** Move an open dialog between the centred box, the bottom sheet and the full screen. */
+  private followShape(overlayRef: OverlayRef, shape: () => Shape, shown: Shape, options: WrDialogOptions): void {
     const panel = overlayRef.overlayElement;
-    panel.classList.toggle(SHEET_CLASS, shown);
+    const mark = (next: Shape): void => {
+      panel.classList.toggle(SHEET_CLASS, next === 'sheet');
+      panel.classList.toggle(FULLSCREEN_CLASS, next === 'fullscreen');
+    };
+    mark(shown);
     const watcher = effect(
       () => {
-        const next = sheet();
+        const next = shape();
         if (next === shown) return;
         shown = next;
         // The class swaps the enter animation, which would replay on a dialog already open.
         panel.style.animation = 'none';
-        panel.classList.toggle(SHEET_CLASS, next);
+        mark(next);
         // Size first: the strategy reads it to decide whether the pane is flush.
         overlayRef.updateSize(this.sizeOf(options, next));
         overlayRef.updatePositionStrategy(this.positionOf(next));

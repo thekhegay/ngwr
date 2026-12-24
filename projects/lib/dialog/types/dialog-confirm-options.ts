@@ -23,6 +23,7 @@ export type WrDialogMessageOptions = Pick<
   | 'autoFocus'
   | 'toasts'
   | 'sheetAt'
+  | 'fullscreenAt'
 >;
 
 /** The meaning a `confirm()` or an `alert()` dialog shows as an icon before its title. */

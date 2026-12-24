@@ -211,6 +211,25 @@
     max-height: var(--wr-dialog-sheet-max-block-size);
   }
 
+  // `fullscreenAt` while its query matches. Properties, not hooks: a theme that
+  // rounds or lifts the panel must not do it here.
+  &--fullscreen {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    animation-name: wr-dialog-sheet-enter;
+
+    .wr-dialog__close {
+      // rtl-ok: the safe areas of a screen are physical sides
+      margin: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+    }
+  }
+  &--fullscreen.cdk-overlay-pane {
+    height: 100dvh;
+    max-height: 100dvh;
+  }
+
   // The component the service mounts sits BETWEEN this panel and the dialog's
   // own parts, and it is the panel's only flex item. Left a plain block it keeps
   // `min-height: auto` — whose automatic minimum size under flexbox is its
