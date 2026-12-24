@@ -1825,6 +1825,8 @@ $tinted: ();
 }
 
 #{$scope} .wr-tag {
+  // Dimmed, the label of a loading tag is short of 4.5:1.
+  --wr-tag-loading-opacity: 1;
   --wr-tag-border-width: var(--wr-danneburn-line);
   --wr-tag-radius: var(--wr-border-radius-pill);
   --wr-tag-font-size: 0.8125rem;
@@ -1981,4 +1983,9 @@ $tinted: ();
 
 #{$scope} .wr-tour-popup {
   --wr-tour-popup-border: #{$ink};
+}
+
+// A pressed quiet button stands on a fill its warning ink is short of 4.5:1 on.
+#{$scope} .wr-btn:is(#{intent(warning)}):is(#{$ghost}):not(#{$off}, .wr-btn--pressed):active {
+  --wr-btn-color: color-mix(in srgb, var(--wr-color-warning-ink) 90%, #{$ink});
 }

@@ -1384,6 +1384,11 @@ $bars: (
     --wr-calendar-muted: #{$coal};
   }
 
+  // The "Today" button under the grid takes the same ochre.
+  .wr-calendar__today:where(:hover:not(:disabled)) {
+    --wr-calendar-accent-ink: #{$coal};
+  }
+
   // On the plate of the header, the focus ring included.
   .wr-calendar__header {
     --wr-calendar-accent: #{$sheet};
@@ -1597,6 +1602,13 @@ $bars: (
 #{$scope} .wr-sidebar__row--active:not(.wr-sidebar__row--level-1) {
   --wr-sidebar-row-active-color: #{$ink};
   --wr-sidebar-row-active-icon: #{$ink};
+}
+
+// Under the pointer a word badge stands on the sheet: on the tint of the row
+// its ink is short of 4.5:1.
+#{$scope} .wr-sidebar__row:hover:not(.wr-sidebar__row--active) {
+  --wr-sidebar-badge-primary-bg: #{$sheet};
+  --wr-sidebar-badge-danger-bg: #{$sheet};
 }
 
 // The pointer leaves the plate as it is.

@@ -2168,6 +2168,8 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 // A tag is a small label on the tint of its role, solid or `transparent`
 // alike. With no role it is cardboard.
 #{$scope} .wr-tag {
+  // Dimmed, the label of a loading tag is short of 4.5:1.
+  --wr-tag-loading-opacity: 1;
   --wr-tag-bg: #{$kraft};
   --wr-tag-border: transparent;
   --wr-tag-color: #{$coal};

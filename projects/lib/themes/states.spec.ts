@@ -133,3 +133,41 @@ describe('a phone', () => {
     expect(inMedia(theme, /\.wr-alert$/).get('--wr-alert-close-padding')).toBe('0.25rem 0.5rem');
   });
 });
+
+describe('text holds 4.5:1', () => {
+  it('rodkovsky writes "Today" on the ochre of the pointer in coal', () => {
+    const hover = setOn('rodkovsky', /\.wr-calendar \.wr-calendar__today:where\(:hover:not\(:disabled\)\)$/);
+    expect(hover.get('--wr-calendar-accent-ink')).toBe('var(--wr-rodkovsky-coal)');
+  });
+
+  it.each([
+    ['brockinger', 'success'],
+    ['brockinger', 'danger'],
+    ['danneburn', 'warning'],
+    ['ratzlaff', 'success'],
+  ])('%s shifts the ink of a pressed quiet %s button', (theme, name) => {
+    const pressed = setOn(theme, new RegExp(`\\.wr-btn--${name}.*:active$`));
+    expect(pressed.get('--wr-btn-color')).toMatch(new RegExp(`^color-mix\\(in srgb, var\\(--wr-color-${name}-ink\\)`));
+  });
+
+  it('brockinger shifts the red of today inside a chosen range', () => {
+    const today = setOn('brockinger', /\.wr-calendar__day--in-range, \.wr-calendar__day--range-preview\)$/);
+    expect(today.get('--wr-calendar-today-color')).toMatch(/^color-mix/);
+  });
+
+  it('rodkovsky puts a word badge of a hovered sidebar row on the sheet', () => {
+    const hover = setOn('rodkovsky', /\.wr-sidebar__row:hover:not\(\.wr-sidebar__row--active\)$/);
+    expect(hover.get('--wr-sidebar-badge-primary-bg')).toBe('var(--wr-rodkovsky-sheet)');
+    expect(hover.get('--wr-sidebar-badge-danger-bg')).toBe('var(--wr-rodkovsky-sheet)');
+  });
+
+  it.each(['danneburn', 'imhof', 'tanakoike', 'yamaeda'])('%s draws a loading tag at full strength', theme => {
+    expect(themeSheet(theme).of('.wr-tag').get('--wr-tag-loading-opacity')).toBe('1');
+  });
+
+  it('keeps the loading tag of the default look dimmed', () => {
+    const tag = sheet('badge').map(rule => declarations(rule.body));
+    expect(tag.map(body => body.get('--wr-tag-loading-opacity')).filter(Boolean)).toEqual(['0.85']);
+    expect(tag.some(body => body.get('opacity') === 'var(--wr-tag-loading-opacity)')).toBe(true);
+  });
+});

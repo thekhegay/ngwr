@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2877 hook(s) across 123 page(s). A property is here only when the
+ * 2878 hook(s) across 123 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 85 declaration(s) are one component setting
@@ -855,6 +855,7 @@ export const CSS_VARS = {
       { name: "--wr-tag-label-shift", default: "0px", scope: ".wr-tag" },
       { name: "--wr-tag-letter-spacing", default: "inherit", scope: ".wr-tag" },
       { name: "--wr-tag-line-height", default: "normal", scope: ".wr-tag", overrides: 1 },
+      { name: "--wr-tag-loading-opacity", default: "0.85", scope: ".wr-tag" },
       { name: "--wr-tag-mark", default: "none", scope: ".wr-tag" },
       { name: "--wr-tag-mark-border", default: "0", scope: ".wr-tag" },
       { name: "--wr-tag-mark-color", default: "currentcolor", scope: ".wr-tag" },
