@@ -1,0 +1,12 @@
+<div class="ngwr-theme-section__head">
+  <h2 class="ngwr-theme-section__title" wrTypography variant="h2" [id]="id">{{ title() }}</h2>
+  <p class="ngwr-theme-section__note">{{ note() }}</p>
+  <ul class="ngwr-theme-section__parts" [attr.aria-label]="`${title()}: components`">
+    @for (part of parts(); track part.url) {
+      <li>
+        <a class="ngwr-doc-link" [routerLink]="part.url">{{ part.title }}</a>
+      </li>
+    }
+  </ul>
+</div>
+<div class="ngwr-theme-section__body"><ng-content /></div>

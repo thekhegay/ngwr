@@ -6,9 +6,16 @@
   --wr-slider-fill: var(--wr-color-primary);
   --wr-slider-thumb: var(--wr-color-surface);
   --wr-slider-thumb-border: var(--wr-color-primary);
+  --wr-slider-thumb-border-width: 2px;
+  --wr-slider-thumb-image: none;
   --wr-slider-thumb-shadow: none;
   --wr-slider-track-shadow: none;
   --wr-slider-thumb-size: 1rem;
+  // The thumb's own box and corners, for a theme whose thumb is no circle.
+  --wr-slider-thumb-width: var(--wr-slider-thumb-size);
+  --wr-slider-thumb-height: var(--wr-slider-thumb-size);
+  --wr-slider-thumb-radius: 50%;
+  --wr-slider-mark-radius: 50%;
   --wr-slider-track-height: 0.25rem;
   --wr-slider-label: var(--wr-color-on-surface-muted);
   --wr-slider-font-family: var(--wr-font-family-base);
@@ -93,7 +100,7 @@
     box-sizing: border-box;
     background: var(--wr-slider-mark-bg);
     border: 2px solid var(--wr-slider-mark-color);
-    border-radius: 50%;
+    border-radius: var(--wr-slider-mark-radius);
     pointer-events: none;
 
     &--active {
@@ -130,8 +137,8 @@
   &__thumb {
     position: absolute;
     top: 50%;
-    width: var(--wr-slider-thumb-size);
-    height: var(--wr-slider-thumb-size);
+    width: var(--wr-slider-thumb-width);
+    height: var(--wr-slider-thumb-height);
     // The inline half of the centring pair follows the inset it centres:
     // `slider.html` positions the thumb with `inset-inline-start`, which is the
     // RIGHT edge under `dir="rtl"`, so a fixed `-50%` would drag the thumb — and
@@ -140,8 +147,9 @@
     transform: translate(-50%, -50%);
     appearance: none;
     background: var(--wr-slider-thumb);
-    border: 2px solid var(--wr-slider-thumb-border);
-    border-radius: 50%;
+    background-image: var(--wr-slider-thumb-image);
+    border: var(--wr-slider-thumb-border-width) solid var(--wr-slider-thumb-border);
+    border-radius: var(--wr-slider-thumb-radius);
     box-shadow: var(--wr-slider-thumb-shadow);
     padding: 0;
     cursor: grab;

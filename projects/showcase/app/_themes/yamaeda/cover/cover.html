@@ -1,0 +1,11 @@
+<svg class="ngwr-yamaeda-cover" viewBox="0 0 400 500" aria-hidden="true">
+  @for (branch of vines; track $index) {
+    <g ngwr-yamaeda-vine [vine]="branch"></g>
+  }
+  <g class="ngwr-yamaeda-cover__frame">
+    <path d="M78 12H384Q388 12 388 16V422A66 66 0 0 1 322 488H16Q12 488 12 484V78A66 66 0 0 1 78 12Z" />
+    <path d="M78 16H381Q384 16 384 19V422A62 62 0 0 1 322 484H19Q16 484 16 481V78A62 62 0 0 1 78 16Z" />
+  </g>
+  <g ngwr-yamaeda-camellia [flower]="flower" [leaves]="leaves"></g>
+  <text class="ngwr-yamaeda-cover__title" x="200" y="424" text-anchor="middle">yamaeda</text>
+</svg>

@@ -1,111 +1,70 @@
-<main class="ngwr-themes">
-  <section class="ngwr-themes__hero">
+<main>
+  <section class="ngwr-themes__wall">
     <div class="container">
       <header class="ngwr-section__head ngwr-section__head--center">
         <wr-tag color="primary" outlined>Themes</wr-tag>
         <h1 class="ngwr-themes__title" wrTypography variant="h1">Change the look, keep the code</h1>
-        <p class="ngwr-themes__lead" wrTypography variant="lead">
-          A theme is one stylesheet and one attribute. Pick one here, and the whole site wears it.
+        <p class="ngwr-themes__title" wrTypography variant="lead">
+          A theme is one stylesheet and one attribute. Open a poster to see the whole theme.
         </p>
       </header>
 
-      <ngwr-theme-picker class="ngwr-themes__picker" />
-    </div>
-  </section>
-
-  <section class="ngwr-themes__stage" aria-labelledby="themes-stage">
-    <div class="container">
-      <div class="ngwr-section__head">
-        <h2 id="themes-stage" wrTypography variant="h2">Try it on real controls</h2>
-        <p class="ngwr-section__aside">Turn the dial, count, pick a day. Every control is a catalog component.</p>
-      </div>
-
-      <div class="ngwr-themes__grid">
-        <ngwr-receiver class="ngwr-themes__wide" />
-
-        <wr-card>
-          <wr-card-header>Calculator</wr-card-header>
-          <ngwr-calculator />
-        </wr-card>
-
-        <wr-card>
-          <wr-card-header>Order</wr-card-header>
-          <div class="ngwr-themes__stack">
-            <wr-form-field label="Name">
-              <input wrInput autocomplete="off" value="Alice Kim" />
-            </wr-form-field>
-            <wr-form-field label="Delivery">
-              <wr-select [(value)]="delivery">
-                <wr-option value="courier">Courier</wr-option>
-                <wr-option value="pickup">Pickup point</wr-option>
-                <wr-option value="post">Post</wr-option>
-              </wr-select>
-            </wr-form-field>
-            <wr-form-field label="Quantity">
-              <wr-input-number block min="1" max="99" [(value)]="quantity" />
-            </wr-form-field>
-            <wr-form-field label="Note" optional>
-              <wr-textarea rows="2" placeholder="Leave at the door" />
-            </wr-form-field>
-            <div class="ngwr-themes__actions">
-              <button wr-btn type="button" color="primary">Place order</button>
-              <button wr-btn type="button">Save draft</button>
-            </div>
-          </div>
-        </wr-card>
-
-        <wr-card>
-          <wr-card-header>Delivery day</wr-card-header>
-          <div class="ngwr-themes__center">
-            <wr-calendar class="ngwr-themes__calendar" ariaLabel="Delivery day" [(date)]="day" />
-          </div>
-        </wr-card>
-
-        <wr-card>
-          <wr-card-header>Settings</wr-card-header>
-          <div class="ngwr-themes__stack">
-            <wr-switch [(checked)]="sounds">Key sounds</wr-switch>
-            <wr-switch [(checked)]="nightMode">Dim at night</wr-switch>
-            <wr-radio-group aria-label="Units" [(value)]="units">
-              <wr-radio value="metric">Metric</wr-radio>
-              <wr-radio value="imperial">Imperial</wr-radio>
-            </wr-radio-group>
-            <wr-slider ariaLabel="Brightness" min="0" max="100" [(value)]="brightness" />
-            <wr-checkbox [(checked)]="reports">Send weekly report</wr-checkbox>
-            <wr-checkbox [(checked)]="updates">Update on its own</wr-checkbox>
-          </div>
-        </wr-card>
-
-        <wr-card>
-          <wr-card-header>Sales</wr-card-header>
-          <div class="ngwr-themes__stack">
-            <wr-segmented block ariaLabel="Period" [options]="periods" [(value)]="period" />
-            <wr-statistic label="Orders" [value]="sales().total" [delta]="sales().delta" />
-            <wr-sparkline
-              ariaLabel="Orders over the period"
-              width="100%"
-              height="5rem"
-              showArea
-              [data]="sales().points"
-            />
-          </div>
-        </wr-card>
-
-        <wr-card>
-          <wr-card-header>Shipments</wr-card-header>
-          <div class="ngwr-themes__stack">
-            <ul class="ngwr-themes__list">
-              @for (item of shipments(); track item.id) {
-                <li>
-                  <span>{{ item.id }}</span>
-                  <wr-tag [color]="item.color">{{ item.state }}</wr-tag>
-                </li>
+      <ul class="ngwr-themes__posters">
+        @for (item of themes; track item.value) {
+          <li class="ngwr-themes__item">
+            <div class="ngwr-themes__poster">
+              @switch (item.value) {
+                @case ('ramsive') {
+                  <ngwr-ramsive-cover />
+                }
+                @case ('brockinger') {
+                  <ngwr-brockinger-cover />
+                }
+                @case ('rodkovsky') {
+                  <ngwr-rodkovsky-cover />
+                }
+                @case ('danneburn') {
+                  <ngwr-danneburn-cover />
+                }
+                @case ('tanakoike') {
+                  <ngwr-tanakoike-cover />
+                }
+                @case ('beckston') {
+                  <ngwr-beckston-cover />
+                }
+                @case ('ratzlaff') {
+                  <ngwr-ratzlaff-cover />
+                }
+                @case ('kare') {
+                  <ngwr-kare-cover />
+                }
+                @case ('tufte') {
+                  <ngwr-tufte-cover />
+                }
+                @case ('yamaeda') {
+                  <ngwr-yamaeda-cover />
+                }
+                @case ('imhof') {
+                  <ngwr-imhof-cover />
+                }
+                @case ('howlivan') {
+                  <ngwr-howlivan-cover />
+                }
               }
-            </ul>
-            <wr-pagination align="center" [responsive]="false" [pageSize]="4" [total]="12" [(page)]="page" />
-          </div>
-        </wr-card>
-      </div>
+            </div>
+            <div class="ngwr-themes__text">
+              <h2 wrTypography variant="h4">
+                <a class="ngwr-themes__link" [routerLink]="item.url">{{ item.label }}</a>
+              </h2>
+              <p>{{ item.line }}</p>
+            </div>
+            <button wr-btn type="button" outlined class="ngwr-themes__apply" (click)="toggle(item.value, $event)">
+              {{ on() === item.value ? 'Take it off the site' : 'Put it on the site' }}
+              <span class="cdk-visually-hidden">: {{ item.label }}</span>
+            </button>
+          </li>
+        }
+      </ul>
     </div>
   </section>
 
@@ -117,15 +76,12 @@
           Load the stylesheet after the theme layer and name the theme on the root element. Without the attribute
           nothing changes, so you can ship the sheet first and switch later.
         </p>
-        <h3 wrTypography variant="h5">About Ramsive</h3>
         <p>
-          The name is Rams plus Ive. The theme is a tribute to Dieter Rams and Jony Ive, whose work inspired it: the
-          keys and dials of Braun, the soft light and nested corners of Apple.
+          Every theme is a tribute to the people in its name. None is affiliated with or endorsed by them, their estates
+          or the companies they worked for.
         </p>
-        <p>It is not affiliated with or endorsed by either of them, or by Braun or Apple.</p>
-        <div class="ngwr-themes__actions">
+        <div>
           <a wr-btn outlined [routerLink]="guide" icon="arrow-forward" iconPosition="end">Themes guide</a>
-          <a wr-btn outlined [routerLink]="ramsive" icon="arrow-forward" iconPosition="end">Ramsive in detail</a>
         </div>
       </div>
 

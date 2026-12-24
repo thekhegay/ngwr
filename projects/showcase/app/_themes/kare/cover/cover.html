@@ -1,0 +1,53 @@
+<svg class="ngwr-kare-cover" viewBox="0 0 400 500" shape-rendering="crispEdges" aria-hidden="true">
+  <defs>
+    @for (pattern of patterns; track $index) {
+      <pattern
+        width="16"
+        height="16"
+        patternUnits="userSpaceOnUse"
+        [attr.id]="`ngwr-kare-cover-${$index}`"
+        [attr.x]="$index && 56 * $index - 18"
+        [attr.y]="$index && 446"
+      >
+        <path transform="scale(2)" [attr.d]="pattern" />
+      </pattern>
+    }
+    <pattern id="ngwr-kare-cover-bar" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 2H4V4H0Z" />
+    </pattern>
+  </defs>
+
+  <rect class="ngwr-kare-cover__paper" width="400" height="500" />
+  <rect width="400" height="500" fill="url(#ngwr-kare-cover-0)" />
+
+  <path d="M38 48H374V406H38Z" />
+  <g class="ngwr-kare-cover__paper">
+    <path d="M33 43H367V399H33Z" />
+    <path fill="url(#ngwr-kare-cover-bar)" stroke="none" d="M38 48H362V68H38Z" />
+    <path stroke="none" d="M44 46H70V72H44Z" />
+    <path d="M49 51H65V67H49Z" />
+    <path d="M32 73H368" />
+  </g>
+
+  <!-- The cup turns into its negative under the pointer. -->
+  <g class="ngwr-kare-cover__cup">
+    <rect x="112" y="94" width="176" height="176" />
+    <path transform="translate(112 94) scale(11)" [attr.d]="cup" />
+  </g>
+
+  <g transform="translate(56 286) scale(9)"><g ngwr-kare-word></g></g>
+
+  <g class="ngwr-kare-cover__paper">
+    <path d="M33 441H367V502H33Z" />
+    <path d="M88 441V500M144 441V500M200 441V500M256 441V500M312 441V500" />
+  </g>
+  @for (pattern of patterns.slice(1); track $index) {
+    <rect
+      y="446"
+      width="44"
+      height="54"
+      [attr.x]="56 * $index + 38"
+      [attr.fill]="`url(#ngwr-kare-cover-${$index + 1})`"
+    />
+  }
+</svg>

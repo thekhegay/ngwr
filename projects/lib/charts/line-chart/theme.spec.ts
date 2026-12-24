@@ -326,11 +326,11 @@ describe('WrLineChart on the chart theme', () => {
       all('.wr-line-chart__line')[1].dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
 
       expect(chart().classList).toContain('wr-chart--dim');
-      // Signups' line, its dots and its legend row.
-      expect(on()).toEqual(['1', '1', '1']);
+      // Signups' line, its dots, the mark on its last point, the ring of the mark and its legend row.
+      expect(on()).toEqual(['1', '1', '1', '1', '1']);
 
       all('.wr-chart-legend__label')[2].dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
-      expect(on()).toEqual(['2', '2', '2']);
+      expect(on()).toEqual(['2', '2', '2', '2', '2']);
 
       chart().dispatchEvent(new MouseEvent('mouseleave'));
       expect(chart().classList).not.toContain('wr-chart--dim');

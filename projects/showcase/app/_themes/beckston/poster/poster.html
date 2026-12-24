@@ -1,0 +1,72 @@
+<div class="container">
+  <div class="ngwr-poster">
+    <div class="ngwr-poster__squares" aria-hidden="true">
+      @for (square of squares; track square) {
+        <span>{{ square }}</span>
+      }
+    </div>
+
+    <div class="ngwr-poster__plate">
+      <h1 class="ngwr-poster__name">beckston</h1>
+      <div class="ngwr-poster__about">
+        <p>
+          An ngwr theme. A tribute to Harry Beck, who straightened the map of a railway in 1933, and Edward Johnston,
+          who drew the letters for its signs.
+        </p>
+        <p>
+          This diagram is our own, and its stops are ngwr components. The theme is not affiliated with or endorsed by
+          them, or by any organisation they worked for.
+        </p>
+      </div>
+    </div>
+
+    <div class="ngwr-poster__scroll" tabindex="0" role="region" aria-label="Diagram">
+      <svg
+        class="ngwr-poster__map"
+        viewBox="0 0 1336 664"
+        role="img"
+        [class.ngwr-poster__map--one]="shown()"
+        [attr.aria-label]="summary"
+      >
+        <path class="ngwr-poster__river" d="M0 410H470L620 560H820L960 420H1220L1400 240" />
+        @for (line of lines; track line.name) {
+          <g
+            class="ngwr-poster__line"
+            [class.ngwr-poster__line--shown]="shown() === line.name"
+            [style.--line]="line.color"
+            [style.--track]="`path('${line.path}')`"
+          >
+            <path class="ngwr-poster__track" [attr.d]="line.path" />
+            @for (stop of line.stops; track stop.name) {
+              <path class="ngwr-poster__tick" [attr.d]="stop.tick" />
+              <text [attr.x]="stop.x" [attr.y]="stop.y" [attr.text-anchor]="stop.anchor">{{ stop.name }}</text>
+            }
+            <circle class="ngwr-poster__train" r="5" />
+          </g>
+        }
+        @for (ring of junctions; track ring.name) {
+          <g class="ngwr-poster__junction" [class.ngwr-poster__junction--shown]="ring.lines.includes(shown() ?? '')">
+            <circle r="11" [attr.cx]="ring.cx" [attr.cy]="ring.cy" />
+            <text [attr.x]="ring.x" [attr.y]="ring.y" [attr.text-anchor]="ring.anchor">{{ ring.name }}</text>
+          </g>
+        }
+      </svg>
+    </div>
+
+    <div class="ngwr-poster__keys" role="group" aria-label="Show one line">
+      @for (line of lines; track line.name) {
+        <button
+          class="ngwr-poster__key"
+          type="button"
+          [style.--line]="line.color"
+          [attr.aria-pressed]="held() === line.name"
+          (click)="hold(line.name)"
+          (mouseenter)="pointed.set(line.name)"
+          (mouseleave)="pointed.set(null)"
+        >
+          {{ line.name }}
+        </button>
+      }
+    </div>
+  </div>
+</div>

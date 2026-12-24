@@ -21,6 +21,8 @@
   --wr-donut-chart-slice-gap-width: 1px;
   // The ring with no slice on it: under a state, or with every slice hidden.
   --wr-donut-chart-track-color: var(--wr-chart-track);
+  // A filter over the drawing, for a theme whose ring casts a shadow.
+  --wr-donut-chart-filter: none;
 
   display: inline-flex;
   flex-direction: column;
@@ -47,6 +49,7 @@
     display: block;
     width: 100%;
     height: auto;
+    filter: var(--wr-donut-chart-filter);
   }
 
   // The opacity transition for the hover-dim is the shared rule's, on `data-wr-series`.
@@ -100,6 +103,7 @@
   &__center-value {
     // The headline figure of a radial chart, the size the gauge prints its reading at.
     --wr-donut-chart-center-value-font-size: var(--wr-text-xl);
+    --wr-donut-chart-center-value-font-family: inherit;
     --wr-donut-chart-center-value-font-weight: var(--wr-font-weight-semibold);
     --wr-donut-chart-center-value-line-height: var(--wr-leading-tight);
 
@@ -110,6 +114,11 @@
     // A `-` in front of digits has no direction of its own, so under RTL it would land
     // on the digits' far side. Centred, so taking the text's own direction moves nothing.
     unicode-bidi: plaintext;
+
+    // Zero specificity: an app's own element rule wins.
+    :where(&) {
+      font-family: var(--wr-donut-chart-center-value-font-family, inherit);
+    }
   }
 
   &__center-label {

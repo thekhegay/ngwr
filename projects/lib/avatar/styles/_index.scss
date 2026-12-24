@@ -20,8 +20,11 @@
   // square look. Variant modifiers below override the radius / corner
   // treatment.
   --wr-avatar-radius: 10%;
+  --wr-avatar-squircle-radius: 18%;
   --wr-avatar-img-opacity: 0;
   --wr-avatar-ring: var(--wr-border-strong);
+  --wr-avatar-ring-width: 1px;
+  --wr-avatar-shadow: inset 0 0 0 var(--wr-avatar-ring-width) var(--wr-avatar-ring);
   // The most of the box projected initials may take, as a share of the size the
   // host publishes as `--wr-avatar-size`. Measured rather than picked: at 0.375
   // the widest capital pairs (`ЖШ`, `WW`) in Inter, Geist and the system face, at
@@ -32,8 +35,13 @@
   // The box behind the fallback. Transparent at rest, so an avatar that sets no
   // `tint` paints as it always has; a `--tint-*` modifier below sets it.
   --wr-avatar-bg: transparent;
+  // A picture over that box, for a theme whose fallback is a material.
+  --wr-avatar-image: initial;
   --wr-avatar-initials-color: var(--wr-color-on-surface);
   --wr-avatar-initials-weight: var(--wr-font-weight-semibold);
+  // Projected content keeps the colour and the weight of the text around the avatar.
+  --wr-avatar-content-color: inherit;
+  --wr-avatar-content-weight: inherit;
   --wr-avatar-spinner-color: var(--wr-color-on-surface-muted);
 
   display: inline-flex;
@@ -43,7 +51,15 @@
   overflow: hidden;
   border-radius: var(--wr-avatar-radius);
   background-color: var(--wr-avatar-bg);
-  box-shadow: inset 0 0 0 1px var(--wr-avatar-ring);
+  background-image: var(--wr-avatar-image, none);
+  // On the host, so a `color` a consumer sets beside its own background wins.
+  color: var(--wr-avatar-content-color, inherit);
+  box-shadow: var(--wr-avatar-shadow);
+
+  // Zero specificity: a weight an app sets on its avatar wins.
+  :where(&) {
+    font-weight: var(--wr-avatar-content-weight, inherit);
+  }
 
   &--square {
     --wr-avatar-radius: 0;
@@ -57,7 +73,7 @@
     // iOS-style smooth corners. `corner-shape: squircle` is supported
     // where supported; browsers without it fall back to the same 10%
     // radius as `shape="rounded"`, which is the closest visual match.
-    @include theme.smooth-br(18%);
+    @include theme.smooth-br(var(--wr-avatar-squircle-radius));
   }
 
   &--loaded {
@@ -266,9 +282,9 @@
     // Opaque, so the avatar behind does not show through a `-soft` tint. A tint
     // layered over the surface composites to the colour it has outside a group.
     background-color: var(--wr-avatar-group-ring-color);
-    background-image: linear-gradient(var(--wr-avatar-bg), var(--wr-avatar-bg));
+    background-image: var(--wr-avatar-image, linear-gradient(var(--wr-avatar-bg), var(--wr-avatar-bg)));
     box-shadow:
-      inset 0 0 0 1px var(--wr-avatar-ring),
+      inset 0 0 0 var(--wr-avatar-ring-width) var(--wr-avatar-ring),
       0 0 0 var(--wr-avatar-group-ring-width) var(--wr-avatar-group-ring-color);
 
     // A gradient is not repainted in system colours, and the text over it is.

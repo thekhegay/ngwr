@@ -18,6 +18,10 @@
   // set it to 0 on `.wr-sidebar`, not on the container: this declaration shadows
   // anything inherited.
   --wr-sidebar-padding: var(--wr-space-sm);
+  --wr-sidebar-bg: transparent;
+  --wr-sidebar-shadow: none;
+  // Behind the rows alone, clear of the header and the footer slots.
+  --wr-sidebar-list-bg: none;
   --wr-sidebar-font-family: var(--wr-font-family-base);
   // 2px between rows and above a nested list, 6px under an open group. 2px is
   // below the scale's first step and 6px falls between xs and sm, so both stay
@@ -31,6 +35,8 @@
   --wr-sidebar-row-height: 2rem;
   --wr-sidebar-row-padding-y: 0.375rem;
   --wr-sidebar-row-padding-x: var(--wr-space-sm);
+  // The start padding alone, for a theme that draws its own mark before a row.
+  --wr-sidebar-row-padding-start: initial;
   --wr-sidebar-row-radius: var(--wr-border-radius-sm);
   --wr-sidebar-row-font-size: var(--wr-text-sm);
   --wr-sidebar-row-line-height: var(--wr-text-sm-leading);
@@ -56,9 +62,19 @@
   --wr-sidebar-row-active-color: var(--wr-color-primary-ink);
   --wr-sidebar-row-active-icon: var(--wr-color-primary);
   --wr-sidebar-row-active-indicator: var(--wr-color-primary);
+  --wr-sidebar-row-active-font-weight: var(--wr-font-weight-semibold);
+  --wr-sidebar-row-active-font-style: normal;
+  --wr-sidebar-row-active-shadow: none;
+  // Below level 1 the bar on the guide is the mark, so the row has no fill.
+  --wr-sidebar-row-nested-active-bg: transparent;
   // The same mark on a level-1 row, at its start edge: off at 0, a bar at a
   // width. For a flat menu, which has no guide to carry one.
   --wr-sidebar-row-active-bar-width: 0;
+  // A lamp before the current page's title, drawn once the first is `''`.
+  --wr-sidebar-row-active-lamp: none;
+  --wr-sidebar-row-active-lamp-size: 0px;
+  --wr-sidebar-row-active-lamp-gap: 0px;
+  --wr-sidebar-row-active-lamp-color: currentcolor;
   // Quieter than the muted text and still 3:1 on the surface and on the hover
   // fill, in both schemes: 3.6:1 and 3.3:1 in light, 4.3:1 and 4.0:1 in dark.
   --wr-sidebar-chevron: color-mix(in srgb, var(--wr-color-on-surface-muted) 70%, transparent);
@@ -70,7 +86,11 @@
   --wr-sidebar-guide-gap: var(--wr-space-sm);
   --wr-sidebar-color: var(--wr-color-on-surface);
   --wr-sidebar-row-color: var(--wr-color-on-surface);
+  --wr-sidebar-row-bg: transparent;
   --wr-sidebar-row-hover-bg: var(--wr-color-hover);
+  // A line under the title of a row under the pointer, for a theme with no hover fill.
+  --wr-sidebar-row-hover-text-decoration: none;
+  --wr-sidebar-row-hover-underline-offset: auto;
   --wr-sidebar-badge-hover-bg: var(--wr-color-fill-strong);
   --wr-sidebar-row-active-badge-bg: var(--wr-color-surface);
   --wr-sidebar-row-ancestor-icon: var(--wr-color-on-surface);
@@ -92,6 +112,12 @@
   padding: var(--wr-sidebar-padding);
   font-family: var(--wr-sidebar-font-family);
   color: var(--wr-sidebar-color);
+
+  // Zero specificity: an app's own element rule wins.
+  :where(&) {
+    background: var(--wr-sidebar-bg);
+    box-shadow: var(--wr-sidebar-shadow);
+  }
 
   // A grey current row, for a shell that keeps its primary for the page's own
   // actions. One step above the hover fill, so the current row and a hovered
@@ -144,6 +170,10 @@
     list-style: none;
   }
 
+  &__inner {
+    background: var(--wr-sidebar-list-bg);
+  }
+
   // A nested list draws its guide as its own border: under the parent's first
   // letter, so 16px a level, or under the middle of the parent's icon, which
   // lines the children up with the parent's title.
@@ -193,9 +223,10 @@
     min-height: var(--wr-sidebar-row-height);
     margin: 0;
     padding: var(--wr-sidebar-row-padding-y) var(--wr-sidebar-row-padding-x);
+    padding-inline-start: var(--wr-sidebar-row-padding-start, var(--wr-sidebar-row-padding-x));
     border: 0;
     border-radius: var(--wr-sidebar-row-radius);
-    background: transparent;
+    background: var(--wr-sidebar-row-bg);
     color: var(--wr-sidebar-row-color);
     // A `<button>` inherits no type: the UA's 13.33px and `line-height: normal`
     // made a group row shorter than the link beside it.
@@ -214,6 +245,11 @@
     &:where(a, button):hover {
       background: var(--wr-sidebar-row-hover-bg);
 
+      .wr-sidebar__title {
+        text-decoration: var(--wr-sidebar-row-hover-text-decoration);
+        text-underline-offset: var(--wr-sidebar-row-hover-underline-offset);
+      }
+
       .wr-sidebar__badge--neutral,
       .wr-sidebar__count {
         background: var(--wr-sidebar-badge-hover-bg);
@@ -230,7 +266,9 @@
 
     &--active {
       color: var(--wr-sidebar-row-active-color);
-      font-weight: var(--wr-font-weight-semibold);
+      font-weight: var(--wr-sidebar-row-active-font-weight);
+      font-style: var(--wr-sidebar-row-active-font-style);
+      box-shadow: var(--wr-sidebar-row-active-shadow);
       cursor: default;
 
       .wr-sidebar__icon {
@@ -284,7 +322,7 @@
   // as the guide and as tall as the row. The list's padding plus the guide is
   // exactly how far the guide sits behind the row's start.
   &__list &__row--active {
-    background: transparent;
+    background: var(--wr-sidebar-row-nested-active-bg);
 
     &::before {
       content: '';
@@ -318,6 +356,17 @@
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
+  }
+
+  &__row--active &__title::before {
+    content: var(--wr-sidebar-row-active-lamp);
+    display: inline-block;
+    inline-size: var(--wr-sidebar-row-active-lamp-size);
+    block-size: var(--wr-sidebar-row-active-lamp-size);
+    margin-inline-end: var(--wr-sidebar-row-active-lamp-gap);
+    border-radius: 50%;
+    background: var(--wr-sidebar-row-active-lamp-color);
+    vertical-align: middle;
   }
 
   &__meta {

@@ -1030,8 +1030,41 @@
     "./typography-utilities": {
       "sass": "./styles/_typography.scss"
     },
+    "./themes/beckston": {
+      "sass": "./themes/beckston/_index.scss"
+    },
+    "./themes/brockinger": {
+      "sass": "./themes/brockinger/_index.scss"
+    },
+    "./themes/danneburn": {
+      "sass": "./themes/danneburn/_index.scss"
+    },
+    "./themes/kare": {
+      "sass": "./themes/kare/_index.scss"
+    },
     "./themes/ramsive": {
       "sass": "./themes/ramsive/_index.scss"
+    },
+    "./themes/ratzlaff": {
+      "sass": "./themes/ratzlaff/_index.scss"
+    },
+    "./themes/rodkovsky": {
+      "sass": "./themes/rodkovsky/_index.scss"
+    },
+    "./themes/tanakoike": {
+      "sass": "./themes/tanakoike/_index.scss"
+    },
+    "./themes/tufte": {
+      "sass": "./themes/tufte/_index.scss"
+    },
+    "./themes/yamaeda": {
+      "sass": "./themes/yamaeda/_index.scss"
+    },
+    "./themes/imhof": {
+      "sass": "./themes/imhof/_index.scss"
+    },
+    "./themes/howlivan": {
+      "sass": "./themes/howlivan/_index.scss"
     }
   }
 }

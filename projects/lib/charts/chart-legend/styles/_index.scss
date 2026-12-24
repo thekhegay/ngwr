@@ -14,8 +14,19 @@
   --wr-chart-legend-color: var(--wr-color-on-surface);
   --wr-chart-legend-label-font-weight: inherit;
   --wr-chart-legend-value-color: var(--wr-color-on-surface-muted);
+  --wr-chart-legend-value-font-weight: inherit;
+  // `auto` moves the values of a legend beside its chart to the far edge, as a column.
+  --wr-chart-legend-value-margin: 0px;
   // 8px, the dot the tooltip keys a row with.
   --wr-chart-legend-dot-size: 0.5rem;
+  // A swatch that is a bar: wider than it is tall.
+  --wr-chart-legend-dot-width: var(--wr-chart-legend-dot-size);
+  --wr-chart-legend-dot-radius: 50%;
+  // A picture over the dot, for a theme that draws it as a bead.
+  --wr-chart-legend-dot-image: none;
+  --wr-chart-legend-dot-image-size: auto;
+  // The key of a line, eight times as wide as it is thick.
+  --wr-chart-legend-line-width: 1rem;
   --wr-chart-legend-marker-size: 0.75rem;
   // A hidden series is struck through as well as muted, so its state is not carried by
   // colour alone, and its key fades: the key is `aria-hidden`, the label says it.
@@ -28,6 +39,13 @@
   --wr-chart-legend-toggle-hover-bg: var(--wr-color-hover);
   // The room between the legend and the chart it sits beside, on whichever side that is.
   --wr-chart-legend-space: var(--wr-space-md);
+  // At inline start or end: the width of the column while the chart has the room, and the
+  // rule and the room that part its rows. It never goes under the longest row.
+  --wr-chart-legend-side-width: auto;
+  --wr-chart-legend-side-rule: none;
+  --wr-chart-legend-side-padding-y: 0px;
+  // `1` lets the button of a toggleable row fill the column.
+  --wr-chart-legend-side-toggle-grow: 0;
 
   margin: 0;
   gap: var(--wr-chart-legend-gap-y) var(--wr-chart-legend-gap-x);
@@ -46,9 +64,19 @@
 // At inline start or end the rows run down a column, as wide as the longest of them.
 .wr-chart-legend--start,
 .wr-chart-legend--end {
-  flex: none;
+  flex: 0 1 var(--wr-chart-legend-side-width);
   flex-direction: column;
   flex-wrap: nowrap;
+  min-width: max-content;
+
+  > .wr-chart-legend__item {
+    padding-block: var(--wr-chart-legend-side-padding-y);
+    border-block-start: var(--wr-chart-legend-side-rule);
+
+    > .wr-chart-legend__toggle {
+      flex-grow: var(--wr-chart-legend-side-toggle-grow);
+    }
+  }
 }
 
 // Nothing drawn, and nothing for a pointer or a screen reader to find.
@@ -93,16 +121,26 @@
 }
 
 .wr-chart-legend__swatch--dot {
-  width: var(--wr-chart-legend-dot-size);
+  width: var(--wr-chart-legend-dot-width);
   height: var(--wr-chart-legend-dot-size);
-  border-radius: 50%;
+  border-radius: var(--wr-chart-legend-dot-radius);
+
+  // A layer of its own: the colour under it is an inline `background`.
+  &::after {
+    content: '';
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background-image: var(--wr-chart-legend-dot-image);
+    background-size: var(--wr-chart-legend-dot-image-size);
+  }
 }
 
 // A short line rather than a dot, because it carries the series' dash pattern and a
 // 10px circle cannot show one. Its box is the stroke; a marker on it overhangs.
 .wr-chart-legend__swatch--line {
-  width: 1rem;
-  height: 0.125rem;
+  width: var(--wr-chart-legend-line-width);
+  height: calc(var(--wr-chart-legend-line-width) / 8);
   overflow: visible;
 }
 
@@ -119,7 +157,9 @@
 }
 
 .wr-chart-legend__value {
+  margin-inline-start: var(--wr-chart-legend-value-margin);
   color: var(--wr-chart-legend-value-color);
+  font-weight: var(--wr-chart-legend-value-font-weight);
   font-variant-numeric: tabular-nums;
   // A value has no strong character of its own, so on an RTL page the minus of `-350` —
   // a meter group keeps a negative segment's value on purpose — landed after the

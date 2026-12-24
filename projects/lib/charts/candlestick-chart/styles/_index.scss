@@ -113,6 +113,7 @@ $-body: calc(100% - $-upper - $-lower);
     grid-template-rows: minmax(0, 1fr);
     padding-inline-end: var(--wr-candlestick-chart-tick-gap);
     font-size: var(--wr-candlestick-chart-tick-font-size);
+    font-weight: var(--wr-chart-label-weight);
     line-height: var(--wr-candlestick-chart-tick-line-height);
     color: var(--wr-candlestick-chart-tick-color);
     text-align: end;
@@ -151,10 +152,10 @@ $-body: calc(100% - $-upper - $-lower);
   }
 
   // With `min` or `max` set a candle can reach past the axis, so the drawing is cut at
-  // its own top and bottom. The pixel below keeps the last gridline, which is drawn
-  // under the box; nothing is cut sideways.
+  // its own top and bottom. The room below keeps the last gridline or the zero line, which
+  // are drawn under the box; nothing is cut sideways.
   &--bounded &__drawing {
-    clip-path: inset(0 -100vw -1px);
+    clip-path: inset(0 -100vw calc(max(1px, var(--wr-chart-zero-width)) * -1));
   }
 
   &__grid-line {
@@ -166,6 +167,7 @@ $-body: calc(100% - $-upper - $-lower);
   // Zero, where the prices reach it.
   &__grid-line--zero {
     border-block-start-color: var(--wr-candlestick-chart-zero-color);
+    border-block-start-width: var(--wr-chart-zero-width);
   }
 
   // One slot wide, the full height of the drawing.
@@ -277,6 +279,7 @@ $-body: calc(100% - $-upper - $-lower);
     position: relative;
     margin-block-start: var(--wr-candlestick-chart-tick-gap);
     font-size: var(--wr-candlestick-chart-tick-font-size);
+    font-weight: var(--wr-chart-label-weight);
     line-height: var(--wr-candlestick-chart-tick-line-height);
     color: var(--wr-candlestick-chart-tick-color);
     font-variant-numeric: tabular-nums;

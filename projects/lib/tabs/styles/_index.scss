@@ -11,9 +11,61 @@
   --wr-tabs-color-hover: var(--wr-color-on-surface);
   --wr-tabs-color-active: var(--wr-color-primary-ink);
   --wr-tabs-indicator: var(--wr-color-primary);
+  --wr-tabs-indicator-width: 2px;
+  --wr-tabs-border-width: 1px;
+  // The open tab as a plate, the fill under the pointer, the case and the
+  // spacing of the titles, and how far below the middle of its line a title
+  // stands, for a face whose letters sit high.
+  --wr-tabs-active-bg: transparent;
+  --wr-tabs-tab-bg: transparent;
+  --wr-tabs-hover-bg: transparent;
+  --wr-tabs-text-transform: inherit;
+  --wr-tabs-letter-spacing: inherit;
+  --wr-tabs-label-shift: 0px;
+  // The open tab as a cap over the strip's line: `''` in `--wr-tabs-cap` draws
+  // a frame round its top and sides, and two feet that turn the line into it.
+  // The feet are `--wr-tabs-cap-foot` square and painted by `--wr-tabs-cap-feet`,
+  // and the strip keeps `--wr-tabs-strip-padding` at its ends for them.
+  --wr-tabs-cap: none;
+  --wr-tabs-cap-border: 0;
+  --wr-tabs-cap-radius: 0px;
+  --wr-tabs-cap-foot: 0px;
+  --wr-tabs-cap-feet: none;
+  // Where the feet end from the sides of the tab and the corners of their box,
+  // for a theme that draws one stroke under the open tab in place of two feet.
+  // Unset, a foot lies on the side line of the cap, measured on the tab itself.
+  --wr-tabs-cap-feet-inset: initial;
+  --wr-tabs-cap-feet-radius: 0px;
+  // The corners of a tab, which show once it has a fill.
+  --wr-tabs-tab-radius: 0px;
+  --wr-tabs-strip-padding: 0px;
+  // What lies under the tabs. A line drawn here with `local` runs with them, over
+  // the scrollbar of a strip that has one, and `--wr-tabs-border` runs under it.
+  --wr-tabs-strip-bg: none;
+  // The strip as one plate, for a theme that joins the tabs in a capsule: its
+  // corners, a shadow in place of the line under it, a width of its own and the
+  // room beside it.
+  // Unset, the shadow is that line and the strip fills the row.
+  --wr-tabs-strip-radius: 0px;
+  --wr-tabs-strip-shadow: initial;
+  --wr-tabs-strip-inline-size: auto;
+  --wr-tabs-strip-margin: 0px;
+  // A rim on a tab, for a theme whose open tab is a plate of its own.
+  --wr-tabs-tab-shadow: none;
+  // Room round a tab, for a theme whose open tab stands taller than the rest.
+  --wr-tabs-tab-margin: 0px;
+  // A lamp before the open tab's title, drawn once `--wr-tabs-lamp` is `''`.
+  --wr-tabs-lamp: none;
+  --wr-tabs-lamp-size: 0px;
+  --wr-tabs-lamp-gap: 0px;
+  --wr-tabs-lamp-color: currentcolor;
   --wr-tabs-font-family: var(--wr-font-family-base);
+  --wr-tabs-tab-font-family: inherit;
   --wr-tabs-font-size: var(--wr-control-font-size-md);
   --wr-tabs-font-weight: var(--wr-font-weight-medium);
+  // The slant of a tab, and of the open one apart from the rest.
+  --wr-tabs-font-style: normal;
+  --wr-tabs-active-font-style: var(--wr-tabs-font-style);
   --wr-tabs-line-height: var(--wr-control-line-height-md);
   --wr-tabs-padding-y: var(--wr-space-md);
   --wr-tabs-padding-x: var(--wr-space-lg);
@@ -54,11 +106,17 @@
     display: flex;
     align-items: stretch;
     gap: var(--wr-tabs-strip-gap);
+    inline-size: var(--wr-tabs-strip-inline-size);
+    max-inline-size: 100%;
+    margin-inline: var(--wr-tabs-strip-margin);
+    padding-inline: var(--wr-tabs-strip-padding);
+    background: var(--wr-tabs-strip-bg);
+    border-radius: var(--wr-tabs-strip-radius);
     // The hairline is an inset shadow, not `border-bottom` — the strip
     // clips overflow (see below), which would cut off tabs pulled down
     // with a negative margin; the shadow lets the active indicator paint
     // directly over the line instead.
-    box-shadow: inset 0 -1px 0 var(--wr-tabs-border);
+    box-shadow: var(--wr-tabs-strip-shadow, inset 0 calc(-1 * var(--wr-tabs-border-width)) 0 var(--wr-tabs-border));
     // `overflow-x: auto` alone reserves space for a vertical scrollbar in
     // browsers that don't use overlay scrollbars (Firefox/some Safari) —
     // showing a stray vertical bar on the right of the strip. Force-hide
@@ -102,17 +160,23 @@
   }
 
   &__tab {
+    position: relative;
     appearance: none;
-    background: transparent;
+    background: var(--wr-tabs-tab-bg);
     border: 0;
     text-decoration: none;
     padding: calc(var(--wr-tabs-padding-y) * var(--wr-density-y, 1)) var(--wr-tabs-padding-x);
     color: var(--wr-tabs-color);
     font: inherit;
+    font-family: var(--wr-tabs-tab-font-family, inherit);
     font-size: var(--wr-tabs-font-size);
     font-weight: var(--wr-tabs-font-weight);
+    font-style: var(--wr-tabs-font-style);
     line-height: var(--wr-tabs-line-height);
-    border-bottom: 2px solid transparent;
+    border-bottom: var(--wr-tabs-indicator-width) solid transparent;
+    border-radius: var(--wr-tabs-tab-radius);
+    box-shadow: var(--wr-tabs-tab-shadow);
+    margin: var(--wr-tabs-tab-margin);
     cursor: pointer;
     touch-action: manipulation;
     white-space: nowrap;
@@ -120,13 +184,54 @@
       color var(--wr-transition-base),
       border-color var(--wr-transition-base);
 
+    // Zero specificity: an app's own `button` or `a` rule wins.
+    :where(&) {
+      text-transform: var(--wr-tabs-text-transform, inherit);
+      letter-spacing: var(--wr-tabs-letter-spacing, inherit);
+    }
+
+    // A native button does not inherit these two: the user agent resets them.
+    @at-root :where(button#{&}) {
+      text-transform: var(--wr-tabs-text-transform, none);
+      letter-spacing: var(--wr-tabs-letter-spacing, normal);
+    }
+
     &:hover:not(.wr-tabs__tab--active):not(.wr-tabs__tab--disabled):not(:disabled) {
       color: var(--wr-tabs-color-hover);
+      background: var(--wr-tabs-hover-bg);
     }
 
     &--active {
       color: var(--wr-tabs-color-active);
+      background: var(--wr-tabs-active-bg);
       border-bottom-color: var(--wr-tabs-indicator);
+      font-style: var(--wr-tabs-active-font-style);
+    }
+
+    &--active::before,
+    &--active::after {
+      content: var(--wr-tabs-cap);
+      position: absolute;
+      pointer-events: none;
+    }
+
+    &--active::before {
+      // A pixel longer than it shows: a rounded frame with no bottom leaves a hair there.
+      inset: 0 0 calc(var(--wr-tabs-cap-foot) - var(--wr-tabs-indicator-width) - 1px);
+      clip-path: inset(0 0 1px);
+      border: var(--wr-tabs-cap-border);
+      border-block-end: 0;
+      border-start-start-radius: var(--wr-tabs-cap-radius);
+      border-start-end-radius: var(--wr-tabs-cap-radius);
+    }
+
+    &--active::after {
+      // The side line of a foot lies under the side line of the cap.
+      inset: auto var(--wr-tabs-cap-feet-inset, calc(var(--wr-tabs-indicator-width) - var(--wr-tabs-cap-foot)))
+        calc(-1 * var(--wr-tabs-indicator-width));
+      block-size: var(--wr-tabs-cap-foot);
+      border-radius: var(--wr-tabs-cap-feet-radius);
+      background: var(--wr-tabs-cap-feet);
     }
 
     // A transparent border is still drawn in forced colors, so the resting
@@ -144,6 +249,22 @@
       opacity: var(--wr-disabled-opacity);
       cursor: not-allowed;
     }
+  }
+
+  :where(&__tab-label) {
+    position: relative;
+    inset-block-start: var(--wr-tabs-label-shift);
+  }
+
+  &__tab--active &__tab-label::before {
+    content: var(--wr-tabs-lamp);
+    display: inline-block;
+    inline-size: var(--wr-tabs-lamp-size);
+    block-size: var(--wr-tabs-lamp-size);
+    margin-inline-end: var(--wr-tabs-lamp-gap);
+    border-radius: 50%;
+    background: var(--wr-tabs-lamp-color);
+    vertical-align: middle;
   }
 
   &__icon {
@@ -175,21 +296,29 @@
     flex: 0 0 auto;
     flex-direction: column;
     inline-size: var(--wr-tabs-strip-width);
+    max-inline-size: none;
+    padding-inline: 0;
     // rtl-ok: an inset shadow has no logical offset; the RTL rule below mirrors it
-    box-shadow: inset -1px 0 0 var(--wr-tabs-border);
+    box-shadow: var(--wr-tabs-strip-shadow, inset calc(-1 * var(--wr-tabs-border-width)) 0 0 var(--wr-tabs-border));
     overflow-x: hidden;
     overflow-y: auto;
     --wr-tabs-fade-axis: to bottom;
 
     [dir='rtl'] & {
       // rtl-ok: the mirrored half of the pair above
-      box-shadow: inset 1px 0 0 var(--wr-tabs-border);
+      box-shadow: var(--wr-tabs-strip-shadow, inset var(--wr-tabs-border-width) 0 0 var(--wr-tabs-border));
     }
+  }
+
+  // The cap stands on a line under the strip, which a column does not have.
+  &--vertical &__tab--active::before,
+  &--vertical &__tab--active::after {
+    content: none;
   }
 
   &--vertical &__tab {
     border-bottom-width: 0;
-    border-inline-end: 2px solid transparent;
+    border-inline-end: var(--wr-tabs-indicator-width) solid transparent;
     text-align: start;
 
     &--active {

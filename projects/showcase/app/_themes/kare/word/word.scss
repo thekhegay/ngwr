@@ -1,0 +1,7 @@
+// A dot of paper between the letters and their shadow.
+.ngwr-kare-word__ink {
+  fill: currentColor;
+  stroke: var(--ngwr-kare-paper, var(--wr-color-surface));
+  stroke-width: 0.5;
+  paint-order: stroke;
+}

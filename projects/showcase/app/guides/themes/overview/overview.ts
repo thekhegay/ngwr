@@ -89,6 +89,17 @@ $scope: ":root[data-wr-theme='acme']";
 
   protected readonly related: readonly DocSeeAlsoLink[] = [
     { kind: 'Guide', title: 'Ramsive', url: ['/guides/themes', 'ramsive'] },
+    { kind: 'Guide', title: 'Brockinger', url: ['/guides/themes', 'brockinger'] },
+    { kind: 'Guide', title: 'Rodkovsky', url: ['/guides/themes', 'rodkovsky'] },
+    { kind: 'Guide', title: 'Danneburn', url: ['/guides/themes', 'danneburn'] },
+    { kind: 'Guide', title: 'Tanakoike', url: ['/guides/themes', 'tanakoike'] },
+    { kind: 'Guide', title: 'Beckston', url: ['/guides/themes', 'beckston'] },
+    { kind: 'Guide', title: 'Ratzlaff', url: ['/guides/themes', 'ratzlaff'] },
+    { kind: 'Guide', title: 'Kare', url: ['/guides/themes', 'kare'] },
+    { kind: 'Guide', title: 'Tufte', url: ['/guides/themes', 'tufte'] },
+    { kind: 'Guide', title: 'Yamaeda', url: ['/guides/themes', 'yamaeda'] },
+    { kind: 'Guide', title: 'Imhof', url: ['/guides/themes', 'imhof'] },
+    { kind: 'Guide', title: 'Howlivan', url: ['/guides/themes', 'howlivan'] },
     { kind: 'Guide', title: 'Theming', url: ['/guides', 'theming'] },
     { kind: 'Service', title: 'WrTheme', url: ['/reference/services', 'theme'] },
   ];

@@ -1,0 +1,76 @@
+<div class="ngwr-shop">
+  <wr-sidebar class="ngwr-shop__menu" ariaLabel="Shop" [entries]="menu()">
+    <strong class="ngwr-shop__brand" wrSidebarHeader><span>The shop</span></strong>
+  </wr-sidebar>
+
+  <div class="ngwr-shop__main">
+    <div class="ngwr-shop__bar">
+      <h3>Orders</h3>
+      <wr-input-group class="ngwr-shop__search">
+        <wr-icon wrInputPrefix name="search" />
+        <input
+          wrInput
+          type="search"
+          autocomplete="off"
+          aria-label="Search the orders"
+          placeholder="Item or status"
+          #query
+          (input)="search.set(query.value)"
+        />
+      </wr-input-group>
+      <button wr-btn type="button" color="primary" icon="plus" (click)="add()">New order</button>
+    </div>
+
+    <div class="ngwr-shop__numbers">
+      <wr-statistic label="Orders this week" deltaSuffix="%" [value]="count()" [delta]="8.2" />
+      <wr-statistic label="Revenue" prefix="$" deltaSuffix="%" [value]="revenue()" [delta]="6.1" />
+      <wr-statistic label="Average order" prefix="$" deltaSuffix="%" [value]="30" [delta]="-2" />
+      <wr-statistic label="Returns" [value]="21">
+        <small>1.7% of orders</small>
+      </wr-statistic>
+    </div>
+
+    <div class="ngwr-shop__pair">
+      <div>
+        <h4>Where orders come from</h4>
+        <wr-bar-chart
+          ariaLabel="Orders by day and channel"
+          stacked
+          showValues
+          legendPosition="top"
+          [showAxis]="false"
+          [showGrid]="false"
+          [height]="232"
+          [categories]="days"
+          [series]="channels"
+        />
+      </div>
+      <div>
+        <h4>Stock</h4>
+        <ul class="ngwr-shop__stock">
+          @for (item of stock(); track item.name) {
+            <li>
+              <span>{{ item.name }}</span>
+              <wr-tag [color]="item.color" [icon]="icon(item)">{{ item.left ? `${item.left} pcs` : 'None' }}</wr-tag>
+              <wr-progress
+                size="sm"
+                [ariaLabel]="item.name"
+                [color]="item.color"
+                [value]="(item.left / item.room) * 100"
+              />
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+
+    <wr-table size="sm" rowKey="number" [columns]="columns" [items]="orders()" [search]="search()">
+      <ng-template wrTableCell="shelf" let-value>
+        <span class="ngwr-shop__shelf" [style.--shelf]="shelfColor(value)">{{ value }}</span>
+      </ng-template>
+      <ng-template wrTableCell="status" let-value>
+        <wr-tag [color]="sign(value).color" [icon]="icon(sign(value))">{{ value }}</wr-tag>
+      </ng-template>
+    </wr-table>
+  </div>
+</div>

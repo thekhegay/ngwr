@@ -1,0 +1,101 @@
+// What is written on relief keeps an outline of the sheet's light around it. A
+// sheet drawn small grows its words and lines by `--map-scale`.
+:host {
+  --scale: var(--map-scale, 1);
+  --map-ink: light-dark(#1d2224, #f6f3e8);
+  --map-paper: light-dark(#fffdf4, #171b1a);
+  --map-glow: light-dark(rgb(255 252 236 / 0.72), rgb(16 22 26 / 0.72));
+  --map-mark: light-dark(#b92e14, #ff8f73);
+
+  display: block;
+  direction: ltr;
+  font: calc(16px * var(--scale)) / 1 var(--wr-font-family-base);
+}
+
+.ngwr-map {
+  &__veil {
+    fill: light-dark(transparent, rgb(12 20 30 / 0.5));
+  }
+
+  &__rivers {
+    fill: none;
+    stroke: light-dark(#1b7299, #69b4d6);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  &__water {
+    fill: light-dark(#0b4f72, #d9eef7);
+    font: italic 27px / 1 var(--wr-imhof-serif);
+    letter-spacing: 0.2em;
+    dominant-baseline: middle;
+  }
+
+  &__trail {
+    fill: none;
+    stroke: var(--map-mark);
+    stroke-width: calc(3px * var(--scale));
+    stroke-dasharray: calc(9px * var(--scale)) calc(5px * var(--scale));
+
+    &--under {
+      stroke: light-dark(rgb(255 252 236 / 0.6), rgb(16 22 26 / 0.6));
+      stroke-width: calc(6px * var(--scale));
+      stroke-dasharray: none;
+    }
+  }
+
+  &__peak {
+    fill: var(--map-ink);
+
+    text {
+      font: italic calc(18px * var(--scale)) / 1 var(--wr-imhof-serif);
+    }
+
+    &--top text {
+      font-size: calc(26px * var(--scale));
+      text-anchor: var(--map-top, start);
+      translate: 0 var(--map-top-shift, 0);
+    }
+
+    &--minor {
+      display: var(--map-minor, inline);
+    }
+  }
+
+  &__peak text,
+  &__pier text {
+    fill: var(--map-ink);
+    paint-order: stroke;
+    stroke: var(--map-glow);
+    stroke-width: calc(3.5px * var(--scale));
+    stroke-linejoin: round;
+  }
+
+  &__height {
+    font: calc(14px * var(--scale)) / 1 var(--wr-font-family-base);
+  }
+
+  &__peak--top &__height {
+    font-size: calc(17px * var(--scale));
+  }
+
+  &__pier {
+    circle {
+      r: calc(6px * var(--scale));
+      fill: var(--map-paper);
+      stroke: var(--map-ink);
+      stroke-width: 2.2;
+    }
+
+    text {
+      text-anchor: var(--map-pier, end);
+    }
+  }
+
+  &__walker {
+    r: calc(8px * var(--scale));
+    fill: var(--map-mark);
+    stroke: var(--map-paper);
+    stroke-width: 3;
+  }
+}

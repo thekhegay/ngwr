@@ -1,0 +1,156 @@
+:host {
+  display: block;
+  container-type: inline-size;
+  border-radius: 1.875rem;
+  box-shadow: 0 0 0 1px light-dark(transparent, #3a3d41);
+}
+
+// Night in both schemes, for the controls inside too.
+.ngwr-launch {
+  --launch-line: #4b4f54;
+
+  color-scheme: dark;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: 1.875rem;
+  background: #000000;
+  color: #f3f3f1;
+
+  @container (width >= 40rem) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 3fr);
+  }
+
+  &__flight,
+  &__checks {
+    display: grid;
+    gap: 1.375rem;
+    min-width: 0;
+    padding: 1.25rem 1.125rem;
+
+    @container (width >= 40rem) {
+      padding: 1.625rem 1.75rem;
+    }
+  }
+
+  &__flight {
+    grid-template-rows: 1fr auto;
+  }
+
+  // The words stand outside the drawing, so they keep their size when it shrinks.
+  &__map {
+    display: grid;
+    align-content: start;
+    color: #a7abaf;
+    font-size: 0.8125rem;
+    line-height: 1.2;
+    direction: ltr;
+
+    svg {
+      display: block;
+      overflow: visible;
+      width: 100%;
+      fill: none;
+      stroke-linecap: round;
+    }
+  }
+
+  &__ground {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  &__scale {
+    stroke: var(--launch-line);
+    stroke-width: 1;
+  }
+
+  &__track,
+  &__flown {
+    stroke: var(--launch-line);
+    stroke-width: 6;
+  }
+
+  &__flown {
+    stroke: #f3f3f1;
+
+    // A round cap shows even at the start of a line of no length.
+    &--none {
+      display: none;
+    }
+  }
+
+  &__ship {
+    fill: #d9331f;
+    stroke: #000000;
+    stroke-width: 5;
+  }
+
+  &__numbers {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.625rem;
+    margin: 0;
+    padding-block-start: 1rem;
+    border-block-start: 1px solid var(--launch-line);
+
+    dt {
+      color: #a7abaf;
+      font-size: 0.8125rem;
+    }
+
+    dd {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 300;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+
+      @container (width >= 40rem) {
+        font-size: 2.375rem;
+      }
+    }
+
+    small {
+      font-size: 0.8125rem;
+      letter-spacing: 0;
+
+      @container (width >= 40rem) {
+        font-size: 1rem;
+      }
+    }
+  }
+
+  &__checks {
+    align-content: space-between;
+    border-block-start: 1px solid var(--launch-line);
+
+    @container (width >= 40rem) {
+      border-block-start: 0;
+      border-inline-start: 1px solid var(--launch-line);
+    }
+  }
+
+  &__status {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 300;
+    line-height: 1.2;
+  }
+
+  &__list {
+    margin: 0;
+    padding: 0;
+    border-block-end: 1px solid var(--launch-line);
+    list-style: none;
+
+    li {
+      display: flex;
+      align-items: center;
+      min-height: 3rem;
+      border-block-start: 1px solid var(--launch-line);
+    }
+  }
+}

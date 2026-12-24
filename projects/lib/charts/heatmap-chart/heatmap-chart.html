@@ -50,6 +50,7 @@
   >
     @for (label of columnLabels(); track $index) {
       <span
+        #columnName
         class="wr-heatmap-chart__column-label"
         [class.wr-heatmap-chart__column-label--hidden]="$index % thin.every !== 0 || $index > thin.last"
       >

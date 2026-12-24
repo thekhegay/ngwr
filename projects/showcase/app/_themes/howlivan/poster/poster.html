@@ -1,0 +1,97 @@
+<div class="container">
+  <div class="ngwr-poster__desk">
+    <ul class="ngwr-poster__icons" aria-label="Icons">
+      @for (pane of panes; track pane.id) {
+        <li>
+          <button type="button" class="ngwr-poster__icon" [attr.data-icon]="pane.id" (click)="open(pane.id)">
+            <svg [ngwr-howlivan-picture]="pane.picture"></svg>
+            <span>{{ pane.icon }}</span>
+          </button>
+        </li>
+      }
+    </ul>
+
+    @for (pane of panes; track pane.id) {
+      <ngwr-howlivan-frame
+        class="ngwr-poster__pane"
+        cdkDrag
+        cdkDragBoundary=".ngwr-poster__desk"
+        tabindex="-1"
+        [cdkDragData]="pane.id"
+        [cdkDragDisabled]="narrow() || wide() === pane.id"
+        [class.ngwr-poster__pane--wide]="wide() === pane.id"
+        [attr.data-pane]="pane.id"
+        [hidden]="!shown().includes(pane.id)"
+        [style.z-index]="shown().indexOf(pane.id) + 1"
+        [caption]="pane.name"
+        [picture]="pane.picture"
+        [live]="live() === pane.id"
+        [wide]="wide() === pane.id"
+        (pointerdown)="raise(pane.id)"
+        (focusin)="raise(pane.id)"
+        (minimize)="minimize(pane.id)"
+        (maximize)="widen(pane.id)"
+        (shut)="close(pane.id)"
+      >
+        @switch (pane.id) {
+          @case ('about') {
+            <div class="ngwr-poster__banner"><h1 class="ngwr-poster__name">howlivan</h1></div>
+            <p class="ngwr-poster__text">
+              A tribute to Virginia Howlett and Kent Sullivan, who made a desktop clear to people at their first
+              computer. The windows, the icons and the game are drawn anew.
+            </p>
+            <p class="ngwr-poster__note">Not affiliated with or endorsed by the designers or any past employer.</p>
+            <div class="ngwr-poster__row">
+              <a wr-btn [routerLink]="guide">Add it to your app</a>
+              <button wr-btn type="button" (click)="open('mines')">Play</button>
+            </div>
+          }
+          @case ('moving') {
+            <ngwr-howlivan-transfer />
+          }
+          @case ('mines') {
+            <ngwr-howlivan-mines />
+          }
+        }
+      </ngwr-howlivan-frame>
+    }
+
+    <div class="ngwr-poster__task">
+      <button wr-btn type="button" [arrow]="false" [wrDropdown]="menu">
+        <strong>Menu</strong>
+      </button>
+      <wr-dropdown-menu #menu>
+        <wr-dropdown-item [routerLink]="components">Components</wr-dropdown-item>
+        <wr-dropdown-item [routerLink]="themes">All themes</wr-dropdown-item>
+        <wr-dropdown-item [routerLink]="guide">Add it to your app</wr-dropdown-item>
+      </wr-dropdown-menu>
+      <div class="ngwr-poster__tabs" role="group" aria-label="Open windows">
+        @for (pane of panes; track pane.id) {
+          @if (running().includes(pane.id)) {
+            <button
+              type="button"
+              class="ngwr-poster__tab"
+              [attr.data-tab]="pane.id"
+              [attr.aria-pressed]="live() === pane.id"
+              (click)="press(pane.id)"
+            >
+              <svg [ngwr-howlivan-picture]="pane.picture"></svg>
+              <span>{{ pane.name }}</span>
+            </button>
+          }
+        }
+      </div>
+      <span class="ngwr-poster__clock">{{ now() }}</span>
+    </div>
+  </div>
+
+  <ul class="ngwr-poster__dyes" aria-label="Colours">
+    @for (dye of dyes; track dye.name) {
+      <li class="ngwr-poster__dye">
+        <span class="ngwr-poster__sample" [style.background]="dye.tint"></span>
+        <strong>{{ dye.name }}</strong>
+        {{ dye.use }}
+      </li>
+    }
+  </ul>
+</div>

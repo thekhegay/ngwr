@@ -1,0 +1,52 @@
+<div class="ngwr-parcel">
+  <div class="ngwr-parcel__route">
+    @for (city of route(); track $index) {
+      <div class="ngwr-parcel__city">
+        <svg viewBox="0 0 560 100" role="img" [attr.aria-label]="city">
+          <g [ngwrBlockText]="city.toUpperCase()" width="560" height="100" stroke="19" />
+        </svg>
+      </div>
+    }
+    <button class="ngwr-parcel__swap" type="button" aria-label="Swap the cities" (click)="swap()"></button>
+  </div>
+
+  <div class="ngwr-parcel__part">
+    <div class="ngwr-parcel__line">
+      <span class="ngwr-parcel__cap">Weight</span>
+      <span class="ngwr-parcel__weight">{{ weight() }} kg</span>
+    </div>
+    <div>
+      <wr-slider ariaLabel="Weight, kg" min="1" max="30" [showValue]="false" [(value)]="weight" />
+      <div class="ngwr-parcel__line ngwr-parcel__cap" aria-hidden="true">
+        <span>1 kg</span>
+        <span>30 kg</span>
+      </div>
+    </div>
+    <wr-checkbox [(checked)]="fragile">Fragile, plus $4</wr-checkbox>
+  </div>
+
+  <wr-radio-group class="ngwr-parcel__speeds" aria-label="Speed" [(value)]="picked">
+    @for (option of speeds; track option.name) {
+      <div class="ngwr-parcel__speed">
+        <wr-radio [value]="option.name">
+          {{ option.name }}, {{ option.days }} {{ option.days === 1 ? 'day' : 'days' }}
+        </wr-radio>
+        <span class="ngwr-parcel__cap">from ${{ option.from }}</span>
+      </div>
+    }
+  </wr-radio-group>
+
+  <div class="ngwr-parcel__sum">
+    <div class="ngwr-parcel__line">
+      <span class="ngwr-parcel__cap">Total, $</span>
+      <span>Arrives December {{ 22 + speed().days }}</span>
+    </div>
+    <div aria-live="polite">
+      <span class="cdk-visually-hidden">{{ total() }}</span>
+      <svg class="ngwr-parcel__total" aria-hidden="true" [attr.viewBox]="`0 0 ${totalWidth()} 100`">
+        <g [ngwrBlockText]="total()" height="100" stroke="19" />
+      </svg>
+    </div>
+    <button wr-btn type="button" color="primary" size="lg" (click)="send()">Send it</button>
+  </div>
+</div>

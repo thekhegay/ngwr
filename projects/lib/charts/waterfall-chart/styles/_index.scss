@@ -109,6 +109,7 @@
     padding-block: $room;
     padding-inline-end: var(--wr-waterfall-chart-tick-gap);
     font-size: var(--wr-waterfall-chart-tick-font-size);
+    font-weight: var(--wr-chart-label-weight);
     line-height: var(--wr-waterfall-chart-tick-line-height);
     color: var(--wr-waterfall-chart-tick-color);
     text-align: end;
@@ -165,7 +166,7 @@
 
   &__baseline {
     bottom: calc(var(--wr-waterfall-chart-zero, 0) * 1%);
-    border-block-start: 1px solid var(--wr-waterfall-chart-baseline-color);
+    border-block-start: var(--wr-chart-zero-width) solid var(--wr-waterfall-chart-baseline-color);
   }
 
   // The full height of the drawing, so the whole band answers the pointer, and as wide as
@@ -280,6 +281,7 @@
     padding-inline: calc($gap / 4);
     overflow: hidden;
     font-size: var(--wr-waterfall-chart-value-font-size);
+    font-weight: var(--wr-chart-label-weight);
     line-height: var(--wr-waterfall-chart-value-line-height);
     color: var(--wr-waterfall-chart-value-color);
     font-variant-numeric: tabular-nums;
@@ -349,6 +351,7 @@
     text-align: center;
     unicode-bidi: plaintext;
     font-size: var(--wr-waterfall-chart-label-font-size);
+    font-weight: var(--wr-chart-label-weight);
     color: var(--wr-waterfall-chart-label-color);
   }
 

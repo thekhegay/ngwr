@@ -11,11 +11,15 @@
   --wr-select-bg: var(--wr-color-surface);
   --wr-select-border: var(--wr-border-base);
   --wr-select-border-hover: var(--wr-border-strong);
+  --wr-select-border-width: 1px;
+  --wr-select-border-style: solid;
   --wr-select-shadow: none;
+  --wr-select-focus-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-focus-field-halo);
   --wr-select-radius: var(--wr-control-radius-md);
   --wr-select-padding-y: var(--wr-control-padding-y-md);
   --wr-select-padding-x: var(--wr-control-padding-x-md);
   --wr-select-font-size: var(--wr-control-font-size-md);
+  --wr-select-font-weight: normal;
   --wr-select-line-height: var(--wr-control-line-height-md);
   // The line follows the field's text floor, so 16px text on a phone never sits on a shorter line.
   --_line: max(var(--wr-select-line-height), calc(var(--wr-density-field-font-min, 0px) * 1.25));
@@ -45,6 +49,8 @@
   --wr-select-border-focus: var(--wr-color-primary);
   --wr-select-placeholder: var(--wr-color-placeholder);
   --wr-select-chevron-color: var(--wr-color-on-surface-muted);
+  // The room after the chevron, on top of the padding: below zero it moves to the edge.
+  --wr-select-chevron-margin: 0px;
   --wr-select-chip-bg: var(--wr-color-primary-soft);
   --wr-select-chip-color: var(--wr-color-primary-ink);
   --wr-select-chip-remove-hover-bg: var(--wr-color-primary-active);
@@ -178,7 +184,7 @@
     appearance: none;
     background: var(--wr-select-bg);
     color: var(--wr-select-color);
-    border: 1px solid var(--wr-select-border);
+    border: var(--wr-select-border-width) var(--wr-select-border-style) var(--wr-select-border);
     @include theme.smooth-br(var(--wr-select-radius));
     box-shadow: var(--wr-select-shadow);
     padding: calc(var(--wr-select-padding-y) * var(--wr-density-y, 1))
@@ -189,6 +195,12 @@
     cursor: pointer;
     text-align: start;
     transition: border-color var(--wr-transition-base);
+
+    // Zero specificity: an app's `button { font-weight: 500 }` still wins. The
+    // search and tag triggers are no buttons and take the text around them.
+    @at-root :where(button#{&}) {
+      font-weight: var(--wr-select-font-weight);
+    }
 
     &:focus-visible {
       border-color: var(--wr-select-border-focus);
@@ -232,7 +244,7 @@
 
   &--open &__trigger {
     border-color: var(--wr-select-border-focus);
-    box-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-focus-field-halo);
+    box-shadow: var(--wr-select-focus-shadow);
   }
 
   &__value,
@@ -259,6 +271,7 @@
 
   &__chevron {
     flex: 0 0 auto;
+    margin-inline-end: var(--wr-select-chevron-margin);
     color: var(--wr-select-chevron-color);
     transition: transform var(--wr-transition-base);
   }
@@ -284,8 +297,10 @@
     padding: calc(var(--wr-select-padding-y) * var(--wr-density-y, 1))
       calc(var(--wr-select-padding-x) * var(--wr-density-x, 1));
     // Empty / single chip-row floor = single-mode height
-    // (line-height + 2×padding-y + 2×1px border), so every size + density lines up.
-    min-height: calc(var(--_line) + var(--wr-select-padding-y) * var(--wr-density-y, 1) * 2 + 2px);
+    // (line-height + 2×padding-y + 2×border), so every size + density lines up.
+    min-height: calc(
+      var(--_line) + var(--wr-select-padding-y) * var(--wr-density-y, 1) * 2 + var(--wr-select-border-width) * 2
+    );
   }
 
   // Search-mode trigger: inline text input + chevron + clear
@@ -303,7 +318,7 @@
 
     &:focus-within {
       border-color: var(--wr-select-border-focus);
-      box-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-focus-field-halo);
+      box-shadow: var(--wr-select-focus-shadow);
     }
   }
 
@@ -351,7 +366,7 @@
 
     &:focus-within {
       border-color: var(--wr-select-border-focus);
-      box-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-focus-field-halo);
+      box-shadow: var(--wr-select-focus-shadow);
     }
   }
 

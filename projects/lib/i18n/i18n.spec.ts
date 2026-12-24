@@ -522,10 +522,10 @@ describe('WrI18n base catalogs under a namespace the app shares', () => {
 });
 
 /**
- * `use()` moves text and dates and nothing else — `LOCALE_ID` is a constant, so
- * numbers stay. That limit is real and cannot be fixed from inside this
- * service; what it CAN do is stop being silent about it. The failure it
- * replaces is a screen of German labels beside `1,234.5`.
+ * `use()` cannot move `LOCALE_ID`, which is a constant, so what still reads it
+ * stays. The service cannot fix that from inside; what it CAN do is stop being
+ * silent about it. The failure it replaces is a screen of German labels beside
+ * `1,234.5`.
  */
 describe('WrI18n runtime-switch warning', () => {
   beforeEach(() => localStorage.clear());
@@ -534,11 +534,11 @@ describe('WrI18n runtime-switch warning', () => {
     vi.restoreAllMocks();
   });
 
-  const mount = async (localeId: string): Promise<WrI18n> => {
+  const mount = async (localeId: string, second = 'de-DE'): Promise<WrI18n> => {
     TestBed.configureTestingModule({
       providers: [
         { provide: LOCALE_ID, useValue: localeId },
-        provideWrI18n({ defaultLocale: 'en', availableLocales: ['en', 'de-DE'] }),
+        provideWrI18n({ defaultLocale: 'en', availableLocales: ['en', second] }),
       ],
     });
     const i18n = TestBed.inject(WrI18n);
@@ -558,6 +558,8 @@ describe('WrI18n runtime-switch warning', () => {
     expect(message).toContain('de-DE');
     expect(message).toContain('en-US');
     expect(message).toContain('LOCALE_ID');
+    expect(message).toContain('so do wr-input-number and the wrNumber');
+    expect(message).toContain("still format in 'en-US': wr-pagination");
   });
 
   it('says it once, not on every switch', async () => {
@@ -578,6 +580,14 @@ describe('WrI18n runtime-switch warning', () => {
     const i18n = await mount('de-DE');
 
     i18n.use('de-DE');
+    expect(warn).not.toHaveBeenCalled();
+  });
+
+  it('stays quiet when LOCALE_ID is a region of the new language', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const i18n = await mount('de-CH', 'de');
+
+    i18n.use('de');
     expect(warn).not.toHaveBeenCalled();
   });
 });

@@ -6,7 +6,7 @@ type WrPluralForms = Partial<Record<Intl.LDMLPluralRule, string>> & { readonly o
 interface WrPluralOptions {
   /** Prefix the formatted count before the word. @default true */
   readonly includeValue?: boolean;
-  /** Locale override; defaults to Angular's `LOCALE_ID`. */
+  /** Locale override; the pipe defaults to `wrLocale()`. */
   readonly locale?: string;
 }
 

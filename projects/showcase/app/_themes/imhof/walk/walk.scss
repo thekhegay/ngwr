@@ -1,0 +1,157 @@
+@use 'lib/styles/breakpoints' as bp;
+@use '../heights';
+
+:host {
+  @include heights.tints;
+
+  display: block;
+}
+
+.ngwr-walk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem 2.5rem;
+
+  @include bp.media-up(md) {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  &__facts {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: end;
+    gap: 0.875rem 3rem;
+
+    @include bp.media-up(md) {
+      display: grid;
+      grid-template-columns: repeat(3, auto);
+      justify-content: start;
+    }
+
+    @include bp.media-down(sm) {
+      gap: 0.75rem 1.25rem;
+
+      .wr-statistic {
+        --wr-statistic-value-font-size: 1.5rem;
+      }
+    }
+  }
+
+  &__now {
+    flex-basis: 100%;
+    grid-column: 1 / -1;
+    // The digits change under the hand.
+    font-variant-numeric: tabular-nums;
+  }
+
+  // The map around the walker, in the double frame of a window.
+  &__lens {
+    height: 9.375rem;
+    margin: 4px;
+
+    @include bp.media-up(md) {
+      justify-self: end;
+      width: min(100% - 8px, 25rem);
+    }
+
+    border: 1px solid var(--wr-color-on-surface);
+    box-shadow:
+      0 0 0 3px var(--wr-color-surface),
+      0 0 0 4px var(--wr-color-on-surface);
+    overflow: hidden;
+
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  &__profile,
+  &__way {
+    grid-column: 1 / -1;
+  }
+
+  &__profile {
+    position: relative;
+
+    path {
+      vector-effect: non-scaling-stroke;
+    }
+  }
+
+  &__side {
+    display: block;
+    width: 100%;
+    height: 15.625rem;
+    border-block-end: 1px solid var(--wr-color-on-surface);
+    overflow: visible;
+
+    // The way up runs as the slider does.
+    &:dir(rtl) {
+      scale: -1 1;
+    }
+
+    @include bp.media-down(md) {
+      height: 10.625rem;
+    }
+  }
+
+  &__line {
+    fill: none;
+    stroke: var(--wr-color-on-surface);
+    stroke-width: 1.6;
+  }
+
+  &__level {
+    fill: none;
+    stroke: light-dark(#8c542a, #c79a6d);
+    stroke-opacity: 0.45;
+  }
+
+  &__label {
+    position: absolute;
+    inset-inline-start: 0;
+    translate: 0 -108%;
+    color: var(--wr-color-on-surface-muted);
+    font-size: 0.875rem;
+  }
+
+  &__pin {
+    position: absolute;
+    inset-block-end: 0;
+    width: 2px;
+    margin-inline-start: -1px;
+    background: var(--wr-color-danger);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset-block-start: -8px;
+      inset-inline-start: -7px;
+      width: 16px;
+      height: 16px;
+      border: 3px solid var(--wr-color-canvas);
+      border-radius: 50%;
+      background: var(--wr-color-danger);
+    }
+  }
+
+  &__way {
+    display: grid;
+    gap: 0.5rem;
+    margin-block-start: -1.125rem;
+
+    // The colour of the walker. The classes outrank the theme.
+    wr-slider.wr-slider.wr-slider {
+      --wr-slider-fill: var(--wr-color-danger);
+      --wr-slider-thumb-border: var(--wr-color-danger);
+      --wr-slider-thumb-image: radial-gradient(circle, var(--wr-color-danger) 3px, transparent 3.5px);
+    }
+  }
+
+  &__ends {
+    display: flex;
+    justify-content: space-between;
+    color: var(--wr-color-on-surface-muted);
+  }
+}

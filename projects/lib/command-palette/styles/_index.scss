@@ -135,12 +135,6 @@
     letter-spacing: var(--wr-command-palette-hint-letter-spacing);
   }
 
-  // Collapses entirely when the host projects nothing, so a palette that wants
-  // no footer pays no empty bar for the slot existing.
-  &__footer:not(:has(*)) {
-    display: none;
-  }
-
   &__footer {
     --wr-command-palette-footer-gap: var(--wr-space-sm);
     --wr-command-palette-footer-padding-y: var(--wr-space-sm);
@@ -157,6 +151,13 @@
     border-top: 1px solid var(--wr-command-palette-footer-border);
     color: var(--wr-command-palette-footer-color);
     font-size: var(--wr-command-palette-footer-font-size);
+  }
+
+  // Collapses entirely when the host projects nothing, so a palette that wants
+  // no footer pays no empty bar for the slot existing. It weighs the same as the
+  // rule above, so it stays below it.
+  &__footer:not(:has(*)) {
+    display: none;
   }
 
   &__body {

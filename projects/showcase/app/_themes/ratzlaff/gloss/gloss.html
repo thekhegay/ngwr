@@ -1,0 +1,26 @@
+<div class="ngwr-gloss__text">
+  <p>
+    A button is four layers: a colour, a light from below, the gloss and a shadow. Take the gloss down, and the shape
+    and the colour stay.
+  </p>
+  <div>
+    <div class="ngwr-gloss__label" aria-hidden="true">
+      <strong>Gloss of the whole page</strong>
+      <span>{{ percent(+gloss()) }}</span>
+    </div>
+    <wr-slider
+      class="ngwr-gloss__slider"
+      ariaLabel="Gloss of the whole page"
+      [showValue]="false"
+      [labelWith]="percent"
+      [(value)]="gloss"
+    />
+  </div>
+  <p class="ngwr-gloss__hint">For a dense work screen try 60%.</p>
+</div>
+<ol class="ngwr-gloss__layers">
+  <li><span class="ngwr-gloss__layer"></span>Colour</li>
+  <li><span class="ngwr-gloss__layer ngwr-gloss__layer--glow"></span>Light from below</li>
+  <li><span class="ngwr-gloss__layer ngwr-gloss__layer--gel"></span>Gloss</li>
+  <li><span class="ngwr-gloss__layer ngwr-gloss__layer--gel ngwr-gloss__layer--shadow"></span>Shadow</li>
+</ol>

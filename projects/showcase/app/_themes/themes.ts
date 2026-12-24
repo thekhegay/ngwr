@@ -1,69 +1,33 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { WrTag } from 'ngwr/badge';
 import { WrButton } from 'ngwr/button';
-import { WrCalendar } from 'ngwr/calendar';
-import { WrCard, WrCardHeader } from 'ngwr/card';
-import { WrSparkline } from 'ngwr/charts/sparkline';
-import { WrCheckbox } from 'ngwr/checkbox';
-import { WrFormField } from 'ngwr/form';
-import { WrInput } from 'ngwr/input';
-import { WrInputNumber } from 'ngwr/input-number';
-import { WrPagination } from 'ngwr/pagination';
-import { WrRadio, WrRadioGroup } from 'ngwr/radio';
-import { WrSegmented, type WrSegmentedOption } from 'ngwr/segmented';
-import { WrOption, WrSelect } from 'ngwr/select';
-import { WrSlider, type WrSliderValue } from 'ngwr/slider';
-import { WrStatistic } from 'ngwr/statistic';
-import { WrSwitch } from 'ngwr/switch';
-import { WrTextarea } from 'ngwr/textarea';
-import type { WrColor } from 'ngwr/theme';
+import { WrTheme, type WrThemeName } from 'ngwr/theme';
 import { WrTypography } from 'ngwr/typography';
 
 import { Footer } from '../_layout/footer/footer';
 
-import { Calculator } from './calculator/calculator';
-import { Receiver } from './receiver/receiver';
-import { ThemePicker } from './theme-picker/theme-picker';
+import { BeckstonCover } from './beckston/cover/cover';
+import { BrockingerCover } from './brockinger/cover/cover';
+import { DanneburnCover } from './danneburn/cover/cover';
+import { HowlivanCover } from './howlivan/cover/cover';
+import { ImhofCover } from './imhof/cover/cover';
+import { KareCover } from './kare/cover/cover';
+import { RamsiveCover } from './ramsive/cover/cover';
+import { RatzlaffCover } from './ratzlaff/cover/cover';
+import { RodkovskyCover } from './rodkovsky/cover/cover';
+import { TanakoikeCover } from './tanakoike/cover/cover';
+import { ThemeSwitch } from './theme-switch';
+import { TufteCover } from './tufte/cover/cover';
+import { YamaedaCover } from './yamaeda/cover/cover';
 
 import { DocCodeComponent } from '#core/components';
+import { SITE_THEMES } from '#core/constants/themes';
 import { MetaService } from '#core/services';
 import { ROUTES, wrPath } from '#routes';
 
-type Period = 'week' | 'month' | 'year';
-
-interface Sales {
-  readonly total: number;
-  readonly delta: number;
-  readonly points: readonly number[];
-}
-
-interface Shipment {
-  readonly id: string;
-  readonly state: string;
-  readonly color: WrColor;
-}
-
-const SALES: Readonly<Record<Period, Sales>> = {
-  week: { total: 312, delta: 4.2, points: [38, 44, 41, 52, 47, 39, 51] },
-  month: { total: 1248, delta: 12.4, points: [210, 236, 228, 251, 274, 262, 291, 305] },
-  year: { total: 14906, delta: -2.1, points: [1310, 1284, 1190, 1225, 1262, 1301, 1248, 1176, 1204, 1239, 1252, 1215] },
-};
-
-const STATES: readonly Pick<Shipment, 'state' | 'color'>[] = [
-  { state: 'Delivered', color: 'success' },
-  { state: 'On its way', color: 'info' },
-  { state: 'Waiting', color: 'warning' },
-  { state: 'Returned', color: 'danger' },
-];
-
-const SHIPMENTS: readonly Shipment[] = Array.from({ length: 12 }, (_, i) => ({
-  id: `No. ${4812 - i}`,
-  ...STATES[(i * 3 + Math.floor(i / 4)) % STATES.length],
-}));
-
-/** The themes the site can wear, on controls that show what each one does. */
+/** Every theme as a poster that opens the theme's own page. */
 @Component({
   selector: 'ngwr-themes',
   templateUrl: './themes.html',
@@ -71,58 +35,32 @@ const SHIPMENTS: readonly Shipment[] = Array.from({ length: 12 }, (_, i) => ({
   imports: [
     RouterLink,
     WrButton,
-    WrCalendar,
-    WrCard,
-    WrCardHeader,
-    WrCheckbox,
-    WrFormField,
-    WrInput,
-    WrInputNumber,
-    WrOption,
-    WrPagination,
-    WrRadio,
-    WrRadioGroup,
-    WrSegmented,
-    WrSelect,
-    WrSlider,
-    WrSparkline,
-    WrStatistic,
-    WrSwitch,
     WrTag,
-    WrTextarea,
     WrTypography,
-    Calculator,
+    BeckstonCover,
+    BrockingerCover,
+    DanneburnCover,
     DocCodeComponent,
     Footer,
-    Receiver,
-    ThemePicker,
+    HowlivanCover,
+    ImhofCover,
+    KareCover,
+    RamsiveCover,
+    RatzlaffCover,
+    RodkovskyCover,
+    TanakoikeCover,
+    TufteCover,
+    YamaedaCover,
   ],
 })
 export default class ThemesPage {
+  private readonly switch = inject(ThemeSwitch);
+
   protected readonly guide = wrPath(ROUTES.guides, ROUTES.guides.themes, ROUTES.guides.themes.overview);
-  protected readonly ramsive = wrPath(ROUTES.guides, ROUTES.guides.themes, ROUTES.guides.themes.ramsive);
-
-  protected readonly delivery = signal<string | null>('courier');
-  protected readonly quantity = signal<number | null>(2);
-  protected readonly day = signal<Date | null>(new Date(2026, 11, 24));
-
-  protected readonly sounds = signal(true);
-  protected readonly nightMode = signal(false);
-  protected readonly units = signal('metric');
-  protected readonly brightness = signal<WrSliderValue>(70);
-  protected readonly reports = signal(true);
-  protected readonly updates = signal(false);
-
-  protected readonly periods: readonly WrSegmentedOption<Period>[] = [
-    { value: 'week', label: 'Week' },
-    { value: 'month', label: 'Month' },
-    { value: 'year', label: 'Year' },
-  ];
-  protected readonly period = signal<Period | null>('month');
-  protected readonly sales = computed(() => SALES[this.period() ?? 'month']);
-
-  protected readonly page = signal(1);
-  protected readonly shipments = computed(() => SHIPMENTS.slice((this.page() - 1) * 4, this.page() * 4));
+  protected readonly on = inject(WrTheme).name;
+  protected readonly themes = SITE_THEMES.flatMap(({ value, label, line }) =>
+    value ? [{ value, label, line, url: wrPath(ROUTES.themes, { path: value, title: label }) }] : []
+  );
 
   protected readonly styles = `// styles.scss
 @use 'ngwr/theme';
@@ -140,6 +78,10 @@ inject(WrTheme).setName('ramsive');`;
     meta.setCanonicalURL();
     meta.setTitle('Themes');
     meta.setDescription('Opt-in themes for ngwr. Switch the whole catalog to another look with one stylesheet.');
-    meta.setKeywords(['themes', 'ramsive', 'angular theme', 'data-wr-theme', 'skeuomorphic']);
+    meta.setKeywords(['themes', ...this.themes.map(theme => theme.value), 'angular theme', 'data-wr-theme']);
+  }
+
+  protected toggle(name: WrThemeName, event: Event): void {
+    void this.switch.to(this.on() === name ? null : name, event.currentTarget as HTMLElement);
   }
 }

@@ -5,6 +5,12 @@
   --wr-form-gap: var(--wr-space-lg);
   --wr-form-columns: 1;
   --wr-form-inline-align: flex-end;
+  // Room for a theme whose cells draw their frame outside their box.
+  --wr-form-padding: 0;
+  // The box of a choice that stands in the form with no field around it.
+  --wr-form-choice-padding: 0;
+  --wr-form-choice-bg: transparent;
+  --wr-form-choice-shadow: none;
 
   display: grid;
   grid-template-columns: repeat(var(--wr-form-columns), minmax(0, 1fr));
@@ -21,11 +27,22 @@
     width: 100%;
   }
 
+  // Zero specificity: an app's own padding on its form wins.
+  :where(&) {
+    padding: var(--wr-form-padding);
+  }
+
   &__span {
     --wr-form-span: 1 / -1;
 
     grid-column: var(--wr-form-span);
   }
+}
+
+:where(.wr-form) > :where(.wr-checkbox, .wr-checkbox-group, .wr-radio-group, .wr-switch) {
+  padding: var(--wr-form-choice-padding);
+  background: var(--wr-form-choice-bg);
+  box-shadow: var(--wr-form-choice-shadow);
 }
 
 // A phone gives every field a full row. A viewport query, because containment
@@ -40,6 +57,7 @@
   --wr-form-item-gap: var(--wr-space-sm);
   --wr-form-item-label-font-size: var(--wr-text-sm);
   --wr-form-item-label-font-weight: var(--wr-font-weight-medium);
+  --wr-form-item-label-font-style: normal;
   --wr-form-item-label-line-height: var(--wr-text-sm-leading);
   --wr-form-item-label-color: var(--wr-color-on-surface-muted);
   --wr-form-item-error-color: var(--wr-color-danger-ink);
@@ -53,6 +71,7 @@
     color: var(--wr-form-item-label-color);
     font-size: var(--wr-form-item-label-font-size);
     font-weight: var(--wr-form-item-label-font-weight);
+    font-style: var(--wr-form-item-label-font-style);
     line-height: var(--wr-form-item-label-line-height);
     transition: color var(--wr-transition-base);
   }
@@ -87,6 +106,7 @@
   --wr-form-field-label-gap: var(--wr-space-xs);
   --wr-form-field-label-font-size: var(--wr-text-sm);
   --wr-form-field-label-font-weight: var(--wr-font-weight-medium);
+  --wr-form-field-label-font-style: normal;
   --wr-form-field-label-line-height: var(--wr-text-sm-leading);
   --wr-form-field-optional-font-size: var(--wr-text-sm);
   --wr-form-field-optional-font-weight: var(--wr-font-weight-regular);
@@ -101,11 +121,46 @@
   --wr-form-field-hint-color: var(--wr-color-on-surface-muted);
   --wr-form-field-error-color: var(--wr-color-danger-ink);
   --wr-form-field-invalid-border: var(--wr-color-danger);
+  // The field as one box, for a theme that draws it as a cell: its frame, fill
+  // and padding, and where the control stands among the label, the hint and the
+  // errors. The DOM order stays, so nothing focusable changes place.
+  --wr-form-field-flow: column;
+  --wr-form-field-justify: normal;
+  --wr-form-field-align: normal;
+  --wr-form-field-padding: 0;
+  --wr-form-field-bg: transparent;
+  --wr-form-field-shadow: none;
+  --wr-form-field-control-order: 0;
+  --wr-form-field-control-basis: auto;
+  --wr-form-field-control-min-width: auto;
+  --wr-form-field-control-line-height: inherit;
+  --wr-form-field-error-font-weight: inherit;
+  // A lamp before the text of an error, drawn once the first is `''`.
+  --wr-form-field-error-lamp: none;
+  --wr-form-field-error-lamp-size: 0px;
+  --wr-form-field-error-lamp-gap: 0px;
+  // The label as a sign: its plate, its face, and a plate beside the control.
+  --wr-form-field-label-bg: transparent;
+  --wr-form-field-label-padding: 0;
+  --wr-form-field-label-font-family: inherit;
+  --wr-form-field-label-text-transform: inherit;
+  --wr-form-field-label-letter-spacing: inherit;
+  --wr-form-field-control-padding: 0;
+  --wr-form-field-control-bg: transparent;
 
   display: flex;
-  flex-direction: column;
+  flex-flow: var(--wr-form-field-flow);
+  justify-content: var(--wr-form-field-justify);
+  align-content: var(--wr-form-field-align);
   gap: var(--wr-form-field-gap);
   font-family: var(--wr-form-field-font-family);
+
+  // Zero specificity: an app's own box styles on its field win.
+  :where(&) {
+    padding: var(--wr-form-field-padding);
+    background: var(--wr-form-field-bg);
+    box-shadow: var(--wr-form-field-shadow);
+  }
 
   &__label {
     display: inline-flex;
@@ -114,7 +169,17 @@
     color: var(--wr-form-field-label-color);
     font-size: var(--wr-form-field-label-font-size);
     font-weight: var(--wr-form-field-label-font-weight);
+    font-style: var(--wr-form-field-label-font-style);
     line-height: var(--wr-form-field-label-line-height);
+
+    // Zero specificity: an app's own `label` rule wins.
+    :where(&) {
+      padding: var(--wr-form-field-label-padding);
+      background: var(--wr-form-field-label-bg);
+      font-family: var(--wr-form-field-label-font-family, inherit);
+      text-transform: var(--wr-form-field-label-text-transform, inherit);
+      letter-spacing: var(--wr-form-field-label-letter-spacing, inherit);
+    }
   }
 
   &__required {
@@ -130,6 +195,15 @@
   &__control {
     display: flex;
     flex-direction: column;
+    order: var(--wr-form-field-control-order);
+    flex-basis: var(--wr-form-field-control-basis);
+    min-width: var(--wr-form-field-control-min-width);
+    line-height: var(--wr-form-field-control-line-height);
+
+    :where(&) {
+      padding: var(--wr-form-field-control-padding);
+      background: var(--wr-form-field-control-bg);
+    }
   }
 
   &__hint {
@@ -144,6 +218,17 @@
     gap: var(--wr-form-field-errors-gap);
   }
 
+  &__errors > .wr-form-error::before {
+    content: var(--wr-form-field-error-lamp);
+    display: inline-block;
+    inline-size: var(--wr-form-field-error-lamp-size);
+    block-size: var(--wr-form-field-error-lamp-size);
+    margin-inline-end: var(--wr-form-field-error-lamp-gap);
+    border-radius: 50%;
+    background: currentcolor;
+    vertical-align: middle;
+  }
+
   &__error--hidden {
     display: none;
   }
@@ -151,6 +236,7 @@
   &__error {
     color: var(--wr-form-field-error-color);
     font-size: var(--wr-form-field-error-font-size);
+    font-weight: var(--wr-form-field-error-font-weight);
     line-height: var(--wr-form-field-error-line-height);
   }
 

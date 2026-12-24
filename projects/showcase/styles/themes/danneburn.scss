@@ -1,0 +1,41 @@
+@use '../../../lib/themes/danneburn';
+
+// What the site draws by hand wears the material of the theme too. Each reader
+// falls back to the default look.
+:root[data-wr-theme='danneburn'] {
+  --ngwr-key-bg: var(--wr-color-surface);
+  --ngwr-key-bg-hover: var(--wr-color-on-surface);
+  --ngwr-key-ink-hover: var(--wr-color-surface);
+  --ngwr-key-border: var(--wr-color-on-surface);
+  --ngwr-key-shadow: none;
+  --ngwr-card-shadow: none;
+  --ngwr-tab-active: var(--wr-color-on-surface);
+  --ngwr-nav-active-bg: var(--wr-color-hover);
+  --ngwr-nav-active-hover-bg: var(--wr-color-hover);
+  // Red is the main action and the lamp, never the pointer.
+  --ngwr-hover-edge: var(--wr-color-on-surface);
+  --ngwr-hover-bg: var(--wr-color-hover);
+  --ngwr-hover-ink: var(--wr-color-on-surface);
+
+  // A finger keeps 44px rows, with the label in the middle of the row.
+  ngwr-sidebar .wr-sidebar {
+    --wr-sidebar-row-height: 2.75rem;
+    --wr-sidebar-row-padding-y: 0.6875rem;
+  }
+
+  @media (pointer: fine) {
+    ngwr-sidebar:not(.ngwr-sidebar--touch) .wr-sidebar {
+      --wr-sidebar-row-height: 2rem;
+      --wr-sidebar-row-padding-y: 0.3125rem;
+      --wr-sidebar-row-padding-x: var(--wr-space-md);
+    }
+  }
+
+  // The site draws a bar and the lamp where the theme makes the current row
+  // an ink capsule, so its text stays ink.
+  ngwr-sidebar .wr-sidebar__row--active {
+    --wr-sidebar-row-active-color: var(--wr-color-on-surface);
+    --wr-sidebar-row-active-icon: var(--wr-color-on-surface);
+    --wr-sidebar-row-hover-bg: var(--wr-color-hover);
+  }
+}

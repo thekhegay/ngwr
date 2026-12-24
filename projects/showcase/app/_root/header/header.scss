@@ -47,7 +47,7 @@
     width: var(--ngwr-header-item-width);
     height: var(--ngwr-header-item-height);
 
-    border-radius: 0.375rem;
+    border-radius: calc(0.375rem * var(--ngwr-round, 1));
     background: var(--ngwr-header-logo-bg);
 
     @include site.transition(color background-color border-color);
@@ -100,7 +100,7 @@
 
       background: var(--ngwr-header-nav-link-bg);
 
-      border-radius: 0.375rem;
+      border-radius: calc(0.375rem * var(--ngwr-round, 1));
       padding: 0.375rem 0.5rem;
 
       @include site.transition(color background-color border-color);
@@ -159,7 +159,7 @@
     padding: 0.375rem;
 
     border: 1px solid var(--ngwr-header-action-border-color);
-    border-radius: 0.375rem;
+    border-radius: calc(0.375rem * var(--ngwr-round, 1));
 
     color: var(--ngwr-header-action-icon-color);
     background: var(--ngwr-header-action-icon-bg);
@@ -171,7 +171,7 @@
     // the version trigger, settings. The brand modifiers below override it on
     // source order (same weight).
     &:hover {
-      --ngwr-header-action-icon-color: var(--wr-color-on-surface);
+      --ngwr-header-action-icon-color: var(--ngwr-key-ink-hover, var(--wr-color-on-surface));
       --ngwr-header-action-icon-bg: var(--ngwr-key-bg-hover, var(--wr-color-hover));
     }
 
@@ -233,7 +233,7 @@
 
       // Held in the hover look while its panel is open.
       &[aria-expanded='true'] {
-        --ngwr-header-action-icon-color: var(--wr-color-on-surface);
+        --ngwr-header-action-icon-color: var(--ngwr-key-ink-hover, var(--wr-color-on-surface));
         --ngwr-header-action-icon-bg: var(--ngwr-key-bg-hover, var(--wr-color-hover));
       }
     }
@@ -263,6 +263,8 @@
     --wr-icon-size: 0.875rem;
 
     &[aria-expanded='true'] {
+      --ngwr-header-action-icon-color: var(--ngwr-key-ink-hover, var(--wr-color-on-surface));
+
       border-color: var(--ngwr-key-border, var(--wr-color-primary));
       background: var(--ngwr-key-bg-hover, var(--ngwr-header-action-icon-bg));
     }
@@ -297,6 +299,19 @@
       font-size: var(--wr-text-xs);
       font-weight: var(--wr-font-weight-medium);
     }
+
+    // Does not widen the panel: the controls set its width.
+    &-note {
+      width: 0;
+      min-width: 100%;
+      color: var(--wr-color-on-surface-muted);
+      font-size: var(--wr-text-xs);
+      line-height: 1.4;
+    }
+  }
+
+  &__theme {
+    --wr-btn-justify: space-between;
   }
 
   // The animated menu toggle replaces the inline nav below `xl`, and below
@@ -372,7 +387,7 @@
       font-weight: 600;
       line-height: 1.25rem;
 
-      border-radius: 0.375rem;
+      border-radius: calc(0.375rem * var(--ngwr-round, 1));
       padding: 0.625rem 0.75rem;
 
       @include site.transition(color background-color border-color);

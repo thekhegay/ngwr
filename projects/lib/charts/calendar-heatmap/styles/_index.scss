@@ -116,6 +116,7 @@
     grid-template-rows: repeat(7, var(--wr-calendar-heatmap-cell-size));
     gap: var(--wr-calendar-heatmap-cell-gap);
     font-size: var(--wr-calendar-heatmap-weekday-font-size);
+    font-weight: var(--wr-chart-label-weight);
     color: var(--wr-calendar-heatmap-label-color);
     align-items: center;
   }
@@ -139,6 +140,7 @@
   &__months {
     grid-area: months;
     font-size: var(--wr-calendar-heatmap-month-font-size);
+    font-weight: var(--wr-chart-label-weight);
     color: var(--wr-calendar-heatmap-label-color);
   }
 

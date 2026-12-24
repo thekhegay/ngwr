@@ -1,0 +1,30 @@
+@use '../bar';
+
+:host {
+  display: block;
+  border: 1px solid var(--wr-color-on-surface);
+  background: var(--wr-color-surface);
+  box-shadow: var(--wr-shadow-overlay);
+}
+
+.ngwr-kare-window {
+  &__bar {
+    @include bar.bar;
+
+    :host(.cdk-drag) & {
+      cursor: grab;
+
+      &:active {
+        cursor: grabbing;
+      }
+    }
+  }
+
+  &__box {
+    @include bar.box;
+  }
+
+  &__caption {
+    @include bar.caption;
+  }
+}

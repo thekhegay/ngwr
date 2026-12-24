@@ -68,6 +68,7 @@ $fill-down: '(var(--wr-bar-chart-zero, 0) - var(--wr-bar-chart-start, 0)) / max(
   border-start-start-radius: var(--wr-bar-chart-bar-radius);
   border-start-end-radius: var(--wr-bar-chart-bar-radius);
   transform: translateY(calc((1 - #{$fill-up}) * 100%));
+  mask: var(--wr-bar-chart-bar-mask);
   // `opacity` is the shared hover-dim, which a `transition` of this element's own would
   // otherwise switch off.
   transition:
@@ -90,6 +91,20 @@ $fill-down: '(var(--wr-bar-chart-zero, 0) - var(--wr-bar-chart-start, 0)) / max(
   // The widest a bar is drawn: past it the bar stays this wide in the middle of its band,
   // so three bars on a wide page are not three slabs.
   --wr-bar-chart-bar-max-size: 3rem;
+  // A mask over each bar, for a theme that builds a bar out of bricks: the colour of a
+  // bar is written inline, so a pattern has to cut it rather than paint it.
+  --wr-bar-chart-bar-mask: none;
+  // A picture over each bar, for a theme that draws a bar as a tube: a light
+  // along one side, laid over the inline colour.
+  --wr-bar-chart-bar-image: none;
+  // The size of that picture, for a theme whose picture is a pattern of tiles.
+  --wr-bar-chart-bar-image-size: auto;
+  // Where that picture starts, for a theme whose picture belongs to the plot:
+  // a bar is as tall as its side of the axis and moved along it, and writes
+  // `--wr-bar-chart-start` and `--wr-bar-chart-size`, its shares of the axis.
+  --wr-bar-chart-bar-image-position: 0% 0%;
+  // A line round each bar, inside it.
+  --wr-bar-chart-bar-shadow: none;
   // Beside `lines`: the ring round each point and the halo behind each printed value, so a
   // point reads on the bar under it and a number stays readable where a line crosses it.
   // The surface the chart sits on, by default.
@@ -105,6 +120,8 @@ $fill-down: '(var(--wr-bar-chart-zero, 0) - var(--wr-bar-chart-start, 0)) / max(
   --wr-bar-chart-axis-gap: var(--wr-space-sm);
   // How long a bar takes to reach a new value. 0s under reduced motion, with the token.
   --wr-bar-chart-duration: var(--wr-chart-duration);
+  // How a category's name and a bar's value stand over their slot, with the bars upright.
+  --wr-bar-chart-text-align: center;
 
   display: block;
   // The containing block of the out-of-flow `dataTable` copy, as on the line chart: a
@@ -165,6 +182,7 @@ $fill-down: '(var(--wr-bar-chart-zero, 0) - var(--wr-bar-chart-start, 0)) / max(
     bottom: calc(var(--wr-bar-chart-at, 0) * 100%);
     transform: translateY(50%);
     font-size: var(--wr-bar-chart-tick-font-size);
+    font-weight: var(--wr-chart-label-weight);
     line-height: 1;
     color: var(--wr-bar-chart-tick-color);
     font-variant-numeric: tabular-nums;
@@ -193,6 +211,7 @@ $fill-down: '(var(--wr-bar-chart-zero, 0) - var(--wr-bar-chart-start, 0)) / max(
   }
 
   &__value {
+    --wr-bar-chart-value-font-family: inherit;
     --wr-bar-chart-value-font-size: var(--wr-chart-label-size);
     --wr-bar-chart-value-line-height: var(--wr-leading-none);
     // How far a value sits past the end of its bar.
@@ -209,6 +228,7 @@ $fill-down: '(var(--wr-bar-chart-zero, 0) - var(--wr-bar-chart-start, 0)) / max(
     text-overflow: ellipsis;
     white-space: nowrap;
     font-size: var(--wr-bar-chart-value-font-size);
+    font-weight: var(--wr-chart-label-weight);
     color: var(--wr-bar-chart-value-color);
     font-variant-numeric: tabular-nums;
     line-height: var(--wr-bar-chart-value-line-height);
@@ -216,6 +236,11 @@ $fill-down: '(var(--wr-bar-chart-zero, 0) - var(--wr-bar-chart-start, 0)) / max(
     // landed after the digits, `3-`; plaintext takes the direction from the text. Every
     // value box is as wide as its text or centred, so its alignment does not move.
     unicode-bidi: plaintext;
+
+    // Zero specificity: an app's own element rule wins.
+    :where(&) {
+      font-family: var(--wr-bar-chart-value-font-family, inherit);
+    }
   }
 
   // One datum's bar. Its colour is the inline `background` the component writes.
@@ -247,6 +272,7 @@ $fill-down: '(var(--wr-bar-chart-zero, 0) - var(--wr-bar-chart-start, 0)) / max(
     --wr-bar-chart-label-color: var(--wr-chart-label);
 
     font-size: var(--wr-bar-chart-label-font-size);
+    font-weight: var(--wr-chart-label-weight);
     color: var(--wr-bar-chart-label-color);
     white-space: nowrap;
     // A name is the host's own text, in whatever language: it takes its direction from
@@ -257,7 +283,8 @@ $fill-down: '(var(--wr-bar-chart-zero, 0) - var(--wr-bar-chart-start, 0)) / max(
   &__label {
     flex: 1 1 0;
     min-width: 0;
-    text-align: center;
+    // rtl-ok: the hook takes `center`, `start` or `end`, which follow the direction.
+    text-align: var(--wr-bar-chart-text-align);
     overflow: hidden;
     text-overflow: ellipsis;
   }
@@ -364,7 +391,7 @@ $fill-down: '(var(--wr-bar-chart-zero, 0) - var(--wr-bar-chart-start, 0)) / max(
     inset-inline: 0;
     bottom: calc(var(--wr-bar-chart-zero, 0) * 100%);
     height: 0;
-    border-bottom: 1px solid var(--wr-bar-chart-plot-border);
+    border-bottom: var(--wr-chart-zero-width) solid var(--wr-bar-chart-plot-border);
     pointer-events: none;
   }
 
@@ -459,6 +486,23 @@ $fill-down: '(var(--wr-bar-chart-zero, 0) - var(--wr-bar-chart-start, 0)) / max(
     }
   }
 
+  // The picture over a bar. A layer of its own: the colour under it is an inline
+  // `background`, which no stylesheet layers over.
+  &__bar::after,
+  &__series-bar::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-image: var(--wr-bar-chart-bar-image);
+    background-size: var(--wr-bar-chart-bar-image-size);
+    background-position: var(--wr-bar-chart-bar-image-position);
+    box-shadow: var(--wr-bar-chart-bar-shadow);
+    pointer-events: none;
+    // With the bar, so a picture placed against the plot stays there.
+    transition: background-position var(--wr-bar-chart-duration) var(--wr-chart-ease);
+  }
+
   // A pile: every bar is drawn from zero to its own end, the one nearest zero on top. Only
   // the last, the outermost, shows its end, so only it is rounded; each of the others
   // carries the 1px line that parts it from the next, just past its end.
@@ -489,7 +533,8 @@ $fill-down: '(var(--wr-bar-chart-zero, 0) - var(--wr-bar-chart-start, 0)) / max(
     position: absolute;
     inset-inline: 0;
     bottom: calc(var(--wr-bar-chart-at, 0) * 100% + var(--wr-bar-chart-value-offset));
-    text-align: center;
+    // rtl-ok: the hook takes `center`, `start` or `end`, which follow the direction.
+    text-align: var(--wr-bar-chart-text-align);
   }
 
   &__lane > &__value--below,
@@ -559,7 +604,7 @@ $fill-down: '(var(--wr-bar-chart-zero, 0) - var(--wr-bar-chart-start, 0)) / max(
   display: flex;
   flex-wrap: wrap;
   align-content: flex-start;
-  justify-content: center;
+  justify-content: var(--wr-bar-chart-text-align);
   block-size: 1lh;
   text-overflow: clip;
 
@@ -729,7 +774,7 @@ $fill-down: '(var(--wr-bar-chart-zero, 0) - var(--wr-bar-chart-start, 0)) / max(
     height: auto;
     margin: 0;
     border-bottom: 0;
-    border-inline-start: 1px solid var(--wr-bar-chart-plot-border);
+    border-inline-start: var(--wr-chart-zero-width) solid var(--wr-bar-chart-plot-border);
   }
 
   // A category is as tall as its lanes need at the least: its automatic minimum, which

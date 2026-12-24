@@ -93,6 +93,20 @@ export default class LineChartPageComponent {
 }`,
     area: `<wr-line-chart [series]="series" [xLabels]="labels" showArea />`,
     stacked: `<wr-line-chart [series]="channels" [xLabels]="labels" showArea stacked />`,
+    smooth: `<wr-line-chart [series]="series" [xLabels]="labels" smooth />
+<wr-line-chart [series]="channels" [xLabels]="labels" smooth showArea stacked />`,
+    smoothTs: `labels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+series: WrLineSeries[] = [
+  { label: 'Visits', data: [12, 18, 9, 22, 30, 27, 35] },
+  { label: 'Signups', data: [3, 5, 4, 8, 11, 9, 14] },
+];
+
+channels: WrLineSeries[] = [
+  { label: 'Organic', data: [420, 480, 450, 530, 610, 580, 660] },
+  { label: 'Direct', data: [260, 240, 300, 310, 290, 340, 360] },
+  { label: 'Referral', data: [120, 150, 140, 180, 210, 190, 230] },
+];`,
     dataTable: `<wr-line-chart [series]="series" [xLabels]="labels" ariaLabel="Weekly traffic" dataTable />`,
     tooltip: `<wr-line-chart [series]="series" [xLabels]="labels" />
 <wr-line-chart [series]="series" [xLabels]="labels" [tooltip]="false" />`,

@@ -603,8 +603,9 @@ describe('WrBarChart label thinning', () => {
 
   it('prints every few names once the longest does not fit its band, each kept in its slot', () => {
     globalThis.ResizeObserver = FakeObserver as unknown as typeof ResizeObserver;
+    let name = 52;
     vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
-      return this.classList.contains('wr-bar-chart__label-probe') ? new DOMRect(0, 0, 52, 16) : new DOMRect();
+      return this.classList.contains('wr-bar-chart__label-probe') ? new DOMRect(0, 0, name, 16) : new DOMRect();
     });
     TestBed.resetTestingModule();
     const fixture = TestBed.createComponent(LabelsHost);
@@ -616,7 +617,8 @@ describe('WrBarChart label thinning', () => {
         label.classList.contains('wr-bar-chart__label--skipped')
       );
 
-    expect(FakeObserver.latest!.targets).toEqual([row]);
+    const probe = el.querySelector('.wr-bar-chart__label-probe')!;
+    expect(FakeObserver.latest!.targets).toEqual([row, probe]);
 
     // Ten bands of 60px hold a 52px name and its 8px of room: every name is printed.
     FakeObserver.latest!.deliver([{ target: row, contentRect: { width: 600, height: 16 } }]);
@@ -629,6 +631,12 @@ describe('WrBarChart label thinning', () => {
     expect(skipped()).toEqual([false, true, true, false, true, true, false, true, true, false]);
     expect(el.querySelectorAll('.wr-bar-chart__label--wide')).toHaveLength(10);
     expect(el.querySelectorAll('.wr-bar-chart__label')).toHaveLength(10);
+
+    // A heavier font, set later by a theme, widens the names in a row that keeps its size.
+    name = 70;
+    FakeObserver.latest!.deliver([{ target: probe, contentRect: { width: name, height: 16 } }]);
+    fixture.detectChanges();
+    expect(skipped()).toEqual([false, true, true, true, false, true, true, true, false, true]);
     fixture.destroy();
   });
 });
@@ -666,7 +674,9 @@ describe('WrBarChart stylesheet on the chart theme', { timeout: COMPILE_TIMEOUT 
 
   it('draws the gridlines in the grid hook and the zero line in the stronger one', () => {
     expect(rule('.wr-bar-chart__grid-line')).toMatch(/border-bottom: 1px solid var\(--wr-bar-chart-grid-color\)/);
-    expect(rule('.wr-bar-chart__baseline')).toMatch(/border-bottom: 1px solid var\(--wr-bar-chart-plot-border\)/);
+    expect(rule('.wr-bar-chart__baseline')).toMatch(
+      /border-bottom: var\(--wr-chart-zero-width\) solid var\(--wr-bar-chart-plot-border\)/
+    );
   });
 
   it('rounds a bar on its value end only', () => {

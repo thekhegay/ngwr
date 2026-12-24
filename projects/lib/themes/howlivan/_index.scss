@@ -1,0 +1,3211 @@
+// The `howlivan` theme: `@use 'ngwr/themes/howlivan'`.
+//
+// A tribute to Virginia Howlett and Kent Sullivan: a desktop of the nineties.
+// Everything is a plate of grey with the light at its top left. What can be
+// pressed stands out of the page, what takes a value is sunk into it, and what
+// is chosen is pressed in over a check of two greys. A window carries a bar of
+// blue with its title in white.
+//
+// A relief is four lines of 1px inside the box and never a blur. The light
+// stays at the top left in both directions of text. No corner is round but a
+// radio and the sign of a message.
+//
+// Opt-in, and inert until the root element carries `data-wr-theme="howlivan"`.
+// A theme sets tokens and component hooks, never a property. The scope adds
+// (0,2,0), so a rest rule here outranks the component's own `:hover`,
+// `:focus`, `:disabled` and invalid rules: each rule restates the states it
+// restyles.
+//
+// The lines of a relief read `--wr-howlivan-hi`, `-hi2`, `-lo` and `-k` where
+// the hook is declared, so a filled button restates the four on itself and its
+// relief takes the colour of its fill.
+@use 'sass:list';
+@use 'sass:map';
+@use '../../theme/styles' as theme;
+@include theme.loaded('themes/howlivan');
+
+$scope: ":root[data-wr-theme='howlivan']";
+
+$page: var(--wr-howlivan-page);
+$card: var(--wr-howlivan-card);
+$sunk: var(--wr-howlivan-sunk);
+$ink: var(--wr-howlivan-ink);
+$muted: var(--wr-howlivan-muted);
+$line: var(--wr-howlivan-line);
+$hair: var(--wr-howlivan-hair);
+$focus: var(--wr-howlivan-focus);
+$hi: var(--wr-howlivan-hi);
+$hi2: var(--wr-howlivan-hi2);
+$lo: var(--wr-howlivan-lo);
+$k: var(--wr-howlivan-k);
+$main: var(--wr-color-primary);
+$on-main: var(--wr-color-primary-contrast);
+$main-ink: var(--wr-color-primary-ink);
+$main-soft: var(--wr-color-primary-soft);
+
+$intents: (primary, success, warning, danger, info);
+
+// Light first, dark second.
+$tones: (
+  page: (
+    #d2d2ce,
+    #2c2c2c,
+  ),
+  card: (
+    #ffffff,
+    #1e1e1e,
+  ),
+  sunk: (
+    #c4c4bf,
+    #3a3a3a,
+  ),
+  ink: (
+    #0c0c0c,
+    #efefec,
+  ),
+  muted: (
+    #474744,
+    #b9b9b4,
+  ),
+  line: (
+    #7c7c78,
+    #8a8a86,
+  ),
+  hair: (
+    #dadad6,
+    #3e3e3e,
+  ),
+  focus: (
+    #0c0c0c,
+    #ffffff,
+  ),
+  // The four lines of a relief: the light, the half light, the shade and the
+  // dark edge.
+  hi: (
+    #ffffff,
+    #6e6e6b,
+  ),
+  hi2: (
+    #e6e6e3,
+    #444442,
+  ),
+  lo: (
+    #85857f,
+    #151515,
+  ),
+  k: (
+    #0c0c0c,
+    #000000,
+  ),
+  // The bar of a window, from its start to its end, and of one at rest.
+  bar-from: (
+    #0a1277,
+    #1b2688,
+  ),
+  bar-to: (
+    #1470b8,
+    #1d6ba8,
+  ),
+  idle-from: (
+    #6f6f6b,
+    #4a4a48,
+  ),
+  idle-to: (
+    #737370,
+    #5d5d5a,
+  ),
+  desk: (
+    #007c7c,
+    #0c4648,
+  ),
+  // `prefers-contrast: more`.
+  muted-more: (
+    #333331,
+    #cececa,
+  ),
+  hair-more: (
+    #656563,
+    #878786,
+  ),
+);
+
+// The fill of a role, the label on it, the fill under the pointer, the role as
+// a word or a line, and its tint. `more` holds 7:1 on the tint.
+$roles: (
+  primary: (
+    fill: (
+      #10218b,
+      #9aaaff,
+    ),
+    on: (
+      #ffffff,
+      #0a0f3d,
+    ),
+    hover: (
+      #263595,
+      #a3b2ff,
+    ),
+    ink: (
+      #0f1e85,
+      #aab7ff,
+    ),
+    soft: (
+      #d3daf5,
+      #262d57,
+    ),
+    more: (
+      #0f1e85,
+      #b3bfff,
+    ),
+  ),
+  danger: (
+    fill: (
+      #b81a14,
+      #ff917f,
+    ),
+    on: (
+      #ffffff,
+      #330500,
+    ),
+    hover: (
+      #be2f29,
+      #ff9b8b,
+    ),
+    ink: (
+      #97110c,
+      #ffa797,
+    ),
+    soft: (
+      #f9d8d2,
+      #50231d,
+    ),
+    more: (
+      #7d0e0a,
+      #ffb5a8,
+    ),
+  ),
+  warning: (
+    fill: (
+      #f0b81c,
+      #f2c545,
+    ),
+    on: (
+      #211700,
+      #211700,
+    ),
+    hover: (
+      #f1be30,
+      #f3ca56,
+    ),
+    ink: (
+      #674300,
+      #f4cf68,
+    ),
+    soft: (
+      #fcecbc,
+      #463813,
+    ),
+    more: (
+      #553700,
+      #f4cf68,
+    ),
+  ),
+  success: (
+    fill: (
+      #1a7538,
+      #66cf8e,
+    ),
+    on: (
+      #ffffff,
+      #03250f,
+    ),
+    hover: (
+      #2f814a,
+      #74d398,
+    ),
+    ink: (
+      #0c5627,
+      #7cdba0,
+    ),
+    soft: (
+      #d2ead6,
+      #1f3d29,
+    ),
+    more: (
+      #094520,
+      #7cdba0,
+    ),
+  ),
+  info: (
+    fill: (
+      #77299e,
+      #d9a0f2,
+    ),
+    on: (
+      #ffffff,
+      #2b0640,
+    ),
+    hover: (
+      #833ca7,
+      #dca9f3,
+    ),
+    ink: (
+      #621c86,
+      #e0b2f5,
+    ),
+    soft: (
+      #ecdaf5,
+      #3f274d,
+    ),
+    more: (
+      #55187a,
+      #e4bcf7,
+    ),
+  ),
+);
+
+// A colour of both schemes. A note is the same paper in both, so there each
+// colour is the light one.
+@function pair($pair, $day: false) {
+  @if $day {
+    @return list.nth($pair, 1);
+  }
+
+  @return light-dark(#{list.nth($pair, 1)}, #{list.nth($pair, 2)});
+}
+
+// The reliefs. Out of the page, into it, pressed in, and the two of 1px: a
+// plate that lies on the page and a dent in it.
+$raise: (inset -1px -1px #{$k}, inset 1px 1px #{$hi}, inset -2px -2px #{$lo}, inset 2px 2px #{$hi2});
+$sink: (inset -1px -1px #{$hi}, inset 1px 1px #{$lo}, inset -2px -2px #{$hi2}, inset 2px 2px #{$k});
+$press: (inset -1px -1px #{$hi}, inset 1px 1px #{$k}, inset 2px 2px #{$lo});
+$flat: (inset -1px -1px #{$lo}, inset 1px 1px #{$hi});
+$dent: (inset -1px -1px #{$hi}, inset 1px 1px #{$lo});
+// A button under the keyboard: a dark frame round the relief.
+$armed: (inset 0 0 0 1px #{$k}, inset -2px -2px #{$k}, inset 2px 2px #{$hi}, inset -3px -3px #{$lo});
+// The light and the shade on a plate of any colour.
+$gloss: (inset 1px 1px rgb(255 255 255 / 50%), inset -1px -1px rgb(0 0 0 / 50%));
+// A line cut into the page: the shade over the light.
+$groove: linear-gradient(#{$lo} 50%, #{$hi} 0);
+
+// A thin line that holds on the page as well as on paper: the hair is lost on
+// the grey.
+$rule: color-mix(in srgb, #{$line} 45%, transparent);
+
+// What is chosen lies on a check of two greys.
+$check: #{'repeating-conic-gradient(#{$hi} 0 25%, #{$page} 0 50%) 0 0 / 2px 2px'};
+
+// The bar of a window.
+$bar: linear-gradient(90deg, #{pair(map.get($tones, bar-from))}, #{pair(map.get($tones, bar-to))});
+$bar-idle: linear-gradient(90deg, #{pair(map.get($tones, idle-from))}, #{pair(map.get($tones, idle-to))});
+$on-bar: #ffffff;
+
+// A box of one colour, `$at` from the start of the border box and `$cut` short
+// of its size.
+@function layer($color, $at, $cut, $side: left) {
+  @return linear-gradient(#{$color}, #{$color}) #{$side} #{$at} top #{$at} / calc(100% - #{$cut}) calc(100% - #{$cut})
+    no-repeat border-box;
+}
+
+// A well: the relief of what is sunk, drawn as backgrounds under a border that
+// is there and not seen, since a field keeps its `box-shadow` for the line of
+// its state. `$fill` is the floor of the well.
+@function well($fill) {
+  @return layer($fill, 2px, 4px), layer($k, 1px, 3px), layer($hi2, 1px, 2px), layer($lo, 0px, 1px), #{$hi};
+}
+
+// A panel that floats: its fill stops at the border, which is not seen, and
+// the relief lies inside it.
+@function panel($fill: $page) {
+  @return #{$fill} padding-box;
+}
+
+// The inks of the roles are apart, since `prefers-contrast: more` restates
+// them alone.
+@mixin inks($day: false, $key: ink) {
+  @each $name, $role in $roles {
+    --wr-color-#{$name}-ink: #{pair(map.get($role, $key), $day)};
+  }
+}
+
+@mixin tones($day: false) {
+  @each $name in (page, card, sunk, ink, muted, line, hair, focus, hi, hi2, lo, k) {
+    --wr-howlivan-#{$name}: #{pair(map.get($tones, $name), $day)};
+  }
+
+  --wr-color-surface: #{$card};
+  --wr-color-canvas: #{$page};
+  --wr-color-gray-1: #{$page};
+  --wr-color-gray-2: #{$sunk};
+  --wr-color-gray-3: #{$hair};
+  --wr-color-gray-4: #{$line};
+  --wr-color-gray-5: #{$muted};
+  --wr-color-gray-6: #{$ink};
+  --wr-color-hover: #{$hi2};
+  --wr-color-fill-subtle: #{$page};
+  --wr-color-fill: #{$sunk};
+  --wr-color-fill-strong: #{$sunk};
+  --wr-color-on-surface: #{$ink};
+  --wr-color-on-surface-muted: #{$muted};
+  --wr-color-on-surface-soft: #{$ink};
+  --wr-color-placeholder: #{$muted};
+  --wr-border-subtle: #{$hair};
+  --wr-border-base: #{$line};
+  --wr-border-strong: #{$ink};
+
+  // A filled role is lighter under the pointer and its own colour under a
+  // press: the relief says the rest.
+  @each $name, $role in $roles {
+    --wr-color-#{$name}: #{pair(map.get($role, fill), $day)};
+    --wr-color-#{$name}-contrast: #{pair(map.get($role, on), $day)};
+    --wr-color-#{$name}-dark: #{pair(map.get($role, hover), $day)};
+    --wr-color-#{$name}-darker: var(--wr-color-#{$name});
+    --wr-color-#{$name}-light: var(--wr-color-#{$name});
+    --wr-color-#{$name}-lighter: var(--wr-color-#{$name});
+    --wr-color-#{$name}-soft: #{pair(map.get($role, soft), $day)};
+    --wr-color-#{$name}-soft-border: var(--wr-color-#{$name}-ink);
+    --wr-color-#{$name}-active: var(--wr-color-#{$name}-soft);
+  }
+
+  @include inks($day);
+
+  --wr-focus-ring-color: #{$focus};
+  --wr-focus-field-halo: #{$main};
+}
+
+@mixin more($day: false) {
+  --wr-howlivan-muted: #{pair(map.get($tones, muted-more), $day)};
+  --wr-howlivan-hair: #{pair(map.get($tones, hair-more), $day)};
+  @include inks($day, more);
+}
+
+#{$scope} {
+  @include tones;
+
+  // The line a field wears at rest and at work. A wrong value restates both.
+  --wr-howlivan-ring: none;
+  --wr-howlivan-ring-focus: 0 0 0 2px #{$main};
+  --wr-howlivan-desk: #{pair(map.get($tones, desk))};
+  --wr-color-overlay: color-mix(in srgb, var(--wr-howlivan-desk) 82%, transparent);
+
+  // Type. No font is shipped: the stack names what systems carry. Text is
+  // regular, and a title, a chosen part and a big number are bold.
+  --wr-font-family-base: tahoma, 'Segoe UI', verdana, sans-serif;
+  --wr-font-weight-medium: 400;
+  --wr-font-weight-semibold: 700;
+  --wr-font-weight-bold: 700;
+  --wr-font-weight-extrabold: 700;
+  --wr-tracking-tight: 0em;
+  --wr-text-xs: 0.8125rem;
+  --wr-text-sm: 0.9375rem;
+  --wr-text-base: 0.9375rem;
+  --wr-text-xs-leading: 1.125rem;
+  --wr-text-sm-leading: 1.375rem;
+
+  --wr-corner-shape: round;
+  --wr-corner-scale: 1;
+  --wr-border-radius-sm: 0px;
+  --wr-border-radius-base: 0px;
+  --wr-border-radius-lg: 0px;
+  --wr-control-radius-sm: 0px;
+  --wr-control-radius-md: 0px;
+  --wr-control-radius-lg: 0px;
+
+  --wr-shadow-xs: none;
+  --wr-shadow-sm: none;
+  --wr-shadow-overlay: none;
+  --wr-shadow-float: none;
+  --wr-shadow-modal: none;
+  --wr-overlay-backdrop-filter: none;
+  --wr-overlay-arrow-display: none;
+
+  --wr-focus-ring-width: 2px;
+  --wr-focus-ring-offset: 2px;
+  --wr-focus-ring-halo: transparent;
+  --wr-focus-field-halo-width: 2px;
+
+  // Fields are 28, 34 and 42px tall: the line of text, the padding twice and
+  // 2px.
+  --wr-control-font-size-sm: 0.9375rem;
+  --wr-control-font-size-md: 0.9375rem;
+  --wr-control-font-size-lg: 1.0625rem;
+  --wr-control-line-height-sm: 1.25rem;
+  --wr-control-line-height-md: 1.25rem;
+  --wr-control-line-height-lg: 1.5rem;
+  --wr-control-padding-y-sm: 0.1875rem;
+  --wr-control-padding-y-md: 0.375rem;
+  --wr-control-padding-y-lg: 0.5rem;
+  --wr-control-padding-x-sm: 0.4375rem;
+  --wr-control-padding-x-md: 0.5625rem;
+  --wr-control-padding-x-lg: 0.75rem;
+  --wr-icon-size-sm: 1rem;
+  --wr-icon-size-md: 1rem;
+  --wr-icon-size-lg: 1.25rem;
+
+  // Charts: seven colours in the order that keeps neighbours apart for a
+  // colour-blind reader. The eighth stays the library's.
+  --wr-chart-1: light-dark(#1944b0, #6c79f7);
+  --wr-chart-2: light-dark(#b9842d, #c38a0e);
+  --wr-chart-3: light-dark(#347743, #0eae6e);
+  --wr-chart-4: light-dark(#9d3faa, #d06bd9);
+  --wr-chart-5: light-dark(#119489, #25a29d);
+  --wr-chart-6: light-dark(#c8431e, #df5832);
+  --wr-chart-7: light-dark(#e762a4, #965581);
+  --wr-chart-grid: #{$hair};
+  --wr-chart-axis: #{$ink};
+  --wr-chart-zero: #{$ink};
+  --wr-chart-label: #{$muted};
+  --wr-chart-track: #{$hair};
+  --wr-chart-separator: #{$card};
+
+  @media (prefers-contrast: more) {
+    @include more;
+  }
+}
+
+// Buttons. A plate of the page that stands out, 32px tall. The pointer lights
+// it, a press turns the relief over and moves the label down a pixel, and the
+// keyboard draws a dark frame round it and a dotted line inside. There is no
+// border: the relief is the edge, and the paddings take its pixel.
+$ghost: ".wr-btn--ghost, [ghost]:not([ghost='false'])";
+$outlined: ".wr-btn--outlined, [outlined]:not([outlined='false'])";
+// A toolbar button draws its own flat states.
+$quiet: '#{$ghost}, .wr-editor__tool';
+// A loading button is disabled too, and keeps its look.
+$off: ':is([disabled], :disabled, .wr-btn--aria-disabled):not(.wr-btn--loading)';
+$small: ".wr-btn--sm, [size='sm']";
+$large: ".wr-btn--lg, [size='lg']";
+$bare: ':has(> .wr-btn__label:empty)';
+
+@function intent($name) {
+  @return ".wr-btn--#{$name}, [color='#{$name}']";
+}
+
+$any-intent: '#{intent(primary)}, #{intent(success)}, #{intent(warning)}, #{intent(danger)}, #{intent(info)}';
+
+@mixin paint($color, $bg) {
+  --wr-btn-color: #{$color};
+  --wr-btn-bg: #{$bg};
+  --wr-btn-border: transparent;
+}
+
+// One relief for the pointer and for the keyboard.
+@mixin relief($shadow, $focused: $shadow) {
+  --wr-btn-shadow: #{$shadow};
+  --wr-btn-focus-shadow: #{$focused};
+}
+
+// The four lines of a relief in grey again, for a plate inside a filled one.
+@mixin grey {
+  @each $name in (hi, hi2, lo, k) {
+    --wr-howlivan-#{$name}: #{pair(map.get($tones, $name))};
+  }
+}
+
+// The dotted line of the keyboard, inside the plate and in the colour of its
+// label.
+@mixin dotted($offset: -6px) {
+  --wr-focus-ring-style: dotted;
+  --wr-focus-ring-width: 1px;
+  --wr-focus-ring-offset: #{$offset};
+  --wr-focus-ring-color: currentcolor;
+}
+
+#{$scope} .wr-btn {
+  --wr-btn-border-width: 0px;
+  --wr-btn-padding-y: 0.3125rem;
+  --wr-btn-padding-x: 1.0625rem;
+  --wr-btn-font-weight: 400;
+  --wr-btn-ghost-bg-hover: transparent;
+  --wr-btn-ghost-bg-active: transparent;
+  --wr-btn-pressed-bg: #{$check};
+  --wr-btn-pressed-border: transparent;
+  --wr-btn-pressed-color: #{$ink};
+  --wr-btn-pressed-shadow: #{$press};
+  @include relief($raise, $armed);
+  @include dotted;
+
+  &:is(#{$small}) {
+    --wr-btn-padding-y: 0.1875rem;
+    --wr-btn-padding-x: 0.6875rem;
+  }
+
+  &:is(#{$large}) {
+    --wr-btn-padding-y: 0.4375rem;
+    --wr-btn-padding-x: 1.0625rem;
+  }
+
+  &:not(.wr-btn--pill) {
+    --wr-btn-radius: 0px;
+
+    &:is(#{$small}) {
+      --wr-btn-radius: 0px;
+    }
+
+    &:is(#{$large}) {
+      --wr-btn-radius: 0px;
+    }
+  }
+
+  // A toggle that is on is pressed in over the check, whatever the pointer
+  // does.
+  &.wr-btn--pressed:not(#{$off}) {
+    &,
+    &:hover,
+    &:active {
+      @include paint($ink, $check);
+      --wr-btn-font-weight: 700;
+      // What the keyboard shows in place of the pressed shadow.
+      --wr-btn-focus-shadow: #{$press};
+    }
+  }
+}
+
+#{$scope} .wr-btn:not(#{$quiet}, #{$off}, .wr-btn--pressed) {
+  @include paint($ink, $page);
+
+  &:hover {
+    @include paint($ink, $hi2);
+  }
+
+  &:active {
+    @include paint($ink, $page);
+    @include relief($press);
+    --wr-btn-label-shift: 1px;
+  }
+}
+
+@each $name in $intents {
+  $fill: var(--wr-color-#{$name});
+  $on: var(--wr-color-#{$name}-contrast);
+  $word: var(--wr-color-#{$name}-ink);
+
+  // A filled button: the relief is mixed from its fill.
+  #{$scope} .wr-btn:is(#{intent($name)}):not(#{$quiet}, #{$outlined}, #{$off}, .wr-btn--pressed) {
+    --wr-howlivan-hi: color-mix(in srgb, #{$fill}, #ffffff 58%);
+    --wr-howlivan-hi2: color-mix(in srgb, #{$fill}, #ffffff 22%);
+    --wr-howlivan-lo: color-mix(in srgb, #{$fill}, #000000 42%);
+    --wr-howlivan-k: #000000;
+    @include paint($on, $fill);
+
+    &:hover {
+      @include paint($on, var(--wr-color-#{$name}-dark));
+    }
+
+    &:active {
+      @include paint($on, $fill);
+      @include relief((inset 2px 2px #{$k}, inset -1px -1px #{$hi}));
+    }
+  }
+
+  // An outlined one is the plate of the page with the word of its role.
+  #{$scope} .wr-btn:is(#{intent($name)}):is(#{$outlined}):not(#{$quiet}, #{$off}, .wr-btn--pressed) {
+    @include paint($word, $page);
+
+    &:hover {
+      @include paint($word, $hi2);
+    }
+
+    &:active {
+      @include paint($word, $page);
+    }
+  }
+
+  #{$scope} .wr-btn:is(#{intent($name)}):is(#{$ghost}):not(#{$off}, .wr-btn--pressed) {
+    @include paint($word, transparent);
+
+    &:is(:hover, :active) {
+      @include paint($word, transparent);
+    }
+  }
+}
+
+#{$scope} .wr-btn:is(#{$ghost}):not(#{$off}, .wr-btn--pressed, #{$any-intent}) {
+  @include paint($main-ink, transparent);
+
+  &:is(:hover, :active) {
+    @include paint($main-ink, transparent);
+  }
+}
+
+// A quiet button is underlined text with no plate. One with an icon alone has
+// no text, so the pointer lays a plate under it and a press dents it.
+#{$scope} .wr-btn:is(#{$ghost}):not(.wr-editor__tool) {
+  --wr-btn-text-decoration: underline;
+  --wr-btn-text-underline-offset: 3px;
+  @include dotted(-3px);
+
+  &:not(.wr-btn--pressed) {
+    @include relief(none);
+  }
+
+  &:not(#{$bare}) {
+    --wr-btn-label-shift: 0px;
+  }
+
+  &#{$bare}:hover:not(#{$off}, .wr-btn--pressed) {
+    @include relief($flat);
+  }
+
+  &#{$bare}:active:not(#{$off}, .wr-btn--pressed) {
+    @include relief($dent);
+  }
+}
+
+// Off: the plate stays out, and its label is quiet.
+#{$scope} .wr-btn:is(#{$off}) {
+  --wr-disabled-opacity: 1;
+  --wr-btn-pressed-color: #{$muted};
+  @include paint($muted, $page);
+
+  &:is(#{$quiet}) {
+    @include paint($muted, transparent);
+    @include relief(none);
+    --wr-btn-pressed-shadow: none;
+    --wr-btn-pressed-bg: transparent;
+  }
+}
+
+#{$scope} .wr-btn.wr-btn--loading {
+  --wr-disabled-opacity: 1;
+}
+
+// A group is plates side by side, each with its own relief.
+#{$scope} .wr-btn-group > .wr-btn {
+  --wr-btn-group-segment-shadow: var(--wr-btn-shadow);
+  --wr-btn-group-raised-shadow: var(--wr-btn-shadow);
+
+  &.wr-btn--pressed {
+    --wr-btn-group-segment-shadow: var(--wr-btn-pressed-shadow);
+    --wr-btn-group-raised-shadow: var(--wr-btn-pressed-shadow);
+  }
+}
+
+// The tool of an editor lies flat on the bar. The pointer lays a plate under
+// it, and one that is on is pressed in over the check.
+#{$scope} .wr-btn.wr-editor__tool {
+  @include dotted(-3px);
+
+  &:not(#{$off}, .wr-btn--pressed) {
+    @include paint($ink, transparent);
+    @include relief(none);
+
+    &:hover {
+      @include paint($ink, transparent);
+      @include relief($flat);
+    }
+
+    &:active {
+      @include paint($ink, transparent);
+      @include relief($dent);
+    }
+  }
+}
+
+// A page number is a plate, and the current one is pressed in over the check.
+#{$scope} .wr-pagination {
+  --wr-pagination-nav-gap: 2px;
+  --wr-pagination-cap-radius: 0px;
+}
+
+#{$scope} .wr-pagination .wr-pagination__nav .wr-btn {
+  --wr-btn-text-decoration: none;
+
+  &:not(#{$off}) {
+    @include grey;
+    @include paint($ink, $page);
+    @include relief($raise, $armed);
+
+    &:hover {
+      @include paint($ink, $hi2);
+    }
+
+    &:active {
+      @include paint($ink, $page);
+      @include relief($press);
+    }
+
+    &[aria-current='page'] {
+      &,
+      &:hover,
+      &:active {
+        @include paint($ink, $check);
+        @include relief($press);
+        --wr-btn-font-weight: 700;
+      }
+    }
+  }
+
+  &:is(#{$off}) {
+    @include paint($muted, $page);
+    @include relief($raise);
+  }
+}
+
+#{$scope} .wr-event-calendar .wr-event-calendar__view.wr-btn[aria-pressed='true']:not(#{$off}) {
+  &,
+  &:hover,
+  &:active {
+    @include grey;
+    @include paint($ink, $check);
+    @include relief($press);
+    --wr-btn-font-weight: 700;
+  }
+}
+
+#{$scope} .wr-kbd {
+  --wr-kbd-bg: #{$page} padding-box;
+  --wr-kbd-border: transparent;
+  --wr-kbd-border-bottom: transparent;
+  --wr-kbd-color: #{$ink};
+  --wr-kbd-depth: 0px;
+  --wr-kbd-shadow: #{$raise};
+  --wr-kbd-font-weight: 400;
+  --wr-kbd-radius: 0px;
+
+  &.wr-kbd--sm {
+    --wr-kbd-radius: 0px;
+  }
+
+  &.wr-kbd--lg {
+    --wr-kbd-radius: 0px;
+  }
+}
+
+// Fields. A well of paper sunk into the page, 34px tall. The pointer changes
+// nothing, work draws 2px of blue round the well and a wrong value 2px of red.
+// One that is off or read only has the page for its floor.
+@mixin field-rest($block) {
+  --wr-#{$block}-bg: #{well($card)};
+  --wr-#{$block}-border: transparent;
+  --wr-#{$block}-border-hover: transparent;
+  --wr-#{$block}-shadow: var(--wr-howlivan-ring);
+}
+
+@mixin field-fixed($block) {
+  --wr-#{$block}-bg: #{well($page)};
+  --wr-#{$block}-border: transparent;
+  --wr-#{$block}-border-hover: transparent;
+  --wr-#{$block}-shadow: var(--wr-howlivan-ring);
+}
+
+@mixin field-off($block) {
+  --wr-#{$block}-bg: #{well($page)};
+  --wr-#{$block}-border: transparent;
+  --wr-#{$block}-border-hover: transparent;
+  --wr-#{$block}-shadow: none;
+}
+
+@mixin field-focus($block) {
+  --wr-#{$block}-border: transparent;
+  --wr-#{$block}-border-hover: transparent;
+  --wr-#{$block}-shadow: var(--wr-howlivan-ring-focus);
+}
+
+// The lines of a well are straight, so a field with round ends has one line
+// round it and a flat floor.
+@mixin field-round($block, $fill: $card) {
+  --wr-#{$block}-bg: #{$fill};
+  --wr-#{$block}-border: #{$line};
+  --wr-#{$block}-border-hover: #{$line};
+}
+
+// A wrong value: 2px of red round the well, at rest too. The sign and the
+// words under the field say it without the colour.
+#{$scope}
+  :is(
+    .wr-form-item--error,
+    .wr-form-field--invalid:not(:has(.wr-form-field), .wr-schema-form__array > *),
+    .wr-date-picker.wr-date-picker--invalid,
+    .wr-date-range-picker.wr-date-range-picker--invalid
+  ) {
+  --wr-howlivan-ring: 0 0 0 2px var(--wr-color-danger);
+  --wr-howlivan-ring-focus: 0 0 0 2px var(--wr-color-danger);
+  --wr-howlivan-ring-color: var(--wr-color-danger);
+}
+
+#{$scope} .wr-input {
+  --wr-input-color: #{$ink};
+  @include field-rest(input);
+
+  &[readonly] {
+    @include field-fixed(input);
+  }
+
+  &:disabled {
+    --wr-input-color: #{$muted};
+    @include field-off(input);
+  }
+
+  &:focus:not(:disabled) {
+    @include field-focus(input);
+  }
+
+  &:is(.wr-input--rounded, [rounded]:not([rounded='false'])) {
+    &,
+    &:focus:not(:disabled) {
+      @include field-round(input);
+    }
+
+    &:is([readonly], :disabled) {
+      @include field-round(input, $page);
+    }
+  }
+
+  &:not(.wr-input--rounded, [rounded]:not([rounded='false'])) {
+    --wr-corners: 0px;
+
+    &:is(.wr-input--sm, [size='sm']) {
+      --wr-corners: 0px;
+    }
+
+    &:is(.wr-input--lg, [size='lg']) {
+      --wr-corners: 0px;
+    }
+  }
+}
+
+#{$scope} .wr-input-group {
+  --wr-input-group-affix: #{$muted};
+  --wr-input-group-action-color: #{$ink};
+  --wr-input-group-font-weight: 400;
+  --wr-input-group-clear-hover-bg: #{$hair};
+  --wr-input-group-clear-hover-color: #{$ink};
+  --wr-input-group-clear-radius: 0px;
+  --wr-input-group-toggle-hover-bg: #{$hair};
+  --wr-input-group-toggle-hover-color: #{$ink};
+  @include field-rest(input-group);
+
+  &:has(> .wr-input[readonly]) {
+    @include field-fixed(input-group);
+  }
+
+  &:has(> .wr-input:disabled) {
+    @include field-off(input-group);
+  }
+
+  &:focus-within:not(:has(> .wr-input:disabled)) {
+    @include field-focus(input-group);
+  }
+
+  &:is(.wr-input-group--rounded, [rounded]:not([rounded='false'])) {
+    &,
+    &:focus-within:not(:has(> .wr-input:disabled)) {
+      @include field-round(input-group);
+    }
+
+    &:has(> .wr-input:is([readonly], :disabled)) {
+      @include field-round(input-group, $page);
+    }
+  }
+
+  &:not(.wr-input-group--rounded, [rounded]:not([rounded='false'])) {
+    --wr-corners: 0px;
+  }
+
+  // The group draws the well and the line.
+  .wr-input {
+    --wr-input-bg: transparent;
+    --wr-input-shadow: none;
+  }
+}
+
+#{$scope} .wr-input-number {
+  --wr-input-number-step-cap-radius: 0px;
+  --wr-input-number-step-color: #{$ink};
+  --wr-input-number-step-hover-bg: #{$hair};
+  --wr-input-number-step-hover-color: #{$ink};
+  --wr-input-number-step-active-bg: #{$sunk};
+  --wr-input-number-step-active-color: #{$ink};
+}
+
+// The field of a comment composer draws no chrome: its frame does.
+$textarea: '.wr-textarea:not(.wr-comment-composer__field)';
+
+#{$scope} #{$textarea} {
+  --wr-textarea-color: #{$ink};
+  --wr-textarea-actions-color: #{$muted};
+  --wr-textarea-resize-color: #{$line};
+  --wr-textarea-clear-hover-bg: #{$hair};
+  --wr-textarea-clear-radius: 0px;
+  @include field-rest(textarea);
+
+  &.wr-textarea--readonly {
+    @include field-fixed(textarea);
+  }
+
+  &.wr-textarea--disabled {
+    --wr-textarea-color: #{$muted};
+    @include field-off(textarea);
+  }
+
+  &.wr-textarea--focused:not(.wr-textarea--disabled) {
+    @include field-focus(textarea);
+  }
+
+  &.wr-textarea--rounded {
+    &,
+    &.wr-textarea--focused:not(.wr-textarea--disabled) {
+      @include field-round(textarea);
+    }
+
+    &:is(.wr-textarea--readonly, .wr-textarea--disabled) {
+      @include field-round(textarea, $page);
+    }
+  }
+
+  &:not(.wr-textarea--rounded) {
+    --wr-corners: 0px;
+
+    &:is(.wr-textarea--sm, [size='sm']) {
+      --wr-corners: 0px;
+    }
+
+    &:is(.wr-textarea--lg, [size='lg']) {
+      --wr-corners: 0px;
+    }
+  }
+}
+
+// The plate a chevron stands on, at the end of a field that opens: raised, 2px
+// off the edge of the well. The light stays at its top left, so each side
+// spells its own lines.
+// rtl-ok: a background position has no logical form, and `:dir(rtl)` mirrors it.
+@function tile($color, $side, $x, $y, $cut-x, $cut-y) {
+  @return linear-gradient(#{$color}, #{$color}) #{$side} #{$x} top #{$y} / calc(var(--wr-howlivan-opener) - #{$cut-x})
+    calc(100% - #{$cut-y}) no-repeat border-box;
+}
+
+@function opener-plate($side) {
+  // How far the lines of the light and of the shade stand off `$side`.
+  $near: 4px;
+  $far: 3px;
+
+  @if $side == right {
+    $near: 5px;
+    $far: 4px;
+  }
+
+  @return tile($page, $side, 5px, 5px, 4px, 10px), tile($hi2, $side, $near, 4px, 3px, 9px),
+    tile($lo, $side, 4px, 4px, 2px, 8px), tile($hi, $side, $far, 3px, 1px, 7px), tile($k, $side, 3px, 3px, 0px, 6px);
+}
+
+@mixin opener($block, $name: $block) {
+  --wr-howlivan-opener: 1.5rem;
+  --wr-#{$name}-chevron-color: #{$ink};
+  --wr-#{$name}-chevron-margin: calc(
+    var(--wr-howlivan-opener) / 2 + 2px - 0.5em - var(--wr-#{$block}-padding-x) * var(--wr-density-x, 1)
+  );
+  --wr-#{$block}-bg: #{opener-plate(right)}, #{well($card)};
+
+  &:dir(rtl) {
+    --wr-#{$block}-bg: #{opener-plate(left)}, #{well($card)};
+  }
+
+  &:is(.wr-#{$name}--sm, [size='sm']) {
+    --wr-howlivan-opener: 1.25rem;
+  }
+
+  &:is(.wr-#{$name}--lg, [size='lg']) {
+    --wr-howlivan-opener: 1.75rem;
+  }
+
+  // Off or read only, nothing opens: the well alone, with the page for its
+  // floor.
+  &:is(.wr-#{$name}--disabled, .wr-#{$name}--readonly) {
+    --wr-#{$name}-chevron-color: #{$muted};
+    --wr-#{$name}-chevron-margin: 0px;
+
+    &,
+    &:dir(rtl) {
+      --wr-#{$block}-bg: #{well($page)};
+    }
+  }
+}
+
+// Under the keyboard a closed trigger draws the halo of the ring in place of
+// its shadow, so the halo is the line of a field at work.
+@mixin trigger-ring {
+  --wr-focus-ring-width: 0px;
+  --wr-focus-ring-offset: 2px;
+  --wr-focus-ring-halo: var(--wr-howlivan-ring-color, #{$main});
+
+  // Forced colors drop the halo: there the trigger takes an outline.
+  @media (forced-colors: active) {
+    --wr-focus-ring-width: 2px;
+  }
+}
+
+@mixin trigger($block, $name, $part: '__trigger') {
+  --wr-#{$block}-color: #{$ink};
+  --wr-#{$block}-border: transparent;
+  --wr-#{$block}-border-focus: transparent;
+  --wr-#{$block}-shadow: var(--wr-howlivan-ring);
+  --wr-#{$block}-focus-shadow: var(--wr-howlivan-ring-focus);
+  @include opener($block, $name);
+
+  &.wr-#{$name}--disabled {
+    --wr-#{$block}-color: #{$muted};
+    --wr-#{$block}-shadow: none;
+  }
+
+  .wr-#{$name}#{$part} {
+    @include trigger-ring;
+  }
+
+  // Round ends leave no corner for the plate of the chevron.
+  &.wr-#{$name}--rounded {
+    --wr-#{$block}-border: #{$line};
+    --wr-#{$block}-border-focus: #{$line};
+    --wr-#{$name}-chevron-margin: 0px;
+
+    &,
+    &:dir(rtl) {
+      --wr-#{$block}-bg: #{$card};
+    }
+
+    &:is(.wr-#{$name}--disabled, .wr-#{$name}--readonly) {
+      &,
+      &:dir(rtl) {
+        --wr-#{$block}-bg: #{$page};
+      }
+    }
+  }
+
+  &:not(.wr-#{$name}--rounded) .wr-#{$name}#{$part} {
+    --wr-corners: 0px;
+  }
+
+  &:is(.wr-#{$name}--sm, [size='sm']):not(.wr-#{$name}--rounded) .wr-#{$name}#{$part} {
+    --wr-corners: 0px;
+  }
+
+  &:is(.wr-#{$name}--lg, [size='lg']):not(.wr-#{$name}--rounded) .wr-#{$name}#{$part} {
+    --wr-corners: 0px;
+  }
+}
+
+// A chip in a field is a plate that lies on the page.
+@mixin chips($block) {
+  --wr-#{$block}-chip-bg: #{$page};
+  --wr-#{$block}-chip-color: #{$ink};
+  --wr-#{$block}-chip-remove-hover-bg: #{$hi2};
+  --wr-#{$block}-chip-more-bg: transparent;
+  --wr-#{$block}-chip-more-color: #{$muted};
+}
+
+#{$scope} .wr-select {
+  --wr-select-clear-color: #{$muted};
+  --wr-select-clear-hover-bg: #{$hair};
+  --wr-select-clear-hover-color: #{$ink};
+  --wr-select-clear-radius: 0px;
+  --wr-select-border-hover: transparent;
+  @include chips(select);
+  @include trigger(select, select);
+
+  // Free text has no list to open, and no chevron.
+  &.wr-select--tag {
+    &,
+    &:dir(rtl) {
+      --wr-select-bg: #{well($card)};
+    }
+
+    &:is(.wr-select--disabled, .wr-select--readonly) {
+      &,
+      &:dir(rtl) {
+        --wr-select-bg: #{well($page)};
+      }
+    }
+  }
+}
+
+#{$scope} .wr-cascader {
+  --wr-cascader-border-hover: transparent;
+  --wr-cascader-clear-hover-bg: #{$hair};
+  --wr-cascader-clear-radius: 0px;
+  @include trigger(cascader, cascader);
+}
+
+#{$scope} .wr-tree--combobox {
+  @include chips(tree);
+  @include trigger(tree-trigger, tree);
+
+  // Chips take a padding of their own.
+  &.wr-tree--multi:not(.wr-tree--disabled, .wr-tree--readonly) {
+    --wr-tree-chevron-margin: calc(
+      var(--wr-howlivan-opener) / 2 + 2px - 0.5em - var(--wr-tree-trigger-multi-padding-x)
+    );
+  }
+}
+
+// The figures of a code are bold, in the face of the theme.
+#{$scope} .wr-input-otp {
+  --wr-input-otp-size: 2.125rem;
+  --wr-input-otp-font: 1.0625rem;
+  --wr-input-otp-bg: #{well($card)};
+  --wr-input-otp-color: #{$ink};
+  --wr-input-otp-border: transparent;
+  --wr-input-otp-focus: transparent;
+  --wr-input-otp-shadow: var(--wr-howlivan-ring);
+  --wr-input-otp-focus-shadow: var(--wr-howlivan-ring-focus);
+  --wr-input-otp-cell-font-family: var(--wr-font-family-base);
+  --wr-input-otp-cell-font-weight: 700;
+  --wr-input-otp-disabled-bg: #{well($page)};
+  --wr-input-otp-disabled-color: #{$muted};
+  --wr-input-otp-caret-color: #{$ink};
+
+  &:is(.wr-input-otp--sm, [size='sm']) {
+    --wr-input-otp-size: 1.75rem;
+    --wr-input-otp-font: 0.9375rem;
+  }
+
+  &:is(.wr-input-otp--lg, [size='lg']) {
+    --wr-input-otp-size: 2.625rem;
+    --wr-input-otp-font: 1.25rem;
+  }
+
+  &.wr-input-otp--rounded {
+    --wr-input-otp-bg: #{$card};
+    --wr-input-otp-border: #{$line};
+    --wr-input-otp-disabled-bg: #{$page};
+  }
+
+  &:not(.wr-input-otp--rounded) .wr-input-otp__cell {
+    --wr-corners: 0px;
+  }
+
+  &:is(.wr-input-otp--sm, [size='sm']):not(.wr-input-otp--rounded) .wr-input-otp__cell {
+    --wr-corners: 0px;
+  }
+
+  &:is(.wr-input-otp--lg, [size='lg']):not(.wr-input-otp--rounded) .wr-input-otp__cell {
+    --wr-corners: 0px;
+  }
+}
+
+#{$scope} .wr-color-picker__field {
+  --wr-color-picker-field-bg: #{well($card)};
+  --wr-color-picker-field-border: transparent;
+  --wr-color-picker-field-border-focus: transparent;
+  --wr-color-picker-field-shadow: none;
+  --wr-color-picker-field-focus-shadow: 0 0 0 2px #{$main};
+  --wr-color-picker-field-disabled-bg: #{well($page)};
+  --wr-color-picker-field-radius: 0px;
+}
+
+#{$scope} .wr-comment-composer {
+  --wr-comment-composer-bg: #{well($card)};
+  --wr-comment-composer-border: transparent;
+  --wr-comment-composer-shadow: var(--wr-howlivan-ring);
+  --wr-corners: 0px;
+
+  &:is(.wr-comment-composer--readonly, .wr-comment-composer--disabled) {
+    --wr-comment-composer-bg: #{well($page)};
+  }
+
+  &:focus-within:not(.wr-comment-composer--disabled) {
+    --wr-comment-composer-border: transparent;
+    --wr-comment-composer-shadow: var(--wr-howlivan-ring-focus);
+  }
+}
+
+// A bubble is white on the grey. The one of the reader stays the main colour.
+#{$scope} .wr-comment:not(.wr-comment--end) {
+  --wr-comment-bubble-bg: #{$card};
+}
+
+#{$scope} .wr-comment--bubble .wr-comment__main {
+  --wr-corners: 0px;
+}
+
+// An editor is a well with a bar of the page over it.
+#{$scope} .wr-editor:not(.wr-editor--flat) {
+  --wr-editor-bg: #{well($card)};
+  --wr-editor-border: transparent;
+  --wr-editor-shadow: var(--wr-howlivan-ring);
+  --wr-editor-toolbar-bg: #{$page};
+  --wr-editor-toolbar-border: #{$lo};
+  --wr-editor-tool-active-bg: #{$check};
+  --wr-editor-tool-active-color: #{$ink};
+  --wr-corners: 0px;
+
+  &.wr-editor--disabled {
+    --wr-editor-bg: #{well($page)};
+  }
+
+  &:focus-within:not(.wr-editor--disabled) {
+    --wr-editor-border: transparent;
+    --wr-editor-shadow: var(--wr-howlivan-ring-focus);
+  }
+}
+
+#{$scope} .wr-editor {
+  --wr-editor-task-bg: #{$card};
+  --wr-editor-task-border: #{$lo};
+  --wr-editor-task-checked-bg: #{$card};
+  --wr-editor-task-checked-color: #{$main-ink};
+  --wr-editor-task-radius: 0px;
+  --wr-editor-content-code-radius: 0px;
+  --wr-editor-content-pre-radius: 0px;
+  --wr-editor-content-image-radius: 0px;
+  --wr-editor-content-th-bg: #{$page};
+}
+
+// The cells of a time picker, AM/PM included.
+#{$scope} .wr-time-picker {
+  --wr-time-picker-border: transparent;
+  --wr-time-picker-cell-bg: #{well($card)};
+  --wr-time-picker-cell-border: transparent;
+  --wr-time-picker-cell-focus-shadow: 0 0 0 2px #{$main};
+  --wr-time-picker-step-hover-bg: #{$hi2};
+  --wr-time-picker-step-radius: 0px;
+  --wr-time-picker-label-radius: 0px;
+
+  .wr-time-picker__input {
+    --wr-time-picker-input-radius: 0px;
+    --wr-time-picker-input-border-focus: transparent;
+    --wr-time-picker-input-disabled-bg: #{well($page)};
+  }
+}
+
+// The filter panel of a table draws its own field and its own boxes.
+#{$scope} .wr-table-filter__panel {
+  --wr-table-filter-search-bg: #{well($card)};
+  --wr-table-filter-search-border: transparent;
+  --wr-table-filter-search-focus-shadow: 0 0 0 2px #{$main};
+  --wr-table-filter-search-radius: 0px;
+  --wr-table-filter-check-bg: #{well($card)};
+  --wr-table-filter-check-border: transparent;
+  --wr-table-filter-check-on-bg: #{well($card)};
+  --wr-table-filter-check-on-color: #{$main-ink};
+  --wr-table-filter-check-radius: 0px;
+  --wr-table-filter-item-radius: 0px;
+  --wr-table-filter-item-hover-bg: #{$hi2};
+  --wr-table-filter-reset-hover-bg: #{$hi2};
+  --wr-table-filter-reset-radius: 0px;
+  --wr-table-filter-count-radius: 0px;
+}
+
+// A drop zone is a dent in the page, and keeps its dashes: they say files can
+// land there.
+#{$scope} .wr-file-upload__zone {
+  --wr-file-upload-zone-bg: #{$page};
+  --wr-file-upload-zone-border: #{$line};
+  --wr-file-upload-zone-hover-border: #{$ink};
+  --wr-file-upload-zone-hover-bg: #{$hi2};
+  --wr-file-upload-zone-dragging-border: #{$main};
+  --wr-file-upload-zone-dragging-bg: #{$main-soft};
+  --wr-file-upload-zone-dragging-color: #{$ink};
+  --wr-corners: 0px;
+}
+
+#{$scope} .wr-file-upload__item {
+  --wr-file-upload-item-bg: #{$card};
+  --wr-file-upload-item-border: #{$line};
+  --wr-corners: 0px;
+}
+
+#{$scope} .wr-file-upload__remove {
+  --wr-file-upload-remove-radius: 0px;
+  --wr-file-upload-remove-hover-bg: #{$hair};
+}
+
+#{$scope} .wr-file-upload__preview {
+  --wr-file-upload-preview-radius: 0px;
+}
+
+#{$scope} .wr-file-upload__hint {
+  --wr-file-upload-hint-strong-color: #{$main-ink};
+  --wr-file-upload-hint-strong-font-weight: 400;
+}
+
+#{$scope} .wr-form-field {
+  --wr-form-field-label-font-weight: 400;
+  --wr-form-field-hint-color: #{$muted};
+  --wr-form-field-error-color: var(--wr-color-danger-ink);
+  --wr-form-field-error-font-weight: 400;
+  --wr-form-field-invalid-border: var(--wr-color-danger);
+}
+
+#{$scope} .wr-form-item {
+  --wr-form-item-label-color: #{$ink};
+  --wr-form-item-label-font-weight: 400;
+}
+
+#{$scope} .wr-schema-form {
+  --wr-schema-form-item-border: #{$line};
+  --wr-schema-form-item-radius: 0px;
+  --wr-schema-form-legend-font-weight: 700;
+}
+
+// Choice. A small well of paper, 20px, with a tick or a dot in the ink of
+// blue.
+#{$scope} .wr-checkbox {
+  --wr-checkbox-size: 1.25rem;
+  --wr-checkbox-radius: 0px;
+  --wr-checkbox-color: #{$ink};
+  --wr-checkbox-bg: #{$card};
+  --wr-checkbox-border: transparent;
+  --wr-checkbox-border-width: 0px;
+  --wr-checkbox-shadow: #{$sink};
+  --wr-checkbox-mark-size: 80%;
+
+  &:is(.wr-checkbox--sm, [size='sm']) {
+    --wr-checkbox-size: 1rem;
+    --wr-checkbox-radius: 0px;
+  }
+
+  &:is(.wr-checkbox--lg, [size='lg']) {
+    --wr-checkbox-size: 1.5rem;
+    --wr-checkbox-radius: 0px;
+  }
+
+  &:is(.wr-checkbox--checked, .wr-checkbox--indeterminate) {
+    --wr-checkbox-bg: #{$card};
+    --wr-checkbox-border: transparent;
+    --wr-checkbox-mark: #{$main-ink};
+  }
+
+  &.wr-checkbox--disabled {
+    --wr-disabled-opacity: 1;
+    --wr-checkbox-color: #{$muted};
+    --wr-checkbox-bg: #{$page};
+
+    &:is(.wr-checkbox--checked, .wr-checkbox--indeterminate) {
+      --wr-checkbox-mark: #{$muted};
+    }
+  }
+
+  // The component sets the line on the box itself, under the pointer.
+  .wr-checkbox__label:hover .wr-checkbox__box {
+    --wr-checkbox-border: transparent;
+  }
+
+  // The ring of the keyboard leaves the well as it is.
+  .wr-checkbox__box {
+    --wr-focus-ring-shadow: var(--wr-checkbox-shadow);
+  }
+}
+
+// A round well: the shade at its top left and the light at its bottom right.
+$round-well: (inset 1.5px 1.5px 0 0.5px #{$lo}, inset -1px -1px 0 0.5px #{$hi});
+
+@function dot($color, $radius) {
+  @return radial-gradient(circle, #{$color} calc(#{$radius} - 0.5px), transparent #{$radius});
+}
+
+#{$scope} .wr-radio {
+  --wr-radio-size: 1.25rem;
+  --wr-radio-color: #{$ink};
+  --wr-radio-bg: #{$card};
+  --wr-radio-border: transparent;
+  --wr-radio-border-width: 0px;
+  --wr-radio-shadow: #{$round-well};
+  --wr-howlivan-dot: 4px;
+
+  &:is(.wr-radio--sm, [size='sm']) {
+    --wr-radio-size: 1rem;
+    --wr-howlivan-dot: 3px;
+  }
+
+  &:is(.wr-radio--lg, [size='lg']) {
+    --wr-radio-size: 1.5rem;
+    --wr-howlivan-dot: 5px;
+  }
+
+  &.wr-radio--checked {
+    --wr-radio-border: transparent;
+    --wr-radio-dot: #{dot($main-ink, var(--wr-howlivan-dot))};
+    --wr-radio-icon-color: #{$main-ink};
+  }
+
+  &.wr-radio--disabled {
+    --wr-disabled-opacity: 1;
+    --wr-radio-color: #{$muted};
+    --wr-radio-bg: #{$page};
+
+    &.wr-radio--checked {
+      --wr-radio-dot: #{dot($muted, var(--wr-howlivan-dot))};
+      --wr-radio-icon-color: #{$muted};
+    }
+  }
+
+  .wr-radio__label:hover .wr-radio__dot {
+    --wr-radio-border: transparent;
+  }
+
+  .wr-radio__dot {
+    --wr-focus-ring-shadow: var(--wr-radio-shadow);
+  }
+}
+
+// A wrong choice: 2px of red round the box.
+#{$scope} :is(.wr-form-item--error, .wr-form-field--invalid) :is(.wr-checkbox, .wr-radio):not([class*='--checked']) {
+  --wr-checkbox-shadow: #{$sink}, 0 0 0 2px var(--wr-color-danger);
+  --wr-radio-shadow: #{$round-well}, 0 0 0 2px var(--wr-color-danger);
+}
+
+// A straight track sunk into the page, 24px tall, and a plate that slides in
+// it. On, the floor of the track is blue and the plate stays grey.
+#{$scope} .wr-switch {
+  --wr-switch-track-width: 2.75rem;
+  --wr-switch-track-height: 1.5rem;
+  --wr-switch-track-radius: 0px;
+  --wr-switch-track-shadow: #{$sink};
+  --wr-switch-track-border-width: 0px;
+  --wr-switch-track-border: transparent;
+  --wr-switch-thumb-size: 1.25rem;
+  --wr-switch-thumb-radius: 0px;
+  --wr-switch-thumb-shadow: #{$raise};
+  --wr-switch-color: #{$ink};
+  --wr-switch-bg: #{$sunk};
+  --wr-switch-bg-checked: #{$main};
+  --wr-switch-thumb: #{$page};
+  --wr-switch-spinner: #{$ink};
+
+  &:is(.wr-switch--sm, [size='sm']) {
+    --wr-switch-track-width: 2.25rem;
+    --wr-switch-track-height: 1.25rem;
+    --wr-switch-thumb-size: 1rem;
+  }
+
+  &:is(.wr-switch--lg, [size='lg']) {
+    --wr-switch-track-width: 3.25rem;
+    --wr-switch-track-height: 1.75rem;
+    --wr-switch-thumb-size: 1.5rem;
+  }
+
+  &.wr-switch--checked {
+    --wr-switch-bg: #{$main};
+  }
+
+  &.wr-switch--disabled {
+    --wr-disabled-opacity: 1;
+    --wr-switch-color: #{$muted};
+    --wr-switch-bg: #{$page};
+    --wr-switch-bg-checked: #{$line};
+
+    &.wr-switch--checked {
+      --wr-switch-bg: #{$line};
+    }
+  }
+
+  .wr-switch__track {
+    --wr-focus-ring-shadow: var(--wr-switch-track-shadow);
+  }
+}
+
+// One strip that stands out, parted by lines of shade. The chosen part is
+// pressed in over the check.
+#{$scope} .wr-segmented {
+  --wr-segmented-bg: #{$page};
+  --wr-segmented-color: #{$ink};
+  --wr-segmented-hover-color: #{$ink};
+  --wr-segmented-hover-bg: #{$hi2};
+  --wr-segmented-divider: 1px solid #{$lo};
+  --wr-segmented-selected-bg: #{$check};
+  --wr-segmented-selected-color: #{$ink};
+  --wr-segmented-padding: 2px;
+  --wr-segmented-radius: 0px;
+  --wr-segmented-thumb-radius: 0px;
+  --wr-segmented-thumb-shadow: #{$press};
+  --wr-segmented-shadow: #{$raise};
+  --wr-segmented-option-py: 0.25rem;
+  --wr-segmented-option-px: 0.9375rem;
+  --wr-corners: 0px;
+
+  &.wr-segmented--sm {
+    --wr-segmented-option-py: 0.125rem;
+    --wr-segmented-option-px: 0.625rem;
+    --wr-corners: 0px;
+  }
+
+  &.wr-segmented--lg {
+    --wr-segmented-option-py: 0.375rem;
+    --wr-segmented-option-px: 1.125rem;
+    --wr-corners: 0px;
+  }
+
+  .wr-segmented__option {
+    @include dotted(-4px);
+  }
+}
+
+// A slider: a groove of 6px in the page and a tall plate that runs along it.
+#{$scope} .wr-slider {
+  --wr-slider-track: #{$hair};
+  --wr-slider-track-height: 6px;
+  --wr-slider-track-radius: 0px;
+  --wr-slider-track-shadow: #{$dent};
+  --wr-slider-fill: #{$main};
+  --wr-slider-thumb: #{$page};
+  --wr-slider-thumb-border: transparent;
+  --wr-slider-thumb-border-width: 0px;
+  --wr-slider-thumb-width: 0.8125rem;
+  --wr-slider-thumb-height: 1.5625rem;
+  --wr-slider-thumb-radius: 0px;
+  --wr-slider-thumb-shadow: #{$raise};
+  --wr-slider-mark-bg: #{$page};
+  --wr-slider-mark-color: #{$lo};
+  --wr-slider-mark-active-color: #{$main};
+  --wr-slider-mark-radius: 0px;
+  --wr-slider-label: #{$muted};
+  --wr-slider-mark-label-color: #{$muted};
+
+  &:is(.wr-slider--sm, [size='sm']) {
+    --wr-slider-track-height: 4px;
+    --wr-slider-thumb-width: 0.6875rem;
+    --wr-slider-thumb-height: 1.3125rem;
+  }
+
+  &:is(.wr-slider--lg, [size='lg']) {
+    --wr-slider-track-height: 8px;
+    --wr-slider-thumb-width: 0.9375rem;
+    --wr-slider-thumb-height: 1.8125rem;
+  }
+
+  &.wr-slider--disabled {
+    --wr-slider-thumb-border: transparent;
+    --wr-slider-fill: #{$line};
+    --wr-slider-mark-active-color: #{$line};
+  }
+
+  .wr-slider__thumb {
+    --wr-focus-ring-shadow: var(--wr-slider-thumb-shadow);
+  }
+}
+
+// A dial: a ring with square ends and a bold number.
+#{$scope} .wr-knob {
+  --wr-border-base: #{$hair};
+  --wr-knob-linecap: butt;
+  --wr-knob-handle-border-width: 3;
+}
+
+#{$scope} .wr-knob__surface {
+  --wr-knob-handle-radius: 7px;
+  --wr-knob-handle-color: #{$page};
+  --wr-knob-handle-border: #{$ink};
+}
+
+#{$scope} .wr-knob__text {
+  --wr-knob-text-font-size: 1.5625rem;
+  --wr-knob-text-font-weight: 700;
+}
+
+// A dent of paper, 22px tall, filled by blocks of 8px.
+@function blocks($color) {
+  @return repeating-linear-gradient(90deg, #{$color} 0 8px, transparent 0 10px);
+}
+
+#{$scope} .wr-progress {
+  --wr-progress-height: 22px;
+  --wr-progress-padding: 3px;
+  --wr-progress-radius: 0px;
+  --wr-progress-track: #{$card};
+  --wr-progress-track-shadow: #{$dent};
+  --wr-progress-bar: #{blocks($main)};
+  --wr-progress-mark-color: #{$ink};
+
+  &:is(.wr-progress--sm, [size='sm']) {
+    --wr-progress-height: 14px;
+    --wr-progress-padding: 2px;
+  }
+
+  &:is(.wr-progress--lg, [size='lg']) {
+    --wr-progress-height: 28px;
+    --wr-progress-padding: 3px;
+  }
+}
+
+@each $name in $intents {
+  #{$scope} .wr-progress.wr-progress--#{$name} {
+    --wr-progress-track: #{$card};
+    --wr-progress-bar: #{blocks(var(--wr-color-#{$name}))};
+  }
+}
+
+// A row under the pointer or chosen is a plane of blue, and what stands on it
+// takes the colour of its label: quiet text and the words of the roles.
+@mixin turned($on: $on-main) {
+  --wr-color-on-surface-muted: #{$on};
+
+  @each $name in $intents {
+    --wr-color-#{$name}-ink: #{$on};
+  }
+}
+
+// What has a fill of its own on such a row keeps its own words, and a well
+// its own mark.
+$own-fill: '.wr-tag, .wr-badge, .wr-alert, .wr-btn:not(#{$ghost}), .wr-chip, .wr-tooltip, .wr-checkbox, .wr-radio, .wr-input, .wr-input-group, .wr-textarea, .wr-select, .wr-cascader, .wr-date-picker';
+
+#{$scope} :is(.wr-table__tr--selected, .wr-list__item--selected, .wr-tree__row--selected) :is(#{$own-fill}) {
+  --wr-color-on-surface-muted: #{$muted};
+  @include inks;
+
+  @media (prefers-contrast: more) {
+    @include inks(false, more);
+  }
+}
+
+// The words beside a well stand on the blue.
+#{$scope}
+  :is(.wr-table__tr--selected, .wr-list__item--selected, .wr-tree__row--selected)
+  :is(.wr-checkbox, .wr-radio, .wr-switch) {
+  --wr-checkbox-color: #{$on-main};
+  --wr-radio-color: #{$on-main};
+  --wr-switch-color: #{$on-main};
+}
+
+// A calendar: a well of paper under a bar of blue with the month in white.
+// The buttons of the bar are plates, the chosen day is a plane of blue and
+// today wears 2px of red.
+#{$scope} .wr-calendar {
+  --wr-calendar-cell-size: 2.3125rem;
+  --wr-calendar-width: 18.75rem;
+  --wr-calendar-bg: #{$card};
+  --wr-calendar-border: transparent;
+  --wr-calendar-border-width: 0px;
+  --wr-calendar-shadow: #{$sink};
+  --wr-calendar-padding: 2px;
+  --wr-calendar-gap: 0.375rem;
+  --wr-calendar-header-bg: #{$bar};
+  --wr-calendar-header-color: #{$on-bar};
+  --wr-calendar-header-padding: 0.25rem 0.3125rem;
+  --wr-calendar-header-gap: 0.25rem;
+  --wr-calendar-nav-bg: #{$page};
+  --wr-calendar-nav-shadow: #{$raise};
+  --wr-calendar-day-radius: 0px;
+  --wr-calendar-label-font-weight: 700;
+  --wr-calendar-label-font-size: 0.9375rem;
+  --wr-calendar-label-line-height: 1.625rem;
+  --wr-calendar-day-font-weight: 400;
+  --wr-calendar-weekday-font-weight: 400;
+  --wr-calendar-weekday-text-transform: none;
+  --wr-calendar-weekday-letter-spacing: normal;
+  --wr-calendar-chip-font-weight: 400;
+  --wr-calendar-grid-gap: 0px;
+  --wr-calendar-hover-bg: #{$hair};
+  --wr-calendar-accent: #{$main};
+  --wr-calendar-accent-contrast: #{$on-main};
+  --wr-calendar-accent-ink: #{$main-ink};
+  --wr-calendar-color: #{$ink};
+  --wr-calendar-muted: #{$muted};
+  --wr-calendar-selected-bg: #{$main};
+  --wr-calendar-today-shadow: inset 0 0 0 1px #{$card}, inset 0 0 0 3px var(--wr-color-danger);
+  --wr-calendar-today-color: #{$ink};
+  --wr-calendar-range-bg: #{$main-soft};
+  --wr-calendar-range-preview-bg: #{$hair};
+  --wr-corners: 0px;
+
+  // On the bar: white words, and plates of the page with dark signs.
+  .wr-calendar__label {
+    --wr-calendar-accent: #{$on-bar};
+    --wr-calendar-accent-ink: #{$on-bar};
+    --wr-calendar-hover-bg: rgb(0 0 0 / 26%);
+  }
+
+  .wr-calendar__nav {
+    --wr-calendar-muted: #{$ink};
+    --wr-calendar-hover-bg: #{$hi2};
+    --wr-calendar-accent: #{$on-bar};
+  }
+
+  .wr-calendar__day,
+  .wr-calendar__chip {
+    --wr-calendar-accent: #{$focus};
+    --wr-calendar-selected-focus-color: #{$on-main};
+  }
+
+  .wr-calendar__day:disabled {
+    --wr-disabled-opacity: 0.55;
+  }
+}
+
+// What opens from a date field stands out of the page as any panel, with the
+// calendar sunk in it.
+#{$scope} .wr-date-picker-overlay {
+  --wr-date-picker-panel-shadow: 0 0 0 1px #{$k};
+  --wr-corners: 0px;
+}
+
+#{$scope} .wr-date-picker-overlay > .wr-time-picker {
+  --wr-time-picker-bg: #{$page};
+  --wr-time-picker-border: #{$k};
+  --wr-corners: 0px;
+}
+
+#{$scope} .wr-date-time-panel__time {
+  --wr-date-time-panel-time-bg: #{$page};
+  --wr-date-time-panel-time-border: #{$lo};
+  --wr-date-time-panel-time-radius: 0px;
+}
+
+#{$scope} .wr-date-range-panel {
+  --wr-date-range-panel-bg: #{$page};
+  --wr-date-range-panel-border: #{$k};
+  --wr-corners: 0px;
+}
+
+#{$scope} .wr-date-range-presets {
+  --wr-date-range-presets-border: #{$lo};
+  --wr-date-range-presets-color: #{$ink};
+  --wr-date-range-presets-hover-bg: #{$hi2};
+  --wr-date-range-presets-active-bg: #{$main};
+  --wr-date-range-presets-active-color: #{$on-main};
+  --wr-date-range-presets-item-radius: 0px;
+}
+
+#{$scope} .wr-date-picker__clear {
+  --wr-date-picker-clear-hover-bg: #{$hair};
+  --wr-date-picker-clear-radius: 0px;
+}
+
+#{$scope} .wr-date-picker__trigger {
+  --wr-date-picker-trigger-color: #{$ink};
+  --wr-date-picker-trigger-hover-color: #{$main-ink};
+}
+
+#{$scope} .wr-event-calendar {
+  --wr-event-calendar-line: #{$rule};
+  --wr-event-calendar-fill: #{$page};
+}
+
+#{$scope} .wr-event-calendar__chip {
+  --wr-event-calendar-chip-radius: 0px;
+}
+
+#{$scope} .wr-event-calendar__colhead {
+  --wr-event-calendar-colhead-today-color: #{$main-ink};
+}
+
+#{$scope} .wr-event-calendar__daynum {
+  --wr-event-calendar-daynum-radius: 0px;
+  --wr-event-calendar-daynum-today-bg: #{$main};
+  --wr-event-calendar-daynum-today-color: #{$on-main};
+}
+
+// A table: a well of paper. Its head is a row of plates that stand out, hairs
+// part rows of 36px, and a chosen row is a plane of blue under the pointer
+// too.
+#{$scope} .wr-table {
+  --wr-table-bg: #{$card};
+  --wr-table-color: #{$ink};
+  --wr-table-border: #{$hair};
+  --wr-table-frame-width: 0px;
+  --wr-table-padding: 2px;
+  --wr-table-shadow: #{$sink};
+  --wr-table-radius: 0px;
+  --wr-table-head-bg: #{$page};
+  --wr-table-head-shadow: #{$raise};
+  --wr-table-head-color: #{$ink};
+  --wr-table-head-border: transparent;
+  --wr-table-head-border-width: 0px;
+  --wr-table-head-font-size: 0.9375rem;
+  --wr-table-head-font-weight: 400;
+  --wr-table-head-letter-spacing: normal;
+  --wr-table-head-transform: none;
+  --wr-table-cell-padding-y: 0.40625rem;
+  --wr-table-cell-padding-x: 0.75rem;
+  --wr-table-row-hover: #{$hair};
+  --wr-table-row-selected: #{$main};
+  --wr-table-row-selected-color: #{$on-main};
+  --wr-table-selection-bar-bg: #{$page};
+  --wr-table-selection-bar-color: #{$ink};
+  --wr-table-group-bg: #{$page};
+  --wr-table-group-count-bg: #{$card};
+  --wr-table-group-count-radius: 0px;
+  --wr-table-detail-bg: var(--wr-table-bg);
+  --wr-table-loading-bar-color: #{$main};
+  --wr-table-tree-toggle-hover-bg: #{$hair};
+  --wr-table-tree-toggle-radius: 0px;
+  --wr-table-expand-btn-radius: 0px;
+
+  &.wr-table--sm {
+    --wr-table-cell-padding-y: 0.15625rem;
+    --wr-table-cell-padding-x: 0.5rem;
+  }
+
+  &.wr-table--lg {
+    --wr-table-cell-padding-y: 0.65625rem;
+    --wr-table-cell-padding-x: 1rem;
+  }
+}
+
+#{$scope} .wr-table__tr--selected {
+  --wr-table-row-hover: #{$main};
+  --wr-table-tree-toggle-hover-bg: transparent;
+  --wr-focus-ring-color: #{$on-main};
+  @include turned;
+
+  // The tint of a tone would lie over the blue and under white words.
+  @each $name in (danger, warning, success, info) {
+    --wr-table-row-#{$name}: transparent;
+  }
+}
+
+#{$scope} .wr-table-sort {
+  --wr-table-sort-color: #{$muted};
+  --wr-table-sort-active-color: #{$main-ink};
+}
+
+#{$scope} .wr-table-filter {
+  --wr-table-filter-color: #{$muted};
+  --wr-table-filter-active-color: #{$main-ink};
+}
+
+// Navigation. Tabs stand on a line of light: plates with two small round
+// corners, and the open one is taller and covers the line.
+#{$scope} .wr-tabs {
+  --wr-tabs-border: #{$hi};
+  --wr-tabs-border-width: 1px;
+  --wr-tabs-color: #{$ink};
+  --wr-tabs-color-hover: #{$ink};
+  --wr-tabs-color-active: #{$ink};
+  --wr-tabs-indicator: transparent;
+  --wr-tabs-indicator-width: 0px;
+  --wr-tabs-strip-gap: 0px;
+  --wr-tabs-strip-padding: 2px;
+  --wr-tabs-font-weight: 400;
+  --wr-tabs-line-height: 1.25rem;
+  --wr-tabs-padding-y: 0.3125rem;
+  --wr-tabs-padding-x: 0.9375rem;
+  --wr-tabs-tab-bg: #{$page};
+  --wr-tabs-hover-bg: #{$hi2};
+  --wr-tabs-active-bg: #{$page};
+  --wr-tabs-tab-radius: 3px 3px 0px 0px;
+  --wr-tabs-tab-shadow: inset 1px 1px #{$hi}, inset -1px 0 #{$k}, inset -2px 0 #{$lo};
+  --wr-tabs-tab-margin: 4px 0px 1px;
+
+  &.wr-tabs--sm {
+    --wr-tabs-line-height: 1.25rem;
+    --wr-tabs-padding-y: 0.125rem;
+    --wr-tabs-padding-x: 0.6875rem;
+  }
+
+  &.wr-tabs--lg {
+    --wr-tabs-line-height: 1.5rem;
+    --wr-tabs-padding-y: 0.4375rem;
+    --wr-tabs-padding-x: 1.125rem;
+  }
+
+  // The open tab: 5px taller, down to the line and over it.
+  .wr-tabs__tab--active {
+    --wr-tabs-tab-margin: 0px;
+    --wr-tabs-hover-bg: #{$page};
+    --wr-tabs-padding-y: 0.46875rem;
+  }
+
+  &.wr-tabs--sm .wr-tabs__tab--active {
+    --wr-tabs-padding-y: 0.28125rem;
+  }
+
+  &.wr-tabs--lg .wr-tabs__tab--active {
+    --wr-tabs-padding-y: 0.59375rem;
+  }
+
+  // The ring of the keyboard is a dotted line inside the plate, which keeps
+  // its relief.
+  .wr-tabs__tab {
+    --wr-focus-ring-shadow: var(--wr-tabs-tab-shadow);
+    @include dotted(-5px);
+  }
+
+  // On its side the strip stands at a line of light too, and each tab is a
+  // plate that lies on the page.
+  &.wr-tabs--vertical {
+    --wr-tabs-strip-padding: 0px;
+    --wr-tabs-tab-radius: 0px;
+    --wr-tabs-tab-margin: 0px;
+    --wr-tabs-tab-shadow: none;
+    --wr-tabs-tab-bg: transparent;
+    --wr-tabs-active-bg: #{$check};
+
+    .wr-tabs__tab--active {
+      --wr-tabs-tab-shadow: #{$press};
+      --wr-tabs-hover-bg: #{$check};
+    }
+
+    &,
+    &.wr-tabs--sm,
+    &.wr-tabs--lg {
+      .wr-tabs__tab--active {
+        --wr-tabs-padding-y: 0.3125rem;
+      }
+    }
+  }
+}
+
+// Steps: square plates on a groove. Done is a plane of blue with a tick, now
+// is pressed in over the check with a square of blue, ahead stands out.
+#{$scope} .wr-stepper {
+  // A groove whichever way it lies: the shade, and the light a pixel down and
+  // a pixel along.
+  --wr-stepper-connector: #{'1px 1px / 100% 100% no-repeat'} #{$lo};
+  --wr-stepper-connector-image: linear-gradient(#{$hi}, #{$hi});
+  --wr-stepper-connector-width: 2px;
+  --wr-stepper-indicator-size: 1.75rem;
+  --wr-stepper-indicator-radius: 0px;
+  --wr-stepper-indicator-border-width: 0px;
+  --wr-stepper-indicator-shadow: #{$raise};
+  --wr-stepper-indicator-completed-color: #{$on-main};
+  --wr-stepper-indicator-active-bg: #{'linear-gradient(#{$main}, #{$main}) center / 10px 10px no-repeat'}, #{$check};
+  --wr-stepper-indicator-active-border: transparent;
+  --wr-stepper-indicator-active-border-width: 0px;
+  --wr-stepper-indicator-active-color: #{$ink};
+  --wr-stepper-accent: #{$main};
+  --wr-stepper-accent-ink: #{$main-ink};
+  --wr-stepper-accent-soft: #{$main-soft};
+  --wr-stepper-muted: #{$muted};
+
+  .wr-stepper__indicator {
+    --wr-stepper-indicator-border: transparent;
+    --wr-stepper-indicator-bg: #{$page};
+    --wr-stepper-indicator-font-weight: 400;
+  }
+
+  .wr-stepper__label {
+    --wr-stepper-label-font-weight: 400;
+  }
+
+  .wr-stepper__hint {
+    --wr-stepper-hint-font-weight: 400;
+  }
+
+  .wr-stepper__header--completed .wr-stepper__indicator {
+    --wr-stepper-indicator-shadow: #{$dent};
+  }
+
+  // A step that is not open yet is no plate: a dashed box, flat on the page.
+  .wr-stepper__header:not(.wr-stepper__header--reachable, .wr-stepper__header--active, .wr-stepper__header--completed)
+    .wr-stepper__indicator {
+    --wr-stepper-indicator-shadow: none;
+    --wr-stepper-indicator-border-width: 1px;
+    --wr-stepper-indicator-border: #{$line};
+  }
+
+  // The groove runs the whole way: the component would paint the way done in
+  // the accent.
+  .wr-stepper__connector {
+    --wr-stepper-accent: #{$lo};
+  }
+
+  // The square stands for the number of the current step. A fault and a done
+  // step keep their sign.
+  .wr-stepper__header--active:not(
+      .wr-stepper__header--completed,
+      .wr-stepper__header--error,
+      .wr-stepper__header--warning
+    )
+    .wr-stepper__indicator {
+    --wr-stepper-indicator-shadow: #{$press};
+    --wr-stepper-indicator-font-size: 0px;
+  }
+}
+
+// The way is told by backslashes, whatever sign the app names.
+#{$scope} .wr-breadcrumbs {
+  --wr-breadcrumbs-color: #{$ink};
+  --wr-breadcrumbs-link-color: #{$main-ink};
+  --wr-breadcrumbs-link-decoration: underline;
+  --wr-breadcrumbs-link-radius: 0px;
+  --wr-breadcrumbs-current-color: #{$ink};
+  --wr-breadcrumbs-current-font-weight: 400;
+  --wr-breadcrumbs-separator: '\\';
+  --wr-breadcrumbs-separator-color: #{$muted};
+
+  &:dir(rtl) {
+    --wr-breadcrumbs-separator: '/';
+  }
+}
+
+// A menu at the side is a well of paper. The current row is a plane of blue.
+#{$scope} .wr-sidebar {
+  --wr-sidebar-bg: #{$card};
+  --wr-sidebar-color: #{$ink};
+  --wr-sidebar-shadow: #{$sink};
+  --wr-sidebar-guide: #{$hair};
+  --wr-sidebar-row-height: 2rem;
+  --wr-sidebar-row-radius: 0px;
+  --wr-sidebar-badge-radius: 0px;
+}
+
+#{$scope} .wr-sidebar__row {
+  --wr-sidebar-row-color: #{$ink};
+  --wr-sidebar-row-disabled-color: #{$muted};
+  --wr-sidebar-icon-color: #{$ink};
+  --wr-sidebar-subtitle-color: #{$muted};
+  --wr-sidebar-chevron: #{$ink};
+  --wr-sidebar-row-ancestor-icon: #{$ink};
+  --wr-sidebar-row-hover-bg: #{$hair};
+  --wr-sidebar-row-active-bg: #{$main};
+  --wr-sidebar-row-nested-active-bg: #{$main};
+  --wr-sidebar-row-active-color: #{$on-main};
+  --wr-sidebar-row-active-icon: #{$on-main};
+  --wr-sidebar-row-active-font-weight: 400;
+  --wr-sidebar-row-active-indicator: #{$main};
+  --wr-sidebar-row-active-badge-bg: transparent;
+  --wr-sidebar-badge-bg: #{$page};
+  --wr-sidebar-badge-color: #{$ink};
+  --wr-sidebar-badge-hover-bg: #{$sunk};
+  --wr-sidebar-badge-font-weight: 400;
+  --wr-sidebar-badge-primary-bg: #{$main};
+  --wr-sidebar-badge-primary-color: #{$on-main};
+  --wr-sidebar-badge-danger-bg: var(--wr-color-danger);
+  --wr-sidebar-badge-danger-color: var(--wr-color-danger-contrast);
+  --wr-sidebar-toggle-hover-bg: #{$sunk};
+  --wr-sidebar-toggle-hover-color: #{$ink};
+}
+
+// The plane is the mark of the current row: no bar on the guide beside it, and
+// what stands on it takes its label's colour.
+#{$scope} .wr-sidebar__row--active {
+  --wr-sidebar-row-hover-bg: #{$main};
+  --wr-sidebar-row-active-indicator: transparent;
+  --wr-sidebar-subtitle-color: #{$on-main};
+  --wr-sidebar-chevron: #{$on-main};
+  --wr-sidebar-badge-bg: transparent;
+  --wr-sidebar-badge-color: #{$on-main};
+  --wr-sidebar-badge-hover-bg: transparent;
+  --wr-sidebar-toggle-hover-bg: color-mix(in srgb, #{$on-main} 22%, transparent);
+  --wr-sidebar-toggle-hover-color: #{$on-main};
+  // The ring of the focus stands on blue here.
+  --wr-focus-ring-color: #{$on-main};
+}
+
+// `activeTone="neutral"`: the current row is pressed in over the check, for a
+// menu beside a primary action.
+#{$scope} .wr-sidebar--active-neutral .wr-sidebar__row {
+  --wr-sidebar-row-active-bg: #{$check};
+  --wr-sidebar-row-nested-active-bg: #{$check};
+  --wr-sidebar-row-active-color: #{$ink};
+  --wr-sidebar-row-active-icon: #{$ink};
+  --wr-sidebar-row-active-shadow: #{$press};
+  --wr-sidebar-row-active-badge-bg: #{$page};
+}
+
+#{$scope} .wr-sidebar--active-neutral .wr-sidebar__row--active {
+  --wr-sidebar-row-hover-bg: #{$check};
+  --wr-sidebar-subtitle-color: #{$ink};
+  --wr-sidebar-chevron: #{$ink};
+  --wr-sidebar-badge-bg: #{$page};
+  --wr-sidebar-badge-color: #{$ink};
+  --wr-sidebar-badge-hover-bg: #{$sunk};
+  --wr-sidebar-toggle-hover-bg: #{$sunk};
+  --wr-sidebar-toggle-hover-color: #{$ink};
+  --wr-focus-ring-color: #{$focus};
+}
+
+#{$scope} :is(.wr-bottom-nav, .wr-bottom-nav__sheet) {
+  --wr-bottom-nav-bg: #{$page};
+  --wr-bottom-nav-border: #{$hi};
+  --wr-bottom-nav-color: #{$ink};
+  --wr-bottom-nav-hover-color: #{$ink};
+  --wr-bottom-nav-font-weight: 400;
+  --wr-bottom-nav-current-color: #{$ink};
+  --wr-bottom-nav-current-icon-color: #{$ink};
+  --wr-bottom-nav-current-bg: #{$check};
+  --wr-bottom-nav-pill-radius: 0px;
+  --wr-bottom-nav-row-radius: 0px;
+  --wr-bottom-nav-row-hover-bg: #{$hi2};
+}
+
+#{$scope} .wr-anchor {
+  --wr-anchor-border: #{$lo};
+  --wr-anchor-link-radius: 0px;
+  --wr-anchor-link-color: #{$ink};
+  --wr-anchor-link-hover-color: #{$main-ink};
+  --wr-anchor-link-active-color: #{$main-ink};
+  --wr-anchor-link-active-font-weight: 700;
+  --wr-anchor-link-active-indicator: #{$main};
+}
+
+#{$scope} .wr-list {
+  --wr-list-divider-color: #{$hair};
+}
+
+#{$scope} .wr-list--bordered {
+  --wr-list-divider-color: #{$rule};
+  --wr-corners: 0px;
+}
+
+#{$scope} .wr-list__item {
+  --wr-list-hover-bg: #{$hair};
+  --wr-list-active-bg: #{$hair};
+  --wr-list-selected-bg: #{$main};
+  --wr-list-selected-color: #{$on-main};
+  --wr-list-selected-font-weight: 400;
+  --wr-list-aside-color: #{$muted};
+}
+
+#{$scope} .wr-list__item--selected {
+  --wr-list-hover-bg: #{$main};
+  --wr-list-active-bg: #{$main};
+  --wr-list-aside-color: #{$on-main};
+  --wr-focus-ring-color: #{$on-main};
+  @include turned;
+}
+
+#{$scope} :is(.wr-tree, .wr-tree-panel) {
+  --wr-tree-row-radius: 0px;
+  --wr-tree-toggle-radius: 0px;
+}
+
+#{$scope} :is(.wr-tree__row, .wr-tree__sticky-row) {
+  --wr-tree-row-hover-bg: #{$hair};
+  --wr-tree-row-selected-bg: #{$main};
+  --wr-tree-row-selected-color: #{$on-main};
+}
+
+#{$scope} :is(.wr-tree__row--selected:not([aria-checked]), .wr-tree__sticky-row--selected) {
+  --wr-tree-row-hover-bg: #{$main};
+  @include turned;
+}
+
+#{$scope} .wr-tree-panel {
+  --wr-tree-panel-bg: #{panel($card)};
+  --wr-tree-panel-border: #{$k};
+  --wr-tree-panel-radius: 0px;
+}
+
+#{$scope} .wr-tree__chip {
+  --wr-tree-trigger-radius: 0px;
+}
+
+#{$scope} .wr-mention-panel {
+  --wr-mention-panel-bg: #{$card};
+  --wr-mention-panel-border: #{$k};
+  --wr-mention-panel-shadow: none;
+  --wr-mention-panel-list-padding-y: 1px;
+  --wr-corners: 0px;
+}
+
+// A row here has no colour of its own to turn over, so it is tinted.
+#{$scope} .wr-mention-panel__option {
+  --wr-mention-panel-option-hover-bg: #{$hair};
+  --wr-mention-panel-option-active-bg: #{$main-soft};
+  --wr-mention-panel-option-cursor: #{$main};
+}
+
+// Messages. The tint of the role on a plate that stands out, a sign in a disc
+// of the role and a bold title.
+#{$scope} .wr-alert {
+  --wr-alert-bg: var(--wr-color-info-soft);
+  --wr-alert-border: transparent;
+  --wr-alert-border-width: 0px;
+  --wr-alert-shadow: #{$raise};
+  --wr-alert-title: #{$ink};
+  --wr-alert-message: #{$ink};
+  --wr-alert-close: #{$ink};
+  --wr-alert-close-hover-bg: color-mix(in srgb, #{$ink} 14%, transparent);
+  --wr-alert-close-radius: 0px;
+  --wr-alert-padding-y: 0.9375rem;
+  --wr-alert-padding-x: 1.125rem;
+  --wr-alert-gap: 0.875rem;
+  --wr-alert-title-font-weight: 700;
+  // The sign alone, 16px in a disc of 30.
+  --wr-alert-icon-size: 1rem;
+  --wr-alert-icon-width: 1.875rem;
+  --wr-alert-icon-height: 1.875rem;
+  --wr-alert-icon-padding: 0.4375rem;
+  --wr-alert-icon-radius: 50%;
+  --wr-alert-icon-margin-top: calc((var(--wr-alert-title-line-height) - 1.875rem) / 2);
+  --wr-alert-icon-frame: none;
+  --wr-alert-icon-sign-transform: translate(12px, 12px) scale(1.4) translate(-12px, -12px);
+  --wr-alert-icon-bg: var(--wr-color-info);
+  --wr-alert-icon-color: var(--wr-color-info-contrast);
+  --wr-corners: 0px;
+
+  &.wr-alert--neutral {
+    --wr-alert-bg: #{$page};
+    --wr-alert-icon-bg: #{$muted};
+    --wr-alert-icon-color: #{$card};
+  }
+
+  &.wr-alert--offline {
+    --wr-alert-bg: #{$page};
+    --wr-alert-title: #{$ink};
+    --wr-alert-message: #{$ink};
+    --wr-alert-close: #{$ink};
+    --wr-alert-icon-bg: #{$ink};
+    --wr-alert-icon-color: #{$page};
+  }
+
+  // The tick of a done thing is drawn off the middle of its ring.
+  &.wr-alert--success {
+    --wr-alert-icon-sign-transform: translate(-3.5px, 3px);
+  }
+}
+
+@each $name in $intents {
+  #{$scope} .wr-alert.wr-alert--#{$name} {
+    --wr-alert-bg: var(--wr-color-#{$name}-soft);
+    --wr-alert-title: #{$ink};
+    --wr-alert-close: #{$ink};
+    --wr-alert-icon-bg: var(--wr-color-#{$name});
+    --wr-alert-icon-color: var(--wr-color-#{$name}-contrast);
+  }
+}
+
+// A toast is a plate of the page that stands out. Its sign carries the kind,
+// in the ink of its role.
+#{$scope} .wr-toast {
+  --wr-toast-bg: #{panel()};
+  --wr-toast-border: transparent;
+  --wr-toast-stripe: transparent;
+  --wr-toast-accent: #{$ink};
+  --wr-toast-title: #{$ink};
+  --wr-toast-message: #{$ink};
+  --wr-toast-shadow: #{$raise};
+  --wr-toast-title-font-weight: 700;
+  --wr-toast-action-color: #{$main-ink};
+  --wr-toast-action-font-weight: 400;
+  --wr-toast-action-radius: 0px;
+  --wr-toast-action-hover-bg: #{$hi2};
+  --wr-toast-action-icon-color: #{$ink};
+  --wr-toast-action-icon-hover-color: #{$ink};
+  --wr-corners: 0px;
+
+  // The close button is a small plate. An action in words stays a link.
+  .wr-toast__action:not(.wr-toast__action--run) {
+    --wr-toast-action-bg: #{$page};
+    --wr-toast-action-shadow: #{$raise};
+    --wr-focus-ring-shadow: #{$raise};
+    @include dotted(-4px);
+  }
+}
+
+@each $name in $intents {
+  #{$scope} .wr-toast.wr-toast--#{$name} {
+    --wr-toast-stripe: transparent;
+    --wr-toast-accent: var(--wr-color-#{$name}-ink);
+  }
+}
+
+#{$scope} .wr-toast-host__close-all {
+  --wr-toast-host-close-all-bg: #{panel()};
+  --wr-toast-host-close-all-border: transparent;
+  --wr-toast-host-close-all-color: #{$ink};
+  --wr-toast-host-close-all-hover-border: transparent;
+  --wr-toast-host-close-all-hover-color: #{$ink};
+  --wr-toast-host-close-all-shadow: #{$raise};
+  --wr-toast-host-close-all-font-weight: 400;
+  --wr-corners: 0px;
+}
+
+// A note: pale yellow paper in a dark line, the same in both schemes. Every
+// token is restated there as the light scheme has it.
+#{$scope} .wr-tooltip:not(.wr-chart-tooltip) {
+  @include tones(true);
+  --wr-tooltip-bg: #ffffe1;
+  --wr-tooltip-color: #0c0c0c;
+  --wr-tooltip-border: #0c0c0c;
+  --wr-tooltip-shadow: none;
+  --wr-tooltip-radius: 0px;
+  --wr-tooltip-padding-y: 0.1875rem;
+  --wr-tooltip-padding-x: 0.5rem;
+
+  @media (prefers-contrast: more) {
+    @include more(true);
+  }
+}
+
+#{$scope} .wr-chart-tooltip {
+  --wr-tooltip-bg: #{$card};
+  --wr-tooltip-color: #{$ink};
+  --wr-tooltip-border: #{$k};
+  --wr-tooltip-shadow: none;
+  --wr-tooltip-radius: 0px;
+}
+
+// Charts. A bar is up to 60px wide and square, with the light on its top left
+// and the shade on its bottom right, whatever its colour.
+$bar-relief: (inset 2px 2px rgb(255 255 255 / 42%), inset -2px -2px rgb(0 0 0 / 34%));
+
+#{$scope} .wr-bar-chart {
+  --wr-bar-chart-bar-max-size: 3.75rem;
+  --wr-chart-bar-radius: 0px;
+  --wr-bar-chart-bar-radius: 0px;
+  --wr-bar-chart-separator: #{$card};
+  --wr-bar-chart-halo: #{$card};
+
+  &.wr-bar-chart--series {
+    --wr-bar-chart-bar-max-size: 2.875rem;
+  }
+
+  .wr-bar-chart__plot {
+    --wr-bar-chart-plot-border: #{$ink};
+  }
+
+  .wr-bar-chart__bar {
+    --wr-bar-chart-bar-shadow: #{$bar-relief};
+  }
+
+  .wr-bar-chart__value {
+    --wr-bar-chart-value-color: #{$ink};
+  }
+}
+
+#{$scope} .wr-line-chart {
+  --wr-line-chart-line-width: 2.5px;
+  --wr-line-chart-line-cap: butt;
+}
+
+#{$scope} .wr-line-chart__tooltip {
+  --wr-line-chart-tooltip-bg: #{$card};
+  --wr-line-chart-tooltip-border: #{$k};
+  --wr-line-chart-tooltip-radius: 0px;
+  --wr-line-chart-tooltip-shadow: none;
+}
+
+#{$scope} .wr-donut-chart {
+  --wr-donut-chart-slice-gap-width: 1px;
+  --wr-donut-chart-slice-gap-color: #{$card};
+
+  .wr-donut-chart__center-value {
+    --wr-donut-chart-center-value-font-size: 1.6875rem;
+    --wr-donut-chart-center-value-font-weight: 700;
+  }
+}
+
+#{$scope} .wr-gauge__text {
+  --wr-gauge-text-font-weight: 700;
+}
+
+// The key of a series is a square with the light and the shade of a bar.
+$edge-light: rgb(255 255 255 / 42%);
+$edge-shade: rgb(0 0 0 / 34%);
+
+#{$scope} .wr-chart-legend {
+  --wr-chart-legend-dot-size: 11px;
+  --wr-chart-legend-dot-radius: 0px;
+  --wr-chart-legend-dot-image:
+    linear-gradient(to bottom, #{$edge-light} 1px, transparent 1px calc(100% - 1px), #{$edge-shade} calc(100% - 1px)),
+    linear-gradient(to right, #{$edge-light} 1px, transparent 1px calc(100% - 1px), #{$edge-shade} calc(100% - 1px));
+  --wr-chart-legend-color: #{$ink};
+  --wr-chart-legend-value-color: #{$ink};
+  --wr-chart-legend-value-margin: auto;
+  --wr-chart-legend-toggle-radius: 0px;
+  --wr-chart-legend-toggle-hover-bg: #{$hair};
+}
+
+#{$scope} .wr-statistic {
+  --wr-statistic-value-font-size: 1.5625rem;
+  --wr-statistic-value-font-weight: 700;
+  // Unitless, so a smaller prefix or suffix keeps the row at its own height.
+  --wr-statistic-value-line-height: 1.35;
+  --wr-statistic-label-color: #{$muted};
+  --wr-statistic-radius: 0px;
+  --wr-statistic-hover-bg: #{$hi2};
+  --wr-statistic-pressed-bg: #{$check};
+  --wr-statistic-pressed-border: #{$lo};
+}
+
+// A tag is the tint of its role in a dent. With no role it is the page.
+#{$scope} .wr-tag {
+  --wr-tag-bg: #{$page};
+  --wr-tag-border: transparent;
+  --wr-tag-border-width: 0px;
+  --wr-tag-shadow: #{$dent};
+  --wr-tag-color: #{$ink};
+  --wr-tag-radius: 0px;
+  --wr-tag-font-weight: 400;
+  --wr-tag-padding-x: 0.5rem;
+  --wr-tag-remove-radius: 0px;
+  --wr-tag-remove-hover-bg: color-mix(in srgb, currentcolor 16%, transparent);
+  --wr-tag-selected-bg: #{$check};
+  --wr-tag-selected-border: transparent;
+  --wr-tag-selected-color: #{$ink};
+  --wr-tag-selected-shadow: #{$press};
+
+  &:is(.wr-tag--sm, [size='sm']) {
+    --wr-tag-padding-x: 0.375rem;
+  }
+
+  &:is(.wr-tag--lg, [size='lg']) {
+    --wr-tag-padding-x: 0.6875rem;
+  }
+
+  &:is(.wr-tag--rounded, [rounded]:not([rounded='false'])) {
+    --wr-tag-radius: 0px;
+    --wr-tag-padding-x: 0.5rem;
+  }
+
+  // In a line it is a plate of paper that lies on the page.
+  &:is(.wr-tag--outlined, [outlined]:not([outlined='false'])) {
+    --wr-tag-bg: #{$card};
+    --wr-tag-shadow: #{$flat};
+  }
+
+  // One that can be pressed keeps its relief under the keyboard.
+  &[aria-pressed] {
+    --wr-focus-ring-shadow: var(--wr-tag-shadow);
+  }
+
+  &.wr-tag--selected {
+    --wr-focus-ring-shadow: var(--wr-tag-selected-shadow);
+  }
+
+  .wr-tag__remove {
+    --wr-focus-ring-shadow: initial;
+  }
+}
+
+@each $name in $intents {
+  #{$scope} .wr-tag:is(.wr-tag--#{$name}, [color='#{$name}']) {
+    --wr-tag-color: var(--wr-color-#{$name}-ink);
+    --wr-tag-bg: var(--wr-color-#{$name}-soft);
+    --wr-tag-border: transparent;
+    --wr-tag-selected-bg: var(--wr-color-#{$name}-soft);
+    --wr-tag-selected-border: transparent;
+    --wr-tag-selected-color: var(--wr-color-#{$name}-ink);
+
+    &:is(.wr-tag--outlined, [outlined]:not([outlined='false'])) {
+      --wr-tag-bg: #{$card};
+    }
+  }
+}
+
+#{$scope} .wr-badge {
+  --wr-badge-radius: 0px;
+  --wr-badge-font-weight: 400;
+  --wr-badge-border: #{$page};
+
+  &.wr-badge--outlined {
+    --wr-badge-bg: #{$card};
+    --wr-badge-border: #{$line};
+    --wr-badge-color: #{$ink};
+  }
+}
+
+@each $name in $intents {
+  #{$scope} .wr-badge.wr-badge--outlined.wr-badge--#{$name} {
+    --wr-badge-border: var(--wr-color-#{$name}-ink);
+    --wr-badge-color: var(--wr-color-#{$name}-ink);
+  }
+}
+
+// Headings are bold, in the face of the text.
+#{$scope} .wr-typography {
+  --wr-typography-code-bg: #{$card};
+
+  @for $level from 1 through 6 {
+    &.wr-typography--h#{$level} {
+      --wr-typography-font-weight: 700;
+    }
+  }
+}
+
+#{$scope} .wr-typeset {
+  --wr-typeset-headings-font-weight: 700;
+}
+
+#{$scope} .wr-page-header {
+  --wr-page-header-title-font-weight: 700;
+  --wr-page-header-border: #{$lo};
+}
+
+#{$scope} .wr-result {
+  --wr-result-title-font-weight: 700;
+}
+
+#{$scope} .wr-empty {
+  --wr-empty-title-font-weight: 700;
+}
+
+// A face is a square with the light and the shade on its edges. One asked to
+// be a circle stays one.
+#{$scope} .wr-avatar {
+  --wr-avatar-ring: transparent;
+  --wr-avatar-shadow: #{$gloss};
+  --wr-avatar-initials-weight: 400;
+  --wr-avatar-content-weight: 400;
+
+  &:not(.wr-avatar--circle) {
+    --wr-avatar-radius: 0px;
+    --wr-avatar-squircle-radius: 0px;
+  }
+
+  &:is(.wr-avatar--square, .wr-avatar--squircle) {
+    --wr-avatar-radius: 0px;
+    --wr-avatar-squircle-radius: 0px;
+  }
+}
+
+#{$scope} .wr-avatar:not(.wr-avatar--loaded, [class*='wr-avatar--tint-'], .wr-avatar-group__more) {
+  --wr-avatar-bg: #{$sunk};
+  --wr-avatar-initials-color: #{$ink};
+  --wr-avatar-content-color: #{$ink};
+  --wr-avatar-spinner-color: #{$ink};
+}
+
+@each $name in $intents {
+  #{$scope} .wr-avatar.wr-avatar--tint-#{$name}:not(.wr-avatar--loaded) {
+    --wr-avatar-bg: var(--wr-color-#{$name});
+    --wr-avatar-initials-color: var(--wr-color-#{$name}-contrast);
+    --wr-avatar-content-color: var(--wr-color-#{$name}-contrast);
+  }
+}
+
+// In a group the component draws the edge itself, a line inside each face.
+#{$scope} .wr-avatar-group {
+  --wr-avatar-group-ring-color: #{$card};
+  --wr-avatar-group-ring-width: 2px;
+  --wr-avatar-group-more-bg: #{$sunk};
+  --wr-avatar-group-more-color: #{$ink};
+
+  > .wr-avatar {
+    --wr-avatar-ring: rgb(0 0 0 / 50%);
+  }
+}
+
+// A card is a well of paper with a bold head.
+#{$scope} .wr-card {
+  --wr-card-bg: #{well($card)};
+  --wr-card-border: transparent;
+  --wr-card-shadow: none;
+  --wr-card-shadow-hover: 0 0 0 1px #{$k};
+  --wr-card-header-font-size: 1.25rem;
+  --wr-card-header-font-weight: 700;
+  --wr-corners: 0px;
+
+  .wr-card__loading {
+    --wr-corners: 0px;
+  }
+}
+
+#{$scope} .wr-collapse {
+  --wr-collapse-border: #{$lo};
+  --wr-collapse-radius: 0px;
+  --wr-collapse-header-font-weight: 400;
+  --wr-collapse-header-hover-bg: #{$hi2};
+
+  &.wr-collapse--flat {
+    --wr-collapse-radius: 0px;
+    --wr-collapse-header-hover-bg: transparent;
+  }
+}
+
+// Windows. A plate of the page that stands out, 3px of it round a bar of blue
+// with the title in white. The bar is a picture on the title, as wide as the
+// window less its frame, and the button that closes it is a small plate at the
+// end of the bar.
+$title-bar: #{$bar} 3px 3px / calc(100% - 6px) 1.625rem no-repeat;
+
+#{$scope} .wr-dialog-panel {
+  --wr-dialog-bg: #{panel()};
+  --wr-dialog-panel-border: transparent;
+  --wr-dialog-border: transparent;
+  --wr-dialog-shadow: #{$raise};
+  // The two place the button on the bar.
+  --wr-dialog-padding-x: 6px;
+  --wr-dialog-padding-y: 4px;
+  --wr-dialog-title-bg: #{$title-bar};
+  --wr-dialog-title-color: #{$on-bar};
+  --wr-dialog-title-font-size: 0.875rem;
+  --wr-dialog-title-font-weight: 700;
+  --wr-dialog-title-line-height: 1.625rem;
+  --wr-dialog-title-padding: 3px 0.5rem 0px;
+  --wr-dialog-content-font-size: 0.9375rem;
+  --wr-dialog-content-line-height: 1.375rem;
+  --wr-dialog-close-bg: #{$page};
+  --wr-dialog-close-shadow: #{$raise};
+  --wr-dialog-close-color: #{$ink};
+  --wr-dialog-close-font-size: 0.875rem;
+  --wr-dialog-close-padding: 3px;
+  --wr-dialog-close-radius: 0px;
+  --wr-dialog-close-hover-bg: #{$hi2};
+  --wr-dialog-close-hover-color: #{$ink};
+  --wr-dialog-intent-info: #{$on-bar};
+  --wr-dialog-intent-success: #{$on-bar};
+  --wr-dialog-intent-warning: #{$on-bar};
+  --wr-dialog-intent-danger: #{$on-bar};
+  --wr-dialog-intent-size: 1rem;
+  --wr-howlivan-room: 1.25rem;
+  --wr-corners: 0px;
+
+  &.wr-dialog-panel--sm {
+    --wr-dialog-padding-x: 6px;
+    --wr-dialog-padding-y: 4px;
+    --wr-dialog-title-font-size: 0.875rem;
+    --wr-dialog-content-font-size: 0.9375rem;
+    --wr-dialog-content-line-height: 1.375rem;
+    --wr-dialog-close-font-size: 0.875rem;
+    --wr-dialog-close-padding: 3px;
+    --wr-dialog-intent-size: 1rem;
+    --wr-howlivan-room: 0.875rem;
+  }
+
+  &.wr-dialog-panel--lg {
+    --wr-dialog-padding-x: 6px;
+    --wr-dialog-padding-y: 4px;
+    --wr-dialog-title-font-size: 0.875rem;
+    --wr-dialog-content-font-size: 0.9375rem;
+    --wr-dialog-content-line-height: 1.375rem;
+    --wr-dialog-close-font-size: 0.875rem;
+    --wr-dialog-intent-size: 1rem;
+    --wr-howlivan-room: 1.75rem;
+  }
+
+  .wr-dialog__close {
+    --wr-focus-ring-shadow: #{$raise};
+    @include dotted(-4px);
+  }
+}
+
+#{$scope} .wr-dialog__content {
+  --wr-dialog-content-padding: var(--wr-howlivan-room);
+}
+
+#{$scope} .wr-dialog__footer {
+  --wr-dialog-footer-padding: var(--wr-howlivan-room);
+}
+
+// No line parts the text and the buttons, so their paddings would add up.
+#{$scope} .wr-dialog__content + .wr-dialog__footer {
+  --wr-dialog-footer-padding: 0px var(--wr-howlivan-room) var(--wr-howlivan-room);
+}
+
+#{$scope} .wr-drawer__panel {
+  --wr-drawer-bg: #{$page};
+  --wr-drawer-panel-border: transparent;
+  --wr-drawer-shadow: #{$raise};
+  --wr-drawer-radius: 0px;
+}
+
+#{$scope} .wr-drawer__title {
+  --wr-drawer-title-bg: #{$title-bar};
+  --wr-drawer-title-color: #{$on-bar};
+  --wr-drawer-title-border: transparent;
+  --wr-drawer-title-font-size: 0.875rem;
+  --wr-drawer-title-font-weight: 700;
+  --wr-drawer-title-line-height: 1.625rem;
+  --wr-drawer-title-padding-y: 3px;
+  --wr-drawer-title-padding-x: 0.5rem;
+  --wr-drawer-title-close-gutter: 2.125rem;
+}
+
+#{$scope} .wr-drawer__close {
+  --wr-drawer-close-bg: #{$page};
+  --wr-drawer-close-shadow: #{$raise};
+  --wr-drawer-close-color: #{$ink};
+  --wr-drawer-close-font-size: 0.875rem;
+  --wr-drawer-close-padding: 3px;
+  --wr-drawer-close-radius: 0px;
+  --wr-drawer-close-hover-bg: #{$hi2};
+  --wr-drawer-close-hover-color: #{$ink};
+  --wr-drawer-close-top: 1rem;
+  --wr-drawer-close-end: 6px;
+  --wr-focus-ring-shadow: #{$raise};
+  @include dotted(-4px);
+}
+
+#{$scope} .wr-drawer__content {
+  --wr-drawer-content-font-size: 0.9375rem;
+  --wr-drawer-content-line-height: 1.375rem;
+}
+
+#{$scope} .wr-drawer__footer {
+  --wr-drawer-footer-border: #{$lo};
+}
+
+#{$scope} .wr-popover-overlay > * {
+  --wr-popover-bg: #{panel()};
+  --wr-popover-border: transparent;
+  --wr-popover-shadow: #{$raise};
+  --wr-corners: 0px;
+}
+
+#{$scope} .wr-popconfirm {
+  --wr-popconfirm-bg: #{panel()};
+  --wr-popconfirm-border: transparent;
+  --wr-popconfirm-shadow: #{$raise};
+  --wr-corners: 0px;
+}
+
+#{$scope} .wr-tour-popup {
+  --wr-tour-popup-bg: #{panel()};
+  --wr-tour-popup-border: transparent;
+  --wr-tour-popup-shadow: #{$raise};
+  --wr-tour-popup-title-font-weight: 700;
+  --wr-corners: 0px;
+}
+
+// Menus. A plate of the page that stands out, 3px of it round square rows of
+// 29px. The row under the pointer is a plane of blue.
+#{$scope} .wr-dropdown-menu {
+  --wr-dropdown-bg: #{panel()};
+  --wr-dropdown-border: transparent;
+  --wr-dropdown-shadow: #{$raise};
+  --wr-dropdown-padding: 3px;
+  --wr-corners: 0px;
+}
+
+#{$scope} .wr-dropdown-item {
+  --wr-dropdown-item-radius: 0px;
+  --wr-dropdown-item-line-height: 1.25rem;
+  --wr-dropdown-item-padding-y: 0.28125rem;
+  --wr-dropdown-item-padding-x: 0.6875rem;
+  --wr-dropdown-item-gap: 0.6875rem;
+  --wr-dropdown-item-color: #{$ink};
+  --wr-dropdown-item-bg-hover: #{$main};
+  --wr-dropdown-item-icon-color: #{$ink};
+  --wr-dropdown-item-chevron-color: #{$ink};
+  --wr-dropdown-item-check-color: #{$main-ink};
+  --wr-dropdown-item-disabled-color: #{$muted};
+
+  &.wr-dropdown-item--danger:not(.wr-dropdown-item--disabled) {
+    --wr-dropdown-item-color: var(--wr-color-danger-ink);
+    --wr-dropdown-item-icon-color: var(--wr-color-danger-ink);
+    --wr-dropdown-item-bg-hover: var(--wr-color-danger);
+  }
+
+  &:is(:hover, :focus-visible, [aria-expanded='true']):not(.wr-dropdown-item--disabled) {
+    --wr-dropdown-item-color: #{$on-main};
+    --wr-dropdown-item-icon-color: #{$on-main};
+    --wr-dropdown-item-chevron-color: #{$on-main};
+    --wr-dropdown-item-check-color: #{$on-main};
+    @include turned;
+
+    &.wr-dropdown-item--danger {
+      --wr-dropdown-item-color: var(--wr-color-danger-contrast);
+      --wr-dropdown-item-icon-color: var(--wr-color-danger-contrast);
+      --wr-dropdown-item-chevron-color: var(--wr-color-danger-contrast);
+      --wr-dropdown-item-check-color: var(--wr-color-danger-contrast);
+      @include turned(var(--wr-color-danger-contrast));
+    }
+  }
+
+  // The pointer turns a row blue too, so the keyboard adds its dotted line.
+  &:focus-visible {
+    @include dotted(-3px);
+  }
+}
+
+#{$scope} .wr-dropdown-divider {
+  --wr-dropdown-divider-bg: #{$groove};
+  --wr-dropdown-divider-height: 2px;
+}
+
+#{$scope} .wr-context-menu {
+  --wr-context-menu-bg: #{panel()};
+  --wr-context-menu-border: transparent;
+  --wr-context-menu-shadow: #{$raise};
+  --wr-corners: 0px;
+}
+
+#{$scope} .wr-context-menu-divider {
+  --wr-context-menu-divider-bg: #{$lo};
+}
+
+#{$scope} .wr-context-menu-item {
+  --wr-context-menu-item-radius: 0px;
+  --wr-context-menu-item-color: #{$ink};
+  --wr-context-menu-item-hover-bg: #{$main};
+  --wr-context-menu-item-hover-color: #{$on-main};
+  --wr-context-menu-item-chevron-color: #{$ink};
+  --wr-context-menu-item-chevron-hover-color: #{$on-main};
+
+  &:is(:hover, :focus-visible) {
+    @include turned;
+  }
+
+  &:focus-visible {
+    @include dotted(-3px);
+  }
+}
+
+#{$scope} .wr-command-palette__panel {
+  --wr-command-palette-panel-bg: #{panel()};
+  --wr-command-palette-panel-border: transparent;
+  --wr-command-palette-panel-shadow: #{$raise};
+  --wr-corners: 0px;
+}
+
+#{$scope} .wr-command-palette__search {
+  --wr-command-palette-search-border: #{$lo};
+}
+
+#{$scope} .wr-command-palette__footer {
+  --wr-command-palette-footer-border: #{$lo};
+}
+
+#{$scope} .wr-command-palette__group-title {
+  --wr-command-palette-group-title-font-weight: 700;
+}
+
+#{$scope} .wr-command-palette__hint {
+  --wr-command-palette-hint-bg: #{$page};
+  --wr-command-palette-hint-border: #{$lo};
+  --wr-command-palette-hint-radius: 0px;
+  --wr-command-palette-hint-shadow: none;
+  --wr-command-palette-hint-font-weight: 400;
+}
+
+#{$scope} .wr-command-palette__option-shortcut {
+  --wr-command-palette-option-shortcut-bg: #{$page};
+  --wr-command-palette-option-shortcut-active-bg: #{$page};
+  --wr-command-palette-option-shortcut-border: #{$lo};
+  --wr-command-palette-option-shortcut-color: #{$ink};
+  --wr-command-palette-option-shortcut-radius: 0px;
+  --wr-command-palette-option-shortcut-shadow: none;
+  --wr-command-palette-option-shortcut-font-weight: 400;
+}
+
+#{$scope} .wr-command-palette__backdrop {
+  --wr-command-palette-backdrop-filter: none;
+}
+
+#{$scope} .wr-command-palette__option {
+  --wr-command-palette-option-radius: 0px;
+  --wr-command-palette-option-active-bg: #{$main};
+  --wr-command-palette-option-active-color: #{$on-main};
+  --wr-command-palette-option-icon-active-color: #{$on-main};
+  --wr-command-palette-option-label-font-weight: 400;
+
+  &.wr-command-palette__option--active {
+    --wr-command-palette-option-description-color: #{$on-main};
+    @include turned;
+  }
+}
+
+// What opens from a field is a list of paper in a dark line. The row under the
+// pointer is a plane of blue, and a chosen one is tinted.
+#{$scope} .wr-select-panel {
+  --wr-select-panel-bg: #{$card};
+  --wr-select-panel-border: #{$k};
+  --wr-select-panel-padding: 1px;
+  --wr-option-radius: 0px;
+  --wr-option-font-weight: 400;
+  --wr-option-padding-y: 0.28125rem;
+  --wr-option-padding-x: 0.6875rem;
+  --wr-option-gap: 0px;
+  --wr-select-panel-select-all-cursor: #{$main};
+  --wr-select-panel-select-all-box-border: #{$lo};
+  --wr-select-panel-select-all-box-on-bg: #{$main};
+  --wr-select-panel-select-all-box-radius: 0px;
+  --wr-select-panel-select-all-hover-bg: #{$hair};
+  --wr-corners: 0px;
+
+  &.wr-select-panel--sm {
+    --wr-option-padding-y: 0.125rem;
+    --wr-option-padding-x: 0.5rem;
+    --wr-option-gap: 0px;
+  }
+
+  &.wr-select-panel--lg {
+    --wr-option-padding-y: 0.375rem;
+    --wr-option-padding-x: 0.875rem;
+    --wr-option-gap: 0px;
+  }
+}
+
+#{$scope} .wr-option {
+  --wr-option-color: #{$ink};
+  --wr-option-hover-bg: #{$main};
+  --wr-option-selected-bg: #{$main-soft};
+  --wr-option-selected-color: #{$main-ink};
+  --wr-option-cursor: #{$main};
+  --wr-option-disabled-color: #{$muted};
+
+  &:is(:hover, .wr-option--active):not(.wr-option--disabled) {
+    --wr-option-color: #{$on-main};
+    --wr-option-selected-bg: #{$main};
+    --wr-option-selected-color: #{$on-main};
+    --wr-option-cursor: #{$on-main};
+    @include turned;
+  }
+}
+
+#{$scope} .wr-option-group {
+  --wr-option-group-border: #{$hair};
+  --wr-option-group-label-font-weight: 700;
+}
+
+#{$scope} .wr-select-frame {
+  --wr-select-frame-border: #{$k};
+  --wr-corners: 0px;
+}
+
+#{$scope} .wr-select__chip {
+  --wr-select-radius: 0px;
+}
+
+#{$scope} .wr-select__chip-remove {
+  --wr-select-radius: 0px;
+}
+
+#{$scope} .wr-cascader-panel {
+  --wr-cascader-panel-bg: #{$card};
+  --wr-cascader-panel-border: #{$k};
+  --wr-cascader-col-border: #{$hair};
+  --wr-cascader-col-padding: 1px;
+  --wr-corners: 0px;
+}
+
+#{$scope} .wr-cascader__opt {
+  --wr-cascader-opt-radius: 0px;
+  --wr-cascader-opt-color: #{$ink};
+  --wr-cascader-opt-arrow-color: #{$ink};
+  --wr-cascader-opt-hover-bg: #{$main};
+  --wr-cascader-opt-active-bg: #{$main-soft};
+  --wr-cascader-opt-active-color: #{$main-ink};
+  --wr-cascader-opt-active-font-weight: 400;
+
+  &:hover:not(.wr-cascader__opt--disabled) {
+    --wr-cascader-opt-color: #{$on-main};
+    --wr-cascader-opt-arrow-color: #{$on-main};
+    --wr-cascader-opt-active-bg: #{$main};
+    --wr-cascader-opt-active-color: #{$on-main};
+  }
+}
+
+// A window that floats over the page: 3px of the plate round a bar of blue, 26px
+// tall, with small plates for its buttons. One that is not at the front has a
+// bar of grey.
+#{$scope} .wr-window {
+  --wr-window-bg: #{panel()};
+  --wr-window-color: #{$ink};
+  --wr-window-border: transparent;
+  --wr-window-shadow: #{$raise};
+  --wr-window-padding: 3px;
+  --wr-window-radius: 0px;
+  --wr-window-chrome-bg: #{$bar};
+  --wr-window-chrome-color: #{$on-bar};
+  --wr-window-chrome-inactive-bg: #{$bar-idle};
+  --wr-window-chrome-inactive-color: #{$on-bar};
+  --wr-window-chrome-height: 1.625rem;
+  --wr-window-action-size: 1.25rem;
+  --wr-window-status-bar-bg: #{$page};
+  --wr-window-status-bar-color: #{$ink};
+  --wr-window-snap-hint-radius: 0px;
+  --wr-corners: 0px;
+
+  // A finger needs plates of 24px and more, and a bar that holds them.
+  @media (pointer: coarse) {
+    --wr-window-chrome-height: 2rem;
+    --wr-window-action-size: 1.625rem;
+  }
+
+  .wr-window__chrome {
+    --wr-window-chrome-padding-inline-start: 0.3125rem;
+    --wr-window-chrome-padding-inline-end: 3px;
+  }
+
+  .wr-window__chrome-actions {
+    --wr-window-chrome-actions-gap: 0px;
+  }
+
+  .wr-window__title {
+    --wr-window-title-font-weight: 700;
+  }
+}
+
+// The caption buttons are grey plates on the bar, whatever the window does. The
+// lights of the other desktop keep their own colours.
+#{$scope} .wr-window:not(.wr-window--os-macos) {
+  .wr-window__chrome-action,
+  &.wr-window--inactive .wr-window__chrome-action:not(:hover) {
+    @include grey;
+    // 24px from one centre to the next, so that a miss does not hit a neighbour.
+    --wr-window-chrome-action-width: 1.5rem;
+    --wr-window-chrome-action-margin: 3px 0px;
+    --wr-window-chrome-action-radius: 0px;
+    --wr-window-chrome-action-bg: #{$page};
+    --wr-window-chrome-action-color: #{$ink};
+    --wr-window-chrome-action-shadow: #{$raise};
+    --wr-window-chrome-action-hover-bg: #{$hi2};
+    --wr-window-chrome-action-active-bg: #{$check};
+    --wr-window-chrome-action-active-color: #{$ink};
+    --wr-window-chrome-action-close-hover-bg: #{$hi2};
+    --wr-window-chrome-action-close-hover-color: #{$ink};
+    --wr-window-chrome-action-close-active-bg: #{$check};
+    --wr-focus-ring-shadow: #{$raise};
+    @include dotted(-4px);
+
+    @media (pointer: coarse) {
+      --wr-window-chrome-action-width: 1.75rem;
+    }
+  }
+}
+
+#{$scope} :is(.wr-window__chrome, .wr-window__body, .wr-window__status-bar) {
+  --wr-corners: 0px;
+}
+
+// The bar at the foot of the screen: a plate for each window, and the one at
+// the front pressed in over the check.
+#{$scope} .wr-window-taskbar {
+  .wr-window-taskbar__rail {
+    --wr-window-taskbar-rail-bg: #{panel()};
+    --wr-window-taskbar-rail-border: transparent;
+    --wr-window-taskbar-rail-shadow: #{$raise};
+    --wr-window-taskbar-rail-radius: 0px;
+    --wr-window-taskbar-rail-padding: 4px;
+    --wr-window-taskbar-rail-gap: 4px;
+  }
+
+  .wr-window-taskbar__tab {
+    --wr-window-taskbar-tab-color: #{$ink};
+    --wr-window-taskbar-tab-minimized-color: #{$ink};
+    --wr-window-taskbar-tab-radius: 0px;
+    --wr-window-taskbar-tab-shadow: #{$raise};
+    --wr-window-taskbar-tab-hover-bg: #{$hi2};
+    --wr-window-taskbar-tab-active-bg: #{$check};
+    --wr-window-taskbar-tab-active-shadow: #{$press};
+  }
+
+  .wr-window-taskbar__tab-restore {
+    --wr-window-taskbar-tab-restore-radius: 0px;
+    @include dotted(-2px);
+  }
+
+  .wr-window-taskbar__tab-close {
+    --wr-window-taskbar-tab-close-color: #{$ink};
+    --wr-window-taskbar-tab-close-radius: 0px;
+    --wr-window-taskbar-tab-close-hover-bg: #{$sunk};
+    --wr-window-taskbar-tab-close-hover-color: #{$ink};
+    @include dotted(-2px);
+  }
+
+  .wr-window-taskbar__more {
+    --wr-window-taskbar-more-radius: 0px;
+    --wr-window-taskbar-more-hover-bg: #{$hi2};
+    --wr-window-taskbar-more-open-bg: #{$check};
+    @include dotted(-2px);
+  }
+}
+
+// What loads is sunk, or the tint of its role.
+#{$scope} .wr-skeleton {
+  --wr-skeleton-bg: #{$sunk};
+  --wr-skeleton-shimmer: #{$hi2};
+  --wr-skeleton-shimmer-peak: #{$hi2};
+  --wr-skeleton-radius: 0px;
+
+  @each $name in $intents {
+    &.wr-skeleton--#{$name} {
+      --wr-skeleton-bg: var(--wr-color-#{$name}-soft);
+      --wr-skeleton-shimmer: color-mix(in srgb, var(--wr-color-#{$name}) 22%, var(--wr-color-#{$name}-soft));
+      --wr-skeleton-shimmer-peak: color-mix(in srgb, var(--wr-color-#{$name}) 22%, var(--wr-color-#{$name}-soft));
+    }
+  }
+}
+
+// A line across the page is the shade: it shows on the page and on paper.
+#{$scope} .wr-divider {
+  --wr-divider-color: #{$lo};
+}
+
+#{$scope} .wr-toolbar {
+  --wr-toolbar-bg: #{panel()};
+  --wr-toolbar-border: transparent;
+  --wr-toolbar-shadow: #{$raise};
+  --wr-corners: 0px;
+}
+
+#{$scope} .wr-transfer__pane {
+  --wr-transfer-pane-bg: #{well($card)};
+  --wr-transfer-pane-border: transparent;
+  --wr-corners: 0px;
+}
+
+#{$scope} .wr-transfer__head {
+  --wr-transfer-head-bg: #{$page};
+  --wr-transfer-head-border: #{$hair};
+}
+
+#{$scope} .wr-transfer__search {
+  --wr-transfer-search-border: #{$hair};
+}
+
+#{$scope} .wr-transfer__item {
+  --wr-transfer-item-hover-bg: #{$hair};
+  --wr-transfer-item-radius: 0px;
+}
+
+#{$scope} .wr-descriptions {
+  --wr-descriptions-border: #{$lo};
+  --wr-descriptions-label-bg: #{$page};
+  --wr-descriptions-label-font-weight: 400;
+  --wr-descriptions-title-font-weight: 700;
+  --wr-descriptions-radius: 0px;
+}
+
+#{$scope} .wr-rating {
+  --wr-rating-filled: #{$main};
+  --wr-rating-empty: #{$line};
+}
+
+#{$scope} .wr-rating__row {
+  --wr-rating-row-radius: 0px;
+}
+
+#{$scope} .wr-timeline-item {
+  --wr-timeline-item-connector: #{$lo};
+  --wr-timeline-item-dot-color: #{$main};
+  --wr-timeline-item-dot-halo: #{$page};
+}
+
+#{$scope} .wr-color-picker {
+  --wr-color-picker-bg: #{panel()};
+  --wr-color-picker-border: transparent;
+  --wr-color-picker-shadow: #{$raise};
+  --wr-color-picker-slider-radius: 0px;
+  --wr-color-picker-swatch-radius: 0px;
+  --wr-color-picker-thumb-radius: 0px;
+  --wr-corners: 0px;
+}
+
+#{$scope} .wr-qr {
+  --wr-corners: 0px;
+}
+
+#{$scope} .wr-carousel {
+  --wr-carousel-nav-bg: #{$page};
+  --wr-carousel-nav-color: #{$ink};
+  --wr-carousel-nav-hover-bg: #{$hi2};
+  --wr-carousel-nav-shadow: #{$raise};
+  --wr-carousel-toggle-bg: #{$page};
+  --wr-carousel-toggle-color: #{$ink};
+  --wr-carousel-toggle-hover-bg: #{$hi2};
+  --wr-carousel-toggle-shadow: #{$raise};
+  --wr-carousel-dot-bg: #{$lo};
+  --wr-carousel-dot-active-bg: #{$main};
+  --wr-carousel-dot-active-radius: 0px;
+}
+
+#{$scope} :is(.wr-carousel__nav, .wr-carousel__toggle) {
+  --wr-carousel-nav-radius: 0px;
+  --wr-carousel-toggle-radius: 0px;
+  --wr-focus-ring-shadow: #{$raise};
+  @include dotted(-4px);
+}
+
+#{$scope} .wr-carousel__dot {
+  --wr-carousel-dot-radius: 0px;
+}
+
+#{$scope} .wr-back-top {
+  --wr-back-top-bg: #{$page};
+  --wr-back-top-color: #{$ink};
+  --wr-back-top-hover-bg: #{$hi2};
+  --wr-back-top-shadow: #{$raise};
+}
+
+#{$scope} .wr-back-top__button {
+  --wr-back-top-radius: 0px;
+}
+
+#{$scope} .wr-copy-value {
+  --wr-copy-value-button-radius: 0px;
+  --wr-copy-value-button-hover-bg: #{$hi2};
+}
+
+#{$scope} .wr-graph {
+  --wr-graph-card-radius: 0px;
+  --wr-graph-control-radius: 0px;
+  --wr-graph-edge-label-radius: 0px;
+  --wr-graph-select-radius: 0px;
+  --wr-graph-viewport-radius: 0px;
+}

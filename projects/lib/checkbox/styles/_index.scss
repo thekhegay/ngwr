@@ -25,7 +25,13 @@
   --wr-checkbox-bg: var(--wr-color-surface);
   --wr-checkbox-border: var(--wr-border-base);
   --wr-checkbox-shadow: none;
+  --wr-checkbox-border-width: 1px;
   --wr-checkbox-mark: transparent;
+  // The tick: its box against the box it stands in, where it stands and how
+  // thick its line is, for a theme whose tick reaches out of the box.
+  --wr-checkbox-mark-size: 100%;
+  --wr-checkbox-mark-shift: 0px;
+  --wr-checkbox-mark-stroke: 2;
   --wr-checkbox-color: var(--wr-color-on-surface);
 
   // The containing block of the visually hidden input: without it the input is
@@ -72,7 +78,7 @@
     width: var(--wr-checkbox-size);
     height: var(--wr-checkbox-size);
     background: var(--wr-checkbox-bg);
-    border: 1px solid var(--wr-checkbox-border);
+    border: var(--wr-checkbox-border-width) solid var(--wr-checkbox-border);
     border-radius: var(--wr-checkbox-radius);
     box-shadow: var(--wr-checkbox-shadow);
     color: var(--wr-checkbox-mark);
@@ -94,6 +100,18 @@
     transition:
       transform var(--wr-transition-base),
       opacity var(--wr-transition-base);
+  }
+
+  &__mark {
+    flex: none;
+    width: var(--wr-checkbox-mark-size);
+    max-width: none;
+    height: var(--wr-checkbox-mark-size);
+    translate: var(--wr-checkbox-mark-shift);
+
+    > * {
+      stroke-width: var(--wr-checkbox-mark-stroke);
+    }
   }
 
   &__icon {

@@ -1,0 +1,2306 @@
+// The `ratzlaff` theme: `@use 'ngwr/themes/ratzlaff'`.
+//
+// A tribute to Cordell Ratzlaff. What has a colour is made of gel: a light
+// along the top, a glow from below and a dark rim. What is plain is white
+// plastic with the same break across its middle. A field is sunk into the
+// page, an action and a choice are capsules, and a window is ruled in fine
+// stripes over an even page.
+//
+// Opt-in, and inert until the root element carries
+// `data-wr-theme="ratzlaff"`. A theme sets tokens and component hooks, never a
+// property. The scope adds (0,2,0), so a rest rule here outranks the
+// component's own `:hover`, `:focus`, `:disabled` and invalid rules: each rule
+// restates the states it restyles.
+//
+// The gloss is one number, `--wr-ratzlaff-gloss`, from 0 to 1, that every
+// gradient of the gel reads. The gel itself is `--wr-ratzlaff-gel`, declared on
+// each element that wears it, since it resolves the tint, the lift of a
+// pointer and the dim of a press where it is declared. A label on gel is dark
+// in both schemes: white does not hold on the light along the top.
+//
+// A field takes its material from private variables (`--wr-ratzlaff-well-edge`
+// and so on). An invalid `wr-form-field` redefines them, and every field
+// inside follows.
+@use '../../theme/styles' as theme;
+@include theme.loaded('themes/ratzlaff');
+
+$scope: ":root[data-wr-theme='ratzlaff']";
+
+$page: var(--wr-ratzlaff-page);
+$card: var(--wr-ratzlaff-card);
+$sunk: var(--wr-ratzlaff-sunk);
+$ink: var(--wr-ratzlaff-ink);
+$muted: var(--wr-ratzlaff-muted);
+$line: var(--wr-ratzlaff-line);
+$hair: var(--wr-ratzlaff-hair);
+$focus: var(--wr-ratzlaff-focus);
+$night: var(--wr-ratzlaff-night);
+$on-night: var(--wr-ratzlaff-on-night);
+$night-edge: var(--wr-ratzlaff-night-edge);
+$well: var(--wr-ratzlaff-well);
+$plastic: var(--wr-ratzlaff-plastic);
+$plastic-edge: var(--wr-ratzlaff-plastic-edge);
+$stripes: var(--wr-ratzlaff-stripes);
+$groove: var(--wr-ratzlaff-groove);
+$groove-edge: var(--wr-ratzlaff-groove-edge);
+// The row under the pointer in a menu, and the chosen row: white on blue.
+$row: var(--wr-ratzlaff-row);
+$on-row: var(--wr-ratzlaff-on-row);
+$gel: var(--wr-ratzlaff-gel);
+$gel-image: var(--wr-ratzlaff-gel-image);
+$edge: var(--wr-ratzlaff-edge);
+$glow: var(--wr-ratzlaff-glow);
+$main: var(--wr-color-primary);
+$on-main: var(--wr-color-primary-contrast);
+$main-ink: var(--wr-color-primary-ink);
+$main-soft: var(--wr-color-primary-soft);
+
+$intents: (primary, success, warning, danger, info);
+
+// A plain line of `$width` inside the border of a box.
+@function inset($color, $width: 1px) {
+  @return inset 0 0 0 #{$width} #{$color};
+}
+
+// One step of the gel: the tint with `$white` of light in it, lifted under the
+// pointer and dimmed under a press.
+@function step($white) {
+  $glossed: color-mix(in srgb, var(--wr-ratzlaff-tint), #fff calc(var(--wr-ratzlaff-gloss) * #{$white}));
+  $lifted: color-mix(in srgb, #{$glossed}, #fff var(--wr-ratzlaff-lift));
+
+  @return color-mix(in srgb, #{$lifted}, #000 var(--wr-ratzlaff-dim));
+}
+
+// The glow from below, over the body with its break at the middle. `$place` puts
+// the two on a part of the box.
+@function gel($place: null) {
+  $light: color-mix(in srgb, #fff, #000 var(--wr-ratzlaff-dim));
+  $glow: radial-gradient(
+    ellipse 78% 58% at 50% 106%,
+    color-mix(in srgb, #{$light} calc(var(--wr-ratzlaff-gloss) * 82%), transparent),
+    transparent
+  );
+  $body: linear-gradient(#{step(76%)}, #{step(46%)} 47%, #{step(8%)} 50%, #{step(42%)});
+
+  @return #{$glow} #{$place}, #{$body} #{$place};
+}
+
+// A ball: a light near the top over a flat colour.
+@function ball($color) {
+  $shine: color-mix(in srgb, #fff calc(var(--wr-ratzlaff-gloss) * 87%), transparent);
+
+  @return radial-gradient(ellipse 60% 34% at 50% 20%, #{$shine}, transparent) border-box,
+    linear-gradient(#{$color}, #{$color}) border-box;
+}
+
+// The light over a bar that fills: a meter and the way done of a stepper.
+@function sheen() {
+  $top: color-mix(in srgb, #fff calc(var(--wr-ratzlaff-gloss) * 75%), transparent);
+  $upper: color-mix(in srgb, #fff calc(var(--wr-ratzlaff-gloss) * 22%), transparent);
+  $low: color-mix(in srgb, #fff calc(var(--wr-ratzlaff-gloss) * 44%), transparent);
+
+  @return linear-gradient(#{$top}, #{$upper} 46%, transparent 50%, #{$low});
+}
+
+// Declared on an element that wears gel. The tint is inherited, so a host sets
+// it once for its parts.
+// `-gel-image` goes where a `background-image` reads it. `-gel` is a whole
+// background that reaches under the border, so a clear border shows no seam.
+@mixin gel-material {
+  --wr-ratzlaff-gel-image: #{gel()};
+  --wr-ratzlaff-gel: var(--wr-ratzlaff-gel-image) border-box;
+  --wr-ratzlaff-edge: color-mix(in srgb, var(--wr-ratzlaff-tint), #000 38%);
+}
+
+// The material of a field in the colour of its state.
+@mixin well-material($edge) {
+  --wr-ratzlaff-well-edge: #{$edge};
+}
+
+#{$scope} {
+  --wr-ratzlaff-gloss: 1;
+  --wr-ratzlaff-tint: var(--wr-color-primary);
+  --wr-ratzlaff-lift: 0%;
+  --wr-ratzlaff-dim: 0%;
+
+  --wr-ratzlaff-page: light-dark(#f2f3f5, #22252a);
+  --wr-ratzlaff-card: light-dark(#ffffff, #2a2e34);
+  --wr-ratzlaff-sunk: light-dark(#e6e9ec, #363b43);
+  --wr-ratzlaff-ink: light-dark(#14171b, #eef0f2);
+  --wr-ratzlaff-muted: light-dark(#555c65, #aab1ba);
+  --wr-ratzlaff-line: light-dark(#8f969e, #5d646e);
+  --wr-ratzlaff-hair: light-dark(#d2d6da, #3f454d);
+  --wr-ratzlaff-focus: light-dark(#3b86dc, #6fb0f4);
+  --wr-ratzlaff-glow: 0 0 0 3px var(--wr-ratzlaff-focus), 0 0 9px 2px var(--wr-ratzlaff-focus);
+  // A toast and a tooltip are pale yellow in both schemes, so what stands on
+  // them is dark in both.
+  --wr-ratzlaff-night: light-dark(#fdf7c3, #fdf3b0);
+  --wr-ratzlaff-on-night: #1c1a08;
+  --wr-ratzlaff-night-edge: #b9a94a;
+  --wr-ratzlaff-night-hover: rgb(28 26 8 / 16%);
+  --wr-ratzlaff-focus-on-night: #1757a6;
+  --wr-ratzlaff-primary-on-night: #1757a6;
+  --wr-ratzlaff-success-on-night: #266d15;
+  --wr-ratzlaff-warning-on-night: #7c5500;
+  --wr-ratzlaff-danger-on-night: #b1251a;
+  --wr-ratzlaff-info-on-night: #0e6376;
+
+  // A sunk field.
+  --wr-ratzlaff-well: light-dark(#ffffff, #191b1f);
+  --wr-ratzlaff-well-shadow:
+    inset 0 2px 3px light-dark(rgb(0 0 0 / 18%), rgb(0 0 0 / 40%)), 0 1px 0 light-dark(#ffffff, rgb(255 255 255 / 9%));
+  // White plastic, lighter under the pointer and darker under a press.
+  --wr-ratzlaff-plastic: linear-gradient(
+      light-dark(#ffffff, #7a818b),
+      light-dark(#f4f5f6, #5f6670) 47%,
+      light-dark(#dfe3e6, #4b515a) 50%,
+      light-dark(#fcfcfd, #69707a)
+    )
+    border-box;
+  --wr-ratzlaff-plastic-hover: linear-gradient(
+      light-dark(#ffffff, #808791),
+      light-dark(#ffffff, #636b75) 47%,
+      light-dark(#e9edf0, #4e555e) 50%,
+      light-dark(#ffffff, #6e7580)
+    )
+    border-box;
+  --wr-ratzlaff-plastic-pressed: linear-gradient(
+      light-dark(#e0e0e0, #6b727a),
+      light-dark(#d7d8d8, #545a63) 47%,
+      light-dark(#c4c8ca, #42474f) 50%,
+      light-dark(#dededf, #5c636b)
+    )
+    border-box;
+  // The same plate under the ink of a role, which does not hold on the grey the
+  // dark scheme makes it of.
+  --wr-ratzlaff-plate: linear-gradient(
+      light-dark(#ffffff, #40464f),
+      light-dark(#f4f5f6, #3a4048) 47%,
+      light-dark(#dfe3e6, #2e3339) 50%,
+      light-dark(#fcfcfd, #3e444c)
+    )
+    border-box;
+  --wr-ratzlaff-plate-hover: linear-gradient(
+      light-dark(#ffffff, #424952),
+      light-dark(#ffffff, #3f454e) 47%,
+      light-dark(#e9edf0, #343a42) 50%,
+      light-dark(#ffffff, #424952)
+    )
+    border-box;
+  --wr-ratzlaff-plastic-edge: light-dark(#7d848c, #15171a);
+  --wr-ratzlaff-plastic-shadow:
+    0 2px 3px light-dark(rgb(0 0 0 / 24%), rgb(0 0 0 / 47%)),
+    inset 0 1px 1px light-dark(#ffffff, rgb(255 255 255 / 25%));
+  --wr-ratzlaff-pressed-shadow: inset 0 2px 5px rgb(0 0 0 / 27%);
+  // A small round thing of plastic: a box to tick, a step ahead.
+  --wr-ratzlaff-bead-image: linear-gradient(
+    light-dark(#ffffff, #7a818b),
+    light-dark(#dfe3e6, #4b515a) 60%,
+    light-dark(#ffffff, #69707a)
+  );
+  --wr-ratzlaff-bead: var(--wr-ratzlaff-bead-image) border-box;
+  // A groove: the track of a slider, of a meter and of the steps.
+  --wr-ratzlaff-groove: linear-gradient(light-dark(#c6ccd2, #141619), light-dark(#ffffff, #383e45));
+  --wr-ratzlaff-groove-edge: light-dark(#8d949c, #0d0e10);
+  // The head of a window and of a table.
+  --wr-ratzlaff-chrome: linear-gradient(
+    light-dark(#ffffff, #565c65),
+    light-dark(#e6e9ec, #454a52) 48%,
+    light-dark(#d6dade, #393e45) 52%,
+    light-dark(#eef0f2, #454b53)
+  );
+  --wr-ratzlaff-chrome-flat: light-dark(#e6e9ec, #454a52);
+  --wr-ratzlaff-chrome-edge: light-dark(#a3a9b0, #111111);
+  --wr-ratzlaff-stripes: repeating-linear-gradient(
+    light-dark(#f8f9fa, #24272c) 0 2px,
+    light-dark(#eceef0, #202328) 2px 4px
+  );
+  --wr-ratzlaff-menu: repeating-linear-gradient(
+    light-dark(rgb(255 255 255 / 96%), rgb(49 54 61 / 96%)) 0 2px,
+    light-dark(rgb(243 244 246 / 94%), rgb(44 49 56 / 94%)) 2px 4px
+  );
+  --wr-ratzlaff-row: linear-gradient(#3874c4, light-dark(#2965bb, #285ea9));
+  --wr-ratzlaff-row-flat: light-dark(#2f6fc4, #2f66ae);
+  --wr-ratzlaff-on-row: #ffffff;
+  --wr-ratzlaff-row-even: light-dark(#edf3fb, #20242a);
+  --wr-ratzlaff-row-hover: light-dark(#dfeafa, #2a3039);
+  --wr-ratzlaff-side: light-dark(#e4eaf1, #262b32);
+
+  // Neutrals.
+  --wr-color-surface: #{$card};
+  --wr-color-canvas: #{$page};
+  --wr-color-gray-1: light-dark(#f7f8f9, #2f333a);
+  --wr-color-gray-2: #{$sunk};
+  --wr-color-gray-3: light-dark(#dde0e4, #3b4048);
+  --wr-color-gray-4: #{$hair};
+  --wr-color-gray-5: #{$muted};
+  --wr-color-gray-6: #{$ink};
+  --wr-color-hover: #{$sunk};
+  --wr-border-strong: #{$line};
+  --wr-color-placeholder: #{$muted};
+  --wr-color-on-surface-soft: light-dark(#30353c, #d3d7dc);
+
+  // A label on gel is dark in both schemes, so a press cannot darken a fill
+  // far: the `-dark` and `-darker` steps keep 4.5 to 1 under it.
+  --wr-color-primary: light-dark(#4a94e6, #4f98e8);
+  --wr-color-primary-contrast: #07182c;
+  --wr-color-primary-dark: light-dark(#478edd, #4c92df);
+  --wr-color-primary-darker: light-dark(#4387d1, #488ad3);
+  --wr-color-primary-light: light-dark(#6ea9eb, #72aded);
+  --wr-color-primary-lighter: light-dark(#92bff0, #95c1f1);
+  --wr-color-primary-ink: light-dark(#1757a6, #8fc2fa);
+  --wr-color-primary-soft: light-dark(#dcebfb, #233a55);
+  --wr-color-danger: light-dark(#ea6156, #ec6a5f);
+  --wr-color-danger-contrast: #2d0503;
+  --wr-color-danger-dark: light-dark(#e15d53, #e3665b);
+  --wr-color-danger-darker: light-dark(#d5584e, #d76056);
+  --wr-color-danger-light: light-dark(#ee8178, #f0887f);
+  --wr-color-danger-lighter: light-dark(#f2a09a, #f4a69f);
+  --wr-color-danger-ink: light-dark(#b1251a, #ff9d94);
+  --wr-color-danger-soft: light-dark(#fce4e1, #45221f);
+  --wr-color-warning: light-dark(#f0b232, #eeb23a);
+  --wr-color-warning-contrast: #2b1c00;
+  --wr-color-warning-dark: light-dark(#e6ab30, #e4ab38);
+  --wr-color-warning-darker: light-dark(#daa22e, #d9a235);
+  --wr-color-warning-light: light-dark(#f3c15b, #f1c161);
+  --wr-color-warning-lighter: light-dark(#f6d184, #f5d189);
+  --wr-color-warning-ink: light-dark(#7c5500, #f4c766);
+  --wr-color-warning-soft: light-dark(#fdf1d3, #3e3216);
+  --wr-color-success: light-dark(#5cbb45, #62bd4c);
+  --wr-color-success-contrast: #0a2404;
+  --wr-color-success-dark: light-dark(#58b442, #5eb549);
+  --wr-color-success-darker: light-dark(#54aa3f, #59ac45);
+  --wr-color-success-light: light-dark(#7dc96a, #81ca70);
+  --wr-color-success-lighter: light-dark(#9dd68f, #a1d794);
+  --wr-color-success-ink: light-dark(#266d15, #93dc80);
+  --wr-color-success-soft: light-dark(#e2f4dc, #24391f);
+  --wr-color-info: light-dark(#35acc4, #3cb0c7);
+  --wr-color-info-contrast: #04212a;
+  --wr-color-info-dark: light-dark(#33a5bc, #3aa9bf);
+  --wr-color-info-darker: light-dark(#309db2, #37a0b5);
+  --wr-color-info-light: light-dark(#5dbdd0, #63c0d2);
+  --wr-color-info-lighter: light-dark(#86cddc, #8ad0dd);
+  --wr-color-info-ink: light-dark(#0e6376, #7dd6e8);
+  --wr-color-info-soft: light-dark(#d9f1f6, #1c3a42);
+
+  // Type. The face has a regular and a bold and nothing between: a button and
+  // a heading are regular, a label is bold.
+  --wr-font-family-base: 'Lucida Grande', 'Lucida Sans Unicode', 'Segoe UI', sans-serif;
+  --wr-font-weight-medium: 400;
+  --wr-font-weight-bold: 600;
+  --wr-font-weight-extrabold: 400;
+
+  --wr-corner-shape: round;
+  --wr-corner-scale: 1;
+  --wr-border-radius-sm: 0.1875rem;
+  --wr-border-radius-base: 0.5625rem;
+  --wr-border-radius-lg: 0.5625rem;
+  --wr-control-radius-sm: 0.1875rem;
+  --wr-control-radius-md: 0.1875rem;
+  --wr-control-radius-lg: 0.1875rem;
+
+  --wr-shadow-xs: 0 1px 2px light-dark(rgb(0 0 0 / 14%), rgb(0 0 0 / 40%));
+  --wr-shadow-sm: 0 2px 4px light-dark(rgb(0 0 0 / 14%), rgb(0 0 0 / 45%));
+  --wr-shadow-overlay: 0 14px 30px light-dark(rgb(0 0 0 / 33%), rgb(0 0 0 / 67%)), 0 2px 5px rgb(0 0 0 / 20%);
+  --wr-shadow-float: var(--wr-shadow-overlay);
+  --wr-shadow-modal: var(--wr-shadow-overlay);
+
+  --wr-focus-ring-width: 3px;
+  --wr-focus-ring-offset: 2px;
+  --wr-focus-ring-color: #{$focus};
+  --wr-focus-ring-halo: transparent;
+  --wr-focus-field-halo: transparent;
+
+  // Controls are 27, 34 and 44px tall: the line, the padding twice and 2px.
+  --wr-control-padding-y-sm: 0.28125rem;
+  --wr-control-padding-y-md: 0.375rem;
+  --wr-control-padding-y-lg: 0.5625rem;
+
+  // Charts: seven colours in the order that keeps neighbours apart for a
+  // colour-blind reader. The eighth stays the library's.
+  --wr-chart-1: light-dark(#348dda, #1d88da);
+  --wr-chart-2: light-dark(#d37b00, #c57b20);
+  --wr-chart-3: light-dark(#40a85f, #5ab571);
+  --wr-chart-4: light-dark(#8259bd, #8f6fd7);
+  --wr-chart-5: light-dark(#0891a3, #29a0b3);
+  --wr-chart-6: light-dark(#c64569, #d86184);
+  --wr-chart-7: light-dark(#7c5f00, #8e6717);
+  --wr-chart-grid: #{$hair};
+  --wr-chart-axis: #{$line};
+  --wr-chart-zero: #{$line};
+  --wr-chart-label: #{$muted};
+  --wr-chart-bar-radius: 7px;
+
+  @include well-material(light-dark(#8d949c, #111316));
+
+  @media (prefers-contrast: more) {
+    --wr-ratzlaff-hair: light-dark(#7f8287, #878c92);
+    --wr-ratzlaff-muted: light-dark(#444a52, #cacfd5);
+    --wr-ratzlaff-line: light-dark(#5f646b, #a5aab0);
+    // The words of a role hold 7:1 on its own tint.
+    --wr-color-primary-ink: light-dark(#144b8f, #a4cefb);
+    --wr-color-danger-ink: light-dark(#931f16, #ffa69e);
+    --wr-color-warning-ink: light-dark(#6c4a00, #f4c766);
+    --wr-color-success-ink: light-dark(#205a11, #93dc80);
+    --wr-color-info-ink: light-dark(#0c5565, #7dd6e8);
+  }
+}
+
+// Every element that wears gel declares it, with the tint it inherits.
+#{$scope}
+  :is(
+    .wr-btn,
+    .wr-tag,
+    .wr-badge,
+    .wr-avatar,
+    .wr-checkbox,
+    .wr-checkbox__box,
+    .wr-radio,
+    .wr-radio__dot,
+    .wr-switch,
+    .wr-segmented,
+    .wr-slider,
+    .wr-calendar,
+    .wr-tabs,
+    .wr-stepper,
+    .wr-stepper__indicator,
+    .wr-sidebar,
+    .wr-progress,
+    .wr-select,
+    .wr-cascader,
+    .wr-tree--combobox,
+    .wr-event-calendar__daynum,
+    .wr-bottom-nav,
+    .wr-bottom-nav__sheet
+  ) {
+  @include gel-material;
+}
+
+// Buttons. A neutral one is plastic. A colour is gel that lifts under the
+// pointer and dims under a press, an outlined one is plastic in the ink of its
+// role, and a quiet one is underlined text.
+$ghost: ".wr-btn--ghost, [ghost]:not([ghost='false'])";
+$outlined: ".wr-btn--outlined, [outlined]:not([outlined='false'])";
+// A toolbar button draws its own flat states.
+$quiet: '#{$ghost}, .wr-editor__tool';
+// A loading button is disabled too, and keeps its look.
+$off: ':is([disabled], :disabled, .wr-btn--aria-disabled):not(.wr-btn--loading)';
+$small: ".wr-btn--sm, [size='sm']";
+$large: ".wr-btn--lg, [size='lg']";
+
+@function intent($name) {
+  @return ".wr-btn--#{$name}, [color='#{$name}']";
+}
+
+@mixin paint($color, $bg, $border) {
+  --wr-btn-color: #{$color};
+  --wr-btn-bg: #{$bg};
+  --wr-btn-border: #{$border};
+}
+
+@mixin plastic-key($color: $ink, $border: $plastic-edge) {
+  @include paint($color, $plastic, $border);
+  --wr-btn-shadow: var(--wr-ratzlaff-plastic-shadow);
+
+  &:hover {
+    @include paint($color, var(--wr-ratzlaff-plastic-hover), $border);
+  }
+
+  &:active {
+    @include paint($color, var(--wr-ratzlaff-plastic-pressed), $border);
+    --wr-btn-shadow: var(--wr-ratzlaff-pressed-shadow);
+  }
+}
+
+@mixin gel-key($name) {
+  --wr-ratzlaff-tint: var(--wr-color-#{$name});
+  @include paint(var(--wr-color-#{$name}-contrast), $gel, $edge);
+  --wr-btn-shadow:
+    0 3px 5px color-mix(in srgb, var(--wr-ratzlaff-tint), rgb(0 0 0 / 60%) 45%), inset 0 1px 1px rgb(255 255 255 / 60%);
+
+  &:hover {
+    --wr-ratzlaff-lift: 4.5%;
+    @include paint(var(--wr-color-#{$name}-contrast), $gel, $edge);
+  }
+
+  &:active {
+    --wr-ratzlaff-lift: 0%;
+    --wr-ratzlaff-dim: 10%;
+    @include paint(var(--wr-color-#{$name}-contrast), $gel, $edge);
+    --wr-btn-shadow: var(--wr-ratzlaff-pressed-shadow);
+  }
+}
+
+#{$scope} .wr-btn {
+  --wr-btn-radius: var(--wr-border-radius-pill);
+  --wr-btn-corner-shape: round;
+  --wr-btn-padding-x: 1.1875rem;
+  --wr-btn-font-weight: 400;
+  // The ring stands 2px off, and the glow fills that gap and runs past it.
+  --wr-btn-focus-shadow: 0 0 9px 4px #{$focus};
+  --wr-btn-ghost-bg-hover: #{$sunk};
+  --wr-btn-ghost-bg-active: #{$hair};
+
+  &:is(#{$small}) {
+    --wr-btn-padding-x: 0.8125rem;
+  }
+
+  &:is(#{$large}) {
+    --wr-btn-padding-x: 1.75rem;
+  }
+
+  // A toggle that is on stays pressed, whatever the pointer does.
+  &.wr-btn--pressed:not(#{$off}) {
+    &,
+    &:hover,
+    &:active {
+      @include paint($ink, var(--wr-ratzlaff-plastic-pressed), $plastic-edge);
+      --wr-btn-shadow: var(--wr-ratzlaff-pressed-shadow);
+      --wr-btn-pressed-color: #{$ink};
+      --wr-btn-pressed-bg: var(--wr-ratzlaff-plastic-pressed);
+      --wr-btn-pressed-border: transparent;
+    }
+  }
+}
+
+#{$scope} .wr-btn:not(#{$quiet}, #{$off}, .wr-btn--pressed) {
+  @include plastic-key;
+}
+
+@each $name in $intents {
+  #{$scope} .wr-btn:is(#{intent($name)}):not(#{$quiet}, #{$outlined}, #{$off}, .wr-btn--pressed) {
+    @include gel-key($name);
+  }
+
+  #{$scope} .wr-btn:is(#{intent($name)}):is(#{$outlined}):not(#{$quiet}, #{$off}, .wr-btn--pressed) {
+    @include paint(var(--wr-color-#{$name}-ink), var(--wr-ratzlaff-plate), var(--wr-color-#{$name}-ink));
+    --wr-btn-shadow: var(--wr-ratzlaff-plastic-shadow);
+
+    &:hover {
+      @include paint(var(--wr-color-#{$name}-ink), var(--wr-ratzlaff-plate-hover), var(--wr-color-#{$name}-ink));
+    }
+
+    &:active {
+      @include paint(var(--wr-color-#{$name}-ink), var(--wr-color-#{$name}-soft), var(--wr-color-#{$name}-ink));
+      --wr-btn-shadow: var(--wr-ratzlaff-pressed-shadow);
+    }
+  }
+
+  #{$scope} .wr-btn:is(#{intent($name)}):is(#{$ghost}):not(#{$off}, .wr-btn--pressed) {
+    @include paint(var(--wr-color-#{$name}-ink), transparent, transparent);
+
+    &:hover {
+      @include paint(var(--wr-color-#{$name}-ink), $sunk, transparent);
+    }
+
+    &:active {
+      @include paint(var(--wr-color-#{$name}-ink), $hair, transparent);
+    }
+  }
+
+  // A coloured toggle that is on is its gel, pressed.
+  #{$scope} .wr-btn.wr-btn--pressed:is(#{intent($name)}):not(#{$off}) {
+    &,
+    &:hover,
+    &:active {
+      --wr-ratzlaff-tint: var(--wr-color-#{$name});
+      --wr-ratzlaff-dim: 10%;
+      @include paint(var(--wr-color-#{$name}-contrast), $gel, $edge);
+      --wr-btn-pressed-color: var(--wr-color-#{$name}-contrast);
+      --wr-btn-pressed-bg: #{$gel};
+    }
+  }
+}
+
+#{$scope} .wr-btn:is(#{$ghost}):not(#{$off}, .wr-btn--pressed) {
+  &:not(#{intent(primary)}, #{intent(success)}, #{intent(warning)}, #{intent(danger)}, #{intent(info)}) {
+    @include paint($ink, transparent, transparent);
+
+    &:hover {
+      @include paint($ink, $sunk, transparent);
+    }
+
+    &:active {
+      @include paint($ink, $hair, transparent);
+    }
+  }
+}
+
+// A quiet button is underlined text. One with an icon alone has no text.
+#{$scope} .wr-btn:is(#{$ghost}):not(.wr-editor__tool) {
+  --wr-btn-text-decoration: underline;
+  --wr-btn-text-underline-offset: 4px;
+}
+
+// Off: sunk, with no light and no shadow.
+#{$scope} .wr-btn:is(#{$off}) {
+  --wr-disabled-opacity: 1;
+  @include paint($muted, $sunk, $hair);
+
+  &:is(#{$quiet}) {
+    @include paint($muted, transparent, transparent);
+  }
+}
+
+#{$scope} .wr-btn.wr-btn--loading {
+  --wr-disabled-opacity: 1;
+}
+
+// A page number is bare, and the current one is a ball of gel.
+#{$scope} .wr-pagination .wr-pagination__nav .wr-btn {
+  --wr-btn-text-decoration: none;
+
+  &:not(#{$off}) {
+    @include paint($ink, transparent, transparent);
+    --wr-btn-shadow: none;
+
+    &:hover {
+      @include paint($ink, $sunk, transparent);
+      --wr-btn-shadow: none;
+    }
+
+    &:active {
+      @include paint($ink, $hair, transparent);
+      --wr-btn-shadow: none;
+    }
+
+    &[aria-current='page'] {
+      &,
+      &:hover,
+      &:active {
+        --wr-ratzlaff-tint: #{$main};
+        @include paint($on-main, $gel, $edge);
+        --wr-btn-shadow: none;
+      }
+    }
+  }
+
+  &:is(#{$off}) {
+    @include paint($muted, transparent, transparent);
+  }
+}
+
+#{$scope} .wr-event-calendar .wr-event-calendar__view.wr-btn[aria-pressed='true']:not(#{$off}) {
+  &,
+  &:hover,
+  &:active {
+    --wr-ratzlaff-tint: #{$main};
+    @include paint($on-main, $gel, $edge);
+    --wr-btn-shadow: none;
+  }
+}
+
+#{$scope} .wr-btn-group {
+  --wr-btn-group-divider: color-mix(in srgb, #000 28%, transparent);
+}
+
+#{$scope} .wr-kbd {
+  --wr-kbd-bg: #{$card};
+  --wr-kbd-border: #{$line};
+  --wr-kbd-border-bottom: #{$line};
+  --wr-kbd-color: #{$ink};
+  --wr-kbd-radius: 0.375rem;
+}
+
+// Fields. A well sunk into the page, 34px tall, with a 3px corner. Work lights
+// it with a glow in the colour of focus, and a wrong value turns its line red.
+@mixin field-rest($block) {
+  --wr-#{$block}-bg: #{$well};
+  --wr-#{$block}-border: var(--wr-ratzlaff-well-edge);
+  --wr-#{$block}-border-hover: var(--wr-ratzlaff-well-edge);
+  --wr-#{$block}-shadow: var(--wr-ratzlaff-well-shadow);
+}
+
+// Read only: no fill and no depth, in a hair.
+@mixin field-fixed($block) {
+  --wr-#{$block}-bg: transparent;
+  --wr-#{$block}-border: #{$hair};
+  --wr-#{$block}-border-hover: #{$hair};
+  --wr-#{$block}-shadow: none;
+}
+
+@mixin field-off($block) {
+  --wr-#{$block}-bg: #{$sunk};
+  --wr-#{$block}-border: #{$hair};
+  --wr-#{$block}-border-hover: #{$hair};
+  --wr-#{$block}-shadow: none;
+}
+
+@mixin field-focus($block) {
+  --wr-#{$block}-border: #{$focus};
+  --wr-#{$block}-border-hover: #{$focus};
+  --wr-#{$block}-shadow: #{$glow};
+}
+
+#{$scope} .wr-input {
+  --wr-input-color: #{$ink};
+  @include field-rest(input);
+
+  &[readonly] {
+    @include field-fixed(input);
+  }
+
+  &:disabled {
+    --wr-input-color: #{$muted};
+    @include field-off(input);
+  }
+
+  &:focus {
+    @include field-focus(input);
+  }
+}
+
+#{$scope} .wr-input-group {
+  @include field-rest(input-group);
+  --wr-input-group-affix: #{$muted};
+  --wr-input-group-action-color: #{$muted};
+  --wr-input-group-clear-hover-bg: #{$sunk};
+  --wr-input-group-clear-hover-color: #{$ink};
+  --wr-input-group-toggle-hover-bg: #{$sunk};
+  --wr-input-group-toggle-hover-color: #{$ink};
+
+  &:has(> .wr-input[readonly]) {
+    @include field-fixed(input-group);
+  }
+
+  &:has(> .wr-input:disabled) {
+    @include field-off(input-group);
+  }
+
+  &:focus-within {
+    @include field-focus(input-group);
+  }
+
+  // The group is the well: the field inside it is bare.
+  .wr-input {
+    &,
+    &:focus,
+    &:disabled,
+    &[readonly] {
+      --wr-input-bg: transparent;
+      --wr-input-border: transparent;
+      --wr-input-border-hover: transparent;
+      --wr-input-shadow: none;
+    }
+  }
+}
+
+$textarea: '.wr-textarea:not(.wr-comment-composer__field)';
+
+#{$scope} #{$textarea} {
+  --wr-textarea-color: #{$ink};
+  @include field-rest(textarea);
+  --wr-textarea-actions-color: #{$muted};
+  --wr-textarea-resize-color: #{$muted};
+  --wr-textarea-clear-hover-bg: #{$sunk};
+
+  &.wr-textarea--readonly {
+    @include field-fixed(textarea);
+  }
+
+  &.wr-textarea--disabled {
+    --wr-textarea-color: #{$muted};
+    @include field-off(textarea);
+  }
+
+  &.wr-textarea--focused {
+    @include field-focus(textarea);
+  }
+}
+
+// A chip in a field is a small plate of plastic.
+@mixin chips($block) {
+  --wr-#{$block}-chip-bg: #{$card};
+  --wr-#{$block}-chip-color: #{$ink};
+  --wr-#{$block}-chip-remove-hover-bg: #{$hair};
+  --wr-#{$block}-chip-more-bg: transparent;
+  --wr-#{$block}-chip-more-color: #{$muted};
+}
+
+// The plate of gel a chevron stands on, at the end of a field that opens. It
+// keeps 2px off the line, and the chevron moves to its middle.
+// rtl-ok: a background position has no logical form, and `:dir(rtl)` mirrors it.
+@mixin opener-plate($block, $side) {
+  --wr-#{$block}-bg:
+    #{gel(#{$side} 3px center / calc(var(--wr-ratzlaff-opener) - 2px) calc(100% - 6px) no-repeat)},
+    linear-gradient(var(--wr-ratzlaff-edge), var(--wr-ratzlaff-edge)) #{$side} 2px center / var(--wr-ratzlaff-opener)
+      calc(100% - 4px) no-repeat,
+    #{$well};
+}
+
+@mixin opener($block, $name: $block) {
+  --wr-ratzlaff-opener: 1.625rem;
+  --wr-#{$name}-chevron-color: #{$on-main};
+  --wr-#{$name}-chevron-margin: calc(
+    var(--wr-ratzlaff-opener) / 2 + 2px - 0.5em - var(--wr-#{$block}-padding-x) * var(--wr-density-x, 1)
+  );
+  @include opener-plate($block, right);
+
+  &:dir(rtl) {
+    @include opener-plate($block, left);
+  }
+
+  &:is(.wr-#{$name}--sm, [size='sm']) {
+    --wr-ratzlaff-opener: 1.3125rem;
+  }
+
+  &:is(.wr-#{$name}--lg, [size='lg']) {
+    --wr-ratzlaff-opener: 2.125rem;
+  }
+}
+
+#{$scope} .wr-select {
+  --wr-select-color: #{$ink};
+  --wr-select-clear-color: #{$muted};
+  --wr-select-clear-hover-bg: #{$sunk};
+  --wr-select-clear-hover-color: #{$ink};
+  @include field-rest(select);
+  --wr-select-border-focus: #{$focus};
+  --wr-select-focus-shadow: #{$glow};
+  @include chips(select);
+  @include opener(select);
+
+  // Free text has no list to open, and no chevron.
+  &.wr-select--tag {
+    --wr-select-bg: #{$well};
+  }
+
+  &.wr-select--readonly {
+    @include field-fixed(select);
+    --wr-select-chevron-color: #{$muted};
+  }
+
+  &.wr-select--disabled {
+    --wr-select-color: #{$muted};
+    --wr-select-chevron-color: #{$muted};
+    @include field-off(select);
+  }
+}
+
+@mixin trigger($block, $name) {
+  --wr-#{$block}-color: #{$ink};
+  --wr-#{$block}-bg: #{$well};
+  --wr-#{$block}-border: var(--wr-ratzlaff-well-edge);
+  --wr-#{$block}-border-focus: #{$focus};
+  --wr-#{$block}-shadow: var(--wr-ratzlaff-well-shadow);
+  --wr-#{$block}-focus-shadow: #{$glow};
+  @include opener($block, $name);
+
+  &.wr-#{$name}--disabled {
+    --wr-#{$block}-color: #{$muted};
+    --wr-#{$name}-chevron-color: #{$muted};
+    --wr-#{$block}-bg: #{$sunk};
+    --wr-#{$block}-border: #{$hair};
+    --wr-#{$block}-shadow: none;
+  }
+}
+
+#{$scope} .wr-cascader {
+  @include trigger(cascader, cascader);
+  --wr-cascader-border-hover: var(--wr-ratzlaff-well-edge);
+
+  &.wr-cascader--readonly {
+    --wr-cascader-bg: transparent;
+    --wr-cascader-border: #{$hair};
+    --wr-cascader-border-hover: #{$hair};
+    --wr-cascader-shadow: none;
+    --wr-cascader-chevron-color: #{$muted};
+  }
+}
+
+#{$scope} .wr-tree--combobox {
+  --wr-tree-chip-bg: #{$card};
+  --wr-tree-chip-color: #{$ink};
+  --wr-tree-chip-remove-hover-bg: #{$hair};
+  --wr-tree-chip-more-bg: transparent;
+  --wr-tree-chip-more-color: #{$muted};
+  @include trigger(tree-trigger, tree);
+
+  // Chips take a padding of their own.
+  &.wr-tree--multi {
+    --wr-tree-chevron-margin: calc(
+      var(--wr-ratzlaff-opener) / 2 + 2px - 0.5em - var(--wr-tree-trigger-multi-padding-x)
+    );
+  }
+}
+
+#{$scope} .wr-input-otp {
+  --wr-input-otp-size: 2.25rem;
+  --wr-input-otp-cell-font-family: var(--wr-font-family-base);
+  --wr-input-otp-bg: #{$well};
+  --wr-input-otp-color: #{$ink};
+  --wr-input-otp-border: var(--wr-ratzlaff-well-edge);
+  --wr-input-otp-focus: #{$focus};
+  --wr-input-otp-shadow: var(--wr-ratzlaff-well-shadow);
+  --wr-input-otp-focus-shadow: #{$glow};
+  --wr-input-otp-disabled-bg: #{$sunk};
+  --wr-input-otp-disabled-color: #{$muted};
+  --wr-input-otp-caret-color: #{$ink};
+
+  &:is(.wr-input-otp--sm, [size='sm']) {
+    --wr-input-otp-size: 1.6875rem;
+  }
+
+  &:is(.wr-input-otp--lg, [size='lg']) {
+    --wr-input-otp-size: 2.75rem;
+  }
+
+  .wr-input-otp__cell:disabled {
+    --wr-input-otp-border: #{$hair};
+    --wr-input-otp-shadow: none;
+  }
+}
+
+#{$scope} .wr-color-picker__field {
+  --wr-color-picker-field-bg: #{$well};
+  --wr-color-picker-field-border: var(--wr-ratzlaff-well-edge);
+  --wr-color-picker-field-border-focus: #{$focus};
+  --wr-color-picker-field-shadow: var(--wr-ratzlaff-well-shadow);
+  --wr-color-picker-field-focus-shadow: #{$glow};
+}
+
+#{$scope} .wr-comment-composer {
+  --wr-comment-composer-bg: #{$well};
+  --wr-comment-composer-border: var(--wr-ratzlaff-well-edge);
+  --wr-comment-composer-shadow: var(--wr-ratzlaff-well-shadow);
+
+  &.wr-comment-composer--readonly {
+    --wr-comment-composer-bg: transparent;
+    --wr-comment-composer-border: #{$hair};
+    --wr-comment-composer-shadow: none;
+  }
+
+  &.wr-comment-composer--disabled {
+    --wr-comment-composer-bg: #{$sunk};
+    --wr-comment-composer-border: #{$hair};
+    --wr-comment-composer-shadow: none;
+  }
+
+  &:focus-within {
+    --wr-comment-composer-border: #{$focus};
+    --wr-comment-composer-shadow: #{$glow};
+  }
+}
+
+#{$scope} .wr-editor {
+  --wr-editor-task-border: #{$line};
+}
+
+#{$scope} .wr-editor:not(.wr-editor--flat) {
+  --wr-editor-bg: #{$well};
+  --wr-editor-border: var(--wr-ratzlaff-well-edge);
+  --wr-editor-shadow: var(--wr-ratzlaff-well-shadow);
+  --wr-editor-toolbar-bg: var(--wr-ratzlaff-chrome);
+  --wr-editor-toolbar-border: var(--wr-ratzlaff-chrome-edge);
+  --wr-editor-tool-active-bg: #{$main-soft};
+  --wr-editor-tool-active-color: #{$main-ink};
+
+  &.wr-editor--disabled {
+    --wr-editor-bg: #{$sunk};
+    --wr-editor-border: #{$hair};
+    --wr-editor-shadow: none;
+  }
+
+  &:focus-within {
+    --wr-editor-border: #{$focus};
+    --wr-editor-shadow: #{$glow};
+  }
+}
+
+#{$scope} .wr-time-picker {
+  --wr-time-picker-border: #{$hair};
+  --wr-time-picker-cell-bg: #{$well};
+  --wr-time-picker-cell-border: var(--wr-ratzlaff-well-edge);
+  --wr-time-picker-cell-shadow: var(--wr-ratzlaff-well-shadow);
+  --wr-time-picker-cell-focus-shadow: #{$glow};
+
+  .wr-time-picker__input {
+    --wr-time-picker-input-border-focus: #{$focus};
+    --wr-time-picker-input-disabled-bg: #{$sunk};
+  }
+}
+
+#{$scope} .wr-table-filter__panel {
+  --wr-table-filter-search-bg: #{$well};
+  --wr-table-filter-search-border: var(--wr-ratzlaff-well-edge);
+  --wr-table-filter-search-shadow: var(--wr-ratzlaff-well-shadow);
+  --wr-table-filter-search-focus-shadow: #{$glow};
+  --wr-table-filter-check-bg: #{$card};
+  --wr-table-filter-check-border: var(--wr-ratzlaff-plastic-edge);
+  --wr-table-filter-item-hover-bg: var(--wr-ratzlaff-row-hover);
+  --wr-table-filter-reset-hover-bg: #{$sunk};
+}
+
+#{$scope} .wr-file-upload__zone {
+  --wr-file-upload-zone-bg: #{$well};
+  --wr-file-upload-zone-border: #{$line};
+  --wr-file-upload-zone-hover-border: #{$ink};
+  --wr-file-upload-zone-hover-bg: #{$well};
+  --wr-file-upload-zone-dragging-border: #{$focus};
+  --wr-file-upload-zone-dragging-bg: #{$main-soft};
+  --wr-file-upload-zone-dragging-color: #{$ink};
+}
+
+#{$scope} .wr-file-upload__hint {
+  --wr-file-upload-hint-strong-color: #{$main-ink};
+}
+
+// A wrong value: the line turns red, at rest too.
+#{$scope}
+  :is(
+    .wr-form-item--error,
+    .wr-form-field--invalid,
+    .wr-date-picker.wr-date-picker--invalid,
+    .wr-date-range-picker.wr-date-range-picker--invalid
+  ) {
+  @include well-material(var(--wr-color-danger-ink));
+}
+
+// The hint and the error stand at the far end of the label's line.
+#{$scope} .wr-form-field {
+  --wr-form-field-flow: row wrap;
+  --wr-form-field-justify: space-between;
+  --wr-form-field-align: baseline;
+  --wr-form-field-gap: 0.375rem 0.75rem;
+  --wr-form-field-control-order: 1;
+  --wr-form-field-control-basis: 100%;
+  --wr-form-field-control-min-width: 0;
+  --wr-form-field-label-font-weight: 600;
+  --wr-form-field-hint-color: #{$muted};
+  --wr-form-field-error-color: var(--wr-color-danger-ink);
+  --wr-form-field-invalid-border: var(--wr-color-danger-ink);
+}
+
+#{$scope} .wr-form-item {
+  --wr-form-item-label-color: #{$ink};
+  --wr-form-item-label-font-weight: 600;
+}
+
+#{$scope} .wr-schema-form {
+  --wr-schema-form-item-border: #{$hair};
+}
+
+// Choice. A box of plastic, and gel once it is on.
+#{$scope} .wr-checkbox {
+  --wr-checkbox-size: 1.25rem;
+  --wr-checkbox-radius: 0.3125rem;
+  --wr-checkbox-color: #{$ink};
+  --wr-checkbox-bg: var(--wr-ratzlaff-bead);
+  --wr-checkbox-border: #{$plastic-edge};
+  --wr-checkbox-shadow: 0 1px 2px rgb(0 0 0 / 20%);
+  --wr-checkbox-label-gap: 0.625rem;
+
+  &:is(.wr-checkbox--sm, [size='sm']) {
+    --wr-checkbox-size: 1rem;
+    --wr-checkbox-radius: 0.25rem;
+  }
+
+  &:is(.wr-checkbox--lg, [size='lg']) {
+    --wr-checkbox-size: 1.5rem;
+    --wr-checkbox-radius: 0.375rem;
+  }
+
+  &:is(.wr-checkbox--checked, .wr-checkbox--indeterminate) {
+    --wr-checkbox-bg: #{$gel};
+    --wr-checkbox-border: #{$edge};
+    --wr-checkbox-mark: #{$on-main};
+  }
+
+  &.wr-checkbox--disabled {
+    --wr-disabled-opacity: 1;
+    --wr-checkbox-color: #{$muted};
+    --wr-checkbox-bg: #{$sunk};
+    --wr-checkbox-border: #{$hair};
+    --wr-checkbox-shadow: none;
+
+    &:is(.wr-checkbox--checked, .wr-checkbox--indeterminate) {
+      --wr-checkbox-mark: #{$muted};
+    }
+  }
+}
+
+#{$scope}
+  .wr-checkbox:not(.wr-checkbox--checked, .wr-checkbox--indeterminate, .wr-checkbox--disabled)
+  .wr-checkbox__label:hover
+  .wr-checkbox__box {
+  --wr-checkbox-border: #{$plastic-edge};
+}
+
+#{$scope}
+  .wr-checkbox:is(.wr-checkbox--checked, .wr-checkbox--indeterminate):not(.wr-checkbox--disabled)
+  .wr-checkbox__label:hover
+  .wr-checkbox__box {
+  --wr-ratzlaff-lift: 4.5%;
+  --wr-checkbox-border: #{$edge};
+  --wr-checkbox-bg: #{$gel};
+}
+
+#{$scope} .wr-checkbox.wr-checkbox--disabled .wr-checkbox__label:hover .wr-checkbox__box {
+  --wr-checkbox-border: #{$hair};
+}
+
+// The dot of a radio that is on is a hole in its gel.
+@function radio-dot($color: $on-main) {
+  @return radial-gradient(
+    circle,
+    #{$color} calc(var(--wr-ratzlaff-dot) - 0.5px),
+    transparent calc(var(--wr-ratzlaff-dot) + 0.5px)
+  );
+}
+
+#{$scope} .wr-radio {
+  --wr-ratzlaff-dot: 4px;
+  --wr-radio-size: 1.25rem;
+  --wr-radio-color: #{$ink};
+  --wr-radio-bg: var(--wr-ratzlaff-bead);
+  --wr-radio-border: #{$plastic-edge};
+  --wr-radio-shadow: 0 1px 2px rgb(0 0 0 / 20%);
+  --wr-radio-label-gap: 0.625rem;
+
+  &:is(.wr-radio--sm, [size='sm']) {
+    --wr-ratzlaff-dot: 3px;
+    --wr-radio-size: 1rem;
+  }
+
+  &:is(.wr-radio--lg, [size='lg']) {
+    --wr-ratzlaff-dot: 5px;
+    --wr-radio-size: 1.5rem;
+  }
+
+  &.wr-radio--checked {
+    --wr-radio-bg: #{radio-dot()}, #{$gel};
+    --wr-radio-border: #{$edge};
+    --wr-radio-dot: transparent;
+    --wr-radio-icon-color: #{$on-main};
+  }
+
+  &.wr-radio--has-icon.wr-radio--checked {
+    --wr-radio-bg: #{$gel};
+  }
+
+  &.wr-radio--disabled {
+    --wr-disabled-opacity: 1;
+    --wr-radio-color: #{$muted};
+    --wr-radio-bg: #{$sunk};
+    --wr-radio-border: #{$hair};
+    --wr-radio-shadow: none;
+
+    &.wr-radio--checked {
+      --wr-radio-bg: #{radio-dot($muted)}, #{$sunk};
+      --wr-radio-icon-color: #{$muted};
+    }
+
+    &.wr-radio--has-icon.wr-radio--checked {
+      --wr-radio-bg: #{$sunk};
+    }
+  }
+}
+
+#{$scope} .wr-radio:not(.wr-radio--checked, .wr-radio--disabled) .wr-radio__label:hover .wr-radio__dot {
+  --wr-radio-border: #{$plastic-edge};
+}
+
+#{$scope} .wr-radio.wr-radio--checked:not(.wr-radio--disabled) .wr-radio__label:hover .wr-radio__dot {
+  --wr-ratzlaff-lift: 4.5%;
+  --wr-radio-border: #{$edge};
+  --wr-radio-bg: #{radio-dot()}, #{$gel};
+}
+
+#{$scope}
+  .wr-radio.wr-radio--has-icon.wr-radio--checked:not(.wr-radio--disabled)
+  .wr-radio__label:hover
+  .wr-radio__dot {
+  --wr-radio-bg: #{$gel};
+}
+
+#{$scope} .wr-radio.wr-radio--disabled .wr-radio__label:hover .wr-radio__dot {
+  --wr-radio-border: #{$hair};
+}
+
+#{$scope} .wr-form-field--invalid .wr-form-field__control :is(.wr-checkbox, .wr-radio):not([class*='--checked']) {
+  &,
+  :is(.wr-checkbox__box, .wr-radio__dot) {
+    --wr-checkbox-border: var(--wr-color-danger-ink);
+    --wr-radio-border: var(--wr-color-danger-ink);
+  }
+}
+
+// A switch: a sunk track that fills with gel, and a white ball.
+#{$scope} .wr-switch {
+  --wr-switch-track-width: 2.75rem;
+  --wr-switch-track-height: 1.5rem;
+  --wr-switch-thumb-size: 1.25rem;
+  --wr-switch-thumb: radial-gradient(ellipse 60% 40% at 50% 18%, #fff, transparent), linear-gradient(#f3f4f6, #cfd4d9);
+  --wr-switch-thumb-shadow: 0 1px 3px rgb(0 0 0 / 47%), 0 0 0 1px rgb(0 0 0 / 20%);
+  --wr-switch-track-border: #{$groove-edge};
+  --wr-switch-track-border-width: 1px;
+  --wr-switch-track-shadow: inset 0 2px 3px rgb(0 0 0 / 20%);
+  --wr-switch-color: #{$ink};
+  --wr-switch-bg: linear-gradient(light-dark(#c9ced3, #17191c), light-dark(#f4f5f6, #33383f));
+  --wr-switch-bg-checked: linear-gradient(#{step(8%)}, #{step(76%)});
+  --wr-switch-spinner: #{$main-ink};
+  --wr-switch-label-gap: 0.625rem;
+
+  &:is(.wr-switch--sm, [size='sm']) {
+    --wr-switch-track-width: 2.125rem;
+    --wr-switch-track-height: 1.1875rem;
+    --wr-switch-thumb-size: 0.9375rem;
+  }
+
+  &:is(.wr-switch--lg, [size='lg']) {
+    --wr-switch-track-width: 3.25rem;
+    --wr-switch-track-height: 1.75rem;
+    --wr-switch-thumb-size: 1.5rem;
+  }
+
+  // The component hands the fill over under a class the scope outranks.
+  &.wr-switch--checked {
+    --wr-switch-bg: var(--wr-switch-bg-checked);
+    --wr-switch-track-border: #{$edge};
+  }
+
+  &.wr-switch--disabled {
+    --wr-disabled-opacity: 1;
+    --wr-switch-color: #{$muted};
+    --wr-switch-bg: #{$sunk};
+    --wr-switch-bg-checked: #{$line};
+    --wr-switch-track-border: #{$hair};
+    --wr-switch-track-shadow: none;
+    --wr-switch-thumb: #{$hair};
+    --wr-switch-thumb-shadow: none;
+
+    &.wr-switch--checked {
+      --wr-switch-bg: var(--wr-switch-bg-checked);
+      --wr-switch-track-border: #{$line};
+      --wr-switch-thumb: #{$sunk};
+    }
+  }
+}
+
+// One capsule of plastic with a line between the options. The chosen one
+// fills its cell with gel, and the capsule cuts it to its round ends.
+#{$scope} .wr-segmented {
+  --wr-segmented-bg: #{$plastic};
+  --wr-segmented-color: #{$ink};
+  --wr-segmented-hover-color: #{$ink};
+  --wr-segmented-hover-bg: rgb(0 0 0 / 5%);
+  --wr-segmented-selected-bg: #{$gel};
+  --wr-segmented-selected-color: #{$on-main};
+  --wr-segmented-padding: 1px;
+  --wr-segmented-radius: var(--wr-border-radius-pill);
+  --wr-segmented-thumb-radius: 0px;
+  --wr-segmented-option-px: 1rem;
+  --wr-segmented-shadow: #{inset($plastic-edge)}, 0 2px 3px rgb(0 0 0 / 20%);
+  --wr-segmented-thumb-shadow: none;
+  --wr-segmented-divider: 1px solid light-dark(#a9afb6, #2a2d32);
+  --wr-segmented-overflow: hidden;
+  --wr-segmented-font-weight: 400;
+  // The capsule cuts a ring that stands outside an option.
+  --wr-focus-ring-offset: -3px;
+
+  &.wr-segmented--sm {
+    --wr-segmented-padding: 1px;
+    --wr-segmented-radius: var(--wr-border-radius-pill);
+    --wr-segmented-option-px: 0.75rem;
+  }
+
+  &.wr-segmented--lg {
+    --wr-segmented-padding: 1px;
+    --wr-segmented-radius: var(--wr-border-radius-pill);
+    --wr-segmented-option-px: 1.375rem;
+  }
+
+  &.wr-segmented--disabled {
+    --wr-segmented-bg: #{$sunk};
+    --wr-segmented-selected-bg: #{$hair};
+    --wr-segmented-selected-color: #{$muted};
+    --wr-segmented-color: #{$muted};
+    --wr-segmented-shadow: #{inset($hair)};
+  }
+}
+
+// A slider: a groove, and a ball of blue gel on it.
+#{$scope} .wr-slider {
+  --wr-slider-track: linear-gradient(light-dark(#8f969d, #0d0e10), light-dark(#dfe3e6, #3c4249));
+  --wr-slider-track-height: 0.375rem;
+  --wr-slider-track-shadow: 0 1px 0 light-dark(#ffffff, rgb(255 255 255 / 13%));
+  --wr-slider-fill: transparent;
+  --wr-slider-thumb-size: 1.375rem;
+  --wr-slider-thumb:
+    radial-gradient(ellipse 60% 34% at 50% 18%, rgb(255 255 255 / 93%), transparent) border-box,
+    linear-gradient(#{step(70%)}, #{step(28%)} 50%, #{step(0%)} 54%, #{step(60%)}) border-box;
+  --wr-slider-thumb-border: transparent;
+  --wr-slider-thumb-shadow: 0 2px 3px rgb(0 0 0 / 33%), #{inset($edge)};
+  --wr-slider-mark-bg: #{$card};
+  --wr-slider-mark-color: #{$line};
+  --wr-slider-mark-active-color: #{$main};
+  --wr-slider-label: #{$muted};
+  --wr-slider-mark-label-color: #{$muted};
+
+  // The shade lies along the far wall of the groove, whichever way it runs.
+  &:is(.wr-slider--vertical, [orientation='vertical']) {
+    --wr-slider-track: linear-gradient(90deg, light-dark(#8f969d, #0d0e10), light-dark(#dfe3e6, #3c4249));
+  }
+
+  &:is(.wr-slider--sm, [size='sm']) {
+    --wr-slider-track-height: 0.25rem;
+    --wr-slider-thumb-size: 1rem;
+  }
+
+  &:is(.wr-slider--lg, [size='lg']) {
+    --wr-slider-track-height: 0.5rem;
+    --wr-slider-thumb-size: 1.625rem;
+  }
+
+  // Between two handles the groove is filled: the stretch is the value.
+  &.wr-slider--range {
+    --wr-slider-fill: #{sheen()}, #{$main};
+  }
+
+  &.wr-slider--disabled {
+    --wr-slider-fill: transparent;
+    --wr-slider-thumb: #{$sunk};
+    --wr-slider-thumb-border: transparent;
+    --wr-slider-thumb-shadow: #{inset($line)};
+    --wr-slider-mark-active-color: #{$muted};
+
+    &.wr-slider--range {
+      --wr-slider-fill: #{$line};
+    }
+  }
+}
+
+// A dome of plastic inside the dial.
+#{$scope} .wr-knob {
+  --wr-border-base: #{$hair};
+  --wr-knob-cap-bg:
+    radial-gradient(ellipse 58% 34% at 50% 24%, light-dark(#ffffff, rgb(255 255 255 / 25%)), transparent),
+    linear-gradient(light-dark(#fdfdfe, #565c65), light-dark(#cdd3d9, #2d3137));
+  --wr-knob-cap-shadow: 0 1px 2px rgb(0 0 0 / 20%);
+
+  .wr-knob__surface {
+    --wr-knob-handle-color: #ffffff;
+    --wr-knob-handle-border: var(--wr-knob-value-color);
+    --wr-knob-handle-border-width: min(var(--wr-knob-stroke) * 0.375px, 3px);
+    --wr-knob-handle-radius: min(var(--wr-knob-stroke) * 0.875px, var(--wr-knob-stroke) * 0.5px + 3px);
+  }
+}
+
+// Progress is a groove 18px tall, filled with slanted stripes of two tones of
+// its colour under one light. The stripes stand still.
+@function barber($color) {
+  $pale: color-mix(in srgb, #{$color}, #fff 50%);
+
+  @return #{sheen()}, repeating-linear-gradient(115deg, #{$color} 0 13px, #{$pale} 13px 26px) 0 0 / 29px 100%;
+}
+
+#{$scope} .wr-progress {
+  --wr-progress-height: 1.125rem;
+  --wr-progress-track: #{$groove};
+  --wr-progress-track-shadow: #{inset($groove-edge)};
+  --wr-progress-padding: 1px;
+  --wr-progress-bar: #{barber($main)};
+  --wr-progress-mark-color: #{$ink};
+
+  &:is(.wr-progress--sm, [size='sm']) {
+    --wr-progress-height: 0.8125rem;
+    --wr-progress-bar: #{sheen()}, #{$main};
+  }
+
+  &:is(.wr-progress--lg, [size='lg']) {
+    --wr-progress-height: 1.375rem;
+  }
+}
+
+@each $name in $intents {
+  #{$scope} .wr-progress.wr-progress--#{$name} {
+    --wr-progress-track: #{$groove};
+    --wr-progress-bar: #{barber(var(--wr-color-#{$name}))};
+
+    &:is(.wr-progress--sm, [size='sm']) {
+      --wr-progress-bar: #{sheen()}, var(--wr-color-#{$name});
+    }
+  }
+}
+
+// A calendar is a sunk field. A day is a circle, and the chosen one gel.
+#{$scope} .wr-calendar {
+  // As wide as seven days 44px across, so a day is a circle. A phone has no room
+  // for them beside the padding of a page and of a card.
+  --wr-calendar-cell-size: min(2.75rem, (100vw - 6.75rem) / 7);
+  --wr-calendar-width: calc(7 * var(--wr-calendar-cell-size) + 2 * var(--wr-calendar-padding) + 2px);
+  --wr-calendar-bg: #{$well};
+  --wr-calendar-border: var(--wr-ratzlaff-well-edge);
+  --wr-calendar-shadow: inset 0 2px 4px rgb(0 0 0 / 13%);
+  --wr-calendar-day-radius: 50%;
+  --wr-calendar-label-font-weight: 600;
+  --wr-calendar-day-font-weight: 400;
+  --wr-calendar-weekday-font-weight: 400;
+  --wr-calendar-weekday-letter-spacing: normal;
+  --wr-calendar-weekday-text-transform: none;
+  --wr-calendar-chip-font-weight: 400;
+  --wr-calendar-hover-bg: #{$sunk};
+  --wr-calendar-accent: #{$main};
+  --wr-calendar-accent-contrast: #{$on-main};
+  --wr-calendar-accent-ink: #{$main-ink};
+  --wr-calendar-muted: #{$muted};
+  --wr-calendar-today-shadow: none;
+  --wr-calendar-today-color: #{$main-ink};
+  --wr-calendar-selected-bg: #{$gel};
+  --wr-calendar-selected-shadow: #{inset($edge)};
+  --wr-calendar-range-bg: #{$main-soft};
+  --wr-calendar-range-preview-bg: #{$sunk};
+
+  .wr-calendar__day--today {
+    --wr-calendar-day-font-weight: 600;
+  }
+
+  // A month, a quarter and a year are capsules.
+  :is(.wr-calendar__chip, .wr-calendar__chip--selected) {
+    --wr-calendar-day-radius: var(--wr-border-radius-pill);
+  }
+}
+
+#{$scope} .wr-date-time-panel__time {
+  --wr-date-time-panel-time-border: #{$hair};
+}
+
+#{$scope} .wr-date-range-panel {
+  --wr-date-range-panel-border: #{$line};
+}
+
+#{$scope} .wr-date-range-presets {
+  --wr-date-range-presets-border: #{$hair};
+  --wr-date-range-presets-hover-bg: var(--wr-ratzlaff-row-hover);
+  --wr-date-range-presets-active-bg: var(--wr-ratzlaff-row-flat);
+  --wr-date-range-presets-active-color: #{$on-row};
+}
+
+#{$scope} .wr-event-calendar {
+  --wr-event-calendar-line: #{$hair};
+  --wr-event-calendar-fill: #{$sunk};
+}
+
+#{$scope} .wr-event-calendar__colhead {
+  --wr-event-calendar-colhead-today-color: #{$main-ink};
+}
+
+#{$scope} .wr-event-calendar__daynum {
+  --wr-event-calendar-daynum-today-bg: #{$gel};
+  --wr-event-calendar-daynum-today-color: #{$on-main};
+}
+
+// A table: a head of plastic with a line between the titles, rows 38px tall
+// with no lines, every other one pale blue, and the chosen one white on blue.
+// A line at the far side of each title cell. An image takes no position, so
+// the line is the last pixel of a gradient as wide as the cell.
+@mixin head-dividers($angle) {
+  $rule: var(--wr-ratzlaff-chrome-edge);
+
+  --wr-table-head-image:
+    linear-gradient(#{$angle}, transparent calc(100% - 1px), #{$rule} calc(100% - 1px)), var(--wr-ratzlaff-chrome);
+}
+
+#{$scope} .wr-table {
+  --wr-table-bg: #{$well};
+  --wr-table-head-bg: var(--wr-ratzlaff-chrome-flat);
+  --wr-table-head-color: #{$ink};
+  --wr-table-head-border: var(--wr-ratzlaff-chrome-edge);
+  --wr-table-head-font-size: var(--wr-text-xs);
+  --wr-table-head-font-weight: 400;
+  --wr-table-border: transparent;
+  --wr-table-frame-color: var(--wr-ratzlaff-chrome-edge);
+  --wr-table-radius: 0px;
+  --wr-table-cell-padding-y: 0.5625rem;
+  --wr-table-cell-padding-x: 0.875rem;
+  --wr-table-row-even: var(--wr-ratzlaff-row-even);
+  --wr-table-row-hover: var(--wr-ratzlaff-row-hover);
+  --wr-table-row-selected: var(--wr-ratzlaff-row-flat);
+  --wr-table-row-selected-color: #{$on-row};
+  --wr-table-selection-bar-bg: var(--wr-ratzlaff-chrome-flat);
+  --wr-table-group-bg: #{$sunk};
+  --wr-table-detail-bg: #{$page};
+  --wr-table-sort-color: #{$muted};
+  --wr-table-sort-active-color: #{$ink};
+  --wr-table-filter-color: #{$muted};
+  --wr-table-filter-active-color: #{$main-ink};
+  --wr-table-loading-bar-color: #{$main};
+  --wr-table-tree-toggle-hover-bg: #{$sunk};
+  // rtl-ok: a gradient has no logical angle, and `:dir(rtl)` turns it round.
+  @include head-dividers(90deg);
+
+  &:dir(rtl) {
+    @include head-dividers(270deg);
+  }
+
+  &:is(.wr-table--sm, [size='sm']) {
+    --wr-table-cell-padding-y: 0.25rem;
+    --wr-table-cell-padding-x: 0.625rem;
+  }
+
+  // A title cell is 26px tall whatever the rows are.
+  .wr-table__th {
+    --wr-table-cell-padding-y: 0.1875rem;
+
+    // The frame stands where the last divider would.
+    &:last-child {
+      --wr-table-head-image: var(--wr-ratzlaff-chrome);
+    }
+  }
+}
+
+// What stands on the blue row is white, and a control keeps its own material.
+#{$scope} .wr-table__tr--selected {
+  // A tone would lie over the plate and under the white text: the plate wins.
+  --wr-table-row-danger: transparent;
+  --wr-table-row-warning: transparent;
+  --wr-table-row-success: transparent;
+  --wr-table-row-info: transparent;
+  --wr-color-primary-ink: #{$on-row};
+  --wr-color-on-surface-muted: color-mix(in srgb, #{$on-row} 86%, transparent);
+  --wr-focus-ring-color: #{$on-row};
+  --wr-table-tree-toggle-color: #{$on-row};
+  --wr-table-tree-toggle-hover-color: #{$on-row};
+  --wr-table-tree-toggle-hover-bg: rgb(255 255 255 / 18%);
+  --wr-table-expand-btn-color: #{$on-row};
+  --wr-table-expand-btn-hover-color: #{$on-row};
+
+  .wr-btn:is(#{$ghost}):not(#{$off}) {
+    &,
+    &:hover,
+    &:active {
+      --wr-btn-color: #{$on-row};
+    }
+
+    &:hover {
+      --wr-btn-bg: rgb(255 255 255 / 18%);
+    }
+
+    &:active {
+      --wr-btn-bg: rgb(255 255 255 / 28%);
+    }
+  }
+}
+
+// Tabs are one capsule of plastic with a line between the tabs, and the open
+// one is gel. A column of tabs is a plate with the same lines across it.
+#{$scope} .wr-tabs {
+  --wr-tabs-border: transparent;
+  --wr-tabs-color: #{$ink};
+  --wr-tabs-color-hover: #{$ink};
+  --wr-tabs-color-active: #{$on-main};
+  --wr-tabs-indicator: transparent;
+  --wr-tabs-indicator-width: 0px;
+  --wr-tabs-strip-gap: 0px;
+  --wr-tabs-strip-bg: #{$plastic};
+  --wr-tabs-strip-radius: var(--wr-border-radius-pill);
+  --wr-tabs-strip-shadow: #{inset($plastic-edge)};
+  --wr-tabs-strip-inline-size: fit-content;
+  --wr-tabs-font-weight: 400;
+  --wr-tabs-padding-y: 0.3125rem;
+  --wr-tabs-padding-x: 1.25rem;
+  --wr-tabs-tab-radius: 0px;
+  --wr-tabs-hover-bg: rgb(0 0 0 / 5%);
+  --wr-tabs-active-bg: #{$gel};
+  --wr-focus-ring-offset: -3px;
+
+  &.wr-tabs--sm {
+    --wr-tabs-padding-y: 0.1875rem;
+    --wr-tabs-padding-x: 0.875rem;
+  }
+
+  &.wr-tabs--lg {
+    --wr-tabs-padding-y: 0.5rem;
+    --wr-tabs-padding-x: 1.625rem;
+  }
+}
+
+// rtl-ok: a background position has no logical form, and `:dir(rtl)` mirrors
+// each of these.
+@mixin tab-divider($at, $size) {
+  $rule: light-dark(#a9afb6, #2a2d32);
+
+  --wr-tabs-tab-bg: linear-gradient(#{$rule}, #{$rule}) #{$at} / #{$size} no-repeat;
+  --wr-tabs-hover-bg:
+    linear-gradient(#{$rule}, #{$rule}) #{$at} / #{$size} no-repeat, linear-gradient(rgb(0 0 0 / 5%), rgb(0 0 0 / 5%));
+}
+
+#{$scope} .wr-tabs:not(.wr-tabs--vertical) {
+  --wr-tabs-strip-margin: auto;
+  @include tab-divider(right, 1px 100%);
+
+  &:dir(rtl) {
+    @include tab-divider(left, 1px 100%);
+  }
+}
+
+// The open tab covers the rim of the capsule, so it carries one of its own,
+// round at the end of the capsule it stands in.
+#{$scope} .wr-tabs__tab--active {
+  --wr-tabs-tab-shadow: #{inset(var(--wr-ratzlaff-edge))};
+}
+
+#{$scope} .wr-tabs:not(.wr-tabs--vertical) .wr-tabs__tab {
+  $pill: var(--wr-border-radius-pill);
+
+  &:first-child {
+    --wr-tabs-tab-radius: #{$pill} 0 0 #{$pill};
+  }
+
+  &:last-child {
+    --wr-tabs-tab-radius: 0 #{$pill} #{$pill} 0;
+  }
+
+  &:only-child {
+    --wr-tabs-tab-radius: #{$pill};
+  }
+
+  &:first-child:not(:only-child):dir(rtl) {
+    --wr-tabs-tab-radius: 0 #{$pill} #{$pill} 0;
+  }
+
+  &:last-child:not(:only-child):dir(rtl) {
+    --wr-tabs-tab-radius: #{$pill} 0 0 #{$pill};
+  }
+}
+
+#{$scope} .wr-tabs.wr-tabs--vertical {
+  --wr-tabs-strip-radius: var(--wr-border-radius-base);
+  --wr-tabs-padding-y: 0.4375rem;
+  --wr-tabs-padding-x: 1rem;
+  @include tab-divider(bottom, 100% 1px);
+}
+
+// Steps: a bead of plastic ahead, gel with a tick behind and gel with a dot at
+// work, on a groove that fills as the way is done.
+#{$scope} .wr-stepper {
+  --wr-stepper-connector: #{$groove};
+  --wr-stepper-connector-width: 7px;
+  --wr-stepper-indicator-size: 1.6875rem;
+  --wr-stepper-indicator-border-width: 1px;
+  --wr-stepper-indicator-completed-color: #{$on-main};
+  --wr-stepper-indicator-completed-bg: #{$gel};
+  // The component draws this rim 3px wide: the gel lies under it, and a line
+  // inside stands for it.
+  --wr-stepper-indicator-active-bg: radial-gradient(circle, #{$on-main} 3.5px, transparent 4.5px) border-box, #{$gel};
+  --wr-stepper-indicator-active-border: transparent;
+  --wr-stepper-indicator-active-color: transparent;
+  --wr-stepper-accent: #{$main};
+  --wr-stepper-accent-ink: #{$main-ink};
+  --wr-stepper-muted: #{$muted};
+
+  // A number stands on plastic, where muted text and the ink of a role fade.
+  .wr-stepper__indicator {
+    --wr-stepper-indicator-border: #{$line};
+    --wr-stepper-indicator-bg: var(--wr-ratzlaff-bead);
+    --wr-stepper-accent: #{$edge};
+    --wr-stepper-accent-ink: #{$ink};
+    --wr-stepper-muted: #{$ink};
+  }
+
+  .wr-stepper__header--active .wr-stepper__indicator {
+    --wr-stepper-indicator-shadow: #{inset($edge)};
+  }
+
+  .wr-stepper__label {
+    --wr-stepper-label-font-weight: 600;
+  }
+
+  :is(.wr-stepper__description, .wr-stepper__optional) {
+    --wr-stepper-hint-font-weight: 400;
+  }
+
+  .wr-stepper__connector {
+    --wr-stepper-connector-margin-inline: 0px;
+    --wr-stepper-connector-margin-block: -0.25rem;
+    --wr-stepper-accent: #{sheen()}, #{$main};
+  }
+
+  // The groove after the step at work is still empty.
+  .wr-stepper__header:not(.wr-stepper__header--completed) .wr-stepper__connector {
+    --wr-stepper-accent: #{$groove};
+  }
+}
+
+#{$scope} .wr-breadcrumbs {
+  --wr-breadcrumbs-separator: '›';
+  --wr-breadcrumbs-color: #{$muted};
+  --wr-breadcrumbs-current-color: #{$ink};
+  --wr-breadcrumbs-link-color: #{$main-ink};
+  --wr-breadcrumbs-link-decoration: underline;
+  --wr-breadcrumbs-separator-color: #{$muted};
+  --wr-breadcrumbs-current-font-weight: 400;
+}
+
+// A menu down the side: a pale blue plane, each row a capsule, and the current
+// one gel.
+#{$scope} .wr-sidebar {
+  --wr-sidebar-bg: var(--wr-ratzlaff-side);
+  --wr-sidebar-color: #{$ink};
+  --wr-sidebar-row-radius: var(--wr-border-radius-pill);
+  --wr-sidebar-row-padding-x: 0.8125rem;
+  --wr-sidebar-row-color: #{$ink};
+  --wr-sidebar-row-hover-bg: color-mix(in srgb, #{$ink} 10%, transparent);
+  --wr-sidebar-row-disabled-color: #{$muted};
+  --wr-sidebar-icon-color: #{$ink};
+  --wr-sidebar-subtitle-color: #{$muted};
+  --wr-sidebar-chevron: #{$muted};
+  --wr-sidebar-row-ancestor-icon: #{$ink};
+  --wr-sidebar-row-active-bg: #{$gel};
+  --wr-sidebar-row-active-color: #{$on-main};
+  --wr-sidebar-row-active-icon: #{$on-main};
+  --wr-sidebar-row-active-indicator: transparent;
+  --wr-sidebar-row-active-badge-bg: rgb(255 255 255 / 45%);
+  --wr-sidebar-row-nested-active-bg: #{$gel};
+  --wr-sidebar-badge-bg: color-mix(in srgb, #{$ink} 10%, transparent);
+  --wr-sidebar-badge-color: #{$ink};
+  --wr-sidebar-badge-hover-bg: color-mix(in srgb, #{$ink} 16%, transparent);
+  --wr-sidebar-badge-primary-bg: #{$main-soft};
+  --wr-sidebar-badge-primary-color: #{$main-ink};
+  --wr-sidebar-badge-danger-bg: var(--wr-color-danger-soft);
+  --wr-sidebar-badge-danger-color: var(--wr-color-danger-ink);
+  --wr-sidebar-toggle-hover-bg: color-mix(in srgb, #{$ink} 16%, transparent);
+  --wr-sidebar-toggle-hover-color: #{$ink};
+  --wr-sidebar-guide: #{$hair};
+
+  &.wr-sidebar--active-neutral {
+    --wr-sidebar-row-active-bg: #{$gel};
+    --wr-sidebar-row-active-color: #{$on-main};
+    --wr-sidebar-row-active-icon: #{$on-main};
+    --wr-sidebar-row-active-indicator: transparent;
+  }
+}
+
+// The current row keeps its gel under the pointer, a step lighter.
+#{$scope} .wr-sidebar__row--active {
+  @include gel-material;
+  --wr-sidebar-row-active-shadow: inset 0 0 0 1px #{$edge};
+  --wr-sidebar-row-active-font-weight: 400;
+  --wr-sidebar-row-hover-bg: #{$gel};
+  --wr-sidebar-subtitle-color: #{$on-main};
+  --wr-sidebar-chevron: #{$on-main};
+  --wr-sidebar-badge-color: #{$on-main};
+  --wr-sidebar-badge-primary-bg: rgb(255 255 255 / 45%);
+  --wr-sidebar-badge-primary-color: #{$on-main};
+  --wr-sidebar-badge-danger-bg: rgb(255 255 255 / 45%);
+  --wr-sidebar-badge-danger-color: #{$on-main};
+  --wr-focus-ring-color: #{$on-main};
+
+  &:hover {
+    --wr-ratzlaff-lift: 4.5%;
+  }
+}
+
+// The gel lies behind the icon of the current item, and its label stands on
+// the bar. A row of the sheet is gel from edge to edge.
+#{$scope} :is(.wr-bottom-nav, .wr-bottom-nav__sheet) {
+  --wr-bottom-nav-border: #{$line};
+  --wr-bottom-nav-current-color: #{$main-ink};
+  --wr-bottom-nav-current-icon-color: #{$on-main};
+  --wr-bottom-nav-current-bg: #{$gel};
+  --wr-bottom-nav-row-hover-bg: #{$sunk};
+}
+
+#{$scope} .wr-bottom-nav__row--current {
+  --wr-bottom-nav-current-color: #{$on-main};
+}
+
+#{$scope} .wr-anchor {
+  --wr-anchor-border: #{$hair};
+  --wr-anchor-link-active-color: #{$main-ink};
+  --wr-anchor-link-active-indicator: #{$main};
+}
+
+// A chosen row is white on blue, and keeps that under the pointer.
+#{$scope} .wr-list {
+  --wr-list-hover-bg: var(--wr-ratzlaff-row-hover);
+  --wr-list-active-bg: var(--wr-ratzlaff-row-hover);
+  --wr-list-selected-bg: var(--wr-ratzlaff-row-flat);
+  --wr-list-selected-color: #{$on-row};
+  --wr-list-selected-font-weight: 400;
+  --wr-list-divider-color: #{$hair};
+  --wr-list-aside-color: #{$muted};
+}
+
+#{$scope} .wr-list__item--selected {
+  --wr-list-hover-bg: var(--wr-ratzlaff-row-flat);
+  --wr-list-active-bg: var(--wr-ratzlaff-row-flat);
+  --wr-list-aside-color: #{$on-row};
+  --wr-color-on-surface-muted: color-mix(in srgb, #{$on-row} 86%, transparent);
+  --wr-focus-ring-color: #{$on-row};
+}
+
+#{$scope} :is(.wr-tree, .wr-tree-panel) {
+  --wr-tree-row-hover-bg: var(--wr-ratzlaff-row-hover);
+  --wr-tree-row-selected-bg: var(--wr-ratzlaff-row-flat);
+  --wr-tree-row-selected-color: #{$on-row};
+}
+
+#{$scope} :is(.wr-tree__row--selected:not([aria-checked]), .wr-tree__sticky-row--selected) {
+  --wr-tree-row-hover-bg: var(--wr-ratzlaff-row-flat);
+  --wr-focus-ring-color: #{$on-row};
+}
+
+#{$scope} .wr-tree-panel {
+  --wr-tree-panel-border: #{$line};
+}
+
+#{$scope} .wr-mention-panel {
+  --wr-mention-panel-border: #{$line};
+  --wr-mention-panel-option-hover-bg: var(--wr-ratzlaff-row-hover);
+  --wr-mention-panel-option-active-bg: var(--wr-ratzlaff-row-hover);
+  --wr-mention-panel-option-cursor: #{$main};
+}
+
+// What opens from a field: a ruled sheet. The row under the pointer is pale
+// blue, and the chosen one white on blue.
+#{$scope} .wr-select-panel {
+  --wr-select-panel-bg: var(--wr-ratzlaff-menu), #{$card};
+  --wr-select-panel-border: #{$line};
+  --wr-select-panel-radius: 0.4375rem;
+  // A row runs from edge to edge, as in a menu.
+  --wr-select-panel-padding: 0px;
+  --wr-select-panel-select-all-box-border: #{$plastic-edge};
+  --wr-select-panel-select-all-box-on-bg: #{$main};
+  --wr-select-panel-select-all-hover-bg: var(--wr-ratzlaff-row-hover);
+  --wr-select-panel-select-all-cursor: #{$main};
+  --wr-option-radius: 0px;
+  --wr-option-font-weight: 400;
+  --wr-option-hover-bg: var(--wr-ratzlaff-row-hover);
+  --wr-option-selected-bg: #{$row};
+  --wr-option-selected-color: #{$on-row};
+  --wr-option-cursor: #{$main};
+
+  // The pinned first row lays the panel's fill under itself as a colour.
+  .wr-select-panel__select-all {
+    --wr-select-panel-bg: #{$card};
+  }
+
+  .wr-option--selected {
+    --wr-option-hover-bg: #{$row};
+    --wr-option-cursor: #{$on-row};
+    --wr-color-on-surface-muted: color-mix(in srgb, #{$on-row} 86%, transparent);
+  }
+}
+
+#{$scope} .wr-select-frame {
+  --wr-select-frame-border: #{$line};
+  --wr-select-frame-radius: 0.4375rem;
+}
+
+#{$scope} .wr-cascader-panel {
+  --wr-cascader-panel-border: #{$line};
+  --wr-cascader-col-border: #{$hair};
+  --wr-cascader-opt-radius: 0px;
+  --wr-cascader-opt-active-bg: #{$row};
+  --wr-cascader-opt-active-color: #{$on-row};
+}
+
+// A menu: the row under the pointer is white on blue.
+#{$scope} .wr-dropdown-menu {
+  --wr-dropdown-bg: var(--wr-ratzlaff-menu), #{$card};
+  --wr-dropdown-border: #{$line};
+  --wr-dropdown-radius: 0.4375rem;
+  --wr-dropdown-padding: 5px 0;
+  --wr-dropdown-divider-bg: #{$hair};
+}
+
+#{$scope} .wr-dropdown-item {
+  --wr-dropdown-item-radius: 0px;
+  --wr-dropdown-item-padding-x: 1rem;
+  --wr-dropdown-item-icon-color: #{$ink};
+  --wr-dropdown-item-bg-hover: #{$row};
+
+  &:is(:hover, :focus-visible, [aria-expanded='true']):not(.wr-dropdown-item--disabled) {
+    --wr-dropdown-item-color: #{$on-row};
+    --wr-dropdown-item-icon-color: #{$on-row};
+    --wr-dropdown-item-check-color: #{$on-row};
+    --wr-dropdown-item-chevron-color: #{$on-row};
+    --wr-color-on-surface-muted: color-mix(in srgb, #{$on-row} 86%, transparent);
+    --wr-focus-ring-color: #{$on-row};
+  }
+}
+
+#{$scope} .wr-context-menu {
+  --wr-context-menu-bg: var(--wr-ratzlaff-menu), #{$card};
+  --wr-context-menu-border: #{$line};
+  --wr-context-menu-radius: 0.4375rem;
+}
+
+#{$scope} .wr-context-menu-item {
+  --wr-context-menu-item-radius: 0px;
+  --wr-context-menu-item-hover-bg: #{$row};
+  --wr-context-menu-item-hover-color: #{$on-row};
+  --wr-context-menu-item-chevron-hover-color: #{$on-row};
+
+  &:is(:hover, :focus-visible, [aria-expanded='true']) {
+    --wr-color-on-surface-muted: color-mix(in srgb, #{$on-row} 86%, transparent);
+    --wr-focus-ring-color: #{$on-row};
+  }
+}
+
+#{$scope} .wr-context-menu-divider {
+  --wr-context-menu-divider-bg: #{$hair};
+}
+
+// Messages. The tint of the kind with a light down to its middle, a line of
+// the kind round it, and the sign in a ball.
+@function alert-plate($soft) {
+  @return linear-gradient(
+      light-dark(rgb(255 255 255 / 82%), rgb(255 255 255 / 11%)),
+      light-dark(rgb(255 255 255 / 25%), rgb(255 255 255 / 4%)) 48%,
+      transparent 50%,
+      light-dark(rgb(255 255 255 / 63%), rgb(255 255 255 / 8%))
+    ),
+    #{$soft};
+}
+
+@mixin alert-kind($name) {
+  --wr-alert-bg: #{alert-plate(var(--wr-color-#{$name}-soft))};
+  --wr-alert-border: color-mix(in srgb, var(--wr-color-#{$name}), #000 12%);
+  --wr-alert-title: #{$ink};
+  --wr-alert-close: #{$ink};
+  --wr-alert-icon-color: var(--wr-color-#{$name}-contrast);
+  --wr-alert-icon-bg: #{ball(var(--wr-color-#{$name}))};
+  --wr-alert-icon-border: 1px solid color-mix(in srgb, var(--wr-color-#{$name}), #000 38%);
+}
+
+#{$scope} .wr-alert {
+  @include alert-kind(info);
+  --wr-alert-radius: var(--wr-border-radius-base);
+  --wr-alert-shadow: 0 2px 4px rgb(0 0 0 / 13%);
+  --wr-alert-message: #{$ink};
+  --wr-alert-close-hover-bg: color-mix(in srgb, #{$ink} 10%, transparent);
+  --wr-alert-padding-y: 0.875rem;
+  --wr-alert-gap: 0.8125rem;
+  --wr-alert-body-gap: 0px;
+  --wr-alert-icon-size: 0.875rem;
+  --wr-alert-icon-width: 1.625rem;
+  --wr-alert-icon-height: 1.625rem;
+  --wr-alert-icon-padding: 5px;
+  --wr-alert-icon-margin: -1px 0 0;
+  --wr-alert-icon-radius: 50%;
+
+  &.wr-alert--neutral {
+    --wr-alert-bg: #{alert-plate($sunk)};
+    --wr-alert-border: #{$line};
+    --wr-alert-title: #{$ink};
+    --wr-alert-message: #{$ink};
+    --wr-alert-close: #{$ink};
+    --wr-alert-icon-color: #{$ink};
+    --wr-alert-icon-bg: var(--wr-ratzlaff-bead);
+    --wr-alert-icon-border: 1px solid #{$plastic-edge};
+  }
+
+  // No connection: a dark plate, and what stands on it is light.
+  &.wr-alert--offline {
+    --wr-alert-bg: linear-gradient(light-dark(#5a6068, #6a7079), light-dark(#30343a, #4b515a));
+    --wr-alert-border: light-dark(#15171a, #15171a);
+    --wr-alert-title: #ffffff;
+    --wr-alert-message: #ffffff;
+    --wr-alert-close: #ffffff;
+    --wr-alert-close-hover-bg: rgb(255 255 255 / 18%);
+    --wr-alert-icon-color: #14171b;
+    --wr-alert-icon-bg: #{ball(#d2d6da)};
+    --wr-alert-icon-border: 1px solid #15171a;
+    --wr-focus-ring-color: #ffffff;
+  }
+}
+
+// The sign the alert draws itself drops its outline: the ball is one.
+#{$scope} .wr-alert svg.wr-alert__icon {
+  --wr-alert-icon-frame: none;
+  --wr-alert-icon-padding: 0;
+}
+
+// These two signs stand off the middle of the outline they had.
+#{$scope} .wr-alert--success {
+  --wr-alert-icon-sign-transform: translate(-3.5px, 3px);
+}
+
+#{$scope} .wr-alert--warning {
+  --wr-alert-icon-sign-transform: translateY(-1px);
+}
+
+@each $name in $intents {
+  #{$scope} .wr-alert.wr-alert--#{$name} {
+    @include alert-kind($name);
+  }
+}
+
+// A toast and a tooltip are pale yellow notes.
+#{$scope} .wr-toast {
+  --wr-toast-bg: #{$night};
+  --wr-toast-border: #{$night-edge};
+  --wr-toast-stripe: transparent;
+  --wr-toast-accent: #{$on-night};
+  --wr-toast-title: #{$on-night};
+  --wr-toast-message: #{$on-night};
+  --wr-toast-radius: 0.3125rem;
+  --wr-toast-shadow: 0 7px 16px rgb(0 0 0 / 33%);
+  --wr-toast-title-font-weight: 600;
+  --wr-toast-action-color: #{$on-night};
+  --wr-toast-action-font-weight: 600;
+  --wr-toast-action-hover-bg: var(--wr-ratzlaff-night-hover);
+  --wr-toast-action-icon-color: #{$on-night};
+  --wr-toast-action-icon-hover-color: #{$on-night};
+  --wr-focus-ring-color: var(--wr-ratzlaff-focus-on-night);
+}
+
+@each $name in $intents {
+  #{$scope} .wr-toast.wr-toast--#{$name} {
+    --wr-toast-stripe: transparent;
+    --wr-toast-accent: var(--wr-ratzlaff-#{$name}-on-night);
+    --wr-toast-action-color: #{$on-night};
+  }
+}
+
+#{$scope} .wr-toast-host__close-all {
+  --wr-toast-host-close-all-bg: #{$card};
+  --wr-toast-host-close-all-border: #{$line};
+  --wr-toast-host-close-all-color: #{$ink};
+  --wr-toast-host-close-all-hover-border: #{$ink};
+  --wr-toast-host-close-all-radius: var(--wr-border-radius-pill);
+  --wr-toast-host-close-all-font-weight: 400;
+}
+
+#{$scope} .wr-tooltip:not(.wr-chart-tooltip) {
+  --wr-tooltip-bg: #{$night};
+  --wr-tooltip-color: #{$on-night};
+  --wr-tooltip-border: #{$night-edge};
+  --wr-tooltip-shadow: 0 3px 6px rgb(0 0 0 / 27%);
+  --wr-tooltip-radius: 0.125rem;
+  --wr-tooltip-font-size: 0.8125rem;
+}
+
+#{$scope} .wr-chart-tooltip {
+  --wr-tooltip-border: #{$line};
+  --wr-tooltip-radius: 0.3125rem;
+}
+
+// Charts: bars lit along one side like tubes of glass, a 4px line over a pale
+// fill, and a ring that casts a shadow.
+#{$scope} .wr-bar-chart {
+  // rtl-ok: the light falls from the left in both directions, as on every tube.
+  --wr-bar-chart-bar-image: linear-gradient(
+    90deg,
+    color-mix(in srgb, #fff calc(var(--wr-ratzlaff-gloss) * 72%), transparent) 4%,
+    color-mix(in srgb, #fff calc(var(--wr-ratzlaff-gloss) * 14%), transparent) 34%,
+    transparent 52%,
+    rgb(0 0 0 / 20%)
+  );
+
+  &.wr-bar-chart--horizontal {
+    --wr-bar-chart-bar-image: linear-gradient(
+      color-mix(in srgb, #fff calc(var(--wr-ratzlaff-gloss) * 72%), transparent) 4%,
+      color-mix(in srgb, #fff calc(var(--wr-ratzlaff-gloss) * 14%), transparent) 34%,
+      transparent 52%,
+      rgb(0 0 0 / 20%)
+    );
+  }
+
+  .wr-bar-chart__value {
+    --wr-bar-chart-value-color: #{$ink};
+  }
+}
+
+#{$scope} .wr-line-chart {
+  --wr-line-chart-line-width: 4px;
+  --wr-line-chart-area-opacity: 0.16;
+
+  &.wr-line-chart--stacked {
+    --wr-line-chart-area-opacity: 0.3;
+  }
+}
+
+#{$scope} .wr-donut-chart {
+  --wr-donut-chart-slice-gap-color: #{$page};
+  --wr-donut-chart-filter: drop-shadow(0 7px 9px rgb(0 0 0 / 27%));
+
+  .wr-donut-chart__center-value {
+    --wr-donut-chart-center-value-font-weight: 400;
+  }
+}
+
+#{$scope} .wr-chart-legend {
+  --wr-chart-legend-dot-size: 0.6875rem;
+  --wr-chart-legend-dot-image: radial-gradient(ellipse 60% 36% at 50% 24%, rgb(255 255 255 / 80%), transparent);
+  --wr-chart-legend-color: #{$ink};
+  --wr-chart-legend-value-color: #{$ink};
+  --wr-chart-legend-value-margin: auto;
+  --wr-chart-legend-value-font-weight: 600;
+  --wr-chart-legend-toggle-hover-bg: #{$sunk};
+  --wr-chart-legend-toggle-radius: var(--wr-border-radius-pill);
+}
+
+#{$scope} .wr-statistic {
+  --wr-statistic-value-font-size: 1.5625rem;
+  --wr-statistic-value-font-weight: 400;
+  --wr-statistic-label-color: #{$muted};
+  --wr-statistic-hover-bg: #{$sunk};
+  --wr-statistic-pressed-bg: #{$main-soft};
+  --wr-statistic-pressed-border: #{$main-ink};
+}
+
+// A tag is a capsule of gel in the colour of its role, and a plain one is
+// plastic. An outlined one is a line and a word in the ink of its role.
+$tag-framed: ".wr-tag--outlined, [outlined]:not([outlined='false'])";
+$tag-quiet: ".wr-tag--transparent, [transparent]:not([transparent='false'])";
+
+#{$scope} .wr-tag {
+  --wr-tag-bg: #{$plastic};
+  --wr-tag-border: #{$plastic-edge};
+  --wr-tag-color: #{$ink};
+  --wr-tag-radius: var(--wr-border-radius-pill);
+  --wr-tag-font-weight: 400;
+  --wr-tag-padding-x: 0.6875rem;
+  --wr-tag-remove-hover-bg: color-mix(in srgb, currentcolor 18%, transparent);
+  --wr-tag-selected-bg: #{$gel};
+  --wr-tag-selected-border: #{$edge};
+  --wr-tag-selected-color: #{$on-main};
+
+  &:is(.wr-tag--sm, [size='sm']) {
+    --wr-tag-padding-x: 0.5rem;
+  }
+
+  &:is(.wr-tag--lg, [size='lg']) {
+    --wr-tag-padding-x: 0.875rem;
+  }
+
+  &:is(.wr-tag--rounded, [rounded]:not([rounded='false'])) {
+    &:is(.wr-tag--sm, [size='sm']) {
+      --wr-tag-padding-x: 0.5rem;
+    }
+
+    &:is(.wr-tag--lg, [size='lg']) {
+      --wr-tag-padding-x: 0.875rem;
+    }
+  }
+
+  &:is(#{$tag-framed}) {
+    --wr-tag-bg: #{$card};
+    --wr-tag-border: #{$line};
+  }
+
+  // A quiet tag: a tint with no rim and no light.
+  &:is(#{$tag-quiet}) {
+    --wr-tag-bg: #{$sunk};
+    --wr-tag-border: transparent;
+  }
+}
+
+@each $name in $intents {
+  #{$scope} .wr-tag:is(.wr-tag--#{$name}, [color='#{$name}']) {
+    --wr-ratzlaff-tint: var(--wr-color-#{$name});
+    --wr-tag-color: var(--wr-color-#{$name}-contrast);
+    --wr-tag-bg: #{$gel};
+    --wr-tag-border: #{$edge};
+    --wr-tag-selected-bg: #{$gel};
+    --wr-tag-selected-border: #{$edge};
+    --wr-tag-selected-color: var(--wr-color-#{$name}-contrast);
+
+    &:is(#{$tag-framed}) {
+      --wr-tag-color: var(--wr-color-#{$name}-ink);
+      --wr-tag-bg: #{$card};
+      --wr-tag-border: var(--wr-color-#{$name}-ink);
+    }
+
+    &:is(#{$tag-quiet}) {
+      --wr-tag-color: var(--wr-color-#{$name}-ink);
+      --wr-tag-bg: var(--wr-color-#{$name}-soft);
+      --wr-tag-border: transparent;
+    }
+  }
+}
+
+#{$scope} .wr-badge {
+  --wr-badge-font-weight: 600;
+  --wr-badge-radius: var(--wr-border-radius-pill);
+  --wr-badge-image: var(--wr-ratzlaff-bead-image);
+  --wr-badge-shadow: #{inset($plastic-edge)};
+  --wr-badge-color: #{$ink};
+
+  &.wr-badge--outlined {
+    --wr-badge-bg: transparent;
+    --wr-badge-image: none;
+    --wr-badge-border: #{$line};
+    --wr-badge-color: #{$ink};
+  }
+}
+
+@each $name in $intents {
+  #{$scope} .wr-badge.wr-badge--#{$name} {
+    --wr-ratzlaff-tint: var(--wr-color-#{$name});
+    --wr-badge-image: #{$gel-image};
+    --wr-badge-shadow: #{inset($edge)};
+    --wr-badge-color: var(--wr-color-#{$name}-contrast);
+
+    &.wr-badge--outlined {
+      --wr-badge-image: none;
+      --wr-badge-border: var(--wr-color-#{$name}-ink);
+      --wr-badge-color: var(--wr-color-#{$name}-ink);
+    }
+  }
+}
+
+#{$scope} .wr-typography {
+  --wr-typography-code-bg: #{$sunk};
+
+  @for $level from 1 through 6 {
+    &.wr-typography--h#{$level} {
+      --wr-typography-font-weight: 400;
+    }
+  }
+}
+
+#{$scope} .wr-typeset {
+  --wr-typeset-headings-font-weight: 400;
+}
+
+// A face is round.
+#{$scope} .wr-avatar {
+  --wr-avatar-radius: 50%;
+  --wr-avatar-squircle-radius: 50%;
+
+  &.wr-avatar--square {
+    --wr-avatar-radius: 0px;
+  }
+}
+
+// One with no picture is a ball: plastic, or the gel of its role.
+#{$scope} .wr-avatar:not(.wr-avatar--loaded) {
+  --wr-avatar-ring: #{$plastic-edge};
+  --wr-avatar-image: var(--wr-ratzlaff-bead-image);
+  --wr-avatar-initials-color: #{$ink};
+  --wr-avatar-initials-weight: 600;
+  --wr-avatar-content-color: #{$ink};
+}
+
+@each $name in $intents {
+  #{$scope} .wr-avatar.wr-avatar--tint-#{$name}:not(.wr-avatar--loaded) {
+    --wr-ratzlaff-tint: var(--wr-color-#{$name});
+    --wr-avatar-ring: #{$edge};
+    --wr-avatar-bg: var(--wr-color-#{$name});
+    --wr-avatar-image: #{$gel-image};
+    --wr-avatar-initials-color: var(--wr-color-#{$name}-contrast);
+    --wr-avatar-content-color: var(--wr-color-#{$name}-contrast);
+  }
+}
+
+#{$scope} .wr-avatar-group {
+  --wr-avatar-group-ring-color: #{$page};
+  --wr-avatar-group-more-bg: #{$sunk};
+  --wr-avatar-group-more-color: #{$ink};
+}
+
+#{$scope} .wr-timeline-item {
+  --wr-timeline-item-connector: #{$hair};
+}
+
+#{$scope} .wr-card {
+  --wr-card-border: #{$hair};
+  --wr-card-header-font-weight: 600;
+}
+
+#{$scope} .wr-collapse {
+  --wr-collapse-border: #{$hair};
+  --wr-collapse-header-font-weight: 600;
+  --wr-collapse-header-hover-bg: #{$sunk};
+
+  &.wr-collapse--flat {
+    --wr-collapse-header-hover-bg: transparent;
+  }
+}
+
+// Windows are ruled in fine stripes, and cast one deep shadow.
+#{$scope} .wr-dialog-panel {
+  --wr-dialog-bg: #{$stripes};
+  --wr-dialog-panel-border: #{$plastic-edge};
+  --wr-dialog-border: #{$hair};
+  --wr-dialog-radius: var(--wr-border-radius-base);
+  --wr-dialog-padding-x: 1.625rem;
+  --wr-dialog-padding-y: 1.5rem;
+  --wr-dialog-title-font-size: 1.25rem;
+  --wr-dialog-title-font-weight: 400;
+  --wr-dialog-title-line-height: 1.5625rem;
+  --wr-dialog-content-color: #{$ink};
+  --wr-dialog-close-hover-bg: #{$sunk};
+
+  &.wr-dialog-panel--sm {
+    --wr-dialog-padding-x: 1.125rem;
+    --wr-dialog-padding-y: 1rem;
+    --wr-dialog-title-font-size: 1.0625rem;
+    --wr-dialog-title-line-height: 1.375rem;
+  }
+
+  &.wr-dialog-panel--lg {
+    --wr-dialog-padding-x: 2rem;
+    --wr-dialog-padding-y: 1.75rem;
+    --wr-dialog-title-font-size: 1.5rem;
+    --wr-dialog-title-line-height: 1.875rem;
+  }
+}
+
+#{$scope} .wr-drawer__panel {
+  --wr-drawer-panel-border: #{$plastic-edge};
+}
+
+#{$scope} .wr-drawer__title {
+  --wr-drawer-title-border: #{$hair};
+  --wr-drawer-title-font-weight: 400;
+}
+
+#{$scope} .wr-drawer__close {
+  --wr-drawer-close-hover-bg: #{$sunk};
+}
+
+#{$scope} .wr-drawer__footer {
+  --wr-drawer-footer-border: #{$hair};
+}
+
+#{$scope} .wr-window {
+  --wr-window-bg: #{$stripes};
+  --wr-window-border: #{$plastic-edge};
+  --wr-window-chrome-bg: var(--wr-ratzlaff-chrome);
+  --wr-window-chrome-color: #{$ink};
+  --wr-window-chrome-inactive-bg: var(--wr-ratzlaff-chrome-flat);
+  --wr-window-chrome-inactive-color: #{$muted};
+
+  .wr-window__title {
+    --wr-window-title-font-weight: 400;
+  }
+
+  .wr-window__status-bar {
+    --wr-window-status-bar-bg: var(--wr-ratzlaff-chrome-flat);
+  }
+}
+
+#{$scope} .wr-command-palette__panel {
+  --wr-command-palette-panel-border: #{$plastic-edge};
+  --wr-command-palette-search-border: #{$hair};
+  --wr-command-palette-footer-border: #{$hair};
+
+  .wr-command-palette__option {
+    --wr-command-palette-option-radius: 0.3125rem;
+    --wr-command-palette-option-active-bg: #{$row};
+    --wr-command-palette-option-active-color: #{$on-row};
+    --wr-command-palette-option-icon-active-color: #{$on-row};
+  }
+
+  .wr-command-palette__option-label {
+    --wr-command-palette-option-label-font-weight: 400;
+  }
+}
+
+#{$scope} .wr-popover-overlay > * {
+  --wr-popover-border: #{$line};
+}
+
+#{$scope} .wr-popconfirm {
+  --wr-popconfirm-border: #{$line};
+}
+
+#{$scope} .wr-tour-popup {
+  --wr-tour-popup-border: #{$line};
+  --wr-tour-popup-title-font-weight: 600;
+}

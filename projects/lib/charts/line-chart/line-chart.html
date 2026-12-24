@@ -98,6 +98,7 @@
             [attr.stroke]="s.color"
             [attr.stroke-dasharray]="s.dash || null"
             [attr.data-wr-series]="s.index"
+            [attr.data-wr-lone]="s.lone ? '' : null"
             stroke-linecap="round"
             stroke-linejoin="round"
             vector-effect="non-scaling-stroke"
@@ -115,6 +116,31 @@
               fill="none"
               [attr.stroke]="s.color"
               [attr.data-wr-series]="s.index"
+              stroke-linecap="round"
+              vector-effect="non-scaling-stroke"
+            />
+          }
+        }
+
+        <!-- The last point of each series, over every line. It has no width until a
+             stylesheet gives `--wr-line-chart-end-size` one, so by default nothing is
+             painted. The ring is a wider stroke under the mark, as on a hover marker. -->
+        @for (s of drawn(); track s.index) {
+          @if (s.end) {
+            <path
+              class="wr-line-chart__end-ring"
+              [attr.d]="s.end"
+              fill="none"
+              [attr.data-wr-series]="s.index"
+              stroke-linecap="round"
+              vector-effect="non-scaling-stroke"
+            />
+            <path
+              class="wr-line-chart__end"
+              [attr.d]="s.end"
+              fill="none"
+              [attr.data-wr-series]="s.index"
+              [style.--wr-line-chart-series-color]="s.color"
               stroke-linecap="round"
               vector-effect="non-scaling-stroke"
             />

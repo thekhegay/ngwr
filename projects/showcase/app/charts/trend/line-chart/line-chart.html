@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Line Chart"
-  updated="17.4.0"
+  updated="17.12.0"
   description="One or more series of values as lines or as an area chart, overlaid or stacked."
   [keywords]="['line-chart', 'wr-line-chart', 'area-chart', 'stacked-area']"
   [labels]="['Component']"
@@ -27,6 +27,32 @@
   >
     <ngwr-doc-snippet [code]="snippets.stacked">
       <wr-line-chart style="width: 100%" [series]="channels" [xLabels]="xLabels" showArea stacked />
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+  <ngwr-doc-section
+    title="Smooth"
+    description="`smooth` draws each line as a curve through its points. The curve never passes the two values it runs between, so it adds no peak. The fill and the stack follow it; the dots and the tooltip stay on the points. A series dense enough for `decimate` stays straight."
+  >
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.smooth },
+        { label: 'TS', language: 'angular-ts', code: snippets.smoothTs },
+      ]"
+    >
+      <div class="ngwr-demo-pair">
+        <div>
+          <p class="ngwr-demo-pair__caption">
+            <code>smooth</code>
+          </p>
+          <wr-line-chart [series]="series" [xLabels]="xLabels" [height]="180" smooth />
+        </div>
+        <div>
+          <p class="ngwr-demo-pair__caption">
+            <code>smooth showArea stacked</code>
+          </p>
+          <wr-line-chart [series]="channels" [xLabels]="xLabels" [height]="180" smooth showArea stacked />
+        </div>
+      </div>
     </ngwr-doc-snippet>
   </ngwr-doc-section>
   <ngwr-doc-section

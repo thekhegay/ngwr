@@ -160,6 +160,15 @@ export class WrLineChartHarness extends ComponentHarness {
     return (await this.host()).hasClass('wr-line-chart--stacked');
   }
 
+  /**
+   * Whether the lines are drawn as curves (`smooth`), read off the `wr-line-chart--smooth`
+   * modifier. Not whether a line bends: a path's `d` is not read, for the reason given in
+   * the class note.
+   */
+  async isSmooth(): Promise<boolean> {
+    return (await this.host()).hasClass('wr-line-chart--smooth');
+  }
+
   /** Whether the hidden data table is rendered (`dataTable`). */
   async hasDataTable(): Promise<boolean> {
     return (await this.locatorForOptional('.wr-chart-table')()) !== null;

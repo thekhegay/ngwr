@@ -556,6 +556,11 @@ export class WrBarChart {
   /** How wide the row of category names is, in px: 0 until it is laid out, and lying down. */
   private readonly labelsSize = useChartSize(this.labelsEl);
 
+  private readonly labelProbe = viewChild<ElementRef<HTMLElement>>('labelProbe');
+
+  /** The first probe's box, which moves when a font is set later, by a theme for one. */
+  private readonly probeSize = useChartSize(this.labelProbe);
+
   /** How wide the longest category name is, in px: 0 until it is measured. */
   private readonly labelWidth = signal(0);
 
@@ -569,6 +574,7 @@ export class WrBarChart {
       const row = this.labelsEl()?.nativeElement;
       this.labelProbes();
       this.labelsSize();
+      this.probeSize();
       if (!row) return;
       let width = 0;
       for (const probe of row.querySelectorAll('.wr-bar-chart__label-probe')) {
@@ -979,6 +985,15 @@ export class WrBarChart {
    * zero only where one of `lines` does.
    */
   protected readonly zero = computed(() => short(this.at(0)));
+
+  /**
+   * One step of the grid as a share of the value axis, for a theme whose bar repeats a
+   * pattern at every tick. The whole axis when no tick is drawn.
+   */
+  protected readonly step = computed(() => {
+    const { lo, hi, step } = this.scale();
+    return hi > lo ? short(Math.min(1, step / (hi - lo))) : 1;
+  });
 
   /**
    * The longest values printed past each end of the axis: the room the plot keeps beyond

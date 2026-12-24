@@ -17,9 +17,9 @@
       Mirrors `WrTheme` + `WrStorage` exactly: key `wr-theme` (empty prefix),
       value stored as a JSON envelope `{"v":"dark"}` with an optional `e`
       expiry. Anything but `light` / `dark` writes nothing and leaves auto.
-      The named theme from the header (`ramsive`) is read the same way from
-      `wr-theme-name` and lands as `data-wr-theme`; an empty string is a stored
-      "no theme".
+      The named theme from the header (`ramsive`, `brockinger`, `rodkovsky`, `danneburn`, `tanakoike`, `beckston`, `ratzlaff`, `kare`, `tufte`, `yamaeda`, `imhof`, `howlivan`) is read the same
+      way from `wr-theme-name` and lands as `data-wr-theme`; an empty string is a
+      stored "no theme".
 
       The library ships this recipe as `wrThemePrePaintScript()` from
       `ngwr/theme`, and `theme/pre-paint.spec.ts` runs BOTH against the same
@@ -51,6 +51,28 @@
         } catch (e) {
           /* storage blocked (private mode / sandboxed iframe) — stay on auto */
         }
+      })();
+    </script>
+
+    <!--
+      A theme showcase page is prerendered in its own theme, named in
+      `data-ngwr-worn` by `WornTheme` (`#core/services`), with the stylesheet of
+      that theme linked. The script above has just put the reader's own theme over
+      it, so this one puts the page's back.
+
+      On any other page it links the stylesheet of the reader's theme, which only
+      the parser can make the first paint wait for: hence `document.write`.
+    -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var worn = root.getAttribute('data-ngwr-worn');
+        if (worn) {
+          root.setAttribute('data-wr-theme', worn);
+          return;
+        }
+        var name = root.getAttribute('data-wr-theme');
+        if (name) document.write('<link rel="stylesheet" href="theme-' + name + '.css">');
       })();
     </script>
 

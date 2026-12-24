@@ -142,6 +142,7 @@
     inset: var(--wr-radar-chart-gutter-y) var(--wr-radar-chart-gutter-x);
     pointer-events: none;
     font-size: var(--wr-radar-chart-label-font-size);
+    font-weight: var(--wr-chart-label-weight);
     line-height: var(--wr-radar-chart-label-line-height);
   }
 

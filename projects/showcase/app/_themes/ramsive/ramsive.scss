@@ -1,0 +1,39 @@
+@use 'lib/styles/breakpoints' as bp;
+
+.ngwr-ramsive {
+  padding-block: 4.5rem 1.25rem;
+
+  @include bp.media-down(md) {
+    padding-block-start: 2.5rem;
+  }
+
+  &__intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem 1.25rem;
+    margin-block-end: 3rem;
+
+    @include bp.media-up(lg) {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+      align-items: end;
+    }
+
+    p {
+      margin: 0;
+      color: var(--wr-color-on-surface-muted);
+      line-height: 1.5;
+    }
+
+    strong {
+      color: var(--wr-color-on-surface);
+      font-weight: 600;
+    }
+  }
+
+  &__title {
+    font-size: clamp(3.5rem, 12vw, 8rem);
+    font-weight: 300;
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+  }
+}

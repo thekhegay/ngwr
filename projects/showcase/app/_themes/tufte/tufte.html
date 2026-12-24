@@ -1,0 +1,23 @@
+<ngwr-theme-page name="tufte" label="Tufte" layout="book" [notes]="notes" [guide]="guide" [signs]="signs">
+  <ngwr-tufte-poster themePoster />
+
+  <ngwr-theme-section
+    title="A report"
+    note="A chart the size of a word stands in the line, and the notes stand in the margin."
+    [parts]="report"
+  >
+    <ngwr-tufte-report />
+  </ngwr-theme-section>
+
+  <ngwr-theme-section
+    title="Small multiples"
+    note="Six goods over twelve weeks, on one scale. The others stay pale, so there is something to compare with."
+    [parts]="multiples"
+  >
+    <ngwr-tufte-multiples />
+  </ngwr-theme-section>
+
+  <ngwr-theme-section title="At work" note="Almost no frames and no fills. Alignment holds the rows." [parts]="shop">
+    <ngwr-theme-shop [url]="url" [signs]="signs" />
+  </ngwr-theme-section>
+</ngwr-theme-page>

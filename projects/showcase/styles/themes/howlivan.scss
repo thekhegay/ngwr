@@ -1,0 +1,42 @@
+@use '../../../lib/themes/howlivan';
+
+// What the site draws by hand wears the material of the theme too. Each reader
+// falls back to the default look.
+:root[data-wr-theme='howlivan'] {
+  --ngwr-key-bg: var(--wr-color-canvas);
+  --ngwr-key-bg-hover: var(--wr-color-hover);
+  --ngwr-key-border: var(--wr-border-base);
+  --ngwr-key-shadow: none;
+  --ngwr-card-shadow: none;
+  --ngwr-round: 0;
+  --ngwr-tab-active: var(--wr-color-primary-ink);
+  --ngwr-nav-active-bg: var(--wr-color-primary);
+  --ngwr-nav-active-hover-bg: var(--wr-color-primary);
+  --ngwr-hover-edge: var(--wr-border-strong);
+  --ngwr-hover-bg: var(--wr-color-hover);
+  --ngwr-hover-ink: var(--wr-color-on-surface);
+
+  // The current section is a plane of blue, as the current row beside it.
+  ngwr-header a {
+    --ngwr-tab-active: var(--wr-color-primary-contrast);
+  }
+
+  // White is for what is read or typed into, so a demo lies on the page. A
+  // chart keeps its paper: its colours are measured on white.
+  :is(ngwr-doc-overview, ngwr-doc-snippet):not(:has([class*='-chart'], .wr-gauge, .wr-sparkline, .wr-meter-group)),
+  ngwr-doc-playground .card:not(:has([class*='-chart'], .wr-gauge, .wr-sparkline, .wr-meter-group)) {
+    background: var(--wr-color-canvas);
+  }
+
+  // Code is read, and its muted comments need white under them.
+  ngwr-doc-code {
+    --ngwr-doc-code-bg: var(--wr-color-surface);
+  }
+
+  // The site clears the fill of a first-level row for the bar it draws in the
+  // other themes. White text needs the plane under it.
+  ngwr-sidebar .wr-sidebar .wr-sidebar__row--active {
+    --wr-sidebar-row-active-bg: var(--wr-color-primary);
+    --wr-sidebar-row-active-badge-bg: transparent;
+  }
+}

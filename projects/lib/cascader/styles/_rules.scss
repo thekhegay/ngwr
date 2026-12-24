@@ -18,6 +18,7 @@
   --wr-cascader-border: var(--wr-border-base);
   --wr-cascader-border-hover: var(--wr-border-strong);
   --wr-cascader-shadow: none;
+  --wr-cascader-focus-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-focus-field-halo);
   --wr-cascader-radius: var(--wr-control-radius-md);
   --wr-cascader-padding-y: var(--wr-control-padding-y-md);
   --wr-cascader-padding-x: var(--wr-control-padding-x-md);
@@ -39,6 +40,8 @@
   --wr-cascader-border-focus: var(--wr-color-primary);
   --wr-cascader-placeholder: var(--wr-color-placeholder);
   --wr-cascader-chevron-color: var(--wr-color-on-surface-muted);
+  // The room after the chevron, on top of the padding: below zero it moves to the edge.
+  --wr-cascader-chevron-margin: 0px;
   --wr-cascader-clear-color: var(--wr-color-on-surface-muted);
   --wr-cascader-clear-hover-bg: color-mix(in srgb, var(--wr-color-on-surface) 6%, transparent);
   --wr-cascader-clear-hover-color: var(--wr-color-on-surface);
@@ -191,7 +194,7 @@
 
   &--open &__trigger {
     border-color: var(--wr-cascader-border-focus);
-    box-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-focus-field-halo);
+    box-shadow: var(--wr-cascader-focus-shadow);
   }
 
   &__value,
@@ -215,6 +218,7 @@
 
   &__chevron {
     flex: 0 0 auto;
+    margin-inline-end: var(--wr-cascader-chevron-margin);
     color: var(--wr-cascader-chevron-color);
     transition: transform var(--wr-transition-base);
   }

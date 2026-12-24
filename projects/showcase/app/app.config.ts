@@ -1,6 +1,8 @@
 import {
   type ApplicationConfig,
+  inject,
   provideBrowserGlobalErrorListeners,
+  provideEnvironmentInitializer,
   provideZonelessChangeDetection,
 } from '@angular/core';
 import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
@@ -19,6 +21,7 @@ import { VALIDATION_EN, VALIDATION_RU } from './app.validation';
 import { routing } from './routing';
 
 import { COMMON_ICONS } from '#core/icons';
+import { WornTheme } from '#core/services';
 
 /**
  * A tab opened before a deploy asks for lazy chunks the deploy removed, and the
@@ -79,6 +82,8 @@ export const appConfig: ApplicationConfig = {
     // without re-registering. Page-level `provideWrIcons(...)` adds on
     // top (the lib merges root + element-level multi-providers).
     provideWrIcons([...COMMON_ICONS]),
+    // Before `withTheme()`, which would take the theme a page wears for the reader's own.
+    provideEnvironmentInitializer(() => void inject(WornTheme)),
     provideWr(withDensity(), withTheme()),
     provideWrI18n({ availableLocales: ['en', 'ru'], defaultLocale: 'en' }),
     // ngwr's own strings as a base, so the loader carries only the site's keys —

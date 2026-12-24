@@ -1,0 +1,118 @@
+@use 'lib/styles/breakpoints' as bp;
+@use '../lids';
+
+.ngwr-shelf {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include bp.media-up(sm) {
+    gap: 1.5rem;
+  }
+
+  @include bp.media-up(xl) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  &__item {
+    --wr-card-padding-x: 0;
+    --wr-card-padding-y: 0;
+
+    height: 100%;
+    overflow: clip;
+  }
+
+  &__art {
+    display: block;
+    width: 100%;
+    background: var(--lid-ground);
+    stroke-width: 1.8;
+
+    @include lids.classes('--');
+  }
+
+  &__far {
+    opacity: 0.55;
+  }
+
+  &__paper {
+    fill: light-dark(#fffaf4, #f6e7de);
+    stroke: var(--lid-stem);
+  }
+
+  &__blush {
+    fill: light-dark(#f1cfc4, #e3b7ab);
+    stroke: var(--lid-stem);
+  }
+
+  &__water {
+    fill: var(--lid-heart);
+    opacity: 0.28;
+  }
+
+  &__cap {
+    fill: var(--lid-petal);
+    stroke: #fdeee8;
+    stroke-width: 1.5;
+  }
+
+  &__shine,
+  &__facets,
+  &__print {
+    fill: none;
+    stroke: color-mix(in srgb, var(--lid-petal), #ffffff 55%);
+    stroke-width: 1.3;
+  }
+
+  &__facets {
+    stroke: var(--lid-stem);
+    opacity: 0.45;
+  }
+
+  &__print {
+    stroke: var(--lid-petal);
+  }
+
+  &__text {
+    display: grid;
+    gap: 0.125rem;
+    padding: 0.875rem 1.125rem 1.375rem 1.25rem;
+
+    @include bp.media-down(sm) {
+      padding: 0.75rem 0.75rem 1rem;
+    }
+
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h3,
+    strong {
+      font-family: var(--wr-yamaeda-serif, inherit);
+      font-size: 1.4375rem;
+      font-weight: 400;
+      line-height: 1.2;
+
+      @include bp.media-down(sm) {
+        font-size: 1.1875rem;
+      }
+    }
+
+    p {
+      color: var(--wr-color-on-surface-muted);
+    }
+  }
+
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-block-start: 0.75rem;
+  }
+}

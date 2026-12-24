@@ -1,0 +1,44 @@
+@use '../../../lib/themes/beckston';
+
+// What the site draws by hand wears the material of the theme too. Each reader
+// falls back to the default look.
+:root[data-wr-theme='beckston'] {
+  --ngwr-key-bg: var(--wr-color-surface);
+  --ngwr-key-bg-hover: var(--wr-color-hover);
+  --ngwr-key-border: var(--wr-border-strong);
+  --ngwr-key-shadow: none;
+  --ngwr-card-shadow: none;
+  --ngwr-tab-active: var(--wr-color-on-surface);
+  --ngwr-nav-active-bg: var(--wr-beckston-river);
+  --ngwr-nav-active-hover-bg: var(--wr-beckston-river);
+  // Blue is the main action and what is on, never the pointer.
+  --ngwr-hover-edge: var(--wr-color-on-surface);
+  --ngwr-hover-bg: var(--wr-color-hover);
+  --ngwr-hover-ink: var(--wr-color-on-surface);
+
+  // The line and its rings take room from the titles of the site's navigation:
+  // a wider column, smaller type, and shorter rows for a fine pointer.
+  .ngwr-layout {
+    --ngwr-sidebar-width: 16.75rem;
+  }
+
+  ngwr-sidebar .wr-sidebar {
+    --wr-sidebar-row-font-size: var(--wr-text-xs);
+    --wr-sidebar-row-line-height: var(--wr-text-xs-leading);
+    --wr-sidebar-badge-font-size: 0.6875rem;
+    --wr-sidebar-meta-gap: 0.25rem;
+  }
+
+  // Set on the row: a list reads the same hook to place itself on the line.
+  ngwr-sidebar .wr-sidebar .wr-sidebar__row,
+  ngwr-sidebar .wr-sidebar__list .wr-sidebar__list .wr-sidebar__row {
+    --wr-sidebar-row-padding-x: 0.5rem;
+  }
+
+  @media (pointer: fine) {
+    ngwr-sidebar:not(.ngwr-sidebar--touch) .wr-sidebar {
+      --wr-sidebar-row-height: 2.25rem;
+      --wr-sidebar-row-padding-y: 0.3125rem;
+    }
+  }
+}

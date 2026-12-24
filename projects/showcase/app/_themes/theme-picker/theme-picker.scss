@@ -1,29 +1,30 @@
 @use 'lib/styles/breakpoints' as bp;
 @use 'showcase/styles/mixins' as site;
 
-// The new look is drawn over the old one and opens as a circle, so neither
-// snapshot fades. The class is on the root only while a pick is running.
-.ngwr-theme-switching {
-  &::view-transition-old(root),
-  &::view-transition-new(root) {
-    animation: none;
-    mix-blend-mode: normal;
-  }
+:host {
+  display: block;
 }
 
 .ngwr-theme-picker {
-  display: block;
-
   &__set {
     display: grid;
-    grid-template-columns: repeat(var(--ngwr-theme-picker-columns, 2), minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1rem;
     min-width: 0;
     margin: 0;
     padding: 0;
     border: 0;
 
+    @include bp.media-up(xl) {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    @include bp.media-down(md) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     @include bp.media-down(sm) {
+      grid-template-columns: minmax(0, 1fr);
       gap: 0.75rem;
     }
   }
@@ -32,12 +33,14 @@
     position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
+    // A card with a shorter line must not stretch its drawing to fill the row.
+    align-content: start;
     align-items: center;
     gap: 0.875rem 0.75rem;
     min-width: 0;
     padding: 0.75rem 0.75rem 0.875rem;
     border: 1px solid var(--wr-border-base);
-    border-radius: 1.25rem;
+    border-radius: calc(1.25rem * var(--ngwr-round, 1));
     background: var(--wr-color-surface);
     cursor: pointer;
 
@@ -87,15 +90,24 @@
       border: 0.3125rem solid var(--wr-color-primary);
       background: var(--wr-color-primary-contrast);
     }
-
-    @include bp.media-down(sm) {
-      display: none;
-    }
   }
 
   // The drawing. Each theme's values are written out, since the page has only
   // the tokens of the theme it wears.
   &__art {
+    // The default look's own blue: the site's token is that of the theme it wears.
+    --art-primary: light-dark(#3969e2, #3567ff);
+    --art-primary-dark: light-dark(rgb(13.63% 34.57% 87.35%), #2848aa);
+    --art-box-radius: 0.75rem;
+    --art-panel: light-dark(#ffffff, #0b1120);
+    --art-field-radius: 0.4375rem;
+    --art-key-radius: 0.4375rem;
+    --art-switch-radius: 1rem;
+    --art-switch-padding: 0.125rem;
+    --art-track: var(--art-primary);
+    --art-track-edge: none;
+    --art-knob-size: 1rem;
+    --art-knob-radius: 50%;
     --art-canvas: light-dark(#f3f4f6, #030712);
     --art-panel-edge: 0 0 0 1px light-dark(#e5e7eb, #243040);
     --art-panel-radius: 0.625rem;
@@ -103,7 +115,7 @@
     --art-field-edge: inset 0 0 0 1px light-dark(#d1d5db, #243040);
     --art-key: light-dark(#ffffff, #0b1120);
     --art-key-edge: inset 0 0 0 1px light-dark(#d1d5db, #243040);
-    --art-main: var(--wr-color-primary);
+    --art-main: var(--art-primary);
     --art-main-edge: none;
     --art-knob: #ffffff;
     --art-knob-edge: none;
@@ -111,8 +123,8 @@
     grid-column: 1 / -1;
     display: grid;
     place-items: center;
-    padding: var(--ngwr-theme-picker-art-padding, 1.75rem) 1rem;
-    border-radius: 0.75rem;
+    padding: 1.75rem 1rem;
+    border-radius: var(--art-box-radius);
     background: var(--art-canvas);
 
     @include bp.media-down(sm) {
@@ -134,12 +146,294 @@
         0 0 0 0.5px light-dark(rgb(0 0 0 / 16%), rgb(0 0 0 / 70%)),
         0 2px 5px -1px light-dark(rgb(0 0 0 / 22%), rgb(0 0 0 / 50%)),
         inset 0 1px 0 light-dark(#ffffff, rgb(255 255 255 / 8%));
-      --art-main: linear-gradient(var(--wr-color-primary), var(--wr-color-primary-dark));
+      --art-main: linear-gradient(var(--art-primary), var(--art-primary-dark));
       --art-main-edge:
-        inset 0 1px 0 rgb(255 255 255 / 25%),
-        0 4px 10px -3px color-mix(in srgb, var(--wr-color-primary) 60%, transparent);
+        inset 0 1px 0 rgb(255 255 255 / 25%), 0 4px 10px -3px color-mix(in srgb, var(--art-primary) 60%, transparent);
       --art-knob: linear-gradient(#ffffff, #ecebe7);
       --art-knob-edge: 0 0 0 0.5px rgb(0 0 0 / 18%), 0 1px 3px rgb(0 0 0 / 30%);
+    }
+
+    &[data-art='brockinger'] {
+      --art-primary: #e2001a;
+      --art-box-radius: 0;
+      --art-canvas: light-dark(#ececec, #232323);
+      --art-panel: light-dark(#ffffff, #0b0b0b);
+      --art-panel-edge: 0 0 0 2px light-dark(#0b0b0b, #ffffff);
+      --art-panel-radius: 0;
+      --art-field: var(--art-panel);
+      --art-field-edge: inset 0 0 0 2px light-dark(#0b0b0b, #ffffff);
+      --art-field-radius: 0;
+      --art-key: var(--art-panel);
+      --art-key-edge: inset 0 0 0 2px light-dark(#0b0b0b, #ffffff);
+      --art-key-radius: 0;
+      --art-switch-radius: 0;
+      --art-switch-padding: 0.25rem;
+      --art-track: var(--art-panel);
+      --art-track-edge: inset 0 0 0 2px light-dark(#0b0b0b, #ffffff);
+      --art-knob: light-dark(#0b0b0b, #ffffff);
+      --art-knob-size: 0.75rem;
+      --art-knob-radius: 0;
+    }
+
+    &[data-art='rodkovsky'] {
+      --art-ink: light-dark(#15130f, #f5ead4);
+      --art-box-radius: 0;
+      --art-canvas: light-dark(#f0e4cc, #0f1a30);
+      --art-panel: light-dark(#fbf4e4, #17253f);
+      --art-panel-edge:
+        inset 0 0 0 3px var(--art-ink), inset 0 0 0 5px var(--art-panel), inset 0 0 0 6px var(--art-ink);
+      --art-panel-radius: 0;
+      --art-field: var(--art-panel);
+      --art-field-edge: inset 0 0 0 3px var(--art-ink);
+      --art-field-radius: 0;
+      --art-key: var(--art-panel);
+      --art-key-edge: inset 0 0 0 2px var(--art-ink), inset 0 0 0 4px var(--art-panel), inset 0 0 0 5px var(--art-ink);
+      --art-key-radius: 0;
+      --art-main: #c8201a;
+      --art-main-edge: inset 0 0 0 2px #c8201a, inset 0 0 0 3px #fbf4e4;
+      --art-switch-radius: 0;
+      --art-switch-padding: 0.25rem;
+      --art-track: light-dark(#1c57a5, #76adf5);
+      --art-track-edge: inset 0 0 0 2px var(--art-ink);
+      --art-knob: var(--art-panel);
+      --art-knob-size: 0.75rem;
+      --art-knob-radius: 0;
+    }
+
+    &[data-art='danneburn'] {
+      --art-ink: light-dark(#111214, #f3f3f1);
+      --art-box-radius: 1.25rem;
+      --art-canvas: light-dark(#eceded, #1c1e20);
+      --art-panel: light-dark(#ffffff, #0b0c0d);
+      --art-panel-edge: 0 0 0 2px var(--art-ink);
+      --art-panel-radius: 1.625rem;
+      --art-field: light-dark(#eceded, #1c1e20);
+      --art-field-edge: none;
+      --art-field-radius: 1rem;
+      --art-key: var(--art-panel);
+      --art-key-edge: inset 0 0 0 2px var(--art-ink);
+      --art-key-radius: 1rem;
+      --art-main: #d9331f;
+      --art-track: var(--art-ink);
+      --art-switch-padding: 0.1875rem;
+      // The lamp in the handle.
+      --art-knob: radial-gradient(circle, #d9331f 0 3px, var(--art-panel) 4px);
+      --art-knob-size: 0.875rem;
+    }
+
+    &[data-art='tanakoike'] {
+      --art-line: light-dark(#2a211c, #a89c8f);
+      // The brush: a pixel more along the bottom and the left.
+      // rtl-ok: one hand draws the line, so the thick side stays in RTL too.
+      --art-brush: inset 0 0 0 2px var(--art-line), inset 1px -1px 0 2px var(--art-line);
+      --art-box-radius: 20px 26px 17px 21px / 26px 18px 22px 25px;
+      --art-canvas: light-dark(#dcb57b, #c79a5b);
+      --art-panel: light-dark(#ffffff, #211e1b);
+      --art-panel-edge: var(--art-brush);
+      --art-panel-radius: 26px 33px 24px 35px / 34px 25px 35px 27px;
+      --art-field: var(--art-panel);
+      --art-field-edge: var(--art-brush);
+      --art-field-radius: 13px 17px 12px 19px / 14px 12px 16px 13px;
+      --art-key: var(--art-panel);
+      --art-key-edge: var(--art-brush);
+      --art-key-radius: 13px 17px 12px 19px / 14px 12px 16px 13px;
+      --art-main: light-dark(#7c1a20, #b8343c);
+      --art-track: light-dark(#7c1a20, #b8343c);
+      --art-switch-padding: 0.25rem;
+      --art-knob-size: 0.75rem;
+      --art-knob-radius: 48% 52% 46% 54% / 53% 47% 54% 46%;
+    }
+
+    &[data-art='beckston'] {
+      --art-line: light-dark(#17191f, #8a92a0);
+      --art-primary: light-dark(#1d3f94, #7ba4f0);
+      --art-box-radius: 0.25rem;
+      // The panel stands on the river.
+      --art-canvas: light-dark(#d3e8f4, #22394a);
+      --art-panel: light-dark(#ffffff, #1b1e26);
+      --art-panel-edge: 0 0 0 2px var(--art-line);
+      --art-panel-radius: 0.25rem;
+      --art-field: var(--art-panel);
+      --art-field-edge: inset 0 0 0 2px var(--art-line);
+      --art-field-radius: 0.25rem;
+      --art-key: var(--art-panel);
+      --art-key-edge: inset 0 0 0 2px var(--art-line);
+      --art-key-radius: 0.25rem;
+      // The handle is a ring on a line.
+      --art-track: linear-gradient(var(--art-primary), var(--art-primary)) center / 100% 0.375rem no-repeat;
+      --art-switch-radius: 0;
+      --art-switch-padding: 0;
+      --art-knob: var(--art-panel);
+      --art-knob-edge: inset 0 0 0 4px var(--art-primary);
+      --art-knob-size: 1.25rem;
+    }
+
+    &[data-art='ratzlaff'] {
+      --art-line: light-dark(#7d848c, #15171a);
+      --art-box-radius: 0.5625rem;
+      // The panel lies on water.
+      --art-canvas: linear-gradient(160deg, #7cc1ef, #2f74c8 60%, #17448f);
+      --art-panel: repeating-linear-gradient(light-dark(#f8f9fa, #24272c) 0 2px, light-dark(#eceef0, #202328) 2px 4px);
+      --art-panel-edge: 0 0 0 1px var(--art-line), 0 10px 18px rgb(0 26 68 / 40%);
+      --art-panel-radius: 0.5625rem 0.5625rem 0 0;
+      --art-field: light-dark(#ffffff, #191b1f);
+      --art-field-edge: inset 0 0 0 1px light-dark(#8d949c, #111316), inset 0 2px 4px rgb(0 0 0 / 22%);
+      --art-field-radius: 0.1875rem;
+      --art-key: linear-gradient(
+        light-dark(#ffffff, #7a818b),
+        light-dark(#f4f5f6, #5f6670) 47%,
+        light-dark(#dfe3e6, #4b515a) 50%,
+        light-dark(#fcfcfd, #69707a)
+      );
+      --art-key-edge: inset 0 0 0 1px var(--art-line), 0 2px 3px rgb(0 0 0 / 22%);
+      --art-key-radius: 99px;
+      --art-main: linear-gradient(#d3e5f9, #9dc5f2 47%, #589ce8 50%, #96c1f1);
+      --art-main-edge: inset 0 0 0 1px #2e5c8f, 0 2px 4px rgb(23 87 166 / 50%);
+      --art-track: linear-gradient(#589ce8, #d3e5f9);
+      --art-track-edge: inset 0 0 0 1px #2e5c8f;
+      --art-knob: linear-gradient(#ffffff, #cfd4d9);
+      --art-knob-edge: 0 0 0 1px rgb(0 0 0 / 25%), 0 1px 3px rgb(0 0 0 / 40%);
+    }
+
+    &[data-art='kare'] {
+      --art-line: light-dark(#000000, #f5f5f5);
+      --art-paper: light-dark(#ffffff, #111111);
+      --art-box-radius: 0;
+      // The panel is a window on a desk of dots.
+      --art-canvas:
+        conic-gradient(from 270deg at 2px 2px, var(--art-line) 25%, transparent 0) 0 0 / 8px 8px,
+        conic-gradient(from 270deg at 2px 2px, var(--art-line) 25%, transparent 0) 4px 4px / 8px 8px var(--art-paper);
+      --art-panel: var(--art-paper);
+      --art-panel-edge: 0 0 0 1px var(--art-line), 3px 3px 0 1px var(--art-line);
+      --art-panel-radius: 0;
+      --art-field: var(--art-paper);
+      --art-field-edge: inset 0 0 0 1px var(--art-line);
+      --art-field-radius: 0;
+      --art-key: var(--art-paper);
+      --art-key-edge: inset 0 0 0 1px var(--art-line);
+      --art-key-radius: 7px;
+      --art-main: var(--art-line);
+      --art-track: var(--art-line);
+      --art-switch-radius: 0;
+      --art-switch-padding: 0.1875rem;
+      --art-knob: var(--art-paper);
+      --art-knob-radius: 0;
+      --art-knob-size: 0.875rem;
+    }
+
+    &[data-art='tufte'] {
+      --art-ink: light-dark(#161512, #ece8da);
+      --art-paper: light-dark(#fffff8, #17160f);
+      --art-line: light-dark(#a8a392, #5f5a4b);
+      --art-box-radius: 0;
+      --art-canvas: light-dark(#f3f0e2, #25231a);
+      --art-panel: var(--art-paper);
+      --art-panel-edge: 0 0 0 1px var(--art-ink);
+      --art-panel-radius: 0;
+      // One rule in place of a frame.
+      --art-field: none;
+      --art-field-edge: inset 0 -1px 0 var(--art-line);
+      --art-field-radius: 0;
+      --art-key: none;
+      --art-key-edge: inset 0 0 0 1px var(--art-line);
+      --art-key-radius: 0;
+      --art-main: var(--art-ink);
+      --art-track: none;
+      --art-track-edge: inset 0 0 0 1px var(--art-ink);
+      --art-switch-radius: 0;
+      --art-switch-padding: 0.1875rem;
+      --art-knob: var(--art-ink);
+      --art-knob-radius: 0;
+      --art-knob-size: 0.875rem;
+    }
+
+    // Two round corners and two sharp ones on every part, over mint.
+    &[data-art='yamaeda'] {
+      --art-line: light-dark(#bb8f8a, #835f61);
+      --art-paper: light-dark(#fffdfa, #261b1e);
+      --art-main: light-dark(#a01c38, #f08a9b);
+      --art-box-radius: 1.5rem 0.25rem;
+      --art-canvas: light-dark(#cfe6dd, #22443a);
+      --art-panel: var(--art-paper);
+      --art-panel-edge: 0 0 0 1px var(--art-main), inset 0 0 0 3px var(--art-paper), inset 0 0 0 4px var(--art-main);
+      --art-panel-radius: 1.5rem 0.25rem;
+      --art-field: var(--art-paper);
+      --art-field-edge: inset 0 0 0 1px var(--art-line);
+      --art-field-radius: 0.75rem 0.1875rem;
+      --art-key: var(--art-paper);
+      --art-key-edge: inset 0 0 0 1px var(--art-line);
+      --art-key-radius: 0.8125rem 0.1875rem;
+      --art-track: var(--art-main);
+      --art-knob: light-dark(#ffffff, #33060f);
+    }
+
+    // The tints of height, from a snowy top down to the valley, under a sheet in
+    // a double frame.
+    &[data-art='imhof'] {
+      --art-line: light-dark(#9a8c6c, #867f66);
+      --art-ink: light-dark(#232a2c, #eceadd);
+      --art-paper: light-dark(#fdfcf5, #1f2524);
+      --art-main: light-dark(#0f6690, #6fb6d6);
+      --art-box-radius: 0.25rem;
+      --art-canvas: radial-gradient(
+        ellipse at 82% 12%,
+        light-dark(#fbf7f1, #d5dad9) 0 9%,
+        light-dark(#dfb999, #8a6350) 9.4% 22%,
+        light-dark(#eccf9f, #8b6c43) 22.4% 38%,
+        light-dark(#efe5b6, #85794c) 38.4% 56%,
+        light-dark(#cfdba9, #66734a) 56.4% 76%,
+        light-dark(#b1cda0, #48644c) 76.4%
+      );
+      --art-panel: var(--art-paper);
+      --art-panel-edge: 0 0 0 1px var(--art-ink), 0 0 0 4px var(--art-paper), 0 0 0 5px var(--art-ink);
+      --art-panel-radius: 0;
+      --art-field: var(--art-paper);
+      --art-field-edge: inset 0 0 0 1px var(--art-line);
+      --art-field-radius: 0.25rem;
+      --art-key: var(--art-paper);
+      --art-key-edge: inset 0 0 0 1px var(--art-line);
+      --art-key-radius: 0.5rem;
+      --art-main-edge: inset 0 0 0 2px var(--art-main), inset 0 0 0 3px light-dark(#9fc2d3, #2c5a70);
+      --art-track: var(--art-main);
+      --art-knob: light-dark(#ffffff, #04202d);
+    }
+
+    // A grey plate on the desk: what is pressed stands out, what is filled is
+    // sunk.
+    &[data-art='howlivan'] {
+      --art-hi: light-dark(#ffffff, #6e6e6b);
+      --art-hi2: light-dark(#e6e6e3, #444442);
+      --art-lo: light-dark(#85857f, #151515);
+      --art-k: light-dark(#0c0c0c, #000000);
+      --art-raise:
+        inset -1px -1px var(--art-k), inset 1px 1px var(--art-hi), inset -2px -2px var(--art-lo),
+        inset 2px 2px var(--art-hi2);
+      --art-sink:
+        inset -1px -1px var(--art-hi), inset 1px 1px var(--art-lo), inset -2px -2px var(--art-hi2),
+        inset 2px 2px var(--art-k);
+      --art-paper: light-dark(#d2d2ce, #2c2c2c);
+      --art-main: light-dark(#10218b, #9aaaff);
+      --art-box-radius: 0;
+      --art-canvas: light-dark(#007c7c, #0c4648);
+      --art-panel: linear-gradient(90deg, light-dark(#0a1277, #1b2688), light-dark(#1470b8, #1d6ba8)) 3px 3px /
+        calc(100% - 6px) 0.5rem no-repeat var(--art-paper);
+      --art-panel-edge: var(--art-raise);
+      --art-panel-radius: 0;
+      --art-field: light-dark(#ffffff, #1e1e1e);
+      --art-field-edge: var(--art-sink);
+      --art-field-radius: 0;
+      --art-key: var(--art-paper);
+      --art-key-edge: var(--art-raise);
+      --art-key-radius: 0;
+      --art-main-edge:
+        inset -1px -1px #000000, inset 1px 1px rgb(255 255 255 / 58%), inset -2px -2px rgb(0 0 0 / 42%),
+        inset 2px 2px rgb(255 255 255 / 22%);
+      --art-track: var(--art-main);
+      --art-track-edge: var(--art-sink);
+      --art-switch-radius: 0;
+      --art-knob: var(--art-paper);
+      --art-knob-edge: var(--art-raise);
+      --art-knob-radius: 0;
     }
   }
 
@@ -149,7 +443,7 @@
     width: min(100%, 15rem);
     padding: 1rem;
     border-radius: var(--art-panel-radius);
-    background: light-dark(#ffffff, #0b1120);
+    background: var(--art-panel);
     box-shadow: var(--art-panel-edge);
 
     @include bp.media-down(sm) {
@@ -160,7 +454,7 @@
 
   &__field {
     height: 1.75rem;
-    border-radius: 0.4375rem;
+    border-radius: var(--art-field-radius);
     background: var(--art-field);
     box-shadow: var(--art-field-edge);
   }
@@ -175,7 +469,7 @@
     flex: 1;
     max-width: 3.5rem;
     height: 1.75rem;
-    border-radius: 0.4375rem;
+    border-radius: var(--art-key-radius);
     background: var(--art-key);
     box-shadow: var(--art-key-edge);
 
@@ -191,20 +485,17 @@
     width: 2.25rem;
     height: 1.25rem;
     margin-inline-start: auto;
-    padding: 0.125rem;
-    border-radius: 1rem;
-    background: var(--wr-color-primary);
+    padding: var(--art-switch-padding);
+    border-radius: var(--art-switch-radius);
+    background: var(--art-track);
+    box-shadow: var(--art-track-edge);
 
     &::before {
       content: '';
-      width: 1rem;
-      border-radius: 50%;
+      width: var(--art-knob-size);
+      border-radius: var(--art-knob-radius);
       background: var(--art-knob);
       box-shadow: var(--art-knob-edge);
-    }
-
-    @include bp.media-down(sm) {
-      display: none;
     }
   }
 }

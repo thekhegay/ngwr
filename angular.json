@@ -119,7 +119,67 @@
               }
             ],
             "styles": [
-              "projects/showcase/styles.scss"
+              "projects/showcase/styles.scss",
+              {
+                "input": "projects/showcase/styles/themes/ramsive.scss",
+                "bundleName": "theme-ramsive",
+                "inject": false
+              },
+              {
+                "input": "projects/showcase/styles/themes/brockinger.scss",
+                "bundleName": "theme-brockinger",
+                "inject": false
+              },
+              {
+                "input": "projects/showcase/styles/themes/rodkovsky.scss",
+                "bundleName": "theme-rodkovsky",
+                "inject": false
+              },
+              {
+                "input": "projects/showcase/styles/themes/danneburn.scss",
+                "bundleName": "theme-danneburn",
+                "inject": false
+              },
+              {
+                "input": "projects/showcase/styles/themes/tanakoike.scss",
+                "bundleName": "theme-tanakoike",
+                "inject": false
+              },
+              {
+                "input": "projects/showcase/styles/themes/beckston.scss",
+                "bundleName": "theme-beckston",
+                "inject": false
+              },
+              {
+                "input": "projects/showcase/styles/themes/ratzlaff.scss",
+                "bundleName": "theme-ratzlaff",
+                "inject": false
+              },
+              {
+                "input": "projects/showcase/styles/themes/kare.scss",
+                "bundleName": "theme-kare",
+                "inject": false
+              },
+              {
+                "input": "projects/showcase/styles/themes/tufte.scss",
+                "bundleName": "theme-tufte",
+                "inject": false
+              },
+              {
+                "input": "projects/showcase/styles/themes/yamaeda.scss",
+                "bundleName": "theme-yamaeda",
+                "inject": false
+              },
+              {
+                "input": "projects/showcase/styles/themes/imhof.scss",
+                "bundleName": "theme-imhof",
+                "inject": false
+              },
+              {
+                "input": "projects/showcase/styles/themes/howlivan.scss",
+                "bundleName": "theme-howlivan",
+                "inject": false
+              }
             ],
             "stylePreprocessorOptions": {
               "includePaths": [

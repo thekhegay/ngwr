@@ -107,6 +107,7 @@ const MAX_HIT_ANGLE = Math.PI / 12;
     class: 'wr-donut-chart wr-chart--legend',
     '[class.wr-donut-chart--pie]': 'pie()',
     '[class.wr-donut-chart--gapless]': 'gapless()',
+    '[class.wr-donut-chart--rounded]': 'rounded()',
     '[class.wr-chart--legend-side]': 'legendShown() && legendSide()',
   },
   imports: [NgTemplateOutlet, WrChartLegend, WrChartState, WrChartTable],
@@ -172,6 +173,18 @@ export class WrDonutChart {
    * chart has to read without hue. @default false
    */
   readonly gapless = input(false, { transform: coerceBooleanProperty });
+
+  /**
+   * Round both ends of every slice of the ring, and the host takes the
+   * `wr-donut-chart--rounded` modifier. Each end is a half circle as wide as the ring,
+   * drawn inside the slice: the slice covers the angle it covered with straight ends and
+   * never more, so no share reads larger than it is. A slice shorter than the ring is
+   * thick has no room for two half circles and keeps its straight ends. A single slice
+   * that takes the whole ring stays a ring, and so does the track of an empty chart. The
+   * gap, the hover, the tooltip and the legend follow the rounded outline. `pie` ignores
+   * it, and so does a `thickness` that leaves no hole. @default false
+   */
+  readonly rounded = input(false, { transform: coerceBooleanProperty });
 
   /**
    * Show the legend. `'auto'` shows it when there is something to tell apart - two
@@ -332,6 +345,7 @@ export class WrDonutChart {
   protected readonly slices = computed(() => {
     const total = this.total();
     const hidden = this.hidden();
+    const rounded = this.rounded();
     const origin = -Math.PI / 2;
     let cumulative = 0;
     return this.segments().map((s, i) => {
@@ -352,7 +366,7 @@ export class WrDonutChart {
         text: Number.isFinite(s.value) ? this.numbers.value(s.value) : '',
         color: s.color ?? wrChartColor(i),
         hidden: isHidden,
-        path: isHidden ? '' : this.arcPath(startAngle, endAngle),
+        path: isHidden ? '' : this.arcPath(startAngle, endAngle, rounded),
         percent: (share / total) * 100,
         startAngle,
         endAngle,
@@ -561,8 +575,11 @@ export class WrDonutChart {
 
   // Helpers
 
-  /** SVG path for one donut slice using outer and inner arcs. */
-  private arcPath(start: number, end: number): string {
+  /**
+   * SVG path for one donut slice using outer and inner arcs. With `rounded` each end of a
+   * ring's slice is a half circle that touches the edge a straight end would have drawn.
+   */
+  private arcPath(start: number, end: number, rounded = false): string {
     const cx = 50;
     const cy = 50;
     const ro = this.outerR;
@@ -581,6 +598,12 @@ export class WrDonutChart {
       }
       return path.join(' ');
     }
+    if (rounded && ri > 0) {
+      const cap = (ro - ri) / 2;
+      // How far round the ring the centre of a cap sits from the edge it touches.
+      const inset = Math.asin(cap / (ro - cap));
+      if (sweep >= 2 * inset) return this.roundedPath(start + inset, end - inset, cap);
+    }
     const largeArc = sweep > Math.PI ? 1 : 0;
     const sox = cx + ro * Math.cos(start);
     const soy = cy + ro * Math.sin(start);
@@ -598,6 +621,23 @@ export class WrDonutChart {
       `A ${ro} ${ro} 0 ${largeArc} 1 ${eox.toFixed(2)} ${eoy.toFixed(2)}`,
       `L ${eix.toFixed(2)} ${eiy.toFixed(2)}`,
       `A ${ri} ${ri} 0 ${largeArc} 0 ${six.toFixed(2)} ${siy.toFixed(2)}`,
+      'Z',
+    ].join(' ');
+  }
+
+  /** A slice of the ring between the centres of its two caps, each a half circle of `cap`. */
+  private roundedPath(start: number, end: number, cap: number): string {
+    const ro = this.outerR;
+    const ri = this.innerR();
+    const at = (radius: number, angle: number): string =>
+      `${(50 + radius * Math.cos(angle)).toFixed(2)} ${(50 + radius * Math.sin(angle)).toFixed(2)}`;
+    const largeArc = end - start > Math.PI ? 1 : 0;
+    return [
+      `M ${at(ro, start)}`,
+      `A ${ro} ${ro} 0 ${largeArc} 1 ${at(ro, end)}`,
+      `A ${cap} ${cap} 0 0 1 ${at(ri, end)}`,
+      `A ${ri} ${ri} 0 ${largeArc} 0 ${at(ri, start)}`,
+      `A ${cap} ${cap} 0 0 1 ${at(ro, start)}`,
       'Z',
     ].join(' ');
   }

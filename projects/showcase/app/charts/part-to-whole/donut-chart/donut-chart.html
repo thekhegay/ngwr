@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Donut Chart"
-  updated="16.8.0"
+  updated="17.12.0"
   description="Parts of a whole as a ring or a pie."
   [keywords]="['donut-chart', 'pie', 'wr-donut-chart']"
   [labels]="['Component']"
@@ -24,6 +24,23 @@
         <div>
           <p class="ngwr-demo-pair__caption"><code>pie gapless</code></p>
           <wr-donut-chart [segments]="devices" pie gapless />
+        </div>
+      </div>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+  <ngwr-doc-section
+    title="Rounded"
+    description="`rounded` closes both ends of each slice with a half circle. The half circles lie inside the slice, so its angle stays the same. A slice shorter than the ring is thick keeps straight ends. A pie ignores it."
+  >
+    <ngwr-doc-snippet [code]="snippets.rounded">
+      <div class="ngwr-demo-pair">
+        <div>
+          <p class="ngwr-demo-pair__caption"><code>rounded</code></p>
+          <wr-donut-chart [segments]="sources" [thickness]="18" rounded />
+        </div>
+        <div>
+          <p class="ngwr-demo-pair__caption">A thin slice keeps straight ends</p>
+          <wr-donut-chart [segments]="devices" [thickness]="18" rounded />
         </div>
       </div>
     </ngwr-doc-snippet>

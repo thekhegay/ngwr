@@ -1,0 +1,20 @@
+<ngwr-kare-window caption="Showcase">
+  <p class="ngwr-kare-icons__facts">
+    <span>{{ icons.length }} drawings</span>
+    <span>16 by 16 cells</span>
+    <span>One colour</span>
+  </p>
+  <div class="ngwr-kare-icons__set" role="group" aria-label="Icons">
+    @for (icon of icons; track icon.name) {
+      <button
+        type="button"
+        class="ngwr-kare-icons__icon"
+        [attr.aria-pressed]="chosen() === icon.name"
+        (click)="chosen.set(icon.name)"
+      >
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path [attr.d]="icon.path" /></svg>
+        <span>{{ icon.name }}</span>
+      </button>
+    }
+  </div>
+</ngwr-kare-window>

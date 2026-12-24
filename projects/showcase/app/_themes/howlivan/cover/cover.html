@@ -1,0 +1,103 @@
+<svg class="ngwr-howlivan-cover" viewBox="0 0 400 500" shape-rendering="crispEdges" aria-hidden="true">
+  <defs>
+    <linearGradient id="ngwr-howlivan-cover-bar">
+      <stop stop-color="#0a1277" />
+      <stop offset="1" stop-color="#1470b8" />
+    </linearGradient>
+    <pattern id="ngwr-howlivan-cover-check" width="2" height="2" patternUnits="userSpaceOnUse">
+      <path fill="#d2d2ce" d="M0 0H2V2H0Z" />
+      <path fill="#ffffff" d="M0 0H1V1H0ZM1 1H2V2H1Z" />
+    </pattern>
+    <pattern id="ngwr-howlivan-cover-blocks" width="13" height="16" patternUnits="userSpaceOnUse">
+      <path fill="#10218b" d="M0 0H10V16H0Z" />
+    </pattern>
+    <clipPath id="ngwr-howlivan-cover-load">
+      <rect class="ngwr-howlivan-cover__load" width="313" height="16" />
+    </clipPath>
+  </defs>
+
+  <rect width="400" height="500" fill="#007c7c" />
+
+  @for (icon of icons; track icon.name) {
+    <svg x="70" width="48" height="48" [attr.y]="icon.y" [ngwr-howlivan-picture]="icon.name"></svg>
+    <text class="ngwr-howlivan-cover__label" x="94" text-anchor="middle" [attr.y]="icon.y + 66">{{ icon.label }}</text>
+  }
+
+  @for (window of windows; track window.name) {
+    <g [attr.transform]="`translate(${window.x} ${window.y})`">
+      <g ngwr-howlivan-plate="raise" [width]="window.width" [height]="window.height"></g>
+      <rect
+        x="3"
+        y="3"
+        height="26"
+        [attr.width]="window.width - 6"
+        [attr.fill]="window.live ? 'url(#ngwr-howlivan-cover-bar)' : '#6f6f6b'"
+      />
+      <text class="ngwr-howlivan-cover__caption" x="12" y="21">{{ window.name }}</text>
+      @for (sign of signs; track sign) {
+        <g [attr.transform]="`translate(${window.width - 74 + 23 * $index} 6)`">
+          <g ngwr-howlivan-plate="raise" width="23" height="20"></g>
+          <path class="ngwr-howlivan-cover__sign" transform="translate(4 3)" [attr.d]="sign" />
+        </g>
+      }
+    </g>
+  }
+
+  <g ngwr-howlivan-plate="sink" transform="translate(38 72)" width="324" height="136"></g>
+  <image
+    class="ngwr-howlivan-cover__banner"
+    x="40"
+    y="74"
+    width="320"
+    height="132"
+    preserveAspectRatio="xMidYMid slice"
+    href="images/dither.webp"
+  />
+  <text class="ngwr-howlivan-cover__name ngwr-howlivan-cover__name--under" x="203" y="164" text-anchor="middle">
+    howlivan
+  </text>
+  <text class="ngwr-howlivan-cover__name" x="200" y="161" text-anchor="middle">howlivan</text>
+
+  <!-- The bar runs to its end under the pointer. -->
+  <g ngwr-howlivan-plate="sink" transform="translate(38 220)" width="324" height="24"></g>
+  <g clip-path="url(#ngwr-howlivan-cover-load)" transform="translate(44 224)">
+    <rect width="313" height="16" fill="url(#ngwr-howlivan-cover-blocks)" />
+  </g>
+
+  <g transform="translate(195 312)">
+    <g ngwr-howlivan-plate="sink" width="172" height="124"></g>
+    <g transform="translate(2 2)">
+      @for (cell of cells; track $index) {
+        <g [attr.transform]="`translate(${cell.x} ${cell.y})`">
+          @if (cell.sign === '.') {
+            <g ngwr-howlivan-plate="raise" [width]="side" [height]="side"></g>
+          } @else {
+            <path fill="#85857f" d="M0 0H24V24H0Z" />
+            <path fill="#d2d2ce" d="M1 1H24V24H1Z" />
+            <text class="ngwr-howlivan-cover__near" x="12.5" y="18" text-anchor="middle" [attr.data-near]="cell.sign">
+              {{ cell.sign }}
+            </text>
+          }
+        </g>
+      }
+    </g>
+  </g>
+
+  <path fill="#d2d2ce" d="M0 462H400V500H0Z" />
+  <path fill="#ffffff" d="M0 462H400V464H0Z" />
+  <g ngwr-howlivan-plate="raise" transform="translate(5 467)" width="68" height="28"></g>
+  <text class="ngwr-howlivan-cover__caption ngwr-howlivan-cover__caption--dark" x="39" y="486" text-anchor="middle">
+    Menu
+  </text>
+  <path fill="#ffffff" d="M78 467H198V495H78Z" />
+  <path fill="#0c0c0c" d="M78 467H197V494H78Z" />
+  <path fill="#85857f" d="M79 468H197V494H79Z" />
+  <path fill="url(#ngwr-howlivan-cover-check)" d="M80 469H197V494H80Z" />
+  <text class="ngwr-howlivan-cover__caption ngwr-howlivan-cover__caption--dark" x="91" y="486">About</text>
+  <g ngwr-howlivan-plate="raise" transform="translate(203 467)" width="110" height="28"></g>
+  <text class="ngwr-howlivan-cover__clock" x="215" y="486">Mines</text>
+  <path fill="#ffffff" d="M330 467H395V495H330Z" />
+  <path fill="#85857f" d="M330 467H394V494H330Z" />
+  <path fill="#d2d2ce" d="M331 468H394V494H331Z" />
+  <text class="ngwr-howlivan-cover__clock" x="362.5" y="486" text-anchor="middle">10:24</text>
+</svg>

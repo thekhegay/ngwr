@@ -61,9 +61,27 @@ $alert-colors: (
   --wr-alert-icon-color: var(--wr-alert-title);
   // Centres the icon on the title's first line.
   --wr-alert-icon-margin-top: calc((var(--wr-alert-title-line-height) - var(--wr-alert-icon-size)) / 2);
+  // The sign as a plate: the box around the glyph, apart from the glyph's size.
+  --wr-alert-icon-width: var(--wr-alert-icon-size);
+  --wr-alert-icon-height: var(--wr-alert-icon-size);
+  --wr-alert-icon-padding: 0;
+  --wr-alert-icon-margin: var(--wr-alert-icon-margin-top) 0 0;
+  --wr-alert-icon-bg: transparent;
+  // The sign in a ring: a line round the box, and how round the box is.
+  --wr-alert-icon-border: 0;
+  --wr-alert-icon-radius: 0;
+  // The outline round the sign, and a move of the sign in units of its 24 by 24
+  // box: `none` drops the outline, for a theme that draws a disc or a ring.
+  --wr-alert-icon-frame: inline;
+  --wr-alert-icon-sign-transform: none;
+  --wr-alert-border-width: 1px;
+  --wr-alert-title-font-family: var(--wr-alert-font-family);
+  --wr-alert-title-text-transform: inherit;
+  --wr-alert-title-letter-spacing: inherit;
   --wr-alert-font-family: var(--wr-font-family-base);
   --wr-alert-title-font-size: var(--wr-text-sm);
   --wr-alert-title-font-weight: var(--wr-font-weight-semibold);
+  --wr-alert-title-font-style: normal;
   --wr-alert-title-line-height: var(--wr-text-sm-leading);
   --wr-alert-message-font-size: var(--wr-text-sm);
   --wr-alert-message-line-height: var(--wr-text-sm-leading);
@@ -72,10 +90,13 @@ $alert-colors: (
   --wr-alert-close-hover-bg: color-mix(in srgb, var(--wr-alert-close) 12%, transparent);
   --wr-alert-actions-gap: var(--wr-space-sm);
   --wr-alert-actions-margin-top: var(--wr-space-xs);
+  // Depth, for a theme that lifts a message off the page.
+  --wr-alert-shadow: none;
 
   background: var(--wr-alert-bg);
-  border: 1px solid var(--wr-alert-border);
+  border: var(--wr-alert-border-width) solid var(--wr-alert-border);
   @include theme.smooth-br(var(--wr-alert-radius));
+  box-shadow: var(--wr-alert-shadow);
   padding: var(--wr-alert-padding-y) var(--wr-alert-padding-x);
 
   &--dismissed {
@@ -84,17 +105,35 @@ $alert-colors: (
 
   &__icon {
     flex: 0 0 auto;
-    width: var(--wr-alert-icon-size);
-    height: var(--wr-alert-icon-size);
-    margin-top: var(--wr-alert-icon-margin-top);
+    width: var(--wr-alert-icon-width);
+    height: var(--wr-alert-icon-height);
+    margin: var(--wr-alert-icon-margin);
     color: var(--wr-alert-icon-color);
     // A custom `<wr-icon>` sizes via this var, not width/height.
     --wr-icon-size: var(--wr-alert-icon-size);
+
+    // Zero specificity: an app's own element rule wins.
+    :where(&) {
+      padding: var(--wr-alert-icon-padding);
+      background: var(--wr-alert-icon-bg);
+      border: var(--wr-alert-icon-border);
+      border-radius: var(--wr-alert-icon-radius);
+    }
+  }
+
+  &__icon-frame {
+    display: var(--wr-alert-icon-frame);
+  }
+
+  &__icon-sign {
+    transform: var(--wr-alert-icon-sign-transform);
   }
 
   // `<wr-icon>` sets `color: inherit` on its own host at equal specificity;
   // the type selector wins it back so a custom icon takes the intent colour.
+  // Its own box is `content-box`, which would add the padding and the ring to the width.
   wr-icon.wr-alert__icon {
+    box-sizing: border-box;
     color: var(--wr-alert-icon-color);
   }
 
@@ -109,10 +148,17 @@ $alert-colors: (
   &__title {
     margin: 0;
     color: var(--wr-alert-title);
-    font-family: var(--wr-alert-font-family);
+    font-family: var(--wr-alert-title-font-family);
     font-size: var(--wr-alert-title-font-size);
     font-weight: var(--wr-alert-title-font-weight);
+    font-style: var(--wr-alert-title-font-style);
     line-height: var(--wr-alert-title-line-height);
+
+    // Zero specificity: an app's own `p` rule wins.
+    :where(&) {
+      text-transform: var(--wr-alert-title-text-transform, inherit);
+      letter-spacing: var(--wr-alert-title-letter-spacing, inherit);
+    }
   }
 
   // Projected content reads as the message does. Hidden while empty, so an alert

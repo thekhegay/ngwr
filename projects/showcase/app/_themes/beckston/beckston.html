@@ -1,0 +1,15 @@
+<ngwr-theme-page name="beckston" label="Beckston" layout="line" [notes]="notes" [guide]="guide">
+  <ngwr-beckston-poster themePoster />
+
+  <ngwr-theme-section
+    title="The line"
+    note="Whatever goes in order is a line. A tick is a stop, and the ring says you are here. Press a stop."
+    [parts]="route"
+  >
+    <ngwr-beckston-route />
+  </ngwr-theme-section>
+
+  <ngwr-theme-section title="At work" note="An ordinary office screen. Its menu is a line too." [parts]="shop">
+    <ngwr-theme-shop [url]="url" />
+  </ngwr-theme-section>
+</ngwr-theme-page>

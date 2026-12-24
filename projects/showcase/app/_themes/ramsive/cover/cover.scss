@@ -1,0 +1,119 @@
+:host {
+  display: block;
+}
+
+.ngwr-ramsive-cover {
+  --blue: light-dark(#3969e2, #3567ff);
+  --ease: 700ms cubic-bezier(0.2, 0, 0, 1);
+
+  display: block;
+  width: 100%;
+  background: light-dark(#ebeae6, #0a0f1a);
+  font-family: Inter, system-ui, sans-serif;
+  direction: ltr;
+
+  &__case {
+    stroke: light-dark(rgb(0 0 0 / 7%), rgb(255 255 255 / 12%));
+    stroke-width: 0.75;
+    filter: drop-shadow(0 18px 22px light-dark(rgb(40 36 24 / 20%), rgb(0 0 0 / 70%)));
+  }
+
+  &__case-top {
+    stop-color: light-dark(#ffffff, #1d2736);
+  }
+
+  &__case-end {
+    stop-color: light-dark(#f5f4f1, #131b28);
+  }
+
+  &__hole {
+    fill: light-dark(rgb(17 24 39 / 72%), rgb(3 7 18 / 90%));
+  }
+
+  &__display {
+    fill: light-dark(#111827, #030712);
+  }
+
+  &__reading {
+    fill: #f3f2ef;
+    font-size: 27px;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+  }
+
+  &__tick {
+    stroke: rgb(243 242 239 / 45%);
+    stroke-width: 0.75;
+  }
+
+  &__needle {
+    stroke: #ff5a36;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  // Lower start to lower end is 135 to 405 degrees.
+  &__ring {
+    fill: none;
+    stroke: light-dark(#e2e0da, #2a3648);
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-dasharray: 270 360;
+    transform: rotate(135deg);
+    transform-origin: 291px 298px;
+
+    &--on {
+      stroke: var(--blue);
+      stroke-dasharray: calc(182px + var(--ngwr-cover-live, 0) * 60px) 360px;
+    }
+  }
+
+  &__face {
+    filter: drop-shadow(0 4px 5px rgb(0 0 0 / 28%));
+  }
+
+  &__face-top {
+    stop-color: light-dark(#ffffff, #334155);
+  }
+
+  &__face-end {
+    stop-color: light-dark(#dddbd4, #1a2432);
+  }
+
+  &__mark {
+    fill: var(--blue);
+    transform: rotate(calc(47deg + var(--ngwr-cover-live, 0) * 60deg));
+    transform-origin: 291px 298px;
+  }
+
+  &__title {
+    fill: light-dark(#111827, #f3f4f6);
+    font-size: 122px;
+    font-weight: 300;
+    letter-spacing: -0.05em;
+  }
+
+  // Under the pointer the knob turns and the needle follows it.
+  &__needle {
+    transform: translateX(calc(var(--ngwr-cover-live, 0) * 27px));
+  }
+
+  &__needle,
+  &__mark {
+    transition: transform var(--ease);
+  }
+
+  &__ring--on {
+    transition: stroke-dasharray var(--ease);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    --ngwr-cover-live: 0;
+
+    &__needle,
+    &__mark,
+    &__ring--on {
+      transition: none;
+    }
+  }
+}

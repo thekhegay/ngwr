@@ -46,12 +46,13 @@ export class WrBreadcrumbsHarness extends ComponentHarness {
 
   /**
    * The separator the component asked the stylesheet to draw, from the
-   * `--wr-breadcrumbs-separator` it wrote on the host, unquoted and unescaped.
+   * `--wr-breadcrumbs-separator` it wrote on the host, unquoted and unescaped. It
+   * writes nothing for the default, `/`, which a theme may replace.
    */
-  async getSeparator(): Promise<string | null> {
+  async getSeparator(): Promise<string> {
     const style = (await (await this.host()).getAttribute('style')) ?? '';
     const quoted = /--wr-breadcrumbs-separator:\s*"((?:[^"\\]|\\.)*)"/.exec(style)?.[1];
-    if (quoted === undefined) return null;
+    if (quoted === undefined) return '/';
     return quoted
       .replace(/\\([0-9a-f]{1,6}) ?/gi, (_, hex: string) => String.fromCodePoint(Number.parseInt(hex, 16)))
       .replace(/\\(.)/g, '$1');

@@ -1,0 +1,42 @@
+// The class twice, to outrank the library's own rule in any order of sheets.
+:host(.wr-window) {
+  position: relative;
+  // The animation would hold the window at the place it was not dragged from.
+  animation: none;
+}
+
+:host(.ngwr-frame--still) .wr-window__chrome {
+  cursor: default;
+}
+
+.wr-window__chrome {
+  gap: 0.4375rem;
+}
+
+.wr-window__title {
+  font-size: 0.875rem;
+}
+
+.wr-window__body {
+  --wr-window-body-padding: var(--ngwr-frame-padding, 0.875rem);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+}
+
+.ngwr-frame {
+  &__picture {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+  }
+
+  &__sign {
+    width: 0.875rem;
+    height: 0.875rem;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 2;
+  }
+}

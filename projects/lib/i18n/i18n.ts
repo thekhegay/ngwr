@@ -10,6 +10,7 @@ import { LOCALE_ID, Service, type Signal, computed, effect, inject, isDevMode, s
 import { type Observable, firstValueFrom } from 'rxjs';
 
 import { WrStorage } from 'ngwr/storage';
+import { wrIsLocaleOf } from 'ngwr/utils';
 
 import { WR_I18N_BASE_CATALOGS } from './i18n-base-catalogs';
 import { WR_I18N_CONFIG, type WrI18nCatalog, type WrI18nParams, type WrI18nTranslateOptions } from './i18n-config';
@@ -169,11 +170,12 @@ export function wrInterpolate(template: string, params: WrI18nParams | undefined
  * **What a runtime switch reaches, and what it does not.** `use()` repaints
  * every catalog string, and every date: the date adapter, and so
  * `wr-calendar`, `wr-date-picker`, `wrDate` and `wr-date-stamp`, formats in
- * this locale unless `withDates({ locale })` pinned another. It does not move
- * `LOCALE_ID`, which is a constant, so anything keyed on it — `wrNumber` /
- * `wrPlural`, `wr-input-number`, `wr-statistic`, `wr-counter` — stays where it
- * was. `use()` says so once in dev mode rather than leaving it to be
- * discovered.
+ * this locale unless `withDates({ locale })` pinned another. `wr-input-number`
+ * and the `wrNumber`, `wrBytes`, `wrDuration`, `wrRelativeTime`, `wrList` and
+ * `wrPlural` pipes follow too, through `wrLocale()`. `use()` does not move
+ * `LOCALE_ID`, which is a constant, so what still reads it stays where it was:
+ * `wr-pagination`, `wr-badge`, `wr-statistic`, the counters, `wr-file-upload`
+ * and the charts. `use()` says so once in dev mode.
  *
  * @example
  * ```ts
@@ -242,7 +244,7 @@ export class WrI18n {
   /**
    * Switch active locale. Ignored when not whitelisted.
    *
-   * Text and dates — see the class docs for what a runtime switch cannot reach. The
+   * See the class docs for what a runtime switch cannot reach. The
    * dev-mode warning below is the whole reporting of that limit; without it the
    * failure is a screen showing German labels beside `1,234.5`, with nothing
    * anywhere saying why.
@@ -374,26 +376,26 @@ export class WrI18n {
   private warnedLocaleIdDrift = false;
 
   /**
-   * Say once, in dev, that a runtime switch moved the text and nothing else.
+   * Say once, in dev, what a runtime switch did not move.
    *
    * The mismatch is otherwise invisible in the way that costs the most time:
-   * the catalog strings and the dates all change, which reads as "the switch
-   * worked", and the numbers beside them are still correct-looking output in
-   * the old locale. Silent when the new locale IS `LOCALE_ID`, because then nothing is
-   * out of step and a warning that fires when everything agrees is one people
-   * learn to ignore. Production builds drop the call entirely via `isDevMode()`
-   * tree-shaking.
+   * most of the screen changes, which reads as "the switch worked", and the
+   * numbers that did not are still correct-looking output in the old locale.
+   * Silent when the new locale IS `LOCALE_ID`, or its language, because then
+   * nothing is out of step and a warning that fires when everything agrees is
+   * one people learn to ignore. Production builds drop the call entirely via
+   * `isDevMode()` tree-shaking.
    */
   private warnOnLocaleIdDrift(locale: string): void {
-    if (this.warnedLocaleIdDrift || locale === this.localeId) return;
+    if (this.warnedLocaleIdDrift || locale === this.localeId || wrIsLocaleOf(this.localeId, locale)) return;
     this.warnedLocaleIdDrift = true;
     // eslint-disable-next-line no-console -- dev-mode validation
     console.warn(
       `[NGWR] WrI18n.use('${locale}') switched the catalog, but LOCALE_ID is still '${this.localeId}'. ` +
-        `Dates follow the switch (wrDate, wr-calendar, wr-date-picker), unless withDates({ locale }) pinned ` +
-        `them. LOCALE_ID is an Angular constant, so formatted numbers do not and stay on '${this.localeId}': ` +
-        `the wrNumber / wrPlural pipes, wr-input-number, wr-statistic, wr-counter, wr-pagination's total ` +
-        `and wr-file-upload's sizes. Reload the app with the new LOCALE_ID to move those.`
+        `Dates follow the switch, unless withDates({ locale }) pinned them, and so do wr-input-number and ` +
+        `the wrNumber, wrBytes, wrDuration, wrRelativeTime, wrList and wrPlural pipes. These still format in ` +
+        `'${this.localeId}': wr-pagination, wr-badge, wr-statistic, the counters, wr-file-upload and ` +
+        `the charts. LOCALE_ID is an Angular constant: reload the app with a new one to move those.`
     );
   }
 

@@ -1,0 +1,59 @@
+<ul class="ngwr-shelf">
+  @for (item of goods; track item.name) {
+    <li>
+      <wr-card class="ngwr-shelf__item">
+        <svg viewBox="0 0 200 180" aria-hidden="true" [class]="`ngwr-shelf__art ngwr-shelf__art--${item.lid}`">
+          <g class="ngwr-shelf__far" ngwr-yamaeda-vine [vine]="item.vine"></g>
+          @switch (item.lid) {
+            @case ('mint') {
+              <path class="ngwr-shelf__paper" d="M72 78h56l14 16v62q0 8-8 8H66q-8 0-8-8V94z" />
+              <path class="ngwr-shelf__water" d="M66 112h68v52H66z" />
+              <path class="ngwr-shelf__blush" d="M88 62h24v16H88z" />
+              <path class="ngwr-shelf__cap" d="M100 14c20 8 28 26 20 48H80c-8-22 0-40 20-48z" />
+              <path class="ngwr-shelf__shine" d="M100 16v44M91 24c-6 12-6 24-3 36M109 24c6 12 6 24 3 36" />
+              <path class="ngwr-shelf__facets" d="M78 92v66M90 92v66M110 92v66M122 92v66" />
+            }
+            @case ('powder') {
+              <circle class="ngwr-shelf__cap" cx="100" cy="102" r="66" />
+              <circle class="ngwr-shelf__paper" cx="100" cy="102" r="58" />
+              <g ngwr-yamaeda-camellia [flower]="flower"></g>
+            }
+            @case ('ochre') {
+              <path class="ngwr-shelf__blush" d="M30 118l70 34 70-34v16l-70 34-70-34z" />
+              <path class="ngwr-shelf__paper" d="M46 96c0-22 24-36 54-36s54 14 54 36-24 38-54 38-54-16-54-38z" />
+              <path class="ngwr-shelf__print" d="M58 96c0-15 18-26 42-26s42 11 42 26-18 27-42 27-42-12-42-27z" />
+              <path class="ngwr-shelf__print" d="M80 100c6-14 34-14 34-2s-20 10-16 2" />
+            }
+            @case ('night') {
+              <path class="ngwr-shelf__paper" d="M48 88h104v60q0 16-16 16H64q-16 0-16-16z" />
+              <path class="ngwr-shelf__cap" d="M42 58h116v30H42z" />
+              <path
+                class="ngwr-shelf__shine"
+                d="M50 60v26M59 60v26M68 60v26M77 60v26M86 60v26M95 60v26M104 60v26M113 60v26M122 60v26M131 60v26M140 60v26M149 60v26"
+              />
+              <path class="ngwr-shelf__blush" d="M64 104h72v38H64z" />
+              <path class="ngwr-shelf__print" d="M74 116h52M80 123h40M86 130h28" />
+            }
+          }
+        </svg>
+        <div class="ngwr-shelf__text">
+          <h3>{{ item.name }}</h3>
+          <p>{{ item.size }}</p>
+          <div class="ngwr-shelf__row">
+            <strong>${{ item.price }}</strong>
+            <button
+              wr-btn
+              type="button"
+              size="sm"
+              [color]="basket().includes(item.name) ? 'primary' : null"
+              (click)="toggle(item.name)"
+            >
+              {{ basket().includes(item.name) ? 'Take it out' : 'Add to basket' }}
+              <span class="cdk-visually-hidden">: {{ item.name }}</span>
+            </button>
+          </div>
+        </div>
+      </wr-card>
+    </li>
+  }
+</ul>

@@ -5,11 +5,12 @@
  * found in the LICENSE file at https://github.com/thekhegay/ngwr/blob/main/LICENSE
  */
 
-import { LOCALE_ID, Pipe, inject } from '@angular/core';
+import { Pipe } from '@angular/core';
 import type { PipeTransform } from '@angular/core';
 
-import { wrIntlListFormat } from 'ngwr/utils';
+import { wrIntlListFormat, wrLocale } from 'ngwr/utils';
 
+import { lastText } from './last-text';
 import type { WrListType } from './types';
 
 /**
@@ -47,8 +48,8 @@ export function wrFormatList(
 /**
  * Locale-aware list joining via `Intl.ListFormat`: the separator, the last
  * "and" / "or" and the comma before it are the language's own, which
- * `join(', ')` gets wrong in every one of them. Uses Angular's `LOCALE_ID` as
- * the default locale.
+ * `join(', ')` gets wrong in every one of them. Joins in `wrLocale()`: the
+ * interface language of `provideWrI18n()`, or `LOCALE_ID` in an app without it.
  *
  * Accepts either a type shortcut or a full `Intl.ListFormatOptions` object.
  * {@link wrFormatList} is the same output as a function.
@@ -60,15 +61,18 @@ export function wrFormatList(
  * {{ parts | wrList: { type: 'unit', style: 'narrow' } }}
  * ```
  */
-@Pipe({ name: 'wrList' })
+// eslint-disable-next-line @angular-eslint/no-pipe-impure -- a pure pipe cannot follow a language switch
+@Pipe({ name: 'wrList', pure: false })
 export class WrList implements PipeTransform {
-  private readonly locale = inject(LOCALE_ID);
+  private readonly locale = wrLocale();
+  private readonly cached = lastText();
 
   transform(
     value: Iterable<string> | null | undefined,
     typeOrOptions: WrListType | Intl.ListFormatOptions = 'conjunction'
   ): string {
-    return wrFormatList(value, this.locale, typeOrOptions);
+    const locale = this.locale();
+    return this.cached([value, typeOrOptions, locale], () => wrFormatList(value, locale, typeOrOptions));
   }
 }
 

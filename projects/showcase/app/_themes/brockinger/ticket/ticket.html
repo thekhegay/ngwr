@@ -1,0 +1,40 @@
+<div class="ngwr-ticket">
+  <div class="ngwr-ticket__art">
+    <h3 class="ngwr-ticket__name">three pieces<br />for a large<br />orchestra</h3>
+    <div class="ngwr-ticket__bars" aria-hidden="true">
+      @for (item of programme; track item.composer) {
+        <span [style.inline-size.%]="item.share"></span>
+      }
+    </div>
+    <p>Sunday, January 24, 2027<br />7 pm, main hall</p>
+  </div>
+
+  <div class="ngwr-ticket__body">
+    <ul class="ngwr-ticket__programme">
+      @for (item of programme; track item.composer) {
+        <li>
+          <strong>{{ item.composer }}</strong>
+          <span>{{ item.piece }}</span>
+          <span>{{ item.minutes }} min</span>
+        </li>
+      }
+    </ul>
+
+    <div class="ngwr-ticket__seats">
+      <wr-radio-group aria-label="Seats" [(value)]="seat">
+        @for (option of seats; track option.name) {
+          <wr-radio [value]="option.name">{{ option.name }}, ${{ option.price }}</wr-radio>
+        }
+      </wr-radio-group>
+      <wr-input-number ariaLabel="Tickets" min="1" max="8" [(value)]="quantity" />
+    </div>
+
+    <div class="ngwr-ticket__buy">
+      <p class="ngwr-ticket__total" aria-live="polite">
+        <span>Total</span>
+        ${{ total() }}
+      </p>
+      <button wr-btn type="button" color="primary" size="lg" (click)="buy()">{{ action() }}</button>
+    </div>
+  </div>
+</div>

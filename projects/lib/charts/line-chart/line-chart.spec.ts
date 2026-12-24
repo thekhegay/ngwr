@@ -547,6 +547,19 @@ describe('WrLineChart', () => {
     expect(lines()[0].getAttribute('d')).toMatch(/^M 300\.00 (\S+) L 300\.00 \1$/);
   });
 
+  it('marks a series with a point that stands alone, which only a round cap paints', () => {
+    const lone = (data: number[]): boolean => {
+      fixture.componentInstance.series.set([{ label: 'Visits', data }]);
+      fixture.detectChanges();
+      return lines()[0].hasAttribute('data-wr-lone');
+    };
+
+    expect(lone([5])).toBe(true);
+    expect(lone([1, NaN, 5, NaN, 2, 3])).toBe(true);
+    expect(lone([1, 2, 3])).toBe(false);
+    expect(lone([1, 2, NaN, 3, 4])).toBe(false);
+  });
+
   it('names an x past the end of `xLabels` by its position, counting from 1', () => {
     svg().getBoundingClientRect = () => new DOMRect(0, 0, 600, 300);
     fixture.componentInstance.xLabels.set([]);

@@ -52,7 +52,7 @@
           overflow-x: auto;
           background: var(--wr-color-fill);
           border: 1px solid var(--wr-border-base);
-          border-radius: 0.625rem;
+          border-radius: calc(0.625rem * var(--ngwr-round, 1));
         "
       >
         @for (row of rows; track $index) {

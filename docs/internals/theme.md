@@ -191,7 +191,155 @@ and `setName()` write the attribute, `withTheme({ defaultName })` and
 `wrThemePrePaintScript()` apply it at boot and before first paint, and the
 name is a second switch beside the scheme. `themes/ramsive/ramsive.spec.ts`
 holds the scope, the hook defaults and the custom-properties-only rule.
-**Print.** Each piece of app chrome hides itself in its own sheet's
+Twelve themes ship, `ramsive`, `brockinger`, `rodkovsky`, `danneburn`, `tanakoike`, `beckston`, `ratzlaff`, `kare`, `tufte`, `yamaeda`, `imhof` and `howlivan`, and
+`themes/spec-theme.ts` holds what their specs share. `brockinger` maps `--wr-color-primary` to its ink and
+keeps its red private, and draws a whole `wr-form-field` as one framed cell
+through the `--wr-form-field-*` layout hooks. A control takes its material from
+private variables that the cell redefines, so no rule has to outrank another.
+`rodkovsky` keeps the frame on the control and sets the label on it as a sign
+through `--wr-form-field-label-bg` and `-label-padding`. Its primary is blue,
+which says on, and the red of its main button is private. The optical lift of
+its condensed capitals is one variable, `--wr-rodkovsky-lift`, that every
+`*-label-shift` hook multiplies.
+`danneburn` draws arcs where the default look draws squircles: `smooth-br`
+reads `--wr-corner-shape` and `--wr-corner-scale`, and the theme sets `round`
+and `1`, so a capsule ends in a true half circle. Its primary is ink and its red
+is private: the main action, a fault and the lamp. A shape the catalog did not
+have (the lamp, the cap of the open tab, the outline of a range) is a
+pseudo-element whose `content` is a hook that defaults to `none`, so the theme
+turns it on with `''` and still writes custom properties only. A field takes
+its material from private variables that an invalid field and a silver panel
+redefine.
+`tanakoike` has uneven corners, and an uneven corner is a whole
+`border-radius` that no `calc()` takes. `smooth-br` reads `--wr-corners` before
+the radius it was given, so the theme writes the whole value on the element the
+mixin ran on, state by state, and the radius tokens stay single lengths. The
+property is registered once with the tokens (`_variables.scss`) and does not
+inherit, so a panel's corners never reach the buttons inside it. It does not
+reach a pseudo-element either, and a rule after the mixin that sets another
+radius (a pill, a circle, the flat side of a group) still wins. Where a
+component reads `border-radius: var(--wr-<x>-radius)` with no mixin, that hook
+takes the whole value. Its line is an even 2px border with an inset shadow a
+pixel more along the bottom and the left, since an uneven `border-width` would
+break the `border` shorthand. The thick side stays on the left in RTL. Every
+role has its own colour in both schemes, and turmeric draws a line or a word in
+its `-ink`.
+`beckston` draws whatever goes in order as one 8px line with a tick for a stop
+and a ring for the current one. A hook takes no element, so each mark is a
+background: the tabs read `--wr-tabs-tab-bg`, a menu row `--wr-sidebar-row-bg`
+and `--wr-sidebar-row-padding-start`, and a background position is restated
+under `:dir(rtl)`, having no logical form. A chosen day is a ring drawn by
+`--wr-calendar-selected-shadow` over a clear `--wr-calendar-selected-bg`, which
+leaves `--wr-calendar-accent` a colour for the focus outline. A tag is marked by
+`--wr-tag-mark`, a quiet button is underlined through
+`--wr-btn-text-decoration`, and the separator of the breadcrumbs is a bar drawn
+by `--wr-breadcrumbs-separator-bg` under a glyph the theme clears.
+`ratzlaff` draws what has a colour as gel and what is plain as white plastic.
+The gel is one private value, `--wr-ratzlaff-gel`, built from the tint
+(`--wr-ratzlaff-tint`), the lift of a pointer and the dim of a press, and
+declared on each element that wears it, since a `var()` resolves where it is
+declared. Every light in it is multiplied by `--wr-ratzlaff-gloss`, from 0 to 1.
+A gradient goes only into a hook that a `background` alone reads, so where a
+component had a colour hook the theme was given an image hook beside it
+(`--wr-badge-image`, `--wr-avatar-image`, `--wr-table-head-image`,
+`--wr-stepper-indicator-completed-bg`, `--wr-bar-chart-bar-image`). The tabs
+are one capsule through `--wr-tabs-strip-radius`, `-strip-shadow` and
+`-strip-inline-size`, the open tab keeps a rim through `--wr-tabs-tab-shadow`,
+and a table is striped by `--wr-table-row-even`, which
+weighs nothing, so every tint of a row lies over it. A label on gel is dark in
+both schemes.
+
+`kare` is black on white in 1px lines, with no grey tone: where one is wanted
+stands a pattern of dots, the private `--wr-kare-dots`, which is a whole
+`background` value and so goes only into a hook a `background` alone reads.
+What is chosen or pressed is its negative. One list of selectors restates
+every token with the page and the ink changed over, so whatever stands on such
+an element and declares its own hooks turns over with it, since a `var()`
+resolves where it is declared: add a selector to that list rather than
+recolour its children one by one. A table rules its rows in dots through
+`--wr-table-row-line-bg`, sized with `round` so the dots run on from cell to
+cell, the open tab stands taller through `--wr-tabs-tab-margin`, and a pattern
+laid over a bar or a legend key is sized by `--wr-bar-chart-bar-image-size` and
+`--wr-chart-legend-dot-image-size`.
+
+`tufte` has almost no frame and no fill: its primary is ink, red is the mark of
+a fault and of the current place, and what is chosen or heads a part is set in
+italic. Each of those parts has a `-font-style` hook beside its `-font-weight`,
+`normal` by default. A field is one line under its text: the border hook holds
+one width for all four sides, so the border is transparent and the line is an
+inset shadow, spelled with the colour itself in the private
+`--wr-tufte-rule*` values. A table is ruled above and below through
+`--wr-table-frame-inline-width`, a row of the sidebar is underlined under the pointer
+through `--wr-sidebar-row-hover-text-decoration`, and a knob draws a thin ring
+under a thicker arc through `--wr-knob-track-width` and `-value-width`. The
+grid of a bar chart is cut into the bars by `--wr-bar-chart-bar-mask`: the
+component writes `--wr-bar-chart-step`, one step of the scale as a share of
+the axis, on the track, and the mask repeats at it from zero. A line chart
+dots its grid through `--wr-line-chart-grid-dash`. A toast is the one plate of
+ink, with every token restated the other way round.
+
+`yamaeda` cuts every corner as a leaf, two round and two sharp. A leaf is a
+whole `border-radius`, which no `calc()` takes, so it goes into `--wr-corners`
+on the element `smooth-br` ran on and into the component's own radius hook
+where that is read bare, and the radius tokens stay single lengths. The leaf
+keeps its hand in RTL: a button group swaps its four corner hooks under
+`:dir(rtl)`. Mint is a material, the sidebar and `--wr-color-overlay`, never a
+role. The chosen day of a calendar is a flower of seven `radial-gradient`
+circles in `--wr-calendar-selected-bg`, and the day under the pointer wears it
+in the tint through `--wr-calendar-hover-bg` set on the day alone, so
+`--wr-calendar-accent` stays a colour. Raspberry and the orange-red of danger
+are both warm, so danger carries a second line: two inset shadows on a button,
+the first in `var(--wr-btn-bg)` so it follows the pointer, and a doubled border
+on an invalid field. The knob of a switch and the thumb of a slider carry a dot
+through `--wr-switch-thumb-image` and `--wr-slider-thumb-image`. Headings, tabs
+and numbers are set in a second face through the `-font-family` hooks of their
+parts, `inherit` by default. A toast and a tooltip are plates of the night.
+
+`imhof` draws a state as a contour line, never as a change of fill. A button
+builds `--wr-btn-shadow` from two inset lines, the first in `var(--wr-btn-bg)`
+so the gap is the fill the button has now, and the second in the private
+`--wr-imhof-contour`: one pair under the pointer, two while pressed.
+`--wr-btn-focus-shadow` reads the same value, so the keyboard keeps them under
+its outline. The current page of a pager, the current row of a sidebar and a
+toggle that is on wear one contour always, the last through
+`--wr-btn-pressed-shadow`, and a filled segment of a group keeps its contour
+through `--wr-btn-group-raised-shadow`. The chosen day of a calendar is a peak
+from above, one `radial-gradient` in `--wr-calendar-selected-bg` drawn inwards
+from a fixed reach, so a stretched calendar keeps it round. A standing bar of
+one series is tinted by height: six even steps over the plot. A bar is as tall
+as its side and moved by a transform, so the picture is twice the plot tall and
+`--wr-bar-chart-bar-image-position` places it from the `--wr-bar-chart-start`,
+`--wr-bar-chart-size` and `--wr-bar-chart-zero` the chart writes on the bar.
+Headings are the italic of a second face through the `-font-style` hooks,
+`inherit` by default, and numbers take the face upright. A dialog, a drawer and
+a window have a double frame: a border of ink and a shadow of two spreads. A
+toast and a tooltip are plates of the night.
+
+`howlivan` draws depth as four lines inside the edge and never as a cast
+shadow or a border. The lines are the private `--wr-howlivan-hi`, `-hi2`, `-lo`
+and `-k`, read where the hook is declared, so a filled button restates the four
+in its own colour and a grey plate that stands on one restates them in grey. A
+button is raised through `--wr-btn-shadow` with `--wr-btn-border-width: 0px`,
+pressed through the same hook with `--wr-btn-label-shift`, and a toggle that is
+on lies over a check of two greys in `--wr-btn-pressed-bg`. A field has a
+transparent border and its sunk frame as background layers, since its
+`box-shadow` belongs to the focus line: `--wr-howlivan-ring` and
+`--wr-howlivan-ring-focus` hold that line, and an invalid container restates
+both. An element that takes the `focus-ring` mixin and carries a relief keeps it
+under the outline through `--wr-focus-ring-shadow`, and a button shows the
+keyboard a dotted line inside the plate through `--wr-focus-ring-style`. The
+title of a dialog is a bar drawn as a picture on the title, and
+`--wr-dialog-padding-x` and `-y` place the close plate on it. The caption
+buttons of a window are plates on the elements that declare the hooks, restated
+for a window that is not in front, and the lights of the macOS preset stay as
+they are. A tooltip is one fixed pair of colours in both schemes. The site loads
+a theme's stylesheet only when the theme is on. Each theme is
+`projects/showcase/styles/themes/<name>.scss` (the theme and what the site draws
+by hand in it) and a bundle `theme-<name>` in `angular.json` with `inject:
+false`. `index.html` links it before the first paint, `ThemeStyles` links it on
+a pick, and both put it ahead of the site's own stylesheet: a theme compiled
+alone carries a copy of the base tokens, which must not land over the site's
+fonts. **Print.** Each piece of app chrome hides itself in its own sheet's
 `@media print` (layout header and sider, sidebar, back-top, speed-dial, toasts,
 loading bar, tour, tooltip pane), with no `!important`, so an app's own rule
 wins. Dialogs, drawers, popovers and menus print: an open one may be the thing

@@ -50,6 +50,7 @@
   --wr-tree-trigger-bg: var(--wr-color-surface);
   --wr-tree-trigger-border: var(--wr-border-base);
   --wr-tree-trigger-shadow: none;
+  --wr-tree-trigger-focus-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-focus-field-halo);
   // On the md control contract (30px, radius 6) so it lines up with select /
   // input / button when used as a tree-select.
   --wr-tree-trigger-radius: var(--wr-control-radius-md);
@@ -73,6 +74,8 @@
   --wr-tree-trigger-border-focus: var(--wr-color-primary);
   --wr-tree-placeholder: var(--wr-color-placeholder);
   --wr-tree-chevron-color: var(--wr-color-on-surface-muted);
+  // The room after the chevron, on top of the padding: below zero it moves to the edge.
+  --wr-tree-chevron-margin: 0px;
   --wr-tree-clear-color: var(--wr-color-on-surface-muted);
   --wr-tree-clear-hover-bg: color-mix(in srgb, var(--wr-color-on-surface) 6%, transparent);
   --wr-tree-clear-hover-color: var(--wr-color-on-surface);
@@ -520,7 +523,7 @@
 
   &--open &__trigger {
     border-color: var(--wr-tree-trigger-border-focus);
-    box-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-focus-field-halo);
+    box-shadow: var(--wr-tree-trigger-focus-shadow);
   }
 
   &__value,
@@ -537,6 +540,7 @@
 
   &__chevron {
     flex: 0 0 auto;
+    margin-inline-end: var(--wr-tree-chevron-margin);
     color: var(--wr-tree-chevron-color);
     transition: transform var(--wr-transition-base);
   }

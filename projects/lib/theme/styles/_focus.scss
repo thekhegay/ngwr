@@ -12,10 +12,13 @@
 // Override the offset AFTER the include, the way `list` and `window` do, when
 // the target sits inside a clipping container.
 
+// `--wr-focus-ring-shadow` has no value by default. A theme that draws a part
+// with a `box-shadow` sets it on that part, so the keyboard does not take the
+// drawing away with the halo.
 @mixin focus-ring {
-  outline: var(--wr-focus-ring-width) solid var(--wr-focus-ring-color);
+  outline: var(--wr-focus-ring-width) var(--wr-focus-ring-style, solid) var(--wr-focus-ring-color);
   outline-offset: var(--wr-focus-ring-offset);
-  box-shadow: 0 0 0 var(--wr-focus-ring-offset) var(--wr-focus-ring-halo);
+  box-shadow: var(--wr-focus-ring-shadow, 0 0 0 var(--wr-focus-ring-offset) var(--wr-focus-ring-halo));
 }
 
 // Button — `wr-btn`, `button[wr-btn]` and `a[wr-btn]` all carry `.wr-btn` on the

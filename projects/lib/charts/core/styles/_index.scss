@@ -40,8 +40,11 @@
   --wr-chart-grid: var(--wr-border-base);
   --wr-chart-axis: var(--wr-border-strong);
   --wr-chart-zero: var(--wr-border-strong);
+  --wr-chart-zero-width: 1px;
   --wr-chart-label: var(--wr-color-on-surface-muted);
   --wr-chart-label-size: var(--wr-text-xs);
+  // `inherit` is the weight of the text around the chart.
+  --wr-chart-label-weight: inherit;
   // A line's width, and a marker's diameter at rest.
   --wr-chart-stroke: 2px;
   --wr-chart-marker: 6px;

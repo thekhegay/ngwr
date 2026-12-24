@@ -1,0 +1,220 @@
+@use 'lib/styles/breakpoints' as bp;
+@use 'showcase/styles/mixins' as site;
+@use '../../dyes';
+
+:host {
+  display: block;
+}
+
+.ngwr-poster {
+  position: relative;
+  border-block-end: 1px solid var(--wr-color-on-surface);
+  isolation: isolate;
+
+  // The pattern is a mask, so it takes the ink of either scheme.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--wr-color-on-surface);
+    mask: var(--ngwr-kare-pattern) 0 0 / 16px 16px;
+  }
+
+  &__menu {
+    border-block-end: 1px solid var(--wr-color-on-surface);
+    background: var(--wr-color-surface);
+  }
+
+  &__menus {
+    display: flex;
+    align-items: stretch;
+    height: 1.625rem;
+    line-height: 1.625rem;
+  }
+
+  &__brand,
+  &__pull {
+    padding: 0 0.6875rem;
+    font-weight: 700;
+  }
+
+  // The word stands on the edge of the page, not the box round it.
+  &__brand {
+    margin-inline-start: -0.6875rem;
+  }
+
+  &__pull {
+    border: 0;
+    background: none;
+    color: inherit;
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    cursor: pointer;
+
+    &:is(:hover, [aria-expanded='true']) {
+      background: var(--wr-color-on-surface);
+      color: var(--wr-color-surface);
+    }
+
+    &:focus-visible {
+      @include site.focus-ring;
+      outline-offset: -2px;
+    }
+  }
+
+  &__clock {
+    margin-inline-start: auto;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__desk {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+    max-width: 40rem;
+    margin-inline: auto;
+    padding: 1.375rem 1rem 2.5rem;
+
+    @include bp.media-up(md) {
+      padding: 2rem 1.5rem 2.5rem;
+    }
+
+    @include bp.media-up(xl) {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 2.75rem;
+      max-width: 72.5rem;
+      padding: 3.25rem 2rem 2.5rem;
+    }
+  }
+
+  &__window {
+    position: relative;
+
+    &--front {
+      z-index: 1;
+    }
+  }
+
+  &__body {
+    display: grid;
+    justify-items: start;
+    gap: 1.25rem;
+    padding: 1.5rem 1.125rem 1.375rem;
+
+    p {
+      max-width: 35rem;
+      margin: 0;
+      line-height: 1.45;
+      text-wrap: pretty;
+    }
+
+    @include bp.media-up(md) {
+      padding: 2.125rem 2.25rem 2rem;
+    }
+  }
+
+  &__name {
+    width: min(29.375rem, 100%);
+    margin: 0;
+    line-height: 0;
+
+    svg {
+      width: 100%;
+      overflow: visible;
+      direction: ltr;
+    }
+  }
+
+  .ngwr-poster__note {
+    margin-block-start: -0.75rem;
+    color: var(--wr-color-on-surface-muted);
+    font-size: 0.8125rem;
+  }
+
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    padding: 5px;
+  }
+
+  // The answer that Enter would give wears a second line round it.
+  .ngwr-poster__ring {
+    --ring: 0 0 0 2px var(--wr-color-surface), 0 0 0 5px var(--wr-color-on-surface);
+
+    box-shadow: var(--ring);
+
+    &:hover {
+      box-shadow:
+        var(--ring),
+        2px 2px 0 5px var(--wr-color-on-surface);
+    }
+  }
+
+  &__patterns {
+    display: flex;
+    width: max-content;
+    max-width: calc(100% - 2rem);
+    margin-inline: auto;
+    overflow-x: auto;
+    border: 1px solid var(--wr-color-on-surface);
+    border-block-end: 0;
+    background: var(--wr-color-surface);
+  }
+
+  &__pattern {
+    flex: none;
+    width: 3.875rem;
+    height: 2.625rem;
+    padding: 4px;
+    border: 0;
+    background: none;
+    cursor: pointer;
+
+    &:not(:last-child) {
+      border-inline-end: 1px solid var(--wr-color-on-surface);
+    }
+
+    &::before {
+      content: '';
+      display: block;
+      height: 100%;
+      background: var(--wr-color-on-surface);
+      mask: var(--pattern) 0 0 / 16px 16px;
+    }
+
+    &:hover {
+      box-shadow: inset 0 0 0 1px var(--wr-color-on-surface);
+    }
+
+    &[aria-pressed='true'] {
+      box-shadow: inset 0 0 0 3px var(--wr-color-on-surface);
+    }
+
+    &:focus-visible {
+      outline: var(--wr-focus-ring-width) solid var(--wr-focus-ring-color);
+      outline-offset: -3px;
+    }
+
+    @include bp.media-down(md) {
+      width: 2.875rem;
+    }
+  }
+
+  &__dyes {
+    @include dyes.list;
+  }
+
+  &__dye {
+    @include dyes.dye;
+  }
+
+  &__sample {
+    display: block;
+    height: 3.25rem;
+    margin-block-end: 0.75rem;
+    border: 1px solid var(--wr-color-on-surface);
+  }
+}

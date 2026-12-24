@@ -22,6 +22,54 @@ export const routing: Routes = [
     loadComponent: () => import('./_themes/themes'),
   },
   {
+    path: `${ROUTES.themes.path}/${ROUTES.themes.ramsive.path}`,
+    loadComponent: () => import('./_themes/ramsive/ramsive'),
+  },
+  {
+    path: `${ROUTES.themes.path}/${ROUTES.themes.brockinger.path}`,
+    loadComponent: () => import('./_themes/brockinger/brockinger'),
+  },
+  {
+    path: `${ROUTES.themes.path}/${ROUTES.themes.rodkovsky.path}`,
+    loadComponent: () => import('./_themes/rodkovsky/rodkovsky'),
+  },
+  {
+    path: `${ROUTES.themes.path}/${ROUTES.themes.danneburn.path}`,
+    loadComponent: () => import('./_themes/danneburn/danneburn'),
+  },
+  {
+    path: `${ROUTES.themes.path}/${ROUTES.themes.tanakoike.path}`,
+    loadComponent: () => import('./_themes/tanakoike/tanakoike'),
+  },
+  {
+    path: `${ROUTES.themes.path}/${ROUTES.themes.beckston.path}`,
+    loadComponent: () => import('./_themes/beckston/beckston'),
+  },
+  {
+    path: `${ROUTES.themes.path}/${ROUTES.themes.ratzlaff.path}`,
+    loadComponent: () => import('./_themes/ratzlaff/ratzlaff'),
+  },
+  {
+    path: `${ROUTES.themes.path}/${ROUTES.themes.kare.path}`,
+    loadComponent: () => import('./_themes/kare/kare'),
+  },
+  {
+    path: `${ROUTES.themes.path}/${ROUTES.themes.tufte.path}`,
+    loadComponent: () => import('./_themes/tufte/tufte'),
+  },
+  {
+    path: `${ROUTES.themes.path}/${ROUTES.themes.yamaeda.path}`,
+    loadComponent: () => import('./_themes/yamaeda/yamaeda'),
+  },
+  {
+    path: `${ROUTES.themes.path}/${ROUTES.themes.imhof.path}`,
+    loadComponent: () => import('./_themes/imhof/imhof'),
+  },
+  {
+    path: `${ROUTES.themes.path}/${ROUTES.themes.howlivan.path}`,
+    loadComponent: () => import('./_themes/howlivan/howlivan'),
+  },
+  {
     path: '',
     loadComponent: () => import('#layout'),
     children: [

@@ -3,6 +3,13 @@
 // These are the canonical knobs every component reads from. Consumers
 // override them on `:root` (or any subtree) without touching SCSS.
 
+// A whole `border-radius` for the element `smooth-br` ran on. Registered so it
+// does not inherit: set on a panel, it leaves the corners of what is inside.
+@property --wr-corners {
+  syntax: '*';
+  inherits: false;
+}
+
 :root {
   // Spacing — one scale for padding, margin AND gap.
   //
@@ -28,6 +35,10 @@
   --wr-border-radius-base: 0.625rem;
   --wr-border-radius-lg: 1rem;
   --wr-border-radius-pill: 50rem;
+  // The corner `smooth-br` draws where `corner-shape` is supported, and what it
+  // multiplies a radius by to keep a squircle as round to the eye as an arc.
+  --wr-corner-shape: squircle;
+  --wr-corner-scale: 1.85;
 
   // Control sizing
   //
@@ -146,9 +157,13 @@
   // declares them again (`_colors.scss`), so a rebranded subtree gets its own
   // ring. The halo is a mix toward `transparent`, the 25% tint it always was.
   --wr-focus-ring-width: 2px;
+  --wr-focus-ring-style: solid;
   --wr-focus-ring-offset: 2px;
   --wr-focus-ring-color: var(--wr-color-primary);
   --wr-focus-ring-halo: color-mix(in srgb, var(--wr-color-primary) 25%, transparent);
+  // The whole `box-shadow` of a focused part, in place of the halo. No value by
+  // default: `theme.focus-ring` then draws the halo.
+  --wr-focus-ring-shadow: initial;
 
   // A text field marks focus with its border colour and this halo, not with the
   // outline. `forced-colors` drops the halo, and `_focus.scss` answers it there.
@@ -180,6 +195,10 @@
   --wr-overlay-ease: var(--wr-ease-out);
   // The blur behind a modal backdrop and the table loading veil.
   --wr-overlay-backdrop-filter: blur(2px);
+  // Where the arrow of a panel sits from the corner, for the `-start` and `-end` placements.
+  --wr-overlay-arrow-inset: 0.625rem;
+  // `none` takes the arrow off every panel, for a theme whose edges are drawn in relief.
+  --wr-overlay-arrow-display: block;
 
   // Typography
   //

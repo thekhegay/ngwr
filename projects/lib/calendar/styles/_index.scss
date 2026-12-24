@@ -5,6 +5,7 @@
   --wr-calendar-width: 17rem;
   --wr-calendar-bg: var(--wr-color-surface);
   --wr-calendar-border: var(--wr-border-base);
+  --wr-calendar-border-width: 1px;
   --wr-calendar-color: var(--wr-color-on-surface);
   --wr-calendar-muted: var(--wr-color-on-surface-muted);
   --wr-calendar-radius: var(--wr-border-radius-base);
@@ -12,6 +13,9 @@
   --wr-calendar-cell-size: 2rem;
   --wr-calendar-accent: var(--wr-color-primary);
   --wr-calendar-accent-contrast: var(--wr-color-primary-contrast);
+  // How today, and the current month or year, are marked.
+  --wr-calendar-today-shadow: inset 0 0 0 1px var(--wr-calendar-accent);
+  --wr-calendar-today-color: var(--wr-calendar-accent-ink);
   // The accent used AS TEXT — a different direction from `-contrast`, which is the
   // label ON an accent fill. Its own companion rather than a hard-coded
   // `--wr-color-primary-ink`, so a consumer overriding `--wr-calendar-accent` can
@@ -24,12 +28,20 @@
   --wr-calendar-header-gap: var(--wr-space-sm);
   --wr-calendar-label-padding-x: var(--wr-space-sm);
   --wr-calendar-label-font-size: var(--wr-text-sm);
+  --wr-calendar-label-font-family: inherit;
   --wr-calendar-label-font-weight: var(--wr-font-weight-semibold);
+  --wr-calendar-label-font-style: normal;
   --wr-calendar-label-line-height: var(--wr-text-base-leading);
+  // The `Today` button under the grid.
+  --wr-calendar-today-button-font-size: var(--wr-calendar-label-font-size);
   --wr-calendar-weekday-font-size: var(--wr-text-xs);
   --wr-calendar-weekday-font-weight: var(--wr-font-weight-semibold);
+  --wr-calendar-weekday-font-style: normal;
   --wr-calendar-weekday-line-height: var(--wr-text-base-leading);
   --wr-calendar-weekday-letter-spacing: var(--wr-tracking-wider);
+  --wr-calendar-weekday-text-transform: uppercase;
+  // The line under the weekdays, as a whole `border` value.
+  --wr-calendar-weekdays-border: none;
   --wr-calendar-body-gap: var(--wr-space-sm);
   --wr-calendar-grid-gap: var(--wr-space-xs);
   --wr-calendar-day-font-size: var(--wr-text-sm);
@@ -40,6 +52,47 @@
   --wr-calendar-chip-font-size: var(--wr-text-sm);
   --wr-calendar-chip-font-weight: var(--wr-font-weight-semibold);
   --wr-calendar-hover-bg: var(--wr-color-hover);
+  // A second line inside the frame, the header as a plate, a shape for today
+  // apart from the other days, a line inside the chosen day and the fill of a
+  // range.
+  --wr-calendar-shadow: none;
+  --wr-calendar-header-bg: transparent;
+  --wr-calendar-header-color: inherit;
+  --wr-calendar-header-padding: 0;
+  --wr-calendar-nav-bg: transparent;
+  --wr-calendar-nav-shadow: none;
+  --wr-calendar-label-text-transform: none;
+  --wr-calendar-label-letter-spacing: normal;
+  --wr-calendar-today-radius: var(--wr-calendar-day-radius);
+  --wr-calendar-today-font-style: normal;
+  --wr-calendar-selected-shadow: none;
+  // The fill of what is chosen, apart from the accent: the focus outline takes
+  // its colour from the accent, which a gradient or `transparent` here leaves alone.
+  --wr-calendar-selected-bg: initial;
+  // The ring of the keyboard on a chosen day or period: the label's colour,
+  // since the fill is the accent.
+  --wr-calendar-selected-focus-color: var(--wr-calendar-accent-contrast);
+  --wr-calendar-range-bg: color-mix(in srgb, var(--wr-calendar-accent) 12%, transparent);
+  --wr-calendar-range-preview-bg: color-mix(in srgb, var(--wr-calendar-accent) 6%, transparent);
+  // A lamp under today's number, drawn once `--wr-calendar-today-lamp` is `''`.
+  --wr-calendar-today-lamp: none;
+  --wr-calendar-today-lamp-size: 0px;
+  // A lamp that is a stroke is wider than it is tall.
+  --wr-calendar-today-lamp-width: var(--wr-calendar-today-lamp-size);
+  --wr-calendar-today-lamp-radius: 50%;
+  --wr-calendar-today-lamp-offset: 0px;
+  --wr-calendar-today-lamp-color: currentcolor;
+  // A mark over a closed day, drawn once `--wr-calendar-disabled-mark` is `''`,
+  // so the day does not say closed by its colour alone. Today keeps its lamp.
+  --wr-calendar-disabled-mark: none;
+  --wr-calendar-disabled-mark-inset: 0px;
+  --wr-calendar-disabled-mark-bg: none;
+  // One line round a whole range, drawn once `--wr-calendar-range-outline` is
+  // `''`: over and under each day of it, and round its two ends.
+  --wr-calendar-range-outline: none;
+  --wr-calendar-range-outline-border: 0;
+  --wr-calendar-range-outline-radius: 0px;
+  --wr-calendar-range-outline-inset: 0px;
 
   display: inline-flex;
   flex-direction: column;
@@ -47,8 +100,9 @@
   width: var(--wr-calendar-width);
   padding: var(--wr-calendar-padding);
   background: var(--wr-calendar-bg);
-  border: 1px solid var(--wr-calendar-border);
+  border: var(--wr-calendar-border-width) solid var(--wr-calendar-border);
   @include theme.smooth-br(var(--wr-calendar-radius));
+  box-shadow: var(--wr-calendar-shadow);
   color: var(--wr-calendar-color);
   font-family: var(--wr-calendar-font-family);
   outline: none;
@@ -59,6 +113,15 @@
     display: flex;
     align-items: center;
     gap: var(--wr-calendar-header-gap);
+    padding: var(--wr-calendar-header-padding);
+    background: var(--wr-calendar-header-bg);
+    color: var(--wr-calendar-header-color, inherit);
+  }
+
+  // Zero specificity: an app's own `button` rule wins.
+  :where(&__label) {
+    text-transform: var(--wr-calendar-label-text-transform);
+    letter-spacing: var(--wr-calendar-label-letter-spacing);
   }
 
   &__label {
@@ -69,9 +132,10 @@
     padding: 0 var(--wr-calendar-label-padding-x);
     color: inherit;
     text-align: center;
-    font-family: inherit;
+    font-family: var(--wr-calendar-label-font-family);
     font-size: var(--wr-calendar-label-font-size);
     font-weight: var(--wr-calendar-label-font-weight);
+    font-style: var(--wr-calendar-label-font-style);
     line-height: var(--wr-calendar-label-line-height);
     border-radius: var(--wr-calendar-day-radius);
     cursor: pointer;
@@ -102,8 +166,9 @@
     padding: 0 var(--wr-calendar-label-padding-x);
     color: var(--wr-calendar-accent-ink);
     font-family: inherit;
-    font-size: var(--wr-calendar-label-font-size);
+    font-size: var(--wr-calendar-today-button-font-size);
     font-weight: var(--wr-calendar-label-font-weight);
+    font-style: var(--wr-calendar-label-font-style);
     line-height: var(--wr-calendar-cell-size);
     border-radius: var(--wr-calendar-day-radius);
     cursor: pointer;
@@ -132,8 +197,9 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: transparent;
+    background: var(--wr-calendar-nav-bg);
     border: 0;
+    box-shadow: var(--wr-calendar-nav-shadow);
     width: 1.75rem;
     height: 1.75rem;
     border-radius: var(--wr-calendar-day-radius);
@@ -177,6 +243,7 @@
     display: grid;
     grid-template-columns: repeat(7, 1fr);
     gap: 0;
+    border-bottom: var(--wr-calendar-weekdays-border);
   }
 
   &__weekday {
@@ -184,8 +251,9 @@
     color: var(--wr-calendar-muted);
     font-size: var(--wr-calendar-weekday-font-size);
     font-weight: var(--wr-calendar-weekday-font-weight);
+    font-style: var(--wr-calendar-weekday-font-style);
     line-height: var(--wr-calendar-weekday-line-height);
-    text-transform: uppercase;
+    text-transform: var(--wr-calendar-weekday-text-transform);
     letter-spacing: var(--wr-calendar-weekday-letter-spacing);
   }
 
@@ -211,6 +279,7 @@
   }
 
   &__day {
+    position: relative;
     appearance: none;
     background: transparent;
     border: 0;
@@ -243,12 +312,18 @@
       opacity: 0.55;
     }
 
+    // Before `--in-range`, which squares a day at the same specificity.
+    &--today {
+      border-radius: var(--wr-calendar-today-radius);
+    }
+
     &--today:not(.wr-calendar__day--selected) {
-      box-shadow: inset 0 0 0 1px var(--wr-calendar-accent);
+      box-shadow: var(--wr-calendar-today-shadow);
       // Text (a 14px/600 day number), so the ink companion. The ring above
       // keeps the bare accent: a 1px border is a graphic, held to 3:1.
-      color: var(--wr-calendar-accent-ink);
+      color: var(--wr-calendar-today-color);
       font-weight: var(--wr-calendar-day-font-weight);
+      font-style: var(--wr-calendar-today-font-style);
 
       // The ring is a shadow, which forced colors drops. The focus ring wins while focused.
       @media (forced-colors: active) {
@@ -259,20 +334,55 @@
       }
     }
 
+    &--today::after {
+      content: var(--wr-calendar-today-lamp);
+      position: absolute;
+      inset-block-end: var(--wr-calendar-today-lamp-offset);
+      inset-inline-start: calc(50% - var(--wr-calendar-today-lamp-width) / 2);
+      inline-size: var(--wr-calendar-today-lamp-width);
+      block-size: var(--wr-calendar-today-lamp-size);
+      border-radius: var(--wr-calendar-today-lamp-radius);
+      background: var(--wr-calendar-today-lamp-color);
+      pointer-events: none;
+    }
+
     &--in-range {
-      background: color-mix(in srgb, var(--wr-calendar-accent) 12%, transparent);
+      background: var(--wr-calendar-range-bg);
       border-radius: 0;
     }
 
     &--range-preview {
-      background: color-mix(in srgb, var(--wr-calendar-accent) 6%, transparent);
+      background: var(--wr-calendar-range-preview-bg);
       border-radius: 0;
     }
 
+    &--in-range::before,
+    &--range-start::before,
+    &--range-end::before {
+      content: var(--wr-calendar-range-outline);
+      position: absolute;
+      inset: var(--wr-calendar-range-outline-inset) 0;
+      border-block: var(--wr-calendar-range-outline-border);
+      pointer-events: none;
+    }
+
+    &--range-start::before {
+      border-inline-start: var(--wr-calendar-range-outline-border);
+      border-start-start-radius: var(--wr-calendar-range-outline-radius);
+      border-end-start-radius: var(--wr-calendar-range-outline-radius);
+    }
+
+    &--range-end::before {
+      border-inline-end: var(--wr-calendar-range-outline-border);
+      border-start-end-radius: var(--wr-calendar-range-outline-radius);
+      border-end-end-radius: var(--wr-calendar-range-outline-radius);
+    }
+
     &--selected {
-      background: var(--wr-calendar-accent);
+      background: var(--wr-calendar-selected-bg, var(--wr-calendar-accent));
       color: var(--wr-calendar-accent-contrast);
       font-weight: var(--wr-calendar-day-font-weight);
+      box-shadow: var(--wr-calendar-selected-shadow);
 
       @media (forced-colors: active) {
         background: Highlight;
@@ -281,7 +391,7 @@
 
       // The fill is the accent, so the accent ring would vanish into it.
       &:focus-visible {
-        outline-color: var(--wr-calendar-accent-contrast);
+        outline-color: var(--wr-calendar-selected-focus-color);
       }
     }
 
@@ -298,6 +408,14 @@
       // that form so they stay greppable and argued.
       --wr-disabled-opacity: 0.45;
       opacity: var(--wr-disabled-opacity);
+    }
+
+    &:disabled:not(.wr-calendar__day--today)::after {
+      content: var(--wr-calendar-disabled-mark);
+      position: absolute;
+      inset: var(--wr-calendar-disabled-mark-inset);
+      background: var(--wr-calendar-disabled-mark-bg);
+      pointer-events: none;
     }
   }
 
@@ -349,30 +467,31 @@
     }
 
     &--current:not(.wr-calendar__chip--selected) {
-      box-shadow: inset 0 0 0 1px var(--wr-calendar-accent);
+      box-shadow: var(--wr-calendar-today-shadow);
       // Same pairing as `__day--today`: the month / year label is text, the 1px
       // ring is a graphic and keeps the bare accent.
-      color: var(--wr-calendar-accent-ink);
+      color: var(--wr-calendar-today-color);
       font-weight: var(--wr-calendar-chip-font-weight);
     }
 
     // A range of periods, tinted as a range of days is.
     &--in-range {
-      background: color-mix(in srgb, var(--wr-calendar-accent) 12%, transparent);
+      background: var(--wr-calendar-range-bg);
     }
 
     &--range-preview {
-      background: color-mix(in srgb, var(--wr-calendar-accent) 6%, transparent);
+      background: var(--wr-calendar-range-preview-bg);
     }
 
     &--selected {
-      background: var(--wr-calendar-accent);
+      background: var(--wr-calendar-selected-bg, var(--wr-calendar-accent));
       color: var(--wr-calendar-accent-contrast);
       font-weight: var(--wr-calendar-chip-font-weight);
+      box-shadow: var(--wr-calendar-selected-shadow);
 
       // The fill is the accent, so the accent ring would vanish into it.
       &:focus-visible {
-        outline-color: var(--wr-calendar-accent-contrast);
+        outline-color: var(--wr-calendar-selected-focus-color);
       }
     }
 

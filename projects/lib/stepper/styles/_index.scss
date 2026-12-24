@@ -12,6 +12,8 @@ $header-padding-block: 0.25rem;
 .wr-stepper {
   --wr-stepper-indicator-size: 1.75rem;
   --wr-stepper-connector: var(--wr-border-base);
+  // A picture over the line that is still ahead, for a theme that dashes it.
+  --wr-stepper-connector-image: none;
   --wr-stepper-muted: var(--wr-color-on-surface-muted);
   --wr-stepper-error: var(--wr-color-danger);
   --wr-stepper-error-ink: var(--wr-color-danger-ink);
@@ -25,6 +27,20 @@ $header-padding-block: 0.25rem;
   --wr-stepper-accent-ink: var(--wr-color-primary-ink);
   --wr-stepper-accent-soft: var(--wr-color-primary-soft);
   --wr-stepper-indicator-completed-color: var(--wr-color-surface);
+  // The fill of a completed step, for a theme that draws it as a material:
+  // the accent is its border too, so it stays a colour. Unset, it is the accent.
+  --wr-stepper-indicator-completed-bg: initial;
+  // The current step, apart from the accent a completed one takes.
+  --wr-stepper-indicator-active-bg: var(--wr-stepper-accent-soft);
+  --wr-stepper-indicator-active-border: var(--wr-stepper-accent);
+  --wr-stepper-indicator-active-color: var(--wr-stepper-accent-ink);
+  --wr-stepper-indicator-active-border-width: 3px;
+  --wr-stepper-indicator-border-width: 1.5px;
+  // The shape of a step's mark and a shadow inside it, for a theme whose line
+  // is thicker on one side.
+  --wr-stepper-indicator-radius: 50%;
+  --wr-stepper-indicator-shadow: none;
+  --wr-stepper-connector-width: 1.5px;
 
   display: flex;
   flex-direction: column;
@@ -129,7 +145,11 @@ $header-padding-block: 0.25rem;
       cursor: not-allowed;
     }
 
-    &:hover:not(:disabled) .wr-stepper__indicator {
+    // Not the current step or a completed one: each fills its circle, and the
+    // accent ink would land on that fill.
+    :where(.wr-stepper__header:not(.wr-stepper__header--active, .wr-stepper__header--completed))
+      &:hover:not(:disabled)
+      .wr-stepper__indicator {
       border-color: var(--wr-stepper-accent);
       color: var(--wr-stepper-accent-ink);
     }
@@ -143,8 +163,9 @@ $header-padding-block: 0.25rem;
 
     width: var(--wr-stepper-indicator-size);
     height: var(--wr-stepper-indicator-size);
-    border-radius: 50%;
-    border: 1.5px solid var(--wr-stepper-indicator-border);
+    border-radius: var(--wr-stepper-indicator-radius);
+    box-shadow: var(--wr-stepper-indicator-shadow);
+    border: var(--wr-stepper-indicator-border-width) solid var(--wr-stepper-indicator-border);
     background: var(--wr-stepper-indicator-bg);
     color: var(--wr-stepper-muted);
     font-size: var(--wr-stepper-indicator-font-size);
@@ -166,10 +187,10 @@ $header-padding-block: 0.25rem;
   // ring DOUBLES against the base rule's 1.5px, which is a weight rather than a
   // colour and survives both greyscale and forced-colors.
   &__header--active &__indicator {
-    border-width: 3px;
-    border-color: var(--wr-stepper-accent);
-    color: var(--wr-stepper-accent-ink);
-    background: var(--wr-stepper-accent-soft);
+    border-width: var(--wr-stepper-indicator-active-border-width);
+    border-color: var(--wr-stepper-indicator-active-border);
+    color: var(--wr-stepper-indicator-active-color);
+    background: var(--wr-stepper-indicator-active-bg);
   }
 
   // A step `linear` has not opened yet renders a DISABLED button that looked
@@ -194,7 +215,7 @@ $header-padding-block: 0.25rem;
   }
 
   &__header--completed &__indicator {
-    background: var(--wr-stepper-accent);
+    background: var(--wr-stepper-indicator-completed-bg, var(--wr-stepper-accent));
     border-color: var(--wr-stepper-accent);
     color: var(--wr-stepper-indicator-completed-color);
   }
@@ -226,12 +247,14 @@ $header-padding-block: 0.25rem;
     --wr-stepper-label-gap: 0.0625rem;
     --wr-stepper-label-font-size: var(--wr-text-sm);
     --wr-stepper-label-font-weight: var(--wr-font-weight-medium);
+    --wr-stepper-label-font-style: normal;
 
     display: inline-flex;
     flex-direction: column;
     gap: var(--wr-stepper-label-gap);
     font-size: var(--wr-stepper-label-font-size);
     font-weight: var(--wr-stepper-label-font-weight);
+    font-style: var(--wr-stepper-label-font-style);
     line-height: $label-line-height;
     // The other half of the shrink above: a flex item's automatic minimum size
     // is its min-content width, and for a German compound noun that IS the whole
@@ -301,20 +324,23 @@ $header-padding-block: 0.25rem;
     --wr-stepper-connector-margin-block: var(--wr-space-xs);
 
     flex: 1 1 auto;
-    height: 1.5px;
+    height: var(--wr-stepper-connector-width);
     background: var(--wr-stepper-connector);
+    background-image: var(--wr-stepper-connector-image);
     min-width: 1rem;
     // The row aligns its children to the block start now, so the line has to
     // place itself on the indicator's centre instead of inheriting the row's.
     // Button padding, plus half a circle, less half the line's own thickness.
     // Same y the centred version produced for a row of equal-height steps — and
     // unlike it, the same y when one step grows a hint line.
-    margin-block-start: calc(#{$header-padding-block} + var(--wr-stepper-indicator-size) / 2 - 0.75px);
+    margin-block-start: calc(
+      #{$header-padding-block} + var(--wr-stepper-indicator-size) / 2 - var(--wr-stepper-connector-width) / 2
+    );
     margin-inline: var(--wr-stepper-connector-margin-inline);
   }
 
   &--vertical &__connector {
-    width: 1.5px;
+    width: var(--wr-stepper-connector-width);
     // The shared rule's `min-width: 1rem` is a minimum LENGTH for the horizontal
     // line, and it outranks `width` — so without this reset the vertical connector
     // paints as a 16px block instead of a 1.5px thread.
@@ -328,14 +354,14 @@ $header-padding-block: 0.25rem;
     // and the line paints flush against the row's right edge, half an indicator
     // (14px) clear of every circle it is supposed to join.
     margin-block: var(--wr-stepper-connector-margin-block);
-    margin-inline: calc(var(--wr-stepper-indicator-size) / 2) 0;
+    margin-inline: calc((var(--wr-stepper-indicator-size) - var(--wr-stepper-connector-width)) / 2) 0;
     align-self: stretch;
     flex: 0 0 auto;
   }
 
   &__header--completed + &__header &__connector,
   &__header--completed &__connector {
-    background: var(--wr-stepper-accent);
+    background-color: var(--wr-stepper-accent);
   }
 
   &__body {
@@ -359,13 +385,13 @@ $header-padding-block: 0.25rem;
   }
 
   .wr-stepper--responsive:not(.wr-stepper--vertical) .wr-stepper__connector {
-    width: 1.5px;
+    width: var(--wr-stepper-connector-width);
     min-width: 0;
     min-height: 1.25rem;
     height: auto;
     // Logical for the same reason as the `--vertical` rule above.
     margin-block: var(--wr-stepper-connector-margin-block);
-    margin-inline: calc(var(--wr-stepper-indicator-size) / 2) 0;
+    margin-inline: calc((var(--wr-stepper-indicator-size) - var(--wr-stepper-connector-width)) / 2) 0;
     align-self: stretch;
     flex: 0 0 auto;
   }

@@ -1,0 +1,55 @@
+<div class="ngwr-magnifier">
+  <div class="ngwr-magnifier__side" role="group" aria-label="Drawings">
+    @for (item of names; track item.key) {
+      <button
+        type="button"
+        class="ngwr-magnifier__pick"
+        [attr.aria-label]="item.name"
+        [attr.aria-pressed]="current() === $index"
+        (click)="current.set($index)"
+      >
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path [attr.d]="paths()[$index]" /></svg>
+      </button>
+    }
+  </div>
+
+  <div
+    #glass
+    class="ngwr-magnifier__glass"
+    role="application"
+    tabindex="0"
+    aria-label="Magnifier"
+    aria-describedby="ngwr-magnifier-hint"
+    (pointerdown)="press($event)"
+    (pointermove)="move($event)"
+    (lostpointercapture)="release()"
+    (keydown)="key($event)"
+  >
+    <svg viewBox="0 0 320 320" aria-hidden="true">
+      <defs>
+        <pattern id="ngwr-magnifier-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+          <rect width="1" height="1" fill="currentColor" />
+        </pattern>
+      </defs>
+      <rect width="320" height="320" fill="url(#ngwr-magnifier-grid)" />
+      <path [attr.d]="cells()" />
+      <rect
+        class="ngwr-magnifier__cursor"
+        width="21"
+        height="21"
+        [attr.x]="cursor()[0] * 20"
+        [attr.y]="cursor()[1] * 20"
+      />
+    </svg>
+  </div>
+
+  <div class="ngwr-magnifier__small">
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path [attr.d]="paths()[current()]" /></svg>
+    <small>1 : 1</small>
+    <svg width="64" height="64" viewBox="0 0 16 16" aria-hidden="true"><path [attr.d]="paths()[current()]" /></svg>
+    <small>1 : 4</small>
+  </div>
+
+  <p class="ngwr-magnifier__hint" id="ngwr-magnifier-hint">Press a cell to draw. On the keyboard: arrows and Space.</p>
+  <p class="cdk-visually-hidden" aria-live="polite">{{ said() }}</p>
+</div>

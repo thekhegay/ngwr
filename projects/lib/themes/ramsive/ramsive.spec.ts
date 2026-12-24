@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { COMPILE_TIMEOUT, compileSass, LIB } from '../../spec-sass';
+import { declarations, declared, type Rule, rules, selectors, sheet, strip, themeSheet } from '../spec-theme';
 
 /**
  * The `ramsive` theme and the hooks it was given, read from COMPILED CSS: jsdom
@@ -14,98 +15,6 @@ import { COMPILE_TIMEOUT, compileSass, LIB } from '../../spec-sass';
  * theme writes custom properties only, every one under the root attribute, so
  * loading the sheet changes nothing until the attribute is set.
  */
-const strip = (css: string): string => css.replace(/\/\*[\s\S]*?\*\//g, '');
-
-interface Rule {
-  readonly selector: string;
-  readonly body: string;
-  readonly media: boolean;
-}
-
-/** Every style rule of `css`, flat, with whether an at-rule holds it. */
-function rules(css: string): Rule[] {
-  const out: Rule[] = [];
-  let depth = 0;
-  let start = 0;
-  const heads: string[] = [];
-  for (let i = 0; i < css.length; i++) {
-    const char = css[i];
-    if (char === '{') {
-      heads.push(css.slice(start, i).trim());
-      depth++;
-      start = i + 1;
-    } else if (char === '}') {
-      const head = heads.pop() ?? '';
-      if (!head.startsWith('@') && !css.slice(start, i).includes('{')) {
-        out.push({
-          selector: head.replace(/\s+/g, ' '),
-          body: css.slice(start, i),
-          media: heads.some(h => h.startsWith('@')),
-        });
-      }
-      depth--;
-      start = i + 1;
-    } else if (char === ';' && depth === 0) {
-      start = i + 1;
-    }
-  }
-  return out;
-}
-
-/** The declarations of one rule body, by property; a later one wins. */
-function declarations(body: string): Map<string, string> {
-  const map = new Map<string, string>();
-  for (const part of body.split(';')) {
-    const at = part.indexOf(':');
-    if (at === -1) continue;
-    map.set(
-      part.slice(0, at).trim(),
-      part
-        .slice(at + 1)
-        .trim()
-        .replace(/\s+/g, ' ')
-    );
-  }
-  return map;
-}
-
-/** The selectors of a list, split on the commas outside every parenthesis. */
-function selectors(list: string): string[] {
-  const out: string[] = [];
-  let depth = 0;
-  let start = 0;
-  for (let i = 0; i < list.length; i++) {
-    if (list[i] === '(') depth++;
-    else if (list[i] === ')') depth--;
-    else if (list[i] === ',' && depth === 0) {
-      out.push(list.slice(start, i).trim());
-      start = i + 1;
-    }
-  }
-  out.push(list.slice(start).trim());
-  return out;
-}
-
-const sheets = new Map<string, Rule[]>();
-
-function sheet(entry: string): Rule[] {
-  let found = sheets.get(entry);
-  if (found === undefined) {
-    found = rules(strip(compileSass(`@use '${entry}/styles';`)));
-    sheets.set(entry, found);
-  }
-  return found;
-}
-
-/** What the rules with exactly this selector, outside any at-rule, declare. */
-function declared(entry: string, selector: string): Map<string, string> {
-  const map = new Map<string, string>();
-  for (const rule of sheet(entry)) {
-    if (rule.media || rule.selector !== selector) continue;
-    for (const [property, value] of declarations(rule.body)) map.set(property, value);
-  }
-  return map;
-}
 
 /**
  * entry, the block that declares the hook, the hook, its default, then the
@@ -249,7 +158,7 @@ describe('theme hooks', { timeout: COMPILE_TIMEOUT }, () => {
   });
 
   it('keeps the squircle a button draws where the browser has one', () => {
-    expect(declared('button', '.wr-btn').get('--wr-btn-corner-shape')).toBe('squircle');
+    expect(declared('button', '.wr-btn').get('--wr-btn-corner-shape')).toBe('var(--wr-corner-shape)');
     const supported = sheet('button').filter(rule => rule.media && rule.selector === '.wr-btn');
     expect(supported.map(rule => declarations(rule.body).get('corner-shape'))).toContain('var(--wr-btn-corner-shape)');
   });
@@ -266,14 +175,7 @@ describe('theme hooks', { timeout: COMPILE_TIMEOUT }, () => {
 });
 
 describe('ramsive theme', { timeout: COMPILE_TIMEOUT }, () => {
-  const SCOPE = ':root[data-wr-theme=ramsive]';
-  const all = rules(strip(compileSass("@use 'themes/ramsive';")));
-  const themed = all.filter(rule => rule.selector.includes('data-wr-theme'));
-  const root = new Map<string, string>();
-  for (const rule of themed) {
-    if (rule.selector !== SCOPE || rule.media) continue;
-    for (const [property, value] of declarations(rule.body)) root.set(property, value);
-  }
+  const { scope: SCOPE, all, themed, root, of: themeOf } = themeSheet('ramsive');
 
   /** A field: its block, what marks it disabled or read-only, and its focus. */
   const FIELDS: [selector: string, block: string, locked: string, focus: string | null][] = [
@@ -303,16 +205,6 @@ describe('ramsive theme', { timeout: COMPILE_TIMEOUT }, () => {
     select: '.wr-select--disabled',
     cascader: '.wr-cascader--disabled',
     'comment-composer': '.wr-comment-composer--disabled',
-  };
-
-  /** What the theme sets on `selector`, written without the scope, outside any at-rule. */
-  const themeOf = (selector: string): Map<string, string> => {
-    const map = new Map<string, string>();
-    for (const rule of themed) {
-      if (rule.media || rule.selector !== `${SCOPE} ${selector}`) continue;
-      for (const [property, value] of declarations(rule.body)) map.set(property, value);
-    }
-    return map;
   };
 
   it('is published as a stylesheet-only subpath', () => {

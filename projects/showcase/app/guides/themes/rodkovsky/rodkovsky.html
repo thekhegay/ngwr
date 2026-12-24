@@ -1,0 +1,165 @@
+<ngwr-doc-page
+  title="Rodkovsky"
+  since="17.12.0"
+  description="A poster of the twenties: warm paper, ink, red, blue and ochre, condensed capitals and double frames."
+  [keywords]="['rodkovsky', 'theme', 'poster', 'constructivism', 'condensed', 'data-wr-theme']"
+  [labels]="['Core']"
+>
+  <ngwr-doc-section
+    title="Try it"
+    description="The switch puts the theme on the whole site. Settings in the header turn it off."
+  >
+    <ngwr-doc-snippet>
+      <wr-switch [checked]="applied()" (checkedChange)="apply($event)">Apply Rodkovsky to this site</wr-switch>
+    </ngwr-doc-snippet>
+    <p><a class="ngwr-doc-link" routerLink="/themes/rodkovsky">See the whole theme on one page</a>.</p>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section title="A tribute" description="The name is Rodchenko plus Mayakovsky.">
+    <p>A tribute to Alexander Rodchenko and Vladimir Mayakovsky.</p>
+    <p>
+      The red that calls, the ink plates, the condensed capitals and the double frames follow the advertising posters
+      the two made together in the twenties. No poster, drawing or slogan is copied.
+    </p>
+    <p>It is not affiliated with or endorsed by their estates.</p>
+    <p>
+      The theme ships no font. Capitals take the first condensed face the system has, starting with DIN Condensed on a
+      Mac. Text takes PT Sans where it is installed.
+    </p>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Buttons"
+    description="A double frame, a negative under the pointer, ochre when pressed. The main action is red."
+  >
+    <ngwr-doc-snippet>
+      <ngwr-button-preview />
+    </ngwr-doc-snippet>
+    <ngwr-doc-snippet>
+      <ngwr-pagination-preview />
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Fields"
+    description="The frame is on the control. A `wr-form-field` sets its label on that frame as a sign."
+  >
+    <ngwr-doc-snippet [files]="snippets.form">
+      <form wrForm columns="2" style="width: 100%">
+        <wr-form-field label="Name">
+          <input wrInput value="Alice Kim" />
+        </wr-form-field>
+        <wr-form-field label="Email" hint="For the receipt">
+          <input wrInput type="email" placeholder="alice@example.com" />
+        </wr-form-field>
+        <wr-form-field label="Phone">
+          <input wrInput type="tel" [formControl]="phone" />
+          <wr-form-error key="required">Enter a number</wr-form-error>
+        </wr-form-field>
+        <wr-form-field label="City">
+          <input wrInput [formControl]="city" />
+        </wr-form-field>
+        <wr-form-field label="Order number" wrFormSpan>
+          <input wrInput readonly value="4812" />
+        </wr-form-field>
+      </form>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section title="The states of a field" description="What each state draws.">
+    <div class="ngwr-table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Part or state</th>
+            <th scope="col">Drawn as</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (c of field; track c.what) {
+            <tr>
+              <th scope="row">{{ c.what }}</th>
+              <td>{{ c.how }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section title="Choices" description="Blue says on. A solid ink plate says chosen.">
+    <ngwr-doc-snippet>
+      <div class="ngwr-demo-pair">
+        <div class="ngwr-preview ngwr-preview--stack">
+          <ngwr-checkbox-preview />
+          <ngwr-radio-preview />
+        </div>
+        <div class="ngwr-preview ngwr-preview--stack">
+          <ngwr-switch-preview />
+          <ngwr-segmented-preview />
+          <ngwr-slider-preview />
+        </div>
+      </div>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Panels and menus"
+    description="No shadow. A menu has a 3px frame, and the open tab is an ink plate on a 6px line."
+  >
+    <ngwr-doc-snippet>
+      <div
+        class="ngwr-demo-pair ngwr-demo-frame"
+        style="padding: var(--wr-space-xl); background: var(--wr-color-canvas)"
+      >
+        <ngwr-card-preview />
+        <ngwr-dropdown-preview />
+      </div>
+    </ngwr-doc-snippet>
+    <ngwr-doc-snippet>
+      <ngwr-tabs-preview />
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section title="Signs and bars" description="An alert carries its icon on a plate. Progress is striped.">
+    <ngwr-doc-snippet>
+      <ngwr-alert-preview />
+    </ngwr-doc-snippet>
+    <ngwr-doc-snippet>
+      <ngwr-progress-preview />
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section title="Install" description="Load the stylesheet, then name the theme on the root element.">
+    <ngwr-doc-code [code]="snippets.styles" language="scss" />
+    <ngwr-doc-code [code]="snippets.attribute" language="html" />
+    <p>
+      Or switch it at runtime, as the
+      <a class="ngwr-doc-link" routerLink="/guides/themes/overview">Themes</a> guide shows.
+    </p>
+    <ngwr-doc-code [code]="snippets.runtime" language="typescript" />
+  </ngwr-doc-section>
+
+  <ngwr-doc-section title="What it changes" description="Light and dark both.">
+    <div class="ngwr-table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Element</th>
+            <th scope="col">Under Rodkovsky</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (c of changes; track c.what) {
+            <tr>
+              <th scope="row">{{ c.what }}</th>
+              <td>{{ c.how }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </ngwr-doc-section>
+
+  <ngwr-doc-see-also [links]="related" />
+</ngwr-doc-page>

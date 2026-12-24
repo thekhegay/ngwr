@@ -1,0 +1,63 @@
+:host {
+  display: block;
+}
+
+// Its own ink and paper in both schemes, like a printed sheet.
+.ngwr-rodkovsky-cover {
+  display: block;
+  width: 100%;
+  background: #f0e4cc;
+  direction: ltr;
+
+  // Under the pointer the rays turn by one step, in jerks.
+  &__rays {
+    fill: #e8b9a0;
+    transform: rotate(calc(var(--ngwr-cover-live, 0) * 15deg));
+    transform-origin: 900px 900px;
+    transition: transform 420ms steps(6);
+
+    @media (prefers-reduced-motion: reduce) {
+      transform: none;
+      transition: none;
+    }
+  }
+
+  &__ring {
+    fill: #fbf4e4;
+    stroke: #15130f;
+    stroke-width: 18px;
+  }
+
+  &__disc,
+  &__rule {
+    fill: #c8201a;
+  }
+
+  &__line {
+    fill: none;
+    stroke: #fbf4e4;
+    stroke-width: 2px;
+  }
+
+  &__cream {
+    color: #fbf4e4;
+  }
+
+  &__red {
+    color: #c8201a;
+  }
+
+  &__band {
+    fill: #1c57a5;
+  }
+
+  &__sheet {
+    fill: #fbf4e4;
+  }
+
+  &__frame {
+    fill: none;
+    stroke: #1c57a5;
+    stroke-width: 2px;
+  }
+}

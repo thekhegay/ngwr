@@ -1,0 +1,283 @@
+<ngwr-doc-page
+  title="Howlivan"
+  since="17.12.0"
+  description="A desktop of the nineties: grey plates in relief, sunk white fields and a blue bar on every window."
+  [keywords]="['howlivan', 'theme', 'relief', 'bevel', 'desktop', 'window', 'data-wr-theme']"
+  [labels]="['Core']"
+>
+  <ngwr-doc-section
+    title="Try it"
+    description="The switch puts the theme on the whole site. Settings in the header turn it off."
+  >
+    <ngwr-doc-snippet>
+      <wr-switch [checked]="applied()" (checkedChange)="apply($event)">Apply Howlivan to this site</wr-switch>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section title="A tribute">
+    <p>A tribute to Virginia Howlett and Kent Sullivan.</p>
+    <p><a class="ngwr-doc-link" routerLink="/themes/howlivan">See the whole theme on one page</a>.</p>
+    <p>
+      The raised plates, the sunk fields and the bar on a window follow the look of a desktop of the nineties. No
+      picture, icon or name is copied.
+    </p>
+    <p>It is not affiliated with or endorsed by anyone.</p>
+    <p>The theme ships no font. Text takes Tahoma where the system has it, then Segoe UI, then Verdana.</p>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section title="Colours" description="Every role has a colour of its own, in the light scheme and the dark.">
+    <div class="ngwr-table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Colour</th>
+            <th scope="col">Says</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (c of roles; track c.what) {
+            <tr>
+              <th scope="row">{{ c.what }}</th>
+              <td>{{ c.how }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <ngwr-doc-snippet>
+      <div class="ngwr-preview">
+        <button wr-btn type="button" color="primary">Primary</button>
+        <button wr-btn type="button" color="success">Success</button>
+        <button wr-btn type="button" color="warning">Warning</button>
+        <button wr-btn type="button" color="danger">Danger</button>
+        <button wr-btn type="button" color="info">Info</button>
+      </div>
+    </ngwr-doc-snippet>
+    <ngwr-doc-snippet>
+      <div class="ngwr-preview">
+        <wr-tag [color]="null">Draft</wr-tag>
+        <wr-tag color="primary">Chosen</wr-tag>
+        <wr-tag color="success">Paid</wr-tag>
+        <wr-tag color="warning">Waiting</wr-tag>
+        <wr-tag color="danger">Failed</wr-tag>
+        <wr-tag color="info">New</wr-tag>
+      </div>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Buttons"
+    description="A plate raised by four lines, with no border. Pressed, the light moves to the other side and the label shifts by 1px."
+  >
+    <ngwr-doc-snippet>
+      <ngwr-button-preview />
+    </ngwr-doc-snippet>
+    <ngwr-doc-snippet>
+      <div class="ngwr-preview">
+        <button wr-btn type="button" color="danger">Delete</button>
+        <button wr-btn type="button" color="danger" outlined>Delete</button>
+        <button wr-btn type="button" ghost>More</button>
+        <button wr-btn type="button" disabled>Closed</button>
+        <button wr-btn type="button" color="primary" loading>Saving</button>
+        <button wr-btn type="button" size="sm">Small</button>
+        <button wr-btn type="button" size="lg">Large</button>
+      </div>
+    </ngwr-doc-snippet>
+    <ngwr-doc-snippet>
+      <ngwr-pagination-preview />
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Fields"
+    description="A white field sunk into the grey. Focus puts a blue line round it, a wrong value a line in the colour of danger."
+  >
+    <ngwr-doc-snippet [files]="snippets.form">
+      <form wrForm columns="2" style="width: 100%">
+        <wr-form-field label="Name">
+          <input wrInput value="Alice Kim" />
+        </wr-form-field>
+        <wr-form-field label="Email" hint="For the receipt">
+          <input wrInput type="email" placeholder="alice@example.com" />
+        </wr-form-field>
+        <wr-form-field label="Phone">
+          <input wrInput type="tel" [formControl]="phone" />
+          <wr-form-error key="required">Enter a number</wr-form-error>
+        </wr-form-field>
+        <wr-form-field label="City">
+          <input wrInput [formControl]="city" />
+        </wr-form-field>
+        <wr-form-field label="Order number" wrFormSpan>
+          <input wrInput readonly value="4812" />
+        </wr-form-field>
+      </form>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section title="The states of a field" description="What each state draws.">
+    <div class="ngwr-table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Part or state</th>
+            <th scope="col">Drawn as</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (c of field; track c.what) {
+            <tr>
+              <th scope="row">{{ c.what }}</th>
+              <td>{{ c.how }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Choices"
+    description="A checkbox and a radio are sunk white wells with a dark mark. A switch is a sunk track with a raised plate."
+  >
+    <ngwr-doc-snippet>
+      <div class="ngwr-demo-pair">
+        <div class="ngwr-preview ngwr-preview--stack">
+          <ngwr-checkbox-preview />
+          <ngwr-radio-preview />
+          <ngwr-knob-preview />
+        </div>
+        <div class="ngwr-preview ngwr-preview--stack">
+          <ngwr-switch-preview />
+          <ngwr-segmented-preview />
+          <ngwr-slider-preview />
+        </div>
+      </div>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Dates"
+    description="The month stands on a blue bar between two raised arrows. The chosen day is a plane of blue, and today has a frame in the colour of danger."
+  >
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.range },
+        { label: 'TS', language: 'angular-ts', code: snippets.rangeTs },
+      ]"
+    >
+      <wr-calendar mode="range" [(range)]="range" />
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Tabs and steps"
+    description="Tabs are raised plates on a line, and the open one stands 5px taller. Steps are joined by a groove."
+  >
+    <ngwr-doc-snippet>
+      <ngwr-tabs-preview />
+    </ngwr-doc-snippet>
+    <ngwr-doc-snippet>
+      <ngwr-stepper-preview />
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Panels and menus"
+    description="No cast shadow. A card is a sunk white well, a menu is a raised grey plate with a blue row under the pointer."
+  >
+    <ngwr-doc-snippet>
+      <div class="ngwr-demo-pair">
+        <ngwr-card-preview />
+        <ngwr-dropdown-preview />
+      </div>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Messages"
+    description="The tint of the role on a raised plate, with its sign on a disc. Progress is a row of blocks in a sunk track."
+  >
+    <ngwr-doc-snippet>
+      <ngwr-alert-preview />
+    </ngwr-doc-snippet>
+    <ngwr-doc-snippet>
+      <ngwr-progress-preview />
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Windows"
+    description="A dialog, a drawer and a window are raised plates under a bar of two blues, with grey plates for the caption buttons."
+  >
+    <ngwr-doc-snippet>
+      <div class="ngwr-demo-pair">
+        <ngwr-dialog-preview />
+        <ngwr-window-preview />
+      </div>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Charts"
+    description="Seven colours on a white plot. A bar has a light edge and a dark one, like a plate."
+  >
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.charts },
+        { label: 'TS', language: 'angular-ts', code: snippets.chartsTs },
+      ]"
+    >
+      <div class="ngwr-demo-pair">
+        <wr-line-chart [series]="years" [xLabels]="months" [height]="200" />
+        <wr-donut-chart
+          [segments]="cities"
+          legendPosition="end"
+          [size]="160"
+          centerValue="1 248"
+          centerLabel="orders"
+        />
+      </div>
+    </ngwr-doc-snippet>
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.bars },
+        { label: 'TS', language: 'angular-ts', code: snippets.barsTs },
+      ]"
+    >
+      <wr-bar-chart [data]="week" showValues style="width: 100%" />
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section title="Install" description="Load the stylesheet, then name the theme on the root element.">
+    <ngwr-doc-code [code]="snippets.styles" language="scss" />
+    <ngwr-doc-code [code]="snippets.attribute" language="html" />
+    <p>
+      Or switch it at runtime, as the
+      <a class="ngwr-doc-link" routerLink="/guides/themes/overview">Themes</a> guide shows.
+    </p>
+    <ngwr-doc-code [code]="snippets.runtime" language="typescript" />
+  </ngwr-doc-section>
+
+  <ngwr-doc-section title="What it changes" description="Light and dark both.">
+    <div class="ngwr-table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Element</th>
+            <th scope="col">Under Howlivan</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (c of changes; track c.what) {
+            <tr>
+              <th scope="row">{{ c.what }}</th>
+              <td>{{ c.how }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </ngwr-doc-section>
+
+  <ngwr-doc-see-also [links]="related" />
+</ngwr-doc-page>

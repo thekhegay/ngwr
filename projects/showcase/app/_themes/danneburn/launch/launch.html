@@ -1,0 +1,63 @@
+<div class="ngwr-launch">
+  <div class="ngwr-launch__flight">
+    <div class="ngwr-launch__map">
+      <span aria-hidden="true">400 km</span>
+      <svg viewBox="0 24 720 292" role="img" aria-label="The way up: 400 km high, 2,200 km long">
+        <path
+          class="ngwr-launch__scale"
+          d="M0 300.5H720M0 40.5H720M84.5 292v17M264.5 292v17M444.5 292v17M624.5 292v17"
+        />
+        <path #track class="ngwr-launch__track" [attr.d]="path" />
+        <path
+          class="ngwr-launch__flown"
+          pathLength="1"
+          [class.ngwr-launch__flown--none]="!flown()"
+          [attr.d]="path"
+          [attr.stroke-dasharray]="`${flown()} 1`"
+        />
+        <circle class="ngwr-launch__ship" r="12" [attr.cx]="ship().x" [attr.cy]="ship().y" />
+      </svg>
+      <span class="ngwr-launch__ground" aria-hidden="true">
+        <span>0 km</span>
+        <span>2,200 km</span>
+      </span>
+    </div>
+    <dl class="ngwr-launch__numbers">
+      <div>
+        <dt>Time</dt>
+        <dd>{{ time() }}</dd>
+      </div>
+      <div>
+        <dt>Altitude</dt>
+        <dd>
+          {{ height() }}
+          <small>km</small>
+        </dd>
+      </div>
+      <div>
+        <dt>Speed</dt>
+        <dd>
+          {{ speed() }}
+          <small>m/s</small>
+        </dd>
+      </div>
+    </dl>
+  </div>
+
+  <div class="ngwr-launch__checks">
+    <p class="ngwr-launch__status" aria-live="polite">{{ status() }}</p>
+    <ul class="ngwr-launch__list">
+      @for (item of checks; track item.label) {
+        <li>
+          <wr-switch [checked]="item.on()" [readonly]="flying()" (checkedChange)="check($event, item)">
+            {{ item.label }}
+          </wr-switch>
+        </li>
+      }
+    </ul>
+    <!-- Never disabled on the way: the button that started the flight has the focus. -->
+    <button wr-btn type="button" color="primary" size="lg" [disabled]="left() > 0" (click)="press()">
+      {{ flying() ? 'Abort' : arrived() ? 'Once more' : 'Launch' }}
+    </button>
+  </div>
+</div>

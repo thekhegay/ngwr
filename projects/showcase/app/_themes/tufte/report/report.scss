@@ -1,0 +1,90 @@
+@use 'lib/styles/breakpoints' as bp;
+
+.ngwr-report {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem 5.5rem;
+
+  @include bp.media-up(lg) {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  }
+
+  p {
+    margin: 0;
+  }
+
+  sup {
+    margin-inline-start: 0.12em;
+    font-size: 0.68em;
+    line-height: 0;
+  }
+
+  &__mark {
+    color: var(--wr-color-danger-ink);
+  }
+
+  &__prose {
+    display: grid;
+    gap: 1.125rem;
+    align-content: start;
+    font-size: 1.375rem;
+    line-height: 1.56;
+    text-wrap: pretty;
+
+    @include bp.media-down(md) {
+      font-size: 1.1875rem;
+    }
+  }
+
+  .wr-sparkline {
+    margin-inline: 0.125rem;
+    vertical-align: -0.1875rem;
+
+    &__tip {
+      stroke: var(--wr-color-danger);
+      stroke-width: 4;
+    }
+  }
+
+  &__side {
+    display: grid;
+    gap: 0.875rem;
+    align-content: start;
+    color: var(--wr-color-on-surface-muted);
+    font-size: 0.96875rem;
+    line-height: 1.45;
+  }
+
+  &__slope {
+    display: block;
+    width: 100%;
+    max-width: 25rem;
+    direction: ltr;
+
+    text {
+      fill: var(--wr-color-on-surface);
+      font-size: 14px;
+    }
+
+    path {
+      stroke: var(--wr-tufte-line, var(--wr-chart-axis));
+      stroke-width: 1.2;
+    }
+  }
+
+  &__slope &__year {
+    fill: var(--wr-color-on-surface-muted);
+    font-style: italic;
+  }
+
+  &__slope &__fall {
+    text {
+      fill: var(--wr-color-danger-ink);
+    }
+
+    path {
+      stroke: var(--wr-color-danger);
+      stroke-width: 2;
+    }
+  }
+}

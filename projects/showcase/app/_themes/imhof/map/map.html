@@ -1,0 +1,37 @@
+<svg:image width="1296" height="600" href="images/relief.webp" />
+<svg:rect class="ngwr-map__veil" width="1296" height="600" />
+
+@if (stop(); as at) {
+  <svg:g class="ngwr-map__rivers">
+    @for (river of rivers; track river.width) {
+      <svg:path [attr.d]="river.path" [attr.stroke-width]="river.width" />
+    }
+  </svg:g>
+  <svg:path fill="none" [attr.id]="id" [attr.d]="lake" />
+  <svg:text class="ngwr-map__water">
+    <svg:textPath startOffset="50%" text-anchor="middle" [attr.href]="`#${id}`">Long Lake</svg:textPath>
+  </svg:text>
+  <svg:path class="ngwr-map__trail ngwr-map__trail--under" [attr.d]="trail" />
+  <svg:path class="ngwr-map__trail" [attr.d]="trail" />
+  @for (peak of peaks; track $index) {
+    <svg:g class="ngwr-map__peak" [class.ngwr-map__peak--top]="$first" [class.ngwr-map__peak--minor]="$index > 3">
+      <svg:path [attr.d]="`M${peak.x} ${peak.y - 8}l7 12h-14z`" />
+      <svg:text [attr.x]="peak.x + 13" [attr.y]="peak.y - (peak.name ? 4 : -5)">
+        @if (peak.name) {
+          <svg:tspan>{{ peak.name }}</svg:tspan>
+        }
+        <svg:tspan
+          class="ngwr-map__height"
+          [attr.x]="peak.x + 13"
+          [attr.dy]="peak.name ? ($first ? '1.24em' : '1.07em') : null"
+          [textContent]="peak.text"
+        />
+      </svg:text>
+    </svg:g>
+  }
+  <svg:g class="ngwr-map__pier">
+    <svg:circle [attr.cx]="pier.x" [attr.cy]="pier.y" />
+    <svg:text [attr.x]="pier.x - 6" [attr.y]="pier.y + 26">The pier</svg:text>
+  </svg:g>
+  <svg:circle class="ngwr-map__walker" [attr.cx]="at.x" [attr.cy]="at.y" />
+}

@@ -20,14 +20,22 @@
 /// status bar each have to round the pair of corners they sit in or their square
 /// backgrounds paint over the frame's curve. Neither rounds all four, which is
 /// what the shared mixin does — hence the local copy of its squircle arithmetic.
-@mixin _corner-pair($start, $end, $br) {
-  #{$start}: $br;
-  #{$end}: $br;
+/// `--wr-corners` on the bar replaces the pair, as it does there.
+@mixin _corner-pair($edge, $br) {
+  $scaled: calc(#{$br} * var(--wr-corner-scale));
+  $pair: $br $br 0 0;
+  $scaled-pair: $scaled $scaled 0 0;
+
+  @if $edge == bottom {
+    $pair: 0 0 $br $br;
+    $scaled-pair: 0 0 $scaled $scaled;
+  }
+
+  border-radius: var(--wr-corners, #{$pair});
 
   @supports (corner-shape: squircle) {
-    corner-shape: squircle;
-    #{$start}: calc(#{$br} * 1.85);
-    #{$end}: calc(#{$br} * 1.85);
+    corner-shape: var(--wr-corner-shape);
+    border-radius: var(--wr-corners, #{$scaled-pair});
   }
 }
 
@@ -37,8 +45,8 @@
   #{$corner}: $br;
 
   @supports (corner-shape: squircle) {
-    corner-shape: squircle;
-    #{$corner}: calc(#{$br} * 1.85);
+    corner-shape: var(--wr-corner-shape);
+    #{$corner}: calc(#{$br} * var(--wr-corner-scale));
   }
 }
 
@@ -56,6 +64,9 @@
   --wr-window-handle-size: 8px;
   --wr-window-handle-corner: 14px;
   --wr-window-shadow: var(--wr-shadow-modal);
+  // Room between the frame and what is in it, for a theme that draws the frame
+  // inside the window.
+  --wr-window-padding: 0px;
   --wr-window-color: var(--wr-color-on-surface);
 
   // A finger needs more than a cursor: 16px edges and 24px corners, still all
@@ -75,6 +86,7 @@
   flex-direction: column;
   background: var(--wr-window-bg);
   border: 1px solid var(--wr-window-border);
+  padding: var(--wr-window-padding);
   @include theme.smooth-br(var(--wr-window-radius));
   box-shadow: var(--wr-window-shadow);
   font-family: var(--wr-window-font-family);
@@ -174,7 +186,7 @@
     background: var(--wr-window-chrome-bg);
     color: var(--wr-window-chrome-color);
     cursor: grab;
-    @include _corner-pair(border-start-start-radius, border-start-end-radius, var(--wr-window-radius));
+    @include _corner-pair(top, var(--wr-window-radius));
     touch-action: none;
 
     &:active {
@@ -273,11 +285,14 @@
     --wr-window-chrome-action-close-hover-bg: var(--wr-color-danger);
     --wr-window-chrome-action-close-active-bg: color-mix(in srgb, var(--wr-color-danger) 90%, transparent);
     --wr-window-chrome-action-rim: var(--wr-border-strong);
+    --wr-window-chrome-action-shadow: none;
+    --wr-window-chrome-action-margin: 0px;
 
     position: relative;
     flex: 0 0 auto;
     appearance: none;
     border: 0;
+    margin: var(--wr-window-chrome-action-margin);
     padding: 0;
     width: var(--wr-window-chrome-action-width);
     height: var(--wr-window-action-size);
@@ -286,6 +301,7 @@
     justify-content: center;
     color: var(--wr-window-chrome-action-color);
     background: var(--wr-window-chrome-action-bg);
+    box-shadow: var(--wr-window-chrome-action-shadow);
     cursor: pointer;
     border-radius: var(--wr-window-chrome-action-radius);
     transition:
@@ -356,7 +372,10 @@
       &:focus-visible {
         z-index: 1;
         outline-offset: calc(var(--wr-focus-ring-width) * -1);
-        box-shadow: inset 0 0 0 calc(var(--wr-focus-ring-width) + var(--wr-focus-ring-offset)) var(--wr-focus-ring-halo);
+        box-shadow: var(
+          --wr-focus-ring-shadow,
+          inset 0 0 0 calc(var(--wr-focus-ring-width) + var(--wr-focus-ring-offset)) var(--wr-focus-ring-halo)
+        );
       }
     }
     // Close sits in the frame's corner, so its red follows the frame's curve.
@@ -629,7 +648,7 @@
     // Last above an empty status bar, the body rounds the frame's bottom pair
     // like the bar would, so a flush table or chat stays inside the curve.
     &:has(+ .wr-window__status-bar:empty) {
-      @include _corner-pair(border-end-start-radius, border-end-end-radius, var(--wr-window-radius));
+      @include _corner-pair(bottom, var(--wr-window-radius));
     }
   }
 
@@ -661,7 +680,7 @@
     padding: var(--wr-window-status-bar-padding-y) var(--wr-window-status-bar-padding-x);
     border-top: 1px solid var(--wr-window-border);
     background: var(--wr-window-status-bar-bg);
-    @include _corner-pair(border-end-start-radius, border-end-end-radius, var(--wr-window-radius));
+    @include _corner-pair(bottom, var(--wr-window-radius));
     font-size: var(--wr-window-status-bar-font-size);
     color: var(--wr-window-status-bar-color);
 
@@ -875,6 +894,8 @@
     --wr-window-taskbar-tab-max-width: 12rem;
     --wr-window-taskbar-tab-color: var(--wr-color-on-surface);
     --wr-window-taskbar-tab-hover-bg: var(--wr-color-fill-strong);
+    --wr-window-taskbar-tab-shadow: none;
+    --wr-window-taskbar-tab-active-shadow: inset 0 -2px 0 var(--wr-window-taskbar-tab-active-indicator);
 
     display: inline-flex;
     // As wide as the title, never wider than the cap. It shrinks only when one
@@ -888,6 +909,7 @@
     // which now carries its own padding to reach a 24px target.
     padding-inline: var(--wr-window-taskbar-tab-padding-inline-start) var(--wr-window-taskbar-tab-padding-inline-end);
     border-radius: var(--wr-window-taskbar-tab-radius);
+    box-shadow: var(--wr-window-taskbar-tab-shadow);
     color: var(--wr-window-taskbar-tab-color);
     font-size: var(--wr-window-taskbar-tab-font-size);
     line-height: var(--wr-window-taskbar-tab-line-height);
@@ -902,7 +924,7 @@
     // same to a screen reader.
     &--active {
       background: var(--wr-window-taskbar-tab-active-bg);
-      box-shadow: inset 0 -2px 0 var(--wr-window-taskbar-tab-active-indicator);
+      box-shadow: var(--wr-window-taskbar-tab-active-shadow);
     }
 
     // A minimized window's tab in `show="all"` reads quieter than the windows

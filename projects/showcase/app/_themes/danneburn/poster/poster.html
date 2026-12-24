@@ -1,0 +1,32 @@
+<div class="container">
+  <div class="ngwr-poster">
+    <h1 class="ngwr-poster__name">
+      <span class="cdk-visually-hidden">Danneburn</span>
+      <svg class="ngwr-poster__word" viewBox="0 0 1400 616" aria-hidden="true">
+        <g class="ngwr-poster__guides">
+          <path [attr.d]="word.guides" />
+          @for (mark of word.marks; track mark.text) {
+            <text text-anchor="middle" [attr.x]="mark.x" [attr.y]="mark.y">{{ mark.text }}</text>
+          }
+        </g>
+        @for (letter of word.letters; track $index) {
+          <path [attr.d]="letter" />
+        }
+        <path class="ngwr-poster__flight" pathLength="1" [attr.d]="word.flight" />
+        <circle class="ngwr-poster__lamp" [attr.cx]="word.lamp.x" [attr.cy]="word.lamp.y" [attr.r]="word.lamp.r" />
+      </svg>
+    </h1>
+
+    <div class="ngwr-poster__about">
+      <p class="ngwr-poster__red">
+        An ngwr theme after the graphics standards manual of 1975. A tribute to its authors, Richard Danne and Bruce
+        Blackburn.
+      </p>
+      <p>
+        The name, the frames and the dials are drawn with one line. Its width is the unit, and every other size is
+        counted from it.
+      </p>
+      <p>It is not affiliated with or endorsed by them, or by the agency the manual was made for.</p>
+    </div>
+  </div>
+</div>

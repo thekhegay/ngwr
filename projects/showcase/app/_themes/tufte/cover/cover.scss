@@ -1,0 +1,51 @@
+:host {
+  display: block;
+}
+
+// Cream paper in both schemes. Under the pointer the red line is drawn again.
+.ngwr-tufte-cover {
+  display: block;
+  width: 100%;
+  border: 1px solid #dfdac9;
+  background: #fffff8;
+  fill: none;
+  direction: ltr;
+
+  &__rules {
+    stroke: #dfdac9;
+  }
+
+  &__stops {
+    stroke: #a8a392;
+  }
+
+  &__rides {
+    stroke: #161512;
+    stroke-linejoin: round;
+    stroke-width: 2;
+    opacity: calc(1 - var(--ngwr-cover-live, 0) * 0.72);
+    transition: opacity 300ms;
+  }
+
+  &__late {
+    stroke: #9c1c1c;
+    stroke-linejoin: round;
+    stroke-width: calc(5px + var(--ngwr-cover-live, 0) * 2px);
+    transition: stroke-width 300ms;
+  }
+
+  &__title {
+    fill: #161512;
+    font-family: 'Iowan Old Style', 'Palatino Linotype', palatino, georgia, serif;
+    font-size: 176px;
+    font-style: italic;
+    letter-spacing: -0.045em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__rides,
+    &__late {
+      transition: none;
+    }
+  }
+}

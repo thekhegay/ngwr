@@ -1,0 +1,41 @@
+<svg class="ngwr-ramsive-cover" viewBox="0 0 400 500" aria-hidden="true">
+  <defs>
+    <linearGradient id="ngwr-ramsive-cover-case" x1="0" y1="0" x2="0" y2="1">
+      <stop class="ngwr-ramsive-cover__case-top" offset="0" />
+      <stop class="ngwr-ramsive-cover__case-end" offset="1" />
+    </linearGradient>
+    <linearGradient id="ngwr-ramsive-cover-face" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop class="ngwr-ramsive-cover__face-top" offset="0" />
+      <stop class="ngwr-ramsive-cover__face-end" offset="1" />
+    </linearGradient>
+    <pattern id="ngwr-ramsive-cover-holes" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle class="ngwr-ramsive-cover__hole" cx="5" cy="5" r="1.7" />
+    </pattern>
+  </defs>
+
+  <rect
+    class="ngwr-ramsive-cover__case"
+    x="44"
+    y="40"
+    width="312"
+    height="322"
+    rx="38"
+    fill="url(#ngwr-ramsive-cover-case)"
+  />
+  <circle cx="200" cy="150" r="86" fill="url(#ngwr-ramsive-cover-holes)" />
+
+  <rect class="ngwr-ramsive-cover__display" x="72" y="262" width="158" height="72" rx="12" />
+  <text class="ngwr-ramsive-cover__reading" x="88" y="298">101.7</text>
+  @for (x of ticks; track x) {
+    <line class="ngwr-ramsive-cover__tick" [attr.x1]="x" [attr.x2]="x" y1="311" y2="320" />
+  }
+  <line class="ngwr-ramsive-cover__needle" x1="171" x2="171" y1="307" y2="323" />
+
+  <!-- Three quarters of a turn: 270 of 360, from the lower start to the lower end. -->
+  <circle class="ngwr-ramsive-cover__ring" cx="291" cy="298" r="38" pathLength="360" />
+  <circle class="ngwr-ramsive-cover__ring ngwr-ramsive-cover__ring--on" cx="291" cy="298" r="38" pathLength="360" />
+  <circle class="ngwr-ramsive-cover__face" cx="291" cy="298" r="29" fill="url(#ngwr-ramsive-cover-face)" />
+  <circle class="ngwr-ramsive-cover__mark" cx="291" cy="276" r="2.6" />
+
+  <text class="ngwr-ramsive-cover__title" x="16" y="462">ramsive</text>
+</svg>

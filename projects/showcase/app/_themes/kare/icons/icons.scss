@@ -1,0 +1,66 @@
+@use 'lib/styles/breakpoints' as bp;
+@use 'showcase/styles/mixins' as site;
+
+:host {
+  display: block;
+}
+
+.ngwr-kare-icons {
+  &__facts {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0;
+    padding: 0.4375rem 1rem;
+    border-block-end: 3px double currentColor;
+    font-size: 0.8125rem;
+  }
+
+  &__set {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.375rem 0.625rem;
+    padding: 1.625rem 1rem 1.5rem;
+
+    @include bp.media-up(md) {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+  }
+
+  &__icon {
+    display: grid;
+    justify-items: center;
+    justify-self: center;
+    gap: 0.4375rem;
+    padding: 0.125rem;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+
+    svg {
+      width: 3rem;
+      height: 3rem;
+      fill: currentColor;
+      shape-rendering: crispEdges;
+    }
+
+    span {
+      padding-inline: 0.4375rem;
+    }
+
+    &:hover span {
+      outline: 1px solid currentColor;
+    }
+
+    &[aria-pressed='true'] :is(svg, span) {
+      background: var(--wr-color-on-surface);
+      color: var(--wr-color-surface);
+    }
+
+    &:focus-visible {
+      @include site.focus-ring;
+    }
+  }
+}

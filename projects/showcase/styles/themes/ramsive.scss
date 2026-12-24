@@ -1,0 +1,20 @@
+@use '../../../lib/themes/ramsive';
+
+// What the site draws by hand wears the material of the theme too. Each reader
+// falls back to the default look.
+:root[data-wr-theme='ramsive'] {
+  --ngwr-key-bg: var(--wr-ramsive-key);
+  --ngwr-key-bg-hover: linear-gradient(var(--wr-ramsive-key-top), var(--wr-ramsive-key-hover)) border-box;
+  --ngwr-key-border: transparent;
+  --ngwr-key-shadow: var(--wr-ramsive-highlight), var(--wr-ramsive-shadow-key);
+  --ngwr-card-shadow: var(--wr-ramsive-shadow-panel);
+  --ngwr-tab-active: var(--wr-color-on-surface);
+  --ngwr-nav-active-bg: var(--wr-color-fill-strong);
+  --ngwr-nav-active-hover-bg: color-mix(in srgb, var(--wr-color-on-surface) 8%, var(--wr-color-fill-strong));
+  // Blue is for the main action, the on state and focus, never the pointer.
+  --ngwr-hover-edge: var(--wr-border-strong);
+  --ngwr-hover-bg: var(--wr-color-hover);
+  --ngwr-hover-ink: var(--wr-color-on-surface);
+  // The ink is a cool grey, and its tint reads blue on the warm canvas.
+  --ngwr-code-bg: light-dark(rgb(64 54 30 / 9%), color-mix(in srgb, var(--wr-color-on-surface) 7%, transparent));
+}

@@ -1,0 +1,72 @@
+<svg class="ngwr-ratzlaff-cover" viewBox="0 0 400 500" aria-hidden="true">
+  <defs>
+    <linearGradient id="ngwr-ratzlaff-cover-deep" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8fd0f5" />
+      <stop offset="0.45" stop-color="#3d86d6" />
+      <stop offset="1" stop-color="#153f8f" />
+    </linearGradient>
+    <linearGradient id="ngwr-ratzlaff-cover-bar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="0.48" stop-color="#e6e9ec" />
+      <stop offset="0.52" stop-color="#d6dade" />
+      <stop offset="1" stop-color="#eef0f2" />
+    </linearGradient>
+    <linearGradient id="ngwr-ratzlaff-cover-body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.76" />
+      <stop offset="0.47" stop-color="#ffffff" stop-opacity="0.46" />
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.08" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.62" />
+    </linearGradient>
+    <linearGradient id="ngwr-ratzlaff-cover-light" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.95" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.1" />
+    </linearGradient>
+    <pattern id="ngwr-ratzlaff-cover-stripes" width="8" height="5" patternUnits="userSpaceOnUse">
+      <rect width="8" height="5" fill="#f8f9fa" />
+      <rect y="2.5" width="8" height="2.5" fill="#e8ebee" />
+    </pattern>
+    <filter id="ngwr-ratzlaff-cover-soft" x="-20%" y="-40%" width="140%" height="180%">
+      <feGaussianBlur stdDeviation="9" />
+    </filter>
+  </defs>
+
+  <rect width="400" height="500" fill="url(#ngwr-ratzlaff-cover-deep)" />
+  <g class="ngwr-ratzlaff-cover__waves">
+    <path d="M-40 392C80 300 200 430 310 330S420 260 450 250" stroke-width="46" opacity="0.32" />
+    <path d="M-40 92C60 20 170 130 280 60S400 10 450 20" stroke-width="34" opacity="0.32" />
+    <path d="M-40 366C80 274 200 404 310 304S420 234 450 224" stroke-width="2" opacity="0.8" />
+  </g>
+
+  <rect
+    class="ngwr-ratzlaff-cover__shadow"
+    x="34"
+    y="92"
+    width="332"
+    height="236"
+    filter="url(#ngwr-ratzlaff-cover-soft)"
+  />
+  <path d="M28 324V84a10 10 0 0 1 10-10H362a10 10 0 0 1 10 10V324Z" fill="url(#ngwr-ratzlaff-cover-stripes)" />
+  <path d="M28 104V84a10 10 0 0 1 10-10H362a10 10 0 0 1 10 10V104Z" fill="url(#ngwr-ratzlaff-cover-bar)" />
+  <path class="ngwr-ratzlaff-cover__line" d="M28 104H372M28 324V84a10 10 0 0 1 10-10H362a10 10 0 0 1 10 10V324Z" />
+  @for (color of ['#e0443a', '#eda621', '#4fae3b']; track color) {
+    <circle [attr.cx]="46 + $index * 21" cy="89" r="7" [attr.fill]="color" />
+    <ellipse [attr.cx]="46 + $index * 21" cy="86" rx="4" ry="2.4" fill="#ffffff" opacity="0.75" />
+  }
+
+  <g transform="translate(60.6 138) scale(0.532)"><g ngwr-ratzlaff-word></g></g>
+
+  <g class="ngwr-ratzlaff-cover__answers">
+    <rect x="106" y="256" width="104" height="38" rx="19" fill="#4a94e6" />
+    <rect x="106" y="256" width="104" height="38" rx="19" fill="url(#ngwr-ratzlaff-cover-body)" stroke="#2e5c8f" />
+    <rect x="222" y="256" width="72" height="38" rx="19" fill="url(#ngwr-ratzlaff-cover-bar)" stroke="#7d848c" />
+  </g>
+
+  <path class="ngwr-ratzlaff-cover__dock" d="M28 501V418H372V501" />
+  @for (orb of orbs; track orb.x) {
+    <g class="ngwr-ratzlaff-cover__orb" [style.--near]="orb.near" [style.transform-origin]="`${orb.x}px 488px`">
+      <circle [attr.cx]="orb.x" cy="461" r="27" [attr.fill]="orb.tint" />
+      <circle [attr.cx]="orb.x" cy="461" r="27" fill="url(#ngwr-ratzlaff-cover-body)" />
+      <ellipse [attr.cx]="orb.x" cy="448" rx="18" ry="11" fill="url(#ngwr-ratzlaff-cover-light)" />
+    </g>
+  }
+</svg>
