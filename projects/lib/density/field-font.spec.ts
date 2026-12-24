@@ -62,6 +62,14 @@ describe('field text in touch density', { timeout: COMPILE_TIMEOUT }, () => {
     expect(css.indexOf(coarse)).toBeGreaterThan(css.lastIndexOf('[data-wr-density=touch] {'));
   });
 
+  it('raises the floor for a coarse pointer with the theme alone, no density sheet', () => {
+    const coarse = '@media (pointer: coarse) { :root { --wr-density-field-font-min: 16px; } }';
+
+    for (const source of [`@use 'theme';`, `@use 'input/styles';`]) {
+      expect(compileSass(source).replace(/\s+/g, ' '), source).toContain(coarse);
+    }
+  });
+
   it.each(FIELDS)('%s: %s reads its size through the floor', (entry, selector, hook) => {
     expect(declared(entry, selector, 'font-size')).toBe(`max(var(${hook}), var(${FLOOR}, 0px))`);
   });

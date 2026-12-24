@@ -272,6 +272,14 @@
   --wr-tracking-widest: 0.1em;
 }
 
+// A phone zooms the page on a focused field under 16px, with or without
+// `ngwr/density`, which repeats this because its presets write 0px.
+@media (pointer: coarse) {
+  :root {
+    --wr-density-field-font-min: 16px;
+  }
+}
+
 // Shared open animation for overlay panels. Every overlay component
 // references this keyframe + the `--wr-overlay-*` tokens above so the
 // open feel is consistent across dropdown / context-menu / popover /
