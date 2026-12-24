@@ -69,6 +69,13 @@ describe('WrCascader block', () => {
     expect(rule(`.wr-cascader:where([block]:not([block=false]))`)).toBe(declarations);
   });
 
+  it('rings a focused row inside the padding its column clips to', () => {
+    const ring = rule('.wr-cascader-panel .wr-cascader__opt:focus-visible');
+
+    expect(ring).toMatch(/outline: var\(--wr-focus-ring-width\)/);
+    expect(ring).toMatch(/outline-offset: min\([^;]*var\(--wr-cascader-col-padding\) - var\(--wr-focus-ring-width\)/);
+  });
+
   it('keeps the width floor a zero-height spacer that a narrow container caps', () => {
     const spacer = rule('.wr-cascader::after');
 

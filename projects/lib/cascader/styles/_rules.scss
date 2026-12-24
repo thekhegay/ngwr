@@ -370,6 +370,15 @@
       font-weight: var(--wr-cascader-opt-active-font-weight);
     }
 
+    // The column clips what leaves its padding, so the ring stays inside it.
+    &:focus-visible {
+      @include focus.focus-ring;
+      outline-offset: min(
+        var(--wr-focus-ring-offset),
+        calc(var(--wr-cascader-col-padding) - var(--wr-focus-ring-width))
+      );
+    }
+
     &--disabled {
       color: var(--wr-cascader-opt-disabled-color);
       cursor: not-allowed;
@@ -428,10 +437,6 @@
 
     &:hover {
       background: var(--wr-cascader-opt-hover-bg);
-    }
-
-    &:focus-visible {
-      @include focus.focus-ring;
     }
   }
 
