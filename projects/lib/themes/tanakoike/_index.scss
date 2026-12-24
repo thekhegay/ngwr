@@ -1565,10 +1565,6 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-table-selection-bar-bg: #{$tint};
   --wr-table-group-bg: #{$sunk};
   --wr-table-detail-bg: transparent;
-  --wr-table-sort-color: #{$muted};
-  --wr-table-sort-active-color: #{$main-ink};
-  --wr-table-filter-color: #{$muted};
-  --wr-table-filter-active-color: #{$main-ink};
   --wr-table-loading-bar-color: #{$main};
   --wr-table-tree-toggle-hover-bg: #{$sunk};
 
@@ -1577,6 +1573,16 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     --wr-table-cell-padding-y: 0.5625rem;
     --wr-table-cell-padding-x: 0.625rem;
   }
+}
+
+#{$scope} .wr-table-sort {
+  --wr-table-sort-color: #{$muted};
+  --wr-table-sort-active-color: #{$main-ink};
+}
+
+#{$scope} .wr-table-filter {
+  --wr-table-filter-color: #{$muted};
+  --wr-table-filter-active-color: #{$main-ink};
 }
 
 // Tabs: a hair under the strip, and a stroke of the brush under the open tab,
@@ -1888,8 +1894,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 #{$scope} .wr-dropdown-menu {
   --wr-dropdown-border: #{$line};
   --wr-dropdown-padding: 8px;
-  --wr-dropdown-divider-bg: #{$hair};
   --wr-corners: #{$big};
+}
+
+#{$scope} .wr-dropdown-divider {
+  --wr-dropdown-divider-bg: #{$hair};
 }
 
 #{$scope} .wr-dropdown-item {
@@ -1905,12 +1914,18 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
 #{$scope} .wr-context-menu {
   --wr-context-menu-border: #{$line};
+  --wr-corners: #{$big};
+}
+
+#{$scope} .wr-context-menu-divider {
   --wr-context-menu-divider-bg: #{$hair};
+}
+
+#{$scope} .wr-context-menu-item {
   --wr-context-menu-item-radius: #{$s};
   --wr-context-menu-item-hover-bg: #{$tint};
   --wr-context-menu-item-hover-color: #{$ink};
   --wr-context-menu-item-chevron-hover-color: #{$ink};
-  --wr-corners: #{$big};
 }
 
 // Messages. A plane of the role's colour with the sign on it, then the words
@@ -2385,9 +2400,15 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 #{$scope} .wr-command-palette__panel {
   --wr-command-palette-panel-border: #{$line};
   --wr-command-palette-panel-shadow: #{frame($line, 2px)};
-  --wr-command-palette-search-border: #{$hair};
-  --wr-command-palette-footer-border: #{$hair};
   --wr-corners: #{$big};
+}
+
+#{$scope} .wr-command-palette__search {
+  --wr-command-palette-search-border: #{$hair};
+}
+
+#{$scope} .wr-command-palette__footer {
+  --wr-command-palette-footer-border: #{$hair};
 }
 
 #{$scope} .wr-popover-overlay > * {

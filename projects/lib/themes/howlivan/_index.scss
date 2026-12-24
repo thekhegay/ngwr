@@ -1257,8 +1257,6 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-time-picker-cell-bg: #{well($card)};
   --wr-time-picker-cell-border: transparent;
   --wr-time-picker-cell-focus-shadow: 0 0 0 2px #{$main};
-  --wr-time-picker-step-hover-bg: #{$hi2};
-  --wr-time-picker-step-radius: 0px;
   --wr-time-picker-label-radius: 0px;
 
   .wr-time-picker__input {
@@ -1266,6 +1264,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     --wr-time-picker-input-border-focus: transparent;
     --wr-time-picker-input-disabled-bg: #{well($page)};
   }
+}
+
+#{$scope} .wr-time-picker__step {
+  --wr-time-picker-step-hover-bg: #{$hi2};
+  --wr-time-picker-step-radius: 0px;
 }
 
 // The filter panel of a table draws its own field and its own boxes.
@@ -1968,7 +1971,7 @@ $own-fill: '.wr-tag, .wr-badge, .wr-alert, .wr-btn:not(#{$ghost}), .wr-chip, .wr
     --wr-stepper-label-font-weight: 400;
   }
 
-  .wr-stepper__hint {
+  :is(.wr-stepper__description, .wr-stepper__optional) {
     --wr-stepper-hint-font-weight: 400;
   }
 
@@ -2325,7 +2328,6 @@ $bar-relief: (inset 2px 2px rgb(255 255 255 / 42%), inset -2px -2px rgb(0 0 0 / 
 #{$scope} .wr-bar-chart {
   --wr-bar-chart-bar-max-size: 3.75rem;
   --wr-chart-bar-radius: 0px;
-  --wr-bar-chart-bar-radius: 0px;
   --wr-bar-chart-separator: #{$card};
   --wr-bar-chart-halo: #{$card};
 
@@ -2343,6 +2345,10 @@ $bar-relief: (inset 2px 2px rgb(255 255 255 / 42%), inset -2px -2px rgb(0 0 0 / 
 
   .wr-bar-chart__value {
     --wr-bar-chart-value-color: #{$ink};
+  }
+
+  :is(.wr-bar-chart__bar, .wr-bar-chart__series-bar) {
+    --wr-bar-chart-bar-radius: 0px;
   }
 }
 
@@ -2861,12 +2867,18 @@ $title-bar: #{$bar} 3px 3px / calc(100% - 6px) 1.625rem no-repeat;
   --wr-command-palette-option-active-bg: #{$main};
   --wr-command-palette-option-active-color: #{$on-main};
   --wr-command-palette-option-icon-active-color: #{$on-main};
-  --wr-command-palette-option-label-font-weight: 400;
 
   &.wr-command-palette__option--active {
-    --wr-command-palette-option-description-color: #{$on-main};
     @include turned;
+
+    .wr-command-palette__option-description {
+      --wr-command-palette-option-description-color: #{$on-main};
+    }
   }
+}
+
+#{$scope} .wr-command-palette__option-label {
+  --wr-command-palette-option-label-font-weight: 400;
 }
 
 // What opens from a field is a list of paper in a dark line. The row under the
@@ -2976,9 +2988,6 @@ $title-bar: #{$bar} 3px 3px / calc(100% - 6px) 1.625rem no-repeat;
   --wr-window-chrome-inactive-color: #{$on-bar};
   --wr-window-chrome-height: 1.625rem;
   --wr-window-action-size: 1.25rem;
-  --wr-window-status-bar-bg: #{$page};
-  --wr-window-status-bar-color: #{$ink};
-  --wr-window-snap-hint-radius: 0px;
   --wr-corners: 0px;
 
   // A finger needs plates of 24px and more, and a bar that holds them.
@@ -2999,6 +3008,15 @@ $title-bar: #{$bar} 3px 3px / calc(100% - 6px) 1.625rem no-repeat;
   .wr-window__title {
     --wr-window-title-font-weight: 700;
   }
+}
+
+#{$scope} .wr-window__snap-hint {
+  --wr-window-snap-hint-radius: 0px;
+}
+
+#{$scope} .wr-window__status-bar {
+  --wr-window-status-bar-bg: #{$page};
+  --wr-window-status-bar-color: #{$ink};
 }
 
 // The caption buttons are grey plates on the bar, whatever the window does. The
@@ -3152,9 +3170,15 @@ $title-bar: #{$bar} 3px 3px / calc(100% - 6px) 1.625rem no-repeat;
   --wr-color-picker-border: transparent;
   --wr-color-picker-shadow: #{$raise};
   --wr-color-picker-slider-radius: 0px;
-  --wr-color-picker-swatch-radius: 0px;
-  --wr-color-picker-thumb-radius: 0px;
   --wr-corners: 0px;
+}
+
+#{$scope} .wr-color-picker__thumb {
+  --wr-color-picker-thumb-radius: 0px;
+}
+
+#{$scope} .wr-color-picker__swatch {
+  --wr-color-picker-swatch-radius: 0px;
 }
 
 #{$scope} .wr-qr {

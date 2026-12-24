@@ -1291,15 +1291,21 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-table-selection-bar-bg: #{$silver};
   --wr-table-group-bg: #{$silver};
   --wr-table-detail-bg: transparent;
-  --wr-table-sort-color: #{$muted};
-  --wr-table-sort-active-color: #{$ink};
-  --wr-table-filter-color: #{$muted};
-  --wr-table-filter-active-color: #{$red-ink};
   --wr-table-loading-bar-color: #{$red};
 
   &:is(.wr-table--sm, [size='sm']) {
     --wr-table-cell-padding-y: 0.5rem;
   }
+}
+
+#{$scope} .wr-table-sort {
+  --wr-table-sort-color: #{$muted};
+  --wr-table-sort-active-color: #{$ink};
+}
+
+#{$scope} .wr-table-filter {
+  --wr-table-filter-color: #{$muted};
+  --wr-table-filter-active-color: #{$red-ink};
 }
 
 // Tabs: the line runs under the strip and goes round the open tab, which
