@@ -20,7 +20,7 @@ describe('the input group affix padding', () => {
 
   it('gives a pressed button the ink of its own fill', () => {
     const ink = (selector: string): string | undefined => rules.find(rule => rule.list === selector)?.decls;
-    expect(ink('.wr-input-group__affix.wr-btn:active')).toContain('color: var(--wr-btn-color)');
+    expect(ink('.wr-input-group__affix.wr-btn:active:not(.wr-btn--pressed)')).toContain('color: var(--wr-btn-color)');
     expect(ink('.wr-input-group__affix.wr-btn--pressed')).toContain('color: var(--wr-btn-pressed-color)');
   });
 
