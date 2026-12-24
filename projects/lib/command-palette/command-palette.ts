@@ -265,7 +265,6 @@ export class WrCommandPalette {
    */
   protected readonly awaitingQuery = computed(() => this.serverSearch() && this.query().trim().length === 0);
 
-  /** Grouped view — what the template renders. */
   /** The row in place of the list: loading, then a failure, then nothing found. */
   protected readonly message = computed(() => {
     if (this.loading()) return this.resolvedLoading();
@@ -276,6 +275,7 @@ export class WrCommandPalette {
   private readonly statusEl = viewChild<ElementRef<HTMLElement>>('status');
   protected readonly statusText = wrStatusText(this.statusEl, () => this.message());
 
+  /** Grouped view — what the template renders. */
   protected readonly buckets = computed<readonly Bucket[]>(() =>
     bucketize(this.clientFilter() ? this.items().filter(item => matches(item, this.query())) : this.items())
   );
