@@ -38,7 +38,7 @@ const ENTRIES: readonly WrSidebarEntry[] = [
 
 @Component({
   imports: [WrSidebar],
-  template: `<wr-sidebar [entries]="entries()" [ariaLabel]="label()">
+  template: `<wr-sidebar [entries]="entries()" [ariaLabel]="label()" [collapsed]="collapsed()">
     @if (slots()) {
       <strong wrSidebarHeader>Acme</strong>
     }
@@ -51,6 +51,7 @@ class Host {
   readonly entries = signal(ENTRIES);
   readonly label = signal<string | null>(null);
   readonly slots = signal(false);
+  readonly collapsed = signal(false);
 }
 
 /** A real router: what marks the current row is a navigation, and a link is clicked to cause one. */
@@ -259,6 +260,37 @@ describe('WrSidebarHarness', () => {
 
     expect([await advanced.isOpen(), await advanced.getItemTitles()]).toEqual([true, ['Tokens']]);
     expect(await (await advanced.getRow()).getLevel()).toBe(2);
+  });
+
+  it('reaches the pages of a collapsed group through its panel', async () => {
+    expect(await nav.isCollapsed()).toBe(false);
+    fixture.componentInstance.collapsed.set(true);
+
+    expect([await nav.isCollapsed(), await nav.getItemTitles()]).toEqual([
+      true,
+      ['Home', 'Archive', 'Guides', 'Settings'],
+    ]);
+    const guides = await nav.getGroup('Guides');
+    expect([await guides.isOpen(), await guides.isContentHidden(), await guides.getItemTitles()]).toEqual([
+      false,
+      true,
+      [],
+    ]);
+
+    await guides.open();
+    expect([await guides.isOpen(), await guides.isContentHidden(), await guides.getItemTitles()]).toEqual([
+      true,
+      false,
+      ['Forms', 'Testing'],
+    ]);
+
+    await guides.close();
+    expect(await guides.isOpen()).toBe(false);
+
+    await guides.open();
+    await (await guides.getItems({ title: 'Testing' }))[0].click();
+    await fixture.whenStable();
+    expect([router.url, await guides.isOpen(), await guides.holdsCurrent()]).toEqual(['/testing', false, true]);
   });
 
   it('narrows rows and groups from the page', async () => {

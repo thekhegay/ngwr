@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2879 hook(s) across 123 page(s). A property is here only when the
+ * 2880 hook(s) across 123 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 85 declaration(s) are one component setting
@@ -2602,6 +2602,7 @@ export const CSS_VARS = {
       { name: "--wr-sidebar-list-bg", default: "none", scope: ".wr-sidebar" },
       { name: "--wr-sidebar-meta-gap", default: "0.375rem", scope: ".wr-sidebar" },
       { name: "--wr-sidebar-padding", default: "var(--wr-space-sm)", scope: ".wr-sidebar" },
+      { name: "--wr-sidebar-panel-bg", default: "var(--wr-color-surface)", scope: ".wr-sidebar" },
       { name: "--wr-sidebar-row-active-badge-bg", default: "var(--wr-color-surface)", scope: ".wr-sidebar" },
       { name: "--wr-sidebar-row-active-bar-width", default: "0", scope: ".wr-sidebar" },
       { name: "--wr-sidebar-row-active-bg", default: "var(--wr-color-primary-soft)", scope: ".wr-sidebar", overrides: 1 },
