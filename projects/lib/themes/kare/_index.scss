@@ -371,6 +371,11 @@ $negatives: ();
   }
 }
 
+// The ring of these runs outside the plate, on the page.
+#{$scope} :is(.wr-sidebar--collapsed .wr-sidebar__row--active, .wr-cascader__opt--active, .wr-tree__row--selected) {
+  --wr-focus-ring-color: #{pair(map.get($tones, focus))};
+}
+
 // Buttons. A white plate in a line with round corners. The pointer puts a
 // shadow under it, and a press turns it into its negative with no shadow.
 $ghost: ".wr-btn--ghost, [ghost]:not([ghost='false'])";

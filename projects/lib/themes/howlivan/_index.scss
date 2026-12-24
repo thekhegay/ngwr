@@ -2120,6 +2120,11 @@ $own-fill: '.wr-tag, .wr-badge, .wr-alert, .wr-btn:not(#{$ghost}), .wr-chip, .wr
   --wr-focus-ring-color: #{$focus};
 }
 
+// The ring of a collapsed row runs outside it, on the ground of the sidebar.
+#{$scope} .wr-sidebar--collapsed .wr-sidebar__row--active {
+  --wr-focus-ring-color: #{$focus};
+}
+
 #{$scope} :is(.wr-bottom-nav, .wr-bottom-nav__sheet) {
   --wr-bottom-nav-bg: #{$page};
   --wr-bottom-nav-border: #{$hi};

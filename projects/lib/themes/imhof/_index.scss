@@ -1938,6 +1938,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-sidebar-row-active-badge-bg: color-mix(in srgb, #{$ink} 28%, #{$side});
 }
 
+// The ring of a collapsed row runs outside it, on the ground of the sidebar.
+#{$scope} .wr-sidebar--collapsed .wr-sidebar__row--active {
+  --wr-focus-ring-color: #{$focus};
+}
+
 #{$scope} :is(.wr-bottom-nav, .wr-bottom-nav__sheet) {
   --wr-bottom-nav-border: #{$line};
   --wr-bottom-nav-current-color: #{$main-ink};
