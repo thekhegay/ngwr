@@ -315,6 +315,7 @@ export const DEMO_RELATED: Readonly<Record<string, readonly string[]>> = {
   "reference/components/form": ["date-picker","input","select","textarea"],
   "reference/components/graph": ["avatar"],
   "reference/components/image-cropper": ["alert"],
+  "reference/components/input": ["icon"],
   "reference/components/layout": ["card"],
   "reference/components/load-state": ["alert","empty","list","spinner"],
   "reference/components/mention": ["input"],
