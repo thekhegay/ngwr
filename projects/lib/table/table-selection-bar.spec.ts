@@ -345,6 +345,47 @@ describe('WrTable selection bar beside a wide checkbox cell', () => {
   });
 });
 
+describe('WrTable selection bar over the line of the head', () => {
+  beforeEach(() => {
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        readonly observe = vi.fn();
+        readonly unobserve = vi.fn();
+        readonly disconnect = vi.fn();
+      }
+    );
+    vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(function (this: HTMLElement) {
+      return this.tagName === 'THEAD' ? 40 : 0;
+    });
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+    document.head.querySelector('#line')?.remove();
+  });
+
+  // Half of a collapsed border lies below the cell it belongs to.
+  it.each([
+    ['1px', '40px'],
+    ['2px', '41px'],
+  ])('ends where a line of %s ends', async (line, height) => {
+    const style = document.createElement('style');
+    style.id = 'line';
+    style.textContent = `th { border-bottom: ${line} solid red; }`;
+    document.head.append(style);
+
+    TestBed.resetTestingModule();
+    const fixture = TestBed.createComponent(Host);
+    fixture.componentInstance.selection.set([1]);
+    await fixture.whenStable();
+
+    const bar = (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('.wr-table__selection-bar')!;
+    expect(bar.style.getPropertyValue('--wr-table-selection-bar-height')).toBe(height);
+  });
+});
+
 describe('the selection bar on a phone', () => {
   const sheetRules = rules(strip(compileSass(`@use 'table/styles';`)));
   const of = (selector: string): Map<string, string> => {
