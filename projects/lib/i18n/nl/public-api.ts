@@ -112,6 +112,8 @@ export const wrNl: WrI18nCatalog = {
     empty: 'Geen opties',
     clearSelection: 'Selectie wissen',
     removeItem: '{{label}} verwijderen',
+    added: '{{label}} toegevoegd',
+    removed: '{{label}} verwijderd',
     noResults: 'Geen resultaten',
     results: 'Aantal resultaten: {{count}}',
     loading: 'Laden…',

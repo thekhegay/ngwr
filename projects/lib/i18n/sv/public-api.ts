@@ -112,6 +112,8 @@ export const wrSv: WrI18nCatalog = {
     empty: 'Inga alternativ',
     clearSelection: 'Rensa valet',
     removeItem: 'Ta bort {{label}}',
+    added: '{{label}} har lagts till',
+    removed: '{{label}} har tagits bort',
     noResults: 'Inga resultat',
     results: 'Antal resultat: {{count}}',
     loading: 'Läser in…',

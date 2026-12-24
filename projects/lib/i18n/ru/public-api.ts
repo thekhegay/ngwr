@@ -112,6 +112,8 @@ export const wrRu: WrI18nCatalog = {
     empty: 'Нет вариантов',
     clearSelection: 'Очистить выбор',
     removeItem: 'Удалить {{label}}',
+    added: 'Добавлено: {{label}}',
+    removed: 'Удалено: {{label}}',
     noResults: 'Ничего не найдено',
     results: 'Найдено результатов: {{count}}',
     loading: 'Загрузка…',

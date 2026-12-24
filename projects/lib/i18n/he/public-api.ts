@@ -115,6 +115,8 @@ export const wrHe: WrI18nCatalog = {
     empty: 'אין אפשרויות',
     clearSelection: 'ניקוי הבחירה',
     removeItem: 'הסרת {{label}}',
+    added: '{{label}} נוסף',
+    removed: '{{label}} הוסר',
     noResults: 'אין תוצאות',
     results: 'תוצאות שנמצאו: {{count}}',
     loading: 'טוען…',

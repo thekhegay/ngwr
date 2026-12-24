@@ -112,6 +112,8 @@ export const wrKo: WrI18nCatalog = {
     empty: '옵션 없음',
     clearSelection: '선택 해제',
     removeItem: '{{label}} 제거',
+    added: '{{label}} 추가됨',
+    removed: '{{label}} 삭제됨',
     noResults: '검색 결과 없음',
     results: '검색 결과 {{count}}개',
     loading: '불러오는 중…',

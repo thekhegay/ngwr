@@ -112,6 +112,8 @@ export const wrZh: WrI18nCatalog = {
     empty: '暂无选项',
     clearSelection: '清除选择',
     removeItem: '移除 {{label}}',
+    added: '已添加{{label}}',
+    removed: '已移除{{label}}',
     noResults: '无搜索结果',
     results: '结果：{{count}}',
     loading: '加载中…',

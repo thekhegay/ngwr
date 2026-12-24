@@ -114,6 +114,8 @@ export const wrJa: WrI18nCatalog = {
     empty: '選択肢がありません',
     clearSelection: '選択をクリア',
     removeItem: '{{label}}を削除',
+    added: '{{label}}を追加しました',
+    removed: '{{label}}を削除しました',
     noResults: '該当なし',
     results: '結果{{count}}件',
     loading: '読み込み中…',

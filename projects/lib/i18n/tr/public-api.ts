@@ -115,6 +115,8 @@ export const wrTr: WrI18nCatalog = {
     empty: 'Seçenek yok',
     clearSelection: 'Seçimi temizle',
     removeItem: '{{label}} öğesini kaldır',
+    added: '{{label}} eklendi',
+    removed: '{{label}} kaldırıldı',
     noResults: 'Sonuç yok',
     results: 'Bulunan sonuç: {{count}}',
     loading: 'Yükleniyor…',
