@@ -10,6 +10,7 @@ import {
   Component,
   type ElementRef,
   ViewEncapsulation,
+  afterRenderEffect,
   computed,
   effect,
   input,
@@ -21,6 +22,7 @@ import {
 } from '@angular/core';
 import type { FormValueControl } from '@angular/forms/signals';
 
+import { useFormFieldAria } from 'ngwr/form';
 import { useI18nText } from 'ngwr/i18n';
 import { WrInput, WrInputGroup, WrInputPrefix, WrInputSuffix, type WrInputSize } from 'ngwr/input';
 import {
@@ -91,6 +93,8 @@ function decimalBound(bound: number): string | null {
 function asBound<M extends WrInputNumberMode>(bound: number): NonNullable<WrInputNumberValue<M>> {
   return bound as unknown as NonNullable<WrInputNumberValue<M>>;
 }
+
+let uid = 0;
 
 /**
  * Numeric input with locale-aware formatting + ▲▼ stepper buttons.
@@ -304,6 +308,13 @@ export class WrInputNumber<M extends WrInputNumberMode = 'number'> implements Fo
 
   private readonly field = viewChild.required<ElementRef<HTMLInputElement>>('input');
 
+  private readonly fieldAria = useFormFieldAria();
+  private readonly affixId = `wr-input-number-${++uid}`;
+  protected readonly prefixId = `${this.affixId}-prefix`;
+  protected readonly suffixId = `${this.affixId}-suffix`;
+  /** Whether the input's description holds an affix this component added. */
+  private affixDescribed = false;
+
   protected readonly interactive = computed(() => !this.disabled() && !this.readonly());
 
   /** The value as the decimal core reads it; `null` when empty or unreadable. */
@@ -375,6 +386,18 @@ export class WrInputNumber<M extends WrInputNumberMode = 'number'> implements Fo
 
   constructor() {
     if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('input-number');
+    // The unit or currency is read after what the field says. Written after
+    // render: a template binding loses to the `wrInput` host binding.
+    afterRenderEffect(() => {
+      const described = this.fieldAria.describedBy();
+      const affixes = [this.prefix() ? this.prefixId : null, this.suffix() ? this.suffixId : null].filter(Boolean);
+      if (!affixes.length && !this.affixDescribed) return;
+      this.affixDescribed = affixes.length > 0;
+      const input = this.field().nativeElement;
+      const ids = [described, ...affixes].filter(Boolean).join(' ');
+      if (ids) input.setAttribute('aria-describedby', ids);
+      else input.removeAttribute('aria-describedby');
+    });
     // Keep the display `text` in sync with external writes to `value` (via
     // `[formField]` / `[(value)]`). While the user is editing, the input
     // handlers own `text`, so skip re-formatting their own commits to avoid clobbering partial
