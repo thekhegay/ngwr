@@ -10,9 +10,18 @@ import { Directionality } from '@angular/cdk/bidi';
 import { type OverlayRef, ScrollStrategyOptions } from '@angular/cdk/overlay';
 import { ComponentPortal, type ComponentType } from '@angular/cdk/portal';
 import { Location, isPlatformBrowser } from '@angular/common';
-import { EnvironmentInjector, Injector, PLATFORM_ID, Service, afterEveryRender, inject } from '@angular/core';
+import {
+  EnvironmentInjector,
+  Injector,
+  PLATFORM_ID,
+  Service,
+  afterEveryRender,
+  effect,
+  inject,
+  untracked,
+} from '@angular/core';
 
-import { WrI18n } from 'ngwr/i18n';
+import { wrReadI18nText } from 'ngwr/i18n';
 import {
   WR_OVERLAY,
   WrOverlayOrder,
@@ -69,7 +78,7 @@ export class WrDrawerManager {
   private readonly focusTrapFactory = inject(ConfigurableFocusTrapFactory);
   private readonly plainFocusTrapFactory = inject(FocusTrapFactory);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
-  private readonly i18n = inject(WrI18n);
+  private readonly closeText = wrReadI18nText('drawer.close', 'Close drawer');
   private readonly location = inject(Location);
   private readonly order = inject(WrOverlayOrder);
   /**
@@ -189,8 +198,11 @@ export class WrDrawerManager {
       // Built-in dismiss, same contract as WrDialog's `closable`.
       if (options.closable !== false) {
         host.classList.add('wr-drawer__panel--closable');
-        const label = options.closeLabel ?? this.closeLabel();
-        drawerRef.closeButton = wrAppendOverlayClose(host, 'wr-drawer__close', label, () => drawerRef.dismiss());
+        const label = (): string => options.closeLabel ?? this.closeLabel();
+        const close = wrAppendOverlayClose(host, 'wr-drawer__close', untracked(label), () => drawerRef.dismiss());
+        drawerRef.closeButton = close;
+        const follow = effect(() => close.setAttribute('aria-label', label()), { injector: this.parentInjector });
+        overlayRef.detachments().subscribe(() => follow.destroy());
       }
       // Wire aria-labelledby to wrDrawerTitle's auto-id once content is in DOM.
       // Has to wait for a render, not a microtask: attaching the portal only
@@ -251,23 +263,13 @@ export class WrDrawerManager {
   }
 
   /**
-   * The dismiss button's accessible name.
-   *
-   * Resolved per open, not stored as a plain string at injection: this is a root
-   * service, so a one-shot read — which is what `WrDialog` used to have, and moved
-   * off for this reason — would run before an async catalog had loaded and then
-   * freeze that answer for the life of the app. (`wrReadI18nText` hands back a signal
-   * now, so it would no longer freeze; the name still has to be pushed onto the
-   * button per open either way.) `WrDialog.closeLabel()` is the matching precedent,
-   * not the counter-example.
-   *
-   * The miss check is the point. `t()` hands back the KEY when the catalog has
-   * no entry, and `WrI18n` is root-provided with an empty catalog by default —
-   * so an app that never configured i18n got a button announced as
-   * "drawer.close, button". A name WAS present, which is exactly why the axe
-   * gate could not see it.
+   * The dismiss button's accessible name, read reactively: an async catalog lands
+   * after this root service is built, and a language can switch while the drawer
+   * is open. A miss answers the English name, since `WrI18n` is root-provided
+   * with an empty catalog by default and `t()` would hand back "drawer.close", a name
+   * axe cannot fault and a screen reader reads out verbatim.
    */
   private closeLabel(): string {
-    return this.i18n.t('drawer.close', undefined, { fallback: '' }) || 'Close drawer';
+    return this.closeText() || 'Close drawer';
   }
 }

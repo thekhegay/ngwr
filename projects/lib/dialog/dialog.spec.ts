@@ -6,7 +6,7 @@ import { TestBed } from '@angular/core/testing';
 
 import { provideWr } from 'ngwr';
 import { WrButton } from 'ngwr/button';
-import { provideWrI18n, provideWrI18nStaticLoader } from 'ngwr/i18n';
+import { WrI18n, provideWrI18n, provideWrI18nStaticLoader } from 'ngwr/i18n';
 import { WrMeta, withMeta } from 'ngwr/meta';
 import { WrOverlayOrder } from 'ngwr/overlay';
 import type { WrFeature } from 'ngwr/utils';
@@ -2292,5 +2292,42 @@ describe('WrDialog autoFocus', () => {
   it('draws no ring on the panel', () => {
     const css = compileSass("@use 'dialog/styles';");
     expect(css).toMatch(/\.wr-dialog-panel:focus\s*\{\s*outline:\s*none/);
+  });
+});
+
+describe('the dismiss button of a dialog', () => {
+  afterEach(() => TestBed.resetTestingModule());
+
+  it('follows a language switched while it is open', async () => {
+    const settle = async (): Promise<void> => {
+      TestBed.tick();
+      await Promise.resolve();
+      await Promise.resolve();
+      TestBed.tick();
+    };
+
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [
+        provideWrI18n({ defaultLocale: 'en', availableLocales: ['en', 'de'], storageKey: null }),
+        provideWrI18nStaticLoader({ en: { dialog: { close: 'Close it' } }, de: { dialog: { close: 'Schließen' } } }),
+      ],
+    });
+    const service = TestBed.inject(WrDialog);
+    await settle();
+    const ref = service.open(Confirm);
+    await settle();
+    const button = (): string | null => document.querySelector('.wr-dialog__close')!.getAttribute('aria-label');
+    expect(button()).toBe('Close it');
+
+    TestBed.inject(WrI18n).use('de');
+    await settle();
+    expect(button()).toBe('Schließen');
+    ref.close();
+
+    const named = service.open(Confirm, { closeLabel: 'Mine' });
+    await settle();
+    expect(button()).toBe('Mine');
+    named.close();
   });
 });

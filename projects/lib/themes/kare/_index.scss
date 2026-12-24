@@ -353,8 +353,7 @@ $negative: (
   '.wr-toast',
   '.wr-alert--offline',
   '.wr-tag--selected',
-  '.wr-statistic--pressed',
-  '.wr-table__selection-bar'
+  '.wr-statistic--pressed'
 );
 $negatives: ();
 
@@ -1313,10 +1312,6 @@ $bar:
   --wr-table-group-bg: #{$sunk};
   --wr-table-detail-bg: #{$page};
   --wr-table-pin-shadow-ink: transparent;
-  --wr-table-sort-color: #{$muted};
-  --wr-table-sort-active-color: #{$ink};
-  --wr-table-filter-color: #{$muted};
-  --wr-table-filter-active-color: #{$ink};
   --wr-table-frame-color: #{$ink};
 
   &.wr-table--sm {
@@ -1328,12 +1323,27 @@ $bar:
   }
 }
 
+#{$scope} .wr-table-sort {
+  --wr-table-sort-color: #{$muted};
+  --wr-table-sort-active-color: #{$ink};
+}
+
+#{$scope} .wr-table-filter {
+  --wr-table-filter-color: #{$muted};
+  --wr-table-filter-active-color: #{$ink};
+}
+
 // The pointer leaves a chosen row as it is.
 #{$scope} .wr-table .wr-table__tr--selected {
   --wr-table-row-hover: #{$page};
   --wr-table-row-selected: #{$page};
   --wr-table-row-selected-color: #{$ink};
   --wr-table-border: #{$page};
+  --wr-table-tree-toggle-color: #{$ink};
+  --wr-table-tree-toggle-hover-color: #{$ink};
+  --wr-table-tree-toggle-hover-bg: #{$sunk};
+  --wr-table-expand-btn-color: #{$ink};
+  --wr-table-expand-btn-hover-color: #{$ink};
   // The tint of a toned row is the page: over a chosen row it would hide it.
   --wr-table-row-danger: transparent;
   --wr-table-row-warning: transparent;
@@ -1407,7 +1417,6 @@ $bar:
   --wr-stepper-indicator-size: 1.6875rem;
   --wr-stepper-indicator-radius: 0px;
   --wr-stepper-indicator-border-width: 1px;
-  --wr-stepper-indicator-font-weight: 700;
   --wr-stepper-indicator-completed-color: #{$page};
   --wr-stepper-indicator-active-bg: #{$ink};
   --wr-stepper-indicator-active-border: #{$ink};
@@ -1420,6 +1429,7 @@ $bar:
   .wr-stepper__indicator {
     --wr-stepper-indicator-border: #{$ink};
     --wr-stepper-indicator-bg: #{$page};
+    --wr-stepper-indicator-font-weight: 700;
   }
 
   .wr-stepper__header--active:not(.wr-stepper__header--completed) .wr-stepper__indicator {
@@ -1442,6 +1452,10 @@ $bar:
 
   &:dir(rtl) {
     --wr-breadcrumbs-separator: '◂';
+  }
+
+  .wr-breadcrumbs__link:hover {
+    --wr-breadcrumbs-link-decoration: underline 2px;
   }
 }
 
@@ -1855,7 +1869,6 @@ $patterns: (
   // The second line runs round the whole window, so nothing crosses it.
   --wr-dialog-border: transparent;
   --wr-dialog-radius: 0px;
-  --wr-dialog-backdrop-bg: var(--wr-kare-veil);
   --wr-dialog-shadow: #{$lift}, #{inset($page, 3px)}, #{inset($ink, 5px)};
   --wr-dialog-title-bg: transparent;
   --wr-dialog-title-font-weight: 700;
@@ -1878,9 +1891,18 @@ $patterns: (
 
 #{$scope} .wr-drawer__panel {
   --wr-drawer-panel-border: #{$ink};
-  --wr-drawer-title-border: #{$ink};
-  --wr-drawer-footer-border: #{$ink};
+}
+
+#{$scope} .wr-drawer__close {
   --wr-drawer-close-hover-bg: #{$sunk};
+}
+
+#{$scope} .wr-drawer__footer {
+  --wr-drawer-footer-border: #{$ink};
+}
+
+#{$scope} .wr-drawer__title {
+  --wr-drawer-title-border: #{$ink};
 }
 
 #{$scope} .wr-popover-overlay > * {
@@ -1901,7 +1923,6 @@ $patterns: (
   --wr-dropdown-border: #{$ink};
   --wr-dropdown-radius: 0px;
   --wr-dropdown-padding: 0px;
-  --wr-dropdown-divider-margin-y: 0px;
 }
 
 #{$scope} .wr-dropdown-item {
@@ -1927,10 +1948,14 @@ $patterns: (
 
 #{$scope} .wr-dropdown-divider {
   --wr-dropdown-divider-bg: #{$ink};
+  --wr-dropdown-divider-margin-y: 0px;
 }
 
 #{$scope} .wr-context-menu {
   --wr-context-menu-border: #{$ink};
+}
+
+#{$scope} .wr-context-menu-divider {
   --wr-context-menu-divider-bg: #{$ink};
 }
 
@@ -1942,7 +1967,13 @@ $patterns: (
 
 #{$scope} .wr-command-palette__panel {
   --wr-command-palette-panel-border: #{$ink};
+}
+
+#{$scope} .wr-command-palette__search {
   --wr-command-palette-search-border: #{$ink};
+}
+
+#{$scope} .wr-command-palette__footer {
   --wr-command-palette-footer-border: #{$ink};
 }
 
@@ -1955,6 +1986,9 @@ $patterns: (
   --wr-command-palette-option-active-bg: #{$page};
   --wr-command-palette-option-active-color: #{$ink};
   --wr-command-palette-option-icon-active-color: #{$ink};
+}
+
+#{$scope} .wr-command-palette__option-shortcut {
   --wr-command-palette-option-shortcut-active-bg: #{$page};
 }
 
@@ -2060,11 +2094,20 @@ $patterns: (
   --wr-toolbar-shadow: #{$lift};
 }
 
-#{$scope} .wr-transfer {
-  --wr-transfer-pane-border: #{$ink};
-  --wr-transfer-head-border: #{$ink};
-  --wr-transfer-search-border: #{$ink};
+#{$scope} .wr-transfer__item {
   --wr-transfer-item-hover-bg: #{$sunk};
+}
+
+#{$scope} .wr-transfer__head {
+  --wr-transfer-head-border: #{$ink};
+}
+
+#{$scope} .wr-transfer__pane {
+  --wr-transfer-pane-border: #{$ink};
+}
+
+#{$scope} .wr-transfer__search {
+  --wr-transfer-search-border: #{$ink};
 }
 
 #{$scope} .wr-descriptions {
@@ -2077,7 +2120,7 @@ $patterns: (
   --wr-rating-empty: #{$hair};
 }
 
-#{$scope} .wr-timeline {
+#{$scope} .wr-timeline-item {
   --wr-timeline-item-connector: #{$ink};
   --wr-timeline-item-dot-color: #{$ink};
   --wr-timeline-item-dot-halo: #{$page};

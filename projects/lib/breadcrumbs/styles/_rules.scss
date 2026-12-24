@@ -80,8 +80,13 @@
     border-radius: var(--wr-breadcrumbs-link-radius);
     transition: color 0.15s ease;
 
+    // Through the hook, so a theme can answer the pointer with a line of its own.
+    &:where(:hover) {
+      --wr-breadcrumbs-link-decoration: underline;
+    }
+
     &:hover {
-      text-decoration: underline;
+      text-decoration: var(--wr-breadcrumbs-link-decoration);
     }
 
     &:focus-visible {

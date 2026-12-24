@@ -31,6 +31,11 @@
     }
   }
 
+  // White on the red of a fault has no room for a chip of code that lightens it.
+  .wr-alert--danger {
+    --ngwr-code-bg: rgb(0 0 0 / 16%);
+  }
+
   // The site draws a bar and the lamp where the theme makes the current row
   // an ink capsule, so its text stays ink.
   ngwr-sidebar .wr-sidebar__row--active {

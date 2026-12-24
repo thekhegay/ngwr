@@ -612,6 +612,12 @@ export class WrDatePicker<F extends WrDatePickerValueFormat = 'date'> implements
   private lastKey: string | null = null;
 
   constructor() {
+    // The pane is named at open by hand, so a language switched since is carried over.
+    effect(() => {
+      const label = this.resolvedPanelLabel();
+      if (this.overlayOpen()) this.overlayRef?.overlayElement.setAttribute('aria-label', label);
+    });
+
     if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('date-picker');
     if (typeof ngDevMode === 'undefined' || ngDevMode) {
       effect(() => {

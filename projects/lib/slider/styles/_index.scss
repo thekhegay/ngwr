@@ -17,6 +17,8 @@
   --wr-slider-thumb-radius: 50%;
   --wr-slider-mark-radius: 50%;
   --wr-slider-track-height: 0.25rem;
+  // Room at the two ends, for a thumb that would stand past the page.
+  --wr-slider-padding-x: 0px;
   --wr-slider-label: var(--wr-color-on-surface-muted);
   --wr-slider-font-family: var(--wr-font-family-base);
   // The fill is the painted part of the track, so it repeats the same corner.
@@ -38,7 +40,7 @@
   width: 100%;
   min-width: 0;
   font-family: var(--wr-slider-font-family);
-  padding: calc(var(--wr-slider-thumb-size) / 2) 0;
+  padding: calc(var(--wr-slider-thumb-size) / 2) var(--wr-slider-padding-x);
 
   &--sm,
   &:where([size='sm']) {
@@ -156,6 +158,23 @@
 
     // Coarse pointers: invisible 44px tap area so the small thumb is grabbable.
     @include theme.touch-target($positioned: true);
+
+    // At an end of the rail a centred tap area stands past the thumb and widens
+    // a phone page, so it shifts inward with the value. A vertical slider writes
+    // no `--_thumb-at` and keeps it centred.
+    @media (pointer: coarse) {
+      &::after {
+        --_reach: calc((0.5 - var(--_thumb-at, 0.5)) * max(0px, 44px - var(--wr-slider-thumb-width)));
+
+        // rtl-ok: the mixin centres with a physical `left`; the RTL rule below turns the shift
+        left: calc(50% + var(--_reach));
+      }
+
+      [dir='rtl'] &::after {
+        // rtl-ok: the mirror of the rule above
+        left: calc(50% - var(--_reach));
+      }
+    }
 
     &:focus-visible {
       @include theme.focus-ring;

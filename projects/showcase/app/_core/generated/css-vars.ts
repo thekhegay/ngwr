@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2878 hook(s) across 123 page(s). A property is here only when the
+ * 2880 hook(s) across 123 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 85 declaration(s) are one component setting
@@ -855,6 +855,7 @@ export const CSS_VARS = {
       { name: "--wr-tag-label-shift", default: "0px", scope: ".wr-tag" },
       { name: "--wr-tag-letter-spacing", default: "inherit", scope: ".wr-tag" },
       { name: "--wr-tag-line-height", default: "normal", scope: ".wr-tag", overrides: 1 },
+      { name: "--wr-tag-loading-opacity", default: "0.85", scope: ".wr-tag" },
       { name: "--wr-tag-mark", default: "none", scope: ".wr-tag" },
       { name: "--wr-tag-mark-border", default: "0", scope: ".wr-tag" },
       { name: "--wr-tag-mark-color", default: "currentcolor", scope: ".wr-tag" },
@@ -923,7 +924,7 @@ export const CSS_VARS = {
       { name: "--wr-breadcrumbs-gap", default: "var(--wr-space-sm)", scope: ".wr-breadcrumbs" },
       { name: "--wr-breadcrumbs-item-max-width", default: "16rem", scope: ".wr-breadcrumbs" },
       { name: "--wr-breadcrumbs-link-color", default: "var(--wr-color-primary-ink)", scope: ".wr-breadcrumbs" },
-      { name: "--wr-breadcrumbs-link-decoration", default: "none", scope: ".wr-breadcrumbs" },
+      { name: "--wr-breadcrumbs-link-decoration", default: "none", scope: ".wr-breadcrumbs", overrides: 1 },
       { name: "--wr-breadcrumbs-link-gap", default: "var(--wr-space-sm)", scope: ".wr-breadcrumbs" },
       { name: "--wr-breadcrumbs-link-radius", default: "var(--wr-border-radius-sm)", scope: ".wr-breadcrumbs" },
       { name: "--wr-breadcrumbs-separator", default: "'/'", scope: ".wr-breadcrumbs", host: true },
@@ -2668,6 +2669,7 @@ export const CSS_VARS = {
       { name: "--wr-slider-mark-label-line-height", default: "var(--wr-text-xs-leading)", scope: ".wr-slider", overrides: 1 },
       { name: "--wr-slider-mark-radius", default: "50%", scope: ".wr-slider" },
       { name: "--wr-slider-mark-size", default: "var(--wr-space-sm)", scope: ".wr-slider", overrides: 2 },
+      { name: "--wr-slider-padding-x", default: "0px", scope: ".wr-slider" },
       { name: "--wr-slider-thumb", default: "var(--wr-color-surface)", scope: ".wr-slider" },
       { name: "--wr-slider-thumb-border", default: "var(--wr-color-primary)", scope: ".wr-slider", overrides: 1 },
       { name: "--wr-slider-thumb-border-width", default: "2px", scope: ".wr-slider" },

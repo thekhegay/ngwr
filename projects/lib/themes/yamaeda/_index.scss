@@ -601,8 +601,12 @@ $bare: ':has(> .wr-btn__label:empty)';
 #{$scope} .wr-btn:not(#{$quiet}, #{$off}, .wr-btn--pressed) {
   @include paint($ink, $card, $line);
 
-  &:is(:hover, :active) {
+  &:hover {
     @include paint($ink, $main-soft, $main);
+  }
+
+  &:active {
+    @include paint($ink, $sunk, $main);
   }
 }
 
@@ -629,8 +633,12 @@ $bare: ':has(> .wr-btn__label:empty)';
   #{$scope} .wr-btn:is(#{intent($name)}):is(#{$outlined}):not(#{$quiet}, #{$off}, .wr-btn--pressed) {
     @include paint($word, $card, $word);
 
-    &:is(:hover, :active) {
+    &:hover {
       @include paint($word, $tint, $word);
+    }
+
+    &:active {
+      @include paint($word, $sunk, $word);
     }
   }
 
@@ -1640,6 +1648,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-corners: #{$leaf-panel};
 }
 
+// The calendar of a range does not shrink with its pane, so it takes what a phone has.
+#{$scope} .wr-date-range-panel .wr-calendar {
+  --wr-calendar-width: min(24.625rem, 100vw - 3.25rem);
+}
+
 #{$scope} .wr-date-range-presets {
   --wr-date-range-presets-border: #{$hair};
   --wr-date-range-presets-hover-bg: #{$main-soft};
@@ -1822,6 +1835,10 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-breadcrumbs-separator-bg: #{dot(var(--wr-color-success), 3px)};
   --wr-breadcrumbs-separator-width: 6px;
   --wr-breadcrumbs-separator-height: 6px;
+
+  .wr-breadcrumbs__link:hover {
+    --wr-breadcrumbs-link-decoration: underline 2px;
+  }
 }
 
 // A menu at the side is mint. Its rows are leaves, and the current one is a
@@ -1833,6 +1850,13 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-sidebar-row-height: 2.5rem;
   --wr-sidebar-row-radius: #{$leaf-field};
   --wr-sidebar-badge-radius: var(--wr-border-radius-pill);
+}
+
+// The row above outranks the component's own height for a finger.
+@media (pointer: coarse) {
+  #{$scope} .wr-sidebar {
+    --wr-sidebar-row-height: 2.75rem;
+  }
 }
 
 #{$scope} .wr-sidebar__row {
@@ -1853,7 +1877,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-sidebar-row-active-badge-bg: color-mix(in srgb, #{$on-main} 22%, transparent);
   --wr-sidebar-badge-bg: color-mix(in srgb, #{$ink} 12%, transparent);
   --wr-sidebar-badge-color: #{$ink};
-  --wr-sidebar-badge-hover-bg: color-mix(in srgb, #{$ink} 20%, transparent);
+  --wr-sidebar-badge-hover-bg: color-mix(in srgb, #{$ink} 16%, transparent);
   --wr-sidebar-badge-primary-bg: #{$main};
   --wr-sidebar-badge-primary-color: #{$on-main};
   --wr-sidebar-badge-danger-bg: var(--wr-color-danger);
@@ -2161,6 +2185,8 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
 // A tag is a capsule on the tint of its role. With no role it is sunk.
 #{$scope} .wr-tag {
+  // Dimmed, the label of a loading tag is short of 4.5:1.
+  --wr-tag-loading-opacity: 1;
   --wr-tag-bg: #{$sunk};
   --wr-tag-border: transparent;
   --wr-tag-color: #{$ink};

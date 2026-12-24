@@ -8,7 +8,7 @@ import { provideWr } from 'ngwr';
 import { withDates } from 'ngwr/date';
 import type { WrDateFormat } from 'ngwr/date';
 import { WrFormField } from 'ngwr/form';
-import { provideWrI18n, provideWrI18nStaticLoader } from 'ngwr/i18n';
+import { WrI18n, provideWrI18n, provideWrI18nStaticLoader } from 'ngwr/i18n';
 import { wrRu } from 'ngwr/i18n/ru';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -2412,6 +2412,43 @@ describe('WrDatePicker aria-required', () => {
     fixture.componentInstance.required.set(false);
     fixture.detectChanges();
     expect(input.hasAttribute('aria-required')).toBe(false);
+    fixture.destroy();
+  });
+});
+
+describe('the name of the open panel of WrDatePicker', () => {
+  afterEach(() => TestBed.resetTestingModule());
+
+  it('follows a language switched while it is open', async () => {
+    const settle = async (): Promise<void> => {
+      TestBed.tick();
+      await Promise.resolve();
+      await Promise.resolve();
+      TestBed.tick();
+    };
+
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [
+        provideWrI18n({ defaultLocale: 'en', availableLocales: ['en', 'de'], storageKey: null }),
+        provideWrI18nStaticLoader({
+          en: { datePicker: { panel: 'Date panel' } },
+          de: { datePicker: { panel: 'Datum' } },
+        }),
+      ],
+    });
+    const i18n = TestBed.inject(WrI18n);
+    await settle();
+    const fixture = TestBed.createComponent(WrDatePicker);
+    await settle();
+    fixture.componentInstance.open();
+    await settle();
+    const name = (): string | null => document.querySelector('.wr-date-picker-overlay')!.getAttribute('aria-label');
+    expect(name()).toBe('Date panel');
+
+    i18n.use('de');
+    await settle();
+    expect(name()).toBe('Datum');
     fixture.destroy();
   });
 });

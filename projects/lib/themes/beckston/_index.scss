@@ -251,7 +251,7 @@ $intents: (primary, success, warning, danger, info);
 
 // Buttons. A plate in the line. A colour is a plane that darkens a step under
 // the pointer and one more under a press, an outlined one takes the tint of its
-// role, and a quiet one is underlined text.
+// role and a hair under a press, and a quiet one is underlined text.
 $ghost: ".wr-btn--ghost, [ghost]:not([ghost='false'])";
 $outlined: ".wr-btn--outlined, [outlined]:not([outlined='false'])";
 // A toolbar button draws its own flat states.
@@ -331,8 +331,12 @@ $large: ".wr-btn--lg, [size='lg']";
   #{$scope} .wr-btn:is(#{intent($name)}):is(#{$outlined}):not(#{$quiet}, #{$off}, .wr-btn--pressed) {
     @include paint(var(--wr-color-#{$name}-ink), $card, var(--wr-color-#{$name}-ink));
 
-    &:is(:hover, :active) {
+    &:hover {
       @include paint(var(--wr-color-#{$name}-ink), var(--wr-color-#{$name}-soft), var(--wr-color-#{$name}-ink));
+    }
+
+    &:active {
+      @include paint(var(--wr-color-#{$name}-ink), $hair, var(--wr-color-#{$name}-ink));
     }
   }
 
@@ -435,14 +439,20 @@ $large: ".wr-btn--lg, [size='lg']";
   --wr-kbd-radius: 0.25rem;
 }
 
-// Fields. A plate in the line, 40px tall. The pointer darkens the line, work
-// draws it 3px in the colour of focus, and a wrong value turns it red.
+// Fields. A plate in the line, 40px tall. The pointer sinks the fill and
+// darkens a grey line, work draws it 3px in the colour of focus, and a wrong
+// value turns it red.
 @mixin field-rest($block) {
   --wr-#{$block}-bg: #{$card};
   --wr-#{$block}-border: var(--wr-beckston-edge);
   --wr-#{$block}-border-hover: var(--wr-beckston-edge-hover);
   --wr-#{$block}-border-width: 2px;
   --wr-#{$block}-shadow: none;
+}
+
+@mixin field-hover($block) {
+  --wr-#{$block}-bg: #{$sunk};
+  --wr-#{$block}-border: var(--wr-beckston-edge-hover);
 }
 
 // Read only: no fill, in a hair.
@@ -469,6 +479,11 @@ $large: ".wr-btn--lg, [size='lg']";
   --wr-input-color: #{$ink};
   @include field-rest(input);
 
+  // `:where`, so the field of a group keeps the group's fill.
+  &:where(:hover:not(:focus, :disabled, [readonly])) {
+    @include field-hover(input);
+  }
+
   &[readonly] {
     @include field-fixed(input);
   }
@@ -492,6 +507,10 @@ $large: ".wr-btn--lg, [size='lg']";
   --wr-input-group-clear-hover-color: #{$ink};
   --wr-input-group-toggle-hover-bg: #{$sunk};
   --wr-input-group-toggle-hover-color: #{$ink};
+
+  &:hover:not(:focus-within, :has(> .wr-input:disabled), :has(> .wr-input[readonly])) {
+    @include field-hover(input-group);
+  }
 
   &:has(> .wr-input[readonly]) {
     @include field-fixed(input-group);
@@ -533,6 +552,10 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-textarea-actions-color: #{$muted};
   --wr-textarea-resize-color: #{$muted};
   --wr-textarea-clear-hover-bg: #{$sunk};
+
+  &:hover:not(.wr-textarea--readonly, .wr-textarea--disabled, .wr-textarea--focused) {
+    @include field-hover(textarea);
+  }
 
   &.wr-textarea--readonly {
     @include field-fixed(textarea);
@@ -593,6 +616,10 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     --wr-select-padding-x: calc(var(--wr-control-padding-x-lg) - 1px);
   }
 
+  &:hover:not(.wr-select--disabled, .wr-select--readonly, .wr-select--open, :focus-within) {
+    @include field-hover(select);
+  }
+
   &.wr-select--readonly {
     @include field-fixed(select);
   }
@@ -619,7 +646,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-#{$block}-focus-shadow: #{inset($focus, 2px)};
 
   &:hover:not(.wr-#{$name}--disabled, .wr-#{$name}--readonly, .wr-#{$name}--open, :focus-within) {
-    --wr-#{$block}-border: var(--wr-beckston-edge-hover);
+    @include field-hover($block);
     --wr-#{$block}-shadow: inset 0 0 0 1px var(--wr-beckston-edge-hover);
   }
 
@@ -1192,10 +1219,6 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-table-selection-bar-bg: #{$river};
   --wr-table-group-bg: #{$sunk};
   --wr-table-detail-bg: transparent;
-  --wr-table-sort-color: #{$muted};
-  --wr-table-sort-active-color: #{$ink};
-  --wr-table-filter-color: #{$muted};
-  --wr-table-filter-active-color: #{$main-ink};
   --wr-table-loading-bar-color: #{$route};
   --wr-table-tree-toggle-hover-bg: #{$sunk};
 
@@ -1203,6 +1226,16 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     --wr-table-cell-padding-y: 0.3125rem;
     --wr-table-cell-padding-x: 0.625rem;
   }
+}
+
+#{$scope} .wr-table-sort {
+  --wr-table-sort-color: #{$muted};
+  --wr-table-sort-active-color: #{$ink};
+}
+
+#{$scope} .wr-table-filter {
+  --wr-table-filter-color: #{$muted};
+  --wr-table-filter-active-color: #{$main-ink};
 }
 
 // Tabs: the line runs under the row, each tab stands on it with a tick, and
@@ -1341,6 +1374,10 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-breadcrumbs-separator-bg: #{$route};
   --wr-breadcrumbs-separator-width: 26px;
   --wr-breadcrumbs-separator-height: 6px;
+
+  .wr-breadcrumbs__link:hover {
+    --wr-breadcrumbs-link-decoration: underline 2px;
+  }
 }
 
 // A menu: the line runs down its start edge, each row has a tick on it and the
@@ -1535,6 +1572,9 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 #{$scope} .wr-dropdown-menu {
   --wr-dropdown-border: #{$line};
   --wr-dropdown-padding: 4px;
+}
+
+#{$scope} .wr-dropdown-divider {
   --wr-dropdown-divider-bg: #{$hair};
 }
 
@@ -1546,7 +1586,13 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
 #{$scope} .wr-context-menu {
   --wr-context-menu-border: #{$line};
+}
+
+#{$scope} .wr-context-menu-divider {
   --wr-context-menu-divider-bg: #{$hair};
+}
+
+#{$scope} .wr-context-menu-item {
   --wr-context-menu-item-radius: 1px;
   --wr-context-menu-item-hover-bg: #{$river};
   --wr-context-menu-item-hover-color: #{$ink};
@@ -1606,6 +1652,14 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     &:dir(rtl) {
       @include alert-line($ink, right);
     }
+  }
+}
+
+// The alert has no side padding, so the touch area of the close button would
+// pass the gutter of a page. A wider button keeps it in.
+@media (pointer: coarse) {
+  #{$scope} .wr-alert {
+    --wr-alert-close-padding: 0.25rem 0.5rem;
   }
 }
 
@@ -2003,8 +2057,6 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 #{$scope} .wr-command-palette__panel {
   --wr-command-palette-panel-border: #{$line};
   --wr-command-palette-panel-shadow: #{frame($line)};
-  --wr-command-palette-search-border: #{$hair};
-  --wr-command-palette-footer-border: #{$hair};
 
   .wr-command-palette__option {
     --wr-command-palette-option-radius: 1px;
@@ -2016,6 +2068,14 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   .wr-command-palette__option-label {
     --wr-command-palette-option-label-font-weight: 400;
   }
+}
+
+#{$scope} .wr-command-palette__search {
+  --wr-command-palette-search-border: #{$hair};
+}
+
+#{$scope} .wr-command-palette__footer {
+  --wr-command-palette-footer-border: #{$hair};
 }
 
 #{$scope} .wr-popover-overlay > * {

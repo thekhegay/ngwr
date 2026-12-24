@@ -1,0 +1,193 @@
+/**
+ * @license
+ *
+ * Use of this source code is governed by an MIT-style license that can be
+ * found in the LICENSE file at https://github.com/thekhegay/ngwr/blob/main/LICENSE
+ */
+
+import { describe, expect, it } from 'vitest';
+
+import { declarations, selectors, sheet, themeSheet } from './spec-theme';
+
+/** What the theme sets on the selectors that end in `end`, under any scope. */
+function setOn(theme: string, end: RegExp): Map<string, string> {
+  const found = new Map<string, string>();
+  for (const rule of themeSheet(theme).themed) {
+    if (!selectors(rule.selector).some(selector => end.test(selector))) continue;
+    for (const [property, value] of declarations(rule.body)) found.set(property, value);
+  }
+  return found;
+}
+
+describe('a field answers the pointer', () => {
+  it.each(['input', 'input-group', 'textarea', 'select', 'cascader', 'tree-trigger'])(
+    'beckston sinks %s, which a light scheme can show',
+    name => {
+      const block = name === 'tree-trigger' ? 'tree--combobox' : name;
+      const hover = setOn('beckston', new RegExp(`\\.wr-${block}(:not\\([^)]*\\))?(:where\\()?:hover:not`));
+      expect(hover.get(`--wr-${name}-bg`)).toBe('var(--wr-beckston-sunk)');
+    }
+  );
+
+  it('tufte draws the line of a text area', () => {
+    const hover = setOn('tufte', /\.wr-textarea:not\([^)]*\):hover/);
+    expect(hover.get('--wr-textarea-border')).toBe('var(--wr-tufte-line)');
+  });
+});
+
+describe('a button answers the pointer and a press', () => {
+  it('danneburn turns an info button, which is ink already, to silver', () => {
+    const hover = setOn('danneburn', /:is\(\.wr-btn--info, \[color=info\]\):not\(.*\):hover$/);
+    expect(hover.get('--wr-btn-bg')).toBe('var(--wr-danneburn-silver)');
+  });
+
+  it.each([
+    ['beckston', 'outlined', /\.wr-btn--outlined.*:hover$/, /\.wr-btn--outlined.*:active$/],
+    ['yamaeda', 'outlined', /\.wr-btn--outlined.*:hover$/, /\.wr-btn--outlined.*:active$/],
+    ['yamaeda', 'default', /\.wr-btn:not\(\.wr-btn--ghost.*\):hover$/, /\.wr-btn:not\(\.wr-btn--ghost.*\):active$/],
+  ])('%s presses its %s button apart from its hover', (theme, _, hover, active) => {
+    expect(setOn(theme, active).get('--wr-btn-bg')).not.toBe(setOn(theme, hover).get('--wr-btn-bg'));
+  });
+
+  it('howlivan moves the label of a quiet button under a press', () => {
+    const press = setOn('howlivan', /\.wr-btn--ghost.*:not\(:has\(.*\)\):active:not\(.*\)$/);
+    expect(press.get('--wr-btn-label-shift')).toBe('1px');
+  });
+});
+
+describe('a breadcrumb link answers the pointer', () => {
+  it('takes its line from the hook under the pointer', () => {
+    const hover = sheet('breadcrumbs').filter(rule => rule.selector.includes('.wr-breadcrumbs__link:hover'));
+    expect(hover.map(rule => declarations(rule.body).get('text-decoration')).filter(Boolean)).toEqual([
+      'var(--wr-breadcrumbs-link-decoration)',
+    ]);
+  });
+
+  it.each(['tanakoike', 'beckston', 'ratzlaff', 'kare', 'tufte', 'yamaeda', 'imhof', 'howlivan'])(
+    '%s thickens it',
+    theme => {
+      const hover = setOn(theme, /\.wr-breadcrumbs__link:hover$/);
+      expect(hover.get('--wr-breadcrumbs-link-decoration')).toMatch(/^underline [23]px$/);
+    }
+  );
+});
+
+describe('the chevron of a chosen row', () => {
+  it.each([
+    ['howlivan', 'var(--wr-color-primary-contrast)'],
+    ['kare', 'var(--wr-kare-ink)'],
+  ])('%s draws it in the colour of the row', (theme, colour) => {
+    const row = setOn(theme, /\.wr-table__tr--selected$/);
+    expect(row.get('--wr-table-expand-btn-color')).toBe(colour);
+    expect(row.get('--wr-table-tree-toggle-color')).toBe(colour);
+  });
+
+  it('ratzlaff draws it in the colour of the open option of a cascader', () => {
+    const row = setOn('ratzlaff', /\.wr-cascader__opt--active$/);
+    expect(row.get('--wr-cascader-opt-arrow-color')).toBe('var(--wr-ratzlaff-on-row)');
+  });
+});
+
+describe('the selection bar', () => {
+  it('is no negative in kare, whose bar is white', () => {
+    const bars = themeSheet('kare').themed.filter(rule =>
+      selectors(rule.selector).some(selector => selector.endsWith(' .wr-table__selection-bar'))
+    );
+    expect(bars).toEqual([]);
+  });
+});
+
+describe('shapes', () => {
+  it.each(['danneburn', 'tanakoike'])('%s rounds a tick box of a table filter as its checkbox', theme => {
+    const radius = setOn(theme, /\.wr-table-filter__panel$/).get('--wr-table-filter-check-radius');
+    const boxes = setOn(theme, /\.wr-checkbox(:is\(\.wr-checkbox--sm, \[size=sm\]\))?$/);
+    expect(radius).toBe(boxes.get('--wr-checkbox-radius'));
+  });
+
+  it.each(['cascader', 'tree-trigger'])('danneburn keeps the fill of %s inside its line', name => {
+    const block = name === 'tree-trigger' ? 'tree--combobox' : name;
+    const rest = setOn('danneburn', new RegExp(`\\.wr-${block}$`));
+    expect(rest.get(`--wr-${name}-bg`)).toBe('var(--wr-danneburn-field) padding-box');
+  });
+});
+
+describe('a phone', () => {
+  /** What the rules inside an at-rule set on the selectors that end in `end`. */
+  const inMedia = (theme: string, end: RegExp): Map<string, string> =>
+    new Map(
+      themeSheet(theme)
+        .themed.filter(rule => rule.media && selectors(rule.selector).some(selector => end.test(selector)))
+        .flatMap(rule => [...declarations(rule.body)])
+    );
+
+  it.each(['howlivan', 'imhof', 'yamaeda', 'danneburn'])('%s keeps 44px sidebar rows for a finger', theme => {
+    expect(inMedia(theme, /\.wr-sidebar$/).get('--wr-sidebar-row-height')).toBe('2.75rem');
+  });
+
+  it.each(['tanakoike', 'tufte', 'yamaeda', 'imhof'])('%s keeps the calendar of a range on the screen', theme => {
+    const width = setOn(theme, /\.wr-date-range-panel \.wr-calendar$/).get('--wr-calendar-width');
+    expect(width).toMatch(/^min\([\d.]+rem, 100vw - 3\.25rem\)$/);
+  });
+
+  it.each(['beckston', 'tufte'])('%s widens the close button of an alert for a finger', theme => {
+    expect(inMedia(theme, /\.wr-alert$/).get('--wr-alert-close-padding')).toBe('0.25rem 0.5rem');
+  });
+});
+
+describe('text holds 4.5:1', () => {
+  it('rodkovsky writes "Today" on the ochre of the pointer in coal', () => {
+    const hover = setOn('rodkovsky', /\.wr-calendar \.wr-calendar__today:where\(:hover:not\(:disabled\)\)$/);
+    expect(hover.get('--wr-calendar-accent-ink')).toBe('var(--wr-rodkovsky-coal)');
+  });
+
+  it.each([
+    ['brockinger', 'success'],
+    ['brockinger', 'danger'],
+    ['danneburn', 'warning'],
+    ['ratzlaff', 'success'],
+  ])('%s shifts the ink of a pressed quiet %s button', (theme, name) => {
+    const pressed = setOn(theme, new RegExp(`\\.wr-btn--${name}.*:active$`));
+    expect(pressed.get('--wr-btn-color')).toMatch(new RegExp(`^color-mix\\(in srgb, var\\(--wr-color-${name}-ink\\)`));
+  });
+
+  it('ratzlaff keeps the white label of a quiet button on a chosen row', () => {
+    const { themed } = themeSheet('ratzlaff');
+    const shift = themed.findIndex(rule => /\.wr-btn--success.*:active$/.test(rule.selector));
+    const row = themed.findIndex(rule => /tr--selected .*\.wr-btn.*:active/.test(rule.selector));
+    expect(shift).toBeGreaterThan(-1);
+    expect(row).toBeGreaterThan(shift);
+  });
+
+  it('kare flips the plate under the chevron of a chosen row with the chevron', () => {
+    const row = setOn('kare', /\.wr-table \.wr-table__tr--selected$/);
+    expect(row.get('--wr-table-tree-toggle-hover-bg')).toBe('var(--wr-kare-sunk)');
+  });
+
+  it('brockinger shifts the red of today inside a chosen range', () => {
+    const today = setOn('brockinger', /\.wr-calendar__day--in-range, \.wr-calendar__day--range-preview\)$/);
+    expect(today.get('--wr-calendar-today-color')).toMatch(/^color-mix/);
+  });
+
+  it('rodkovsky puts a word badge of a hovered sidebar row on the sheet', () => {
+    const hover = setOn('rodkovsky', /\.wr-sidebar__row:hover:not\(\.wr-sidebar__row--active\)$/);
+    expect(hover.get('--wr-sidebar-badge-primary-bg')).toBe('var(--wr-rodkovsky-sheet)');
+    expect(hover.get('--wr-sidebar-badge-danger-bg')).toBe('var(--wr-rodkovsky-sheet)');
+  });
+
+  it.each(['danneburn', 'imhof', 'tanakoike', 'yamaeda'])('%s draws a loading tag at full strength', theme => {
+    expect(themeSheet(theme).of('.wr-tag').get('--wr-tag-loading-opacity')).toBe('1');
+  });
+
+  it('keeps the loading tag of the default look dimmed', () => {
+    const tag = sheet('badge').map(rule => declarations(rule.body));
+    expect(tag.map(body => body.get('--wr-tag-loading-opacity')).filter(Boolean)).toEqual(['0.85']);
+    expect(tag.some(body => body.get('opacity') === 'var(--wr-tag-loading-opacity)')).toBe(true);
+  });
+});
+
+describe('a slider at its end on a phone', () => {
+  it.each(['rodkovsky', 'tanakoike'])('%s pulls the rail in by what the thumb is wider than the gutter', theme => {
+    const slider = setOn(theme, /\.wr-slider:not\(\.wr-slider--vertical, \[orientation=vertical\]\)$/);
+    expect(slider.get('--wr-slider-padding-x')).toBe('max(0px, var(--wr-slider-thumb-size) / 2 - 1rem)');
+  });
+});

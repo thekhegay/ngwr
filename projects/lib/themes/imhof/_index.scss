@@ -1633,6 +1633,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-corners: 0px;
 }
 
+// The calendar of a range does not shrink with its pane, so it takes what a phone has.
+#{$scope} .wr-date-range-panel .wr-calendar {
+  --wr-calendar-width: min(24.625rem, 100vw - 3.25rem);
+}
+
 #{$scope} .wr-date-range-presets {
   --wr-date-range-presets-border: #{$hair};
   --wr-date-range-presets-hover-bg: #{$main-soft};
@@ -1832,6 +1837,10 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     linear-gradient(to bottom left, transparent 50%, #{$muted} 50.5%) right / 50% 100% no-repeat;
   --wr-breadcrumbs-separator-width: 10px;
   --wr-breadcrumbs-separator-height: 8px;
+
+  .wr-breadcrumbs__link:hover {
+    --wr-breadcrumbs-link-decoration: underline 2px;
+  }
 }
 
 // A menu at the side is the green of a slope. The current row is a plane of
@@ -1843,6 +1852,13 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-sidebar-row-height: 2.5rem;
   --wr-sidebar-row-radius: 9px;
   --wr-sidebar-badge-radius: var(--wr-border-radius-pill);
+}
+
+// The row above outranks the component's own height for a finger.
+@media (pointer: coarse) {
+  #{$scope} .wr-sidebar {
+    --wr-sidebar-row-height: 2.75rem;
+  }
 }
 
 #{$scope} .wr-sidebar__row {
@@ -2207,6 +2223,8 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
 // A tag is the tint of its role with corners of 4px. With no role it is sunk.
 #{$scope} .wr-tag {
+  // Dimmed, the label of a loading tag is short of 4.5:1.
+  --wr-tag-loading-opacity: 1;
   --wr-tag-bg: #{$sunk};
   --wr-tag-border: transparent;
   --wr-tag-color: #{$ink};

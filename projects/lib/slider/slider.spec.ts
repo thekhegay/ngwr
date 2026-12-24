@@ -12,6 +12,8 @@ import { provideWrI18n, provideWrI18nStaticLoader } from 'ngwr/i18n';
 import { wrRu } from 'ngwr/i18n/ru';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { compileSass } from '../spec-sass';
+
 import { WrSlider } from './slider';
 import type { WrSliderMark, WrSliderValue } from './types';
 
@@ -1304,5 +1306,51 @@ describe('WrSlider vertical', () => {
       press('ArrowUp', 0);
       expect(press('ArrowUp', 0)).toEqual([80, 80]);
     });
+  });
+});
+
+describe('the tap area of a thumb', () => {
+  const at = (root: HTMLElement): string[] =>
+    [...root.querySelectorAll<HTMLElement>('.wr-slider__thumb')].map(thumb =>
+      thumb.style.getPropertyValue('--_thumb-at')
+    );
+
+  it('learns where each thumb stands on the rail', () => {
+    const fixture = TestBed.createComponent(RangeHost);
+    fixture.detectChanges();
+
+    expect(at(fixture.nativeElement as HTMLElement)).toEqual(['0.2', '0.8']);
+  });
+
+  it.each([
+    { pressed: 'high', clientX: 181, grabbed: 'low' },
+    { pressed: 'high', clientX: 196, grabbed: 'high' },
+    { pressed: 'low', clientX: 190, grabbed: 'low' },
+    { pressed: 'high', clientX: 190, grabbed: 'high' },
+  ])('gives a press at $clientX on the $pressed thumb to the $grabbed one', ({ pressed, clientX, grabbed }) => {
+    const fixture = TestBed.createComponent(RangeHost);
+    fixture.componentInstance.span.set([90, 100]);
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    const track = root.querySelector<HTMLElement>('.wr-slider__track')!;
+    track.getBoundingClientRect = (): DOMRect => ({ left: 0, right: 200, width: 200 }) as DOMRect;
+    allowCapture(track);
+
+    root
+      .querySelector(`.wr-slider__thumb--${pressed}`)!
+      .dispatchEvent(new MouseEvent('pointerdown', { bubbles: true, cancelable: true, clientX }));
+
+    expect(document.activeElement).toBe(root.querySelector(`.wr-slider__thumb--${grabbed}`));
+  });
+
+  it('shifts inward by it for a finger, the other way right to left', () => {
+    const css = compileSass(`@use 'slider/styles';`);
+    const coarse = css.slice(css.indexOf('--_reach') - 200);
+
+    expect(css).toContain(
+      '--_reach: calc((0.5 - var(--_thumb-at, 0.5)) * max(0px, 44px - var(--wr-slider-thumb-width)))'
+    );
+    expect(coarse).toMatch(/\.wr-slider__thumb::after \{[^}]*left: calc\(50% \+ var\(--_reach\)\)/);
+    expect(coarse).toMatch(/\[dir=rtl\] \.wr-slider__thumb::after \{[^}]*left: calc\(50% - var\(--_reach\)\)/);
   });
 });
