@@ -674,7 +674,8 @@ $large: ".wr-btn--lg, [size='lg']";
     @include field-off(input-group);
   }
 
-  &:focus-within {
+  &:focus-within,
+  &:has(> .wr-input[readonly]):focus-within {
     @include field-focus(input-group);
   }
 
@@ -1711,6 +1712,13 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   &:hover {
     --wr-ratzlaff-lift: 4.5%;
   }
+}
+
+// A count over the corner of an icon hides it: the same tints, opaque.
+#{$scope} .wr-sidebar--collapsed .wr-sidebar__row {
+  --wr-sidebar-badge-bg: color-mix(in srgb, #{$ink} 10%, var(--wr-ratzlaff-side));
+  --wr-sidebar-badge-hover-bg: color-mix(in srgb, #{$ink} 24%, var(--wr-ratzlaff-side));
+  --wr-sidebar-row-active-badge-bg: color-mix(in srgb, #fff 45%, #{$main});
 }
 
 // The gel lies behind the icon of the current item, and its label stands on

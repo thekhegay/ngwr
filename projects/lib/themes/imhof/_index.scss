@@ -1927,6 +1927,17 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-focus-ring-color: #{$focus};
 }
 
+// A count over the corner of an icon hides it: the same tints, opaque.
+#{$scope} .wr-sidebar--collapsed .wr-sidebar__row {
+  --wr-sidebar-badge-bg: color-mix(in srgb, #{$ink} 12%, #{$side});
+  --wr-sidebar-badge-hover-bg: color-mix(in srgb, #{$ink} 28%, #{$side});
+  --wr-sidebar-row-active-badge-bg: #{$main};
+}
+
+#{$scope} .wr-sidebar--collapsed.wr-sidebar--active-neutral .wr-sidebar__row {
+  --wr-sidebar-row-active-badge-bg: color-mix(in srgb, #{$ink} 28%, #{$side});
+}
+
 #{$scope} :is(.wr-bottom-nav, .wr-bottom-nav__sheet) {
   --wr-bottom-nav-border: #{$line};
   --wr-bottom-nav-current-color: #{$main-ink};

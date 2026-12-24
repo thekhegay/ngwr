@@ -1519,6 +1519,13 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-sidebar-row-hover-text-decoration: none;
 }
 
+// A count over the corner of an icon hides it.
+#{$scope} .wr-sidebar--collapsed .wr-sidebar__row {
+  --wr-sidebar-badge-bg: #{$page};
+  --wr-sidebar-badge-hover-bg: #{$page};
+  --wr-sidebar-row-active-badge-bg: #{$page};
+}
+
 #{$scope} :is(.wr-bottom-nav, .wr-bottom-nav__sheet) {
   --wr-bottom-nav-current-color: #{$ink};
   --wr-bottom-nav-current-icon-color: #{$ink};
