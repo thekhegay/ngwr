@@ -656,6 +656,28 @@ describe('WrTable with virtual scrolling on from the start', () => {
 
     expect([...root().querySelectorAll<HTMLElement>('col')].map(col => col.style.width)).toEqual(['200px', '120px']);
   });
+
+  it('keeps the fraction of a measured row height', async () => {
+    const real = window.getComputedStyle.bind(window);
+    const spy = vi
+      .spyOn(window, 'getComputedStyle')
+      .mockImplementation((element, pseudo) =>
+        element.classList.contains('wr-table__tr')
+          ? ({ height: '35.5px' } as CSSStyleDeclaration)
+          : real(element, pseudo)
+      );
+    fixture.componentInstance.size.set('sm');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    spy.mockRestore();
+    fixture.detectChanges();
+
+    const gaps = [...root().querySelectorAll<HTMLElement>('.wr-table__spacer td')].map(td =>
+      Number.parseFloat(td.style.height)
+    );
+    const rendered = root().querySelectorAll('tbody tr:not(.wr-table__spacer)').length;
+    expect(gaps.reduce((a, b) => a + b, 0) + rendered * 35.5).toBe(100 * 35.5);
+  });
 });
 
 const HEADER_COLUMNS: WrTableColumns = {
