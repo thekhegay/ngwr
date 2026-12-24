@@ -1771,7 +1771,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-option-selected-color: #{$on-row};
   --wr-option-cursor: #{$main};
 
-  // The pinned first row lays the panel's fill under itself as a colour.
+  // The pinned first row is the plain card, not the material of the menu.
   .wr-select-panel__select-all {
     --wr-select-panel-bg: #{$card};
   }

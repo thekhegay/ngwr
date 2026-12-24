@@ -71,4 +71,13 @@ describe('themed backgrounds', () => {
 
     expect([...new Set(wiped)]).toEqual([]);
   });
+
+  it('reads no hook a theme fills with an image as a background colour', () => {
+    expect(images).toContain('--wr-select-panel-bg');
+    const invalid = rulesOf
+      .filter(rule => reads(declarations(rule.body).get('background-color') ?? '').some(hook => images.has(hook)))
+      .map(rule => rule.selector);
+
+    expect([...new Set(invalid)]).toEqual([]);
+  });
 });
