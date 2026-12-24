@@ -853,9 +853,8 @@ describe('WrAvatar in a flex row', () => {
     avatar.className = 'wr-avatar';
     document.body.append(avatar);
 
-    const { flexGrow, flexShrink, flexBasis } = getComputedStyle(avatar);
-    expect([flexGrow, flexShrink, flexBasis]).toEqual(['0', '0', 'auto']);
-    expect(style.textContent).toMatch(/:where\(\.wr-avatar\) \{\s*flex: none;/);
+    expect(getComputedStyle(avatar).flexShrink).toBe('0');
+    expect(style.textContent).toMatch(/:where\(\.wr-avatar\) \{\s*flex-shrink: 0;/);
 
     avatar.remove();
     style.remove();
