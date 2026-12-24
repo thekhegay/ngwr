@@ -71,3 +71,19 @@ describe('a breadcrumb link answers the pointer', () => {
     }
   );
 });
+
+describe('the chevron of a chosen row', () => {
+  it.each([
+    ['howlivan', 'var(--wr-color-primary-contrast)'],
+    ['kare', 'var(--wr-kare-ink)'],
+  ])('%s draws it in the colour of the row', (theme, colour) => {
+    const row = setOn(theme, /\.wr-table__tr--selected$/);
+    expect(row.get('--wr-table-expand-btn-color')).toBe(colour);
+    expect(row.get('--wr-table-tree-toggle-color')).toBe(colour);
+  });
+
+  it('ratzlaff draws it in the colour of the open option of a cascader', () => {
+    const row = setOn('ratzlaff', /\.wr-cascader__opt--active$/);
+    expect(row.get('--wr-cascader-opt-arrow-color')).toBe('var(--wr-ratzlaff-on-row)');
+  });
+});

@@ -1340,6 +1340,10 @@ $bar:
   --wr-table-row-selected: #{$page};
   --wr-table-row-selected-color: #{$ink};
   --wr-table-border: #{$page};
+  --wr-table-tree-toggle-color: #{$ink};
+  --wr-table-tree-toggle-hover-color: #{$ink};
+  --wr-table-expand-btn-color: #{$ink};
+  --wr-table-expand-btn-hover-color: #{$ink};
   // The tint of a toned row is the page: over a chosen row it would hide it.
   --wr-table-row-danger: transparent;
   --wr-table-row-warning: transparent;

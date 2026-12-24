@@ -1804,6 +1804,10 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-cascader-opt-radius: 0px;
   --wr-cascader-opt-active-bg: #{$row};
   --wr-cascader-opt-active-color: #{$on-row};
+
+  .wr-cascader__opt--active {
+    --wr-cascader-opt-arrow-color: #{$on-row};
+  }
 }
 
 // A menu: the row under the pointer is white on blue.

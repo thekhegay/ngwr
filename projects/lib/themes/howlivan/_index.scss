@@ -1842,6 +1842,11 @@ $own-fill: '.wr-tag, .wr-badge, .wr-alert, .wr-btn:not(#{$ghost}), .wr-chip, .wr
 #{$scope} .wr-table__tr--selected {
   --wr-table-row-hover: #{$main};
   --wr-table-tree-toggle-hover-bg: transparent;
+  // The table declares these from its own muted text, which the row cannot turn.
+  --wr-table-tree-toggle-color: #{$on-main};
+  --wr-table-tree-toggle-hover-color: #{$on-main};
+  --wr-table-expand-btn-color: #{$on-main};
+  --wr-table-expand-btn-hover-color: #{$on-main};
   --wr-focus-ring-color: #{$on-main};
   @include turned;
 
