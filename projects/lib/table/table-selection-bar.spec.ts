@@ -356,9 +356,9 @@ describe('the selection bar on a phone', () => {
     return map;
   };
 
-  it('scrolls sideways with no scrollbar, its children at their own width', () => {
+  it('scrolls sideways, its children at their own width', () => {
     const bar = of('.wr-table__selection-bar');
-    expect([bar.get('overflow'), bar.get('scrollbar-width')]).toEqual(['auto hidden', 'none']);
+    expect(bar.get('overflow')).toBe('auto hidden');
     expect(of('.wr-table__selection-bar > *').get('flex')).toBe('none');
   });
 

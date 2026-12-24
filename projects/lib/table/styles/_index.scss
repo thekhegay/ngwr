@@ -1065,11 +1065,6 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     line-height: var(--wr-table-line-height);
     // A row wider than the table, on a phone, scrolls rather than overlapping.
     overflow: auto hidden;
-    scrollbar-width: none;
-
-    &::-webkit-scrollbar {
-      display: none;
-    }
 
     > * {
       flex: none;

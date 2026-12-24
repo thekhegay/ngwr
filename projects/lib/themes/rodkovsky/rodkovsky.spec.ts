@@ -329,10 +329,10 @@ const HOOKS: [
     'dialog',
     '.wr-dialog-panel',
     '--wr-dialog-title-padding',
-    'var(--wr-dialog-padding-y) var(--wr-dialog-padding-x)',
+    'initial',
     '.wr-dialog__title',
     'padding',
-    'var(--wr-dialog-title-padding)',
+    'var(--wr-dialog-title-padding, var(--wr-dialog-padding-y) var(--wr-dialog-padding-x))',
   ],
   [
     'dialog',
