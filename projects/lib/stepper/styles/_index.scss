@@ -116,6 +116,8 @@ $header-padding-block: 0.25rem;
   // than the indicator carrying a negative one, so the circle stays inside the
   // button's own box.
   &__header-button {
+    // Holds the hidden state text.
+    position: relative;
     --wr-stepper-header-button-gap: var(--wr-space-md);
     --wr-stepper-header-button-color: var(--wr-color-on-surface);
 

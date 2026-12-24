@@ -130,3 +130,9 @@
     translate: 0 var(--wr-rotate-reveal-offset);
   }
 }
+
+// Holds the hidden text, or it lies against an outer box and stretches it. No
+// specificity, so a consumer's own `position` wins.
+:where(.wr-rotate-reveal) {
+  position: relative;
+}
