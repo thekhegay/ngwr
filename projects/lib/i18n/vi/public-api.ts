@@ -409,6 +409,7 @@ export const wrVi: WrI18nCatalog = {
     restoreDown: 'Khôi phục kích thước',
     restoreWindow: 'Khôi phục {{title}}',
     closeWindow: 'Đóng cửa sổ',
+    closeNamed: 'Đóng {{title}}',
     untitled: 'Không có tiêu đề',
     taskbar: 'Cửa sổ đã thu nhỏ',
     taskbarAll: 'Cửa sổ đang mở',

@@ -409,6 +409,7 @@ export const wrAr: WrI18nCatalog = {
     restoreDown: 'استعادة لأسفل',
     restoreWindow: 'استعادة {{title}}',
     closeWindow: 'إغلاق النافذة',
+    closeNamed: 'إغلاق {{title}}',
     untitled: 'بلا عنوان',
     taskbar: 'النوافذ المصغّرة',
     taskbarAll: 'النوافذ المفتوحة',

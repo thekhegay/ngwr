@@ -397,6 +397,7 @@ export const wrId: WrI18nCatalog = {
     restoreDown: 'Pulihkan ke bawah',
     restoreWindow: 'Pulihkan {{title}}',
     closeWindow: 'Tutup jendela',
+    closeNamed: 'Tutup {{title}}',
     untitled: 'Tanpa judul',
     taskbar: 'Jendela yang diminimalkan',
     taskbarAll: 'Jendela yang terbuka',

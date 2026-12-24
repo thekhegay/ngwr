@@ -403,6 +403,7 @@ export const wrKk: WrI18nCatalog = {
     restoreDown: 'Өлшемін қалпына келтіру',
     restoreWindow: '{{title}} қалпына келтіру',
     closeWindow: 'Терезені жабу',
+    closeNamed: '{{title}} жабу',
     untitled: 'Атауы жоқ',
     taskbar: 'Жиылған терезелер',
     taskbarAll: 'Ашық терезелер',

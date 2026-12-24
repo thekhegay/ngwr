@@ -405,6 +405,7 @@ export const wrNl: WrI18nCatalog = {
     restoreDown: 'Vorig formaat',
     restoreWindow: '{{title}} herstellen',
     closeWindow: 'Venster sluiten',
+    closeNamed: '{{title}} sluiten',
     untitled: 'Naamloos',
     taskbar: 'Geminimaliseerde vensters',
     taskbarAll: 'Geopende vensters',

@@ -401,6 +401,7 @@ export const wrJa: WrI18nCatalog = {
     restoreDown: '元に戻す（縮小）',
     restoreWindow: '{{title}}を元に戻す',
     closeWindow: 'ウィンドウを閉じる',
+    closeNamed: '{{title}}を閉じる',
     untitled: '無題',
     taskbar: '最小化されたウィンドウ',
     taskbarAll: '開いているウィンドウ',

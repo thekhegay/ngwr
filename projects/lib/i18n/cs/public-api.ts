@@ -397,6 +397,7 @@ export const wrCs: WrI18nCatalog = {
     restoreDown: 'Obnovit velikost',
     restoreWindow: 'Obnovit {{title}}',
     closeWindow: 'Zavřít okno',
+    closeNamed: 'Zavřít {{title}}',
     untitled: 'Bez názvu',
     taskbar: 'Minimalizovaná okna',
     taskbarAll: 'Otevřená okna',

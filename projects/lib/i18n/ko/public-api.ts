@@ -404,6 +404,7 @@ export const wrKo: WrI18nCatalog = {
     restoreDown: '이전 크기로 복원',
     restoreWindow: '{{title}} 복원',
     closeWindow: '창 닫기',
+    closeNamed: '{{title}} 닫기',
     untitled: '제목 없음',
     taskbar: '최소화된 창',
     taskbarAll: '열린 창',

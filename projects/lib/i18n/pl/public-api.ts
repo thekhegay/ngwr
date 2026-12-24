@@ -414,6 +414,7 @@ export const wrPl: WrI18nCatalog = {
     restoreDown: 'Przywróć w dół',
     restoreWindow: 'Przywróć {{title}}',
     closeWindow: 'Zamknij okno',
+    closeNamed: 'Zamknij {{title}}',
     untitled: 'Bez nazwy',
     taskbar: 'Zminimalizowane okna',
     taskbarAll: 'Otwarte okna',

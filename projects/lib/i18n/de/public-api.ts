@@ -408,6 +408,7 @@ export const wrDe: WrI18nCatalog = {
     restoreDown: 'Verkleinern',
     restoreWindow: '{{title}} wiederherstellen',
     closeWindow: 'Fenster schließen',
+    closeNamed: '{{title}} schließen',
     untitled: 'Unbenannt',
     taskbar: 'Minimierte Fenster',
     taskbarAll: 'Geöffnete Fenster',

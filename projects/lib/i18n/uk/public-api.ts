@@ -412,6 +412,7 @@ export const wrUk: WrI18nCatalog = {
     restoreDown: 'Відновити розмір',
     restoreWindow: 'Відновити {{title}}',
     closeWindow: 'Закрити вікно',
+    closeNamed: 'Закрити {{title}}',
     untitled: 'Без назви',
     taskbar: 'Згорнуті вікна',
     taskbarAll: 'Відкриті вікна',

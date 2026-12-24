@@ -396,6 +396,7 @@ export const wrHi: WrI18nCatalog = {
     restoreDown: 'आकार पुनर्स्थापित करें',
     restoreWindow: '{{title}} पुनर्स्थापित करें',
     closeWindow: 'विंडो बंद करें',
+    closeNamed: '{{title}} बंद करें',
     untitled: 'बिना शीर्षक',
     taskbar: 'छोटी की गई विंडो',
     taskbarAll: 'खुली विंडो',
