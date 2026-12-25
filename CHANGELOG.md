@@ -1,5 +1,19 @@
 # Changelog
 
+## [17.14.0](https://github.com/thekhegay/ngwr/compare/v17.13.0...v17.14.0) (2026-12-25)
+
+### Features
+
+* **theme:** hooks for the context menu and the tick box of a table filter ([4ae52d0](https://github.com/thekhegay/ngwr/commit/4ae52d055940f638eccce52f3270a30818184ea6))
+
+### Bug Fixes
+
+* **cascader:** mark the row that leads to the value on every level ([9c9b9ce](https://github.com/thekhegay/ngwr/commit/9c9b9cec182921c6f123e4668f29b12138121649))
+* **stepper:** paint only the lines after completed steps ([4cd9c1c](https://github.com/thekhegay/ngwr/commit/4cd9c1c767c14e81ff3c2cd790795fc57778bbe8))
+* **table:** keep a quiet button legible on a chosen row ([b1197c7](https://github.com/thekhegay/ngwr/commit/b1197c76c64709ef79518d53947e38ab6e69e14b))
+* **themes:** context menu as the dropdown, filter tick box as the checkbox ([8c00994](https://github.com/thekhegay/ngwr/commit/8c00994cf08c5b22d9d88d6b812fdb41a0ed31b6))
+* **themes:** part the ring from the current icon of a collapsed sidebar ([9d0e654](https://github.com/thekhegay/ngwr/commit/9d0e65402351e11ac9c3fd8697cd2bad62c02648))
+
 ## [17.13.0](https://github.com/thekhegay/ngwr/compare/v17.12.0...v17.13.0) (2026-12-24)
 
 ### Features
