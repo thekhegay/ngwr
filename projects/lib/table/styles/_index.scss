@@ -494,6 +494,14 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     clip-path: var(--wr-table-row-clip);
   }
 
+  // A quiet button lays its own tint over the tint of the row, and the ink of its
+  // role is measured for one. `currentcolor` is the text of the row there.
+  @each $name in theme.$colors {
+    &__tr--selected .wr-btn--ghost.wr-btn--#{$name}:is(:hover, :active) {
+      --wr-btn-color: color-mix(in srgb, var(--wr-color-#{$name}-ink) 80%, currentcolor);
+    }
+  }
+
   // Zero specificity: the shadow of a pinned edge stays.
   :where(&__tr--selected) > :where(:first-child) {
     box-shadow: var(--wr-table-row-selected-shadow);
