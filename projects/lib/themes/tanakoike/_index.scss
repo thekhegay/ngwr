@@ -1013,8 +1013,21 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-table-filter-check-radius: 29% 37% 25% 41% / 37% 29% 41% 29%;
   --wr-table-filter-check-bg: #{$paper};
   --wr-table-filter-check-border: #{$line};
+  --wr-table-filter-check-border-width: 2px;
+  --wr-table-filter-check-shadow: #{brush($line)};
+  --wr-table-filter-check-size: 1.5rem;
+  --wr-table-filter-check-mark-size: calc(var(--wr-table-filter-check-size) * 1.78);
+  --wr-table-filter-check-mark-shift: calc(var(--wr-table-filter-check-size) * 0.25)
+    calc(var(--wr-table-filter-check-size) * -0.125);
+  --wr-table-filter-check-on-bg: #{$main-soft};
+  --wr-table-filter-check-on-border: #{$main-ink};
+  --wr-table-filter-check-on-color: #{$main-ink};
   --wr-table-filter-item-hover-bg: #{$tint};
   --wr-table-filter-reset-hover-bg: #{$sunk};
+}
+
+#{$scope} .wr-table-filter__item--selected .wr-table-filter__check {
+  --wr-table-filter-check-shadow: #{brush($main-ink)};
 }
 
 // A drop zone is dashed, and a dashed line takes no thick side.

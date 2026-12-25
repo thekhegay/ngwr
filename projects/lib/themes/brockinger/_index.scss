@@ -1592,12 +1592,25 @@ $tinted: ();
 
 #{$scope} .wr-context-menu {
   --wr-context-menu-border: #{$ink};
+  --wr-context-menu-padding: 0;
 }
 
 #{$scope} .wr-context-menu-item {
+  --wr-context-menu-item-icon-color: var(--wr-color-on-surface-muted);
   --wr-context-menu-item-hover-bg: #{$ink};
   --wr-context-menu-item-hover-color: #{$paper};
   --wr-context-menu-item-chevron-hover-color: #{$paper};
+  --wr-focus-ring-offset: -2px;
+
+  &:not(.wr-context-menu-item--disabled):is(:hover, :focus-visible, [aria-expanded='true']) {
+    --wr-context-menu-item-icon-color: #{$paper};
+    // The ring sits inside the item, on the fill.
+    --wr-focus-ring-color: #{$paper};
+  }
+}
+
+#{$scope} .wr-context-menu-divider {
+  --wr-context-menu-divider-bg: #{$ink};
 }
 
 #{$scope} .wr-command-palette__panel {
