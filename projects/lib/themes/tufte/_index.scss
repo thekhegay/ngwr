@@ -949,6 +949,13 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-table-filter-search-focus-shadow: #{foot($ink)}, #{ring()};
   --wr-table-filter-check-bg: transparent;
   --wr-table-filter-check-border: #{$ink};
+  --wr-table-filter-check-radius: 0px;
+  --wr-table-filter-check-size: 1.0625rem;
+  --wr-table-filter-check-mark-size: 100%;
+  --wr-table-filter-check-mark-stroke: 3.6;
+  --wr-table-filter-check-on-bg: transparent;
+  --wr-table-filter-check-on-border: #{$ink};
+  --wr-table-filter-check-on-color: #{$ink};
   --wr-table-filter-item-hover-bg: #{$sunk};
   --wr-table-filter-reset-hover-bg: #{$sunk};
 }
@@ -1946,6 +1953,8 @@ $framed: ":has(> .wr-tag__remove), [aria-pressed], .wr-tag--outlined, [outlined]
 
 #{$scope} .wr-context-menu {
   --wr-context-menu-border: #{$ink};
+  --wr-context-menu-radius: 0px;
+  --wr-context-menu-padding: 0.375rem 0;
 }
 
 #{$scope} .wr-context-menu-divider {
@@ -1953,9 +1962,21 @@ $framed: ":has(> .wr-tag__remove), [aria-pressed], .wr-tag--outlined, [outlined]
 }
 
 #{$scope} .wr-context-menu-item {
+  --wr-context-menu-item-radius: 0px;
+  --wr-context-menu-item-padding-y: 0.28125rem;
+  --wr-context-menu-item-padding-x: 0.875rem;
+  --wr-context-menu-item-color: #{$ink};
+  --wr-context-menu-item-icon-color: #{$muted};
   --wr-context-menu-item-hover-bg: #{$sunk};
   --wr-context-menu-item-hover-color: #{$ink};
-  --wr-context-menu-item-chevron-hover-color: #{$ink};
+  --wr-context-menu-item-chevron-color: #{$muted};
+  --wr-context-menu-item-chevron-hover-color: #{$muted};
+  --wr-context-menu-item-disabled-color: #{$muted};
+  --wr-focus-ring-offset: -2px;
+
+  &:not(.wr-context-menu-item--disabled):is(:hover, :focus-visible, [aria-expanded='true']) {
+    --wr-context-menu-item-font-style: italic;
+  }
 }
 
 #{$scope} .wr-command-palette__panel {

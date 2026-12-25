@@ -889,6 +889,15 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   }
 }
 
+// What is on is crossed, as on a form: two strokes drawn in the fill of the
+// box, under a mark that is clear.
+$cross:
+  linear-gradient(45deg, transparent 46%, #{$ink} 46% 54%, transparent 54%) center / calc(100% - 2px) calc(100% - 2px)
+    no-repeat,
+  linear-gradient(-45deg, transparent 46%, #{$ink} 46% 54%, transparent 54%) center / calc(100% - 2px) calc(100% - 2px)
+    no-repeat,
+  #{$page};
+
 // The filter panel of a table draws its own field and its own boxes.
 #{$scope} .wr-table-filter__panel {
   --wr-table-filter-search-bg: #{$page};
@@ -897,6 +906,10 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-table-filter-search-focus-shadow: 0 0 0 1px #{$page}, 0 0 0 3px #{$focus};
   --wr-table-filter-check-bg: #{$page};
   --wr-table-filter-check-border: #{$ink};
+  --wr-table-filter-check-radius: 0px;
+  --wr-table-filter-check-on-bg: #{$cross};
+  --wr-table-filter-check-on-border: #{$ink};
+  --wr-table-filter-check-on-color: transparent;
   --wr-table-filter-item-hover-bg: #{$sunk};
   --wr-table-filter-reset-hover-bg: #{$sunk};
 }
@@ -924,14 +937,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-schema-form-item-border: #{$ink};
 }
 
-// Choice. A box of 16px in a line. What is on is crossed, as on a form: two
-// strokes drawn in the fill of the box, under a mark that is clear.
-$cross:
-  linear-gradient(45deg, transparent 46%, #{$ink} 46% 54%, transparent 54%) center / calc(100% - 2px) calc(100% - 2px)
-    no-repeat,
-  linear-gradient(-45deg, transparent 46%, #{$ink} 46% 54%, transparent 54%) center / calc(100% - 2px) calc(100% - 2px)
-    no-repeat,
-  #{$page};
+// Choice. A box of 16px in a line.
 $bar:
   linear-gradient(#{$ink}, #{$ink}) center / 8px 2px no-repeat,
   #{$page};
@@ -1954,16 +1960,30 @@ $patterns: (
 
 #{$scope} .wr-context-menu {
   --wr-context-menu-border: #{$ink};
+  --wr-context-menu-radius: 0px;
+  --wr-context-menu-padding: 0px;
 }
 
 #{$scope} .wr-context-menu-divider {
   --wr-context-menu-divider-bg: #{$ink};
+  --wr-context-menu-divider-margin-y: 0px;
 }
 
 #{$scope} .wr-context-menu-item {
+  --wr-context-menu-item-radius: 0px;
+  --wr-context-menu-item-padding-y: 0.21875rem;
+  --wr-context-menu-item-color: #{$ink};
   --wr-context-menu-item-hover-bg: #{$page};
   --wr-context-menu-item-hover-color: #{$ink};
+  --wr-context-menu-item-chevron-color: #{$ink};
   --wr-context-menu-item-chevron-hover-color: #{$ink};
+  --wr-context-menu-item-disabled-color: #{$muted};
+  --wr-focus-ring-offset: -2px;
+
+  // The ring sits inside the row, on the negative.
+  &:not(.wr-context-menu-item--disabled):is(:hover, :focus-visible, [aria-expanded='true']) {
+    --wr-focus-ring-color: #{$ink};
+  }
 }
 
 #{$scope} .wr-command-palette__panel {
