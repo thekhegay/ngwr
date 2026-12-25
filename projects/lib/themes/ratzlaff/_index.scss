@@ -1646,11 +1646,6 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     --wr-stepper-connector-margin-block: -0.25rem;
     --wr-stepper-accent: #{sheen()}, #{$main};
   }
-
-  // The groove after the step at work is still empty.
-  .wr-stepper__header:not(.wr-stepper__header--completed) .wr-stepper__connector {
-    --wr-stepper-accent: #{$groove};
-  }
 }
 
 #{$scope} .wr-breadcrumbs {

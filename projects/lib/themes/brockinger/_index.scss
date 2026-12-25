@@ -1266,6 +1266,12 @@ $group-not: ':has(.wr-form-field), .wr-schema-form__array > *';
   --wr-sidebar-row-active-indicator: #{$ink};
 }
 
+// The ring of a collapsed row runs outside it in the ink of the row, so paper
+// parts the two.
+#{$scope} .wr-sidebar--collapsed .wr-sidebar__row--active {
+  --wr-focus-ring-shadow: inset 0 0 0 2px #{$paper};
+}
+
 // Only the first level has that fill: a nested row keeps its ink text.
 #{$scope} .wr-sidebar__row--active:not(.wr-sidebar__row--level-1) {
   --wr-sidebar-row-active-color: #{$ink};
@@ -1586,12 +1592,25 @@ $tinted: ();
 
 #{$scope} .wr-context-menu {
   --wr-context-menu-border: #{$ink};
+  --wr-context-menu-padding: 0;
 }
 
 #{$scope} .wr-context-menu-item {
+  --wr-context-menu-item-icon-color: var(--wr-color-on-surface-muted);
   --wr-context-menu-item-hover-bg: #{$ink};
   --wr-context-menu-item-hover-color: #{$paper};
   --wr-context-menu-item-chevron-hover-color: #{$paper};
+  --wr-focus-ring-offset: -2px;
+
+  &:not(.wr-context-menu-item--disabled):is(:hover, :focus-visible, [aria-expanded='true']) {
+    --wr-context-menu-item-icon-color: #{$paper};
+    // The ring sits inside the item, on the fill.
+    --wr-focus-ring-color: #{$paper};
+  }
+}
+
+#{$scope} .wr-context-menu-divider {
+  --wr-context-menu-divider-bg: #{$ink};
 }
 
 #{$scope} .wr-command-palette__panel {

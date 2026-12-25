@@ -554,9 +554,7 @@ describe('tanakoike theme', { timeout: COMPILE_TIMEOUT }, () => {
     const stepper = '.wr-stepper .wr-stepper__header';
     expect(themeOf(`${stepper}--completed .wr-stepper__connector`).get('--wr-stepper-connector-width')).toBe('7px');
     expect(themeOf('.wr-stepper').get('--wr-stepper-connector-width')).toBe('3px');
-    expect(
-      themeOf(`${stepper}:not(.wr-stepper__header--completed) .wr-stepper__connector`).get('--wr-stepper-accent')
-    ).toBe('var(--wr-tanakoike-hair)');
+    expect(themeOf('.wr-stepper').get('--wr-stepper-connector')).toBe('var(--wr-tanakoike-hair)');
     expect(themeOf('.wr-stepper').get('--wr-stepper-indicator-radius')).toBe(BALL);
   });
 

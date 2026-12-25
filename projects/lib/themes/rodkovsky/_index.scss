@@ -1565,11 +1565,6 @@ $bars: (
     --wr-stepper-indicator-font-size: 1.3125rem;
     --wr-stepper-indicator-font-weight: 700;
   }
-
-  // The component inks the line after the current step too.
-  .wr-stepper__header:not(.wr-stepper__header--completed) .wr-stepper__connector {
-    --wr-stepper-accent: #{$hatch};
-  }
 }
 
 #{$scope} .wr-breadcrumbs {
@@ -2092,16 +2087,32 @@ $tinted: ();
 
 #{$scope} .wr-context-menu {
   --wr-context-menu-border: #{$ink};
+  --wr-context-menu-padding: 3px;
+  --wr-context-menu-font-family: #{$cap};
 }
 
 #{$scope} .wr-context-menu-divider {
   --wr-context-menu-divider-bg: #{$ink};
+  --wr-context-menu-divider-height: 3px;
+  --wr-context-menu-divider-margin-y: 0px;
 }
 
 #{$scope} .wr-context-menu-item {
+  --wr-context-menu-item-text-transform: uppercase;
+  --wr-context-menu-item-letter-spacing: 0.05em;
+  --wr-context-menu-item-label-shift: #{lift(2px)};
+  --wr-context-menu-item-font-size: 1.125rem;
+  --wr-context-menu-item-icon-color: var(--wr-color-on-surface-muted);
   --wr-context-menu-item-hover-bg: #{$ink};
   --wr-context-menu-item-hover-color: #{$sheet};
   --wr-context-menu-item-chevron-hover-color: #{$sheet};
+  --wr-focus-ring-offset: -2px;
+
+  &:not(.wr-context-menu-item--disabled):is(:hover, :focus-visible, [aria-expanded='true']) {
+    --wr-context-menu-item-icon-color: #{$sheet};
+    // The ring sits inside the item, on the plate.
+    --wr-focus-ring-color: #{$sheet};
+  }
 }
 
 #{$scope} .wr-command-palette__panel {

@@ -360,7 +360,6 @@ $header-padding-block: 0.25rem;
     flex: 0 0 auto;
   }
 
-  &__header--completed + &__header &__connector,
   &__header--completed &__connector {
     background: var(--wr-stepper-connector-image), var(--wr-stepper-accent);
   }

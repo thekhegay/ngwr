@@ -177,6 +177,19 @@ describe('the table frame', () => {
   });
 });
 
+describe('a quiet button on a chosen row', () => {
+  // The tint of the button lies over the tint of the row, and the ink of a role is
+  // calibrated for one of them: a pressed primary read 4.34:1.
+  it.each(['primary', 'success', 'warning', 'danger', 'info'])('leans a %s label to the text of the row', name => {
+    expect(css).toMatch(
+      new RegExp(
+        `\\.wr-table__tr--selected \\.wr-btn--ghost\\.wr-btn--${name}:is\\(:hover, :active\\) \\{\\s*` +
+          `--wr-btn-color: color-mix\\(in srgb, var\\(--wr-color-${name}-ink\\) 80%, currentcolor\\)`
+      )
+    );
+  });
+});
+
 describe('the search field of a column filter', () => {
   it('draws focus as every field does', () => {
     const focus = declarations('.wr-table-filter__search:focus');

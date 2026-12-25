@@ -69,13 +69,15 @@
   --wr-context-menu-border: var(--wr-border-base);
   --wr-context-menu-radius: var(--wr-border-radius-base);
   --wr-context-menu-shadow: var(--wr-shadow-overlay);
-
-  min-width: 10rem;
   // Solved, not picked: the item's focus ring sits 2px out and is 2px wide, so
   // this is the 4px that ring needs with a pixel to spare — the clearance the
   // item's `:focus-visible` comment below relies on. Rounding it to a spacing
-  // step would spend that pixel.
-  padding: 0.3125rem;
+  // step would spend that pixel. A theme with less moves the ring inside.
+  --wr-context-menu-padding: 0.3125rem;
+  --wr-context-menu-font-family: inherit;
+
+  min-width: 10rem;
+  padding: var(--wr-context-menu-padding);
   background: var(--wr-context-menu-bg);
   border: 1px solid var(--wr-context-menu-border);
   // Soft rounded corners — smooth-br opts into native `corner-shape:
@@ -83,6 +85,11 @@
   // border-radius elsewhere.
   @include theme.smooth-br(var(--wr-context-menu-radius));
   box-shadow: var(--wr-context-menu-shadow);
+
+  // Zero specificity: an app's own element rule wins.
+  :where(&) {
+    font-family: var(--wr-context-menu-font-family, inherit);
+  }
 }
 
 .wr-context-menu-item {
@@ -96,9 +103,16 @@
   --wr-context-menu-item-color: var(--wr-color-on-surface);
   --wr-context-menu-item-hover-bg: var(--wr-color-primary-soft);
   --wr-context-menu-item-hover-color: var(--wr-color-primary-ink);
+  --wr-context-menu-item-icon-color: currentcolor;
   --wr-context-menu-item-disabled-color: var(--wr-color-on-surface-muted);
   --wr-context-menu-item-chevron-color: var(--wr-color-on-surface-muted);
   --wr-context-menu-item-chevron-hover-color: var(--wr-color-primary);
+  // The type of the label, and how far below the middle of its line it stands,
+  // for a face whose letters sit high. The twins of `--wr-dropdown-item-*`.
+  --wr-context-menu-item-font-style: inherit;
+  --wr-context-menu-item-text-transform: inherit;
+  --wr-context-menu-item-letter-spacing: inherit;
+  --wr-context-menu-item-label-shift: 0px;
 
   display: flex;
   align-items: center;
@@ -115,8 +129,17 @@
     background var(--wr-transition-base),
     color var(--wr-transition-base);
 
+  // Zero specificity: an app's own element rule wins.
+  :where(&) {
+    font-style: var(--wr-context-menu-item-font-style, inherit);
+    text-transform: var(--wr-context-menu-item-text-transform, inherit);
+    letter-spacing: var(--wr-context-menu-item-letter-spacing, inherit);
+  }
+
+  // The path to an open submenu stays marked while the pointer is inside it.
   &:hover,
-  &:focus-visible {
+  &:focus-visible,
+  &[aria-expanded='true'] {
     background: var(--wr-context-menu-item-hover-bg);
     // The item label inherits this, so it is text on the `-soft` tint: `-ink`.
     color: var(--wr-context-menu-item-hover-color);
@@ -144,11 +167,16 @@
     // Menu rows are compact (small font-size + tight padding) — drop
     // the icon below the default 1.5rem so it doesn't dominate.
     --wr-icon-size: var(--wr-icon-size-md);
-    color: currentColor;
+    color: var(--wr-context-menu-item-icon-color);
   }
 
   &__label {
     flex: 1 1 auto;
+
+    :where(&) {
+      position: relative;
+      inset-block-start: var(--wr-context-menu-item-label-shift);
+    }
   }
 
   // Trailing chevron, shown only on items that own a `[submenu]`.
@@ -162,7 +190,8 @@
   }
 
   &--has-submenu:hover &__chevron,
-  &--has-submenu:focus-visible &__chevron {
+  &--has-submenu:focus-visible &__chevron,
+  &--has-submenu[aria-expanded='true'] &__chevron {
     color: var(--wr-context-menu-item-chevron-hover-color);
   }
 
@@ -180,9 +209,10 @@
 .wr-context-menu-divider {
   --wr-context-menu-divider-margin-y: var(--wr-space-xs);
   --wr-context-menu-divider-bg: var(--wr-border-base);
+  --wr-context-menu-divider-height: 1px;
 
   display: block;
-  height: 1px;
+  height: var(--wr-context-menu-divider-height);
   margin: var(--wr-context-menu-divider-margin-y) 0;
   background: var(--wr-context-menu-divider-bg);
 }

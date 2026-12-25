@@ -1357,11 +1357,6 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     // In a column the step's own padding would part the line from the rings.
     --wr-stepper-connector-margin-block: -0.25rem;
   }
-
-  // The line after the step at work is still ahead.
-  .wr-stepper__header:not(.wr-stepper__header--completed) .wr-stepper__connector {
-    --wr-stepper-accent: #{$hair};
-  }
 }
 
 // Between two links lies a piece of the line.

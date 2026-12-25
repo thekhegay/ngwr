@@ -163,6 +163,16 @@ describe('a focus ring that runs outside the current row', () => {
   });
 });
 
+describe('a focus ring in the colour of its row', () => {
+  it.each([
+    ['brockinger', 'var(--wr-brockinger-paper)'],
+    ['imhof', 'var(--wr-imhof-side)'],
+  ])('%s parts it from a collapsed sidebar row by the ground', (theme, ground) => {
+    const ring = setOn(theme, /\.wr-sidebar--collapsed \.wr-sidebar__row--active$/);
+    expect(ring.get('--wr-focus-ring-shadow')).toBe(`inset 0 0 0 2px ${ground}`);
+  });
+});
+
 describe('the count over the icon of a collapsed sidebar', () => {
   it.each(['ratzlaff', 'tanakoike', 'yamaeda', 'imhof', 'tufte'])('%s puts it on an opaque plate', theme => {
     const row = setOn(theme, /\.wr-sidebar--collapsed \.wr-sidebar__row$/);
@@ -193,6 +203,60 @@ describe('the selection bar', () => {
       selectors(rule.selector).some(selector => selector.endsWith(' .wr-table__selection-bar'))
     );
     expect(bars).toEqual([]);
+  });
+});
+
+describe('a context menu is drawn as a dropdown', () => {
+  const themes = ['brockinger', 'kare', 'rodkovsky', 'tufte'];
+  // What the two components call by different names.
+  const renamed: Record<string, string> = { 'item-hover-bg': 'item-bg-hover' };
+  const box = ['border', 'radius', 'padding', 'font-family'];
+  const divider = ['divider-bg', 'divider-height', 'divider-margin-y'];
+  const item = [
+    ...['radius', 'padding-y', 'padding-x', 'color', 'disabled-color', 'hover-bg', 'font-size'],
+    ...['text-transform', 'letter-spacing', 'label-shift'],
+  ].map(name => `item-${name}`);
+
+  it.each(themes)('%s sets the same values on both', theme => {
+    const { of } = themeSheet(theme);
+    const menu = [of('.wr-context-menu'), of('.wr-context-menu-divider'), of('.wr-context-menu-item')];
+    const dropdown = [of('.wr-dropdown-menu'), of('.wr-dropdown-divider'), of('.wr-dropdown-item')];
+    [box, divider, item].forEach((names, i) => {
+      for (const name of names) {
+        // The dropdown inverts the row in its state, the context menu by two hooks.
+        if (name === 'item-hover-bg' && ['brockinger', 'rodkovsky'].includes(theme)) continue;
+        const twin = dropdown[i].get(`--wr-dropdown-${renamed[name] ?? name}`);
+        expect([name, menu[i].get(`--wr-context-menu-${name}`)]).toEqual([name, twin]);
+      }
+    });
+  });
+
+  it.each(themes)('%s keeps the ring inside a row that reaches the edge', theme => {
+    expect(themeSheet(theme).of('.wr-context-menu-item').get('--wr-focus-ring-offset')).toBe('-2px');
+  });
+
+  it('marks the row of an open submenu', () => {
+    const marked = sheet('context-menu').find(rule =>
+      selectors(rule.selector).includes('.wr-context-menu-item[aria-expanded=true]')
+    );
+    expect(declarations(marked?.body ?? '').get('background')).toBe('var(--wr-context-menu-item-hover-bg)');
+  });
+});
+
+describe('the tick box of a table filter', () => {
+  it.each(['howlivan', 'kare', 'tanakoike', 'tufte'])('%s draws it as its checkbox', theme => {
+    const { of } = themeSheet(theme);
+    const panel = of('.wr-table-filter__panel');
+    const box = of('.wr-checkbox');
+    const on = setOn(
+      theme,
+      /\.wr-checkbox(\.wr-checkbox--checked|:is\(\.wr-checkbox--checked, \.wr-checkbox--indeterminate\))$/
+    );
+    expect(panel.get('--wr-table-filter-check-size') ?? '1rem').toBe(box.get('--wr-checkbox-size'));
+    expect(panel.get('--wr-table-filter-check-radius')).toBe(box.get('--wr-checkbox-radius'));
+    expect(panel.get('--wr-table-filter-check-border-width')).toBe(box.get('--wr-checkbox-border-width'));
+    expect(panel.get('--wr-table-filter-check-on-bg')).toBe(on.get('--wr-checkbox-bg'));
+    expect(panel.get('--wr-table-filter-check-on-color')).toBe(on.get('--wr-checkbox-mark'));
   });
 });
 
