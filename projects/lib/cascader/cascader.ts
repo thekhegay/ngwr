@@ -722,6 +722,17 @@ export class WrCascader<T = string> implements FormValueControl<unknown> {
   }
 
   /**
+   * Whether the row is drawn as the current one: the option walked into, and in
+   * a column nobody has walked on from, the one that leads to the chosen value.
+   */
+  protected isMarkedAt(colIndex: number, value: T): boolean {
+    const active = this.activePath();
+    if (colIndex < active.length) return active[colIndex] === value;
+    const path = this.path();
+    return path[colIndex] === value && this.pathsEqual(path.slice(0, colIndex), active);
+  }
+
+  /**
    * Whether this option is the committed choice — `null` when it is not a
    * choice at all.
    *

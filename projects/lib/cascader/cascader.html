@@ -163,7 +163,7 @@
             class="wr-cascader__opt"
             role="treeitem"
             [attr.id]="optionId(colIndex, optIndex)"
-            [class.wr-cascader__opt--active]="isActiveAt(colIndex, opt.value)"
+            [class.wr-cascader__opt--active]="isMarkedAt(colIndex, opt.value)"
             [class.wr-cascader__opt--disabled]="opt.disabled"
             [attr.tabindex]="isTabStop(colIndex, opt) ? 0 : -1"
             [attr.aria-disabled]="opt.disabled ? true : null"
