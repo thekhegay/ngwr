@@ -152,6 +152,27 @@ describe('WrCascader on a narrow screen', () => {
     expect(item('Europe').getAttribute('aria-expanded')).toBe('false');
   });
 
+  it('marks the row that leads to the chosen value on every level', async () => {
+    const marked = (): string[] =>
+      [...document.querySelectorAll('.wr-cascader__opt--active')].map(row => row.textContent.trim());
+    await setup(true);
+    fixture.componentInstance.picked.set(['eu', 'de', 'ber']);
+    await settle();
+    await click(trigger());
+    expect(marked()).toEqual(['Berlin']);
+
+    await click(back()!);
+    expect(marked()).toEqual(['Germany']);
+    expect(item('Germany').getAttribute('aria-expanded')).toBe('false');
+
+    await click(back()!);
+    expect(marked()).toEqual(['Europe']);
+
+    // Down another branch: nothing there leads to the value.
+    await click(item('Asia'));
+    expect(marked()).toEqual([]);
+  });
+
   it('walks in with ArrowRight and back with ArrowLeft', async () => {
     await setup(true);
     await click(trigger());
