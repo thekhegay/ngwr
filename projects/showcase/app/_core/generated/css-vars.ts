@@ -13,10 +13,10 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2885 hook(s) across 123 page(s). A property is here only when the
+ * 2900 hook(s) across 123 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
- * declares it also owns it: 86 declaration(s) are one component setting
+ * declares it also owns it: 87 declaration(s) are one component setting
  * another's hook (`--wr-icon-size` inside its own `<wr-icon>`) and belong on
  * the owner's page, not on the setter's. A row marked `host` is one the
  * component writes on its own host, from an input or from its state, and never
@@ -1391,20 +1391,28 @@ export const CSS_VARS = {
       { name: "--wr-context-menu-bg", default: "var(--wr-color-surface)", scope: ".wr-context-menu" },
       { name: "--wr-context-menu-border", default: "var(--wr-border-base)", scope: ".wr-context-menu" },
       { name: "--wr-context-menu-divider-bg", default: "var(--wr-border-base)", scope: ".wr-context-menu-divider" },
+      { name: "--wr-context-menu-divider-height", default: "1px", scope: ".wr-context-menu-divider" },
       { name: "--wr-context-menu-divider-margin-y", default: "var(--wr-space-xs)", scope: ".wr-context-menu-divider" },
+      { name: "--wr-context-menu-font-family", default: "inherit", scope: ".wr-context-menu" },
       { name: "--wr-context-menu-item-chevron-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-context-menu-item" },
       { name: "--wr-context-menu-item-chevron-hover-color", default: "var(--wr-color-primary)", scope: ".wr-context-menu-item" },
       { name: "--wr-context-menu-item-chevron-margin-inline-start", default: "var(--wr-space-xs)", scope: ".wr-context-menu-item" },
       { name: "--wr-context-menu-item-color", default: "var(--wr-color-on-surface)", scope: ".wr-context-menu-item" },
       { name: "--wr-context-menu-item-disabled-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-context-menu-item" },
       { name: "--wr-context-menu-item-font-size", default: "var(--wr-text-sm)", scope: ".wr-context-menu-item" },
+      { name: "--wr-context-menu-item-font-style", default: "inherit", scope: ".wr-context-menu-item" },
       { name: "--wr-context-menu-item-gap", default: "var(--wr-space-sm)", scope: ".wr-context-menu-item" },
       { name: "--wr-context-menu-item-hover-bg", default: "var(--wr-color-primary-soft)", scope: ".wr-context-menu-item" },
       { name: "--wr-context-menu-item-hover-color", default: "var(--wr-color-primary-ink)", scope: ".wr-context-menu-item" },
+      { name: "--wr-context-menu-item-icon-color", default: "currentcolor", scope: ".wr-context-menu-item" },
+      { name: "--wr-context-menu-item-label-shift", default: "0px", scope: ".wr-context-menu-item" },
+      { name: "--wr-context-menu-item-letter-spacing", default: "inherit", scope: ".wr-context-menu-item" },
       { name: "--wr-context-menu-item-line-height", default: "var(--wr-text-sm-leading)", scope: ".wr-context-menu-item" },
       { name: "--wr-context-menu-item-padding-x", default: "var(--wr-space-md)", scope: ".wr-context-menu-item" },
       { name: "--wr-context-menu-item-padding-y", default: "var(--wr-space-sm)", scope: ".wr-context-menu-item" },
       { name: "--wr-context-menu-item-radius", default: "var(--wr-border-radius-sm)", scope: ".wr-context-menu-item" },
+      { name: "--wr-context-menu-item-text-transform", default: "inherit", scope: ".wr-context-menu-item" },
+      { name: "--wr-context-menu-padding", default: "0.3125rem", scope: ".wr-context-menu" },
       { name: "--wr-context-menu-radius", default: "var(--wr-border-radius-base)", scope: ".wr-context-menu" },
       { name: "--wr-context-menu-shadow", default: "var(--wr-shadow-overlay)", scope: ".wr-context-menu" },
     ],
@@ -2889,9 +2897,16 @@ export const CSS_VARS = {
       { name: "--wr-table-filter-active-color", default: "var(--wr-color-primary)", scope: ".wr-table-filter" },
       { name: "--wr-table-filter-check-bg", default: "transparent", scope: ".wr-table-filter__panel" },
       { name: "--wr-table-filter-check-border", default: "var(--wr-border-base)", scope: ".wr-table-filter__panel" },
+      { name: "--wr-table-filter-check-border-width", default: "1px", scope: ".wr-table-filter__panel" },
+      { name: "--wr-table-filter-check-mark-shift", default: "0px", scope: ".wr-table-filter__panel" },
+      { name: "--wr-table-filter-check-mark-size", default: "1em", scope: ".wr-table-filter__panel" },
+      { name: "--wr-table-filter-check-mark-stroke", default: "2", scope: ".wr-table-filter__panel" },
       { name: "--wr-table-filter-check-on-bg", default: "var(--wr-color-primary)", scope: ".wr-table-filter__panel" },
+      { name: "--wr-table-filter-check-on-border", default: "var(--wr-table-filter-check-on-bg)", scope: ".wr-table-filter__panel" },
       { name: "--wr-table-filter-check-on-color", default: "var(--wr-color-primary-contrast)", scope: ".wr-table-filter__panel" },
       { name: "--wr-table-filter-check-radius", default: "var(--wr-border-radius-sm)", scope: ".wr-table-filter__panel" },
+      { name: "--wr-table-filter-check-shadow", default: "none", scope: ".wr-table-filter__panel" },
+      { name: "--wr-table-filter-check-size", default: "1rem", scope: ".wr-table-filter__panel" },
       { name: "--wr-table-filter-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-table-filter" },
       { name: "--wr-table-filter-count-bg", default: "var(--wr-color-primary)", scope: ".wr-table-filter" },
       { name: "--wr-table-filter-count-color", default: "var(--wr-color-primary-contrast)", scope: ".wr-table-filter" },

@@ -1755,6 +1755,13 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     --wr-table-filter-check-radius: var(--wr-border-radius-sm);
     --wr-table-filter-check-bg: transparent;
     --wr-table-filter-check-border: var(--wr-border-base);
+    --wr-table-filter-check-border-width: 1px;
+    --wr-table-filter-check-shadow: none;
+    --wr-table-filter-check-size: 1rem;
+    // The tick, as in `wr-checkbox`: its size, where it stands and its line.
+    --wr-table-filter-check-mark-size: 1em;
+    --wr-table-filter-check-mark-shift: 0px;
+    --wr-table-filter-check-mark-stroke: 2;
     --wr-table-filter-empty-padding-y: var(--wr-space-md);
     --wr-table-filter-empty-padding-x: var(--wr-space-sm);
     --wr-table-filter-empty-font-size: var(--wr-text-sm);
@@ -1767,6 +1774,8 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     --wr-table-filter-item-color: var(--wr-color-on-surface);
     --wr-table-filter-item-hover-bg: var(--wr-color-fill);
     --wr-table-filter-check-on-bg: var(--wr-color-primary);
+    // Apart from the fill, which may be a picture.
+    --wr-table-filter-check-on-border: var(--wr-table-filter-check-on-bg);
     --wr-table-filter-check-on-color: var(--wr-color-primary-contrast);
     --wr-table-filter-empty-color: var(--wr-color-on-surface-muted);
     --wr-table-filter-reset-color: var(--wr-color-primary-ink);
@@ -1838,21 +1847,32 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 1rem;
-    height: 1rem;
+    flex: none;
+    width: var(--wr-table-filter-check-size);
+    height: var(--wr-table-filter-check-size);
     border-radius: var(--wr-table-filter-check-radius);
-    border: 1px solid var(--wr-table-filter-check-border);
+    border: var(--wr-table-filter-check-border-width) solid var(--wr-table-filter-check-border);
     background: var(--wr-table-filter-check-bg);
+    box-shadow: var(--wr-table-filter-check-shadow);
     color: transparent;
     transition:
       background-color var(--wr-transition-base),
       border-color var(--wr-transition-base),
       color var(--wr-transition-base);
+
+    svg {
+      flex: none;
+      width: var(--wr-table-filter-check-mark-size);
+      max-width: none;
+      height: var(--wr-table-filter-check-mark-size);
+      translate: var(--wr-table-filter-check-mark-shift);
+      stroke-width: var(--wr-table-filter-check-mark-stroke);
+    }
   }
 
   &__item--selected &__check {
     background: var(--wr-table-filter-check-on-bg);
-    border-color: var(--wr-table-filter-check-on-bg);
+    border-color: var(--wr-table-filter-check-on-border);
     color: var(--wr-table-filter-check-on-color);
   }
 
