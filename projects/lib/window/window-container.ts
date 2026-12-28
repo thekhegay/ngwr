@@ -160,7 +160,7 @@ export class WrWindowContainer<C> {
   /** The window was minimized while it held focus: hand focus to its taskbar tab. */
   private onMinimizedWithFocus(): void {
     // After the render that lists the window in the taskbar.
-    afterNextRender(() => this.manager.focusAfterMinimize(this.ref as WrWindowRef<unknown, unknown>), {
+    afterNextRender(() => this.manager.focusAfterMinimize(this.ref), {
       injector: this.hostInjector,
     });
   }

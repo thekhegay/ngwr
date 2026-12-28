@@ -488,9 +488,7 @@ describe('WrSelect selectAll', () => {
   describe('through the harness', () => {
     it('toggles and reads the row', async () => {
       const host = await mount(Host);
-      const select = await TestbedHarnessEnvironment.loader(fixture as ComponentFixture<Host>).getHarness(
-        WrSelectHarness
-      );
+      const select = await TestbedHarnessEnvironment.loader(fixture).getHarness(WrSelectHarness);
 
       await select.toggleSelectAll();
       expect(host.picked()).toEqual(['apple', 'apricot', 'cherry']);
@@ -510,9 +508,7 @@ describe('WrSelect selectAll', () => {
 
     it('throws, with the reasons, where there is no row', async () => {
       await mount(Host, h => h.mode.set('single'));
-      const select = await TestbedHarnessEnvironment.loader(fixture as ComponentFixture<Host>).getHarness(
-        WrSelectHarness
-      );
+      const select = await TestbedHarnessEnvironment.loader(fixture).getHarness(WrSelectHarness);
       await select.open();
 
       expect(await select.hasSelectAll()).toBe(false);

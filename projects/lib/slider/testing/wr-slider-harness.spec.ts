@@ -290,7 +290,7 @@ describe('WrSliderHarness', () => {
     fixture.componentInstance.volume.set(50);
     fixture.detectChanges();
     await pointerDown(0);
-    expect(Number.isNaN(fixture.componentInstance.volume() as number)).toBe(true);
+    expect(Number.isNaN(fixture.componentInstance.volume())).toBe(true);
     await expect(slider.getValue()).rejects.toThrow(/not a number/);
 
     // The keyboard still gets there, which is the whole point.
