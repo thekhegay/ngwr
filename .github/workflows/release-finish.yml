@@ -110,7 +110,11 @@ jobs:
         env:
           TAG: ${{ needs.find.outputs.tag }}
         run: |
-          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null; then
+          if tagged=$(git rev-parse -q --verify "refs/tags/$TAG^{commit}"); then
+            if [[ "$tagged" != "$(git rev-parse HEAD)" ]]; then
+              echo "::error::$TAG names $tagged, and npm published $(git rev-parse HEAD)."
+              exit 1
+            fi
             echo "$TAG is already there."
             exit 0
           fi

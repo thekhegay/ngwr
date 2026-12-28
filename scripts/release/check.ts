@@ -12,8 +12,8 @@
  * merged into main after that reaches the release branch through "Update
  * branch", ships in the tag, and is written down nowhere: the next section
  * starts from the new tag, which already contains it. `publish.yml` runs this
- * before anything is tagged or staged, and the cure is to run the Release PR
- * workflow again with the same bump, which rewrites the branch.
+ * before it stages anything, and the cure is to revert the release commit, as
+ * `chore: revert vX.Y.Z`, and run the Release PR workflow again with the same bump.
  *
  * Usage:
  *   pnpm release:check
@@ -48,7 +48,8 @@ const missing = commitsSince(since ?? null)
 if (missing.length > 0) {
   err(`CHANGELOG.md misses ${missing.length} commit(s) that would ship in v${version}:`);
   for (const line of missing) err(`  ${line.slice(0, 7)} ${line.slice(41)}`);
-  err('main moved after the release pull request was cut. Run the Release PR workflow again with the same bump.');
+  err('main moved after the release pull request was cut. Revert the release commit, as');
+  err(`chore: revert v${version}, and run the Release PR workflow again with the same bump.`);
   exit(1);
 }
 info(`✓ CHANGELOG.md names every listed commit since ${since ?? 'the first commit'}`);
