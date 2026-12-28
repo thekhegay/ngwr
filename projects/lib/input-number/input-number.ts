@@ -139,15 +139,17 @@ export class WrInputNumber<M extends WrInputNumberMode = 'number'> implements Fo
   /**
    * What `value` holds. `'number'` is the engine's double. `'decimal'` keeps
    * the typed digits exact as a canonical string (`'1234.56'`: a `.` for the
-   * point, no grouping), reads a decimal comma and pasted spaces, and steps,
-   * clamps and rounds through `wrDecimal` from `ngwr/utils`, so `0.2` stepped
-   * by `0.1` is `'0.3'`. A lone `.` or `,` is read in the locale's role: its
-   * decimal separator is a point, its grouping character is grouping when
-   * exactly three digits follow it (`1,234` in en-US is `'1234'`, but `0,125`
-   * is `'0.125'`) and a point otherwise. With both present,
-   * the last one is the point: `1,234.56` and `1.234,56` are `'1234.56'`.
-   * Grouping comes in threes, so `1.2.3` is unreadable and the committed
-   * value stays, as it does for any text the field cannot read.
+   * point, no grouping), reads pasted spaces, and steps, clamps and rounds
+   * through `wrDecimal` from `ngwr/utils`, so `0.2` stepped by `0.1` is
+   * `'0.3'`. With both `.` and `,` present, the last one is the point:
+   * `1,234.56` and `1.234,56` are `'1234.56'`.
+   *
+   * In either mode a lone `.` or `,` is the decimal point, with one exception:
+   * the one that is not the locale's decimal separator is grouping when exactly
+   * three digits follow it. So `3,75` in en-US is 3.75 and `1,234` is 1234, but
+   * `0,125` is 0.125, since nobody groups a lone zero. Grouping comes in threes,
+   * so `1.2.3` is unreadable and the committed value stays, as it does for any
+   * text the field cannot read.
    *
    * @default 'number'
    */
@@ -601,11 +603,7 @@ export class WrInputNumber<M extends WrInputNumberMode = 'number'> implements Fo
       const last = separators[separators.length - 1];
       let point: number | null = last.index;
       if (separators.length === 1) {
-        // Three digits after the locale's grouping character is grouping,
-        // unless nothing or a lone zero precedes it: `0,125` is a fraction.
-        const after = text.length - last.index - 1;
-        const lead = text.slice(0, last.index);
-        if (last[0] !== (ownMarks ? '.' : decimal) && after === 3 && !/^-?0?$/.test(lead)) point = null;
+        if (!this.isPoint(text, last.index)) point = null;
       } else if (separators.every(s => s[0] === last[0])) {
         point = null;
       }
@@ -618,15 +616,33 @@ export class WrInputNumber<M extends WrInputNumberMode = 'number'> implements Fo
   }
 
   /**
+   * Whether the only `.` or `,` in `text` is its decimal point. The one that is
+   * not the locale's is grouping when exactly three digits follow it, unless
+   * nothing or a lone zero precedes it: `0,125` is a fraction. fa and ar-EG print
+   * neither mark, and there `.` is the point.
+   */
+  private isPoint(text: string, at: number): boolean {
+    const own = this.separators().decimal === ',' ? ',' : '.';
+    return text[at] === own || !/^\d{3}$/.test(text.slice(at + 1)) || /^[+-]?0?$/.test(text.slice(0, at));
+  }
+
+  /**
    * Parse a locale-formatted string. Returns `null` for partial, unreadable or
-   * non-decimal text (`0x1F`, `1e3`, `Infinity`). The locale's group character
-   * is read only between groups of three digits, so `3.5` in de is refused
-   * rather than committed as 35.
+   * non-decimal text (`0x1F`, `1e3`, `Infinity`). A lone `.` or `,` is read by
+   * `isPoint`, so `3.5` in de is 3.5 and `1.500` is 1500. Among several
+   * separators the locale's group character is read only where the locale
+   * itself would print it, so `1.2.3` is refused rather than committed as 123.
    */
   private parse(raw: string): number | null {
-    const trimmed = raw.trim();
-    if (!trimmed) return null;
-    const halves = this.toAscii(trimmed).split(this.separators().decimal);
+    let text = this.toAscii(raw.trim());
+    if (!text) return null;
+    const { decimal } = this.separators();
+    const marks = [...text.matchAll(/[.,]/g)];
+    if (marks.length === 1) {
+      const at = marks[0].index;
+      text = `${text.slice(0, at)}${this.isPoint(text, at) ? decimal : ''}${text.slice(at + 1)}`;
+    }
+    const halves = text.split(decimal);
     if (halves.length > 2) return null;
     let whole = halves[0];
     const group = this.group();

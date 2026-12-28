@@ -733,13 +733,59 @@ describe('WrInputNumber reads the locale it formats in', () => {
     expect(fixture.componentInstance.amount()).toBe(1234.5);
   });
 
-  it.each(['de', 'es', 'pt'])('refuses a group separator that is not between groups of three in %s', locale => {
+  it.each([
+    ['en', '3,75', 3.75],
+    ['en', '2,5', 2.5],
+    ['en', '0,125', 0.125],
+    ['en', '-0,125', -0.125],
+    ['en', ',5', 0.5],
+    ['en', '3,1415', 3.1415],
+    ['en', '1,500', 1500],
+    ['en', '1.500', 1.5],
+    ['en', '1,234.5', 1234.5],
+    ['de', '3.5', 3.5],
+    ['de', '1.500', 1500],
+    ['de', '1,500', 1.5],
+    ['es', '3.5', 3.5],
+    ['pt', '1.234', 1234],
+    ['de-CH', '3,75', 3.75],
+    ['ru', '3,75', 3.75],
+    ['ru', '3.75', 3.75],
+    ['ru', '1 234.5', 1234.5],
+    ['fa', '3.5', 3.5],
+    ['fa', '3,5', 3.5],
+  ])('in %s reads %s typed as %d', (locale, text, value) => {
     const fixture = mount(locale);
-    typeKeys(fixture, '3.5');
-    expect(fixture.componentInstance.amount(), '3.5 was committed as 35').toBe(3);
+    typeKeys(fixture, text);
+    expect(fixture.componentInstance.amount()).toBe(value);
+  });
 
-    typeKeys(fixture, '1.234');
-    expect(fixture.componentInstance.amount()).toBe(1234);
+  it('keeps the fraction after a decimal comma on blur', () => {
+    const fixture = mount('en');
+    typeKeys(fixture, '3,75');
+    expect(field(fixture).value).toBe('3.75');
+  });
+
+  it.each(['de', 'es', 'pt'])('refuses several group separators that are not between threes in %s', locale => {
+    const fixture = mount(locale);
+    const input = field(fixture);
+    fixture.componentInstance.amount.set(7);
+    for (const text of ['1.2.3', '12.34.567', '1.23,5']) {
+      input.value = text;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      fixture.detectChanges();
+      expect(fixture.componentInstance.amount(), text).toBe(7);
+    }
+  });
+
+  it('refuses a comma beside the decimal mark of a locale that prints neither', () => {
+    const fixture = mount('fa');
+    fixture.componentInstance.amount.set(7);
+    const input = field(fixture);
+    input.value = '1,2\u066b3';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    fixture.detectChanges();
+    expect(fixture.componentInstance.amount()).toBe(7);
   });
 
   it.each(['en-IN', 'hi-IN'])('reads the locale grouping of %s, typed and pasted', locale => {

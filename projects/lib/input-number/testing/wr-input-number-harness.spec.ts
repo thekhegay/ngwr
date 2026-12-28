@@ -403,17 +403,33 @@ describe('WrInputNumberHarness in a comma-decimal locale', () => {
     expect(await field.getValue('en-US')).toBe(1.2345);
   });
 
+  it('reads a half-typed field as the control does', async () => {
+    const field = await quantity();
+
+    for (const [text, value] of [
+      ['3.75', 3.75],
+      ['3,75', 3.75],
+      ['1.500', 1500],
+      ['0.125', 0.125],
+    ] as const) {
+      await field.setValueText(text);
+      expect(fixture.componentInstance.amount(), text).toBe(value);
+      expect(await field.getValue('de-DE'), text).toBe(value);
+    }
+  });
+
   it('types with the locale’s decimal separator', async () => {
     const field = await quantity();
 
     await field.setValue(12.5, 'de-DE');
     expect(fixture.componentInstance.amount()).toBe(12.5);
 
-    await field.setValue(12.5, 'en-US');
-    // `.` is this locale's THOUSANDS separator, so `String(12.5)` typed verbatim
-    // is not twelve and a half. It is no group of three either, so the field
-    // refuses it and keeps the last number it could read, 12, instead of
-    // committing a hundred and twenty-five.
-    expect(fixture.componentInstance.amount()).toBe(12);
+    await field.setValue(1.125, 'de-DE');
+    expect(fixture.componentInstance.amount()).toBe(1.125);
+
+    // `.` is this locale's THOUSANDS separator, and with three digits after it
+    // `String(1.125)` typed verbatim is eleven hundred and twenty-five.
+    await field.setValue(1.125, 'en-US');
+    expect(fixture.componentInstance.amount()).toBe(1125);
   });
 });

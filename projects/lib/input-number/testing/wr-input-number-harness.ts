@@ -22,17 +22,26 @@ function separatorsFor(locale?: string): { decimal: string; group: string } {
  * Locale-formatted text back into a number — `null` when the text is empty or is
  * not a number at all.
  *
- * The same two-step the component parses with: drop the grouping character, then
- * normalise the decimal one to `.`. Doing it in that order matters, because in
- * half the world's locales the two are swapped and `Number('1.234,5')` is `NaN`
- * either way.
+ * The same steps the component parses with. The only `.` or `,` is the decimal
+ * point, unless it is not the locale's and exactly three digits follow it. Then
+ * the grouping character is dropped and the decimal one normalised to `.`. Doing
+ * it in that order matters, because in half the world's locales the two are
+ * swapped and `Number('1.234,5')` is `NaN` either way.
  */
 function parseNumber(text: string, locale?: string): number | null {
   const trimmed = text.trim();
   if (!trimmed) return null;
 
   const { decimal, group } = separatorsFor(locale);
-  let normalised = group ? trimmed.split(group).join('') : trimmed;
+  const lone = /^([^.,]*)([.,])([^.,]*)$/.exec(trimmed);
+  let normalised = trimmed;
+  if (lone) {
+    const [, lead, mark, rest] = lone;
+    const own = decimal === ',' ? ',' : '.';
+    const isPoint = mark === own || !/^\d{3}$/.test(rest) || /^[+-]?0?$/.test(lead);
+    normalised = `${lead}${isPoint ? decimal : ''}${rest}`;
+  }
+  if (group) normalised = normalised.split(group).join('');
   if (decimal !== '.') normalised = normalised.split(decimal).join('.');
 
   const parsed = Number(normalised);
@@ -145,7 +154,7 @@ export class WrInputNumberHarness extends ComponentHarness {
    * Type a number into the field, replacing whatever is there.
    *
    * Written with the LOCALE's decimal separator rather than with `String(value)`:
-   * in a comma-decimal locale `'1.5'` is read as `15`, because `.` is that
+   * in a comma-decimal locale `'1.125'` is read as `1125`, because `.` is that
    * locale's THOUSANDS separator. Grouping is deliberately not added — nothing
    * requires it, and the field regroups itself on blur anyway.
    *
