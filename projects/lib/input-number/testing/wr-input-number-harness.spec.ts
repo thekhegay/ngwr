@@ -409,11 +409,12 @@ describe('WrInputNumberHarness in a comma-decimal locale', () => {
     await field.setValue(12.5, 'de-DE');
     expect(fixture.componentInstance.amount()).toBe(12.5);
 
-    await field.setValue(12.5, 'en-US');
-    // `.` is this locale's THOUSANDS separator, so `String(12.5)` typed verbatim
-    // is not twelve and a half. It is no group of three either, so the field
-    // refuses it and keeps the last number it could read, 12, instead of
-    // committing a hundred and twenty-five.
-    expect(fixture.componentInstance.amount()).toBe(12);
+    await field.setValue(1.125, 'de-DE');
+    expect(fixture.componentInstance.amount()).toBe(1.125);
+
+    // `.` is this locale's THOUSANDS separator, and with three digits after it
+    // `String(1.125)` typed verbatim is eleven hundred and twenty-five.
+    await field.setValue(1.125, 'en-US');
+    expect(fixture.componentInstance.amount()).toBe(1125);
   });
 });
