@@ -687,7 +687,7 @@ export class WrCascader<T = string> implements FormValueControl<unknown> {
   /** Whether this option is the panel's one `tabindex="0"`. */
   protected isTabStop(colIndex: number, opt: WrCascaderOption<T>): boolean {
     const stop = this.tabStop();
-    return !opt.disabled && stop !== null && stop.col === colIndex && stop.value === opt.value;
+    return !opt.disabled && stop?.col === colIndex && stop.value === opt.value;
   }
 
   /**

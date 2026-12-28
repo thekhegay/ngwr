@@ -68,7 +68,7 @@ function nativeElement(element: TestElement): Element | null {
 }
 
 function isFileInput(element: Element | null): element is HTMLInputElement {
-  return element !== null && element.tagName === 'INPUT' && (element as HTMLInputElement).type === 'file';
+  return element?.tagName === 'INPUT' && (element as HTMLInputElement).type === 'file';
 }
 
 /** Put `files` on the picker, whichever way this environment allows. */
