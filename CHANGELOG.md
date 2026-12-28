@@ -1,5 +1,12 @@
 # Changelog
 
+## [17.14.1](https://github.com/thekhegay/ngwr/compare/v17.14.0...v17.14.1) (2026-12-28)
+
+### Bug Fixes
+
+* **input-number:** keep the fraction after a decimal comma in every locale ([770b54c](https://github.com/thekhegay/ngwr/commit/770b54c5a14db7ddb64b32531cc2c17e4748253e))
+* **input-number:** read a half-typed field in the harness as the control does ([c95e2c4](https://github.com/thekhegay/ngwr/commit/c95e2c48277888bdb94a7db7c34ff19f2bc69a1b))
+
 ## [17.14.0](https://github.com/thekhegay/ngwr/compare/v17.13.0...v17.14.0) (2026-12-25)
 
 ### Features
