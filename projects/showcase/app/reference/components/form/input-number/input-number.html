@@ -40,9 +40,49 @@
     </ngwr-doc-snippet>
   </ngwr-doc-section>
 
+  <ngwr-doc-section title="Decimal separator">
+    <p>
+      Both <code>.</code> and <code>,</code> work as the decimal separator, in either mode and any language. The one the
+      language does not use is read as grouping only when exactly three digits follow it.
+    </p>
+    <div class="ngwr-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Typed</th>
+            <th>en-US</th>
+            <th>de-DE</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><code>3,75</code>, <code>3.75</code></th>
+            <td>3.75</td>
+            <td>3.75</td>
+          </tr>
+          <tr>
+            <th scope="row"><code>1,500</code></th>
+            <td>1500</td>
+            <td>1.5</td>
+          </tr>
+          <tr>
+            <th scope="row"><code>1.500</code></th>
+            <td>1.5</td>
+            <td>1500</td>
+          </tr>
+          <tr>
+            <th scope="row"><code>0,125</code>, <code>0.125</code></th>
+            <td>0.125</td>
+            <td>0.125</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </ngwr-doc-section>
+
   <ngwr-doc-section
     title="Decimal mode"
-    description="`mode=&quot;decimal&quot;` holds `value` as a string, exact to every digit: `0.2` stepped by `0.1` is `'0.3'`. It reads a decimal comma and pasted spaces, and `min`, `max`, `step` and `decimals` go through the same core."
+    description="`mode=&quot;decimal&quot;` holds `value` as a string, exact to every digit: `0.2` stepped by `0.1` is `'0.3'`. It reads pasted spaces, and `min`, `max`, `step` and `decimals` go through the same core."
   >
     <ngwr-doc-snippet [code]="snippets.decimal" language="angular-ts">
       <div class="ngwr-demo-pair">
@@ -70,20 +110,8 @@
         </thead>
         <tbody>
           <tr>
-            <th scope="row"><code>1,5</code></th>
-            <td><code>'1.5'</code></td>
-          </tr>
-          <tr>
             <th scope="row"><code>1 234,56</code>, <code>1,234.56</code>, <code>1.234,56</code></th>
             <td><code>'1234.56'</code>. Spaces group; with two separators the last is the point.</td>
-          </tr>
-          <tr>
-            <th scope="row"><code>1,234</code></th>
-            <td>
-              The locale decides a lone separator with three digits after it: <code>'1234'</code> in en-US,
-              <code>'1.234'</code> in de-DE. After a lone zero it is always the point: <code>0,125</code> is
-              <code>'0.125'</code>.
-            </td>
           </tr>
           <tr>
             <th scope="row"><code>1,</code>, <code>abc</code>, <code>1.2.3</code></th>

@@ -145,7 +145,7 @@ export class WrInputNumberHarness extends ComponentHarness {
    * Type a number into the field, replacing whatever is there.
    *
    * Written with the LOCALE's decimal separator rather than with `String(value)`:
-   * in a comma-decimal locale `'1.5'` is read as `15`, because `.` is that
+   * in a comma-decimal locale `'1.125'` is read as `1125`, because `.` is that
    * locale's THOUSANDS separator. Grouping is deliberately not added — nothing
    * requires it, and the field regroups itself on blur anyway.
    *
