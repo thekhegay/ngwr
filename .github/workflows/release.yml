@@ -34,10 +34,12 @@ jobs:
           persist-credentials: false
 
       - name: Refuse while the previous release waits for npm
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           version=$(node -p 'require("./projects/lib/package.json").version')
-          if ! git ls-remote --exit-code --tags origin "refs/tags/v$version" >/dev/null; then
-            echo "::error::v$version has no tag yet, so its changes would be listed again. Approve it on npm and run Finish release, or revert its release commit if it was rejected."
+          if ! gh release view "v$version" >/dev/null; then
+            echo "::error::v$version is not released yet. Approve it on npm and run Finish release. If it was rejected or never staged, revert its release commit first, as chore: revert v$version."
             exit 1
           fi
 
