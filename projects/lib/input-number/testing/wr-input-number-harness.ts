@@ -22,17 +22,26 @@ function separatorsFor(locale?: string): { decimal: string; group: string } {
  * Locale-formatted text back into a number — `null` when the text is empty or is
  * not a number at all.
  *
- * The same two-step the component parses with: drop the grouping character, then
- * normalise the decimal one to `.`. Doing it in that order matters, because in
- * half the world's locales the two are swapped and `Number('1.234,5')` is `NaN`
- * either way.
+ * The same steps the component parses with. The only `.` or `,` is the decimal
+ * point, unless it is not the locale's and exactly three digits follow it. Then
+ * the grouping character is dropped and the decimal one normalised to `.`. Doing
+ * it in that order matters, because in half the world's locales the two are
+ * swapped and `Number('1.234,5')` is `NaN` either way.
  */
 function parseNumber(text: string, locale?: string): number | null {
   const trimmed = text.trim();
   if (!trimmed) return null;
 
   const { decimal, group } = separatorsFor(locale);
-  let normalised = group ? trimmed.split(group).join('') : trimmed;
+  const lone = /^([^.,]*)([.,])([^.,]*)$/.exec(trimmed);
+  let normalised = trimmed;
+  if (lone) {
+    const [, lead, mark, rest] = lone;
+    const own = decimal === ',' ? ',' : '.';
+    const isPoint = mark === own || !/^\d{3}$/.test(rest) || /^[+-]?0?$/.test(lead);
+    normalised = `${lead}${isPoint ? decimal : ''}${rest}`;
+  }
+  if (group) normalised = normalised.split(group).join('');
   if (decimal !== '.') normalised = normalised.split(decimal).join('.');
 
   const parsed = Number(normalised);

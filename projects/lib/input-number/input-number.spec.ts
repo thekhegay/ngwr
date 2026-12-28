@@ -778,6 +778,16 @@ describe('WrInputNumber reads the locale it formats in', () => {
     }
   });
 
+  it('refuses a comma beside the decimal mark of a locale that prints neither', () => {
+    const fixture = mount('fa');
+    fixture.componentInstance.amount.set(7);
+    const input = field(fixture);
+    input.value = '1,2\u066b3';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    fixture.detectChanges();
+    expect(fixture.componentInstance.amount()).toBe(7);
+  });
+
   it.each(['en-IN', 'hi-IN'])('reads the locale grouping of %s, typed and pasted', locale => {
     const fixture = mount(locale);
     typeKeys(fixture, '1,23,456');
