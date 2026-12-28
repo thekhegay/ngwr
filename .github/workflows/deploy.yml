@@ -1,8 +1,7 @@
 name: Deploy showcase
 
+# release-finish.yml starts it on the release tag once npm has the version.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 concurrency:
@@ -14,10 +13,6 @@ permissions: {}
 jobs:
   build:
     name: Build showcase
-    if: >-
-      github.event_name == 'workflow_dispatch' ||
-      (startsWith(github.event.head_commit.message, 'chore(release): v') &&
-      !contains(github.event.head_commit.message, '-rc.'))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:

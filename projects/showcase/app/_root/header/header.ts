@@ -221,7 +221,7 @@ export class Header {
    * `latest`; older majors are archived snapshots served from a versioned path
    * (so these are full-page `href` links, not in-app routes).
    *
-   * Derived, not listed by hand. `publish.yml` freezes the superseded major on
+   * Derived, not listed by hand. `release-finish.yml` freezes the superseded major on
    * every major release, so the archives are exactly v15 … v(current − 1) — and a
    * hand-written list is precisely what went wrong before: v8 and v9 were
    * archived and deployed, but nobody added them here, so for two majors the
