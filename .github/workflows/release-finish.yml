@@ -1,0 +1,209 @@
+name: Finish release
+
+# A staged version goes live when the maintainer approves it on npm, and npm
+# does not tell GitHub. This asks npm on a schedule: once the version is there,
+# it tags the commit npm published, creates the GitHub release and, for a stable
+# version, deploys ngwr.dev. Run it by hand to skip the wait.
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: release-finish
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  find:
+    name: Look for an approved version
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.find.outputs.version }}
+      tag: ${{ steps.find.outputs.tag }}
+      sha: ${{ steps.find.outputs.sha }}
+      branch: ${{ steps.find.outputs.branch }}
+    steps:
+      - id: find
+        name: Compare the branches, the GitHub releases and npm
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # main holds the stable versions, next the release candidates.
+          for branch in main next; do
+            version=$(gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GH_REPO/contents/projects/lib/package.json?ref=$branch" --jq .version)
+            tag="v$version"
+            if [[ "$branch" == next && "$version" != *-rc.* ]]; then
+              echo "next has no release candidate."
+              continue
+            fi
+            if gh release view "$tag" >/dev/null 2>&1; then
+              echo "$tag is released."
+              continue
+            fi
+
+            code=$(curl -sS --retry 3 -o version.json -w '%{http_code}' "https://registry.npmjs.org/ngwr/$version" || true)
+            if [[ "$code" == 404 ]]; then
+              echo "$tag waits for approval on npm."
+              continue
+            fi
+            if [[ "$code" != 200 ]]; then
+              echo "::warning::npm answered '$code' for $version. The next run asks again."
+              continue
+            fi
+
+            # The commit npm published, so the tag never names another one.
+            sha=$(jq -er .gitHead version.json)
+            {
+              echo "version=$version"
+              echo "tag=$tag"
+              echo "sha=$sha"
+              echo "branch=$branch"
+            } >> "$GITHUB_OUTPUT"
+            break
+          done
+
+  finish:
+    name: Tag and release
+    needs: find
+    if: needs.find.outputs.tag != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      # The release body names the pull request behind each entry.
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 # zizmor: ignore[artipacked] the job pushes the tag with git
+        with:
+          ref: ${{ needs.find.outputs.sha }}
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Check it is the release commit of its branch
+        env:
+          TAG: ${{ needs.find.outputs.tag }}
+          BRANCH: ${{ needs.find.outputs.branch }}
+        run: |
+          subject=$(git log -1 --pretty=%s)
+          if [[ "$subject" != "chore(release): $TAG"* ]] || ! git merge-base --is-ancestor HEAD "origin/$BRANCH"; then
+            echo "::error::npm says $TAG was published from $(git rev-parse HEAD), '$subject', which is not its release commit on $BRANCH."
+            exit 1
+          fi
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          package-manager-cache: false
+
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+
+      # Before the body: GitHub compares the tag with the previous one.
+      - name: Tag the release
+        env:
+          TAG: ${{ needs.find.outputs.tag }}
+        run: |
+          if tagged=$(git rev-parse -q --verify "refs/tags/$TAG^{commit}"); then
+            if [[ "$tagged" != "$(git rev-parse HEAD)" ]]; then
+              echo "::error::$TAG names $tagged, and npm published $(git rev-parse HEAD)."
+              exit 1
+            fi
+            echo "$TAG is already there."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git tag -a "$TAG" -m "$TAG"
+          git push origin "$TAG"
+
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.find.outputs.tag }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "$TAG is already released."
+            exit 0
+          fi
+          pnpm release:body --output=.release-body.md
+          if [[ "$TAG" == *-rc.* ]]; then
+            flags=(--prerelease --latest=false)
+          else
+            flags=(--latest)
+          fi
+          gh release create "$TAG" --title "$TAG" --notes-file .release-body.md "${flags[@]}"
+
+  find-superseded-major:
+    name: Find the major being superseded
+    needs: [find, finish]
+    if: needs.find.outputs.branch == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      tag: ${{ steps.pick.outputs.tag }}
+      path: ${{ steps.pick.outputs.path }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - id: pick
+        env:
+          VERSION: ${{ needs.find.outputs.version }}
+        run: |
+          version="$VERSION"
+          if [[ ! "$version" =~ ^([0-9]+)\.0\.0$ ]]; then
+            echo "$version is not a major release — nothing to archive"
+            exit 0
+          fi
+
+          prev=$(( BASH_REMATCH[1] - 1 ))
+          prev_tag=$(git tag --list "v${prev}.*" --sort=-v:refname | grep -v -- '-rc\.' | head -1)
+
+          if [[ -z "$prev_tag" ]]; then
+            echo "No tags found for v${prev} — nothing to archive"
+            exit 0
+          fi
+
+          echo "Archiving $prev_tag to /v${prev}/"
+          echo "tag=$prev_tag"  >> "$GITHUB_OUTPUT"
+          echo "path=v$prev"    >> "$GITHUB_OUTPUT"
+
+  archive-superseded-major:
+    name: Archive the superseded major
+    needs: find-superseded-major
+    if: needs.find-superseded-major.outputs.tag != ''
+    permissions:
+      contents: write # the archive is uploaded to the superseded release
+    uses: $/.github/workflows/archive-docs.yml
+    with:
+      tag: ${{ needs.find-superseded-major.outputs.tag }}
+      path: ${{ needs.find-superseded-major.outputs.path }}
+
+  # After the archive, which the deploy unpacks into the site.
+  deploy:
+    name: Start the deploy of ngwr.dev
+    needs: [find, find-superseded-major, archive-superseded-major]
+    if: >-
+      !cancelled() && needs.find-superseded-major.result == 'success' &&
+      (needs.archive-superseded-major.result == 'success' || needs.archive-superseded-major.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write # starts deploy.yml
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ needs.find.outputs.tag }}
+        run: gh workflow run deploy.yml --ref "$TAG"

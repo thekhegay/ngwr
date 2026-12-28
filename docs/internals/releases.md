@@ -53,22 +53,32 @@ installable once the maintainer approves it with 2FA (`npm stage approve` or
 the package's Staged Packages tab). What makes a compromised run unable to ship
 is the trusted publisher on npmjs.com having direct `npm publish` switched off;
 every configuration may stage by default, so that holds only while no
-configuration on the package allows a direct publish. ngwr.dev deploys from the
-same push, and the `production` environment that deploy runs in requires the
-maintainer's approval too: approve the npm stage first and the deploy second,
-or the site and its "Added in" marks run one version ahead of npm. Before any
-of that, `publish.yml` runs `pnpm release:check`: the CHANGELOG section is
+configuration on the package allows a direct publish. Before it stages,
+`publish.yml` runs `pnpm release:check`: the CHANGELOG section is
 written when the release PR is cut, so a feat or fix merged into main
-afterwards would ship in the tag with no line anywhere, and the job refuses
-until the Release PR workflow is run again with the same bump.
+afterwards would ship in the tag with no line anywhere, and the job refuses to
+stage the version.
+
+**The approval on npm releases everything else.** `release-finish.yml` asks npm
+every 15 minutes whether the version on `main`, or the candidate on `next`, is
+there, since npm does not tell GitHub. Once it is, the workflow tags the commit
+npm published (its `gitHead`), creates the GitHub release and, for a stable
+version, starts `deploy.yml` on that tag. So a staged version may wait for days
+with no tag, no release and no site running ahead of npm. Run "Finish release"
+by hand to skip the wait: GitHub often starts a schedule late, and switches it
+off after 60 days without activity in the repository. While a version waits, the
+Release PR workflow refuses to cut the next one, whose section would list the
+same commits again. A version that was rejected on npm, or never staged because
+`release:check` refused it, is cut again: revert its release commit through a PR
+as `chore: revert vX.Y.Z`, then run the Release PR workflow with the same bump.
 
 **The deploy publishes ngwr.dev to Cloudflare Pages** (project `ngwr`). A Pages
 deployment replaces the whole site, so `deploy.yml` unpacks every
 `docs-vN.tar.gz` release asset into the build as `/vN/` first, and
 `scripts/build/pages.ts --site=prod` writes the cache headers, the 404 page and
 the redirects of the withdrawn `/v7` to `/v14`. `archive-docs.yml` uploads that tarball to the
-superseded release, so after a major let the archive job finish before you
-approve the deploy, or run the deploy again. The newest tarball of a major wins.
+superseded release, and on a major `release-finish.yml` deploys only after that
+job. The newest tarball of a major wins.
 
 **The next release lives on the `next` branch, and it is a minor as often as
 a major.** Its release candidates are cut by running the same workflow there
@@ -89,8 +99,8 @@ head: the repository deletes a merged head branch, and merging #974 deleted
 `next`. Then run the Release PR workflow on `main` with `minor` or `major`.
 After the release, bring `next` up to `main`. A stable release commit that
 reaches `next` that way neither redeploys next.ngwr.dev nor fails `Publish`
-(its tag already exists), and an rc on `next` never touches production:
-ngwr.dev deploys only on a stable release commit on `main`, and only a stable
+(the commit is on `main`), and an rc on `next` never touches production:
+ngwr.dev deploys only a stable version of `main`, and only a stable
 major archives the one it supersedes.
 
 **Work for the next release branches from `next`, not from `main`.** Open the PR with
