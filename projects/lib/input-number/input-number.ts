@@ -623,7 +623,7 @@ export class WrInputNumber<M extends WrInputNumberMode = 'number'> implements Fo
    */
   private isPoint(text: string, at: number): boolean {
     const own = this.separators().decimal === ',' ? ',' : '.';
-    return text[at] === own || text.length - at - 1 !== 3 || /^[+-]?0?$/.test(text.slice(0, at));
+    return text[at] === own || !/^\d{3}$/.test(text.slice(at + 1)) || /^[+-]?0?$/.test(text.slice(0, at));
   }
 
   /**

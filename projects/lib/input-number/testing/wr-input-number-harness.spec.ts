@@ -403,6 +403,21 @@ describe('WrInputNumberHarness in a comma-decimal locale', () => {
     expect(await field.getValue('en-US')).toBe(1.2345);
   });
 
+  it('reads a half-typed field as the control does', async () => {
+    const field = await quantity();
+
+    for (const [text, value] of [
+      ['3.75', 3.75],
+      ['3,75', 3.75],
+      ['1.500', 1500],
+      ['0.125', 0.125],
+    ] as const) {
+      await field.setValueText(text);
+      expect(fixture.componentInstance.amount(), text).toBe(value);
+      expect(await field.getValue('de-DE'), text).toBe(value);
+    }
+  });
+
   it('types with the locale’s decimal separator', async () => {
     const field = await quantity();
 
