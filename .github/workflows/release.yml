@@ -22,8 +22,28 @@ permissions: {}
 
 # main cuts every release; `next` cuts the next major's release candidates.
 jobs:
+  previous:
+    name: Previous release is out
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Refuse while the previous release waits for npm
+        run: |
+          version=$(node -p 'require("./projects/lib/package.json").version')
+          if ! git ls-remote --exit-code --tags origin "refs/tags/v$version" >/dev/null; then
+            echo "::error::v$version has no tag yet, so its changes would be listed again. Approve it on npm and run Finish release, or revert its release commit if it was rejected."
+            exit 1
+          fi
+
   lint:
     name: Lint and generated docs
+    needs: previous
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -51,6 +71,7 @@ jobs:
 
   test:
     name: Test and package
+    needs: previous
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -78,6 +99,7 @@ jobs:
 
   site:
     name: Site checks
+    needs: previous
     permissions:
       contents: read
     if: github.ref == 'refs/heads/main' || (github.ref == 'refs/heads/next' && inputs.bump == 'rc')
@@ -85,6 +107,7 @@ jobs:
 
   perf:
     name: Leaks and cost
+    needs: previous
     permissions:
       contents: read
     if: github.ref == 'refs/heads/main' || (github.ref == 'refs/heads/next' && inputs.bump == 'rc')
