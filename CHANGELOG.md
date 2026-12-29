@@ -1,5 +1,11 @@
 # Changelog
 
+## [17.14.2](https://github.com/thekhegay/ngwr/compare/v17.14.1...v17.14.2) (2026-12-29)
+
+### Bug Fixes
+
+* **input-number:** group on a point or comma only where the locale does ([f3bb8a8](https://github.com/thekhegay/ngwr/commit/f3bb8a83ab4e43d0b9760f27f1c92639a1e1cdd8))
+
 ## [17.14.1](https://github.com/thekhegay/ngwr/compare/v17.14.0...v17.14.1) (2026-12-28)
 
 ### Bug Fixes
