@@ -418,6 +418,21 @@ describe('WrInputNumberHarness in a comma-decimal locale', () => {
     }
   });
 
+  it('reads a point with three digits after it as the control does where the locale groups with a space', async () => {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({ providers: [{ provide: LOCALE_ID, useValue: 'ru' }] });
+    fixture = TestBed.createComponent(Host);
+    fixture.detectChanges();
+    loader = TestbedHarnessEnvironment.loader(fixture);
+    const field = await quantity();
+
+    for (const text of ['71.123', '71,123']) {
+      await field.setValueText(text);
+      expect(fixture.componentInstance.amount(), text).toBe(71.123);
+      expect(await field.getValue('ru'), text).toBe(71.123);
+    }
+  });
+
   it('types with the locale’s decimal separator', async () => {
     const field = await quantity();
 

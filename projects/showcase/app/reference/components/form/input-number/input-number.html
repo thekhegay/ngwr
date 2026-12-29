@@ -43,7 +43,8 @@
   <ngwr-doc-section title="Decimal separator">
     <p>
       Both <code>.</code> and <code>,</code> work as the decimal separator, in either mode and any language. The one the
-      language does not use is read as grouping only when exactly three digits follow it.
+      language groups thousands with is read as grouping when exactly three digits follow it. Russian groups with a
+      space, so there both are always decimal.
     </p>
     <div class="ngwr-table">
       <table>
@@ -52,6 +53,7 @@
             <th>Typed</th>
             <th>en-US</th>
             <th>de-DE</th>
+            <th>ru-RU</th>
           </tr>
         </thead>
         <tbody>
@@ -59,19 +61,23 @@
             <th scope="row"><code>3,75</code>, <code>3.75</code></th>
             <td>3.75</td>
             <td>3.75</td>
+            <td>3.75</td>
           </tr>
           <tr>
             <th scope="row"><code>1,500</code></th>
             <td>1500</td>
+            <td>1.5</td>
             <td>1.5</td>
           </tr>
           <tr>
             <th scope="row"><code>1.500</code></th>
             <td>1.5</td>
             <td>1500</td>
+            <td>1.5</td>
           </tr>
           <tr>
             <th scope="row"><code>0,125</code>, <code>0.125</code></th>
+            <td>0.125</td>
             <td>0.125</td>
             <td>0.125</td>
           </tr>
