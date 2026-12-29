@@ -23,7 +23,7 @@ function separatorsFor(locale?: string): { decimal: string; group: string } {
  * not a number at all.
  *
  * The same steps the component parses with. The only `.` or `,` is the decimal
- * point, unless it is not the locale's and exactly three digits follow it. Then
+ * point, unless the locale groups with it and exactly three digits follow. Then
  * the grouping character is dropped and the decimal one normalised to `.`. Doing
  * it in that order matters, because in half the world's locales the two are
  * swapped and `Number('1.234,5')` is `NaN` either way.
@@ -37,8 +37,8 @@ function parseNumber(text: string, locale?: string): number | null {
   let normalised = trimmed;
   if (lone) {
     const [, lead, mark, rest] = lone;
-    const own = decimal === ',' ? ',' : '.';
-    const isPoint = mark === own || !/^\d{3}$/.test(rest) || /^[+-]?0?$/.test(lead);
+    const grouping = group === '\u066c' ? ',' : group;
+    const isPoint = mark !== grouping || !/^\d{3}$/.test(rest) || /^[+-]?0?$/.test(lead);
     normalised = `${lead}${isPoint ? decimal : ''}${rest}`;
   }
   if (group) normalised = normalised.split(group).join('');
