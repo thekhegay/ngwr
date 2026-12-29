@@ -828,6 +828,55 @@ describe('WrInputNumber reads the locale it formats in', () => {
  * arithmetic that cannot add `0.1` and `0.2`; here the arithmetic is exact and
  * a value with more digits than a double holds comes back untouched.
  */
+describe('WrInputNumber reads a lone separator the same in both modes', () => {
+  @Component({
+    imports: [WrInputNumber],
+    template: `
+      <wr-input-number [(value)]="amount" />
+      <wr-input-number mode="decimal" [(value)]="exact" />
+    `,
+  })
+  class BothHost {
+    readonly amount = signal<number | null>(null);
+    readonly exact = signal<string | null>(null);
+  }
+
+  const read = (locale: string, text: string): [number | null, string | null] => {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({ providers: [{ provide: LOCALE_ID, useValue: locale }] });
+    const fixture = TestBed.createComponent(BothHost);
+    fixture.detectChanges();
+    for (const input of (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLInputElement>('input')) {
+      input.dispatchEvent(new FocusEvent('focus'));
+      for (const key of text) {
+        input.value += key;
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        fixture.detectChanges();
+      }
+      input.dispatchEvent(new FocusEvent('blur'));
+      fixture.detectChanges();
+    }
+    return [fixture.componentInstance.amount(), fixture.componentInstance.exact()];
+  };
+
+  // Locales that group with neither mark, with `.`, with `,`: what `71.123` and `71,123` are there.
+  it.each([
+    [['ru', 'uk', 'kk', 'fr', 'pl', 'sv', 'pt-PT', 'de-CH', 'fr-CH'], 71.123, 71.123],
+    [['de', 'es', 'it', 'pt', 'tr', 'nl'], 71123, 71.123],
+    [['en', 'en-IN', 'es-MX', 'he', 'zh', 'fa', 'ar-EG'], 71.123, 71123],
+  ])('in %j', (locales, point, comma) => {
+    for (const locale of locales) {
+      expect(read(locale, '71.123'), `${locale} 71.123`).toEqual([point, String(point)]);
+      expect(read(locale, '71,123'), `${locale} 71,123`).toEqual([comma, String(comma)]);
+      expect(read(locale, '-71.123'), `${locale} -71.123`).toEqual([-point, String(-point)]);
+      for (const text of ['0.125', '0,125', '3.75', '3,75', '1.2345', '1,2345']) {
+        const value = Number(text.replace(',', '.'));
+        expect(read(locale, text), `${locale} ${text}`).toEqual([value, String(value)]);
+      }
+    }
+  });
+});
+
 describe('WrInputNumber in decimal mode', () => {
   @Component({
     imports: [WrInputNumber],

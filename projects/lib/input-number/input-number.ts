@@ -145,11 +145,11 @@ export class WrInputNumber<M extends WrInputNumberMode = 'number'> implements Fo
    * `1,234.56` and `1.234,56` are `'1234.56'`.
    *
    * In either mode a lone `.` or `,` is the decimal point, with one exception:
-   * the one that is not the locale's decimal separator is grouping when exactly
-   * three digits follow it. So `3,75` in en-US is 3.75 and `1,234` is 1234, but
-   * `0,125` is 0.125, since nobody groups a lone zero. Grouping comes in threes,
-   * so `1.2.3` is unreadable and the committed value stays, as it does for any
-   * text the field cannot read.
+   * the one the locale groups with is grouping when exactly three digits follow
+   * it. So `3,75` in en-US is 3.75 and `1,234` is 1234, but `0,125` is 0.125,
+   * since nobody groups a lone zero, and `1.234` in ru is 1.234, since ru groups
+   * with a space. Grouping comes in threes, so `1.2.3` is unreadable and the
+   * committed value stays, as it does for any text the field cannot read.
    *
    * @default 'number'
    */
@@ -616,14 +616,15 @@ export class WrInputNumber<M extends WrInputNumberMode = 'number'> implements Fo
   }
 
   /**
-   * Whether the only `.` or `,` in `text` is its decimal point. The one that is
-   * not the locale's is grouping when exactly three digits follow it, unless
-   * nothing or a lone zero precedes it: `0,125` is a fraction. fa and ar-EG print
-   * neither mark, and there `.` is the point.
+   * Whether the only `.` or `,` in `text` is its decimal point. The one the
+   * locale groups with is grouping when exactly three digits follow it, unless
+   * nothing or a lone zero precedes it: `0,125` is a fraction. fa and ar-EG group
+   * with U+066C, which a Latin keyboard types as `,`.
    */
   private isPoint(text: string, at: number): boolean {
-    const own = this.separators().decimal === ',' ? ',' : '.';
-    return text[at] === own || !/^\d{3}$/.test(text.slice(at + 1)) || /^[+-]?0?$/.test(text.slice(0, at));
+    const { group } = this.separators();
+    const grouping = group === '\u066c' ? ',' : group;
+    return text[at] !== grouping || !/^\d{3}$/.test(text.slice(at + 1)) || /^[+-]?0?$/.test(text.slice(0, at));
   }
 
   /**
