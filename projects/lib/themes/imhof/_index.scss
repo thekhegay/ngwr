@@ -2597,7 +2597,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
 #{$scope} .wr-option {
   --wr-option-color: #{$ink};
-  --wr-option-hover-bg: #{$main-soft};
+  --wr-option-hover-bg: #{$sunk};
   --wr-option-selected-bg: #{$main-soft};
   --wr-option-selected-color: #{$main-ink};
   --wr-option-cursor: #{$main};
@@ -2625,7 +2625,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
 #{$scope} .wr-cascader__opt {
   --wr-cascader-opt-radius: 0px;
-  --wr-cascader-opt-hover-bg: #{$main-soft};
+  --wr-cascader-opt-hover-bg: #{$sunk};
   --wr-cascader-opt-active-bg: #{$main-soft};
   --wr-cascader-opt-active-color: #{$main-ink};
 }
