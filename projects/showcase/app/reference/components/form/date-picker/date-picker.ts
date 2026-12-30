@@ -54,6 +54,8 @@ export default class DatePickerPageComponent {
   protected readonly bounded = signal<Date | null>(null);
   protected readonly todayPick = signal<Date | null>(null);
   protected readonly refused = signal<Date | null>(null);
+  protected readonly tapped = signal<Date | null>(null);
+  protected readonly tappedStay = signal<WrDateRange | null>(null);
   protected readonly day = signal<string | null>('2026-03-14');
 
   protected readonly time = signal<Date | null>(new Date());
@@ -136,6 +138,9 @@ export default class DatePickerPageComponent {
 @if (dueField.inputError(); as error) {
   <small>{{ error.message }}</small>
 }`,
+
+    typeable: `<wr-date-picker [typeable]="false" clearable [(value)]="checkIn" />
+<wr-date-range-picker [typeable]="false" clearable [(value)]="stay" />`,
 
     time: `<wr-date-picker mode="time" [(value)]="picked" />`,
 
@@ -343,6 +348,13 @@ export class MyComponent {
       description: 'Accessible name of the preset list.',
       type: 'string | null',
       default: 'null',
+    },
+    {
+      name: 'typeable',
+      description:
+        '`false` sets `inputmode="none"` and refuses typed text, while picking stays. Backspace and Delete then clear only with `clearable`.',
+      type: 'boolean',
+      default: 'true',
     },
     { name: 'disabled', description: 'Block interaction.', type: 'boolean', default: 'false' },
     {

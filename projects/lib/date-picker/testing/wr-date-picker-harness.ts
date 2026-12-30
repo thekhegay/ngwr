@@ -157,6 +157,11 @@ export class WrDatePickerHarness extends WrDatePickerHarnessBase {
    * partial or out-of-bounds entry leaves the model on its last good value.
    */
   async setValueText(text: string): Promise<void> {
+    if (!(await this.isTypeable())) {
+      throw new Error(
+        `${this.harnessName}.setValueText(): [typeable]="false" refuses typed text. Pick from the popup.`
+      );
+    }
     const field = await this.field();
     await field.clear();
     // `sendKeys()` with an empty string throws — clearing was the whole request.
@@ -170,7 +175,20 @@ export class WrDatePickerHarness extends WrDatePickerHarnessBase {
    * empty field gets back to `null` on every one.
    */
   async clear(): Promise<void> {
-    await (await this.field()).clear();
+    if (await this.isTypeable()) return (await this.field()).clear();
+
+    const button = await this.locatorForOptional('.wr-date-picker__clear')();
+    if (button) return button.click();
+    if (await this.getValueText()) {
+      throw new Error(
+        `${this.harnessName}.clear(): [typeable]="false" without [clearable] leaves nothing to clear with.`
+      );
+    }
+  }
+
+  /** Whether a date can be typed: `false` under `[typeable]="false"`. */
+  async isTypeable(): Promise<boolean> {
+    return (await (await this.field()).getAttribute('inputmode')) !== 'none';
   }
 
   /** Whether the picker refuses interaction. */
