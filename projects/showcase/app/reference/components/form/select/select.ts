@@ -34,6 +34,10 @@ interface Plan {
   name: string;
 }
 
+function customerPage(from: number): readonly string[] {
+  return Array.from({ length: 20 }, (_, i) => `Customer ${String(from + i + 1).padStart(3, '0')}`);
+}
+
 @Component({
   selector: 'ngwr-select-page',
   templateUrl: './select.html',
@@ -352,6 +356,22 @@ search: WrSelectSearchLoader<Country> = (query, { signal }) =>
 onSearch(query: string): void {
   this.store.dispatch(searchCountries({ query }));
 }`,
+    scrollEnd: `<wr-select
+  placeholder="Pick a customer"
+  [options]="customers()"
+  [loading]="pending()"
+  [(value)]="picked"
+  (scrollEnd)="loadNextPage()"
+/>`,
+    scrollEndTs: `loadNextPage(): void {
+  if (this.pending() || this.done()) return;
+  this.pending.set(true);
+  this.api.customers({ offset: this.customers().length }).subscribe(page => {
+    this.customers.update(rows => [...rows, ...page.rows]);
+    this.done.set(page.last);
+    this.pending.set(false);
+  });
+}`,
     virtual: `<wr-select
   mode="search"
   virtualScroll
@@ -471,12 +491,29 @@ categoryId.setValue(2);`,
   protected readonly serverPicked = signal<string | null>(null);
   private serverTimer: ReturnType<typeof setTimeout> | null = null;
 
+  // Paged demo: twenty more rows on each scroll to the end, up to a hundred.
+  protected readonly pagedCustomers = signal<readonly string[]>(customerPage(0));
+  protected readonly pagePending = signal(false);
+  protected readonly pagedPick = signal<string | null>(null);
+  private pageTimer: ReturnType<typeof setTimeout> | null = null;
+
+  protected loadNextPage(): void {
+    const loaded = this.pagedCustomers().length;
+    if (this.pagePending() || loaded >= 100) return;
+    this.pagePending.set(true);
+    this.pageTimer = setTimeout(() => {
+      this.pagedCustomers.update(rows => [...rows, ...customerPage(loaded)]);
+      this.pagePending.set(false);
+    }, 500);
+  }
+
   constructor() {
     // The fake request outlives navigation otherwise — it would write to signals
     // of a destroyed page.
     inject(DestroyRef).onDestroy(() => {
       if (this.serverTimer) clearTimeout(this.serverTimer);
       if (this.statusTimer) clearTimeout(this.statusTimer);
+      if (this.pageTimer) clearTimeout(this.pageTimer);
     });
   }
 
@@ -506,6 +543,13 @@ categoryId.setValue(2);`,
       name: '(searchChange)',
       description: "Debounced query, for server-side search. Emits `''` when cleared; `[minChars]` does not gate it.",
       type: 'string',
+      default: '—',
+    },
+    {
+      name: '(scrollEnd)',
+      description:
+        'The open list is near its end or does not fill the panel. Once for each number of options, never while `loading`.',
+      type: 'void',
       default: '—',
     },
     {
