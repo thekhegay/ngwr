@@ -39,9 +39,12 @@ const FOCUSABLE_SELECTOR = [
  * `visibility: hidden` keeps its box, so it needs its own read. It is checked
  * second because it is the expensive one, and `getClientRects()` already
  * rejects the common case.
+ *
+ * An `inert` subtree keeps its boxes too, and refuses focus: the body of a closed
+ * `wr-collapse` is one.
  */
 function isRendered(el: HTMLElement): boolean {
-  if (el.getClientRects().length === 0) return false;
+  if (el.getClientRects().length === 0 || el.closest('[inert]')) return false;
   return el.ownerDocument.defaultView?.getComputedStyle(el).visibility !== 'hidden';
 }
 
@@ -95,7 +98,7 @@ export function wrIsTabStop(el: HTMLElement, reachable: readonly HTMLElement[]):
  * disagree with the browser about what Tab does for everything outside the trap;
  * APG says not to use positive values at all.
  *
- * Elements with no box are dropped (see `isRendered`), except the one that
+ * Elements with no box and those in an `inert` subtree are dropped (see `isRendered`), except the one that
  * currently has focus: a trap must still be able to find where it is standing,
  * and an element can be focused and then hidden by the same interaction.
  * A disabled control is dropped too, a button in a disabled `<fieldset>` among them.
@@ -199,8 +202,8 @@ export interface WrFocusFirstInvalidOptions {
  *
  * Invalid is what ngwr draws: an element with `aria-invalid="true"`, or a
  * `<wr-form-field>` showing an error. A mark on a group (`wr-radio-group`,
- * `wr-segmented`) leads to the first control inside it. Disabled and hidden
- * controls are skipped.
+ * `wr-segmented`) leads to the first control inside it. Disabled, hidden and
+ * `inert` controls are skipped.
  *
  * The marks exist only once the fields are touched and rendered, so the order
  * is: `submit()` or `markAllAsTouched()`, then this call with an `injector`,
