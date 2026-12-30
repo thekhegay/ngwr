@@ -930,8 +930,9 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
    * new object to restore the same view a second time; a key left out keeps
    * what the table has. The models it writes fire their own `*Change`, and
    * `pageSizeChange` fires for a new size; `filterChange` and `stateChange` do
-   * not, since the host already holds what it restored. Pairs with
-   * `stateChange` as `[(state)]`.
+   * not, since the host already holds what it restored. A restored filter also
+   * applies to `filterItems` that arrive or are rebuilt later, until the reader
+   * changes that filter. Pairs with `stateChange` as `[(state)]`.
    * @default null
    */
   readonly state = input<Partial<WrTableState> | null>(null);
@@ -950,11 +951,16 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
   /** The last state emitted, which comes straight back under `[(state)]`. */
   private emittedState: WrTableState | null = null;
 
+  /** The filters `state` asked for, by column, less those the reader has changed since. */
+  private restoredFilters = new Map<string, ReadonlySet<unknown>>();
+
   private currentState(): WrTableState {
     const filters: Record<string, readonly unknown[]> = {};
     for (const [key, column] of Object.entries(this.columns())) {
       const selected = column.filterItems?.filter(item => item.selected).map(item => item.value);
+      const waiting = column.filterItems?.length ? undefined : this.restoredFilters.get(key);
       if (selected?.length) filters[key] = selected;
+      else if (waiting) filters[key] = [...waiting];
     }
     return {
       sort: this.sort(),
@@ -985,18 +991,29 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
     }
     if (page !== undefined && page !== this.page()) this.page.set(page);
     if (filters) {
-      let changed = false;
-      for (const [key, column] of Object.entries(this.columns())) {
-        const wanted = new Set(filters[key] ?? []);
-        for (const item of column.filterItems ?? []) {
-          const selected = wanted.has(item.value);
-          if (!!item.selected === selected) continue;
-          item.selected = selected;
-          changed = true;
-        }
-      }
-      if (changed) markFilterSelectionChanged();
+      this.restoredFilters = new Map(
+        Object.entries(filters)
+          .filter(([, values]) => values.length > 0)
+          .map(([key, values]) => [key, new Set(values)])
+      );
+      this.selectFilterItems(Object.keys(this.columns()));
     }
+  }
+
+  /** Ticks the items of these columns as the restored filters ask. */
+  private selectFilterItems(keys: Iterable<string>): void {
+    const columns = this.columns();
+    let changed = false;
+    for (const key of keys) {
+      const wanted = this.restoredFilters.get(key);
+      for (const item of columns[key]?.filterItems ?? []) {
+        const selected = wanted?.has(item.value) ?? false;
+        if (!!item.selected === selected) continue;
+        item.selected = selected;
+        changed = true;
+      }
+    }
+    if (changed) markFilterSelectionChanged();
   }
 
   /**
@@ -1665,6 +1682,11 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
       const state = this.state();
       if (!state || state === this.emittedState) return;
       untracked(() => this.restoreState(state));
+    });
+    // Items a column gets after the restore, or builds anew, are ticked too.
+    effect(() => {
+      this.columns();
+      untracked(() => this.selectFilterItems(this.restoredFilters.keys()));
     });
 
     // The bar takes the header's height and starts after the checkbox cell, which lies
@@ -3689,6 +3711,7 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
   }
 
   protected onFilter(key: string, items: readonly WrTableFilterItem[]): void {
+    this.restoredFilters.delete(key);
     this.filterChange.emit({ key, items });
     this.readerChanges.update(n => n + 1);
   }
