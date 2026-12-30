@@ -1263,6 +1263,8 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
   protected readonly showPager = computed<boolean>(() => {
     const size = this.currentPageSize();
     if (size <= 0) return false;
+    // A server page past the end has no rows: the pager is what brings it back.
+    if ((this.total() ?? 0) > 0 && this.page() > 1) return true;
     // With a size menu the pager stays while any size on offer would page the
     // rows, so a reader who picked the largest one can still pick a smaller one.
     const options = this.pageSizeOptions();
