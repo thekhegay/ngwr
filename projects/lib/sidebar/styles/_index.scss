@@ -107,6 +107,8 @@
   --wr-sidebar-badge-primary-color: var(--wr-color-primary-ink);
   --wr-sidebar-badge-danger-bg: var(--wr-color-danger-soft);
   --wr-sidebar-badge-danger-color: var(--wr-color-danger-ink);
+  // The dot on a closed group holding something unread.
+  --wr-sidebar-unread-bg: var(--wr-color-danger);
   --wr-sidebar-toggle-hover-bg: var(--wr-color-fill-strong);
   --wr-sidebar-toggle-hover-color: var(--wr-color-on-surface);
 
@@ -455,6 +457,18 @@
     height: 0.375rem;
     border-radius: 50%;
     background: var(--wr-sidebar-row-active-indicator);
+  }
+
+  &__unread {
+    flex: none;
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: 50%;
+    background: var(--wr-sidebar-unread-bg);
+
+    @media (forced-colors: active) {
+      background: CanvasText;
+    }
   }
 
   // Points at the inline end while closed and turns down when open. `rotate`

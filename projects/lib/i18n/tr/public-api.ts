@@ -534,6 +534,7 @@ export const wrTr: WrI18nCatalog = {
   sidebar: {
     label: 'Kenar çubuğu',
     containsCurrent: 'geçerli sayfayı içerir',
+    containsUnread: 'okunmamış öğeler içeriyor',
     subpages: '{{title}} alt sayfaları',
     separator: ',',
   },

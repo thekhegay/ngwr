@@ -509,6 +509,7 @@ export const wrId: WrI18nCatalog = {
   sidebar: {
     label: 'Bilah sisi',
     containsCurrent: 'berisi halaman saat ini',
+    containsUnread: 'berisi item yang belum dibaca',
     subpages: 'Subhalaman {{title}}',
     separator: ',',
   },

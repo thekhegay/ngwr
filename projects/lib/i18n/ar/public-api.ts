@@ -532,6 +532,7 @@ export const wrAr: WrI18nCatalog = {
   sidebar: {
     label: 'الشريط الجانبي',
     containsCurrent: 'تحتوي على الصفحة الحالية',
+    containsUnread: 'تحتوي على عناصر غير مقروءة',
     subpages: 'الصفحات الفرعية لـ {{title}}',
     separator: '،',
   },

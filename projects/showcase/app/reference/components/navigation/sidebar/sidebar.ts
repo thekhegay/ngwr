@@ -134,6 +134,18 @@ export default class SidebarPage {
     this.folded.update(list => (open ? list.filter(item => item !== key) : [...list, key]));
   }
 
+  protected readonly unreadEntries: readonly WrSidebarEntry[] = [
+    {
+      title: 'Messages',
+      icon: 'book',
+      children: [
+        { title: 'Inbox', url: ['/reference/components', 'table'], count: 3, unread: true },
+        { title: 'Archive', url: ['/reference/components', 'tabs'] },
+      ],
+    },
+    { title: 'Reports', icon: 'layers', children: [{ title: 'Monthly', url: ['/reference/components', 'graph'] }] },
+  ];
+
   protected readonly lastAction = signal('none yet');
 
   protected readonly actionEntries: readonly WrSidebarEntry[] = [
@@ -203,6 +215,15 @@ export default class SidebarPage {
   ];
 
   protected readonly snippets = {
+    unreadTs: `entries: WrSidebarEntry[] = [
+  {
+    title: 'Messages',
+    children: [
+      { title: 'Inbox', url: ['/inbox'], count: 3, unread: true },
+      { title: 'Archive', url: ['/archive'] },
+    ],
+  },
+];`,
     folded: `<wr-sidebar [entries]="entries" (groupToggle)="remember($event)" />`,
     foldedTs: `private readonly folded = new Set<string>(JSON.parse(localStorage.getItem('menu') ?? '[]'));
 
@@ -355,7 +376,7 @@ remember({ path, open }: WrSidebarGroupToggle): void {
     },
     {
       name: 'WrSidebarRow',
-      description: '`{ title, subtitle?, icon?, badge?, count?, countLabel? }`: what every row shows.',
+      description: '`{ title, subtitle?, icon?, badge?, count?, countLabel?, unread? }`: what every row shows.',
       type: 'interface',
       default: '—',
     },

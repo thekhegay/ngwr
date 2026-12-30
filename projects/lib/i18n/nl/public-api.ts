@@ -523,6 +523,7 @@ export const wrNl: WrI18nCatalog = {
   sidebar: {
     label: 'Zijbalk',
     containsCurrent: 'bevat de huidige pagina',
+    containsUnread: 'bevat ongelezen items',
     subpages: "Subpagina's van {{title}}",
     separator: ',',
   },

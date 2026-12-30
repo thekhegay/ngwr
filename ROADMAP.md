@@ -8,8 +8,6 @@ Effects ship as `ngwr/animations/*` entry points, written from scratch in librar
 
 ## Medium
 
-- **`wr-sidebar` unread mark on a collapsed group**: a dot for unread items inside it, beside the `holdsActive` dot; a child's count or badge is hidden while collapsed.
-
 ## Low
 
 ## Very low

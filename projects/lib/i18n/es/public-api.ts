@@ -509,6 +509,7 @@ export const wrEs: WrI18nCatalog = {
   sidebar: {
     label: 'Barra lateral',
     containsCurrent: 'contiene la página actual',
+    containsUnread: 'contiene elementos sin leer',
     subpages: 'Subpáginas de {{title}}',
     separator: ',',
   },

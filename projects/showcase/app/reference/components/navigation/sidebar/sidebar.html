@@ -61,6 +61,22 @@
   </ngwr-doc-section>
 
   <ngwr-doc-section
+    title="Unread inside a closed group"
+    description="A closed group hides the counts of its pages. Mark an entry `unread`, and each closed group above it shows a dot and says so to a screen reader."
+  >
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.template },
+        { label: 'TS', language: 'typescript', code: snippets.unreadTs },
+      ]"
+    >
+      <div style="width: 15rem; max-width: 100%">
+        <wr-sidebar ariaLabel="Unread demo" [entries]="unreadEntries" />
+      </div>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
     title="Action rows"
     description="An entry with `action` instead of `url` is a button that calls it and is never the current page. `shortcut` draws the chord and announces it; the app binds the chord itself."
   >

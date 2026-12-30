@@ -530,6 +530,7 @@ export const wrUk: WrI18nCatalog = {
   sidebar: {
     label: 'Бічна панель',
     containsCurrent: 'містить поточну сторінку',
+    containsUnread: 'містить непрочитане',
     subpages: 'Підсторінки: {{title}}',
     separator: ',',
   },

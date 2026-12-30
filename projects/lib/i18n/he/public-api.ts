@@ -527,6 +527,7 @@ export const wrHe: WrI18nCatalog = {
   sidebar: {
     label: 'סרגל צד',
     containsCurrent: 'מכיל את הדף הנוכחי',
+    containsUnread: 'מכיל פריטים שלא נקראו',
     subpages: 'דפי משנה של {{title}}',
     separator: ',',
   },
