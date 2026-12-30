@@ -336,12 +336,20 @@ describe('WrTable selection bar beside a wide checkbox cell', () => {
 
   it('starts after the measured cell', async () => {
     width = 61;
-    expect((await bar()).style.getPropertyValue('--wr-table-selection-bar-inset')).toBe('61px');
+    expect((await bar()).style.getPropertyValue('--_inset')).toBe('61px');
   });
 
-  it('keeps the hook while there is nothing to measure', async () => {
+  it('keeps the default while there is nothing to measure', async () => {
     width = 0;
+    expect((await bar()).style.getPropertyValue('--_inset')).toBe('');
+  });
+
+  it('leaves the hook to the app, which wins over the measured cell', async () => {
+    width = 61;
     expect((await bar()).style.getPropertyValue('--wr-table-selection-bar-inset')).toBe('');
+    expect(compileSass(`@use 'table/styles';`)).toContain(
+      'inset-inline-start: var(--wr-table-selection-bar-inset, var(--_inset, 2.75rem))'
+    );
   });
 });
 

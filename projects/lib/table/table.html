@@ -48,7 +48,7 @@
         class="wr-table__selection-bar"
         [class.wr-table__selection-bar--inset]="rowSelection() === 'multiple'"
         [style.--wr-table-selection-bar-height.px]="selectionBarHeight()"
-        [style.--wr-table-selection-bar-inset.px]="selectionBarInset()"
+        [style.--_inset.px]="selectionBarInset()"
       >
         <span class="wr-table__selection-count" aria-hidden="true">{{ selectionCountText() }}</span>
         <button wr-btn type="button" size="sm" class="wr-table__selection-clear" (click)="clearSelection()">
