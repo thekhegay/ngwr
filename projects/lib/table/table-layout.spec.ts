@@ -3,9 +3,10 @@ import { type ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { compileSass } from '../spec-sass';
+import { compileSass, matchedDeclarations } from '../spec-sass';
 
 import { WrTable } from './table';
+import { WrTableExpand } from './table-expand';
 import type { WrTableColumns, WrTableLayout } from './types';
 
 interface Row {
@@ -165,5 +166,39 @@ describe('the table layout stylesheet', () => {
     const body = declarations('.wr-table__td--truncate');
     expect(body).toMatch(/overflow: hidden/);
     expect(body).toMatch(/white-space: nowrap/);
+  });
+});
+
+describe('a WrTable in an expanded row of one that clips its cells', () => {
+  @Component({
+    imports: [WrTable, WrTableExpand],
+    template: `
+      <wr-table rowKey="id" [columns]="outer" [items]="items" [expanded]="[1]">
+        <ng-template wrTableExpand>
+          <wr-table class="inner" rowKey="id" [columns]="inner" [items]="items" />
+        </ng-template>
+      </wr-table>
+    `,
+  })
+  class NestedHost {
+    readonly outer: WrTableColumns<Row> = { name: { title: 'Name' } };
+    readonly inner: WrTableColumns<Row> = { note: { title: 'Note' } };
+    readonly items: readonly Row[] = [{ id: 1, name: 'One', note: 'A note long enough to wrap' }];
+  }
+
+  it('leaves the inner cells to wrap', async () => {
+    const css = compileSass(`@use 'table/styles';`);
+    const fixture = TestBed.createComponent(NestedHost);
+    await fixture.whenStable();
+    const root = fixture.nativeElement as HTMLElement;
+    const styles = (selector: string): Map<string, string> => matchedDeclarations(css, root.querySelector(selector)!);
+    // As a resized column marks it.
+    root.querySelector('.wr-table__table')!.classList.add('wr-table__table--fixed');
+
+    expect(styles('.wr-table__td').get('text-overflow')).toBe('ellipsis');
+    expect(styles('.wr-table__th:not(.wr-table__th--expand)').get('overflow')).toBe('hidden');
+    expect(styles('.inner .wr-table__td').has('text-overflow')).toBe(false);
+    expect(styles('.inner .wr-table__th').has('overflow')).toBe(false);
+    fixture.destroy();
   });
 });
