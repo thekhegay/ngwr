@@ -2634,15 +2634,18 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-image-cropper-handle-border: #{$line};
 }
 
+// The containers painted in the colour of a card.
+$surfaces: ':is(.wr-card, .wr-layout, .wr-table, .wr-dialog-panel, .wr-drawer__panel, .wr-window, .wr-popover-overlay, .wr-dropdown-menu, .wr-popconfirm, .wr-tour-popup, .wr-collapse, .wr-transfer__pane)';
+
 // A ring and a halo are the colour of what they lie on.
 #{$scope} .wr-timeline-item {
   --wr-timeline-item-dot-halo: #{$page};
 }
 
-#{$scope} :is(.wr-card, .wr-layout) .wr-avatar-group {
+#{$scope} #{$surfaces} .wr-avatar-group {
   --wr-avatar-group-ring-color: #{$paper};
 }
 
-#{$scope} :is(.wr-card, .wr-layout) .wr-timeline-item {
+#{$scope} #{$surfaces} .wr-timeline-item {
   --wr-timeline-item-dot-halo: #{$paper};
 }
