@@ -460,3 +460,24 @@ describe('a read-only select of danneburn under the keyboard', () => {
     expect(at(':is(.wr-select__trigger, .wr-cascader__trigger, .wr-tree__trigger)')).toBeGreaterThan(at(own));
   });
 });
+
+describe('the arrows of a carousel and the handle of a compare', () => {
+  it.each([
+    ['brockinger', 'paper', '2px'],
+    ['rodkovsky', 'sheet', '3px'],
+    ['kare', 'page', '1px'],
+  ])('%s are solid %s in a %s frame', (theme, ground, width) => {
+    const { of } = themeSheet(theme);
+    const fill = `var(--wr-${theme}-${ground})`;
+    const frame = `inset 0 0 0 ${width} var(--wr-${theme}-ink)`;
+    const carousel = of('.wr-carousel');
+    for (const part of ['nav', 'toggle']) {
+      expect(carousel.get(`--wr-carousel-${part}-bg`)).toBe(fill);
+      expect(carousel.get(`--wr-carousel-${part}-shadow`)).toBe(frame);
+      expect(carousel.get(`--wr-carousel-${part}-hover-bg`)).toBe(`var(--wr-${theme}-ink)`);
+    }
+    expect(of('.wr-compare').get('--wr-compare-handle-bg')).toBe(fill);
+    expect(of('.wr-compare').get('--wr-compare-handle-shadow')).toBe(frame);
+    expect(of('.wr-carousel__toggle:hover').get('--wr-carousel-toggle-color')).toBe(fill);
+  });
+});
