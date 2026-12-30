@@ -2433,7 +2433,9 @@ $tag-quiet: ".wr-tag--transparent, [transparent]:not([transparent='false'])";
 #{$scope} .wr-speed-dial {
   --wr-speed-dial-bg: #{$gel};
   --wr-speed-dial-color: #{$on-main};
-  --wr-speed-dial-shadow: #{inset($edge)}, 0 3px 5px color-mix(in srgb, var(--wr-ratzlaff-tint), rgb(0 0 0 / 60%) 45%), inset 0 1px 1px rgb(255 255 255 / 60%);
+  --wr-speed-dial-shadow:
+    #{inset($edge)}, 0 3px 5px color-mix(in srgb, var(--wr-ratzlaff-tint), rgb(0 0 0 / 60%) 45%),
+    inset 0 1px 1px rgb(255 255 255 / 60%);
   --wr-speed-dial-action-bg: #{$plastic};
   --wr-speed-dial-action-color: #{$ink};
   --wr-speed-dial-action-border: #{$plastic-edge};
@@ -2444,7 +2446,6 @@ $tag-quiet: ".wr-tag--transparent, [transparent]:not([transparent='false'])";
 }
 
 #{$scope} .wr-speed-dial__trigger {
-
   &:hover:not(:disabled) {
     --wr-ratzlaff-lift: 16%;
     --wr-speed-dial-bg: #{$gel};
@@ -2455,11 +2456,12 @@ $tag-quiet: ".wr-tag--transparent, [transparent]:not([transparent='false'])";
   --wr-back-top-bg: #{$gel};
   --wr-back-top-hover-bg: #{$gel};
   --wr-back-top-color: #{$on-main};
-  --wr-back-top-shadow: #{inset($edge)}, 0 3px 5px color-mix(in srgb, var(--wr-ratzlaff-tint), rgb(0 0 0 / 60%) 45%), inset 0 1px 1px rgb(255 255 255 / 60%);
+  --wr-back-top-shadow:
+    #{inset($edge)}, 0 3px 5px color-mix(in srgb, var(--wr-ratzlaff-tint), rgb(0 0 0 / 60%) 45%),
+    inset 0 1px 1px rgb(255 255 255 / 60%);
 }
 
 #{$scope} .wr-back-top__button {
-
   &:hover {
     --wr-ratzlaff-lift: 16%;
     --wr-back-top-hover-bg: #{$gel};
@@ -2478,18 +2480,20 @@ $tag-quiet: ".wr-tag--transparent, [transparent]:not([transparent='false'])";
 }
 
 #{$scope} .wr-carousel__nav {
-
   &:hover:not([aria-disabled='true']) {
     --wr-carousel-nav-color: #{$ink};
-    --wr-carousel-nav-shadow: #{inset($plastic-edge)}, inset 0 0 0 2px light-dark(transparent, rgb(255 255 255 / 65%)), var(--wr-ratzlaff-plastic-shadow);
+    --wr-carousel-nav-shadow:
+      #{inset($plastic-edge)}, inset 0 0 0 2px light-dark(transparent, rgb(255 255 255 / 65%)),
+      var(--wr-ratzlaff-plastic-shadow);
   }
 }
 
 #{$scope} .wr-carousel__toggle {
-
   &:hover {
     --wr-carousel-toggle-color: #{$ink};
-    --wr-carousel-toggle-shadow: #{inset($plastic-edge)}, inset 0 0 0 2px light-dark(transparent, rgb(255 255 255 / 65%)), var(--wr-ratzlaff-plastic-shadow);
+    --wr-carousel-toggle-shadow:
+      #{inset($plastic-edge)}, inset 0 0 0 2px light-dark(transparent, rgb(255 255 255 / 65%)),
+      var(--wr-ratzlaff-plastic-shadow);
   }
 }
 

@@ -2257,7 +2257,9 @@ $patterns: (
 
 // In dark a white shadow runs into a white button, so the page parts them.
 #{$scope} .wr-speed-dial {
-  $parted: 0 0 0 2px light-dark(transparent, #{$page}), 4px 4px 0 light-dark(transparent, #{$ink}),
+  $parted:
+    0 0 0 2px light-dark(transparent, #{$page}),
+    4px 4px 0 light-dark(transparent, #{$ink}),
     2px 2px 0 light-dark(#{$ink}, transparent);
 
   --wr-speed-dial-shadow: #{$parted};
