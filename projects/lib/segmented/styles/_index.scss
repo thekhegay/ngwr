@@ -228,6 +228,11 @@
     }
   }
 
+  // The thumb already ends the chosen cell: a rule after it would be a second line.
+  &__option--selected + &__option {
+    border-inline-start-color: transparent;
+  }
+
   &__icon {
     --wr-icon-size: var(--wr-icon-size-sm);
   }
