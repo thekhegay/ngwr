@@ -545,10 +545,12 @@ describe('wisskho theme', { timeout: COMPILE_TIMEOUT }, () => {
       expect(focused.length).toBeGreaterThan(0);
       for (const value of focused) expect(value).toBe(`inset 0 0 0 2px ${wrong}, 0 0 0 3px ${FOCUS}`);
       const rest = setting('.wr-form-field--invalid', '--wr-wisskho-ring').map(set => set.get('--wr-wisskho-ring'));
+      expect(rest.length).toBeGreaterThan(0);
       for (const value of rest) expect(value).toBe(`inset 0 0 0 2px ${wrong}`);
       const live = setting('.wr-form-field--invalid', '--wr-wisskho-field-edge-hover').map(set =>
         set.get('--wr-wisskho-field-edge-hover')
       );
+      expect(live.length).toBeGreaterThan(0);
       for (const value of live) expect(value).toBe(`color-mix(in oklab, ${wrong}, var(--wr-wisskho-deep) 26%)`);
     });
   });
