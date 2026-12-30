@@ -232,13 +232,13 @@ inject(WrTheme).setName('oxendrup');`,
   };
 
   protected readonly field: readonly Change[] = [
-    { what: 'At rest', how: 'The colour of a card in a 1.5px line, with a 4px corner. 38px tall.' },
+    { what: 'At rest', how: 'The colour of a card in a 1.5px line, with a 4px corner. 42px tall.' },
     { what: 'Under the pointer', how: 'The line turns to the colour of the text.' },
     { what: 'Focused', how: 'A 3px line in the colour of focus over the border.' },
     { what: 'Invalid', how: 'A 2px line in the colour of danger, at rest too, and the error under the field.' },
     { what: 'Invalid and focused', how: 'The 2px line of danger stays, with the line of focus round it.' },
-    { what: 'Disabled', how: 'A sunk tint with no line and muted text.' },
-    { what: 'Read-only', how: 'A sunk tint in a hairline, with full text.' },
+    { what: 'Disabled', how: 'A sunk tint in a hairline, with muted text.' },
+    { what: 'Read-only', how: 'No fill, in a hairline, with full text.' },
   ];
 
   protected readonly roles: readonly Change[] = [
@@ -264,7 +264,7 @@ inject(WrTheme).setName('oxendrup');`,
     },
     { what: 'Braid', how: 'A woven line, 14px tall: between steps, in a progress bar, at the top of a dialog.' },
     { what: 'Signs', how: 'A tag and an alert tell the state without colour: three dots, two, one, or a bar.' },
-    { what: 'Buttons', how: 'A fill with engraving, or a card in a line. 38px tall. A quiet one is underlined.' },
+    { what: 'Buttons', how: 'A fill with engraving, or a card in a line. 40px tall. A quiet one is underlined.' },
     { what: 'Fields', how: 'A card in a 1.5px line. Focus draws 3px over the border.' },
     { what: 'Disabled', how: 'A sunk tint with muted text, at full opacity and with no engraving.' },
     { what: 'Focus', how: 'A 3px ring, 2px off a control, and 3px over the border of a field.' },
