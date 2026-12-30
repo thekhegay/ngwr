@@ -2325,7 +2325,7 @@ $tinted: ();
 #{$scope} .wr-timeline-item {
   --wr-timeline-item-connector: #{$ink};
   --wr-timeline-item-dot-color: #{$ink};
-  --wr-timeline-item-dot-halo: #{$sheet};
+  --wr-timeline-item-dot-halo: #{$paper};
 }
 
 // What is round by habit and not by meaning becomes square.
@@ -2368,4 +2368,9 @@ $tinted: ();
 // The wash behind a dialog hides what is cut off a picture; a mask leaves it seen.
 #{$scope} .wr-image-cropper {
   --wr-image-cropper-backdrop-bg: rgb(0 0 0 / 50%);
+}
+
+// A ring and a halo are the colour of what they lie on.
+#{$scope} .wr-card .wr-timeline-item {
+  --wr-timeline-item-dot-halo: #{$sheet};
 }

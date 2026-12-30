@@ -3385,3 +3385,8 @@ $title-bar: #{$bar} 3px 3px / calc(100% - 6px) 1.625rem no-repeat;
 #{$scope} .wr-btn.wr-transfer__move:is(#{$off}) {
   --wr-btn-color: color-mix(in srgb, #{$muted} 55%, #{$page});
 }
+
+// A ring and a halo are the colour of what they lie on.
+#{$scope} .wr-card .wr-timeline-item {
+  --wr-timeline-item-dot-halo: #{$card};
+}
