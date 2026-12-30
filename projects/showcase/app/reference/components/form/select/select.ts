@@ -82,6 +82,13 @@ export default class SelectComponent {
   /** Tag-mode validator demo: reasonable email check. */
   protected readonly isEmail = (v: string): boolean => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 
+  protected readonly invited = signal<readonly string[]>([]);
+  protected readonly inviteError = signal('');
+
+  protected refuseInvite(text: string): void {
+    this.inviteError.set(`${text} is not an email address.`);
+  }
+
   /** Reactive-forms demo — `formControlName` on `<wr-select>`, no accessor in sight. */
   // Bound so the lint rule's unbound-method check stays satisfied.
   private readonly required = Validators.required.bind(Validators);
@@ -226,6 +233,24 @@ protected readonly planId = (plan: Plan): string => plan.id;
   <wr-option value="cdk">CDK</wr-option>
   <wr-option value="ssr">SSR</wr-option>
 </wr-select>`,
+    keepRejected: `<wr-form-field label="Invite by email" [error]="error()">
+  <wr-select
+    mode="tag"
+    keepRejected
+    [(value)]="invited"
+    [validate]="isEmail"
+    (valueChange)="error.set('')"
+    (tagRejected)="refuse($event)"
+  />
+</wr-form-field>`,
+    keepRejectedTs: `readonly invited = signal<readonly string[]>([]);
+readonly error = signal('');
+
+readonly isEmail = (value: string): boolean => /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(value);
+
+refuse(text: string): void {
+  this.error.set(\`\${text} is not an email address.\`);
+}`,
     tag: `<wr-select mode="tag" placeholder="Add a tag" [(value)]="freeTags" />
 
 <!-- Custom separators, a validator and a cap -->
@@ -550,6 +575,12 @@ categoryId.setValue(2);`,
       description:
         'The open list is near its end or does not fill the panel. Once for each number of options, never while `loading`.',
       type: 'void',
+      default: '—',
+    },
+    {
+      name: '(tagRejected)',
+      description: 'Tag mode: `[validate]` refused this text. Once for each refused piece.',
+      type: 'string',
       default: '—',
     },
     {
