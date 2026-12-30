@@ -1413,7 +1413,7 @@ $bar:
     --wr-tabs-tab-shadow: none;
     --wr-tabs-tab-margin: 0px;
 
-    .wr-tabs__tab--active {
+    > :where(.wr-tabs__strip) > .wr-tabs__tab--active {
       --wr-tabs-color-active: #{$page};
       --wr-tabs-active-bg: #{$ink};
       --wr-focus-ring-color: #{$page};

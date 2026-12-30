@@ -564,7 +564,7 @@ describe('danneburn hooks', { timeout: COMPILE_TIMEOUT }, () => {
     expect(
       declared(
         'tabs',
-        '.wr-tabs--vertical .wr-tabs__tab--active::before, .wr-tabs--vertical .wr-tabs__tab--active::after'
+        '.wr-tabs--vertical > :where(.wr-tabs__strip) > .wr-tabs__tab--active::before, .wr-tabs--vertical > :where(.wr-tabs__strip) > .wr-tabs__tab--active::after'
       ).get('content')
     ).toBe('none');
   });
