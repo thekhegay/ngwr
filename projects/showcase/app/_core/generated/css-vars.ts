@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2928 hook(s) across 123 page(s). A property is here only when the
+ * 2931 hook(s) across 123 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 97 declaration(s) are one component setting
@@ -997,6 +997,7 @@ export const CSS_VARS = {
       { name: "--wr-btn-text-decoration-thickness", default: "auto", scope: ".wr-btn" },
       { name: "--wr-btn-text-transform", default: "inherit", scope: ".wr-btn" },
       { name: "--wr-btn-text-underline-offset", default: "auto", scope: ".wr-btn" },
+      { name: "--wr-btn-translate", default: "none", scope: ".wr-btn" },
     ],
   },
   "reference/components/calendar": {
@@ -2549,6 +2550,7 @@ export const CSS_VARS = {
       { name: "--wr-select-chip-padding-inline-end", default: "var(--wr-space-xs)", scope: ".wr-select", overrides: 1 },
       { name: "--wr-select-chip-padding-inline-start", default: "var(--wr-space-sm)", scope: ".wr-select", overrides: 1 },
       { name: "--wr-select-chip-remove-hover-bg", default: "var(--wr-color-primary-active)", scope: ".wr-select" },
+      { name: "--wr-select-chip-shadow", default: "none", scope: ".wr-select" },
       { name: "--wr-select-chips-gap", default: "var(--wr-space-xs)", scope: ".wr-select", overrides: 1 },
       { name: "--wr-select-clear-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-select" },
       { name: "--wr-select-clear-hover-bg", default: "color-mix(in srgb, var(--wr-color-on-surface) 6%, transparent)", scope: ".wr-select" },
@@ -3287,6 +3289,7 @@ export const CSS_VARS = {
       { name: "--wr-tree-chip-padding-inline-end", default: "var(--wr-space-xs)", scope: ".wr-tree" },
       { name: "--wr-tree-chip-padding-inline-start", default: "var(--wr-space-sm)", scope: ".wr-tree" },
       { name: "--wr-tree-chip-remove-hover-bg", default: "var(--wr-color-primary-active)", scope: ".wr-tree" },
+      { name: "--wr-tree-chip-shadow", default: "none", scope: ".wr-tree" },
       { name: "--wr-tree-chips-gap", default: "var(--wr-space-xs)", scope: ".wr-tree" },
       { name: "--wr-tree-clear-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-tree" },
       { name: "--wr-tree-clear-hover-bg", default: "color-mix(in srgb, var(--wr-color-on-surface) 6%, transparent)", scope: ".wr-tree" },
