@@ -2846,3 +2846,8 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 #{$scope} .wr-bottom-nav__icon > .wr-badge {
   --wr-badge-anchor-offset-y: 0.5625rem;
 }
+
+// Square bars for the hue and the alpha.
+#{$scope} .wr-color-picker {
+  --wr-color-picker-slider-radius: 0px;
+}

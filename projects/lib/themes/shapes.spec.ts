@@ -236,3 +236,20 @@ describe('a bottom nav', () => {
     expect(badge.get('--wr-badge-anchor-offset-y')).toBe('0.5625rem');
   });
 });
+
+describe('a month between the arrows and the parts of a colour picker', () => {
+  it('tanakoike keeps the title of a calendar small enough for one line', () => {
+    const calendar = themeSheet('tanakoike').of('.wr-calendar');
+    expect(calendar.get('--wr-calendar-label-font-size')).toBe('1.125rem');
+    expect(calendar.get('--wr-calendar-label-padding-x')).toBe('0.25rem');
+  });
+
+  it('danneburn rounds the hex field as its other fields', () => {
+    const field = themeSheet('danneburn').of('.wr-color-picker__field');
+    expect(field.get('--wr-color-picker-field-radius')).toBe('var(--wr-border-radius-pill)');
+  });
+
+  it.each(['tufte', 'beckston', 'imhof'])('%s squares the colour bars', theme => {
+    expect(themeSheet(theme).of('.wr-color-picker').get('--wr-color-picker-slider-radius')).toBe('0px');
+  });
+});
