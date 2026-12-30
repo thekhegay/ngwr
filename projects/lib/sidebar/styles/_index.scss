@@ -230,6 +230,8 @@
     position: relative;
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
+    // The lines stand in the middle of a row taller than them.
+    align-content: center;
     align-items: start;
     width: 100%;
     min-height: var(--wr-sidebar-row-height);
