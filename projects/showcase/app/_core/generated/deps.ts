@@ -416,6 +416,7 @@ export const DOC_ROUTES: Readonly<
   "guides/themes/beckston": {"title":"Beckston","kind":"Guide","labels":["Core"],"description":"Whatever goes in order is one thick line: a tick is a stop, and a ring says you are here."},
   "guides/themes/brockinger": {"title":"Brockinger","kind":"Guide","labels":["Core"],"description":"A Swiss poster: paper, ink and one red, with no radius and no shadow."},
   "guides/themes/danneburn": {"title":"Danneburn","kind":"Guide","labels":["Core"],"description":"A standards manual of the seventies: a white page, one round line, capsules and a red lamp."},
+  "guides/themes/dreybass": {"title":"Dreybass","kind":"Guide","labels":["Core"],"description":"Buttons are keys on a 3px edge, two stripes run where something moves, and a dark panel holds what is chosen."},
   "guides/themes/howlivan": {"title":"Howlivan","kind":"Guide","labels":["Core"],"description":"A desktop of the nineties: grey plates in relief, sunk white fields and a blue bar on every window."},
   "guides/themes/imhof": {"title":"Imhof","kind":"Guide","labels":["Core"],"description":"A map on paper: contour lines under the pointer, bars tinted by height and italic headings."},
   "guides/themes/kare": {"title":"Kare","kind":"Guide","labels":["Core"],"description":"Black on white in 1px lines. What is chosen turns into its negative, and where a grey would stand there is a pattern of dots."},

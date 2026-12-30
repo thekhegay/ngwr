@@ -1,0 +1,34 @@
+@use '../../../lib/themes/dreybass';
+
+// What the site draws by hand wears the material of the theme too. Each reader
+// falls back to the default look.
+:root[data-wr-theme='dreybass'] {
+  --ngwr-key-bg: var(--wr-color-surface);
+  --ngwr-key-bg-hover: var(--wr-color-hover);
+  --ngwr-key-border: var(--wr-dreybass-cap-line);
+  --ngwr-key-shadow: 0 2px 0 var(--wr-dreybass-cap-edge);
+  --ngwr-card-shadow: none;
+  --ngwr-tab-active: var(--wr-color-primary-ink);
+  --ngwr-nav-active-bg: var(--wr-dreybass-key);
+  --ngwr-nav-active-hover-bg: var(--wr-dreybass-key);
+  --ngwr-hover-edge: var(--wr-border-strong);
+  --ngwr-hover-bg: var(--wr-color-hover);
+  --ngwr-hover-ink: var(--wr-color-on-surface);
+
+  // The site clears the fill of a first-level row for the bar it draws in the
+  // other themes. A dark label needs the key under it.
+  ngwr-sidebar .wr-sidebar .wr-sidebar__row--active {
+    --wr-sidebar-row-active-bg: var(--wr-dreybass-key);
+  }
+
+  // The column is the panel, not a block of it in a light gutter. These are
+  // the two tones the theme gives a panel.
+  ngwr-sidebar {
+    background: light-dark(#2f2c29, #0f0d0b);
+  }
+
+  // A demo stands on a card, so what reads the ground under it reads the card.
+  :is(ngwr-doc-overview, ngwr-doc-snippet) {
+    --wr-dreybass-ground: var(--wr-dreybass-card);
+  }
+}

@@ -184,6 +184,11 @@
                 "input": "projects/showcase/styles/themes/oxendrup.scss",
                 "bundleName": "theme-oxendrup",
                 "inject": false
+              },
+              {
+                "input": "projects/showcase/styles/themes/dreybass.scss",
+                "bundleName": "theme-dreybass",
+                "inject": false
               }
             ],
             "stylePreprocessorOptions": {
