@@ -1490,7 +1490,9 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-calendar-border-width: 2px;
   --wr-calendar-shadow: #{brush($line)};
   --wr-calendar-day-radius: #{$ball};
-  --wr-calendar-label-font-size: 1.375rem;
+  // A long month and its year stay on one line between the arrows.
+  --wr-calendar-label-font-size: 1.125rem;
+  --wr-calendar-label-padding-x: 0.25rem;
   --wr-calendar-label-font-weight: 700;
   --wr-calendar-label-line-height: 2rem;
   --wr-calendar-label-letter-spacing: -0.03em;

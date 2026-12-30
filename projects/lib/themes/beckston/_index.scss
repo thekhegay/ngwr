@@ -2222,3 +2222,8 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 #{$scope} .wr-card .wr-timeline-item {
   --wr-timeline-item-dot-halo: #{$card};
 }
+
+// Square bars for the hue and the alpha.
+#{$scope} .wr-color-picker {
+  --wr-color-picker-slider-radius: 0px;
+}

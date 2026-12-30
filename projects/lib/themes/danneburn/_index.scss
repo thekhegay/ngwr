@@ -779,6 +779,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-color-picker-field-border-focus: #{$ink};
   --wr-color-picker-field-shadow: none;
   --wr-color-picker-field-focus-shadow: #{line($ink, 2px)};
+  --wr-color-picker-field-radius: var(--wr-border-radius-pill);
 }
 
 #{$scope} .wr-comment-composer {
