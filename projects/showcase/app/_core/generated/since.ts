@@ -184,7 +184,7 @@ export const UPDATED = {
   "reference/components/graph": "17.0.0",
   "reference/components/icon": "16.0.0",
   "reference/components/image-cropper": "17.0.0",
-  "reference/components/input": "17.10.0",
+  "reference/components/input": "17.15.0",
   "reference/components/input-number": "16.6.0",
   "reference/components/input-otp": "16.3.0",
   "reference/components/keyboard": "15.5.0",

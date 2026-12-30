@@ -1031,7 +1031,7 @@ export const API = {
     { name: "(cropped)", description: "Emits a Blob after each drag end, and after `zoom` or `rotation` settles.", type: "Blob" },
     { name: "(loadError)", description: "Fires once when the browser cannot decode the current `src` — a format it does not support, a broken file, a URL that fails. Nothing is rendered for it; show your own message. A new `src` clears the failure.", type: "WrImageLoadError" },
   ],
-  // <input[wrInput], textarea[wrInput]>
+  // <input[wrInput], textarea[wrInput], select[wrInput]>
   WrInput: [
     { name: "(valueInput)", description: "The field's text on every `input` event, typed as a string. A typed replacement for `(input)=\"q.set($any($event.target).value)\"`. An output only: the directive holds no `value`, so `[formField]` and `[(ngModel)]` keep binding to the native element.", type: "string" },
     { name: "size", description: "Control size.", type: "WrInputSize", default: "'md'" },

@@ -28,7 +28,7 @@ import { wrCheckStyles } from 'ngwr/utils';
 import { WrInput } from './directives';
 
 /**
- * Container for `<input wrInput>` + `[wrInputPrefix]` / `[wrInputSuffix]` /
+ * Container for `<input wrInput>` (or `<select wrInput>`) + `[wrInputPrefix]` / `[wrInputSuffix]` /
  * `<wr-password-toggle>` siblings. Renders the border and focus ring; the
  * inner native input drops its own border so it visually melts into the
  * group.
