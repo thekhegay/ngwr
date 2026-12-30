@@ -2824,3 +2824,12 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 #{$scope} .wr-meter-group {
   --wr-meter-group-bar-radius: #{$leaf-box};
 }
+
+// A ring and a halo are the colour of what they lie on.
+#{$scope} .wr-card .wr-avatar-group {
+  --wr-avatar-group-ring-color: #{$card};
+}
+
+#{$scope} .wr-card .wr-timeline-item {
+  --wr-timeline-item-dot-halo: #{$card};
+}
