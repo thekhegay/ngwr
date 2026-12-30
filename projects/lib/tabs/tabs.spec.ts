@@ -443,6 +443,48 @@ describe('WrTabs under a reading direction', () => {
   });
 });
 
+@Component({
+  imports: [WrTabs, WrTab],
+  template: `
+    <wr-tabs>
+      @for (title of titles(); track $index) {
+        <wr-tab [title]="title">{{ title }}</wr-tab>
+      }
+    </wr-tabs>
+  `,
+})
+class DataTabsHost {
+  readonly titles = signal(['One', 'Two']);
+}
+
+describe('WrTabs edge fades follow the tabs', () => {
+  it('re-reads the overflow when tabs are added, removed or relabelled', async () => {
+    const fixture = TestBed.createComponent(DataTabsHost);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const root = fixture.nativeElement as HTMLElement;
+    const strip = root.querySelector<HTMLElement>('[role="tablist"]')!;
+    let content = 200;
+    Object.defineProperty(strip, 'scrollWidth', { get: () => content, configurable: true });
+    Object.defineProperty(strip, 'clientWidth', { value: 200, configurable: true });
+    const faded = (): boolean => root.querySelector('wr-tabs')!.classList.contains('wr-tabs--fade-end');
+    const change = async (width: number, titles: string[]): Promise<void> => {
+      content = width;
+      fixture.componentInstance.titles.set(titles);
+      fixture.detectChanges();
+      await fixture.whenStable();
+      fixture.detectChanges();
+    };
+
+    await change(400, ['One', 'Two', 'Three']);
+    expect(faded()).toBe(true);
+    await change(200, ['One', 'Two']);
+    expect(faded()).toBe(false);
+    await change(400, ['One', 'A much longer second title']);
+    expect(faded()).toBe(true);
+  });
+});
+
 /**
  * The arrows step from where FOCUS is, and in router mode that is the only
  * reading that can work: `activate()` is gated on `!isRouter()` there, so
