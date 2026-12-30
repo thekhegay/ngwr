@@ -5,6 +5,7 @@ import { Pencil, Trash2, Users } from 'lucide';
 import { WrTag } from 'ngwr/badge';
 import { WrButton } from 'ngwr/button';
 import { WrCopyValue } from 'ngwr/copy-value';
+import { WrDateRangePicker, type WrDateRange } from 'ngwr/date-picker';
 import { provideWrIcons, wrLucideIcons } from 'ngwr/icon';
 import { WrInput } from 'ngwr/input';
 import { WrInputNumber } from 'ngwr/input-number';
@@ -13,6 +14,7 @@ import { WrOption, WrSelect } from 'ngwr/select';
 import {
   WrTableCell,
   WrTableColumnChooser,
+  WrTableColumnFilter,
   WrTableEditCell,
   WrTableExpand,
   WrTableGroupHeader,
@@ -56,6 +58,26 @@ interface Row extends Record<string, unknown> {
   email: string;
   role: 'admin' | 'editor' | 'viewer';
 }
+
+interface Bill {
+  id: number;
+  customer: string;
+  due: string;
+  amount: number;
+}
+
+interface AmountRange {
+  from: number | null;
+  to: number | null;
+}
+
+const BILLS: readonly Bill[] = [
+  { id: 1, customer: 'Northwind', due: '2026-11-04', amount: 420 },
+  { id: 2, customer: 'Globex', due: '2026-11-18', amount: 1850 },
+  { id: 3, customer: 'Initech', due: '2026-12-02', amount: 96 },
+  { id: 4, customer: 'Umbrella', due: '2026-12-15', amount: 3200 },
+  { id: 5, customer: 'Hooli', due: '2026-12-28', amount: 760 },
+];
 
 interface PageRow {
   name: string;
@@ -176,6 +198,8 @@ const WIDE_ROWS: readonly Record<string, unknown>[] = [
     WrTable,
     WrTableCell,
     WrTableColumnChooser,
+    WrTableColumnFilter,
+    WrDateRangePicker,
     WrTableEditCell,
     WrTableExpand,
     WrTableGroupHeader,
@@ -580,6 +604,48 @@ readonly rowTone: WrTableRowClass = row => TONES[row['status'] as string] ?? nul
     this.prices.update(all => all.map(item => (item === row ? { ...item, [key]: value } : item)));
   }
 
+  protected readonly dueColumns: WrTableColumns<Bill> = {
+    customer: { title: 'Customer' },
+    due: { title: 'Due' },
+    amount: { title: 'Amount', align: 'end' },
+  };
+  protected readonly duePeriod = signal<WrDateRange | null>(null);
+  protected readonly dueRows = computed<readonly Bill[]>(() => {
+    const [from, to] = this.duePeriod() ?? [null, null];
+    return BILLS.filter(bill => {
+      const due = new Date(`${bill.due}T00:00`);
+      return (!from || due >= from) && (!to || due <= to);
+    });
+  });
+
+  /** Two empty ends are no filter. */
+  protected period(range: WrDateRange | null): WrDateRange | null {
+    return range?.[0] || range?.[1] ? range : null;
+  }
+
+  protected onDueFilter(change: WrTableFilterChange): void {
+    this.duePeriod.set(change.value as WrDateRange | null);
+  }
+
+  protected readonly sumColumns: WrTableColumns<Bill> = {
+    customer: { title: 'Customer' },
+    due: { title: 'Due' },
+    amount: { title: 'Amount', align: 'end' },
+  };
+  protected readonly amounts = signal<AmountRange | null>(null);
+  protected readonly sumRows = computed<readonly Bill[]>(() => {
+    const range = this.amounts();
+    return BILLS.filter(bill => bill.amount >= (range?.from ?? -Infinity) && bill.amount <= (range?.to ?? Infinity));
+  });
+
+  protected amountRange(from: number | null, to: number | null): AmountRange | null {
+    return from === null && to === null ? null : { from, to };
+  }
+
+  protected onSumFilter(change: WrTableFilterChange): void {
+    this.amounts.set(change.value as AmountRange | null);
+  }
+
   protected readonly viewState = signal<WrTableState | null>(null);
   protected readonly savedView = signal<WrTableState | null>(null);
   protected readonly viewColumns: WrTableColumns<Row> = {
@@ -614,6 +680,44 @@ readonly rowTone: WrTableRowClass = row => TONES[row['status'] as string] ?? nul
   }
 
   protected readonly snippets = {
+    periodFilter: `<wr-table [columns]="columns" [items]="rows()" (filterChange)="onFilter($event)">
+  <ng-template wrTableColumnFilter="due" let-value="value" let-apply="apply">
+    <wr-date-range-picker ariaLabel="Due between" size="sm" [value]="value" (valueChange)="apply(period($event))" />
+  </ng-template>
+</wr-table>
+
+// WrTableColumnFilter and WrDateRangePicker go in the component's imports
+protected readonly due = signal<WrDateRange | null>(null);
+
+protected period(range: WrDateRange | null): WrDateRange | null {
+  return range?.[0] || range?.[1] ? range : null;
+}
+
+protected onFilter(change: WrTableFilterChange): void {
+  this.due.set(change.value as WrDateRange | null);
+}`,
+    amountFilter: `<wr-table [columns]="columns" [items]="rows()" (filterChange)="onFilter($event)">
+  <ng-template wrTableColumnFilter="amount" let-value="value" let-apply="apply">
+    <wr-input-number
+      size="sm"
+      ariaLabel="Amount from"
+      placeholder="From"
+      [value]="value?.from ?? null"
+      (valueChange)="apply(amountRange($event, value?.to ?? null))"
+    />
+    <wr-input-number
+      size="sm"
+      ariaLabel="Amount to"
+      placeholder="To"
+      [value]="value?.to ?? null"
+      (valueChange)="apply(amountRange(value?.from ?? null, $event))"
+    />
+  </ng-template>
+</wr-table>
+
+protected amountRange(from: number | null, to: number | null) {
+  return from === null && to === null ? null : { from, to };
+}`,
     basic: `<wr-table [columns]="columns" [items]="rows" />`,
     custom: `<wr-table [columns]="columns" [items]="rows" [(sort)]="sort" (filterChange)="onFilter($event)">
   <ng-template wrTableCell="role" let-value>
@@ -963,6 +1067,34 @@ const columns: WrTableColumns = {
 
   protected readonly templatesApi: readonly DocApiRow[] = [
     {
+      name: '[wrTableColumnFilter]',
+      description:
+        "A column's own filter, by column key, drawn behind the funnel in place of `filterItems`; import `WrTableColumnFilter`. Since v17.15.",
+      type: 'string',
+      default: '—',
+    },
+    {
+      name: 'let-value="value"',
+      description: 'The value in force, `null` when the column is not filtered.',
+      type: 'V | null',
+      default: '—',
+      sub: true,
+    },
+    {
+      name: 'let-apply="apply"',
+      description: 'Set the value. `null`, `undefined`, an empty string and an empty array clear it.',
+      type: '(value: V | null) => void',
+      default: '—',
+      sub: true,
+    },
+    {
+      name: 'let-reset="reset"',
+      description: 'Clear the value.',
+      type: '() => void',
+      default: '—',
+      sub: true,
+    },
+    {
       name: '<ng-template wrTableExpand>',
       description: 'Detail template revealed when a row expands (let-row).',
       type: 'directive',
@@ -1270,6 +1402,13 @@ interface WrTableSelectionContext<T = object> {
   scope: 'page' | 'all';
 }
 
+interface WrTableColumnFilterContext<V = any> {
+  $implicit: V | null;
+  value: V | null;
+  apply: (value: V | null | undefined) => void;
+  reset: () => void;
+}
+
 interface WrTableCellEdit<T = object> {
   row: T;
   key: string;
@@ -1293,6 +1432,7 @@ interface WrTableEditCellContext<T, K extends string> {
 interface WrTableState {
   sort: readonly WrTableSortState[];
   filters: Readonly<Record<string, readonly unknown[]>>;
+  filterValues?: Readonly<Record<string, unknown>>;
   page: number;
   pageSize: number;
   columnOrder: readonly string[];
@@ -1337,7 +1477,7 @@ type WrTableSummaryContext =
     },
     {
       name: 'filterItems',
-      description: 'Non-empty list shows a filter dropdown.',
+      description: 'Non-empty list shows a filter dropdown. See `[wrTableColumnFilter]` for your own.',
       type: 'readonly WrTableFilterItem[]',
       sub: true,
     },

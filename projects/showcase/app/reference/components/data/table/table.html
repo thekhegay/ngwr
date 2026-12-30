@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Table"
-  updated="17.14.0"
+  updated="17.15.0"
   description="Rows of data with sorting, filtering, paging and custom cells."
   [keywords]="['table', 'wr-table', 'wrSortRows', 'wrReadField', 'sort']"
   [labels]="['Component', 'Directive']"
@@ -29,6 +29,65 @@
             <wr-tag [color]="value === 'admin' ? 'danger' : value === 'editor' ? 'primary' : null" transparent>
               {{ value }}
             </wr-tag>
+          </ng-template>
+        </wr-table>
+      </div>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Filter by a period"
+    description="A `[wrTableColumnFilter]` template is a column's own filter, behind the same funnel. The table keeps the value and you filter the rows."
+  >
+    <ngwr-doc-snippet [code]="snippets.periodFilter" language="angular-ts">
+      <div style="width: 100%">
+        <wr-table [columns]="dueColumns" [items]="dueRows()" (filterChange)="onDueFilter($event)">
+          <ng-template wrTableColumnFilter="due" let-value="value" let-apply="apply">
+            <wr-date-range-picker
+              ariaLabel="Due between"
+              size="sm"
+              [value]="value"
+              (valueChange)="apply(period($event))"
+            />
+          </ng-template>
+        </wr-table>
+      </div>
+    </ngwr-doc-snippet>
+    <ul>
+      <li>The template gets <code>value</code>, <code>apply(value)</code> and <code>reset()</code>.</li>
+      <li>
+        <code>apply(null)</code>, an empty string and an empty array clear the filter. The panel shows a Reset button
+        while a value is set.
+      </li>
+      <li>
+        The value is yours and travels in <code>state.filterValues</code>. Plain data survives JSON; a
+        <code>Date</code> comes back as a string.
+      </li>
+    </ul>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Filter by an amount"
+    description="Two number fields make a from and to filter. `filterChange` carries the `value`."
+  >
+    <ngwr-doc-snippet [code]="snippets.amountFilter" language="angular-ts">
+      <div style="width: 100%">
+        <wr-table [columns]="sumColumns" [items]="sumRows()" (filterChange)="onSumFilter($event)">
+          <ng-template wrTableColumnFilter="amount" let-value="value" let-apply="apply">
+            <wr-input-number
+              size="sm"
+              ariaLabel="Amount from"
+              placeholder="From"
+              [value]="value?.from ?? null"
+              (valueChange)="apply(amountRange($event, value?.to ?? null))"
+            />
+            <wr-input-number
+              size="sm"
+              ariaLabel="Amount to"
+              placeholder="To"
+              [value]="value?.to ?? null"
+              (valueChange)="apply(amountRange(value?.from ?? null, $event))"
+            />
           </ng-template>
         </wr-table>
       </div>

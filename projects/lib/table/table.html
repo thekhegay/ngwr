@@ -285,14 +285,20 @@
             }
           }
 
-          @if (col.column.filterItems; as filterItems) {
-            @if (filterItems.length) {
-              <wr-table-filter
-                [items]="filterItems"
-                [column]="headerName(col.column)"
-                (selectionChange)="onFilter(col.key, $event)"
-              />
-            }
+          @if (filterTemplates().get(col.key); as template) {
+            <wr-table-filter
+              [items]="[]"
+              [template]="template"
+              [value]="filterValues()[col.key] ?? null"
+              [column]="headerName(col.column)"
+              (valueApplied)="onColumnFilter(col.key, $event)"
+            />
+          } @else if (col.column.filterItems?.length) {
+            <wr-table-filter
+              [items]="col.column.filterItems ?? []"
+              [column]="headerName(col.column)"
+              (selectionChange)="onFilter(col.key, $event)"
+            />
           }
         </div>
 
