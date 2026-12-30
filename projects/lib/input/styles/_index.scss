@@ -150,40 +150,40 @@
 }
 
 // A closed native select. It takes no pseudo-element, so the chevron is two
-// strokes in the background. A list (`multiple`, `size` above 1) has none. The
-// repeated class outranks the group's own field rules.
+// strokes laid over the ground, which a theme may draw with images of its own. A
+// list (`multiple`, `size` above 1) has none. The repeated class outranks the
+// group's own field rules.
 select.wr-input.wr-input.wr-input:not(
     :where([multiple], [size]:not([size='0'], [size='1'], [size='sm'], [size='md'], [size='lg']))
   ) {
   --_arrow: 0.3125em;
   --_inset: max(0px, calc(var(--wr-input-padding-x) * var(--wr-density-x, 1) - var(--_border-extra)));
+  // rtl-ok: mirrored in the `:dir(rtl)` rule below.
+  --_stroke-1: right calc(var(--_inset) + var(--_arrow)) center;
+  --_stroke-2: right var(--_inset) center;
 
   padding-inline-end: calc(var(--_inset) + 2 * var(--_arrow) + var(--wr-space-xs));
-  background-image:
+  background:
     linear-gradient(
-      to top right,
-      transparent calc(50% - 0.75px),
-      var(--wr-input-chevron) 0 calc(50% + 0.75px),
-      transparent 0
-    ),
+        to top right,
+        transparent calc(50% - 0.75px),
+        var(--wr-input-chevron) 0 calc(50% + 0.75px),
+        transparent 0
+      )
+      var(--_stroke-1) / var(--_arrow) var(--_arrow) no-repeat,
     linear-gradient(
-      to top left,
-      transparent calc(50% - 0.75px),
-      var(--wr-input-chevron) 0 calc(50% + 0.75px),
-      transparent 0
-    );
-  background-size: var(--_arrow) var(--_arrow);
-  background-repeat: no-repeat;
-  // rtl-ok: mirrored in the `:dir(rtl)` rule below.
-  background-position:
-    right calc(var(--_inset) + var(--_arrow)) center,
-    right var(--_inset) center;
+        to top left,
+        transparent calc(50% - 0.75px),
+        var(--wr-input-chevron) 0 calc(50% + 0.75px),
+        transparent 0
+      )
+      var(--_stroke-2) / var(--_arrow) var(--_arrow) no-repeat,
+    var(--_ground, var(--wr-input-bg));
 
   &:dir(rtl) {
-    // rtl-ok: the mirror of the position above.
-    background-position:
-      left var(--_inset) center,
-      left calc(var(--_inset) + var(--_arrow)) center;
+    // rtl-ok: the mirror of the positions above.
+    --_stroke-1: left var(--_inset) center;
+    --_stroke-2: left calc(var(--_inset) + var(--_arrow)) center;
   }
 
   &:not(:disabled) {
@@ -286,12 +286,13 @@ select.wr-input.wr-input.wr-input:where(
   .wr-input {
     // The group draws the border, so the padding gives nothing back.
     --_border-extra: 0px;
+    --_ground: transparent;
 
     // The group's `align-items: stretch` sets the height, so a taller affix
     // still centres the text.
     block-size: auto;
     border: 0;
-    background: transparent;
+    background: var(--_ground);
     box-shadow: none;
 
     &:focus {

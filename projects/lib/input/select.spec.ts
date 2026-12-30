@@ -21,7 +21,7 @@ import { WrInputHarness } from './testing';
 const css = compileSass(`@use 'input/styles';`).replace(/\/\*[\s\S]*?\*\//g, '');
 
 /** The selector of the rule that draws the chevron. */
-const CHEVRON = /(select(?:\.wr-input)+:not\([^{]*)\{[^}]*background-image/.exec(css)![1].trim();
+const [, CHEVRON, PAINT] = /(select(?:\.wr-input)+:not\([^{]*?)\s*\{([^}]*linear-gradient[^}]*)\}/.exec(css)!;
 
 @Component({
   imports: [ReactiveFormsModule, WrFormField, WrFormError, WrInput, WrInputGroup],
@@ -85,6 +85,11 @@ describe('select[wrInput]', () => {
     for (const name of ['.many', '.rows', '.bound']) {
       expect(root.querySelector(name)!.matches(CHEVRON), name).toBe(false);
     }
+  });
+
+  it('lays the chevron over the ground of the field, which a theme may draw with images', () => {
+    expect(PAINT).toMatch(/background:[^;]*linear-gradient[^;]*,\s*var\(--_ground, var\(--wr-input-bg\)\);/);
+    expect(PAINT).not.toContain('background-image');
   });
 
   it('is named, described and marked invalid by its form field', () => {
