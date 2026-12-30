@@ -271,7 +271,7 @@ export const INSTALL = {
       { path: "ngwr/drawer", symbols: ["WR_DRAWER_DATA", "WrDrawer", "WrDrawerClose", "WrDrawerContent", "WrDrawerFooter", "WrDrawerManager", "WrDrawerRef", "WrDrawerTitle"], declarables: ["WrDrawer", "WrDrawerClose", "WrDrawerContent", "WrDrawerFooter", "WrDrawerTitle"], styled: true },
   ],
   "reference/components/dropdown": [
-      { path: "ngwr/dropdown", symbols: ["WrDropdown", "WrDropdownDivider", "WrDropdownItem", "WrDropdownMenu", "WrDropdownSubmenu"], declarables: ["WrDropdown", "WrDropdownDivider", "WrDropdownItem", "WrDropdownMenu", "WrDropdownSubmenu"], styled: true },
+      { path: "ngwr/dropdown", symbols: ["WrDropdown", "WrDropdownDivider", "WrDropdownGroup", "WrDropdownItem", "WrDropdownMenu", "WrDropdownSubmenu"], declarables: ["WrDropdown", "WrDropdownDivider", "WrDropdownGroup", "WrDropdownItem", "WrDropdownMenu", "WrDropdownSubmenu"], styled: true },
   ],
   "reference/components/editor": [
       { path: "ngwr/editor", symbols: ["WrEditor"], declarables: ["WrEditor"], styled: true },

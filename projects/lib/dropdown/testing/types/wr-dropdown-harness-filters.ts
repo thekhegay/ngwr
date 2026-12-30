@@ -30,3 +30,9 @@ export interface WrDropdownItemHarnessFilters extends BaseHarnessFilters {
   /** Match only checked (`true`) or only unchecked (`false`) items. A plain item has no state and never matches. */
   readonly checked?: boolean;
 }
+
+/** Narrows which `wr-dropdown-group` a harness query matches. */
+export interface WrDropdownGroupHarnessFilters extends BaseHarnessFilters {
+  /** Match the group's heading: a string is an exact match, a RegExp is tested. */
+  readonly label?: string | RegExp;
+}

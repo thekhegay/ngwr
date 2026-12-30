@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2911 hook(s) across 123 page(s). A property is here only when the
+ * 2918 hook(s) across 123 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 97 declaration(s) are one component setting
@@ -1673,6 +1673,13 @@ export const CSS_VARS = {
       { name: "--wr-dropdown-divider-height", default: "1px", scope: ".wr-dropdown-divider" },
       { name: "--wr-dropdown-divider-margin-y", default: "var(--wr-space-xs)", scope: ".wr-dropdown-divider" },
       { name: "--wr-dropdown-font-family", default: "var(--wr-font-family-base)", scope: ".wr-dropdown-menu" },
+      { name: "--wr-dropdown-group-border", default: "var(--wr-border-base)", scope: ".wr-dropdown-group" },
+      { name: "--wr-dropdown-group-label-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-dropdown-group" },
+      { name: "--wr-dropdown-group-label-font-size", default: "var(--wr-text-xs)", scope: ".wr-dropdown-group" },
+      { name: "--wr-dropdown-group-label-font-weight", default: "var(--wr-font-weight-semibold)", scope: ".wr-dropdown-group" },
+      { name: "--wr-dropdown-group-label-padding", default: "var(--wr-space-sm) var(--wr-space-md) var(--wr-space-xs)", scope: ".wr-dropdown-group" },
+      { name: "--wr-dropdown-group-margin-top", default: "var(--wr-space-xs)", scope: ".wr-dropdown-group" },
+      { name: "--wr-dropdown-group-padding-top", default: "var(--wr-space-xs)", scope: ".wr-dropdown-group" },
       { name: "--wr-dropdown-item-bg-hover", default: "var(--wr-color-hover)", scope: ".wr-dropdown-item" },
       { name: "--wr-dropdown-item-check-color", default: "var(--wr-dropdown-item-color)", scope: ".wr-dropdown-item" },
       { name: "--wr-dropdown-item-check-size", default: "1rem", scope: ".wr-dropdown-item" },

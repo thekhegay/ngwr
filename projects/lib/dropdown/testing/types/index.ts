@@ -1,1 +1,5 @@
-export type { WrDropdownHarnessFilters, WrDropdownItemHarnessFilters } from './wr-dropdown-harness-filters';
+export type {
+  WrDropdownHarnessFilters,
+  WrDropdownItemHarnessFilters,
+  WrDropdownGroupHarnessFilters,
+} from './wr-dropdown-harness-filters';

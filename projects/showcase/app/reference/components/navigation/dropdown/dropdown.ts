@@ -2,7 +2,14 @@ import { Component, signal } from '@angular/core';
 
 import { ChevronDown, Copy, Download, ExternalLink, Settings, Trash2 } from 'lucide';
 import { WrButton, WrButtonGroup } from 'ngwr/button';
-import { WrDropdown, WrDropdownDivider, WrDropdownItem, WrDropdownMenu, WrDropdownSubmenu } from 'ngwr/dropdown';
+import {
+  WrDropdown,
+  WrDropdownDivider,
+  WrDropdownGroup,
+  WrDropdownItem,
+  WrDropdownMenu,
+  WrDropdownSubmenu,
+} from 'ngwr/dropdown';
 import { wrLucideIcons, provideWrIcons } from 'ngwr/icon';
 
 import DropdownPreview from './dropdown.preview';
@@ -29,6 +36,7 @@ import { API } from '#core/generated/api';
     WrDropdownMenu,
     WrDropdownItem,
     WrDropdownDivider,
+    WrDropdownGroup,
     WrDropdownSubmenu,
     DocPageComponent,
     DocSectionComponent,
@@ -87,6 +95,17 @@ export default class DropdownComponent {
 
 <wr-dropdown-menu #menu>
   <wr-dropdown-item icon="trash" (click)="remove(picked)">Delete</wr-dropdown-item>
+</wr-dropdown-menu>`,
+    groups: `<button wr-btn type="button" [wrDropdown]="menu">Report.pdf</button>
+
+<wr-dropdown-menu #menu>
+  <wr-dropdown-group label="This file">
+    <wr-dropdown-item icon="copy-outline" (click)="copy()">Make a copy</wr-dropdown-item>
+    <wr-dropdown-item icon="download" (click)="download()">Download</wr-dropdown-item>
+  </wr-dropdown-group>
+  <wr-dropdown-group label="Danger zone">
+    <wr-dropdown-item icon="trash" (click)="remove()">Delete</wr-dropdown-item>
+  </wr-dropdown-group>
 </wr-dropdown-menu>`,
     checked: `<button wr-btn type="button" [wrDropdown]="menu">View</button>
 
@@ -161,6 +180,8 @@ export class PanelComponent {}`,
   protected readonly api = API.WrDropdown;
 
   protected readonly itemApi = API.WrDropdownItem;
+
+  protected readonly groupApi = API.WrDropdownGroup;
 
   protected readonly submenuApi = API.WrDropdownSubmenu;
 }
