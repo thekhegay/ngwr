@@ -2129,7 +2129,8 @@ $own-fill: '.wr-tag, .wr-badge, .wr-alert, .wr-btn:not(#{$ghost}), .wr-chip, .wr
 
 // The plane is the mark of the current row: no bar on the guide beside it, and
 // what stands on it takes its label's colour.
-#{$scope} .wr-sidebar__row--active {
+#{$scope} .wr-sidebar__row--active,
+#{$scope} .wr-sidebar__row--active + .wr-sidebar__toggle {
   --wr-sidebar-row-hover-bg: #{$main};
   --wr-sidebar-row-active-indicator: transparent;
   --wr-sidebar-subtitle-color: #{$on-main};
@@ -2154,7 +2155,8 @@ $own-fill: '.wr-tag, .wr-badge, .wr-alert, .wr-btn:not(#{$ghost}), .wr-chip, .wr
   --wr-sidebar-row-active-badge-bg: #{$page};
 }
 
-#{$scope} .wr-sidebar--active-neutral .wr-sidebar__row--active {
+#{$scope} .wr-sidebar--active-neutral .wr-sidebar__row--active,
+#{$scope} .wr-sidebar--active-neutral .wr-sidebar__row--active + .wr-sidebar__toggle {
   --wr-sidebar-row-hover-bg: #{$check};
   --wr-sidebar-subtitle-color: #{$ink};
   --wr-sidebar-chevron: #{$ink};

@@ -7,23 +7,10 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { declarations, declared, selectors, themeSheet } from './spec-theme';
+import { declarations, declared, selectors, THEMES, themeSheet } from './spec-theme';
 
-const THEMES = [
-  'beckston',
-  'brockinger',
-  'danneburn',
-  'howlivan',
-  'imhof',
-  'kare',
-  'oxendrup',
-  'ramsive',
-  'ratzlaff',
-  'rodkovsky',
-  'tanakoike',
-  'tufte',
-  'yamaeda',
-];
+// Compiled while the file loads, which has no timeout.
+THEMES.forEach(themeSheet);
 
 /** What the theme sets on the selectors that end in `end`, under any scope. */
 function setOn(theme: string, end: RegExp): Map<string, string> {

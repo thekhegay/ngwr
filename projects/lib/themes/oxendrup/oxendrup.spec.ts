@@ -189,6 +189,27 @@ describe('oxendrup theme', { timeout: COMPILE_TIMEOUT }, () => {
     }
   });
 
+  it.each(ROLES)('keeps the word of an outlined %s button readable under a press', role => {
+    const ink = colours(`--wr-color-${role}-ink`);
+    const soft = colours(`--wr-color-${role}-soft`);
+    const page = colours('--wr-oxendrup-page');
+    expect(contrast(ink[0], mix(ink[0], soft[0], 0.1))).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(ink[1], mix(page[1], soft[1], 0.4))).toBeGreaterThanOrEqual(4.5);
+    const pressed = setting(`.wr-btn--${role}`, '--wr-btn-bg').map(set => set.get('--wr-btn-bg') ?? '');
+    expect(pressed).toContain(
+      `light-dark(color-mix(in srgb, var(--wr-color-${role}-ink) 10%, var(--wr-color-${role}-soft)), ` +
+        `color-mix(in srgb, var(--wr-oxendrup-page) 40%, var(--wr-color-${role}-soft)))`
+    );
+  });
+
+  it('rings the chosen day and the current sidebar row in the colour of their label', () => {
+    const label = 'var(--wr-color-primary-contrast)';
+    const day = setting('.wr-calendar__day', '--wr-calendar-selected-focus-color');
+    expect(day.map(set => set.get('--wr-calendar-selected-focus-color'))).toEqual([label]);
+    const row = setting('.wr-sidebar__row--active', '--wr-focus-ring-color');
+    expect(row.map(set => set.get('--wr-focus-ring-color'))).toEqual([label]);
+  });
+
   it.each(ROLES)('keeps the ink of %s readable on the page, a card and its tint', role => {
     const ink = colours(`--wr-color-${role}-ink`);
     for (const ground of ['--wr-oxendrup-page', '--wr-oxendrup-card', `--wr-color-${role}-soft`]) {

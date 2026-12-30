@@ -556,6 +556,11 @@ $bare: ':has(> .wr-btn__label:empty)';
   @return ".wr-btn--#{$name}, [color='#{$name}']";
 }
 
+// A tint under a press: deeper in both schemes, so the word keeps 4.5:1 on it.
+@function pressed($word, $tint) {
+  @return light-dark(color-mix(in srgb, #{$word} 10%, #{$tint}), color-mix(in srgb, #{$page} 40%, #{$tint}));
+}
+
 @mixin paint($color, $bg, $border) {
   --wr-btn-color: #{$color};
   --wr-btn-bg: #{$bg};
@@ -634,7 +639,7 @@ $bare: ':has(> .wr-btn__label:empty)';
     }
 
     &:active {
-      @include paint($word, color-mix(in srgb, #{$word} 16%, #{$tint}), $word);
+      @include paint($word, #{pressed($word, $tint)}, $word);
     }
   }
 
@@ -646,7 +651,7 @@ $bare: ':has(> .wr-btn__label:empty)';
     }
 
     &:active {
-      @include paint($word, color-mix(in srgb, #{$word} 16%, #{$tint}), transparent);
+      @include paint($word, #{pressed($word, $tint)}, transparent);
     }
   }
 }
@@ -1469,10 +1474,11 @@ $braid-on: color-mix(in srgb, #{$on-main} 55%, transparent);
     --wr-disabled-opacity: 1;
   }
 
-  // The ring of the focus is blue, on the chosen day too.
+  // The ring of the focus is blue, and the label's colour on the chosen day,
+  // where blue is lost in the fill.
   :is(.wr-calendar__label, .wr-calendar__today, .wr-calendar__nav, .wr-calendar__day, .wr-calendar__chip) {
     --wr-calendar-accent: #{$focus};
-    --wr-calendar-selected-focus-color: #{$focus};
+    --wr-calendar-selected-focus-color: #{$on-main};
   }
 }
 
@@ -1762,7 +1768,8 @@ $braid-ahead: color-mix(in srgb, #{$line} 80%, transparent);
 
 // The fill is the mark of the current row: no bar on the guide beside it, and
 // what stands on it takes its label's colour.
-#{$scope} .wr-sidebar__row--active {
+#{$scope} .wr-sidebar__row--active,
+#{$scope} .wr-sidebar__row--active + .wr-sidebar__toggle {
   --wr-sidebar-row-hover-bg: #{engraved($on-main, $main)};
   --wr-sidebar-row-active-indicator: transparent;
   --wr-sidebar-subtitle-color: #{$on-main};
@@ -1771,6 +1778,14 @@ $braid-ahead: color-mix(in srgb, #{$line} 80%, transparent);
   --wr-sidebar-badge-hover-bg: color-mix(in srgb, #{$on-main} 30%, transparent);
   --wr-sidebar-toggle-hover-bg: color-mix(in srgb, #{$on-main} 22%, transparent);
   --wr-sidebar-toggle-hover-color: #{$on-main};
+}
+
+// The ring of the focus is inset, so it stands on that fill too. On a rail of
+// icons it goes round it.
+#{$scope} .wr-sidebar:not(.wr-sidebar--collapsed, .wr-sidebar--active-neutral) {
+  :is(.wr-sidebar__row--active, .wr-sidebar__row--active + .wr-sidebar__toggle) {
+    --wr-focus-ring-color: #{$on-main};
+  }
 }
 
 // `activeTone="neutral"`: a plate of ink on what is sunk, for a menu beside a
@@ -1783,7 +1798,8 @@ $braid-ahead: color-mix(in srgb, #{$line} 80%, transparent);
   --wr-sidebar-row-active-badge-bg: color-mix(in srgb, #{$ink} 12%, transparent);
 }
 
-#{$scope} .wr-sidebar--active-neutral .wr-sidebar__row--active {
+#{$scope} .wr-sidebar--active-neutral .wr-sidebar__row--active,
+#{$scope} .wr-sidebar--active-neutral .wr-sidebar__row--active + .wr-sidebar__toggle {
   --wr-sidebar-row-hover-bg: color-mix(in srgb, #{$ink} 18%, transparent);
   --wr-sidebar-subtitle-color: #{$ink};
   --wr-sidebar-chevron: #{$ink};

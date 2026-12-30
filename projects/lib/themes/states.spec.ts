@@ -7,7 +7,10 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { declarations, selectors, sheet, themeSheet } from './spec-theme';
+import { declarations, selectors, sheet, THEMES, themeSheet } from './spec-theme';
+
+// Compiled while the file loads, which has no timeout.
+THEMES.forEach(themeSheet);
 
 /** What the theme sets on the selectors that end in `end`, under any scope. */
 function setOn(theme: string, end: RegExp): Map<string, string> {
@@ -85,6 +88,20 @@ describe('the chevron of a chosen row', () => {
   it('ratzlaff draws it in the colour of the open option of a cascader', () => {
     const row = setOn('ratzlaff', /\.wr-cascader__opt--active$/);
     expect(row.get('--wr-cascader-opt-arrow-color')).toBe('var(--wr-ratzlaff-on-row)');
+  });
+});
+
+describe('the arrow of a current sidebar group', () => {
+  it.each([
+    ['howlivan', 'var(--wr-color-primary-contrast)'],
+    ['imhof', 'var(--wr-color-primary-contrast)'],
+    ['kare', 'var(--wr-kare-page)'],
+    ['oxendrup', 'var(--wr-color-primary-contrast)'],
+    ['yamaeda', 'var(--wr-color-primary-contrast)'],
+  ])('%s draws it for the fill of the row beside it', (theme, colour) => {
+    const toggle = setOn(theme, /\] \.wr-sidebar__row--active \+ \.wr-sidebar__toggle$/);
+    expect(toggle.get('--wr-sidebar-chevron')).toBe(colour);
+    expect(toggle.get('--wr-sidebar-toggle-hover-color')).toBeDefined();
   });
 });
 

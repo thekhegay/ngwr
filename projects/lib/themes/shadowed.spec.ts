@@ -7,28 +7,13 @@
 
 import { beforeAll, describe, expect, it } from 'vitest';
 
-import { declarations, entries, selectors, sheet, themeSheet } from './spec-theme';
+import { declarations, entries, selectors, sheet, THEMES, themeSheet } from './spec-theme';
 
 /**
  * A custom property an element declares for itself never inherits, so a theme
  * that sets such a hook on a parent sets nothing: the build passes and the
  * default look stays. A theme sets each hook on the element that declares it.
  */
-const THEMES = [
-  'beckston',
-  'brockinger',
-  'danneburn',
-  'howlivan',
-  'imhof',
-  'kare',
-  'oxendrup',
-  'ramsive',
-  'ratzlaff',
-  'rodkovsky',
-  'tanakoike',
-  'tufte',
-  'yamaeda',
-];
 
 /** What BEM names do not say: an element that sits inside another, or is the same one. */
 const INSIDE: readonly (readonly [prefix: string, ancestor: string])[] = [
