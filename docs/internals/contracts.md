@@ -335,5 +335,6 @@ because it is guidance rather than a plan.
   highlights nothing. A dimmed node that holds the focus is drawn at full
   strength, so its ring is too.
 - `wr-table` selection survives a `search`: rows the search hides stay selected, and the bar's count, its `$implicit` and `toCsv({ selectedOnly })` all use the whole selection, never only the visible part.
+- `wr-table` with a `rowKey` keeps a row's DOM with its record: after a refetch or a sort the focus, an open popup and the state inside a cell or a detail row move with it. Without one they stay with the place.
 - `wr-table` rows tint on hover only when they lead somewhere: a row with a `rowLink`, or every row while `rowClick` is bound. A plain table has no row hover, and `--wr-table-row-hover` only colours those two.
 - `wr-select` closes on Tab from its open trigger, except when a `wrSelectHeader` or `wrSelectFooter` holds a control: then Tab moves into it, since nothing else reaches it from the keyboard. Shift+Tab off the first control returns to the trigger, Tab off the last closes the panel and returns there too. Under `freeText` Tab still closes, because leaving the field commits the query. The slots render in a `.wr-select-frame` beside the listbox, never in it, and only when one is projected.

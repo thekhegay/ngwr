@@ -330,7 +330,7 @@
         }
         @let edit = editing();
         @let links = rowLinks();
-        @for (entry of windowRows(); track entry.id; let i = $index) {
+        @for (entry of windowRows(); track entry.track; let i = $index) {
           @if (entry.kind === 'group') {
             <tr class="wr-table__group-row" [class.wr-table__group-row--collapsed]="entry.group.collapsed">
               <td class="wr-table__group-cell" [attr.colspan]="totalCols()">
