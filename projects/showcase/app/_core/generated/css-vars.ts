@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2926 hook(s) across 123 page(s). A property is here only when the
+ * 2928 hook(s) across 123 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 97 declaration(s) are one component setting
@@ -3142,6 +3142,8 @@ export const CSS_VARS = {
       { name: "--wr-timeline-gap", default: "var(--wr-space-xl)", scope: ".wr-timeline" },
       { name: "--wr-timeline-item-body-margin-top", default: "var(--wr-space-sm)", scope: ".wr-timeline-item" },
       { name: "--wr-timeline-item-connector", default: "var(--wr-border-base)", scope: ".wr-timeline-item" },
+      { name: "--wr-timeline-item-connector-end", default: "-1.25rem", scope: ".wr-timeline-item" },
+      { name: "--wr-timeline-item-connector-start", default: "1rem", scope: ".wr-timeline-item" },
       { name: "--wr-timeline-item-connector-width", default: "1.5px", scope: ".wr-timeline-item" },
       { name: "--wr-timeline-item-content-color", default: "var(--wr-color-on-surface)", scope: ".wr-timeline-item__content" },
       { name: "--wr-timeline-item-content-font-size", default: "var(--wr-text-sm)", scope: ".wr-timeline-item__content" },
