@@ -75,6 +75,7 @@
         <wr-table [columns]="sumColumns" [items]="sumRows()" (filterChange)="onSumFilter($event)">
           <ng-template wrTableColumnFilter="amount" let-value="value" let-apply="apply">
             <wr-input-number
+              mode="number"
               size="sm"
               ariaLabel="Amount from"
               placeholder="From"
@@ -82,6 +83,7 @@
               (valueChange)="apply(amountRange($event, value?.to ?? null))"
             />
             <wr-input-number
+              mode="number"
               size="sm"
               ariaLabel="Amount to"
               placeholder="To"
