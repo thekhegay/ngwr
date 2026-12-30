@@ -72,7 +72,8 @@
     transition: transform var(--wr-transition-base);
   }
 
-  &--open &__chevron {
+  // Through this panel's own header: a closed panel in the body keeps its glyph.
+  &--open > :where(&__header, &__heading) &__chevron {
     transform: rotate(180deg);
   }
 
@@ -84,7 +85,7 @@
     transition: transform var(--wr-transition-base);
   }
 
-  &--open &__plus-bar {
+  &--open > :where(&__header, &__heading) &__plus-bar {
     transform: rotate(90deg);
   }
 
@@ -107,7 +108,7 @@
   }
 
   // The body rule between header and content is part of the frame.
-  &--flat &__body--open {
+  &--flat > &__body--open {
     border-top-width: 0;
   }
 

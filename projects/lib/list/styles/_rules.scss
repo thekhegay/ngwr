@@ -49,7 +49,9 @@
     overflow: hidden;
   }
 
-  &--dividers .wr-list__item:not(:last-child) {
+  // Not the rows of a plain list inside. A child combinator would miss a row an
+  // app's own component wraps.
+  &--dividers .wr-list__item:not(:last-child):not(:where(.wr-list--dividers .wr-list:not(.wr-list--dividers) *)) {
     border-bottom: 1px solid var(--wr-list-divider-color);
   }
 
