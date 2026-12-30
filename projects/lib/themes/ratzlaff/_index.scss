@@ -193,7 +193,7 @@ $intents: (primary, success, warning, danger, info);
     inset 0 1px 1px light-dark(#ffffff, rgb(255 255 255 / 25%));
   --wr-ratzlaff-pressed-shadow: inset 0 2px 5px rgb(0 0 0 / 27%);
   // Dark plastic cannot lighten far under its ink, so the pointer rims it.
-  --wr-ratzlaff-rim: inset 0 0 0 1px light-dark(transparent, rgb(255 255 255 / 55%));
+  --wr-ratzlaff-rim: inset 0 0 0 1px light-dark(transparent, rgb(255 255 255 / 65%));
   // A small round thing of plastic: a box to tick, a step ahead.
   --wr-ratzlaff-bead-image: linear-gradient(
     light-dark(#ffffff, #7a818b),
