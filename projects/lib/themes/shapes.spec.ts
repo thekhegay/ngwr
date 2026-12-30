@@ -221,3 +221,18 @@ describe('the ring of a stacked avatar and the halo of a marker', () => {
     expect(ring).toBe(`var(--wr-${theme}-${card})`);
   });
 });
+
+describe('a bottom nav', () => {
+  it.each([
+    ['tufte', '0px'],
+    ['beckston', 'var(--wr-border-radius-sm)'],
+  ])('%s squares the place of the current icon', (theme, radius) => {
+    const nav = themeSheet(theme).of(':is(.wr-bottom-nav, .wr-bottom-nav__sheet)');
+    expect(nav.get('--wr-bottom-nav-pill-radius')).toBe(radius);
+  });
+
+  it.each(['tufte', 'yamaeda', 'imhof'])('%s hangs the count clear of the top line', theme => {
+    const badge = themeSheet(theme).of('.wr-bottom-nav__icon > .wr-badge');
+    expect(badge.get('--wr-badge-anchor-offset-y')).toBe('0.5625rem');
+  });
+});

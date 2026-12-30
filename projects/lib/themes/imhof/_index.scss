@@ -2841,3 +2841,8 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 #{$scope} .wr-card .wr-timeline-item {
   --wr-timeline-item-dot-halo: #{$card};
 }
+
+// The count hangs lower, clear of the line at the top of the bar.
+#{$scope} .wr-bottom-nav__icon > .wr-badge {
+  --wr-badge-anchor-offset-y: 0.5625rem;
+}
