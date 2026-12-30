@@ -49,3 +49,10 @@ describe('the current dot of a carousel', () => {
     expect(dot.get('--wr-carousel-dot-edge')).toBe('var(--wr-howlivan-card)');
   });
 });
+
+describe('the mask of the image cropper', () => {
+  it.each(THEMES)('%s dims what is cut off by half', theme => {
+    const mask = themeSheet(theme).of('.wr-image-cropper').get('--wr-image-cropper-backdrop-bg');
+    expect(mask).toBe('rgb(0 0 0 / 50%)');
+  });
+});
