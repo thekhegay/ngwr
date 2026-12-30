@@ -403,9 +403,10 @@ describe('WrVirtualScroll', () => {
 
       host.items.set([]);
       await settle();
+      expect(host.nearEnds).toHaveLength(1);
       host.items.set([4, 5, 6]);
       await settle();
-      expect(host.nearEnds).toHaveLength(2);
+      expect(host.nearEnds.map(range => range.total)).toEqual([3, 3]);
     });
 
     it('reads the threshold from its input', async () => {

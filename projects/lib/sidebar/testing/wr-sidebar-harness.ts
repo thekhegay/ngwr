@@ -28,7 +28,7 @@ const REACHABLE = ':not(.wr-sidebar__group-wrap[inert] *)';
  *
  * The current page is asked for separately, across every row, because a
  * collapsed group can hold it: see {@link getCurrentTitles}. A collapsed
- * sidebar is the exception, where `holdsCurrent()` of a group answers.
+ * sidebar is the exception, where `holdsCurrent()` of a top-level group answers.
  *
  * @example
  * ```ts
@@ -114,8 +114,8 @@ export class WrSidebarHarness extends ComponentHarness {
   /**
    * The title of every row marked `aria-current="page"`, in order, whether it
    * is reachable or inside a closed group. In a collapsed sidebar a group's
-   * pages are not under it, so a current one is not listed: ask
-   * `getGroup(title)` for `holdsCurrent()`.
+   * pages are not under it, so a current one is not listed: `holdsCurrent()`
+   * of the top-level group, from `getGroup(title)`, says which group holds it.
    *
    * A list, because the default match is a path prefix: an entry at `['/']`
    * is current on every route unless it asks for an exact match.
