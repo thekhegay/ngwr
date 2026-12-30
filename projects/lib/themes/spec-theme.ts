@@ -1,4 +1,4 @@
-import { readdirSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 import { compileSass, LIB } from '../spec-sass';
@@ -128,7 +128,7 @@ function themeSheet(name: string): ThemeSheet {
   const exact = (selector: string): Map<string, string> => {
     const map = new Map<string, string>();
     for (const rule of themed) {
-      if (rule.media || rule.selector !== selector) continue;
+      if (rule.media || (rule.selector !== selector && !selectors(rule.selector).includes(selector))) continue;
       for (const [property, value] of declarations(rule.body)) map.set(property, value);
     }
     return map;
@@ -136,5 +136,8 @@ function themeSheet(name: string): ThemeSheet {
   return { scope, all, themed, root: exact(scope), of: selector => exact(`${scope} ${selector}`) };
 }
 
-export { declarations, declared, entries, rules, selectors, sheet, strip, themeSheet };
+/** Every theme that ships. */
+const THEMES = readdirSync(join(LIB, 'themes')).filter(name => existsSync(join(LIB, 'themes', name, '_index.scss')));
+
+export { declarations, declared, entries, rules, selectors, sheet, strip, THEMES, themeSheet };
 export type { Rule, ThemeSheet };
