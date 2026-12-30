@@ -7,6 +7,8 @@ import { Subject } from 'rxjs';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { COMPILE_TIMEOUT, compileSass } from '../spec-sass';
+
 import { WrKnob } from './knob';
 
 @Component({
@@ -247,6 +249,15 @@ describe('WrKnob', () => {
     fixture.detectChanges();
     expect(root().querySelector('.wr-knob__text')).toBeNull();
   });
+
+  it(
+    'leaves no room for a suffix it does not have',
+    () => {
+      expect(root().querySelector('.wr-knob__suffix')?.matches(':empty')).toBe(true);
+      expect(compileSass("@use 'knob/styles';")).toMatch(/\.wr-knob__suffix:empty\s*\{\s*display:\s*none;/);
+    },
+    COMPILE_TIMEOUT
+  );
 
   it('lets the browser decide which way the value and its unit read', () => {
     // ⚠️ This one guards the MECHANISM, not the rendering. jsdom runs no BiDi
