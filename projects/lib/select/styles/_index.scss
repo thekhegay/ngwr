@@ -488,6 +488,19 @@
     color: var(--wr-select-chip-more-color);
   }
 
+  // On the chip itself, so it wins over a colour set higher up. The fill is
+  // drained and not replaced, since a theme may draw a chip with it.
+  &--disabled &__chip {
+    --wr-select-chip-color: var(--wr-color-on-surface-muted);
+    --wr-select-chip-more-color: var(--wr-color-on-surface-muted);
+
+    filter: grayscale(1);
+  }
+
+  &--disabled &__chip-remove {
+    display: none;
+  }
+
   &__clear {
     // Never shrink: the chips box is allowed to grow into the whole row, so the
     // × has to hold its own size against it.
