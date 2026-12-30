@@ -335,6 +335,12 @@ $roles: (
     #{$flap};
 }
 
+// A fill of `$fill` that draws the line of 2px it lies over, on all four sides.
+@function framed($fill) {
+  @return linear-gradient(#{$line} 2px, transparent 0 calc(100% - 2px), #{$line} 0),
+    linear-gradient(90deg, #{$line} 2px, transparent 0 calc(100% - 2px), #{$line} 0), #{$fill};
+}
+
 // The arrow of the theme in a square of `$size` px that starts `$x` and `$y`
 // px into its box: a shaft and two arms that meet in a point, each a line of
 // 3.6 on a grid of 24. `$back` turns it to point at the start of the line.
@@ -1539,7 +1545,7 @@ $blank: "[placeholder='']:not(:disabled, [readonly])";
 #{$scope} .wr-slider {
   --wr-slider-track: #{$card};
   // The fill lies over the line of the track, so it draws the line again.
-  --wr-slider-fill: linear-gradient(#{$line} 2px, transparent 0 calc(100% - 2px), #{$line} 0), #{$main};
+  --wr-slider-fill: #{framed($main)};
   --wr-slider-track-height: 14px;
   --wr-slider-track-radius: 0px;
   --wr-slider-track-shadow: #{inset($line, 2px)};
@@ -1574,7 +1580,6 @@ $blank: "[placeholder='']:not(:disabled, [readonly])";
 
   // On its side the handle lies across the track.
   &:is(.wr-slider--vertical, [orientation='vertical']) {
-    --wr-slider-fill: linear-gradient(90deg, #{$line} 2px, transparent 0 calc(100% - 2px), #{$line} 0), #{$main};
     --wr-slider-thumb-width: 1.75rem;
     --wr-slider-thumb-height: 0.875rem;
 
@@ -1638,9 +1643,10 @@ $blank: "[placeholder='']:not(:disabled, [readonly])";
     --wr-progress-bar: linear-gradient(to right, #{$line} 0 2px, #{$fill} 0);
   }
 
-  // What runs with no end has no end to mark.
+  // What runs with no end lies over the line of the track, and has an end on
+  // both sides.
   &.wr-progress--indeterminate {
-    --wr-progress-bar: #{$fill};
+    --wr-progress-bar: #{framed($fill)};
   }
 }
 
@@ -1977,6 +1983,9 @@ $blank: "[placeholder='']:not(:disabled, [readonly])";
   --wr-sidebar-color: #{$ink};
   --wr-sidebar-guide: color-mix(in srgb, #{$ink} 40%, transparent);
   --wr-sidebar-gap: 0px;
+  --wr-sidebar-padding: var(--wr-space-sm) 0;
+  --wr-sidebar-slot-padding: var(--wr-space-lg);
+  --wr-sidebar-row-padding-x: var(--wr-space-lg);
   --wr-sidebar-row-height: 2.875rem;
   --wr-sidebar-row-radius: 0px;
   --wr-sidebar-badge-radius: 0px;
@@ -2299,6 +2308,12 @@ $blank: "[placeholder='']:not(:disabled, [readonly])";
   .wr-bar-chart__value {
     --wr-bar-chart-value-color: #{$ink};
   }
+}
+
+// Plain bars are the flap, and grey in the dark scheme, so a yellow one leads.
+// The chip over a bar lies outside the chart and takes the colour by itself.
+#{$scope} :is(.wr-bar-chart:not(.wr-bar-chart--series), .wr-bar-chart__tooltip) {
+  --wr-chart-1: light-dark(#1b1b1b, #8a8a82);
 }
 
 // The component draws 1px past the end of each inner piece of a pile.
