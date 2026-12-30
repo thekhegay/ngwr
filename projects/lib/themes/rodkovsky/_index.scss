@@ -2406,7 +2406,7 @@ $surfaces: ':is(.wr-card, .wr-layout, .wr-table, .wr-dialog-panel, .wr-drawer__p
 }
 
 // A hint under a step is quieter than its label.
-#{$scope} .wr-stepper__optional {
+#{$scope} :is(.wr-stepper__description, .wr-stepper__optional) {
   --wr-stepper-muted: #{$muted};
   --wr-stepper-hint-font-weight: 400;
 }
