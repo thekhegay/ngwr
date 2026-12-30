@@ -767,6 +767,8 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-input-otp-focus-shadow: none;
   --wr-input-otp-cell-font-family: #{$cap};
   --wr-input-otp-cell-font-weight: 700;
+  // Half of it moves the figure down, and it grows with the figure.
+  --wr-input-otp-cell-padding-top: #{lift(0.28em)};
   --wr-input-otp-disabled-bg: var(--wr-rodkovsky-field-off);
   --wr-input-otp-disabled-color: #{$muted};
 
@@ -785,6 +787,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   .wr-input-otp__cell:focus {
     --wr-input-otp-bg: #{$blue};
     --wr-input-otp-color: #{$on-blue};
+  }
+
+  .wr-input-otp__cell:disabled {
+    --wr-input-otp-border: var(--wr-rodkovsky-edge-off);
+    --wr-input-otp-shadow: inset 0 0 0 2px var(--wr-rodkovsky-edge-off);
   }
 }
 

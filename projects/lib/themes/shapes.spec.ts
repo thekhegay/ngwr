@@ -7,7 +7,7 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { declarations, selectors, themeSheet } from './spec-theme';
+import { declarations, declared, selectors, themeSheet } from './spec-theme';
 
 const THEMES = [
   'beckston',
@@ -367,5 +367,21 @@ describe('a floating button of kare', () => {
   ])('%s parts its shadow from the button in dark', (selector, hook) => {
     const shadow = themeSheet('kare').of(selector).get(hook);
     expect(shadow).toContain('0 0 0 2px light-dark(transparent, var(--wr-kare-page))');
+  });
+});
+
+describe('a code of rodkovsky', () => {
+  it('lowers its figures into the middle of the cell', () => {
+    const otp = themeSheet('rodkovsky').of('.wr-input-otp');
+    expect(otp.get('--wr-input-otp-cell-padding-top')).toBe('calc(0.28em * var(--wr-rodkovsky-lift))');
+    const cell = declared('input-otp', '.wr-input-otp__cell');
+    expect(cell.get('padding')).toBe('var(--wr-input-otp-cell-padding-top) 0 0');
+    expect(declared('input-otp', '.wr-input-otp').get('--wr-input-otp-cell-padding-top')).toBe('0px');
+  });
+
+  it('frames a disabled cell as other disabled fields', () => {
+    const cell = themeSheet('rodkovsky').of('.wr-input-otp .wr-input-otp__cell:disabled');
+    expect(cell.get('--wr-input-otp-border')).toBe('var(--wr-rodkovsky-edge-off)');
+    expect(cell.get('--wr-input-otp-shadow')).toBe('inset 0 0 0 2px var(--wr-rodkovsky-edge-off)');
   });
 });
