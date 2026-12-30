@@ -8,7 +8,7 @@ import { Subject } from 'rxjs';
 import { provideWrIcons, wrSvgIcon } from 'ngwr/icon';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { compileSass } from '../spec-sass';
+import { compileSass, matchedDeclarations } from '../spec-sass';
 
 import { WrTabsRouting } from './router/tabs-routing';
 import { WrTab } from './tab';
@@ -1171,5 +1171,41 @@ describe('WrTabs with no tab content', () => {
     } finally {
       style.remove();
     }
+  });
+});
+
+describe('WrTabs inside a panel of vertical tabs', () => {
+  @Component({
+    imports: [WrTabs, WrTab],
+    template: `
+      <wr-tabs orientation="vertical">
+        <wr-tab key="account" title="Account">
+          <wr-tabs>
+            <wr-tab key="profile" title="Profile">Name</wr-tab>
+          </wr-tabs>
+        </wr-tab>
+      </wr-tabs>
+    `,
+  })
+  class NestedHost {}
+
+  it('stay horizontal', async () => {
+    const css = compileSass(`@use 'tabs/styles';`);
+    const fixture = TestBed.createComponent(NestedHost);
+    await fixture.whenStable();
+    const outer = (fixture.nativeElement as HTMLElement).querySelector('wr-tabs')!;
+    const inner = outer.querySelector('wr-tabs')!;
+    // As the fades of a strip that overflows would mark the outer host.
+    outer.classList.add('wr-tabs--fade-start', 'wr-tabs--fade-end');
+    const styles = (host: Element, part: string): Map<string, string> =>
+      matchedDeclarations(css, host.querySelector(part)!);
+
+    expect(styles(outer, '.wr-tabs__strip').get('flex-direction')).toBe('column');
+    expect(styles(outer, '.wr-tabs__tab').has('border-inline-end')).toBe(true);
+    expect(styles(inner, '.wr-tabs__strip').has('flex-direction')).toBe(false);
+    expect(styles(inner, '.wr-tabs__strip').get('--wr-tabs-fade-start')).toBe('0px');
+    expect(styles(inner, '.wr-tabs__tab').has('border-inline-end')).toBe(false);
+    expect(styles(inner, '.wr-tabs__panel').has('padding-inline-start')).toBe(false);
+    fixture.destroy();
   });
 });

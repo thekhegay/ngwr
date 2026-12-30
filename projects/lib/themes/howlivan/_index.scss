@@ -1913,11 +1913,11 @@ $own-fill: '.wr-tag, .wr-badge, .wr-alert, .wr-btn:not(#{$ghost}), .wr-chip, .wr
     --wr-tabs-padding-y: 0.46875rem;
   }
 
-  &.wr-tabs--sm .wr-tabs__tab--active {
+  &.wr-tabs--sm > :where(.wr-tabs__strip) > .wr-tabs__tab--active {
     --wr-tabs-padding-y: 0.28125rem;
   }
 
-  &.wr-tabs--lg .wr-tabs__tab--active {
+  &.wr-tabs--lg > :where(.wr-tabs__strip) > .wr-tabs__tab--active {
     --wr-tabs-padding-y: 0.59375rem;
   }
 
@@ -1938,7 +1938,7 @@ $own-fill: '.wr-tag, .wr-badge, .wr-alert, .wr-btn:not(#{$ghost}), .wr-chip, .wr
     --wr-tabs-tab-bg: transparent;
     --wr-tabs-active-bg: #{$check};
 
-    .wr-tabs__tab--active {
+    > :where(.wr-tabs__strip) > .wr-tabs__tab--active {
       --wr-tabs-tab-shadow: #{$press};
       --wr-tabs-hover-bg: #{$check};
     }
@@ -1946,7 +1946,7 @@ $own-fill: '.wr-tag, .wr-badge, .wr-alert, .wr-btn:not(#{$ghost}), .wr-chip, .wr
     &,
     &.wr-tabs--sm,
     &.wr-tabs--lg {
-      .wr-tabs__tab--active {
+      > :where(.wr-tabs__strip) > .wr-tabs__tab--active {
         --wr-tabs-padding-y: 0.3125rem;
       }
     }

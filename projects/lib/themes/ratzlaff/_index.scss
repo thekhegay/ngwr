@@ -1571,7 +1571,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-tabs-tab-shadow: #{inset(var(--wr-ratzlaff-edge))};
 }
 
-#{$scope} .wr-tabs:not(.wr-tabs--vertical) .wr-tabs__tab {
+#{$scope} .wr-tabs:not(.wr-tabs--vertical) > :where(.wr-tabs__strip) > .wr-tabs__tab {
   $pill: var(--wr-border-radius-pill);
 
   &:first-child {

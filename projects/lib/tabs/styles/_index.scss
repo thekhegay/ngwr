@@ -151,11 +151,12 @@
     }
   }
 
-  &--fade-start &__strip {
+  // Child combinators all the way: tabs in a panel keep their own orientation and fades.
+  &--fade-start > &__strip {
     --wr-tabs-fade-start: var(--wr-tabs-fade);
   }
 
-  &--fade-end &__strip {
+  &--fade-end > &__strip {
     --wr-tabs-fade-end: var(--wr-tabs-fade);
   }
 
@@ -292,7 +293,7 @@
     display: flex;
   }
 
-  &--vertical &__strip {
+  &--vertical > &__strip {
     flex: 0 0 auto;
     flex-direction: column;
     inline-size: var(--wr-tabs-strip-width);
@@ -311,12 +312,12 @@
   }
 
   // The cap stands on a line under the strip, which a column does not have.
-  &--vertical &__tab--active::before,
-  &--vertical &__tab--active::after {
+  &--vertical > :where(&__strip) > &__tab--active::before,
+  &--vertical > :where(&__strip) > &__tab--active::after {
     content: none;
   }
 
-  &--vertical &__tab {
+  &--vertical > :where(&__strip) > &__tab {
     border-bottom-width: 0;
     border-inline-end: var(--wr-tabs-indicator-width) solid transparent;
     text-align: start;
@@ -334,7 +335,7 @@
     }
   }
 
-  &--vertical &__panel {
+  &--vertical > &__panel {
     flex: 1 1 0;
     min-width: 0;
     padding-top: 0;

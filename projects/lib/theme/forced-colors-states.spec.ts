@@ -29,7 +29,11 @@ const CASES: readonly [entry: string, selector: string, declaration: RegExp][] =
   ['slider', '.wr-slider__fill', /background: Highlight/],
   ['sidebar', '.wr-sidebar__list .wr-sidebar__row--active::before', /background: Highlight/],
   ['tabs', '.wr-tabs__tab.wr-tabs__tab--active', /border-bottom-color: Highlight/],
-  ['tabs', '.wr-tabs--vertical .wr-tabs__tab.wr-tabs__tab--active', /border-inline-end-color: Highlight/],
+  [
+    'tabs',
+    '.wr-tabs--vertical > :where(.wr-tabs__strip) > .wr-tabs__tab.wr-tabs__tab--active',
+    /border-inline-end-color: Highlight/,
+  ],
   ['segmented', '.wr-segmented--mounted .wr-segmented__thumb', /transition: none/],
   ['calendar', '.wr-calendar__day--selected', /background: Highlight/],
   [
