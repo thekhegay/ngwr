@@ -13,6 +13,8 @@
     [format]="timeFormat()"
     [showSeconds]="showSeconds()"
     [step]="step()"
+    [minTime]="timeBounds().min"
+    [maxTime]="timeBounds().max"
     [readonly]="readonly()"
     (valueChange)="onTimeChange($event)"
   />

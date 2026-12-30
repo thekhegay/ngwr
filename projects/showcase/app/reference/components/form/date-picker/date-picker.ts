@@ -62,6 +62,7 @@ export default class DatePickerPageComponent {
 
   protected readonly datetime = signal<Date | null>(null);
   protected readonly datetimeSeconds = signal<Date | null>(null);
+  protected readonly deliveryAt = signal<Date | null>(null);
 
   protected readonly month = signal<Date | null>(null);
   protected readonly quarter = signal<Date | null>(null);
@@ -157,6 +158,16 @@ export default class DatePickerPageComponent {
   [showSeconds]="true"
   [step]="5"
   [(value)]="when"
+/>`,
+
+    timeBounds: `<wr-date-picker
+  mode="datetime"
+  timeFormat="24h"
+  minTime="09:00"
+  maxTime="18:00"
+  [step]="15"
+  [min]="today"
+  [(value)]="deliveryAt"
 />`,
 
     periods: `<wr-date-picker mode="month" [(value)]="month" />

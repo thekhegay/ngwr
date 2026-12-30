@@ -48,6 +48,7 @@ import {
 } from './internal/input-refusal';
 import { usePickerText, wrPickerPeriod } from './internal/period-text';
 import { tabLeavesPane } from './internal/tab-out';
+import { type WrTimeBounds, dateWithin, parseTimeBound } from './internal/time-bounds';
 import { WrTimePanel } from './internal/time-panel';
 import { wrPickerAdapter, wrPickerPanelInjector } from './internal/zoned-adapter';
 import type {
@@ -205,6 +206,21 @@ export class WrDatePicker<F extends WrDatePickerValueFormat = 'date'> implements
   readonly max = input<Date | string | undefined>(undefined);
 
   /**
+   * Earliest time of day, `'HH:mm'` on a 24-hour clock, in `time` and
+   * `datetime` mode, on every day alike and to the minute. Typed text before it
+   * is refused (`minTime`), and the panel's steppers and boxes do not go there.
+   * A value set by the app is shown as it is. Other strings are no bound. A
+   * range over midnight (`22:00` to `06:00`) is not supported.
+   */
+  readonly minTime = input<string | null>(null);
+
+  /**
+   * Latest time of day, `'HH:mm'` on a 24-hour clock: the upper end of
+   * {@link minTime}, refused as `maxTime`.
+   */
+  readonly maxTime = input<string | null>(null);
+
+  /**
    * Predicate to disable specific dates (forwarded to the calendar). Ignored in
    * `time` mode. Called with a `Date` at local midnight under either `valueFormat`.
    */
@@ -311,6 +327,10 @@ export class WrDatePicker<F extends WrDatePickerValueFormat = 'date'> implements
 
   private readonly minDate = computed(() => toBound(this.min()));
   private readonly maxDate = computed(() => toBound(this.max()));
+  private readonly timeBounds = computed<WrTimeBounds>(() => ({
+    min: parseTimeBound(this.minTime()),
+    max: parseTimeBound(this.maxTime()),
+  }));
 
   /**
    * The held day on the host as `data-day`, for a test or a stylesheet: empty
@@ -681,6 +701,7 @@ export class WrDatePicker<F extends WrDatePickerValueFormat = 'date'> implements
       minTime();
       maxTime();
       this.dateFilter();
+      this.timeBounds();
       untracked(() => this.rereadRefused());
     });
 
@@ -732,9 +753,12 @@ export class WrDatePicker<F extends WrDatePickerValueFormat = 'date'> implements
       // A readonly picker refuses the write wherever it comes from, so the panel's own
       // steppers and boxes refuse it too rather than moving digits the model never takes.
       ref.setInput('readonly', this.readonly());
+      const bounds = this.timeBounds();
+      ref.setInput('minTime', bounds.min);
+      ref.setInput('maxTime', bounds.max);
       // An emptied picker is pushed whatever the panel last gave: it may never have given one.
       const value = this.date();
-      if (!value || value !== this.lastFromPanel) ref.setInput('value', value ?? this.adapter.today());
+      if (!value || value !== this.lastFromPanel) ref.setInput('value', value ?? this.startOfPanel(bounds));
     });
 
     // The datetime panel had no live sync at all: a date typed into the field
@@ -748,6 +772,7 @@ export class WrDatePicker<F extends WrDatePickerValueFormat = 'date'> implements
       ref.setInput('min', this.minDate());
       ref.setInput('max', this.maxDate());
       ref.setInput('dateFilter', this.dateFilter());
+      ref.setInput('timeBounds', this.timeBounds());
       ref.setInput('timeFormat', this.timeFormat());
       ref.setInput('showSeconds', this.showSeconds());
       ref.setInput('step', this.step());
@@ -1145,7 +1170,9 @@ export class WrDatePicker<F extends WrDatePickerValueFormat = 'date'> implements
     ref.setInput('step', this.step());
     ref.setInput('autoFocus', this.autoFocusPanel);
     ref.setInput('readonly', this.readonly());
-    ref.setInput('value', this.date() ?? this.adapter.today());
+    ref.setInput('minTime', this.timeBounds().min);
+    ref.setInput('maxTime', this.timeBounds().max);
+    ref.setInput('value', this.date() ?? this.startOfPanel(this.timeBounds()));
     this.timeRef.set(ref);
     ref.instance.value.subscribe((next: Date | null) => {
       if (!next) return;
@@ -1161,6 +1188,7 @@ export class WrDatePicker<F extends WrDatePickerValueFormat = 'date'> implements
     ref.setInput('min', this.minDate());
     ref.setInput('max', this.maxDate());
     ref.setInput('dateFilter', this.dateFilter());
+    ref.setInput('timeBounds', this.timeBounds());
     ref.setInput('timeFormat', this.timeFormat());
     ref.setInput('showSeconds', this.showSeconds());
     ref.setInput('step', this.step());
@@ -1251,18 +1279,26 @@ export class WrDatePicker<F extends WrDatePickerValueFormat = 'date'> implements
 
   // Helpers
 
+  /** What the time panel shows while nothing is picked: now, moved inside the time bounds. */
+  private startOfPanel(bounds: WrTimeBounds): Date {
+    return dateWithin(this.adapter, this.adapter.today(), bounds);
+  }
+
   private outOfBounds(date: Date): WrDateInputError | null {
-    if (this.mode() === 'time') return null;
+    const mode = this.mode();
+    if (mode === 'time') return this.refusals.outOfTime(date, this.timeBounds());
     // Covers `dateFilter` as well as the bounds — the calendar disables filtered
     // days, so accepting them from the keyboard made the two entry paths
     // disagree. Same check, same reason, as `wr-date-range-picker`.
     // A period is refused as its chip is disabled: only when every day in it is.
     const period = this.period();
-    return this.refusals.outOfBounds(
+    const refusal = this.refusals.outOfBounds(
       date,
       { min: this.minDate(), max: this.maxDate(), filter: this.dateFilter() },
       period ? wrPeriodEnd(this.adapter, date, period) : date
     );
+    if (refusal || mode !== 'datetime') return refusal;
+    return this.refusals.outOfTime(date, this.timeBounds());
   }
 
   private sameValue(a: Date | string | null, b: Date | string | null): boolean {
