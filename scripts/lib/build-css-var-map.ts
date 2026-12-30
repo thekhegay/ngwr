@@ -151,6 +151,7 @@ const DEFAULTED_WHERE_READ = new Set([
   '--wr-dialog-title-padding',
   '--wr-dialog-content-padding',
   '--wr-dialog-footer-padding',
+  '--wr-table-selection-bar-inset',
 ]);
 
 /** The fallback of the first `var(<name>, …)` in `src`. */
@@ -202,7 +203,8 @@ function declarationsIn(file: string): { declarations: RawDeclaration[]; blocks:
     let value = text.slice(colon + 1).trim();
     if (value === 'initial') {
       if (!DEFAULTED_WHERE_READ.has(name)) return;
-      value = fallbackOf(src, name);
+      // A measured value the component inlines is private: the default is what follows it.
+      value = fallbackOf(src, name).replace(/^var\(--_[a-z-]+,\s*(.*)\)$/, '$1');
     }
     const scope = stack.length > 0 ? stack[stack.length - 1].selector : '';
     out.push({
