@@ -437,9 +437,16 @@
     height: auto;
     min-height: var(--wr-calendar-cell-size);
     line-height: var(--wr-leading-tight);
+
+    // The lamp of today takes a line of its own between the number and the content.
+    &.wr-calendar__day--today::after {
+      position: static;
+      flex: none;
+    }
   }
 
   &__day-content {
+    order: 1;
     max-width: 100%;
     overflow: hidden;
     font-size: var(--wr-calendar-day-content-font-size);

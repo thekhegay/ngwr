@@ -488,3 +488,11 @@ describe('the arrows of a carousel and the handle of a compare', () => {
     expect(nav.get('--wr-carousel-nav-shadow')).toBe(turned);
   });
 });
+
+describe('today in a calendar with content in its days', () => {
+  it('puts the lamp between the number and the content', () => {
+    const lamp = declared('calendar', '.wr-calendar__day--custom.wr-calendar__day--today::after');
+    expect(lamp.get('position')).toBe('static');
+    expect(declared('calendar', '.wr-calendar__day-content').get('order')).toBe('1');
+  });
+});
