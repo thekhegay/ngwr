@@ -3,7 +3,7 @@
   description="A multi-step flow with numbered headers."
   [keywords]="['stepper', 'wizard', 'wr-stepper']"
   [labels]="['Composite']"
-  updated="17.7.0"
+  updated="17.15.0"
 >
   <ngwr-doc-overview><ngwr-stepper-preview /></ngwr-doc-overview>
 
@@ -132,6 +132,30 @@
           </wr-step>
           <wr-step label="Confirm">
             <p>Review and submit.</p>
+          </wr-step>
+        </wr-stepper>
+      </div>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Compact"
+    description="With `compact`, a narrow stepper keeps its row: a number for each step and the label of the current one. A screen reader still gets every step's name and state."
+  >
+    <ngwr-doc-snippet code='<wr-stepper compact [(active)]="step">…</wr-stepper>'>
+      <div style="width: 340px; max-width: 100%">
+        <wr-stepper compact [(active)]="compact">
+          <wr-step label="Contract">
+            <p>Number and date of the contract.</p>
+          </wr-step>
+          <wr-step label="Parties">
+            <p>Who signs it.</p>
+          </wr-step>
+          <wr-step label="Payment schedule" status="error">
+            <p>The first payment has no date.</p>
+          </wr-step>
+          <wr-step label="Review">
+            <p>Check and send.</p>
           </wr-step>
         </wr-stepper>
       </div>

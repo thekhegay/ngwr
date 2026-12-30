@@ -35,6 +35,7 @@ export default class StepperPageComponent {
   protected readonly status = signal(1);
   protected readonly vertical = signal(0);
   protected readonly narrow = signal(0);
+  protected readonly compact = signal(1);
   protected readonly linearStepper = viewChild<WrStepper>('linearStepper');
 
   protected linearNext(): void {
@@ -139,6 +140,12 @@ async save(next: number): Promise<void> {
       description: 'Turn vertical when the stepper itself is narrow.',
       type: 'boolean',
       default: 'true',
+    },
+    {
+      name: 'compact',
+      description: "In a narrow box, keep the row and draw only the current step's label.",
+      type: 'boolean',
+      default: 'false',
     },
     {
       name: 'optionalLabel',
