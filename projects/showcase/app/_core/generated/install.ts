@@ -560,6 +560,13 @@ export const INSTALL = {
   "reference/utils/wr-element-size": [
       { path: "ngwr/utils", symbols: ["wrElementSize"], declarables: [], styled: false },
   ],
+  "reference/utils/wr-focus-first-invalid": [
+      { path: "ngwr/button", symbols: ["WrButton"], declarables: ["WrButton"], styled: true },
+      { path: "ngwr/collapse", symbols: ["WrCollapse"], declarables: ["WrCollapse"], styled: true },
+      { path: "ngwr/form", symbols: ["WrFormField"], declarables: ["WrFormField"], styled: true },
+      { path: "ngwr/input", symbols: ["WrInput"], declarables: ["WrInput"], styled: true },
+      { path: "ngwr/utils", symbols: ["wrFocusFirstInvalid"], declarables: [], styled: false },
+  ],
   "reference/utils/wr-is-safe-css-value": [
       { path: "ngwr/utils", symbols: ["wrIsSafeCssValue"], declarables: [], styled: false },
   ],

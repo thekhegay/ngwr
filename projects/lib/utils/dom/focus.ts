@@ -51,7 +51,21 @@ function isRendered(el: HTMLElement): boolean {
 const INVALID_CONTROL = '[aria-invalid="true"]';
 const INVALID_SELECTOR = `${INVALID_CONTROL}, .wr-form-field--invalid`;
 
-function findFirstInvalid(root: HTMLElement): HTMLElement | undefined {
+/**
+ * Dispatched on a mark that cannot take focus. A container that hides it opens
+ * itself and cancels the event.
+ */
+const REVEAL_EVENT = 'wr-reveal';
+
+/** How long to wait for a section that opens with a transition. */
+const SETTLE_LIMIT_MS = 500;
+
+/**
+ * The first invalid control that can take focus, or `'revealing'` when a container
+ * is opening for an earlier one. `asked` holds the marks already announced, and
+ * is left out when nothing is to be opened.
+ */
+function findFirstInvalid(root: HTMLElement, asked?: Set<Element>): HTMLElement | 'revealing' | undefined {
   for (const mark of root.querySelectorAll<HTMLElement>(INVALID_SELECTOR)) {
     // An invalid field whose control carries the mark itself is reached through
     // the control, the next match, and not through whatever its label holds.
@@ -60,8 +74,24 @@ function findFirstInvalid(root: HTMLElement): HTMLElement | undefined {
     const target =
       mark.matches(FOCUSABLE_SELECTOR) && isRendered(mark) ? mark : reachable.find(el => wrIsTabStop(el, reachable));
     if (target) return target;
+    if (!asked || asked.has(mark)) continue;
+    asked.add(mark);
+    if (!mark.dispatchEvent(new CustomEvent(REVEAL_EVENT, { bubbles: true, cancelable: true }))) return 'revealing';
   }
   return undefined;
+}
+
+/** Resolves once the transitions around `el`, up to `root`, are over. */
+function settled(el: Element, root: Element): Promise<unknown> {
+  const running: Promise<unknown>[] = [];
+  for (let node: Element | null = el; node && node !== root.parentElement; node = node.parentElement) {
+    for (const animation of node.getAnimations?.() ?? []) {
+      if (animation.effect?.getComputedTiming().endTime !== Infinity) running.push(animation.finished);
+    }
+  }
+  if (running.length === 0) return Promise.resolve();
+  // A background tab pauses a transition, which would leave this pending.
+  return Promise.race([Promise.allSettled(running), new Promise(resolve => setTimeout(resolve, SETTLE_LIMIT_MS))]);
 }
 
 /**
@@ -194,6 +224,15 @@ export interface WrFocusFirstInvalidOptions {
    * `false` leaves the scroll to the browser's own focus behaviour.
    */
   readonly scroll?: ScrollIntoViewOptions | false;
+  /**
+   * Open what hides an invalid field, then focus it: a closed `wr-collapse`, a
+   * `wr-tabs` panel kept by `keepMounted`, a `wr-step` the stepper's header could
+   * open. Needs `injector`. A field in a tab that was never opened is not in the
+   * page, so it is not found. A container of your own can listen for the
+   * cancelable, bubbling `wr-reveal` DOM event, open, and call `preventDefault()`.
+   * @default false
+   */
+  readonly reveal?: boolean;
 }
 
 /**
@@ -203,7 +242,7 @@ export interface WrFocusFirstInvalidOptions {
  * Invalid is what ngwr draws: an element with `aria-invalid="true"`, or a
  * `<wr-form-field>` showing an error. A mark on a group (`wr-radio-group`,
  * `wr-segmented`) leads to the first control inside it. Disabled, hidden and
- * `inert` controls are skipped.
+ * `inert` controls are skipped, unless `reveal` opens what holds them.
  *
  * The marks exist only once the fields are touched and rendered, so the order
  * is: `submit()` or `markAllAsTouched()`, then this call with an `injector`,
@@ -224,14 +263,12 @@ export interface WrFocusFirstInvalidOptions {
  * ```
  */
 export function wrFocusFirstInvalid(root: HTMLElement, options: WrFocusFirstInvalidOptions = {}): Promise<boolean> {
-  const { injector, scroll } = options;
+  const { injector, scroll, reveal } = options;
   if (typeof document === 'undefined' || (injector && injector.get(PLATFORM_ID) !== 'browser')) {
     return Promise.resolve(false);
   }
 
-  const run = (): boolean => {
-    const target = findFirstInvalid(root);
-    if (!target) return false;
+  const focus = (target: HTMLElement): void => {
     target.focus({ preventScroll: scroll !== false });
     if (scroll !== false) {
       const reduced = target.ownerDocument.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -242,19 +279,40 @@ export function wrFocusFirstInvalid(root: HTMLElement, options: WrFocusFirstInva
         ...(reduced ? { behavior: 'instant' } : null),
       });
     }
-    return true;
   };
 
-  if (!injector) return Promise.resolve(run());
+  if (!injector) {
+    const found = findFirstInvalid(root);
+    if (typeof found !== 'object') return Promise.resolve(false);
+    focus(found);
+    return Promise.resolve(true);
+  }
+
+  const asked = reveal ? new Set<Element>() : undefined;
   return new Promise(resolve => {
     // A destroyed injector drops the render hook, which would leave the promise pending.
     const unregister = injector.get(DestroyRef).onDestroy(() => resolve(false));
-    afterNextRender(
-      () => {
-        unregister();
-        resolve(run());
-      },
-      { injector }
-    );
+    let opened = false;
+    const look = (): void => {
+      afterNextRender(
+        () => {
+          const found = findFirstInvalid(root, asked);
+          if (found === 'revealing') {
+            opened = true;
+            look();
+            return;
+          }
+          const finish = (): void => {
+            unregister();
+            if (found) focus(found);
+            resolve(!!found);
+          };
+          if (found && opened) void settled(found, root).then(finish);
+          else finish();
+        },
+        { injector }
+      );
+    };
+    look();
   });
 }

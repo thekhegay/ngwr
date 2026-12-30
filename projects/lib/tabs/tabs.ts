@@ -351,6 +351,13 @@ export class WrTabs implements WrTabsContext {
     this.canScrollEnd.set(max > 1 && scrolled < max - 1);
   }
 
+  /** `wrFocusFirstInvalid` asks for a field in a kept panel. */
+  protected reveal(tab: WrTab, event: Event): void {
+    if (tab === this.activeTab() || tab.disabled()) return;
+    this.activate(tab.key());
+    event.preventDefault();
+  }
+
   protected onTabClick(tab: WrTab): void {
     if (tab.disabled()) return;
     if (!this.isRouter()) this.activate(tab.key());

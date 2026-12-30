@@ -248,6 +248,7 @@ export const UPDATED = {
   "reference/utils/wr-clamp": "16.0.0",
   "reference/utils/wr-debounce": "16.0.0",
   "reference/utils/wr-download-blob": "16.7.0",
+  "reference/utils/wr-focus-first-invalid": "17.15.0",
   "reference/utils/wr-get-focusable-elements": "16.0.0",
   "reference/utils/wr-get-root-font-size": "16.0.0",
   "reference/utils/wr-has-modifier": "16.0.0",

@@ -1,6 +1,7 @@
 <ngwr-doc-page
   title="wrFocusFirstInvalid"
   since="16.6.0"
+  updated="17.15.0"
   description="After a refused submit, focuses the first invalid control and scrolls its field into view."
   [keywords]="['wrFocusFirstInvalid', 'focus', 'invalid', 'submit', 'validation', 'forms', 'a11y', 'utils']"
   [labels]="['Util']"
@@ -10,6 +11,36 @@
     description="Call it after `submit()` or `markAllAsTouched()`, with an `injector`: it waits for the render that draws the errors."
   >
     <ngwr-doc-code [code]="snippet" language="angular-ts" />
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Open the section"
+    description="With `reveal`, a closed `wr-collapse`, a kept tab or a step around the first invalid field opens, then the field takes the focus. Press Save with both fields empty."
+  >
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: revealHtml },
+        { label: 'TS', language: 'typescript', code: revealTs },
+      ]"
+    >
+      <form
+        #demo
+        (submit)="save($event)"
+        style="display: flex; flex-direction: column; gap: 1rem; width: 100%; max-width: 24rem"
+      >
+        <wr-collapse title="Company">
+          <wr-form-field label="Company name" required>
+            <input wrInput [formField]="company.name" />
+          </wr-form-field>
+        </wr-collapse>
+        <wr-collapse title="Billing">
+          <wr-form-field label="Billing email" required>
+            <input wrInput type="email" [formField]="company.email" />
+          </wr-form-field>
+        </wr-collapse>
+        <button wr-btn type="submit" color="primary" style="align-self: flex-start">Save</button>
+      </form>
+    </ngwr-doc-snippet>
   </ngwr-doc-section>
 
   <ngwr-doc-section title="Rules">
@@ -35,7 +66,13 @@
           </tr>
           <tr>
             <th scope="row">Disabled or hidden</th>
-            <td>Skipped.</td>
+            <td>Skipped. With <code>reveal</code>, a closed section or tab is opened instead.</td>
+          </tr>
+          <tr>
+            <th scope="row">A tab never opened</th>
+            <td>
+              Its fields are not in the page, so they are not found. So is any tab without <code>keepMounted</code>.
+            </td>
           </tr>
           <tr>
             <th scope="row">Scroll</th>
