@@ -1249,6 +1249,11 @@ $bang:
   }
 }
 
+// The divider of the chosen option would lie over the rim of the thumb.
+#{$scope} .wr-segmented__option--selected {
+  --wr-segmented-divider: 3px solid transparent;
+}
+
 // The thumb is a diamond in a double outline, drawn as four corners: 24px of
 // red, 3px of sheet and 3px of ink.
 @function diamond($fill) {

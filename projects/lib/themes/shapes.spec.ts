@@ -403,3 +403,13 @@ describe('the end of a knob', () => {
     expect(themeSheet(theme).of('.wr-knob__surface').get('--wr-knob-handle-radius')).toBe('0px');
   });
 });
+
+describe('the chosen segment of rodkovsky', () => {
+  it('lets the rim of the thumb show on its start side', () => {
+    const chosen = themeSheet('rodkovsky').of('.wr-segmented__option--selected');
+    expect(chosen.get('--wr-segmented-divider')).toBe('3px solid transparent');
+    expect(declared('segmented', '.wr-segmented__option + .wr-segmented__option').get('border-inline-start')).toBe(
+      'var(--wr-segmented-divider)'
+    );
+  });
+});
