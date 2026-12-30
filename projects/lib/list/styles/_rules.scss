@@ -129,4 +129,11 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+
+  &__item--wrap > &__body {
+    overflow: visible;
+    // A word longer than the row breaks too, or it would run under the end slot.
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
 }

@@ -1174,6 +1174,7 @@ export const API = {
     { name: "bordered", description: "Wrap the list in a card-style border + radius.", type: "boolean", default: "false" },
     { name: "dividers", description: "Draw a thin divider between items.", type: "boolean", default: "false" },
     { name: "dense", description: "Use compact padding on every item.", type: "boolean", default: "false" },
+    { name: "wrap", description: "Let every row's content wrap onto more lines. By default a row is one line, cut with an ellipsis. The leading and trailing slots stay centred on the row.", type: "boolean", default: "false" },
     { name: "ariaLabel", description: "Optional accessible label for the list.", type: "string", default: "''" },
     { name: "selection", description: "Make the list a listbox the user picks rows from. `null` keeps the plain `role=\"list\"`. Set, each row is an option carrying its own `value`: Up, Down, Home and End move the focus, typing jumps to a row by its text, and Space, Enter or a click selects. `'single'` keeps one row, `'multiple'` toggles each. A row is one option, so it holds no control of its own in this mode.", type: "WrListSelection | null", default: "null" },
     { name: "value", description: "The selection: the picked row's `value` or `null` under `selection=\"single\"`, an array of them under `'multiple'`. Bound by `[formField]`, or two-way via `[(value)]`. Unused while `selection` is `null`.", type: "unknown", default: "null" },
@@ -1185,6 +1186,7 @@ export const API = {
   WrListItem: [
     { name: "interactive", description: "Adds hover / cursor styles + keyboard activation.", type: "boolean", default: "false" },
     { name: "disabled", description: "Visual disabled state. Suppresses hover + keyboard activation.", type: "boolean", default: "false" },
+    { name: "wrap", description: "Let this row's content wrap onto more lines instead of cutting it with an ellipsis. `wrap` on the list does it for every row.", type: "boolean", default: "false" },
     { name: "value", description: "What the row stands for in a `<wr-list selection>`: the list's `value` is this, or an array of these. Unused in a plain list.", type: "unknown", default: "undefined" },
   ],
   // <wr-loading-bar>

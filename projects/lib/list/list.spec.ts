@@ -428,3 +428,33 @@ describe('a plain WrList inside a row of a list with dividers', () => {
     fixture.destroy();
   });
 });
+
+describe('wr-list rows that wrap', () => {
+  @Component({
+    imports: [WrList, WrListItem],
+    template: `
+      <wr-list wrap>
+        <wr-list-item>
+          Whole list
+          <wr-list><wr-list-item>Nested</wr-list-item></wr-list>
+        </wr-list-item>
+      </wr-list>
+      <wr-list>
+        <wr-list-item wrap>One row</wr-list-item>
+        <wr-list-item>Cut row</wr-list-item>
+      </wr-list>
+    `,
+  })
+  class WrapHost {}
+
+  it('lets the text of the rows that asked run over several lines', async () => {
+    const css = compileSass(`@use 'list/styles';`);
+    const fixture = TestBed.createComponent(WrapHost);
+    await fixture.whenStable();
+    const bodies = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('.wr-list__body'));
+    const space = bodies.map(body => matchedDeclarations(css, body).get('white-space'));
+
+    expect(space).toEqual(['normal', 'nowrap', 'normal', 'nowrap']);
+    fixture.destroy();
+  });
+});
