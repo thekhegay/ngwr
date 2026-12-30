@@ -24,6 +24,8 @@ import { type WrI18nParams, useI18nFormatter } from 'ngwr/i18n';
 
 import type { WrDateInputError } from '../types';
 
+import type { WrTimeBounds } from './time-bounds';
+
 /** Per-picker live-region ids — see {@link WrDateInputField.statusId}. */
 let statusUid = 0;
 
@@ -59,6 +61,8 @@ export interface WrDateInputRefusals {
    * disables its chip.
    */
   outOfBounds(date: Date, bounds: WrDateInputBounds, end?: Date): WrDateInputError | null;
+  /** Why the time of day of `date` would be refused by `bounds`, or `null`. */
+  outOfTime(date: Date, bounds: WrTimeBounds): WrDateInputError | null;
 }
 
 /**
@@ -81,6 +85,10 @@ export function useDateInputRefusals(pick?: () => WrDateAdapter<Date>): WrDateIn
   const minText = orNothing(useI18nFormatter('validation.minDate', ''));
   const maxText = orNothing(useI18nFormatter('validation.maxDate', ''));
   const filterText = orNothing(useI18nFormatter('validation.dateFilter', ''));
+  const minTimeText = orNothing(useI18nFormatter('validation.minTime', ''));
+  const maxTimeText = orNothing(useI18nFormatter('validation.maxTime', ''));
+  const clock = (time: number): string =>
+    [Math.floor(time / 60), time % 60].map(part => String(part).padStart(2, '0')).join(':');
 
   return {
     unreadable(format) {
@@ -106,6 +114,18 @@ export function useDateInputRefusals(pick?: () => WrDateAdapter<Date>): WrDateIn
           if (adapter.compareDate(day, end) >= 0) return { kind: 'dateFilter', date, message: filterText() };
           day = adapter.addDays(day, 1);
         }
+      }
+      return null;
+    },
+    outOfTime(date, { min, max }) {
+      const time = dates().getHours(date) * 60 + dates().getMinutes(date);
+      if (min !== null && time < min) {
+        const minTime = clock(min);
+        return { kind: 'minTime', date, minTime, message: minTimeText({ minTime }) };
+      }
+      if (max !== null && time > max) {
+        const maxTime = clock(max);
+        return { kind: 'maxTime', date, maxTime, message: maxTimeText({ maxTime }) };
       }
       return null;
     },

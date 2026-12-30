@@ -27,6 +27,8 @@ import { WrDateAdapter, wrDateLocale } from 'ngwr/date';
 import { wrReadI18nText } from 'ngwr/i18n';
 import { wrClamp, wrCheckStyles } from 'ngwr/utils';
 
+import { type WrTimeBounds, timeAllowed, timeWithin } from './time-bounds';
+
 /**
  * Two digits, in the locale's own numbering system.
  *
@@ -140,6 +142,10 @@ export class WrTimePanel implements FormValueControl<Date | null> {
   /** Step applied to minutes / seconds steppers. @default 1 */
   readonly step = input(1, { transform: (v: unknown): number => Math.max(1, coerceNumberProperty(v, 1)) });
 
+  /** Earliest and latest minute of the day the panel may move to, `null` for none. */
+  readonly minTime = input<number | null>(null);
+  readonly maxTime = input<number | null>(null);
+
   /** Disable interaction. @default false */
   readonly disabled = input(false, { transform: coerceBooleanProperty });
 
@@ -215,6 +221,8 @@ export class WrTimePanel implements FormValueControl<Date | null> {
       });
     });
   }
+
+  private readonly bounds = computed<WrTimeBounds>(() => ({ min: this.minTime(), max: this.maxTime() }));
 
   protected readonly interactive = computed(() => !this.effectiveDisabled() && !this.readonly());
 
@@ -313,16 +321,20 @@ export class WrTimePanel implements FormValueControl<Date | null> {
     if (!raw.trim()) return;
     const n = readNumber(raw, this.numerals());
     if (Number.isNaN(n)) return;
+    let hours: number;
     if (this.is12h()) {
       // A 12-hour clock has no hour 0, so a zero is the first digit of 01–09, not a
       // request for 1: clamped and re-rendered as `01`, it put the next digit after
       // it, and `019` clamped to 12 — typing `09` set 12 AM.
       if (Math.trunc(n) === 0) return;
       const h12 = wrClamp(Math.trunc(n), 1, 12) % 12;
-      this.hours.set(this.isPm() ? h12 + 12 : h12);
+      hours = this.isPm() ? h12 + 12 : h12;
     } else {
-      this.hours.set(wrClamp(Math.trunc(n), 0, 23));
+      hours = wrClamp(Math.trunc(n), 0, 23);
     }
+    const time = this.inHour(hours);
+    if (time === null) return;
+    this.moveTo(time);
     this.emit();
   }
 
@@ -333,7 +345,9 @@ export class WrTimePanel implements FormValueControl<Date | null> {
     if (!raw.trim()) return;
     const n = readNumber(raw, this.numerals());
     if (Number.isNaN(n)) return;
-    this.minutes.set(wrClamp(Math.trunc(n), 0, 59));
+    const minutes = wrClamp(Math.trunc(n), 0, 59);
+    if (!timeAllowed(this.hours() * 60 + minutes, this.bounds())) return;
+    this.minutes.set(minutes);
     this.emit();
   }
 
@@ -343,7 +357,7 @@ export class WrTimePanel implements FormValueControl<Date | null> {
     // is 0, so committing here rewrote the field they had just cleared.
     if (!raw.trim()) return;
     const n = readNumber(raw, this.numerals());
-    if (Number.isNaN(n)) return;
+    if (Number.isNaN(n) || !timeAllowed(this.time(), this.bounds())) return;
     this.seconds.set(wrClamp(Math.trunc(n), 0, 59));
     this.emit();
   }
@@ -361,34 +375,98 @@ export class WrTimePanel implements FormValueControl<Date | null> {
   // Stepper handlers (▲ / ▼ buttons)
 
   protected stepHours(direction: 1 | -1): void {
-    if (!this.interactive()) return;
+    const time = this.hourStep(direction);
+    if (!this.interactive() || time === null) return;
     const wasPm = this.isPm();
-    this.hours.set(wrap(this.hours() + direction, 24));
+    this.moveTo(time);
     this.emit();
     // A meridiem that changed is read by its own live region.
     this.sayTime(this.is12h() && wasPm === this.isPm());
   }
 
   protected stepMinutes(direction: 1 | -1): void {
-    if (!this.interactive()) return;
-    this.minutes.set(wrap(this.minutes() + direction * this.step(), 60));
+    const time = this.minuteStep(direction);
+    if (!this.interactive() || time === null) return;
+    this.moveTo(time);
     this.emit();
     this.sayTime(this.is12h());
   }
 
   protected stepSeconds(direction: 1 | -1): void {
     if (!this.interactive()) return;
-    this.seconds.set(wrap(this.seconds() + direction * this.step(), 60));
+    if (timeAllowed(this.time(), this.bounds())) {
+      this.seconds.set(wrap(this.seconds() + direction * this.step(), 60));
+    } else {
+      const time = this.towardsBounds(direction);
+      if (time === null) return;
+      this.moveTo(time);
+    }
     this.emit();
     this.sayTime(this.is12h());
   }
 
   protected toggleAmPm(): void {
-    if (!this.interactive()) return;
-    // ±12 hours flips AM ↔ PM; wrap handles overflow.
-    this.hours.set(wrap(this.hours() + 12, 24));
+    const time = this.meridiemStep();
+    if (!this.interactive() || time === null) return;
+    const clamped = time % 720 !== this.time() % 720;
+    this.moveTo(time);
     this.emit();
     this.stepped.set('');
+    // The meridiem is read by its own region; a time moved into the bounds is not.
+    if (clamped) this.sayTime(false);
+  }
+
+  /** `'true'` on a button the bounds give nowhere to go, `null` otherwise. */
+  protected blocked(unit: 'hours' | 'minutes' | 'seconds' | 'ampm', direction: 1 | -1): 'true' | null {
+    const { min, max } = this.bounds();
+    if (min === null && max === null) return null;
+    const open =
+      unit === 'hours'
+        ? this.hourStep(direction) !== null
+        : unit === 'ampm'
+          ? this.meridiemStep() !== null
+          : unit === 'minutes'
+            ? this.minuteStep(direction) !== null
+            : timeAllowed(this.time(), this.bounds()) || this.towardsBounds(direction) !== null;
+    return open ? null : 'true';
+  }
+
+  private time(): number {
+    return this.hours() * 60 + this.minutes();
+  }
+
+  private moveTo(time: number): void {
+    this.hours.set(Math.floor(time / 60));
+    this.minutes.set(time % 60);
+  }
+
+  /** The nearest allowed time in hour `hours`, keeping the minutes where the bounds let it. */
+  private inHour(hours: number): number | null {
+    return timeWithin(hours * 60 + this.minutes(), this.bounds(), hours * 60, hours * 60 + 59);
+  }
+
+  private hourStep(direction: 1 | -1): number | null {
+    return this.inHour(wrap(this.hours() + direction, 24)) ?? this.towardsBounds(direction);
+  }
+
+  private minuteStep(direction: 1 | -1): number | null {
+    const time = this.hours() * 60 + wrap(this.minutes() + direction * this.step(), 60);
+    return timeAllowed(time, this.bounds()) ? time : this.towardsBounds(direction);
+  }
+
+  /** ±12 hours, moved into the bounds within the other half of the day. */
+  private meridiemStep(): number | null {
+    const hours = wrap(this.hours() + 12, 24);
+    const from = hours < 12 ? 0 : 720;
+    return timeWithin(hours * 60 + this.minutes(), this.bounds(), from, from + 719);
+  }
+
+  /** A time set outside the bounds by the app: a step towards them lands on the nearer one. */
+  private towardsBounds(direction: 1 | -1): number | null {
+    const bounds = this.bounds();
+    const bound = direction === 1 ? bounds.min : bounds.max;
+    if (bound === null || !timeAllowed(bound, bounds)) return null;
+    return (direction === 1 ? this.time() < bound : this.time() > bound) ? bound : null;
   }
 
   private sayTime(withMeridiem: boolean): void {

@@ -79,20 +79,16 @@ export class WrTimePanelHarness extends ComponentHarness {
     }
   }
 
+  /** Whether a unit's ▲ / ▼ button has somewhere to go: `false` at a `minTime` / `maxTime` bound. */
+  async canStep(unit: Unit, direction: 1 | -1): Promise<boolean> {
+    const button = await this.stepper(unit, direction, 'canStepTime');
+    if (await button.getProperty<boolean>('disabled')) return false;
+    return (await button.getAttribute('aria-disabled')) !== 'true';
+  }
+
   /** Click a unit's ▲ / ▼ button once. Minutes and seconds move by the picker's `step`. */
   async step(unit: Unit, direction: 1 | -1): Promise<void> {
-    // The AM/PM column contributes a ▲ and a ▼ of its own, and it is always
-    // last — so it cannot be excluded by index alone: with seconds off, the
-    // third ▲ in the panel IS the meridiem toggle.
-    const suffix = direction === 1 ? 'up' : 'down';
-    const buttons = await this.locatorForAll(
-      `.wr-time-picker__col:not(.wr-time-picker__col--ampm) .wr-time-picker__step--${suffix}`
-    )();
-
-    const button = buttons[UNITS.indexOf(unit)];
-    if (!button) throw new Error(missingColumn(unit, 'stepTime'));
-
-    await button.click();
+    await (await this.stepper(unit, direction, 'stepTime')).click();
   }
 
   /** Flip AM ↔ PM. Throws on a 24-hour stepper, which has no such control. */
@@ -106,6 +102,20 @@ export class WrTimePanelHarness extends ComponentHarness {
     }
 
     await button.click();
+  }
+
+  private async stepper(unit: Unit, direction: 1 | -1, method: string): Promise<TestElement> {
+    // The AM/PM column contributes a ▲ and a ▼ of its own, and it is always
+    // last — so it cannot be excluded by index alone: with seconds off, the
+    // third ▲ in the panel IS the meridiem toggle.
+    const suffix = direction === 1 ? 'up' : 'down';
+    const buttons = await this.locatorForAll(
+      `.wr-time-picker__col:not(.wr-time-picker__col--ampm) .wr-time-picker__step--${suffix}`
+    )();
+
+    const button = buttons[UNITS.indexOf(unit)];
+    if (!button) throw new Error(missingColumn(unit, method));
+    return button;
   }
 
   /** A unit's rendered (zero-padded) value. */

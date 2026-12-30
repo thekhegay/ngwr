@@ -170,7 +170,7 @@ export const UPDATED = {
   "reference/components/command-palette": "17.9.0",
   "reference/components/comment": "17.0.0",
   "reference/components/context-menu": "17.14.0",
-  "reference/components/date-picker": "17.8.0",
+  "reference/components/date-picker": "17.15.0",
   "reference/components/date-stamp": "16.9.0",
   "reference/components/descriptions": "16.9.0",
   "reference/components/dialog": "17.13.0",

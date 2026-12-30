@@ -222,6 +222,11 @@ export class WrDatePickerHarness extends WrDatePickerHarnessBase {
     await (await this.timePanel()).step(unit, direction);
   }
 
+  /** Whether a ▲ / ▼ button can move: `false` where `minTime` / `maxTime` stop it. */
+  async canStepTime(unit: 'hours' | 'minutes' | 'seconds', direction: 1 | -1): Promise<boolean> {
+    return (await this.timePanel()).canStep(unit, direction);
+  }
+
   /** Flip the stepper between AM and PM. Throws in 24-hour mode, which has no such control. */
   async toggleMeridiem(): Promise<void> {
     await (await this.timePanel()).toggleMeridiem();

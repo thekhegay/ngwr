@@ -27,6 +27,8 @@ export const VALIDATION_EN: WrI18nCatalog = {
   matchFields: 'These fields do not match.',
   oneOf: 'Choose one of the allowed values.',
   minDate: 'Choose a later date.',
+  minTime: 'Choose {{minTime}} or later.',
+  maxTime: 'Choose {{maxTime}} or earlier.',
   maxDate: 'Choose an earlier date.',
   // A date in the field's own format, so no full stop after it.
   dateFormat: 'Expected format: {{example}}',
@@ -52,6 +54,8 @@ export const VALIDATION_RU: WrI18nCatalog = {
   matchFields: 'Значения полей не совпадают.',
   oneOf: 'Выберите одно из допустимых значений.',
   minDate: 'Выберите более позднюю дату.',
+  minTime: 'Выберите время не раньше {{minTime}}.',
+  maxTime: 'Выберите время не позже {{maxTime}}.',
   maxDate: 'Выберите более раннюю дату.',
   dateFormat: 'Ожидаемый формат: {{example}}',
   dateFilter: 'Эта дата недоступна.',

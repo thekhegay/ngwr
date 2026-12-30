@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Date Picker"
-  updated="17.8.0"
+  updated="17.15.0"
   description="A text field with a popup for picking a date, a time, both, or a week, month, quarter or year."
   [keywords]="['date', 'time', 'datetime', 'month', 'quarter', 'year', 'week', 'period', 'picker', 'wr-date-picker']"
   [labels]="['Signal Forms', 'CDK Overlay']"
@@ -88,8 +88,9 @@
     </ngwr-doc-snippet>
     <ul>
       <li>
-        The message comes from <code>validation.dateFormat</code>, <code>minDate</code>, <code>maxDate</code> or
-        <code>dateFilter</code> in your i18n catalog. ngwr ships no text for them.
+        The message comes from <code>validation.dateFormat</code>, <code>minDate</code>, <code>maxDate</code>,
+        <code>dateFilter</code>, <code>minTime</code> or <code>maxTime</code> in your i18n catalog. ngwr ships no text
+        for them.
       </li>
       <li>Without a form, read <code>inputError()</code> through a template reference.</li>
       <li>In a form, the control is invalid while the field holds refused text.</li>
@@ -143,6 +144,39 @@
         [(value)]="datetimeSeconds"
       />
     </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Time bounds"
+    description="A delivery window: `minTime` and `maxTime` keep the time between 09:00 and 18:00, on every day."
+  >
+    <ngwr-doc-snippet [code]="snippets.timeBounds">
+      <div style="display: flex; flex-direction: column; gap: 0.5rem">
+        <wr-date-picker
+          #delivery
+          mode="datetime"
+          timeFormat="24h"
+          format="dd.MM.yyyy HH:mm"
+          minTime="09:00"
+          maxTime="18:00"
+          [step]="15"
+          [min]="today"
+          [(value)]="deliveryAt"
+          placeholder="Delivery time"
+        />
+        <span style="color: var(--wr-color-on-surface-muted); font-size: 0.875rem">
+          inputError: {{ delivery.inputError()?.message ?? '-' }}
+        </span>
+      </div>
+    </ngwr-doc-snippet>
+    <ul>
+      <li>
+        Typed text outside the window is refused as <code>minTime</code> or <code>maxTime</code>, and the panel does not
+        go there.
+      </li>
+      <li>A value your code sets outside it is shown as it is.</li>
+      <li>A window over midnight, such as 22:00 to 06:00, is not supported.</li>
+    </ul>
   </ngwr-doc-section>
 
   <ngwr-doc-section

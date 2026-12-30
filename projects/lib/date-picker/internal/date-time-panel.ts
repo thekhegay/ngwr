@@ -11,6 +11,7 @@ import { WrCalendar } from 'ngwr/calendar';
 import { WrDateAdapter } from 'ngwr/date';
 import { wrCheckStyles } from 'ngwr/utils';
 
+import { type WrTimeBounds, dateWithin } from './time-bounds';
 import { WrTimePanel } from './time-panel';
 
 /**
@@ -36,6 +37,7 @@ export class WrDateTimePanel {
   readonly min = input<Date | null>(null);
   readonly max = input<Date | null>(null);
   readonly dateFilter = input<((date: Date) => boolean) | null>(null);
+  readonly timeBounds = input<WrTimeBounds>({ min: null, max: null });
   readonly timeFormat = input<'auto' | '12h' | '24h'>('auto');
   readonly showSeconds = input(false);
   readonly step = input(1);
@@ -63,7 +65,9 @@ export class WrDateTimePanel {
   protected readonly calendarValue = computed(() => this.value() ?? this.adapter.today());
 
   /** Value passed to the time picker — falls back to today (00:00) when null. */
-  protected readonly timeValue = computed(() => this.value() ?? this.adapter.today());
+  protected readonly timeValue = computed(
+    () => this.value() ?? dateWithin(this.adapter, this.adapter.today(), this.timeBounds())
+  );
 
   protected onCalendarSelect(date: Date | null): void {
     if (!date) return;
@@ -81,7 +85,8 @@ export class WrDateTimePanel {
       this.adapter.getMinutes(base),
       this.adapter.getSeconds(base)
     );
-    this.changed.emit(combined);
+    // A day picked here is the person's own write, so it lands on a time they may pick.
+    this.changed.emit(dateWithin(this.adapter, combined, this.timeBounds()));
   }
 
   protected onTimeChange(time: Date | null): void {
