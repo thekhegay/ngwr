@@ -77,6 +77,7 @@ describe('a breadcrumb link answers the pointer', () => {
     'howlivan',
     'oxendrup',
     'dreybass',
+    'wisskho',
   ])('%s thickens it', theme => {
     const hover = setOn(theme, /\.wr-breadcrumbs__link:hover$/);
     expect(hover.get('--wr-breadcrumbs-link-decoration')).toMatch(/^underline [23]px$/);
@@ -106,6 +107,7 @@ describe('the arrow of a current sidebar group', () => {
     ['kare', 'var(--wr-kare-page)'],
     ['oxendrup', 'var(--wr-color-primary-contrast)'],
     ['dreybass', 'var(--wr-dreybass-on-key)'],
+    ['wisskho', 'var(--wr-color-primary-contrast)'],
     ['yamaeda', 'var(--wr-color-primary-contrast)'],
   ])('%s draws it for the fill of the row beside it', (theme, colour) => {
     const toggle = setOn(theme, /\] \.wr-sidebar__row--active \+ \.wr-sidebar__toggle$/);
@@ -233,7 +235,7 @@ describe('the selection bar', () => {
 });
 
 describe('a context menu is drawn as a dropdown', () => {
-  const themes = ['brockinger', 'kare', 'rodkovsky', 'tufte', 'oxendrup', 'dreybass'];
+  const themes = ['brockinger', 'kare', 'rodkovsky', 'tufte', 'oxendrup', 'dreybass', 'wisskho'];
   // What the two components call by different names.
   const renamed: Record<string, string> = { 'item-hover-bg': 'item-bg-hover' };
   const box = ['border', 'radius', 'padding', 'font-family'];
@@ -270,7 +272,7 @@ describe('a context menu is drawn as a dropdown', () => {
 });
 
 describe('the tick box of a table filter', () => {
-  it.each(['howlivan', 'kare', 'tanakoike', 'tufte'])('%s draws it as its checkbox', theme => {
+  it.each(['howlivan', 'kare', 'tanakoike', 'tufte', 'wisskho'])('%s draws it as its checkbox', theme => {
     const { of } = themeSheet(theme);
     const panel = of('.wr-table-filter__panel');
     const box = of('.wr-checkbox');
@@ -360,12 +362,15 @@ describe('what stands on the red of a wrong field in brockinger', () => {
 });
 
 describe('a chosen row is not the row under the pointer', () => {
-  it.each(['tufte', 'beckston', 'yamaeda', 'imhof', 'oxendrup', 'dreybass'])('%s fills them apart', theme => {
-    const option = setOn(theme, /\.wr-(option|select-panel)$/);
-    expect(option.get('--wr-option-selected-bg')).not.toBe(option.get('--wr-option-hover-bg'));
-    const branch = setOn(theme, /\.wr-cascader(__opt|-panel)$/);
-    expect(branch.get('--wr-cascader-opt-active-bg') ?? 'own').not.toBe(branch.get('--wr-cascader-opt-hover-bg'));
-  });
+  it.each(['tufte', 'beckston', 'yamaeda', 'imhof', 'oxendrup', 'dreybass', 'wisskho'])(
+    '%s fills them apart',
+    theme => {
+      const option = setOn(theme, /\.wr-(option|select-panel)$/);
+      expect(option.get('--wr-option-selected-bg')).not.toBe(option.get('--wr-option-hover-bg'));
+      const branch = setOn(theme, /\.wr-cascader(__opt|-panel)$/);
+      expect(branch.get('--wr-cascader-opt-active-bg') ?? 'own').not.toBe(branch.get('--wr-cascader-opt-hover-bg'));
+    }
+  );
 
   it('yamaeda rings a chosen day in the colour of the focus, on the paper', () => {
     const day = setOn('yamaeda', /\.wr-calendar \.wr-calendar__day$/);
@@ -424,7 +429,7 @@ describe('text holds 4.5:1', () => {
     expect(hover.get('--wr-sidebar-badge-danger-bg')).toBe('var(--wr-rodkovsky-sheet)');
   });
 
-  it.each(['danneburn', 'imhof', 'tanakoike', 'yamaeda', 'oxendrup', 'dreybass'])(
+  it.each(['danneburn', 'imhof', 'tanakoike', 'yamaeda', 'oxendrup', 'dreybass', 'wisskho'])(
     '%s draws a loading tag at full strength',
     theme => {
       expect(themeSheet(theme).of('.wr-tag').get('--wr-tag-loading-opacity')).toBe('1');
@@ -585,7 +590,7 @@ describe('small text keeps its ratio', () => {
 });
 
 describe('small defects of a theme', () => {
-  it.each(['howlivan', 'imhof', 'kare', 'rodkovsky', 'tufte', 'yamaeda', 'oxendrup', 'dreybass'])(
+  it.each(['howlivan', 'imhof', 'kare', 'rodkovsky', 'tufte', 'yamaeda', 'oxendrup', 'dreybass', 'wisskho'])(
     '%s leaves a divider its colour',
     theme => {
       const divider = themeSheet(theme).of('.wr-divider');

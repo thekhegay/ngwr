@@ -1074,6 +1074,9 @@
     },
     "./themes/dreybass": {
       "sass": "./themes/dreybass/_index.scss"
+    },
+    "./themes/wisskho": {
+      "sass": "./themes/wisskho/_index.scss"
     }
   }
 }

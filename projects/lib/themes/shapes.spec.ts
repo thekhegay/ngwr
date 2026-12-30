@@ -96,7 +96,7 @@ describe('a tool that is on and the chosen view of an event calendar', () => {
 });
 
 describe('the active row of a command palette', () => {
-  it.each(['rodkovsky', 'ratzlaff', 'danneburn'])('%s draws no bar before a solid one', theme => {
+  it.each(['rodkovsky', 'ratzlaff', 'danneburn', 'wisskho'])('%s draws no bar before a solid one', theme => {
     const row = setOn(theme, /\.wr-command-palette__option--active$/);
     expect(row.get('--wr-color-primary')).toBe('transparent');
   });
@@ -128,6 +128,7 @@ describe('a button that floats', () => {
     'imhof',
     'oxendrup',
     'dreybass',
+    'wisskho',
   ];
 
   it.each(dressed)('%s draws the speed dial, the arrows and the handles as its buttons', theme => {
