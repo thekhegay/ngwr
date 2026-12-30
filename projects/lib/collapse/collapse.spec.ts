@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { compileSass } from '../spec-sass';
 
+import { WrAccordion } from './accordion';
 import { WrCollapse } from './collapse';
 import { WrCollapseGroup } from './collapse-group';
 import type { WrCollapseIndicator } from './types';
@@ -315,5 +316,45 @@ describe('WrCollapse heading level', () => {
     fixture.componentInstance.groupLevel.set(null);
     fixture.detectChanges();
     expect((fixture.nativeElement as HTMLElement).querySelectorAll('[role="heading"]')).toHaveLength(1);
+  });
+});
+
+describe('a WrCollapse inside a panel of an accordion', () => {
+  @Component({
+    selector: 'wr-spec-section',
+    imports: [WrCollapse],
+    template: `<wr-collapse title="Payment">Card</wr-collapse>`,
+  })
+  class Section {}
+
+  @Component({
+    imports: [WrAccordion, WrCollapse, Section],
+    template: `
+      <wr-accordion headingLevel="3">
+        <wr-collapse title="Delivery" [open]="true">
+          <wr-collapse title="Advanced" [open]="true">Courier notes</wr-collapse>
+        </wr-collapse>
+        <wr-spec-section />
+      </wr-accordion>
+    `,
+  })
+  class NestedHost {}
+
+  it('neither closes the panel it sits in nor takes its heading level', async () => {
+    const fixture = TestBed.createComponent(NestedHost);
+    await fixture.whenStable();
+    const headers = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll<HTMLElement>('button'));
+    const expanded = (): (string | null)[] => headers.map(header => header.getAttribute('aria-expanded'));
+
+    expect(expanded()).toEqual(['true', 'true', 'false']);
+    expect(headers[0].parentElement!.getAttribute('aria-level')).toBe('3');
+    expect(headers[1].parentElement!.getAttribute('aria-level')).toBeNull();
+
+    // A panel inside an app's own component is still a member of the group.
+    headers[2].click();
+    await fixture.whenStable();
+    expect(expanded()).toEqual(['false', 'true', 'true']);
+    expect(headers[2].parentElement!.getAttribute('aria-level')).toBe('3');
+    fixture.destroy();
   });
 });

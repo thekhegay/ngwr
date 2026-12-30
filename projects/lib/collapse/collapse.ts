@@ -18,7 +18,8 @@ import type { WrCollapseHeadingLevel, WrCollapseIndicator } from './types';
 /**
  * Expandable panel with a clickable header. Two-way binds the `open`
  * state. When wrapped in `<wr-collapse-group accordion>`, only one
- * sibling can be open at a time.
+ * sibling can be open at a time. A panel nested in another panel's body is
+ * not part of the outer group.
  *
  * @example
  * ```html
@@ -42,6 +43,8 @@ import type { WrCollapseHeadingLevel, WrCollapseIndicator } from './types';
   // See `WrAlert`: a static `title=` feeds the input AND lands on the host,
   // where the browser draws it as a tooltip over the whole component.
   host: { class: 'wr-collapse', '[class]': 'classes()', '[attr.title]': 'null' },
+  // The body is projected content, so a panel in it would resolve this one's group.
+  providers: [{ provide: WR_COLLAPSE_GROUP, useValue: null }],
 })
 export class WrCollapse {
   /** Header text. */
@@ -79,7 +82,7 @@ export class WrCollapse {
   /** DOM id for the body element, referenced by header's `aria-controls`. */
   protected readonly bodyId = `wr-collapse-body-${this.id.name}`;
 
-  private readonly group = inject(WR_COLLAPSE_GROUP, { optional: true });
+  private readonly group = inject(WR_COLLAPSE_GROUP, { optional: true, skipSelf: true });
   private readonly destroyRef = inject(DestroyRef);
 
   protected readonly level = computed(() => this.headingLevel() ?? this.group?.headingLevel() ?? null);
