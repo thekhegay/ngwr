@@ -4,6 +4,7 @@
 .wr-input-otp {
   --wr-input-otp-bg: var(--wr-color-surface);
   --wr-input-otp-border: var(--wr-border-base);
+  --wr-input-otp-border-style: solid;
   --wr-input-otp-shadow: none;
   --wr-input-otp-focus-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-focus-field-halo);
   --wr-input-otp-color: var(--wr-color-on-surface);
@@ -45,7 +46,7 @@
     color: var(--wr-input-otp-color);
     caret-color: var(--wr-input-otp-caret-color);
     background: var(--wr-input-otp-bg);
-    border: 1px solid var(--wr-input-otp-border);
+    border: 1px var(--wr-input-otp-border-style) var(--wr-input-otp-border);
     @include theme.smooth-br(var(--wr-input-otp-radius));
     box-shadow: var(--wr-input-otp-shadow);
     appearance: none;
