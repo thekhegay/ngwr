@@ -282,7 +282,8 @@
 
   &__week {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
+    // Zero minimum: long `wrCalendarDay` text is cut instead of widening its column.
+    grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 0;
   }
 

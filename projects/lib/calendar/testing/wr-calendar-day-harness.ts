@@ -71,9 +71,11 @@ export class WrCalendarDayHarness extends ComponentHarness {
   async getAccessibleName(): Promise<string | null> {
     const host = await this.host();
     const label = await host.getAttribute('aria-label');
-    // A templated cell is named by its label and then by the template's text.
-    const content = (await host.getAttribute('aria-labelledby')) ? await this.getContentText() : '';
-    return content ? `${label} ${content}` : label;
+    // A templated cell is named by its label and then by the template's text,
+    // less what the template hides from a screen reader.
+    const content = await this.locatorForOptional('.wr-calendar__day-content')();
+    const spoken = content ? await content.text({ exclude: '[aria-hidden="true"]' }) : '';
+    return spoken ? `${label} ${spoken}` : label;
   }
 
   /** `'gridcell'` — the cell is a button, and the grid semantics are what a spec should assert. */
