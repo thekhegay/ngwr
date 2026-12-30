@@ -20,6 +20,7 @@ import {
   ViewEncapsulation,
   afterRenderEffect,
   computed,
+  contentChild,
   effect,
   inject,
   input,
@@ -32,6 +33,7 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import type { FormValueControl } from '@angular/forms/signals';
 
+import { WrCalendarDay } from 'ngwr/calendar';
 import { WrDateAdapter, type WrDateFormat, wrPeriodEnd, wrPeriodStart } from 'ngwr/date';
 import { wrReadI18nText, useI18nText } from 'ngwr/i18n';
 import { WrInput, WrInputGroup, WrInputSuffix } from 'ngwr/input';
@@ -280,6 +282,8 @@ export class WrDateRangePicker implements FormValueControl<WrDateRange | null> {
   readonly readonly = input(false, { transform: coerceBooleanProperty });
 
   private readonly limits = computed<WrRangeLimits>(() => ({ min: this.minDays(), max: this.maxDays() }));
+
+  private readonly dayTemplate = contentChild(WrCalendarDay);
 
   private readonly dayAdapter = inject<WrDateAdapter<Date>>(WrDateAdapter);
   private readonly environment = inject(EnvironmentInjector);
@@ -644,6 +648,7 @@ export class WrDateRangePicker implements FormValueControl<WrDateRange | null> {
       ref.setInput('max', this.maxDate());
       ref.setInput('dateFilter', this.dateFilter());
       ref.setInput('limits', this.limits());
+      ref.setInput('dayTemplate', this.dayTemplate()?.template ?? null);
       ref.setInput('withTime', this.isDateTime());
       ref.setInput('timeFormat', this.timeFormat());
       ref.setInput('showSeconds', this.showSeconds());

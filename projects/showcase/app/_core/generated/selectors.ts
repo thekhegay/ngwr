@@ -14,7 +14,7 @@
  * entry means the class is not exported from any `public-api.ts` — fix it
  * there, not here. The scan is `scripts/lib/build-selector-map.ts`.
  *
- * 221 of 236 declarations are mapped: 0 carry no selector and
+ * 222 of 237 declarations are mapped: 0 carry no selector and
  * 15 are internal classes no entry point publishes. A deliberate subset,
  * not a lossy one — the generator throws rather than skipping what it cannot read.
  */
@@ -199,6 +199,7 @@ export const SELECTORS = {
     "wrBottomNavMore": { symbol: "WrBottomNavMore", path: "ngwr/bottom-nav" },
     "wrBottomNavRouting": { symbol: "WrBottomNavRouting", path: "ngwr/bottom-nav/router" },
     "wrBusy": { symbol: "WrBusy", path: "ngwr/busy" },
+    "wrCalendarDay": { symbol: "WrCalendarDay", path: "ngwr/calendar" },
     "wrCalendarEvent": { symbol: "WrCalendarEventTemplate", path: "ngwr/event-calendar" },
     "wrClickOutside": { symbol: "WrClickOutside", path: "ngwr/directives" },
     "wrClickSparks": { symbol: "WrClickSparks", path: "ngwr/animations/click-sparks" },

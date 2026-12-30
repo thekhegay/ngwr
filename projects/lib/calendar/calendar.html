@@ -94,14 +94,24 @@
                 [class.wr-calendar__day--focused]="isFocused(day)"
                 [disabled]="isDisabled(day)"
                 [attr.tabindex]="isFocused(day) ? 0 : -1"
+                [class.wr-calendar__day--custom]="dayTemplate()"
+                [attr.id]="dayTemplate() ? dayCellId(day) : null"
                 [attr.aria-label]="dayLabel(day)"
+                [attr.aria-labelledby]="dayTemplate() ? labelledByParts(day) : null"
                 [attr.aria-current]="isToday(day) ? 'date' : null"
                 [attr.aria-selected]="isAriaSelected(day)"
                 [attr.aria-disabled]="isDisabled(day)"
                 (click)="onCellClick(day)"
                 (mouseenter)="onCellEnter(day)"
               >
-                {{ dayOfMonth(day) }}
+                @if (dayTemplate(); as template) {
+                  <span class="wr-calendar__day-number">{{ dayOfMonth(day) }}</span>
+                  <span class="wr-calendar__day-content" [id]="dayContentId(day)">
+                    <ng-container *ngTemplateOutlet="template; context: dayContext(day)" />
+                  </span>
+                } @else {
+                  {{ dayOfMonth(day) }}
+                }
               </button>
             }
           </div>

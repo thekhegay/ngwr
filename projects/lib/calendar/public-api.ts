@@ -1,2 +1,9 @@
 export { WrCalendar } from './calendar';
-export type { WrCalendarGranularity, WrCalendarMode, WrCalendarRange, WrCalendarValue } from './types';
+export { WrCalendarDay } from './calendar-day';
+export type {
+  WrCalendarDayContext,
+  WrCalendarGranularity,
+  WrCalendarMode,
+  WrCalendarRange,
+  WrCalendarValue,
+} from './types';

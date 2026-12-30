@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Calendar"
-  updated="17.0.0"
+  updated="17.15.0"
   description="A month calendar for picking a date or a date range."
   [keywords]="['calendar', 'date', 'range', 'wr-calendar']"
   [labels]="['Signal Forms', 'a11y']"
@@ -51,6 +51,42 @@
     <ngwr-doc-snippet [code]="snippets.bounds">
       <wr-calendar [(date)]="bounded" [min]="minDate" [max]="maxDate" [dateFilter]="isWeekday" />
     </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Content in a day"
+    description="`ng-template[wrCalendarDay]` draws under each number: here the price of a night. Both date pickers take the same template."
+  >
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.day },
+        { label: 'TS', language: 'angular-ts', code: snippets.dayTs },
+      ]"
+    >
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1rem">
+        <wr-calendar [(date)]="night" [min]="today">
+          <ng-template wrCalendarDay let-date let-disabled="disabled">
+            @if (!disabled) {
+              ${{ price(date) }}
+            }
+          </ng-template>
+        </wr-calendar>
+        <wr-date-range-picker [(value)]="stay" [minDate]="today" startPlaceholder="Check-in" endPlaceholder="Check-out">
+          <ng-template wrCalendarDay let-date let-disabled="disabled">
+            @if (!disabled) {
+              ${{ price(date) }}
+            }
+          </ng-template>
+        </wr-date-range-picker>
+      </div>
+    </ngwr-doc-snippet>
+    <ul>
+      <li>The context holds <code>date</code>, <code>selected</code>, <code>disabled</code> and <code>today</code>.</li>
+      <li>
+        The text joins the cell's name after the date, so give a dot a visually hidden word. Put no control in a cell.
+      </li>
+      <li>Keep it short: a cell is as wide as a day, and longer text is cut.</li>
+    </ul>
   </ngwr-doc-section>
 
   <ngwr-doc-section

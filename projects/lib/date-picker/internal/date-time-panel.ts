@@ -5,9 +5,19 @@
  * found in the LICENSE file at https://github.com/thekhegay/ngwr/blob/main/LICENSE
  */
 
-import { Component, ViewEncapsulation, computed, inject, input, output, viewChild } from '@angular/core';
+import {
+  Component,
+  type TemplateRef,
+  ViewEncapsulation,
+  computed,
+  effect,
+  inject,
+  input,
+  output,
+  viewChild,
+} from '@angular/core';
 
-import { WrCalendar } from 'ngwr/calendar';
+import { WrCalendar, type WrCalendarDayContext } from 'ngwr/calendar';
 import { WrDateAdapter } from 'ngwr/date';
 import { wrCheckStyles } from 'ngwr/utils';
 
@@ -31,7 +41,10 @@ import { WrTimePanel } from './time-panel';
 export class WrDateTimePanel {
   constructor() {
     if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('date-picker');
+    effect(() => this.calendar().forwardedDay.set(this.dayTemplate()));
   }
+
+  readonly dayTemplate = input<TemplateRef<WrCalendarDayContext> | null>(null);
 
   readonly value = input<Date | null>(null);
   readonly min = input<Date | null>(null);
