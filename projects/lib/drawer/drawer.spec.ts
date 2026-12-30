@@ -1,4 +1,5 @@
 import { Dir, type Direction, Directionality } from '@angular/cdk/bidi';
+import { ScrollDispatcher } from '@angular/cdk/scrolling';
 import { Component, signal, viewChild } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
@@ -1147,5 +1148,23 @@ describe('a form around the content and the footer of <wr-drawer>', () => {
     expect(styles.get('flex-direction')).toBe('column');
     expect(styles.get('min-height')).toBe('0');
     form.destroy();
+  });
+});
+
+describe('the drawer body and the scroll dispatcher', () => {
+  it('registers, so a panel opened inside it follows its trigger', async () => {
+    const fixture = TestBed.createComponent(FormHost);
+    await fixture.whenStable();
+
+    const seen: unknown[] = [];
+    const sub = TestBed.inject(ScrollDispatcher)
+      .scrolled(0)
+      .subscribe(scrollable => seen.push(scrollable));
+    // Not bubbling, as an element's scroll, so only a registered scrollable is heard.
+    document.querySelector('.wr-drawer__content')!.dispatchEvent(new Event('scroll'));
+    sub.unsubscribe();
+
+    expect(seen).toHaveLength(1);
+    fixture.destroy();
   });
 });

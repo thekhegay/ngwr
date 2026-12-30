@@ -1,5 +1,6 @@
 import { type Direction, Directionality } from '@angular/cdk/bidi';
 import { CdkDropList } from '@angular/cdk/drag-drop';
+import { ScrollDispatcher } from '@angular/cdk/scrolling';
 import { Component, signal } from '@angular/core';
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
@@ -239,6 +240,18 @@ describe('WrTable', () => {
   });
 
   afterEach(() => fixture.destroy());
+
+  it('registers its scroll box with the scroll dispatcher', () => {
+    const seen: unknown[] = [];
+    const sub = TestBed.inject(ScrollDispatcher)
+      .scrolled(0)
+      .subscribe(scrollable => seen.push(scrollable));
+    // Not bubbling, as an element's scroll, so only a registered scrollable is heard.
+    root().querySelector('.wr-table__scroll')!.dispatchEvent(new Event('scroll'));
+    sub.unsubscribe();
+
+    expect(seen).toHaveLength(1);
+  });
 
   it('renders a header per column and a row per item', () => {
     expect(headers()).toEqual(expect.arrayContaining(['Name', 'Role']));
