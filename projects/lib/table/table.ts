@@ -17,6 +17,7 @@ import {
   CdkDropList,
   moveItemInArray,
 } from '@angular/cdk/drag-drop';
+import { CdkScrollable } from '@angular/cdk/scrolling';
 import { DOCUMENT, NgTemplateOutlet, isPlatformBrowser } from '@angular/common';
 import {
   Component,
@@ -409,6 +410,7 @@ function flatRow(row: Record<string, unknown>, id: string, posinset: number, set
     '(focusin)': 'onTreeFocusin($event)',
   },
   imports: [
+    CdkScrollable,
     NgTemplateOutlet,
     CdkDropList,
     CdkDrag,
