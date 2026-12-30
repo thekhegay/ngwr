@@ -533,11 +533,17 @@ $round: ':has(> .wr-btn__label:empty):not(.wr-btn--block, [block]:not([block="fa
   --wr-corners: #{$ball};
 }
 
-#{$scope} .wr-event-calendar .wr-event-calendar__view.wr-btn[aria-pressed='true']:not(#{$off}) {
+#{$scope} .wr-event-calendar .wr-event-calendar__view.wr-btn[aria-pressed='true']:not(#{$off}),
+#{$scope} .wr-editor .wr-btn.wr-editor__tool--active:not(#{$off}) {
   &,
   &:hover,
   &:active {
-    @include paint($main-ink, $main-soft, $main-ink);
+    @include paint($main-ink, transparent, $main-ink);
+    --wr-btn-shadow: #{brush($main-ink, 1px)};
+    --wr-btn-focus-shadow: #{brush($main-ink, 1px)};
+    // A segment of a group wears its seam in place of its shadow.
+    --wr-btn-group-segment-shadow: var(--wr-btn-shadow);
+    --wr-btn-group-raised-shadow: var(--wr-btn-shadow);
   }
 }
 
@@ -986,8 +992,6 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-editor-shadow: var(--wr-tanakoike-ring-thin);
   --wr-editor-toolbar-bg: transparent;
   --wr-editor-toolbar-border: #{$hair};
-  --wr-editor-tool-active-bg: #{$main-soft};
-  --wr-editor-tool-active-color: #{$main-ink};
   --wr-corners: #{$big};
 
   &.wr-editor--disabled {

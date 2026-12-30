@@ -777,7 +777,7 @@ $bare: ':has(> .wr-btn__label:empty)';
   &,
   &:hover,
   &:active {
-    @include paint($ink, $main-soft, $main);
+    @include paint($on-main, $main, $main);
   }
 }
 
@@ -1165,14 +1165,18 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-corners: #{$leaf-menu};
 }
 
+// A tool that is on is chosen, as an option of a segmented is.
+#{$scope} .wr-editor {
+  --wr-editor-tool-active-bg: #{$main};
+  --wr-editor-tool-active-color: #{$on-main};
+}
+
 #{$scope} .wr-editor:not(.wr-editor--flat) {
   --wr-editor-bg: #{$card};
   --wr-editor-border: var(--wr-yamaeda-edge);
   --wr-editor-shadow: var(--wr-yamaeda-ring);
   --wr-editor-toolbar-bg: transparent;
   --wr-editor-toolbar-border: #{$hair};
-  --wr-editor-tool-active-bg: #{$main-soft};
-  --wr-editor-tool-active-color: #{$main-ink};
   --wr-corners: #{$leaf-menu};
 
   &.wr-editor--disabled {

@@ -64,3 +64,41 @@ describe('strong text', () => {
     expect(of('.wr-typeset strong').get('--wr-font-weight-semibold')).toBe('700');
   });
 });
+
+describe('a tool that is on and the chosen view of an event calendar', () => {
+  it.each(['brockinger', 'beckston', 'yamaeda', 'imhof'])('%s fills the tool as its chosen segment', theme => {
+    const { of } = themeSheet(theme);
+    const editor = of('.wr-editor');
+    const segmented = of('.wr-segmented');
+    expect(editor.get('--wr-editor-tool-active-bg')).toBe(segmented.get('--wr-segmented-selected-bg'));
+    expect(editor.get('--wr-editor-tool-active-color')).toBe(segmented.get('--wr-segmented-selected-color'));
+  });
+
+  it.each(['beckston', 'yamaeda', 'imhof'])('%s fills the view the same way', theme => {
+    const view = setOn(theme, /\.wr-event-calendar__view\.wr-btn\[aria-pressed=true\]:not\(.*\)$/);
+    const fill = themeSheet(theme).of('.wr-segmented').get('--wr-segmented-selected-bg');
+    expect(view.get('--wr-btn-bg')).toBe(fill);
+  });
+
+  it.each(['ramsive', 'ratzlaff', 'howlivan', 'tanakoike'])('%s draws the tool and the view by one rule', theme => {
+    const rule = themeSheet(theme).themed.find(
+      found =>
+        found.selector.includes('.wr-editor__tool--active') &&
+        found.selector.includes('.wr-event-calendar__view') &&
+        found.selector.includes('aria-pressed=true')
+    );
+    expect(rule).toBeDefined();
+  });
+
+  it('howlivan leaves the tool that is on out of the flat tools', () => {
+    const flat = themeSheet('howlivan').themed.find(rule => /\.wr-btn\.wr-editor__tool:not\(/.test(rule.selector));
+    expect(flat?.selector).toContain('.wr-editor__tool--active');
+  });
+
+  it('tufte rules both in red', () => {
+    const tool = setOn('tufte', /\.wr-editor__tool--active:not\(.*\)$/);
+    const view = setOn('tufte', /\.wr-event-calendar__view\.wr-btn\[aria-pressed=true\]:not\(.*\)$/);
+    expect(tool.get('--wr-btn-bg')).toContain('var(--wr-color-danger)');
+    expect(view.get('--wr-btn-bg')).toContain('var(--wr-color-danger)');
+  });
+});
