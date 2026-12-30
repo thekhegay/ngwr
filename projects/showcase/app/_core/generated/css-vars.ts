@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2906 hook(s) across 123 page(s). A property is here only when the
+ * 2910 hook(s) across 123 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 87 declaration(s) are one component setting
@@ -1882,9 +1882,13 @@ export const CSS_VARS = {
       { name: "--wr-file-upload-zone-dragging-bg", default: "color-mix(in srgb, var(--wr-color-primary) 8%, transparent)", scope: ".wr-file-upload__zone" },
       { name: "--wr-file-upload-zone-dragging-border", default: "var(--wr-color-primary)", scope: ".wr-file-upload__zone" },
       { name: "--wr-file-upload-zone-dragging-color", default: "var(--wr-color-primary-ink)", scope: ".wr-file-upload__zone" },
+      { name: "--wr-file-upload-zone-error-color", default: "var(--wr-color-danger-ink)", scope: ".wr-file-upload__zone-error" },
+      { name: "--wr-file-upload-zone-error-font-size", default: "var(--wr-text-xs)", scope: ".wr-file-upload__zone-error" },
+      { name: "--wr-file-upload-zone-error-line-height", default: "var(--wr-text-xs-leading)", scope: ".wr-file-upload__zone-error" },
       { name: "--wr-file-upload-zone-gap", default: "var(--wr-space-md)", scope: ".wr-file-upload__zone", overrides: 2 },
       { name: "--wr-file-upload-zone-hover-bg", default: "color-mix(in srgb, var(--wr-color-primary) 4%, transparent)", scope: ".wr-file-upload__zone" },
       { name: "--wr-file-upload-zone-hover-border", default: "var(--wr-color-primary)", scope: ".wr-file-upload__zone" },
+      { name: "--wr-file-upload-zone-invalid-border", default: "var(--wr-color-danger)", scope: ".wr-file-upload--invalid .wr-file-upload__zone", base: false },
       { name: "--wr-file-upload-zone-padding", default: "var(--wr-space-xl)", scope: ".wr-file-upload__zone", overrides: 2 },
       { name: "--wr-file-upload-zone-radius", default: "var(--wr-border-radius-base)", scope: ".wr-file-upload__zone" },
     ],

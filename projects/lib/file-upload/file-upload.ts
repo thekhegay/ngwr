@@ -209,6 +209,22 @@ export class WrFileUpload implements FormValueControl<File | readonly File[] | n
   /** The surrounding `<wr-form-field>`'s error state. @internal */
   protected readonly fieldAria = useFormFieldAria();
 
+  /**
+   * A refusal of the control as a whole ("the file does not open"), in the app's
+   * words: shown under the drop zone and announced, with the zone marked
+   * `aria-invalid` and described by it. A row's own failure belongs in `status`.
+   * An empty string, `null` or `undefined` shows nothing. The app clears it.
+   */
+  readonly error = input<string | null | undefined>(null);
+
+  protected readonly errorText = computed(() => (this.error()?.trim() ? this.error() : null));
+
+  protected readonly errorId = wrRandomId('wr-file-upload-error');
+
+  protected readonly describedBy = computed(
+    () => [this.fieldAria.describedBy(), this.errorText() ? this.errorId : null].filter(Boolean).join(' ') || null
+  );
+
   /** id of the zone's visible copy, which names it. @internal */
   protected readonly hintId = wrRandomId('wr-file-upload-hint');
 
@@ -384,6 +400,7 @@ export class WrFileUpload implements FormValueControl<File | readonly File[] | n
     const size = this.size();
     if (size !== 'md') parts.push(`wr-file-upload--${size}`);
     if (this.dragging()) parts.push('wr-file-upload--dragging');
+    if (this.errorText()) parts.push('wr-file-upload--invalid');
     if (this.disabled()) parts.push('wr-file-upload--disabled');
     else if (this.readonly()) parts.push('wr-file-upload--readonly');
     return parts.join(' ');
