@@ -864,6 +864,28 @@ describe('WrEditor', () => {
       expect(panel()).toBeNull();
     });
 
+    it.each([
+      ['google.com', 'https://google.com'],
+      ['www.example.co.uk:8080/a?b=1', 'https://www.example.co.uk:8080/a?b=1'],
+      ['name@mail.com', 'mailto:name@mail.com'],
+      ['mailto:name@mail.com', 'mailto:name@mail.com'],
+      ['//cdn.example.com', '//cdn.example.com'],
+      ['/pricing', '/pricing'],
+      ['./terms', './terms'],
+      ['#top', '#top'],
+      ['?page=2', '?page=2'],
+      ['about.html', 'about.html'],
+      ['docs/intro.md', 'docs/intro.md'],
+    ])('links a typed %s as %s', async (typed, href) => {
+      await mount();
+      key(surface(), { key: 'a', ctrlKey: true });
+      key(surface(), { key: 'k', ctrlKey: true });
+      await fixture.whenStable();
+      await submit(typed);
+
+      expect(host().value()).toEqual(doc(para(text('Hello', link(href)))));
+    });
+
     it('refuses a javascript: address, says why, and changes nothing', async () => {
       await mount();
       key(surface(), { key: 'a', ctrlKey: true });
