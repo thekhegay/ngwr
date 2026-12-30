@@ -82,6 +82,17 @@ function sameToolStates(
   return true;
 }
 
+const MAIL_ADDRESS = /^[^\s@/?#:]+@[^\s@/?#:]+\.\p{L}{2,}$/u;
+const BARE_HOST = /^(?:[\p{L}\p{N}-]+\.)+\p{L}{2,}(?::\d+)?(?:[/?#]\S*)?$/u;
+/** A lone name ending like this is a page or a file beside the current one. */
+const PAGE_FILE = /^[^/?#:]+\.(?:html?|php|aspx?|jsp|pdf)(?:[?#]|$)/i;
+
+/** What a person typing `example.com` or `name@example.com` means by it. */
+function absoluteAddress(typed: string): string {
+  if (MAIL_ADDRESS.test(typed)) return `mailto:${typed}`;
+  return BARE_HOST.test(typed) && !PAGE_FILE.test(typed) ? `https://${typed}` : typed;
+}
+
 /** One toolbar button's state at the current selection. */
 interface WrToolState {
   readonly tool: WrEditorCommandTool;
@@ -714,7 +725,9 @@ export class WrEditor implements FormValueControl<WrEditorValue> {
       this.removeLink();
       return;
     }
-    const href = draft ? safeUrl(draft, 'link') : null;
+    // The link's own address, applied again, is kept as written.
+    const kept: unknown = linkRange(view.state)?.mark.attrs['href'];
+    const href = draft ? safeUrl(draft === kept ? draft : absoluteAddress(draft), 'link') : null;
     if (!href) {
       this.linkField.invalid.set(true);
       this.focusLinkInput();
