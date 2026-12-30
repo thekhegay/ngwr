@@ -53,6 +53,8 @@
   --wr-select-chevron-margin: 0px;
   --wr-select-chip-bg: var(--wr-color-primary-soft);
   --wr-select-chip-color: var(--wr-color-primary-ink);
+  // A line round a chip, for a theme whose chip is told from the field by one.
+  --wr-select-chip-shadow: none;
   --wr-select-chip-remove-hover-bg: var(--wr-color-primary-active);
   --wr-select-chip-more-bg: color-mix(in srgb, var(--wr-color-on-surface) 8%, transparent);
   --wr-select-chip-more-color: color-mix(in srgb, var(--wr-color-on-surface) 70%, transparent);
@@ -456,6 +458,7 @@
     // `-ink`, not the raw intent: the chip paints the hue on its own soft tint,
     // where the base lands at 4.17:1.
     color: var(--wr-select-chip-color);
+    box-shadow: var(--wr-select-chip-shadow);
     font-size: var(--wr-select-chip-font-size);
     line-height: var(--wr-select-chip-line-height);
     user-select: none;

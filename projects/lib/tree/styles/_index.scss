@@ -83,6 +83,8 @@
   --wr-tree-clear-hover-color: var(--wr-color-on-surface);
   --wr-tree-chip-bg: var(--wr-color-primary-soft);
   --wr-tree-chip-color: var(--wr-color-primary-ink);
+  // A line round a chip, for a theme whose chip is told from the field by one.
+  --wr-tree-chip-shadow: none;
   --wr-tree-chip-remove-hover-bg: var(--wr-color-primary-active);
   --wr-tree-chip-more-bg: color-mix(in srgb, var(--wr-color-on-surface) 8%, transparent);
   --wr-tree-chip-more-color: color-mix(in srgb, var(--wr-color-on-surface) 70%, transparent);
@@ -634,6 +636,7 @@
     background: var(--wr-tree-chip-bg);
     // The chip wraps a label, so this paints text on the chip's own tint.
     color: var(--wr-tree-chip-color);
+    box-shadow: var(--wr-tree-chip-shadow);
     font-size: var(--wr-tree-chip-font-size);
     line-height: var(--wr-tree-chip-line-height);
     user-select: none;
