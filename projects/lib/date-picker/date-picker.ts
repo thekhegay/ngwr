@@ -722,6 +722,9 @@ export class WrDatePicker<F extends WrDatePickerValueFormat = 'date'> implements
       // A readonly picker refuses the write wherever it comes from, so the panel's own
       // steppers and boxes refuse it too rather than moving digits the model never takes.
       ref.setInput('readonly', this.readonly());
+      // An emptied picker is pushed whatever the panel last gave: it may never have given one.
+      const value = this.date();
+      if (!value || value !== this.lastFromPanel) ref.setInput('value', value ?? this.adapter.today());
     });
 
     // The datetime panel had no live sync at all: a date typed into the field
