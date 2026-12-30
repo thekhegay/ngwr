@@ -240,6 +240,9 @@ because it is guidance rather than a plan.
   description too. Any other host is described as before. `ngwr/button` has no
   `label` input for this on purpose: it would make every button import the
   overlay.
+- A tooltip does not open while its anchor, or a trigger inside it, has an open
+  popup (`aria-haspopup` with `aria-expanded="true"`): it would cover the menu
+  and take its keys. `aria-expanded` alone, on a fold, does not stop it.
 - Escape does NOT depend on focus being inside an overlay:
   `overlayRef.keydownEvents()` is fed by CDK's `OverlayKeyboardDispatcher`,
   which keeps one document listener and routes to the topmost overlay.
