@@ -2524,3 +2524,8 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-tour-popup-title-font-weight: 700;
   --wr-corners: #{$big};
 }
+
+// The wash behind a dialog hides what is cut off a picture; a mask leaves it seen.
+#{$scope} .wr-image-cropper {
+  --wr-image-cropper-backdrop-bg: rgb(0 0 0 / 50%);
+}

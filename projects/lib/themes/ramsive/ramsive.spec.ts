@@ -673,6 +673,7 @@ describe('ramsive theme', { timeout: COMPILE_TIMEOUT }, () => {
       'statistic',
       'table',
       'toast',
+      'image-cropper',
     ];
     for (const entry of entries) {
       for (const rule of sheet(entry)) for (const property of declarations(rule.body).keys()) known.add(property);
