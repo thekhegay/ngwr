@@ -496,6 +496,16 @@ $large: ".wr-btn--lg, [size='lg']";
   }
 }
 
+// The main button is the ink, so its press and its toggle are not the negative.
+#{$scope} .wr-btn:is(#{intent(primary)}):not(#{$quiet}, #{$outlined}) {
+  --wr-btn-pressed-bg: #{$sunk};
+  --wr-btn-pressed-color: #{$ink};
+
+  &:active:not(#{$off}, .wr-btn--pressed) {
+    @include paint($ink, $sunk, $ink);
+  }
+}
+
 #{$scope} .wr-btn:is(#{$ghost}):not(#{$off}, .wr-btn--pressed) {
   &:not(#{intent(primary)}, #{intent(success)}, #{intent(warning)}, #{intent(danger)}, #{intent(info)}) {
     @include paint($ink, transparent, transparent);
@@ -543,6 +553,11 @@ $large: ".wr-btn--lg, [size='lg']";
 
 #{$scope} .wr-btn-group {
   --wr-btn-group-divider: #{$ink};
+}
+
+// Between two closed buttons the line is closed too.
+#{$scope} .wr-btn-group:not(:has(> .wr-btn:not(:disabled))) {
+  --wr-btn-group-divider: #{$muted};
 }
 
 // A page number is bare: the pointer frames it and the current one is the
@@ -712,10 +727,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   }
 }
 
-// A closed trigger under the keyboard draws the halo of the ring and not its
-// focus shadow: the ring stands off the line as the shadow does.
+// A closed trigger under the keyboard draws the ring in place of its focus
+// shadow: the lines of the field stay under it, and the ring stands off them.
 @mixin trigger-ring {
   --wr-focus-ring-offset: 1px;
+  --wr-focus-ring-shadow: var(--wr-kare-field-ring);
 }
 
 #{$scope} .wr-select {
@@ -778,8 +794,15 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-tree-trigger-bg: #{$page};
   --wr-tree-trigger-border: var(--wr-kare-edge);
   --wr-tree-trigger-border-focus: var(--wr-kare-edge);
+  --wr-tree-trigger-border-hover: var(--wr-kare-edge);
   --wr-tree-trigger-shadow: var(--wr-kare-field-ring);
   --wr-tree-trigger-focus-shadow: var(--wr-kare-field-focus);
+
+  &.wr-tree--readonly {
+    --wr-tree-trigger-border-focus: transparent;
+    --wr-tree-trigger-focus-shadow: 0 0 0 1px #{$page}, 0 0 0 3px #{$focus};
+    @include field-fixed(tree-trigger);
+  }
 
   &.wr-tree--disabled {
     --wr-tree-trigger-color: #{$muted};
@@ -980,6 +1003,12 @@ $bar:
     --wr-checkbox-border: var(--wr-kare-edge);
   }
 
+  &:not(.wr-checkbox--checked, .wr-checkbox--indeterminate, .wr-checkbox--disabled)
+    .wr-checkbox__label:hover
+    .wr-checkbox__box {
+    --wr-checkbox-bg: #{$sunk};
+  }
+
   &.wr-checkbox--disabled .wr-checkbox__label:hover .wr-checkbox__box {
     --wr-checkbox-border: #{$muted};
   }
@@ -1022,6 +1051,10 @@ $bar:
     --wr-radio-border: var(--wr-kare-edge);
   }
 
+  &:not(.wr-radio--checked, .wr-radio--disabled) .wr-radio__label:hover .wr-radio__dot {
+    --wr-radio-bg: #{$sunk};
+  }
+
   &.wr-radio--disabled .wr-radio__label:hover .wr-radio__dot {
     --wr-radio-border: #{$muted};
   }
@@ -1032,6 +1065,15 @@ $bar:
     --wr-radio-icon-color: #{$page};
     --wr-radio-dot: none;
   }
+}
+
+// The hover rules above outweigh the danger edge of a form item, so it is restated.
+#{$scope}
+  .wr-form-item--error
+  :is(.wr-checkbox, .wr-radio):not([class*='--checked'])
+  :is(.wr-checkbox__label .wr-checkbox__box, .wr-radio__label .wr-radio__dot) {
+  --wr-checkbox-border: var(--wr-color-danger);
+  --wr-radio-border: var(--wr-color-danger);
 }
 
 // A straight track of 44 by 22 with a block in it. On, it is the negative.
@@ -1182,8 +1224,18 @@ $bar:
 // The colours of a dial are inputs that default to two roles: the ring is a
 // hair, as a track, and the arc the ink.
 #{$scope} .wr-knob {
+  --wr-knob-linecap: butt;
   --wr-border-base: #{$hair};
   --wr-knob-cap-bg: #{$page};
+}
+
+// The handle is a circle, which would round the end of the arc again.
+#{$scope} .wr-knob__surface {
+  --wr-knob-handle-radius: 0px;
+}
+
+#{$scope} .wr-gauge {
+  --wr-gauge-linecap: butt;
 }
 
 // A framed bar of 16px that fills with the pattern.
@@ -1231,6 +1283,12 @@ $bar:
   --wr-calendar-chip-font-weight: 400;
   --wr-calendar-grid-gap: 0px;
   --wr-calendar-hover-bg: #{$sunk};
+
+  // The band of a range is the sunk fill, so the pointer lifts a day out of it.
+  :is(.wr-calendar__day--in-range, .wr-calendar__day--range-preview) {
+    --wr-calendar-hover-bg: #{$page};
+  }
+
   --wr-calendar-accent: #{$ink};
   --wr-calendar-accent-contrast: #{$page};
   --wr-calendar-accent-ink: #{$ink};
@@ -1378,7 +1436,7 @@ $bar:
   --wr-tabs-padding-y: 0.375rem;
   --wr-tabs-padding-x: 1rem;
   --wr-tabs-tab-bg: #{$page};
-  --wr-tabs-hover-bg: #{$page};
+  --wr-tabs-hover-bg: #{$sunk};
   --wr-tabs-active-bg: #{$page};
   --wr-tabs-tab-radius: 7px 7px 0 0;
   --wr-tabs-tab-shadow: #{inset($ink)};
@@ -1413,7 +1471,7 @@ $bar:
     --wr-tabs-tab-shadow: none;
     --wr-tabs-tab-margin: 0px;
 
-    .wr-tabs__tab--active {
+    > :where(.wr-tabs__strip) > .wr-tabs__tab--active {
       --wr-tabs-color-active: #{$page};
       --wr-tabs-active-bg: #{$ink};
       --wr-focus-ring-color: #{$page};
@@ -2043,6 +2101,20 @@ $patterns: (
   --wr-option-hover-bg: #{$page};
 }
 
+// A bar at the edge of the chosen row would merge with the white of the panel,
+// so the cursor on it is a bar set into the plate.
+#{$scope} .wr-option--selected.wr-option--active {
+  --wr-option-cursor: transparent;
+  // rtl-ok: the bar stands at the start of the row, and `:dir(rtl)` mirrors it.
+  --wr-option-selected-bg: linear-gradient(#{$ink}, #{$ink}) left 4px center / 3px calc(100% - 8px) no-repeat, #{$page};
+
+  &:dir(rtl) {
+    // rtl-ok: the mirror of the bar above.
+    --wr-option-selected-bg:
+      linear-gradient(#{$ink}, #{$ink}) right 4px center / 3px calc(100% - 8px) no-repeat, #{$page};
+  }
+}
+
 #{$scope} .wr-select-frame {
   --wr-select-frame-border: #{$ink};
 }
@@ -2107,7 +2179,7 @@ $patterns: (
 }
 
 #{$scope} .wr-divider {
-  --wr-divider-color: #{$ink};
+  --wr-border-base: #{$ink};
 }
 
 #{$scope} .wr-toolbar {
@@ -2167,6 +2239,38 @@ $patterns: (
   --wr-carousel-dot-radius: 0px;
 }
 
+// An arrow and a handle lie on a picture: solid, in the frame of a button.
+#{$scope} .wr-carousel {
+  --wr-carousel-nav-bg: #{$page};
+  --wr-carousel-nav-color: #{$ink};
+  --wr-carousel-nav-shadow: inset 0 0 0 1px #{$ink};
+  --wr-carousel-nav-hover-bg: #{$ink};
+  --wr-carousel-toggle-bg: #{$page};
+  --wr-carousel-toggle-color: #{$ink};
+  --wr-carousel-toggle-shadow: inset 0 0 0 1px #{$ink};
+  --wr-carousel-toggle-hover-bg: #{$ink};
+}
+
+#{$scope} .wr-carousel__nav {
+  &:hover:not([aria-disabled='true']) {
+    --wr-carousel-nav-color: #{$page};
+    --wr-carousel-nav-shadow: inset 0 0 0 1px #{$page};
+  }
+}
+
+#{$scope} .wr-carousel__toggle {
+  &:hover {
+    --wr-carousel-toggle-color: #{$page};
+    --wr-carousel-toggle-shadow: inset 0 0 0 1px #{$page};
+  }
+}
+
+#{$scope} .wr-compare {
+  --wr-compare-handle-bg: #{$page};
+  --wr-compare-handle-color: #{$ink};
+  --wr-compare-handle-shadow: inset 0 0 0 1px #{$ink};
+}
+
 #{$scope} .wr-compare__handle {
   --wr-compare-handle-radius: 0px;
 }
@@ -2182,4 +2286,26 @@ $patterns: (
 
 #{$scope} .wr-image-cropper__handle {
   --wr-image-cropper-handle-radius: 0px;
+}
+
+// The wash behind a dialog hides what is cut off a picture; a mask leaves it seen.
+#{$scope} .wr-image-cropper {
+  --wr-image-cropper-backdrop-bg: rgb(0 0 0 / 50%);
+}
+
+// In dark a white shadow runs into a white button, so the page parts them.
+#{$scope} .wr-speed-dial {
+  $parted:
+    0 0 0 2px light-dark(transparent, #{$page}),
+    4px 4px 0 light-dark(transparent, #{$ink}),
+    2px 2px 0 light-dark(#{$ink}, transparent);
+
+  --wr-speed-dial-shadow: #{$parted};
+  --wr-speed-dial-action-shadow: #{$parted};
+}
+
+#{$scope} .wr-back-top {
+  --wr-back-top-shadow:
+    0 0 0 2px light-dark(transparent, #{$page}), 4px 4px 0 light-dark(transparent, #{$ink}),
+    2px 2px 0 light-dark(#{$ink}, transparent);
 }

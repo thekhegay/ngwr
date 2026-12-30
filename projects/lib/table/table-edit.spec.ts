@@ -437,6 +437,64 @@ describe('WrTable inline editing', () => {
       expect(host.edits).toEqual([]);
     });
 
+    it('carries the edit over to new objects with the same rowKey', async () => {
+      await dblclick(cell(1, 'Name'));
+      const input = editor('name-editor');
+      input.focus();
+      await type(input, 'Renamed');
+      input.setSelectionRange(2, 2);
+
+      // Refetched, with a row on top and the edited one last.
+      host.items.set([product(9), product(1), product(3), product(2)]);
+      await settle();
+
+      expect(editor('name-editor')).toBe(input);
+      expect(input.value).toBe('Renamed');
+      expect(input.selectionStart).toBe(2);
+      expect(document.activeElement).toBe(input);
+      expect(editingCells()).toEqual([cell(3, 'Name')]);
+      expect(host.edits).toEqual([]);
+
+      await key(input, 'Enter');
+      expect(host.edits).toEqual([{ row: host.items()[3], key: 'name', value: 'Renamed', previous: 'Item 2' }]);
+      expect(host.edits[0].row).toBe(host.items()[3]);
+    });
+
+    it('hands the template the new row object', async () => {
+      await dblclick(cell(0, 'Price'));
+      host.items.set([{ ...product(1), price: 500 }, product(2)]);
+      await settle();
+      root().querySelector<HTMLButtonElement>('.save')!.click();
+      await settle();
+
+      expect(host.edits).toEqual([{ row: host.items()[0], key: 'price', value: 501, previous: 10 }]);
+    });
+
+    it('drops the edit when the new object may no longer be edited', async () => {
+      host.editable.set(row => row.price < 500);
+      await settle();
+      await dblclick(cell(0, 'Name'));
+      await type(editor('name-editor'), 'Renamed');
+      host.items.set([{ ...product(1), price: 500 }, product(2)]);
+      await settle();
+
+      expect(editingCells()).toEqual([]);
+      expect(host.edits).toEqual([]);
+    });
+
+    it('commits an edit whose row new data pushes out of the virtual window', async () => {
+      host.items.set(Array.from({ length: 200 }, (_, i) => product(i + 1)));
+      host.virtual.set(true);
+      await settle();
+      await dblclick(cell(0, 'Name'));
+      await type(editor('name-editor'), 'Renamed');
+      host.items.set([...Array.from({ length: 199 }, (_, i) => product(i + 2)), product(1)]);
+      await settle();
+
+      expect(editingCells()).toEqual([]);
+      expect(host.edits).toEqual([{ row: host.items()[199], key: 'name', value: 'Renamed', previous: 'Item 1' }]);
+    });
+
     it('finds its cells past the selection column and under the selection bar', async () => {
       host.rowSelection.set('multiple');
       host.selection.set([1, 2]);

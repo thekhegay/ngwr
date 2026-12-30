@@ -444,6 +444,8 @@
       width: calc(var(--wr-event-calendar-span) * 100% - 2 * var(--wr-event-calendar-chip-inset));
       height: var(--wr-event-calendar-band-height);
       padding: var(--wr-event-calendar-chip-padding-y) var(--wr-event-calendar-chip-padding-x);
+      // The height is fixed and taller than the line, so a baseline row would sit at the top.
+      align-items: center;
     }
 
     &--time {
@@ -479,6 +481,13 @@
       // size containment costs nothing, and it lets the title ask how many lines
       // the chip holds (see `&-title`).
       container: wr-event-calendar-chip / size;
+
+      // A column narrower than the clock ends it in an ellipsis. A timed chip
+      // only: in a month row the clock keeps its width and the title gives way.
+      .wr-event-calendar__chip-time {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
     }
 
     // A segment clipped by the edge of the view loses the rounding on that side,

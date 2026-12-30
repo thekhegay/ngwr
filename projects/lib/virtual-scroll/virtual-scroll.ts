@@ -126,7 +126,8 @@ export class WrVirtualScroll<T = unknown> {
    * Fires when the rendered range comes within `nearEndThreshold` items of the
    * end, once per `items().length`: load the next page here. It fires again
    * only after the count changes, so a page that still leaves the end in the
-   * window asks for the next one. An empty list never fires.
+   * window asks for the next one. An empty list never fires, and the count
+   * starts over after one.
    */
   readonly nearEnd = output<WrVirtualScrollRange>();
 
@@ -201,6 +202,8 @@ export class WrVirtualScroll<T = unknown> {
           reported = next;
           this.rangeChange.emit(next);
         }
+        // A list filled again after it was emptied is a new list, whatever its count.
+        if (total === 0) nearEndFor = null;
         if (total > 0 && nearEndFor !== total && end >= total - threshold) {
           nearEndFor = total;
           this.nearEnd.emit(next);

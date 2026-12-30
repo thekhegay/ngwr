@@ -1,10 +1,12 @@
 @switch (loadingForm()) {
   @case ('overlay') {
-    <!-- The status box at the end says the load; these two are its picture. -->
-    <div class="wr-table__loading">
-      <span class="wr-table__sr-only" aria-hidden="true">{{ resolvedLoadingLabel() }}</span>
-      <wr-spinner size="lg" aria-hidden="true" />
-    </div>
+    @if (renderRows().length) {
+      <!-- The status box at the end says the load; these two are its picture. -->
+      <div class="wr-table__loading">
+        <span class="wr-table__sr-only" aria-hidden="true">{{ resolvedLoadingLabel() }}</span>
+        <wr-spinner size="lg" aria-hidden="true" />
+      </div>
+    }
   }
   @case ('bar') {
     <div class="wr-table__loading-bar">
@@ -48,7 +50,7 @@
         class="wr-table__selection-bar"
         [class.wr-table__selection-bar--inset]="rowSelection() === 'multiple'"
         [style.--wr-table-selection-bar-height.px]="selectionBarHeight()"
-        [style.--wr-table-selection-bar-inset.px]="selectionBarInset()"
+        [style.--_inset.px]="selectionBarInset()"
       >
         <span class="wr-table__selection-count" aria-hidden="true">{{ selectionCountText() }}</span>
         <button wr-btn type="button" size="sm" class="wr-table__selection-clear" (click)="clearSelection()">
@@ -67,6 +69,7 @@
 <div
   class="wr-table__scroll"
   #scroll
+  cdkScrollable
   [style.--wr-table-scroll-height]="scrollHeight()"
   [style.--wr-table-head-height.px]="stickyEdges().head"
   [style.--wr-table-foot-height.px]="stickyEdges().foot"
@@ -330,7 +333,7 @@
         }
         @let edit = editing();
         @let links = rowLinks();
-        @for (entry of windowRows(); track entry.id; let i = $index) {
+        @for (entry of windowRows(); track entry.track; let i = $index) {
           @if (entry.kind === 'group') {
             <tr class="wr-table__group-row" [class.wr-table__group-row--collapsed]="entry.group.collapsed">
               <td class="wr-table__group-cell" [attr.colspan]="totalCols()">
@@ -482,7 +485,7 @@
                 </td>
               }
               @for (col of cellColumns(); track col.key) {
-                @let cellEdit = edit !== null && edit.row === entry.row && edit.key === col.key ? edit : null;
+                @let cellEdit = edit !== null && edit.row() === entry.row && edit.key === col.key ? edit : null;
                 <td
                   [class]="col.tdClass"
                   [class.wr-table__td--pin-left]="col.pinLeft"
@@ -588,6 +591,17 @@
            the opposite of what `items`'s docs promise. And the veil is translucent,
            so on the documented `[items]="[]" [loading]="true"` pair the row read
            "No data" through the spinner. -->
+      <!-- With no rows the veil would cover the header alone, so it takes a row of its own. -->
+      @if (loadingForm() === 'overlay' && !renderRows().length) {
+        <tr>
+          <td class="wr-table__loading-room" [attr.colspan]="totalCols()">
+            <div class="wr-table__loading wr-table__loading--room" [style.inline-size.px]="emptyWidth()">
+              <span class="wr-table__sr-only" aria-hidden="true">{{ resolvedLoadingLabel() }}</span>
+              <wr-spinner size="lg" aria-hidden="true" />
+            </div>
+          </td>
+        </tr>
+      }
       @if (!loading() && !renderRows().length) {
         <tr>
           <td class="wr-table__empty" [attr.colspan]="totalCols()">

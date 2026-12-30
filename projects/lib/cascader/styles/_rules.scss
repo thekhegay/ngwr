@@ -16,6 +16,7 @@
   --wr-cascader-color: var(--wr-color-on-surface);
   --wr-cascader-bg: var(--wr-color-surface);
   --wr-cascader-border: var(--wr-border-base);
+  --wr-cascader-border-style: solid;
   --wr-cascader-border-hover: var(--wr-border-strong);
   --wr-cascader-shadow: none;
   --wr-cascader-focus-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-focus-field-halo);
@@ -136,7 +137,7 @@
     appearance: none;
     background: var(--wr-cascader-bg);
     color: var(--wr-cascader-color);
-    border: 1px solid var(--wr-cascader-border);
+    border: 1px var(--wr-cascader-border-style) var(--wr-cascader-border);
     @include theme.smooth-br(var(--wr-cascader-radius));
     box-shadow: var(--wr-cascader-shadow);
     // Density-multiplied like select / input / textarea / button: the trigger
@@ -368,6 +369,10 @@
       // calibrated against. Bare measured 4.17:1 light / 3.65:1 dark.
       color: var(--wr-cascader-opt-active-color);
       font-weight: var(--wr-cascader-opt-active-font-weight);
+
+      &:hover {
+        background: var(--wr-cascader-opt-active-bg);
+      }
     }
 
     // The column clips what leaves its padding, so the ring stays inside it.

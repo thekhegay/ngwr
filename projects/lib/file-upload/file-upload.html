@@ -31,8 +31,8 @@
     />
   </svg>
   <div class="wr-file-upload__hint" [id]="hintId">
-    <strong>{{ resolvedPick() }}</strong>
-    <span>{{ resolvedDrop() }}</span>
+    <strong>{{ quiet() && pickLabel() === null ? '' : resolvedPick() }}</strong>
+    <span>{{ quiet() && dropLabel() === null ? '' : resolvedDrop() }}</span>
     @if (helperText()) {
       <small>{{ helperText() }}</small>
     }

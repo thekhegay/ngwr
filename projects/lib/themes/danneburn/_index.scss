@@ -341,6 +341,12 @@ $off: ':is([disabled], :disabled, .wr-btn--aria-disabled):not(.wr-btn--loading)'
   }
 }
 
+// Info is the ink already, so a toggle that is on takes the silver of a press.
+#{$scope} .wr-btn:is(#{intent(info)}):not(#{$quiet}, #{$outlined}) {
+  --wr-btn-pressed-bg: #{$silver-2};
+  --wr-btn-pressed-color: #{$ink};
+}
+
 // What destroys is outlined in red and fills with it under the pointer.
 #{$scope} .wr-btn:is(#{intent(danger)}):not(#{$quiet}, #{$off}, .wr-btn--pressed) {
   @include paint($red-ink, transparent, $red-ink);
@@ -409,6 +415,11 @@ $off: ':is([disabled], :disabled, .wr-btn--aria-disabled):not(.wr-btn--loading)'
   }
 }
 
+// An arrow that cannot turn has no plate, as a live one has none.
+#{$scope} .wr-pagination .wr-pagination__nav .wr-btn:is(#{$off}) {
+  @include paint($muted, transparent, transparent);
+}
+
 #{$scope} .wr-event-calendar .wr-event-calendar__view.wr-btn[aria-pressed='true']:not(#{$off}) {
   &,
   &:hover,
@@ -419,6 +430,11 @@ $off: ':is([disabled], :disabled, .wr-btn--aria-disabled):not(.wr-btn--loading)'
 
 #{$scope} .wr-btn-group {
   --wr-btn-group-divider: #{$ink};
+}
+
+// Between two closed buttons the line is closed too.
+#{$scope} .wr-btn-group:not(:has(> .wr-btn:not(:disabled))) {
+  --wr-btn-group-divider: #{$hair};
 }
 
 #{$scope} .wr-kbd {
@@ -663,6 +679,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   .wr-select__trigger {
     @include trigger-ring(1px);
   }
+
+  // Read only there is no border to add to the halo, so the shadow stays.
+  &.wr-select--readonly .wr-select__trigger {
+    --wr-focus-ring-shadow: var(--wr-select-focus-shadow);
+  }
 }
 
 // A cascader and a tree draw their trigger with a 1px line of their own: the
@@ -672,8 +693,8 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-#{$block}-bg: var(--wr-danneburn-field) padding-box;
   --wr-#{$block}-border: var(--wr-danneburn-edge);
   --wr-#{$block}-border-focus: var(--wr-danneburn-edge-focus);
-  --wr-#{$block}-shadow: #{line(var(--wr-danneburn-edge))};
-  --wr-#{$block}-focus-shadow: #{line(var(--wr-danneburn-edge-focus), 2px)};
+  --wr-#{$block}-shadow: var(--wr-danneburn-wrong-edge, #{line(var(--wr-danneburn-edge))});
+  --wr-#{$block}-focus-shadow: var(--wr-danneburn-wrong-focus, #{line(var(--wr-danneburn-edge-focus), 2px)});
 
   &:hover:not(.wr-#{$name}--disabled, .wr-#{$name}--readonly, .wr-#{$name}--open, :focus-within) {
     --wr-#{$block}-bg: var(--wr-danneburn-field-hover) padding-box;
@@ -687,7 +708,8 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     --wr-#{$block}-color: #{$muted};
     --wr-#{$block}-bg: transparent;
     --wr-#{$block}-border: var(--wr-danneburn-edge-off);
-    --wr-#{$block}-shadow: #{line(var(--wr-danneburn-edge-off))};
+    --wr-#{$block}-border-style: dashed;
+    --wr-#{$block}-shadow: none;
   }
 
   .wr-#{$name}__trigger {
@@ -709,6 +731,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
 #{$scope} .wr-tree--combobox {
   @include trigger(tree-trigger, tree);
+  --wr-tree-trigger-border-hover: var(--wr-danneburn-edge);
+
+  &.wr-tree--readonly {
+    @include field-fixed(tree-trigger);
+  }
 }
 
 #{$scope} .wr-input-otp {
@@ -720,8 +747,8 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-input-otp-color: #{$ink};
   --wr-input-otp-border: var(--wr-danneburn-edge);
   --wr-input-otp-focus: var(--wr-danneburn-edge-focus);
-  --wr-input-otp-shadow: #{line(var(--wr-danneburn-edge))};
-  --wr-input-otp-focus-shadow: #{line(var(--wr-danneburn-edge-focus), 2px)};
+  --wr-input-otp-shadow: var(--wr-danneburn-wrong-edge, #{line(var(--wr-danneburn-edge))});
+  --wr-input-otp-focus-shadow: var(--wr-danneburn-wrong-focus, #{line(var(--wr-danneburn-edge-focus), 2px)});
   --wr-input-otp-cell-font-family: var(--wr-font-family-base);
   --wr-input-otp-cell-font-weight: 400;
   --wr-input-otp-disabled-bg: transparent;
@@ -740,6 +767,12 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     --wr-input-otp-gap: 0.625rem;
   }
 
+  &.wr-input-otp--disabled {
+    --wr-input-otp-border: var(--wr-danneburn-edge-off);
+    --wr-input-otp-border-style: dashed;
+    --wr-input-otp-shadow: none;
+  }
+
   .wr-input-otp__cell:focus {
     --wr-input-otp-bg: #{$page};
   }
@@ -751,12 +784,13 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-color-picker-field-border-focus: #{$ink};
   --wr-color-picker-field-shadow: none;
   --wr-color-picker-field-focus-shadow: #{line($ink, 2px)};
+  --wr-color-picker-field-radius: var(--wr-border-radius-pill);
 }
 
 #{$scope} .wr-comment-composer {
   --wr-comment-composer-bg: var(--wr-danneburn-field);
   --wr-comment-composer-border: var(--wr-danneburn-edge);
-  --wr-comment-composer-shadow: #{line(var(--wr-danneburn-edge))};
+  --wr-comment-composer-shadow: var(--wr-danneburn-wrong-edge, #{line(var(--wr-danneburn-edge))});
 
   &.wr-comment-composer--readonly {
     @include field-fixed(comment-composer);
@@ -771,14 +805,14 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   &:focus-within {
     --wr-comment-composer-bg: #{$page};
     --wr-comment-composer-border: var(--wr-danneburn-edge-focus);
-    --wr-comment-composer-shadow: #{line(var(--wr-danneburn-edge-focus), 2px)};
+    --wr-comment-composer-shadow: var(--wr-danneburn-wrong-focus, #{line(var(--wr-danneburn-edge-focus), 2px)});
   }
 }
 
 #{$scope} .wr-editor:not(.wr-editor--flat) {
   --wr-editor-bg: var(--wr-danneburn-field);
   --wr-editor-border: var(--wr-danneburn-edge);
-  --wr-editor-shadow: #{line(var(--wr-danneburn-edge))};
+  --wr-editor-shadow: var(--wr-danneburn-wrong-edge, #{line(var(--wr-danneburn-edge))});
   --wr-editor-toolbar-bg: transparent;
   --wr-editor-toolbar-border: #{$hair};
   --wr-editor-tool-active-bg: #{$ink};
@@ -793,7 +827,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   &:focus-within {
     --wr-editor-bg: #{$page};
     --wr-editor-border: var(--wr-danneburn-edge-focus);
-    --wr-editor-shadow: #{line(var(--wr-danneburn-edge-focus), 2px)};
+    --wr-editor-shadow: var(--wr-danneburn-wrong-focus, #{line(var(--wr-danneburn-edge-focus), 2px)});
   }
 }
 
@@ -836,7 +870,8 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-file-upload-hint-strong-color: #{$ink};
 }
 
-// A wrong value: the page under a red line, at rest too.
+// A wrong value: the page under a red line, at rest too. At work a second red
+// line stands off it, as round a button under the keyboard.
 #{$scope}
   :is(
     .wr-form-item--error,
@@ -846,6 +881,15 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   ) {
   @include field-material($page, $page, $red, $red);
   --wr-danneburn-ring: #{line($red)};
+  // A trigger draws one pixel less of border than a field, so its wrong edge is two inside.
+  --wr-danneburn-wrong-edge: #{line($red, 2px)};
+  --wr-danneburn-wrong-focus: #{line($red), 0 0 0 3px $page, 0 0 0 5px $red};
+  --wr-danneburn-ring-focus: var(--wr-danneburn-wrong-focus);
+
+  // A closed trigger under the keyboard draws this and not its focus shadow.
+  :is(.wr-select__trigger, .wr-cascader__trigger, .wr-tree__trigger) {
+    --wr-focus-ring-shadow: var(--wr-danneburn-wrong-focus);
+  }
 }
 
 // On silver a silver capsule is lost: there a field is the page in a hair.
@@ -997,7 +1041,9 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-radio-border: #{$ink};
 }
 
-#{$scope} .wr-form-field--invalid .wr-form-field__control :is(.wr-checkbox, .wr-radio):not([class*='--checked']) {
+#{$scope}
+  :is(.wr-form-item--error, .wr-form-field--invalid .wr-form-field__control)
+  :is(.wr-checkbox, .wr-radio):not([class*='--checked']) {
   &,
   :is(.wr-checkbox__box, .wr-radio__dot) {
     --wr-checkbox-border: #{$red};
@@ -1548,9 +1594,16 @@ $foot-ring:
   --wr-cascader-panel-border: #{$ink};
   --wr-cascader-col-border: #{$hair};
   --wr-cascader-opt-radius: 1.25rem;
+  --wr-cascader-opt-active-bg: #{$ink};
+  --wr-cascader-opt-active-color: #{$page};
+}
+
+#{$scope} .wr-cascader-panel .wr-cascader__opt--active {
+  --wr-cascader-opt-arrow-color: #{$page};
 }
 
 #{$scope} .wr-dropdown-menu {
+  --wr-overlay-arrow-border-width: 2px;
   --wr-dropdown-border: #{$ink};
   --wr-dropdown-padding: 5px;
 }
@@ -1809,6 +1862,12 @@ $foot-ring:
   --wr-statistic-hover-bg: #{$silver};
 }
 
+// The words of a change are deepened on the fill of a chosen statistic.
+#{$scope} .wr-statistic--pressed {
+  --wr-statistic-delta-up-color: color-mix(in srgb, var(--wr-color-success-ink) 75%, #{$ink});
+  --wr-statistic-delta-down-color: color-mix(in srgb, var(--wr-color-danger-ink) 75%, #{$ink});
+}
+
 // A tag is a small capsule in the line.
 $tinted: ();
 
@@ -1874,7 +1933,7 @@ $tinted: ();
   }
 
   // A count is the lamp with a number in it.
-  &.wr-badge--count:not([class*='wr-badge--success'], [class*='wr-badge--warning']) {
+  &.wr-badge--count:not([class*='wr-badge--success'], [class*='wr-badge--warning'], .wr-badge--outlined) {
     --wr-badge-bg: #{$red};
     --wr-badge-color: #{$on-red};
     --wr-badge-border: #{$page};
@@ -1972,10 +2031,34 @@ $tinted: ();
 }
 
 #{$scope} .wr-popover-overlay > * {
+  --wr-overlay-arrow-border-width: 2px;
   --wr-popover-border: #{$ink};
 }
 
+// The frame of a popover, and the active row in ink, as a chosen row is.
+#{$scope} .wr-command-palette__panel {
+  --wr-command-palette-panel-border: #{$ink};
+  --wr-command-palette-panel-shadow: var(--wr-danneburn-frame);
+}
+
+#{$scope} .wr-command-palette__option--active {
+  // The row is solid already, and the bar would be a second sliver before it.
+  --wr-color-primary: transparent;
+  --wr-command-palette-option-active-bg: #{$ink};
+  --wr-command-palette-option-active-color: #{$page};
+  --wr-command-palette-option-icon-active-color: #{$page};
+
+  .wr-command-palette__option-description {
+    --wr-command-palette-option-description-color: #{$page};
+  }
+
+  .wr-command-palette__option-shortcut {
+    --wr-command-palette-option-shortcut-active-bg: #{$page};
+  }
+}
+
 #{$scope} .wr-popconfirm {
+  --wr-overlay-arrow-border-width: 2px;
   --wr-popconfirm-border: #{$ink};
 }
 
@@ -1997,4 +2080,81 @@ $tinted: ();
 #{$scope} .wr-btn:is(#{intent(warning)}):is(#{$ghost}):not(#{$off}, .wr-btn--pressed):active,
 #{$scope} .wr-table__tr .wr-btn:is(#{intent(warning)}):is(#{$ghost}):not(#{$off}, .wr-btn--pressed):hover {
   --wr-btn-color: color-mix(in srgb, var(--wr-color-warning-ink) 90%, #{$ink});
+}
+
+// The wash behind a dialog hides what is cut off a picture; a mask leaves it seen.
+#{$scope} .wr-image-cropper {
+  --wr-image-cropper-backdrop-bg: rgb(0 0 0 / 50%);
+}
+
+// What floats over a page or a picture is a button of the theme: its shape,
+// its line and its shadow.
+
+#{$scope} .wr-speed-dial {
+  --wr-speed-dial-bg: #{$red};
+  --wr-speed-dial-color: #{$on-red};
+  --wr-speed-dial-shadow: none;
+  --wr-speed-dial-action-bg: #{$page};
+  --wr-speed-dial-action-color: #{$ink};
+  --wr-speed-dial-action-border: #{$ink};
+  --wr-speed-dial-action-shadow: #{line($ink)};
+  --wr-speed-dial-action-hover-bg: #{$ink};
+  --wr-speed-dial-action-hover-color: #{$page};
+  --wr-speed-dial-action-hover-border: #{$ink};
+}
+
+#{$scope} .wr-speed-dial__trigger {
+  &:hover:not(:disabled) {
+    --wr-speed-dial-bg: #{$ink};
+    --wr-speed-dial-color: #{$page};
+  }
+}
+
+#{$scope} .wr-back-top {
+  --wr-back-top-bg: #{$red};
+  --wr-back-top-hover-bg: #{$ink};
+  --wr-back-top-color: #{$on-red};
+  --wr-back-top-shadow: none;
+}
+
+#{$scope} .wr-back-top__button {
+  &:hover {
+    --wr-back-top-color: #{$page};
+  }
+}
+
+#{$scope} .wr-carousel {
+  --wr-carousel-nav-bg: #{$page};
+  --wr-carousel-nav-color: #{$ink};
+  --wr-carousel-nav-shadow: #{line($ink, var(--wr-danneburn-line))};
+  --wr-carousel-nav-hover-bg: #{$ink};
+  --wr-carousel-toggle-bg: #{$page};
+  --wr-carousel-toggle-color: #{$ink};
+  --wr-carousel-toggle-shadow: #{line($ink, var(--wr-danneburn-line))};
+  --wr-carousel-toggle-hover-bg: #{$ink};
+}
+
+#{$scope} .wr-carousel__nav {
+  &:hover:not([aria-disabled='true']) {
+    --wr-carousel-nav-color: #{$page};
+    --wr-carousel-nav-shadow: #{line($ink, var(--wr-danneburn-line))};
+  }
+}
+
+#{$scope} .wr-carousel__toggle {
+  &:hover {
+    --wr-carousel-toggle-color: #{$page};
+    --wr-carousel-toggle-shadow: #{line($ink, var(--wr-danneburn-line))};
+  }
+}
+
+#{$scope} .wr-compare {
+  --wr-compare-handle-bg: #{$page};
+  --wr-compare-handle-color: #{$ink};
+  --wr-compare-handle-shadow: #{line($ink, var(--wr-danneburn-line))};
+}
+
+#{$scope} .wr-image-cropper {
+  --wr-image-cropper-handle-bg: #{$page};
+  --wr-image-cropper-handle-border: #{$ink};
 }

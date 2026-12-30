@@ -1,11 +1,14 @@
 import { Dir, type Direction, Directionality } from '@angular/cdk/bidi';
+import { ScrollDispatcher } from '@angular/cdk/scrolling';
 import { Component, signal, viewChild } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import { WrButton } from 'ngwr/button';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { WrDrawerClose, WrDrawerFooter, WrDrawerTitle } from './directives';
+import { compileSass, matchedDeclarations } from '../spec-sass';
+
+import { WrDrawerClose, WrDrawerContent, WrDrawerFooter, WrDrawerTitle } from './directives';
 import { WrDrawer } from './drawer';
 import type { WrDrawerAutoFocus, WrDrawerPosition } from './types';
 
@@ -1120,5 +1123,85 @@ describe('WrDrawer keepOpen', () => {
     await fixture.whenStable();
 
     expect(panel()).toBeNull();
+  });
+});
+
+@Component({
+  imports: [WrDrawer, WrDrawerContent, WrDrawerFooter],
+  template: `
+    <wr-drawer [open]="true">
+      <form>
+        <div wrDrawerContent>Fields</div>
+        <div wrDrawerFooter><button type="submit">Save</button></div>
+      </form>
+    </wr-drawer>
+  `,
+})
+class FormHost {}
+
+describe('a form around the content and the footer of <wr-drawer>', () => {
+  it('is a bounded column, so the content scrolls', async () => {
+    const form = TestBed.createComponent(FormHost);
+    await form.whenStable();
+
+    const styles = matchedDeclarations(compileSass(`@use 'drawer/styles';`), document.querySelector('form')!);
+    expect(styles.get('flex-direction')).toBe('column');
+    expect(styles.get('min-height')).toBe('0');
+    form.destroy();
+  });
+});
+
+describe('the drawer body and the scroll dispatcher', () => {
+  it('registers, so a panel opened inside it follows its trigger', async () => {
+    const fixture = TestBed.createComponent(FormHost);
+    await fixture.whenStable();
+
+    const seen: unknown[] = [];
+    const sub = TestBed.inject(ScrollDispatcher)
+      .scrolled(0)
+      .subscribe(scrollable => seen.push(scrollable));
+    // Not bubbling, as an element's scroll, so only a registered scrollable is heard.
+    document.querySelector('.wr-drawer__content')!.dispatchEvent(new Event('scroll'));
+    sub.unsubscribe();
+
+    expect(seen).toHaveLength(1);
+    fixture.destroy();
+  });
+});
+
+describe('a <wr-drawer> with closeOnEscape off, over another', () => {
+  @Component({
+    imports: [WrDrawer],
+    template: `
+      <wr-drawer [(open)]="first">Under</wr-drawer>
+      <wr-drawer [(open)]="second" [closeOnEscape]="escapes()">Over</wr-drawer>
+    `,
+  })
+  class StackHost {
+    readonly first = signal(false);
+    readonly second = signal(false);
+    readonly escapes = signal(false);
+  }
+
+  it('keeps Escape, and reads the input when the key arrives', async () => {
+    const fixture = TestBed.createComponent(StackHost);
+    const { first, second, escapes } = fixture.componentInstance;
+    const escape = async (): Promise<void> => {
+      document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+      await fixture.whenStable();
+    };
+    first.set(true);
+    await fixture.whenStable();
+    second.set(true);
+    await fixture.whenStable();
+
+    await escape();
+    expect([first(), second()]).toEqual([true, true]);
+
+    escapes.set(true);
+    await fixture.whenStable();
+    await escape();
+    expect([first(), second()]).toEqual([true, false]);
+    fixture.destroy();
   });
 });

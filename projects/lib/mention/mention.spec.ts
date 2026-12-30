@@ -488,6 +488,25 @@ describe('WrMention', () => {
       expect(fixture.componentInstance.committed()?.item['id']).toBe('ada');
     });
   });
+
+  describe('a composing Android keyboard', () => {
+    beforeEach(() => {
+      vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (Linux; Android 14; Pixel 8)');
+      fixture.destroy();
+      TestBed.resetTestingModule();
+      fixture = TestBed.createComponent(Host);
+      fixture.detectChanges();
+    });
+
+    afterEach(() => vi.restoreAllMocks());
+
+    it('keeps filtering while the word is still composing', () => {
+      type('@');
+      field().dispatchEvent(new CompositionEvent('compositionstart', { bubbles: true }));
+      type('@ala');
+      expect(optionLabels()).toEqual(['Alan Turing']);
+    });
+  });
 });
 
 describe('WrMention template reference', () => {

@@ -221,10 +221,10 @@ describe('ratzlaff hooks', { timeout: COMPILE_TIMEOUT }, () => {
   it('leaves a face, a title cell and a column of tabs as they were drawn', () => {
     expect(declared('avatar', '.wr-avatar').get('background-image')).toBe('var(--wr-avatar-image, none)');
     expect(declared('table', '.wr-table__th').get('background-image')).toBe('var(--wr-table-head-image, none)');
-    expect(declared('tabs', '.wr-tabs--vertical .wr-tabs__strip').get('box-shadow')).toBe(
+    expect(declared('tabs', '.wr-tabs--vertical > .wr-tabs__strip').get('box-shadow')).toBe(
       'var(--wr-tabs-strip-shadow, inset calc(-1 * var(--wr-tabs-border-width)) 0 0 var(--wr-tabs-border))'
     );
-    expect(declared('tabs', '[dir=rtl] .wr-tabs--vertical .wr-tabs__strip').get('box-shadow')).toBe(
+    expect(declared('tabs', '[dir=rtl] .wr-tabs--vertical > .wr-tabs__strip').get('box-shadow')).toBe(
       'var(--wr-tabs-strip-shadow, inset var(--wr-tabs-border-width) 0 0 var(--wr-tabs-border))'
     );
   });

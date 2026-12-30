@@ -12,7 +12,7 @@ import { WrOverlayOrder } from 'ngwr/overlay';
 import type { WrFeature } from 'ngwr/utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { compileSass } from '../spec-sass';
+import { compileSass, matchedDeclarations } from '../spec-sass';
 
 import { WrDialog } from './dialog';
 import { WrDialogRef } from './dialog-ref';
@@ -389,6 +389,18 @@ describe('WrDialog', () => {
     await settle();
 
     expect(panel()).toBeTruthy();
+  });
+
+  it('keeps Escape from the dialog underneath when closeOnEscape is false', async () => {
+    const first = await open();
+    const second = await open({ closeOnEscape: false });
+
+    document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+    await settle();
+
+    expect(document.querySelectorAll('.wr-dialog-panel')).toHaveLength(2);
+    second.close();
+    first.close();
   });
 
   it('closes on a backdrop click', async () => {
@@ -2335,5 +2347,50 @@ describe('the dismiss button of a dialog', () => {
     await settle();
     expect(button()).toBe('Mine');
     named.close();
+  });
+});
+
+@Component({
+  imports: [WrDialogTitle, WrDialogContent, WrDialogFooter],
+  template: `
+    <h2 wrDialogTitle>Outside</h2>
+    <form>
+      <div wrDialogContent>Fields</div>
+      <div wrDialogFooter><button type="submit">Save</button></div>
+    </form>
+  `,
+})
+class TitleOutsideForm {}
+
+@Component({
+  imports: [WrDialogTitle, WrDialogContent, WrDialogFooter],
+  template: `
+    <form>
+      <h2 wrDialogTitle>Inside</h2>
+      <div wrDialogContent>Fields</div>
+      <div wrDialogFooter><button type="submit">Save</button></div>
+    </form>
+  `,
+})
+class TitleInsideForm {}
+
+describe('a form around the content and the footer of a dialog', () => {
+  const css = compileSass(`@use 'dialog/styles';`);
+
+  it.each([
+    ['outside', TitleOutsideForm],
+    ['inside', TitleInsideForm],
+  ])('is a bounded column, so the content scrolls (title %s it)', async (_, component) => {
+    const ref = TestBed.inject(WrDialog).open(component);
+    await TestBed.inject(ApplicationRef).whenStable();
+
+    const form = document.querySelector('.wr-dialog-panel form')!;
+    const styles = matchedDeclarations(css, form);
+    expect(styles.get('flex-direction')).toBe('column');
+    expect(styles.get('min-height')).toBe('0');
+
+    form.setAttribute('hidden', '');
+    expect(matchedDeclarations(css, form).get('display')).toBeUndefined();
+    ref.close();
   });
 });

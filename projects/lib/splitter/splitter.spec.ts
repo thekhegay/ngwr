@@ -7,7 +7,7 @@ import { Subject } from 'rxjs';
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { COMPILE_TIMEOUT, compileSass } from '../spec-sass';
+import { COMPILE_TIMEOUT, compileSass, matchedDeclarations } from '../spec-sass';
 
 import { WrSplitter } from './splitter';
 
@@ -616,8 +616,8 @@ describe('WrSplitter divider strip', () => {
     const css = compileSass("@use 'splitter/styles';").replace(/\s+/g, ' ');
     const overhang = 'calc((var(--wr-splitter-divider-line-size) - var(--wr-splitter-divider-size)) / 2)';
 
-    expect(css).toContain(`.wr-splitter--horizontal .wr-splitter__divider { margin-inline: ${overhang};`);
-    expect(css).toContain(`.wr-splitter--vertical .wr-splitter__divider { margin-block: ${overhang};`);
+    expect(css).toContain(`.wr-splitter--horizontal > .wr-splitter__divider { margin-inline: ${overhang};`);
+    expect(css).toContain(`.wr-splitter--vertical > .wr-splitter__divider { margin-block: ${overhang};`);
   });
 
   it('stays whole inside the host at either edge', () => {
@@ -635,4 +635,50 @@ describe('WrSplitter divider strip', () => {
     fixture.detectChanges();
     expect(edges()).toEqual(['wr-splitter__divider--at-end']);
   });
+});
+
+@Component({
+  imports: [WrSplitter],
+  template: `
+    <wr-splitter [orientation]="outer()">
+      <div wrSplitterStart>nav</div>
+      <wr-splitter wrSplitterEnd [orientation]="inner()">
+        <div wrSplitterStart>top</div>
+        <div wrSplitterEnd>bottom</div>
+      </wr-splitter>
+    </wr-splitter>
+  `,
+})
+class NestedHost {
+  readonly outer = signal<'horizontal' | 'vertical'>('horizontal');
+  readonly inner = signal<'horizontal' | 'vertical'>('vertical');
+}
+
+describe('a WrSplitter inside a pane of another', () => {
+  it(
+    'gives each divider its own axis alone',
+    async () => {
+      const css = compileSass(`@use 'splitter/styles';`);
+      const fixture = TestBed.createComponent(NestedHost);
+      const divider = async (): Promise<Map<string, string>> => {
+        await fixture.whenStable();
+        const inner = (fixture.nativeElement as HTMLElement).querySelector('wr-splitter wr-splitter')!;
+        return matchedDeclarations(css, inner.querySelector(':scope > .wr-splitter__divider')!);
+      };
+
+      const level = await divider();
+      expect(level.get('cursor')).toBe('row-resize');
+      expect(level.has('width')).toBe(false);
+      expect(level.has('margin-inline')).toBe(false);
+
+      fixture.componentInstance.outer.set('vertical');
+      fixture.componentInstance.inner.set('horizontal');
+      const upright = await divider();
+      expect(upright.get('cursor')).toBe('col-resize');
+      expect(upright.has('height')).toBe(false);
+      expect(upright.has('margin-block')).toBe(false);
+      fixture.destroy();
+    },
+    COMPILE_TIMEOUT
+  );
 });

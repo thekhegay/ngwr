@@ -2306,7 +2306,20 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
 
   protected onTagInput(event: Event): void {
     if (this.isDisabled() || this.isReadonly()) return;
-    this.draft.set((event.target as HTMLInputElement).value);
+    const field = event.target as HTMLInputElement;
+    // Android keyboards name no key on `keydown`, so a typed separator is found in the
+    // text. Only single characters: `Enter` or `Tab` name keys, not text.
+    const split = this.separatorPattern(this.separators().filter(s => s.length === 1));
+    if (split && !(event as InputEvent).isComposing && split.test(field.value)) {
+      const parts = field.value.split(split);
+      const tail = parts.pop() ?? '';
+      // Written by hand: the binding skips a draft equal to the one it wrote last.
+      field.value = tail;
+      this.draft.set(tail);
+      this.addTags(parts);
+      return;
+    }
+    this.draft.set(field.value);
   }
 
   protected onTagKeydown(event: KeyboardEvent): void {
@@ -2333,10 +2346,21 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
     const text = event.clipboardData?.getData('text') ?? '';
     if (!text) return;
 
-    const seps = this.separators().filter(s => s !== 'Enter');
-    if (seps.length === 0) return;
+    const split = this.separatorPattern(
+      this.separators().filter(s => s !== 'Enter'),
+      '\\n'
+    );
+    if (!split) return;
+    // One piece pasted into a draft is part of it, not a tag of its own.
+    if (this.draft() && text.split(split).length === 1) return;
 
     event.preventDefault();
+    this.addTags(text.split(split));
+  }
+
+  /** A run of any of `seps`, or of `also`; `null` with no separator to split on. */
+  private separatorPattern(seps: readonly string[], also = ''): RegExp | null {
+    if (seps.length === 0) return null;
     // `-` has to be escaped too, and it is the one that bites: unescaped it
     // OPENS A RANGE inside the class. `[',', '-']` compiled to `/[,-\n]+/` —
     // "Range out of order", a SyntaxError thrown after `preventDefault()`, so
@@ -2345,8 +2369,7 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
     // `2024-01-02` into nothing. A lone `-` only worked because it landed
     // first in the class, where it is literal — position-dependent luck.
     const escaped = seps.map(s => s.replace(/[-.*+?^${}()|[\]\\]/g, '\\$&')).join('');
-    const splitRegex = new RegExp(`[${escaped}\\n]+`);
-    this.addTags(text.split(splitRegex));
+    return new RegExp(`[${escaped}${also}]+`);
   }
 
   protected onTagBlur(): void {

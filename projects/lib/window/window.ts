@@ -8,6 +8,7 @@
 import { FocusTrapFactory } from '@angular/cdk/a11y';
 import { Directionality } from '@angular/cdk/bidi';
 import type { ComponentType } from '@angular/cdk/portal';
+import { CdkScrollable } from '@angular/cdk/scrolling';
 import { NgComponentOutlet, NgTemplateOutlet } from '@angular/common';
 import {
   Component,
@@ -116,7 +117,7 @@ function asComponent(content: WrWindowSlotContent | null): ComponentType<unknown
   selector: 'wr-window',
   templateUrl: './window.html',
   encapsulation: ViewEncapsulation.None,
-  imports: [NgTemplateOutlet, NgComponentOutlet],
+  imports: [CdkScrollable, NgTemplateOutlet, NgComponentOutlet],
   host: {
     role: 'dialog',
     // Focusable by script, never by Tab: it is where focus lands when the

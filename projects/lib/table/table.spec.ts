@@ -1,5 +1,6 @@
 import { type Direction, Directionality } from '@angular/cdk/bidi';
 import { CdkDropList } from '@angular/cdk/drag-drop';
+import { ScrollDispatcher } from '@angular/cdk/scrolling';
 import { Component, signal } from '@angular/core';
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
@@ -239,6 +240,18 @@ describe('WrTable', () => {
   });
 
   afterEach(() => fixture.destroy());
+
+  it('registers its scroll box with the scroll dispatcher', () => {
+    const seen: unknown[] = [];
+    const sub = TestBed.inject(ScrollDispatcher)
+      .scrolled(0)
+      .subscribe(scrollable => seen.push(scrollable));
+    // Not bubbling, as an element's scroll, so only a registered scrollable is heard.
+    root().querySelector('.wr-table__scroll')!.dispatchEvent(new Event('scroll'));
+    sub.unsubscribe();
+
+    expect(seen).toHaveLength(1);
+  });
 
   it('renders a header per column and a row per item', () => {
     expect(headers()).toEqual(expect.arrayContaining(['Name', 'Role']));
@@ -2461,5 +2474,54 @@ describe('WrTable expand state over many rows', () => {
     expect(root.querySelectorAll('tbody tr[aria-expanded="true"]')).toHaveLength(COUNT);
     expect(root.querySelectorAll('tbody tr[aria-expanded="false"]')).toHaveLength(0);
     expect(fixture.componentInstance.expanded()).toHaveLength(COUNT);
+  });
+});
+
+@Component({
+  imports: [WrTable],
+  template: `<wr-table
+    [columns]="columns"
+    [items]="items()"
+    [total]="total()"
+    [pageSize]="10"
+    [(page)]="page"
+    (stateChange)="states.push($event)"
+  />`,
+})
+class ServerPageHost {
+  readonly states: unknown[] = [];
+  protected readonly columns: WrTableColumns = { name: { title: 'Name' } };
+  readonly items = signal<readonly Record<string, unknown>[]>([{ name: 'Row 11' }]);
+  readonly total = signal(11);
+  readonly page = signal(2);
+}
+
+describe('WrTable server paging past the end', () => {
+  it('goes back a page when the last row of the last page is deleted', async () => {
+    const fixture = TestBed.createComponent(ServerPageHost);
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    fixture.componentInstance.items.set([]);
+    fixture.componentInstance.total.set(10);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.page()).toBe(1);
+    expect((fixture.nativeElement as HTMLElement).querySelector('wr-pagination')).toBeNull();
+    // Nobody turned the page, so there is no reader change to report.
+    expect(fixture.componentInstance.states).toEqual([]);
+  });
+
+  it('keeps the page while the total reads 0', async () => {
+    const fixture = TestBed.createComponent(ServerPageHost);
+    fixture.detectChanges();
+    fixture.componentInstance.items.set([]);
+    fixture.componentInstance.total.set(0);
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(fixture.componentInstance.page()).toBe(2);
   });
 });

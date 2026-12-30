@@ -247,6 +247,11 @@
     box-shadow: var(--wr-select-focus-shadow);
   }
 
+  // As a read-only input: the hook has to outrank a reset's `font: inherit`.
+  :where(&--readonly) &__trigger {
+    font-weight: var(--wr-select-font-weight);
+  }
+
   &__value,
   &__placeholder {
     flex: 1 1 auto;
@@ -376,6 +381,16 @@
     }
   }
 
+  // Nothing can be typed, so beside chips the input never asks for a line of
+  // its own: no width, and no gap before it.
+  &--disabled &__chip ~ &__tag-input,
+  &--readonly &__chip ~ &__tag-input {
+    flex: 1 1 0;
+    min-width: 0;
+    margin-inline-start: calc(-1 * var(--wr-select-chips-gap));
+    padding: 0;
+  }
+
   &__tag-input {
     flex: 1 0 6rem;
     // Both capped by the chip row, which can now be as narrow as the host: with
@@ -486,6 +501,19 @@
   &__chip--more {
     background: var(--wr-select-chip-more-bg);
     color: var(--wr-select-chip-more-color);
+  }
+
+  // On the chip itself, so it wins over a colour set higher up. The fill is
+  // drained and not replaced, since a theme may draw a chip with it.
+  &--disabled &__chip {
+    --wr-select-chip-color: var(--wr-color-on-surface-muted);
+    --wr-select-chip-more-color: var(--wr-color-on-surface-muted);
+
+    filter: grayscale(1);
+  }
+
+  &--disabled &__chip-remove {
+    display: none;
   }
 
   &__clear {
@@ -751,6 +779,10 @@
     // Bare measured 4.17:1 light / 3.65:1 dark.
     color: var(--wr-option-selected-color);
     font-weight: var(--wr-option-font-weight);
+
+    &:hover {
+      background: var(--wr-option-selected-bg);
+    }
   }
 
   &--disabled {

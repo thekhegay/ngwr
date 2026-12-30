@@ -397,6 +397,18 @@ describe('WrVirtualScroll', () => {
       expect(host.nearEnds.map(range => range.total)).toEqual([1000, 1100]);
     });
 
+    it('fires nearEnd again for a list emptied and filled to the same count', async () => {
+      await mountRanged(h => h.items.set([1, 2, 3]));
+      expect(host.nearEnds).toHaveLength(1);
+
+      host.items.set([]);
+      await settle();
+      expect(host.nearEnds).toHaveLength(1);
+      host.items.set([4, 5, 6]);
+      await settle();
+      expect(host.nearEnds.map(range => range.total)).toEqual([3, 3]);
+    });
+
     it('reads the threshold from its input', async () => {
       await mountRanged(h => h.threshold.set(50));
       await render(900, 949);

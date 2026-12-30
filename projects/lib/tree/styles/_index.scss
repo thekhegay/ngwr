@@ -49,6 +49,7 @@
   --wr-tree-trigger-color: var(--wr-color-on-surface);
   --wr-tree-trigger-bg: var(--wr-color-surface);
   --wr-tree-trigger-border: var(--wr-border-base);
+  --wr-tree-trigger-border-style: solid;
   --wr-tree-trigger-shadow: none;
   --wr-tree-trigger-focus-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-focus-field-halo);
   // On the md control contract (30px, radius 6) so it lines up with select /
@@ -72,6 +73,7 @@
   --wr-tree-clear-radius: var(--wr-border-radius-pill);
   --wr-tree-color: var(--wr-color-on-surface);
   --wr-tree-trigger-border-focus: var(--wr-color-primary);
+  --wr-tree-trigger-border-hover: var(--wr-border-strong);
   --wr-tree-placeholder: var(--wr-color-placeholder);
   --wr-tree-chevron-color: var(--wr-color-on-surface-muted);
   // The room after the chevron, on top of the padding: below zero it moves to the edge.
@@ -460,9 +462,30 @@
       height: 0;
     }
 
+    // Before `--disabled`, so a field that is both takes the disabled fill.
+    &.wr-tree--readonly {
+      --wr-tree-trigger-bg: var(--wr-color-fill-subtle);
+    }
+
+    // A field is not faded: its trigger and chips paint the disabled colours.
     &.wr-tree--disabled {
       --wr-tree-trigger-color: var(--wr-color-on-surface-muted);
       --wr-tree-trigger-bg: var(--wr-color-fill);
+
+      opacity: 1;
+    }
+
+    // On the chip itself, so it wins over a colour set higher up. The fill is
+    // drained and not replaced, since a theme may draw a chip with it.
+    &.wr-tree--disabled .wr-tree__chip {
+      --wr-tree-chip-color: var(--wr-color-on-surface-muted);
+      --wr-tree-chip-more-color: var(--wr-color-on-surface-muted);
+
+      filter: grayscale(1);
+    }
+
+    &.wr-tree--disabled .wr-tree__chip-remove {
+      display: none;
     }
   }
 
@@ -495,7 +518,7 @@
     appearance: none;
     background: var(--wr-tree-trigger-bg);
     color: var(--wr-tree-trigger-color);
-    border: 1px solid var(--wr-tree-trigger-border);
+    border: 1px var(--wr-tree-trigger-border-style) var(--wr-tree-trigger-border);
     @include theme.smooth-br(var(--wr-tree-trigger-radius));
     box-shadow: var(--wr-tree-trigger-shadow);
     // Density-multiplied like select / input / textarea / button. The comment
@@ -519,6 +542,11 @@
     &:disabled {
       cursor: not-allowed;
     }
+  }
+
+  // As the select's: the states sit in `:where()`, under an invalid field's (0,3,0).
+  :where(&:not(#{&}--disabled, #{&}--readonly, #{&}--open)) &__trigger:hover:where(:not(:focus-visible)) {
+    border-color: var(--wr-tree-trigger-border-hover);
   }
 
   &--open &__trigger {

@@ -470,7 +470,7 @@ $large: ".wr-btn--lg, [size='lg']";
     }
 
     &:active {
-      @include paint($on, $fill, $fill);
+      @include paint($word, $sunk, $word);
     }
   }
 
@@ -588,7 +588,31 @@ $large: ".wr-btn--lg, [size='lg']";
   &:hover,
   &:active {
     --wr-btn-font-style: italic;
-    @include paint($ink, $sunk, $ink);
+    @include paint(
+      $ink,
+      linear-gradient(#{$red}, #{$red}) center bottom 0.25rem / calc(100% - 1.375rem) 1.5px no-repeat,
+      $line
+    );
+  }
+}
+
+// A tool that is on is ruled in red under its glyph, as a chosen word is.
+#{$scope} .wr-editor .wr-btn.wr-editor__tool--active:not(#{$off}) {
+  --wr-editor-tool-mark: 0px;
+
+  &,
+  &:hover,
+  &:active {
+    @include paint(
+      $ink,
+      linear-gradient(#{$red}, #{$red}) center bottom 0.1875rem / calc(100% - 0.75rem) 1.5px no-repeat,
+      transparent
+    );
+  }
+
+  // Forced colors drop the rule, and the bar of the tool takes its place.
+  @media (forced-colors: active) {
+    --wr-editor-tool-mark: 2px;
   }
 }
 
@@ -808,6 +832,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     --wr-select-color: #{$muted};
     @include field-off(select);
   }
+
+  // The keyboard ring keeps the line of the field, in place of its halo.
+  .wr-select__trigger {
+    --wr-focus-ring-shadow: var(--wr-select-focus-shadow);
+  }
 }
 
 #{$scope} .wr-cascader {
@@ -829,6 +858,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     --wr-cascader-color: #{$muted};
     @include field-off(cascader);
   }
+
+  // The keyboard ring keeps the line of the field, in place of its halo.
+  .wr-cascader__trigger {
+    --wr-focus-ring-shadow: var(--wr-cascader-focus-shadow);
+  }
 }
 
 #{$scope} .wr-tree--combobox {
@@ -838,11 +872,26 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-tree-trigger-border-focus: transparent;
   --wr-tree-trigger-shadow: var(--wr-tufte-rule);
   --wr-tree-trigger-focus-shadow: var(--wr-tufte-rule-focus);
+  --wr-tree-trigger-border-hover: transparent;
+
+  &:hover:not(.wr-tree--disabled, .wr-tree--readonly, .wr-tree--open, :focus-within) {
+    @include field-hover(tree-trigger);
+  }
+
+  &.wr-tree--readonly {
+    --wr-tree-trigger-focus-shadow: #{ring()};
+    @include field-fixed(tree-trigger);
+  }
 
   &.wr-tree--disabled {
     --wr-tree-trigger-color: #{$muted};
     --wr-tree-trigger-bg: #{$sunk};
     --wr-tree-trigger-shadow: none;
+  }
+
+  // The keyboard ring keeps the line of the field, in place of its halo.
+  .wr-tree__trigger {
+    --wr-focus-ring-shadow: var(--wr-tree-trigger-focus-shadow);
   }
 }
 
@@ -914,8 +963,6 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-editor-shadow: none;
   --wr-editor-toolbar-bg: transparent;
   --wr-editor-toolbar-border: #{$hair};
-  --wr-editor-tool-active-bg: #{$sunk};
-  --wr-editor-tool-active-color: #{$ink};
 
   &.wr-editor--disabled {
     --wr-editor-bg: #{$sunk};
@@ -1032,6 +1079,12 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     --wr-checkbox-border: var(--wr-tufte-box-edge, #{$ink});
   }
 
+  &:not(.wr-checkbox--checked, .wr-checkbox--indeterminate, .wr-checkbox--disabled)
+    .wr-checkbox__label:hover
+    .wr-checkbox__box {
+    --wr-checkbox-bg: #{$sunk};
+  }
+
   &.wr-checkbox--disabled .wr-checkbox__label:hover .wr-checkbox__box {
     --wr-checkbox-border: #{$line};
   }
@@ -1075,6 +1128,10 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     --wr-radio-border: var(--wr-tufte-box-edge, #{$ink});
   }
 
+  &:not(.wr-radio--checked, .wr-radio--disabled) .wr-radio__label:hover .wr-radio__dot {
+    --wr-radio-bg: #{$sunk};
+  }
+
   &.wr-radio--disabled .wr-radio__label:hover .wr-radio__dot {
     --wr-radio-border: #{$line};
   }
@@ -1087,9 +1144,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   }
 }
 
-// A wrong choice: the box in red.
+// A wrong choice: the box in red. A form field paints its own colour on the box,
+// and the theme's is none there, so the boxes are given one.
 #{$scope} :is(.wr-form-item--error, .wr-form-field--invalid) :is(.wr-checkbox, .wr-radio) {
   --wr-tufte-box-edge: var(--wr-color-danger-ink);
+  --wr-form-field-invalid-border: var(--wr-color-danger-ink);
 }
 
 // A straight track of 42 by 22 in a line of ink. Off, the block is an empty
@@ -1219,6 +1278,18 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-knob-cap-bg: transparent;
   --wr-knob-handle-border: #{$page};
   --wr-knob-handle-border-width: 3;
+}
+
+#{$scope} .wr-gauge {
+  --wr-gauge-linecap: butt;
+}
+
+#{$scope} .wr-splitter {
+  --wr-splitter-handle-radius: 0px;
+}
+
+#{$scope} .wr-resizable {
+  --wr-resizable-grip-radius: 0px;
 }
 
 // The ring is 1 unit of the dial's 100, the arc two fifths of its set width,
@@ -1523,6 +1594,8 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
 // A count over the corner of an icon hides it.
 #{$scope} .wr-sidebar--collapsed .wr-sidebar__row {
+  // Icons have no word to underline.
+  --wr-sidebar-row-hover-bg: #{$sunk};
   --wr-sidebar-badge-bg: #{$page};
   --wr-sidebar-badge-hover-bg: #{$page};
   --wr-sidebar-row-active-badge-bg: #{$page};
@@ -1532,6 +1605,8 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-bottom-nav-current-color: #{$ink};
   --wr-bottom-nav-current-icon-color: #{$ink};
   --wr-bottom-nav-current-bg: #{rule($red, 2px)};
+  // Square, or the rule under the icon is cut into a lens.
+  --wr-bottom-nav-pill-radius: 0px;
 }
 
 #{$scope} .wr-anchor {
@@ -2018,10 +2093,13 @@ $framed: ":has(> .wr-tag__remove), [aria-pressed], .wr-tag--outlined, [outlined]
   --wr-select-panel-select-all-hover-bg: #{$sunk};
 }
 
+// The sunk fill is the pointer's. A chosen row has no fill and stands on a red
+// rule, as the current tab does.
 #{$scope} .wr-option {
   --wr-option-color: #{$ink};
   --wr-option-hover-bg: #{$sunk};
-  --wr-option-selected-bg: #{$sunk};
+  --wr-option-selected-bg: linear-gradient(#{$red}, #{$red}) bottom / calc(100% - 2 * var(--wr-option-padding-x)) 2px
+    no-repeat;
   --wr-option-selected-color: #{$ink};
   --wr-option-cursor: #{$ink};
   --wr-option-disabled-color: #{$muted};
@@ -2037,7 +2115,8 @@ $framed: ":has(> .wr-tag__remove), [aria-pressed], .wr-tag--outlined, [outlined]
 
 #{$scope} .wr-cascader__opt {
   --wr-cascader-opt-hover-bg: #{$sunk};
-  --wr-cascader-opt-active-bg: #{$sunk};
+  --wr-cascader-opt-active-bg: linear-gradient(#{$red}, #{$red}) bottom / calc(100% - 2 * var(--wr-cascader-opt-px)) 2px
+    no-repeat;
   --wr-cascader-opt-active-color: #{$ink};
 }
 
@@ -2083,7 +2162,7 @@ $framed: ":has(> .wr-tag__remove), [aria-pressed], .wr-tag--outlined, [outlined]
 }
 
 #{$scope} .wr-divider {
-  --wr-divider-color: #{$line};
+  --wr-border-base: #{$line};
 }
 
 #{$scope} .wr-toolbar {
@@ -2125,4 +2204,125 @@ $framed: ":has(> .wr-tag__remove), [aria-pressed], .wr-tag--outlined, [outlined]
 
 #{$scope} .wr-color-picker {
   --wr-color-picker-border: #{$ink};
+}
+
+// The wash behind a dialog hides what is cut off a picture; a mask leaves it seen.
+#{$scope} .wr-image-cropper {
+  --wr-image-cropper-backdrop-bg: rgb(0 0 0 / 50%);
+}
+
+// Titles are regular here, and what a reader marks as strong still has to show.
+#{$scope} .wr-editor {
+  --wr-editor-content-strong-font-weight: 700;
+}
+
+#{$scope} .wr-typeset strong {
+  --wr-font-weight-semibold: 700;
+}
+
+// What floats over a page or a picture is a button of the theme: its shape,
+// its line and its shadow.
+
+#{$scope} .wr-speed-dial {
+  --wr-speed-dial-bg: var(--wr-color-primary);
+  --wr-speed-dial-color: var(--wr-color-primary-contrast);
+  --wr-speed-dial-shadow: none;
+  --wr-speed-dial-action-bg: #{$page};
+  --wr-speed-dial-action-color: #{$ink};
+  --wr-speed-dial-action-border: #{$line};
+  --wr-speed-dial-action-shadow: none;
+  --wr-speed-dial-action-hover-bg: #{$page};
+  --wr-speed-dial-action-hover-color: #{$ink};
+  --wr-speed-dial-action-hover-border: #{$ink};
+}
+
+#{$scope} .wr-speed-dial__trigger {
+  --wr-speed-dial-radius: 0px;
+
+  &:hover:not(:disabled) {
+    --wr-speed-dial-bg: var(--wr-color-primary-dark);
+  }
+}
+
+#{$scope} .wr-speed-dial__action {
+  --wr-speed-dial-action-radius: 0px;
+}
+
+#{$scope} .wr-back-top {
+  --wr-back-top-bg: var(--wr-color-primary);
+  --wr-back-top-hover-bg: var(--wr-color-primary-dark);
+  --wr-back-top-color: var(--wr-color-primary-contrast);
+  --wr-back-top-shadow: none;
+}
+
+#{$scope} .wr-back-top__button {
+  --wr-back-top-radius: 0px;
+}
+
+#{$scope} .wr-carousel {
+  --wr-carousel-nav-bg: #{$page};
+  --wr-carousel-nav-color: #{$ink};
+  --wr-carousel-nav-shadow: inset 0 0 0 1px #{$line};
+  --wr-carousel-nav-hover-bg: #{$page};
+  --wr-carousel-toggle-bg: #{$page};
+  --wr-carousel-toggle-color: #{$ink};
+  --wr-carousel-toggle-shadow: inset 0 0 0 1px #{$line};
+  --wr-carousel-toggle-hover-bg: #{$page};
+}
+
+#{$scope} .wr-carousel__nav {
+  --wr-carousel-nav-radius: 0px;
+
+  &:hover:not([aria-disabled='true']) {
+    --wr-carousel-nav-color: #{$ink};
+    --wr-carousel-nav-shadow: inset 0 0 0 1px #{$ink};
+  }
+}
+
+#{$scope} .wr-carousel__toggle {
+  --wr-carousel-toggle-radius: 0px;
+
+  &:hover {
+    --wr-carousel-toggle-color: #{$ink};
+    --wr-carousel-toggle-shadow: inset 0 0 0 1px #{$ink};
+  }
+}
+
+#{$scope} .wr-compare {
+  --wr-compare-handle-bg: #{$page};
+  --wr-compare-handle-color: #{$ink};
+  --wr-compare-handle-shadow: inset 0 0 0 1px #{$line};
+}
+
+#{$scope} .wr-compare__handle {
+  --wr-compare-handle-radius: 0px;
+}
+
+#{$scope} .wr-image-cropper {
+  --wr-image-cropper-handle-bg: #{$page};
+  --wr-image-cropper-handle-border: #{$line};
+}
+
+#{$scope} .wr-image-cropper__handle {
+  --wr-image-cropper-handle-radius: 0px;
+}
+
+// The count hangs lower, clear of the line at the top of the bar.
+#{$scope} .wr-bottom-nav__icon > .wr-badge {
+  --wr-badge-anchor-offset-y: 0.5625rem;
+}
+
+// Square bars for the hue and the alpha.
+#{$scope} .wr-color-picker {
+  --wr-color-picker-slider-radius: 0px;
+}
+
+// A share of a funnel stands on a label with the corners of the theme.
+#{$scope} .wr-funnel-chart {
+  --wr-funnel-chart-gap-label-radius: 0px;
+}
+
+// The first line of an event is as high as the middle of its marker asks.
+#{$scope} .wr-timeline-item__time {
+  --wr-timeline-item-time-line-height: 1rem;
 }

@@ -1029,6 +1029,41 @@ describe('WrDatePicker', () => {
     });
   });
 
+  describe('the time panel follows the field while open', () => {
+    beforeEach(() => {
+      fixture.componentInstance.mode.set('time');
+      fixture.componentInstance.format.set('HH:mm');
+      fixture.componentInstance.picked.set(null);
+      fixture.detectChanges();
+      open();
+    });
+
+    const boxes = (): string[] => [timeInput('Hours').value, timeInput('Minutes').value];
+
+    it('steps from the typed time', () => {
+      type('15:30');
+      expect(boxes()).toEqual(['15', '30']);
+
+      clickThrough(stepper('Increment minutes'));
+      expect([picked()!.getHours(), picked()!.getMinutes()]).toEqual([15, 31]);
+      expect(field().value).toBe('15:31');
+    });
+
+    it('empties with the field and with a write from the app', () => {
+      type('15:30');
+      // Emptied, the panel reads as one opened on an empty picker: the time now.
+      vi.useFakeTimers({ toFake: ['Date'] });
+      vi.setSystemTime(new Date(2025, 0, 15, 9, 45));
+      type('');
+      vi.useRealTimers();
+      expect(boxes()).toEqual(['09', '45']);
+
+      fixture.componentInstance.picked.set(new Date(2025, 0, 15, 8, 5));
+      fixture.detectChanges();
+      expect(boxes()).toEqual(['08', '05']);
+    });
+  });
+
   describe('clear button', () => {
     const clear = (): HTMLElement | null => root().querySelector<HTMLElement>('.wr-date-picker__clear');
 
@@ -1882,6 +1917,42 @@ class ErrorReadingHost {
   readonly picked = signal<Date | null>(new Date(2026, 8, 16));
   readonly min = new Date(2026, 8, 7);
 }
+
+describe('WrDatePicker when its bounds change over refused text', () => {
+  const mount = (): { fixture: ComponentFixture<Host>; field: HTMLInputElement } => {
+    TestBed.configureTestingModule({ providers: [provideWr(withDates({ locale: 'en-US' }))] });
+    const fixture = TestBed.createComponent(Host);
+    fixture.componentInstance.picked.set(null);
+    fixture.componentInstance.min.set(new Date(2025, 0, 20));
+    fixture.detectChanges();
+    const field = (fixture.nativeElement as HTMLElement).querySelector<HTMLInputElement>('input.wr-input')!;
+    field.value = '10.01.2025';
+    field.dispatchEvent(new Event('input', { bubbles: true }));
+    fixture.detectChanges();
+    return { fixture, field };
+  };
+
+  it('commits the text once the new bound accepts it', () => {
+    const { fixture, field } = mount();
+    expect(fixture.componentInstance.picked()).toBeNull();
+
+    fixture.componentInstance.min.set(new Date(2025, 0, 1));
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.picked()).toEqual(new Date(2025, 0, 10));
+    expect(field.value).toBe('10.01.2025');
+  });
+
+  it('keeps text the new bound still refuses', () => {
+    const { fixture, field } = mount();
+
+    fixture.componentInstance.min.set(new Date(2025, 0, 15));
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.picked()).toBeNull();
+    expect(field.value).toBe('10.01.2025');
+  });
+});
 
 describe('WrDatePicker inputError', () => {
   afterEach(() => TestBed.resetTestingModule());

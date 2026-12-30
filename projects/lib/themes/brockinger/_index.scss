@@ -309,6 +309,13 @@ $colored: ();
   }
 }
 
+// A toggle that is on takes the look of a press where its fill is the ink already.
+#{$scope} .wr-btn:is(#{intent(info)}):not(#{$quiet}, #{$outlined}) {
+  --wr-btn-pressed-bg: #{$fill-strong};
+  --wr-btn-pressed-border: #{$ink};
+  --wr-btn-pressed-color: #{$ink};
+}
+
 // The pages of a pagination carry no frame: the current one is filled.
 #{$scope} .wr-pagination .wr-pagination__nav .wr-btn:not(#{$off}) {
   @include paint($ink, transparent);
@@ -328,6 +335,11 @@ $colored: ();
       @include paint($paper, $ink);
     }
   }
+}
+
+// An arrow that cannot turn has no plate, as a live one has none.
+#{$scope} .wr-pagination .wr-pagination__nav .wr-btn:is(#{$off}) {
+  @include paint($muted, transparent);
 }
 
 // So is the current view of an event calendar.
@@ -524,11 +536,12 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-tree-trigger-color: var(--wr-brockinger-field-ink);
   --wr-tree-trigger-bg: var(--wr-brockinger-field);
   --wr-tree-trigger-border: var(--wr-brockinger-edge);
+  --wr-tree-trigger-border-hover: var(--wr-brockinger-edge);
   --wr-tree-trigger-border-focus: var(--wr-brockinger-edge-focus);
   --wr-tree-trigger-shadow: var(--wr-brockinger-frame);
   --wr-tree-trigger-focus-shadow: var(--wr-brockinger-frame-focus);
 
-  &:hover:not(.wr-tree--disabled, .wr-tree--open, :focus-within) {
+  &:hover:not(.wr-tree--disabled, .wr-tree--readonly, .wr-tree--open, :focus-within) {
     --wr-tree-trigger-bg: var(--wr-brockinger-field-hover);
   }
 
@@ -595,6 +608,12 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   }
 }
 
+// A tool that is on is chosen, as an option of a segmented is.
+#{$scope} .wr-editor {
+  --wr-editor-tool-active-bg: #{$ink};
+  --wr-editor-tool-active-color: #{$paper};
+}
+
 // Today is red, as in the calendar.
 #{$scope} .wr-event-calendar__colhead {
   --wr-event-calendar-colhead-today-color: #{$red-ink};
@@ -658,6 +677,32 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-brockinger-frame: inset 0 0 0 1px #{$red};
   --wr-brockinger-toggle-bg: #{$on-red};
   --wr-brockinger-toggle-color: #{$red};
+}
+
+// A choice has no fill of its own: its name stays on the paper, in ink.
+#{$scope} .wr-form-item--error :is(.wr-checkbox, .wr-radio, .wr-switch) {
+  --wr-brockinger-field-ink: #{$ink};
+}
+
+// What stands on the red of a wrong field and paints with the roles of the page
+// takes the label colour of the red: icons, hints, the sign of a number. A drop
+// zone under a file is grey, and keeps its own.
+$flush: '.wr-input-number, .wr-cascader, .wr-tree--combobox';
+
+#{$scope} .wr-form-item--error :is(#{$flush}, .wr-date-picker, .wr-date-range-picker),
+#{$scope} .wr-form-item--error .wr-file-upload:not(.wr-file-upload--dragging) .wr-file-upload__zone,
+#{$scope}
+  .wr-form-field.wr-form-field--invalid:not(:has(.wr-form-field), .wr-schema-form__array > *)
+  :is(#{$flush}, .wr-date-picker, .wr-date-range-picker, .wr-knob),
+#{$scope}
+  .wr-form-field.wr-form-field--invalid:not(:has(.wr-form-field), .wr-schema-form__array > *)
+  .wr-file-upload:not(.wr-file-upload--dragging)
+  .wr-file-upload__zone,
+#{$scope} :is(.wr-date-picker.wr-date-picker--invalid, .wr-date-range-picker.wr-date-range-picker--invalid) {
+  --wr-brockinger-muted: #{$on-red};
+  --wr-color-on-surface: #{$on-red};
+  --wr-color-on-surface-muted: #{$on-red};
+  --wr-color-primary-ink: #{$on-red};
 }
 
 $cell-frame: 0 0 0 2px $ink;
@@ -819,7 +864,11 @@ $group-not: ':has(.wr-form-field), .wr-schema-form__array > *';
       .wr-select--disabled,
       .wr-cascader--disabled,
       .wr-tree--disabled,
-      .wr-input-otp--disabled
+      .wr-input-otp--disabled,
+      .wr-segmented--disabled,
+      .wr-slider--disabled,
+      .wr-knob--disabled,
+      .wr-rating--disabled
     ),
     :has(.wr-checkbox--disabled, .wr-radio--disabled, .wr-switch--disabled):not(
       :has(
@@ -865,6 +914,11 @@ $group-not: ':has(.wr-form-field), .wr-schema-form__array > *';
   }
 }
 
+#{$scope} .wr-form-field.wr-form-field--invalid:not(#{$group-not}) .wr-slider {
+  --wr-slider-label: #{$on-red};
+  --wr-slider-mark-label-color: #{$on-red};
+}
+
 // The controls of a cell: flush with it, a prefix or a suffix on the value
 // line, a button of 26px with no frame.
 #{$scope} .wr-form-field .wr-input-group {
@@ -906,6 +960,11 @@ $group-not: ':has(.wr-form-field), .wr-schema-form__array > *';
     --wr-input-otp-bg: #{$ink};
     --wr-input-otp-color: #{$paper};
   }
+}
+
+// The squares stay grey on a red cell, so their dots stay grey ink.
+#{$scope} .wr-form-field.wr-form-field--invalid .wr-input-otp {
+  --wr-color-placeholder: var(--wr-color-gray-5);
 }
 
 // The month is the cell's content, so it leaves its own frame.
@@ -1028,6 +1087,18 @@ $group-not: ':has(.wr-form-field), .wr-schema-form__array > *';
   }
 }
 
+// An empty box or dot takes the tint under the pointer, as a button does.
+#{$scope}
+  .wr-checkbox:not(.wr-checkbox--checked, .wr-checkbox--indeterminate, .wr-checkbox--disabled)
+  .wr-checkbox__label:hover
+  .wr-checkbox__box {
+  --wr-checkbox-bg: #{$fill};
+}
+
+#{$scope} .wr-radio:not(.wr-radio--checked, .wr-radio--disabled) .wr-radio__label:hover .wr-radio__dot {
+  --wr-radio-bg: #{$fill};
+}
+
 // The components set these two on the box itself, under the pointer and in an
 // invalid field, so they are restated there.
 #{$scope} .wr-checkbox .wr-checkbox__label:hover .wr-checkbox__box,
@@ -1040,6 +1111,15 @@ $group-not: ':has(.wr-form-field), .wr-schema-form__array > *';
 #{$scope} .wr-form-field--invalid .wr-form-field__control .wr-radio,
 #{$scope} .wr-form-field--invalid .wr-form-field__control .wr-radio .wr-radio__dot {
   --wr-radio-border: var(--wr-brockinger-box-edge);
+}
+
+// The hover rules above outweigh the danger edge of a form item, so it is restated.
+#{$scope}
+  .wr-form-item--error
+  :is(.wr-checkbox, .wr-radio):not([class*='--checked'])
+  :is(.wr-checkbox__label .wr-checkbox__box, .wr-radio__label .wr-radio__dot) {
+  --wr-checkbox-border: var(--wr-color-danger);
+  --wr-radio-border: var(--wr-color-danger);
 }
 
 #{$scope} .wr-switch {
@@ -1158,6 +1238,28 @@ $group-not: ':has(.wr-form-field), .wr-schema-form__array > *';
   }
 }
 
+#{$scope} .wr-knob {
+  --wr-knob-linecap: butt;
+}
+
+// The handle is a circle, which would round the end of the arc again.
+#{$scope} .wr-knob__surface {
+  --wr-knob-handle-radius: 0px;
+}
+
+#{$scope} .wr-gauge {
+  --wr-gauge-linecap: butt;
+}
+
+// The grips are bars of the same square print.
+#{$scope} .wr-splitter {
+  --wr-splitter-handle-radius: 0px;
+}
+
+#{$scope} .wr-resizable {
+  --wr-resizable-grip-radius: 0px;
+}
+
 #{$scope} .wr-progress {
   --wr-progress-track: #{$fill-strong};
 }
@@ -1183,6 +1285,7 @@ $group-not: ':has(.wr-form-field), .wr-schema-form__array > *';
 
   // Today's red on the fill of a range is short of 4.5:1 in the light scheme.
   :is(.wr-calendar__day--in-range, .wr-calendar__day--range-preview) {
+    --wr-calendar-hover-bg: #{$paper};
     --wr-calendar-today-color: color-mix(in srgb, #{$red-ink} 90%, #{$ink});
   }
 }
@@ -1342,6 +1445,11 @@ $group-not: ':has(.wr-form-field), .wr-schema-form__array > *';
   }
 }
 
+// The ring stands on the fill of the message, so it takes the colour of the mark.
+#{$scope} .wr-alert .wr-alert__close {
+  --wr-focus-ring-color: var(--wr-alert-close);
+}
+
 @each $name in (success, warning, danger) {
   #{$scope} .wr-alert.wr-alert--#{$name} {
     --wr-alert-bg: var(--wr-color-#{$name});
@@ -1475,6 +1583,12 @@ $group-not: ':has(.wr-form-field), .wr-schema-form__array > *';
   --wr-statistic-label-font-weight: 700;
 }
 
+// The words of a change are deepened on the fill of a chosen statistic.
+#{$scope} .wr-statistic--pressed {
+  --wr-statistic-delta-up-color: color-mix(in srgb, var(--wr-color-success-ink) 75%, #{$ink});
+  --wr-statistic-delta-down-color: color-mix(in srgb, var(--wr-color-danger-ink) 75%, #{$ink});
+}
+
 // A tag with no colour is the neutral fill. A coloured one is solid by
 // default, and its two pale variants are an outline and the same solid.
 $tinted: ();
@@ -1489,9 +1603,21 @@ $tinted: ();
 }
 
 #{$scope} .wr-tag {
+  --wr-tag-loading-opacity: 1;
   --wr-tag-selected-bg: #{$ink};
   --wr-tag-selected-border: #{$ink};
   --wr-tag-selected-color: #{$paper};
+}
+
+// A chosen tag of the ink would be the tag at rest.
+#{$scope}
+  .wr-tag:is(.wr-tag--primary, [color='primary'], .wr-tag--info, [color='info']):not(
+    .wr-tag--outlined,
+    [outlined]:not([outlined='false'])
+  ) {
+  --wr-tag-selected-bg: #{$fill-strong};
+  --wr-tag-selected-border: #{$ink};
+  --wr-tag-selected-color: #{$ink};
 }
 
 @each $name in theme.$colors {
@@ -1557,10 +1683,12 @@ $tinted: ();
 }
 
 #{$scope} .wr-popover-overlay > * {
+  --wr-overlay-arrow-border-width: 2px;
   --wr-popover-border: #{$ink};
 }
 
 #{$scope} .wr-popconfirm {
+  --wr-overlay-arrow-border-width: 2px;
   --wr-popconfirm-border: #{$ink};
 }
 
@@ -1569,6 +1697,7 @@ $tinted: ();
 }
 
 #{$scope} .wr-dropdown-menu {
+  --wr-overlay-arrow-border-width: 2px;
   --wr-dropdown-border: #{$ink};
   --wr-dropdown-padding: 0;
 }
@@ -1689,6 +1818,38 @@ $tinted: ();
   --wr-carousel-dot-radius: 0px;
 }
 
+// An arrow and a handle lie on a picture: solid, in the frame of a button.
+#{$scope} .wr-carousel {
+  --wr-carousel-nav-bg: #{$paper};
+  --wr-carousel-nav-color: #{$ink};
+  --wr-carousel-nav-shadow: inset 0 0 0 2px #{$ink};
+  --wr-carousel-nav-hover-bg: #{$ink};
+  --wr-carousel-toggle-bg: #{$paper};
+  --wr-carousel-toggle-color: #{$ink};
+  --wr-carousel-toggle-shadow: inset 0 0 0 2px #{$ink};
+  --wr-carousel-toggle-hover-bg: #{$ink};
+}
+
+#{$scope} .wr-carousel__nav {
+  &:hover:not([aria-disabled='true']) {
+    --wr-carousel-nav-color: #{$paper};
+    --wr-carousel-nav-shadow: inset 0 0 0 2px #{$paper};
+  }
+}
+
+#{$scope} .wr-carousel__toggle {
+  &:hover {
+    --wr-carousel-toggle-color: #{$paper};
+    --wr-carousel-toggle-shadow: inset 0 0 0 2px #{$paper};
+  }
+}
+
+#{$scope} .wr-compare {
+  --wr-compare-handle-bg: #{$paper};
+  --wr-compare-handle-color: #{$ink};
+  --wr-compare-handle-shadow: inset 0 0 0 2px #{$ink};
+}
+
 #{$scope} .wr-compare__handle {
   --wr-compare-handle-radius: 0px;
 }
@@ -1722,4 +1883,9 @@ $tinted: ();
   #{$scope} .wr-table__tr .wr-btn:is(#{intent($name)}):is(#{$ghost}):not(#{$off}, .wr-btn--pressed):hover {
     --wr-btn-color: color-mix(in srgb, var(--wr-color-#{$name}-ink) 86%, #{$ink});
   }
+}
+
+// The wash behind a dialog hides what is cut off a picture; a mask leaves it seen.
+#{$scope} .wr-image-cropper {
+  --wr-image-cropper-backdrop-bg: rgb(0 0 0 / 50%);
 }

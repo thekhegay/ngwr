@@ -192,6 +192,8 @@ $intents: (primary, success, warning, danger, info);
     0 2px 3px light-dark(rgb(0 0 0 / 24%), rgb(0 0 0 / 47%)),
     inset 0 1px 1px light-dark(#ffffff, rgb(255 255 255 / 25%));
   --wr-ratzlaff-pressed-shadow: inset 0 2px 5px rgb(0 0 0 / 27%);
+  // Dark plastic cannot lighten far under its ink, so the pointer rims it.
+  --wr-ratzlaff-rim: inset 0 0 0 1px light-dark(transparent, rgb(255 255 255 / 65%));
   // A small round thing of plastic: a box to tick, a step ahead.
   --wr-ratzlaff-bead-image: linear-gradient(
     light-dark(#ffffff, #7a818b),
@@ -223,7 +225,7 @@ $intents: (primary, success, warning, danger, info);
   --wr-ratzlaff-row-flat: light-dark(#2f6fc4, #2f66ae);
   --wr-ratzlaff-on-row: #ffffff;
   --wr-ratzlaff-row-even: light-dark(#edf3fb, #20242a);
-  --wr-ratzlaff-row-hover: light-dark(#dfeafa, #2a3039);
+  --wr-ratzlaff-row-hover: light-dark(#dfeafa, #364152);
   --wr-ratzlaff-side: light-dark(#e4eaf1, #262b32);
 
   // Neutrals.
@@ -373,7 +375,11 @@ $intents: (primary, success, warning, danger, info);
     .wr-tree--combobox,
     .wr-event-calendar__daynum,
     .wr-bottom-nav,
-    .wr-bottom-nav__sheet
+    .wr-bottom-nav__sheet,
+    .wr-speed-dial,
+    .wr-speed-dial__trigger,
+    .wr-back-top,
+    .wr-back-top__button
   ) {
   @include gel-material;
 }
@@ -406,6 +412,7 @@ $large: ".wr-btn--lg, [size='lg']";
 
   &:hover {
     @include paint($color, var(--wr-ratzlaff-plastic-hover), $border);
+    --wr-btn-shadow: var(--wr-ratzlaff-rim), var(--wr-ratzlaff-plastic-shadow);
   }
 
   &:active {
@@ -421,7 +428,7 @@ $large: ".wr-btn--lg, [size='lg']";
     0 3px 5px color-mix(in srgb, var(--wr-ratzlaff-tint), rgb(0 0 0 / 60%) 45%), inset 0 1px 1px rgb(255 255 255 / 60%);
 
   &:hover {
-    --wr-ratzlaff-lift: 4.5%;
+    --wr-ratzlaff-lift: 16%;
     @include paint(var(--wr-color-#{$name}-contrast), $gel, $edge);
   }
 
@@ -469,6 +476,20 @@ $large: ".wr-btn--lg, [size='lg']";
   @include plastic-key;
 }
 
+// A neutral toggle that is on has a line round it: pressed plastic alone is too
+// near the plastic at rest.
+#{$scope}
+  .wr-btn.wr-btn--pressed:not(
+    #{intent(primary)},
+    #{intent(success)},
+    #{intent(warning)},
+    #{intent(danger)},
+    #{intent(info)},
+    #{$off}
+  ) {
+  --wr-btn-pressed-shadow: inset 0 0 0 2px #{$muted}, var(--wr-ratzlaff-pressed-shadow);
+}
+
 @each $name in $intents {
   #{$scope} .wr-btn:is(#{intent($name)}):not(#{$quiet}, #{$outlined}, #{$off}, .wr-btn--pressed) {
     @include gel-key($name);
@@ -480,6 +501,7 @@ $large: ".wr-btn--lg, [size='lg']";
 
     &:hover {
       @include paint(var(--wr-color-#{$name}-ink), var(--wr-ratzlaff-plate-hover), var(--wr-color-#{$name}-ink));
+      --wr-btn-shadow: var(--wr-ratzlaff-rim), var(--wr-ratzlaff-plastic-shadow);
     }
 
     &:active {
@@ -587,7 +609,8 @@ $large: ".wr-btn--lg, [size='lg']";
   }
 }
 
-#{$scope} .wr-event-calendar .wr-event-calendar__view.wr-btn[aria-pressed='true']:not(#{$off}) {
+#{$scope} .wr-event-calendar .wr-event-calendar__view.wr-btn[aria-pressed='true']:not(#{$off}),
+#{$scope} .wr-editor .wr-btn.wr-editor__tool--active:not(#{$off}) {
   &,
   &:hover,
   &:active {
@@ -830,6 +853,12 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
       var(--wr-ratzlaff-opener) / 2 + 2px - 0.5em - var(--wr-tree-trigger-multi-padding-x)
     );
   }
+  --wr-tree-trigger-border-hover: var(--wr-ratzlaff-well-edge);
+
+  &.wr-tree--readonly {
+    @include field-fixed(tree-trigger);
+    --wr-tree-chevron-color: #{$muted};
+  }
 }
 
 #{$scope} .wr-input-otp {
@@ -900,8 +929,6 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-editor-shadow: var(--wr-ratzlaff-well-shadow);
   --wr-editor-toolbar-bg: var(--wr-ratzlaff-chrome);
   --wr-editor-toolbar-border: var(--wr-ratzlaff-chrome-edge);
-  --wr-editor-tool-active-bg: #{$main-soft};
-  --wr-editor-tool-active-color: #{$main-ink};
 
   &.wr-editor--disabled {
     --wr-editor-bg: #{$sunk};
@@ -969,6 +996,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-form-field-flow: row wrap;
   --wr-form-field-justify: space-between;
   --wr-form-field-align: baseline;
+  --wr-form-field-line-align: baseline;
   --wr-form-field-gap: 0.375rem 0.75rem;
   --wr-form-field-control-order: 1;
   --wr-form-field-control-basis: 100%;
@@ -1031,7 +1059,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   .wr-checkbox:not(.wr-checkbox--checked, .wr-checkbox--indeterminate, .wr-checkbox--disabled)
   .wr-checkbox__label:hover
   .wr-checkbox__box {
-  --wr-checkbox-border: #{$plastic-edge};
+  --wr-checkbox-border: #{$focus};
 }
 
 #{$scope}
@@ -1105,7 +1133,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 }
 
 #{$scope} .wr-radio:not(.wr-radio--checked, .wr-radio--disabled) .wr-radio__label:hover .wr-radio__dot {
-  --wr-radio-border: #{$plastic-edge};
+  --wr-radio-border: #{$focus};
 }
 
 #{$scope} .wr-radio.wr-radio--checked:not(.wr-radio--disabled) .wr-radio__label:hover .wr-radio__dot {
@@ -1125,7 +1153,9 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-radio-border: #{$hair};
 }
 
-#{$scope} .wr-form-field--invalid .wr-form-field__control :is(.wr-checkbox, .wr-radio):not([class*='--checked']) {
+#{$scope}
+  :is(.wr-form-item--error, .wr-form-field--invalid .wr-form-field__control)
+  :is(.wr-checkbox, .wr-radio):not([class*='--checked']) {
   &,
   :is(.wr-checkbox__box, .wr-radio__dot) {
     --wr-checkbox-border: var(--wr-color-danger-ink);
@@ -1286,6 +1316,10 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     linear-gradient(light-dark(#fdfdfe, #565c65), light-dark(#cdd3d9, #2d3137));
   --wr-knob-cap-shadow: 0 1px 2px rgb(0 0 0 / 20%);
 
+  .wr-knob__suffix {
+    --wr-knob-suffix-color: #{$ink};
+  }
+
   .wr-knob__surface {
     --wr-knob-handle-color: #ffffff;
     --wr-knob-handle-border: var(--wr-knob-value-color);
@@ -1367,6 +1401,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   :is(.wr-calendar__chip, .wr-calendar__chip--selected) {
     --wr-calendar-day-radius: var(--wr-border-radius-pill);
   }
+}
+
+// The title is a bar, so it does not take the round of a day.
+#{$scope} .wr-calendar .wr-calendar__label {
+  --wr-calendar-day-radius: var(--wr-border-radius-base);
 }
 
 // With a time row the two are one plate, as a range with times is.
@@ -1523,7 +1562,8 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-tabs-indicator: transparent;
   --wr-tabs-indicator-width: 0px;
   --wr-tabs-strip-gap: 0px;
-  --wr-tabs-strip-bg: #{$plastic};
+  // The plate, not the plastic: the ink of a tab holds on it in the dark.
+  --wr-tabs-strip-bg: var(--wr-ratzlaff-plate);
   --wr-tabs-strip-radius: var(--wr-border-radius-pill);
   --wr-tabs-strip-shadow: #{inset($plastic-edge)};
   --wr-tabs-strip-inline-size: fit-content;
@@ -1531,7 +1571,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-tabs-padding-y: 0.3125rem;
   --wr-tabs-padding-x: 1.25rem;
   --wr-tabs-tab-radius: 0px;
-  --wr-tabs-hover-bg: rgb(0 0 0 / 5%);
+  --wr-tabs-hover-bg: light-dark(rgb(0 0 0 / 5%), rgb(255 255 255 / 14%));
   --wr-tabs-active-bg: #{$gel};
   --wr-focus-ring-offset: -3px;
 
@@ -1571,7 +1611,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-tabs-tab-shadow: #{inset(var(--wr-ratzlaff-edge))};
 }
 
-#{$scope} .wr-tabs:not(.wr-tabs--vertical) .wr-tabs__tab {
+#{$scope} .wr-tabs:not(.wr-tabs--vertical) > :where(.wr-tabs__strip) > .wr-tabs__tab {
   $pill: var(--wr-border-radius-pill);
 
   &:first-child {
@@ -1772,6 +1812,17 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-focus-ring-color: #{$on-row};
 }
 
+// A closed row that is chosen is sunk: faded, white on blue is not read.
+#{$scope} .wr-list__item--selected.wr-list__item--disabled {
+  --wr-disabled-opacity: 1;
+  --wr-list-selected-bg: #{$sunk};
+  --wr-list-selected-color: #{$muted};
+  --wr-list-hover-bg: #{$sunk};
+  --wr-list-active-bg: #{$sunk};
+  --wr-list-aside-color: #{$muted};
+  --wr-color-on-surface-muted: #{$muted};
+}
+
 #{$scope} :is(.wr-tree, .wr-tree-panel) {
   --wr-tree-row-hover-bg: var(--wr-ratzlaff-row-hover);
   --wr-tree-row-selected-bg: var(--wr-ratzlaff-row-flat);
@@ -1884,7 +1935,9 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
   &:is(:hover, :focus-visible, [aria-expanded='true']) {
     --wr-color-on-surface-muted: color-mix(in srgb, #{$on-row} 86%, transparent);
+    // The ring is white, so it stands inside the blue row.
     --wr-focus-ring-color: #{$on-row};
+    --wr-focus-ring-offset: -3px;
   }
 }
 
@@ -1981,7 +2034,8 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 #{$scope} .wr-toast {
   --wr-toast-bg: #{$night};
   --wr-toast-border: #{$night-edge};
-  --wr-toast-stripe: transparent;
+  --wr-toast-stripe: #{$night-edge};
+  --wr-toast-stripe-width: 1px;
   --wr-toast-accent: #{$on-night};
   --wr-toast-title: #{$on-night};
   --wr-toast-message: #{$on-night};
@@ -1998,7 +2052,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
 @each $name in $intents {
   #{$scope} .wr-toast.wr-toast--#{$name} {
-    --wr-toast-stripe: transparent;
+    --wr-toast-stripe: #{$night-edge};
     --wr-toast-accent: var(--wr-ratzlaff-#{$name}-on-night);
     --wr-toast-action-color: #{$on-night};
   }
@@ -2055,6 +2109,8 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
 #{$scope} .wr-line-chart {
   --wr-line-chart-line-width: 4px;
+  // A round end of this width fills the gap of a dashed series.
+  --wr-line-chart-line-cap: butt;
   --wr-line-chart-area-opacity: 0.16;
 
   &.wr-line-chart--stacked {
@@ -2097,7 +2153,8 @@ $tag-framed: ".wr-tag--outlined, [outlined]:not([outlined='false'])";
 $tag-quiet: ".wr-tag--transparent, [transparent]:not([transparent='false'])";
 
 #{$scope} .wr-tag {
-  --wr-tag-bg: #{$plastic};
+  // The plate, not the plastic: the ink of a tag holds on it in the dark.
+  --wr-tag-bg: var(--wr-ratzlaff-plate);
   --wr-tag-border: #{$plastic-edge};
   --wr-tag-color: #{$ink};
   --wr-tag-radius: var(--wr-border-radius-pill);
@@ -2339,6 +2396,11 @@ $tag-quiet: ".wr-tag--transparent, [transparent]:not([transparent='false'])";
   }
 }
 
+#{$scope} .wr-command-palette__option--active {
+  // The row is solid already, and the bar would be a second sliver before it.
+  --wr-color-primary: transparent;
+}
+
 #{$scope} .wr-command-palette__search {
   --wr-command-palette-search-border: #{$hair};
 }
@@ -2358,4 +2420,122 @@ $tag-quiet: ".wr-tag--transparent, [transparent]:not([transparent='false'])";
 #{$scope} .wr-tour-popup {
   --wr-tour-popup-border: #{$line};
   --wr-tour-popup-title-font-weight: 600;
+}
+
+// The wash behind a dialog hides what is cut off a picture; a mask leaves it seen.
+#{$scope} .wr-image-cropper {
+  --wr-image-cropper-backdrop-bg: rgb(0 0 0 / 50%);
+}
+
+// What floats over a page or a picture is a button of the theme: its shape,
+// its line and its shadow.
+
+#{$scope} .wr-speed-dial {
+  --wr-speed-dial-bg: #{$gel};
+  --wr-speed-dial-color: #{$on-main};
+  --wr-speed-dial-shadow:
+    #{inset($edge)}, 0 3px 5px color-mix(in srgb, var(--wr-ratzlaff-tint), rgb(0 0 0 / 60%) 45%),
+    inset 0 1px 1px rgb(255 255 255 / 60%);
+  --wr-speed-dial-action-bg: #{$plastic};
+  --wr-speed-dial-action-color: #{$ink};
+  --wr-speed-dial-action-border: #{$plastic-edge};
+  --wr-speed-dial-action-shadow: var(--wr-ratzlaff-plastic-shadow);
+  --wr-speed-dial-action-hover-bg: var(--wr-ratzlaff-plastic-hover);
+  --wr-speed-dial-action-hover-color: #{$ink};
+  --wr-speed-dial-action-hover-border: #{$plastic-edge};
+}
+
+#{$scope} .wr-speed-dial__trigger {
+  &:hover:not(:disabled) {
+    --wr-ratzlaff-lift: 16%;
+    --wr-speed-dial-bg: #{$gel};
+  }
+}
+
+#{$scope} .wr-back-top {
+  --wr-back-top-bg: #{$gel};
+  --wr-back-top-hover-bg: #{$gel};
+  --wr-back-top-color: #{$on-main};
+  --wr-back-top-shadow:
+    #{inset($edge)}, 0 3px 5px color-mix(in srgb, var(--wr-ratzlaff-tint), rgb(0 0 0 / 60%) 45%),
+    inset 0 1px 1px rgb(255 255 255 / 60%);
+}
+
+#{$scope} .wr-back-top__button {
+  &:hover {
+    --wr-ratzlaff-lift: 16%;
+    --wr-back-top-hover-bg: #{$gel};
+  }
+}
+
+#{$scope} .wr-carousel {
+  --wr-carousel-nav-bg: #{$plastic};
+  --wr-carousel-nav-color: #{$ink};
+  --wr-carousel-nav-shadow: #{inset($plastic-edge)}, var(--wr-ratzlaff-plastic-shadow);
+  --wr-carousel-nav-hover-bg: var(--wr-ratzlaff-plastic-hover);
+  --wr-carousel-toggle-bg: #{$plastic};
+  --wr-carousel-toggle-color: #{$ink};
+  --wr-carousel-toggle-shadow: #{inset($plastic-edge)}, var(--wr-ratzlaff-plastic-shadow);
+  --wr-carousel-toggle-hover-bg: var(--wr-ratzlaff-plastic-hover);
+}
+
+#{$scope} .wr-carousel__nav {
+  &:hover:not([aria-disabled='true']) {
+    --wr-carousel-nav-color: #{$ink};
+    --wr-carousel-nav-shadow:
+      #{inset($plastic-edge)}, inset 0 0 0 2px light-dark(transparent, rgb(255 255 255 / 65%)),
+      var(--wr-ratzlaff-plastic-shadow);
+  }
+}
+
+#{$scope} .wr-carousel__toggle {
+  &:hover {
+    --wr-carousel-toggle-color: #{$ink};
+    --wr-carousel-toggle-shadow:
+      #{inset($plastic-edge)}, inset 0 0 0 2px light-dark(transparent, rgb(255 255 255 / 65%)),
+      var(--wr-ratzlaff-plastic-shadow);
+  }
+}
+
+#{$scope} .wr-compare {
+  --wr-compare-handle-bg: #{$plastic};
+  --wr-compare-handle-color: #{$ink};
+  --wr-compare-handle-shadow: #{inset($plastic-edge)}, var(--wr-ratzlaff-plastic-shadow);
+}
+
+#{$scope} .wr-image-cropper {
+  --wr-image-cropper-handle-bg: #{$plastic};
+  --wr-image-cropper-handle-border: #{$plastic-edge};
+}
+
+// The buttons that move rows in a transfer are outlined in the primary: they are
+// plastic keys here. The outline is named to outrank the rule of that intent.
+#{$scope} .wr-btn.wr-transfer__move:is(#{$outlined}):not(#{$off}) {
+  @include plastic-key;
+}
+
+// The containers painted in the colour of a card.
+// A dialog and a window are striped as the page is.
+$surfaces: ':is(.wr-card, .wr-layout, .wr-drawer__panel, .wr-popover-overlay, .wr-dropdown-menu, .wr-popconfirm, .wr-tour-popup, .wr-collapse, .wr-transfer__pane)';
+
+// A ring and a halo are the colour of what they lie on.
+#{$scope} .wr-timeline-item {
+  --wr-timeline-item-dot-halo: #{$page};
+}
+
+#{$scope} #{$surfaces} .wr-avatar-group {
+  --wr-avatar-group-ring-color: #{$card};
+}
+
+#{$scope} #{$surfaces} .wr-timeline-item {
+  --wr-timeline-item-dot-halo: #{$card};
+}
+
+// A table is a well, darker than a card in dark.
+#{$scope} .wr-table .wr-avatar-group {
+  --wr-avatar-group-ring-color: #{$well};
+}
+
+#{$scope} .wr-table .wr-timeline-item {
+  --wr-timeline-item-dot-halo: #{$well};
 }

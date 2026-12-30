@@ -8,7 +8,7 @@ import { Subject } from 'rxjs';
 import { provideWrIcons, wrSvgIcon } from 'ngwr/icon';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { compileSass } from '../spec-sass';
+import { compileSass, matchedDeclarations } from '../spec-sass';
 
 import { WrTabsRouting } from './router/tabs-routing';
 import { WrTab } from './tab';
@@ -440,6 +440,48 @@ describe('WrTabs under a reading direction', () => {
     mount('rtl');
     scrolledBy(20);
     expect(fades(), 'rtl').toEqual({ start: false, end: true });
+  });
+});
+
+@Component({
+  imports: [WrTabs, WrTab],
+  template: `
+    <wr-tabs>
+      @for (title of titles(); track $index) {
+        <wr-tab [title]="title">{{ title }}</wr-tab>
+      }
+    </wr-tabs>
+  `,
+})
+class DataTabsHost {
+  readonly titles = signal(['One', 'Two']);
+}
+
+describe('WrTabs edge fades follow the tabs', () => {
+  it('re-reads the overflow when tabs are added, removed or relabelled', async () => {
+    const fixture = TestBed.createComponent(DataTabsHost);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const root = fixture.nativeElement as HTMLElement;
+    const strip = root.querySelector<HTMLElement>('[role="tablist"]')!;
+    let content = 200;
+    Object.defineProperty(strip, 'scrollWidth', { get: () => content, configurable: true });
+    Object.defineProperty(strip, 'clientWidth', { value: 200, configurable: true });
+    const faded = (): boolean => root.querySelector('wr-tabs')!.classList.contains('wr-tabs--fade-end');
+    const change = async (width: number, titles: string[]): Promise<void> => {
+      content = width;
+      fixture.componentInstance.titles.set(titles);
+      fixture.detectChanges();
+      await fixture.whenStable();
+      fixture.detectChanges();
+    };
+
+    await change(400, ['One', 'Two', 'Three']);
+    expect(faded()).toBe(true);
+    await change(200, ['One', 'Two']);
+    expect(faded()).toBe(false);
+    await change(400, ['One', 'A much longer second title']);
+    expect(faded()).toBe(true);
   });
 });
 
@@ -1129,5 +1171,41 @@ describe('WrTabs with no tab content', () => {
     } finally {
       style.remove();
     }
+  });
+});
+
+describe('WrTabs inside a panel of vertical tabs', () => {
+  @Component({
+    imports: [WrTabs, WrTab],
+    template: `
+      <wr-tabs orientation="vertical">
+        <wr-tab key="account" title="Account">
+          <wr-tabs>
+            <wr-tab key="profile" title="Profile">Name</wr-tab>
+          </wr-tabs>
+        </wr-tab>
+      </wr-tabs>
+    `,
+  })
+  class NestedHost {}
+
+  it('stay horizontal', async () => {
+    const css = compileSass(`@use 'tabs/styles';`);
+    const fixture = TestBed.createComponent(NestedHost);
+    await fixture.whenStable();
+    const outer = (fixture.nativeElement as HTMLElement).querySelector('wr-tabs')!;
+    const inner = outer.querySelector('wr-tabs')!;
+    // As the fades of a strip that overflows would mark the outer host.
+    outer.classList.add('wr-tabs--fade-start', 'wr-tabs--fade-end');
+    const styles = (host: Element, part: string): Map<string, string> =>
+      matchedDeclarations(css, host.querySelector(part)!);
+
+    expect(styles(outer, '.wr-tabs__strip').get('flex-direction')).toBe('column');
+    expect(styles(outer, '.wr-tabs__tab').has('border-inline-end')).toBe(true);
+    expect(styles(inner, '.wr-tabs__strip').has('flex-direction')).toBe(false);
+    expect(styles(inner, '.wr-tabs__strip').get('--wr-tabs-fade-start')).toBe('0px');
+    expect(styles(inner, '.wr-tabs__tab').has('border-inline-end')).toBe(false);
+    expect(styles(inner, '.wr-tabs__panel').has('padding-inline-start')).toBe(false);
+    fixture.destroy();
   });
 });

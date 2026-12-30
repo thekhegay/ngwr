@@ -436,7 +436,8 @@ one component folder. Reach for them instead of hand-rolling:
   their own tab stops. One cell edits at a time, its editor in the cell's place;
   the table emits `cellEdit` and never writes `items`. A click outside, Tab,
   Enter and a row the virtual window drops commit the value last passed to
-  `set`; Escape, a sort, a hidden column and a removed row drop it. Three pairs
+  `set`; Escape, a sort, a hidden column and a removed row drop it. Under
+  `rowKey` a new object for the same record takes the open edit over. Three pairs
   are refused rather than half-supported: tree + `groupBy`, tree +
   `[wrTableExpand]`, tree + `virtualScroll`. Excel (`.xlsx`)
   export is deliberately NOT shipped (would need a third-party dep). Don't
@@ -477,7 +478,7 @@ one component folder. Reach for them instead of hand-rolling:
   `cdk-virtual-scroll-viewport`; the three above deliberately don't use it (the
   CDK viewport can't host `<tr>` / role-owned list children). It alone reports
   where the user is (17.6): `(rangeChange)` with the CDK's rendered range and
-  the item count, and `(nearEnd)`, once per `items().length`, read in an
+  the item count, and `(nearEnd)`, once per `items().length` (an emptied list starts over), read in an
   `afterRenderEffect` so a new `items` and the range computed for it arrive
   together. Cascader is
   deferred: its roving tab stop moves REAL focus between options rather than

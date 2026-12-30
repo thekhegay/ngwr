@@ -1,3 +1,4 @@
+import { ScrollDispatcher } from '@angular/cdk/scrolling';
 import { Component, inject } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
@@ -85,6 +86,18 @@ describe('WrWindow drag lifecycle', () => {
   afterEach(() => {
     manager.closeAll();
     TestBed.resetTestingModule();
+  });
+
+  it('registers its body with the scroll dispatcher', () => {
+    const seen: unknown[] = [];
+    const sub = TestBed.inject(ScrollDispatcher)
+      .scrolled(0)
+      .subscribe(scrollable => seen.push(scrollable));
+    // Not bubbling, as an element's scroll, so only a registered scrollable is heard.
+    document.querySelector('.wr-window__body')!.dispatchEvent(new Event('scroll'));
+    sub.unsubscribe();
+
+    expect(seen).toHaveLength(1);
   });
 
   it('follows a pointer that is dragging it', () => {

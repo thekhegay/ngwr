@@ -16,6 +16,7 @@ import {
   DestroyRef,
   Directive,
   ElementRef,
+  HostAttributeToken,
   Injector,
   PLATFORM_ID,
   ViewContainerRef,
@@ -62,6 +63,9 @@ const NAMEABLE = 'button, a[href], [role="button"], [role="link"]';
 
 /** Marks an `aria-label` the server wrote, so the browser takes it over instead of reading it as the consumer's. */
 const SERVER_NAMED = 'data-wr-named';
+
+/** A trigger whose menu, list or dialog is open. `aria-expanded` alone is also a fold, which keeps its tooltip. */
+const OPEN_POPUP = '[aria-haspopup]:not([aria-haspopup="false"])[aria-expanded="true"]';
 
 /** Whether anything inside `el` gives it an accessible name. */
 function hasNamingContent(el: Element): boolean {
@@ -155,7 +159,7 @@ let popoverUid = 0;
     '[attr.aria-haspopup]': 'isTooltip() || disabled() ? null : "dialog"',
     '[attr.aria-expanded]': 'isTooltip() || disabled() ? null : isOpen()',
     '[attr.aria-controls]': '!isTooltip() && isOpen() ? panelId : null',
-    '[attr.aria-describedby]': 'isTooltip() && isOpen() && !namesHost() ? panelId : null',
+    '[attr.aria-describedby]': 'describedBy()',
     '(click)': 'onClick($event)',
     '(mouseenter)': 'onMouseEnter()',
     '(mouseleave)': 'onMouseLeave($event)',
@@ -298,6 +302,9 @@ export class WrPopover implements AfterViewInit {
   /** Auto-generated id for `aria-controls` / `aria-describedby`. */
   protected readonly panelId = `wr-popover-${++popoverUid}`;
 
+  /** The template's own description, which stays beside the tooltip's. */
+  private readonly ownDescribedBy = inject(new HostAttributeToken('aria-describedby'), { optional: true });
+
   private readonly resolvedAriaLabel = useI18nText(this.ariaLabel, 'popover.label', 'Popover');
 
   private readonly resolvedPosition = computed<WrPopoverPosition>(
@@ -327,6 +334,11 @@ export class WrPopover implements AfterViewInit {
   /** Whether the tooltip text is the host's accessible name, so it must not describe it too. */
   protected readonly namesHost = signal(false);
   private readonly onServer = isPlatformServer(inject(PLATFORM_ID));
+
+  protected describedBy(): string | null {
+    const panel = this.isTooltip() && this.isOpen() && !this.namesHost() ? this.panelId : null;
+    return [this.ownDescribedBy, panel].filter(Boolean).join(' ') || null;
+  }
 
   constructor() {
     if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('popover');
@@ -654,7 +666,12 @@ export class WrPopover implements AfterViewInit {
     const text = this.content();
     if (typeof text === 'string' && !text) return;
     this.clearTimers();
-    this.showTimer = setTimeout(() => this.open(), this.showDelay());
+    this.showTimer = setTimeout(() => {
+      // The press that opened a popup came before the delay ran out. A tooltip
+      // over it would hide it and, being the top overlay, take its keys.
+      const anchor = this.origin() ?? this.host.nativeElement;
+      if (!anchor.matches(OPEN_POPUP) && !anchor.querySelector(OPEN_POPUP)) this.open();
+    }, this.showDelay());
   }
 
   private scheduleHide(): void {

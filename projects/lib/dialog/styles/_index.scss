@@ -262,6 +262,16 @@
   }
 }
 
+// A `<form>` around the content and the footer, so that Enter submits, is one
+// more box between the panel and the scroll area. Zero specificity: it only has
+// to beat the user agent's block, and the app's own form layout wins.
+:where(.wr-dialog-panel > * > form:not([hidden]):has(> .wr-dialog__content)) {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
 // A `[wrDialogClose]` host while the dialog is held by `keepOpenWhile()`.
 .wr-dialog-close--disabled {
   cursor: default;

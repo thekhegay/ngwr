@@ -131,7 +131,7 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
   --wr-table-selection-bar-padding-x: var(--wr-space-md);
   --wr-table-selection-bar-gap: var(--wr-space-md);
   --wr-table-selection-bar-height: 2.5rem;
-  --wr-table-selection-bar-inset: 2.75rem;
+  --wr-table-selection-bar-inset: initial;
   --wr-table-selection-bar-font-weight: var(--wr-font-weight-medium);
   --wr-table-loading-backdrop-filter: var(--wr-overlay-backdrop-filter);
   --wr-table-loading-bar-height: 0.125rem;
@@ -255,14 +255,15 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     table-layout: fixed;
   }
 
-  &__table--fixed &__td,
-  &__table--fixed &__foot-cell {
+  // Its own cells only, not those of a table in an expanded row.
+  &__table--fixed > :where(tbody) > :where(tr) > &__td,
+  &__table--fixed > :where(tbody, tfoot) > :where(tr) > &__foot-cell {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
-  &__table--fixed &__th {
+  &__table--fixed > :where(thead) > :where(tr) > &__th {
     overflow: hidden;
   }
 
@@ -1087,8 +1088,9 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
       flex: none;
     }
 
+    // `--_inset` is the measured cell; the hook, when set, wins over it.
     &--inset {
-      inset-inline-start: var(--wr-table-selection-bar-inset);
+      inset-inline-start: var(--wr-table-selection-bar-inset, var(--_inset, 2.75rem));
     }
   }
 
@@ -1126,6 +1128,22 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     // stayed operable by Tab + Enter. The veil is a marker (the host carries
     // `aria-busy`), not a shield, so it stops eating the pointer too.
     pointer-events: none;
+  }
+
+  &__loading-room {
+    padding: 0;
+  }
+
+  // No rows yet: nothing to veil, and the header stays clear above the spinner.
+  // It rides along in a wide table as the empty label does.
+  &__loading--room {
+    position: sticky;
+    inset: auto;
+    inset-inline-start: 0;
+    box-sizing: border-box;
+    padding: var(--wr-table-empty-padding);
+    background: transparent;
+    backdrop-filter: none;
   }
 
   // Along the top edge of the header, which is the top of the scroll area under

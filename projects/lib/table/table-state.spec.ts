@@ -307,3 +307,94 @@ describe('WrTable state, bound from the start', () => {
     fixture.destroy();
   });
 });
+
+@Component({
+  imports: [WrTable],
+  template: `<wr-table
+    rowKey="id"
+    [columns]="columns()"
+    [items]="items"
+    [state]="state"
+    (stateChange)="last = $event"
+  />`,
+})
+class LateFiltersHost {
+  readonly columns = signal<WrTableColumns>(late());
+  protected readonly items = ROWS;
+  protected readonly state: Partial<WrTableState> = { filters: { role: ['user'] } };
+  last: WrTableState | null = null;
+}
+
+/** The columns before their filter options have loaded. */
+const late = (): WrTableColumns => ({ ...columns(), role: { title: 'Role', sortable: true } });
+
+describe('WrTable state, filter options that arrive later', () => {
+  let fixture: ComponentFixture<LateFiltersHost>;
+  let host: LateFiltersHost;
+
+  const root = (): HTMLElement => fixture.nativeElement as HTMLElement;
+  const settle = async (): Promise<void> => {
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+  };
+  const sort = async (): Promise<void> => {
+    root().querySelector<HTMLElement>('.wr-table__sort-btn')!.click();
+    await settle();
+  };
+  const count = (): string | undefined => root().querySelector('.wr-table-filter__count')?.textContent.trim();
+
+  beforeEach(async () => {
+    TestBed.resetTestingModule();
+    fixture = TestBed.createComponent(LateFiltersHost);
+    host = fixture.componentInstance;
+    await settle();
+  });
+
+  afterEach(() => fixture.destroy());
+
+  it('emits the saved filter while its column has no options', async () => {
+    await sort();
+    expect(host.last?.filters).toEqual({ role: ['user'] });
+  });
+
+  it('ticks the options when they arrive, and again when they are rebuilt', async () => {
+    host.columns.set(columns());
+    await settle();
+    expect(count()).toBe('1');
+
+    host.columns.set(columns());
+    await settle();
+    expect(count()).toBe('1');
+    expect(host.columns()['role'].filterItems!.map(item => !!item.selected)).toEqual([false, true]);
+  });
+
+  it('ticks options that arrive with `selected: false`, and leaves a later reset by the host', async () => {
+    const reset = (): WrTableColumns => ({
+      ...columns(),
+      role: { title: 'Role', filterItems: columns()['role'].filterItems!.map(item => ({ ...item, selected: false })) },
+    });
+    host.columns.set(reset());
+    await settle();
+    expect(count()).toBe('1');
+
+    host.columns.set(reset());
+    await settle();
+    expect(count()).toBeUndefined();
+  });
+
+  it('leaves a filter the reader has changed', async () => {
+    host.columns.set(columns());
+    await settle();
+    root().querySelector<HTMLElement>('.wr-table-filter__trigger')!.click();
+    await settle();
+    document.querySelectorAll<HTMLElement>('.wr-table-filter__item')[1].click();
+    await settle();
+
+    host.columns.set(columns());
+    await settle();
+    expect(count()).toBeUndefined();
+    await sort();
+    expect(host.last?.filters).toEqual({});
+  });
+});

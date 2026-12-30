@@ -3,8 +3,9 @@ import { TestBed } from '@angular/core/testing';
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { compileSass } from '../spec-sass';
+import { compileSass, matchedDeclarations } from '../spec-sass';
 
+import { WrAccordion } from './accordion';
 import { WrCollapse } from './collapse';
 import { WrCollapseGroup } from './collapse-group';
 import type { WrCollapseIndicator } from './types';
@@ -250,7 +251,9 @@ describe('WrCollapse stylesheet', () => {
   });
 
   it('lays the plus bar down on open, in place', () => {
-    expect(rule(css, '.wr-collapse--open .wr-collapse__plus-bar')).toMatch(/transform:\s*rotate\(90deg\)/);
+    expect(
+      rule(css, '.wr-collapse--open > :where(.wr-collapse__header, .wr-collapse__heading) .wr-collapse__plus-bar')
+    ).toMatch(/transform:\s*rotate\(90deg\)/);
     expect(rule(css, '.wr-collapse__plus-bar')).toMatch(/transform-origin:\s*center/);
   });
 
@@ -315,5 +318,72 @@ describe('WrCollapse heading level', () => {
     fixture.componentInstance.groupLevel.set(null);
     fixture.detectChanges();
     expect((fixture.nativeElement as HTMLElement).querySelectorAll('[role="heading"]')).toHaveLength(1);
+  });
+});
+
+describe('a WrCollapse inside a panel of an accordion', () => {
+  @Component({
+    selector: 'wr-spec-section',
+    imports: [WrCollapse],
+    template: `<wr-collapse title="Payment">Card</wr-collapse>`,
+  })
+  class Section {}
+
+  @Component({
+    imports: [WrAccordion, WrCollapse, Section],
+    template: `
+      <wr-accordion headingLevel="3">
+        <wr-collapse title="Delivery" [open]="true">
+          <wr-collapse title="Advanced" [open]="true">Courier notes</wr-collapse>
+        </wr-collapse>
+        <wr-spec-section />
+      </wr-accordion>
+    `,
+  })
+  class NestedHost {}
+
+  it('neither closes the panel it sits in nor takes its heading level', async () => {
+    const fixture = TestBed.createComponent(NestedHost);
+    await fixture.whenStable();
+    const headers = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll<HTMLElement>('button'));
+    const expanded = (): (string | null)[] => headers.map(header => header.getAttribute('aria-expanded'));
+
+    expect(expanded()).toEqual(['true', 'true', 'false']);
+    expect(headers[0].parentElement!.getAttribute('aria-level')).toBe('3');
+    expect(headers[1].parentElement!.getAttribute('aria-level')).toBeNull();
+
+    // A panel inside an app's own component is still a member of the group.
+    headers[2].click();
+    await fixture.whenStable();
+    expect(expanded()).toEqual(['false', 'true', 'true']);
+    expect(headers[2].parentElement!.getAttribute('aria-level')).toBe('3');
+    fixture.destroy();
+  });
+});
+
+describe('a closed WrCollapse inside an open one', () => {
+  @Component({
+    imports: [WrCollapse],
+    template: `
+      <wr-collapse title="Outer" [open]="true" [headingLevel]="3">
+        <wr-collapse title="Chevron">A</wr-collapse>
+        <wr-collapse title="Plus" indicator="plus">B</wr-collapse>
+      </wr-collapse>
+    `,
+  })
+  class NestedHost {}
+
+  it('keeps its own glyph, and the outer one turns its', async () => {
+    const css = compileSass(`@use 'collapse/styles';`);
+    const fixture = TestBed.createComponent(NestedHost);
+    await fixture.whenStable();
+    const all = (selector: string): Element[] =>
+      Array.from((fixture.nativeElement as HTMLElement).querySelectorAll(selector));
+
+    const [outer, inner] = all('.wr-collapse__chevron');
+    expect(matchedDeclarations(css, outer).get('transform')).toBe('rotate(180deg)');
+    expect(matchedDeclarations(css, inner).has('transform')).toBe(false);
+    expect(matchedDeclarations(css, all('.wr-collapse__plus-bar')[0]).has('transform')).toBe(false);
+    fixture.destroy();
   });
 });

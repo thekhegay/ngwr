@@ -1,3 +1,4 @@
+import { DOCUMENT } from '@angular/common';
 import { Component, PLATFORM_ID, type Provider } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
@@ -9,7 +10,8 @@ import { wrCheckStyles } from './check-styles';
  * The check is keyed per DOCUMENT, and one jsdom document serves this whole
  * file, so each case asks about an entry point of its own: a second case on
  * `select` would read the first case's answer. The theme is a once-per-document
- * question too, so the one case about it runs first.
+ * question too, and a spec file run before this one in the same worker may have
+ * asked it, so the one case about it takes a document of its own.
  */
 let entry = '';
 
@@ -49,6 +51,17 @@ function plant(...entries: string[]): void {
   planted.push(style);
 }
 
+/** The same document under another identity. */
+function freshDocument(): Document {
+  return new Proxy(document, {
+    get: (target, key): unknown => {
+      const value: unknown = Reflect.get(target, key, target);
+      return typeof value === 'function' ? value.bind(target) : value;
+    },
+    set: (target, key, value) => Reflect.set(target, key, value, target),
+  });
+}
+
 async function render(host: typeof One | typeof Three = One, providers: Provider[] = []): Promise<void> {
   TestBed.resetTestingModule();
   TestBed.configureTestingModule({ imports: [host], providers });
@@ -75,7 +88,7 @@ describe('wrCheckStyles', () => {
 
   it('names the theme once when the token layer is missing', async () => {
     entry = 'alert';
-    await render(Three);
+    await render(Three, [{ provide: DOCUMENT, useFactory: freshDocument }]);
 
     expect(warn.mock.calls.map(([first]) => String(first))).toEqual([
       "[NGWR] <wr-probe> renders without the theme tokens. Add @use 'ngwr/theme'; first in your global stylesheet, " +

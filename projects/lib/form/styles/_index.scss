@@ -81,11 +81,50 @@
       color: var(--wr-form-item-error-color);
     }
 
+    // Hooks and not the property, so a theme's own error look still wins.
     .wr-input,
     .wr-textarea {
       --wr-input-border: var(--wr-color-danger);
+      --wr-input-border-hover: var(--wr-color-danger);
       --wr-textarea-border: var(--wr-color-danger);
+      --wr-textarea-border-hover: var(--wr-color-danger);
     }
+
+    .wr-input-group,
+    .wr-input-group:focus-within {
+      --wr-input-group-border: var(--wr-color-danger);
+      --wr-input-group-border-hover: var(--wr-color-danger);
+    }
+
+    .wr-select {
+      --wr-select-border: var(--wr-color-danger);
+      --wr-select-border-hover: var(--wr-color-danger);
+    }
+
+    .wr-cascader {
+      --wr-cascader-border: var(--wr-color-danger);
+      --wr-cascader-border-hover: var(--wr-color-danger);
+    }
+
+    .wr-tree {
+      --wr-tree-trigger-border: var(--wr-color-danger);
+      --wr-tree-trigger-border-hover: var(--wr-color-danger);
+    }
+
+    .wr-input-otp {
+      --wr-input-otp-border: var(--wr-color-danger);
+    }
+  }
+
+  // The box and the dot set the hook themselves under the pointer, so it lands on them.
+  &.wr-form-item--error .wr-checkbox,
+  &.wr-form-item--error .wr-checkbox .wr-checkbox__box {
+    --wr-checkbox-border: var(--wr-color-danger);
+  }
+
+  &.wr-form-item--error .wr-radio,
+  &.wr-form-item--error .wr-radio .wr-radio__dot {
+    --wr-radio-border: var(--wr-color-danger);
   }
 }
 
@@ -127,6 +166,9 @@
   --wr-form-field-flow: column;
   --wr-form-field-justify: normal;
   --wr-form-field-align: normal;
+  // How the parts of one line stand to each other: `baseline` for a theme that
+  // puts the hint on the label's line. `--wr-form-field-align` places the lines.
+  --wr-form-field-line-align: normal;
   --wr-form-field-padding: 0;
   --wr-form-field-bg: transparent;
   --wr-form-field-shadow: none;
@@ -152,6 +194,7 @@
   flex-flow: var(--wr-form-field-flow);
   justify-content: var(--wr-form-field-justify);
   align-content: var(--wr-form-field-align);
+  align-items: var(--wr-form-field-line-align);
   gap: var(--wr-form-field-gap);
   font-family: var(--wr-form-field-font-family);
 

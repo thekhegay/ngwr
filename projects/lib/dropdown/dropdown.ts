@@ -36,6 +36,7 @@ import {
   WR_LIVE_LOCALE,
   wrToClassList,
   wrCheckStyles,
+  wrGetFocusableElements,
   type WrClassInput,
   wrNoteFocusReturn,
   wrRestoreFocus,
@@ -71,6 +72,10 @@ const isSidePlacement = (name: WrDropdownPosition): boolean => name.startsWith('
  *
  * Activating an item closes the menu, submenus included, and focus that was in
  * the menu goes back to the trigger, as it does on Escape.
+ *
+ * A menu may hold controls instead of items, such as a search field over a list
+ * of buttons. Tab or an arrow on the trigger then walks into them, and Tab past
+ * the last one closes the menu.
  *
  * @see https://ngwr.dev/reference/components/dropdown
  */
@@ -542,6 +547,7 @@ export class WrDropdown {
     const level = this.level && wrDropdownLevelOf(this.level, event.target);
     const submenu = level?.parent ? level : null;
     const items = this.getItems(level?.pane);
+    if (items.length === 0 && !submenu && this.walkPanel(event)) return;
     if (items.length === 0 && event.key !== 'Escape' && event.key !== 'Tab') return;
     const current = document.activeElement as HTMLElement | null;
     const idx = current ? items.indexOf(current) : -1;
@@ -608,6 +614,36 @@ export class WrDropdown {
       default:
         break;
     }
+  }
+
+  /**
+   * The keys of a menu with no items: a search field, a list of buttons. Tab or
+   * an arrow on the trigger walks in, Tab goes through the controls, and past
+   * either end it leaves the way it leaves a menu.
+   *
+   * @returns whether the key was spent here.
+   */
+  private walkPanel(event: KeyboardEvent): boolean {
+    const pane = this.overlayRef?.overlayElement;
+    const target = event.target;
+    if (!pane || !(target instanceof Node) || event.defaultPrevented) return false;
+    const stops = wrGetFocusableElements(pane).filter(el => el.tabIndex >= 0);
+    if (stops.length === 0) return false;
+    const forward = event.key === 'Tab' && !event.shiftKey;
+
+    if (this.host.nativeElement.contains(target)) {
+      if (!forward && event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return false;
+      event.preventDefault();
+      stops.at(event.key === 'ArrowUp' ? -1 : 0)?.focus({ focusVisible: true });
+      return true;
+    }
+    if (event.key !== 'Tab' || !pane.contains(target)) return false;
+    if (document.activeElement !== stops.at(forward ? -1 : 0)) return true;
+    if (forward) return false;
+    event.preventDefault();
+    wrRestoreFocus(this.host.nativeElement, this.focusMonitor);
+    this.openState.set(false);
+    return true;
   }
 
   /** The focus stops of `pane`, the root menu's own by default. */

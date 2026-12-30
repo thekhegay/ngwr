@@ -178,14 +178,14 @@ export class WrDrawerManager {
     if (options.closeOnBackdropClick !== false) {
       overlayRef.backdropClick().subscribe(() => drawerRef.dismiss());
     }
-    if (options.closeOnEscape !== false) {
-      overlayRef.keydownEvents().subscribe(event => {
-        if (event.key === 'Escape' && !wrIsComposing(event)) {
-          event.preventDefault();
-          drawerRef.dismiss();
-        }
-      });
-    }
+    // Always subscribed: CDK hands a key to the topmost overlay with a subscriber,
+    // so without one Escape reaches the overlay underneath.
+    overlayRef.keydownEvents().subscribe(event => {
+      if (event.key === 'Escape' && !wrIsComposing(event) && options.closeOnEscape !== false) {
+        event.preventDefault();
+        drawerRef.dismiss();
+      }
+    });
     const onNavigation = options.closeOnNavigation ?? true;
     if (onNavigation !== false) {
       this.watchNavigation(overlayRef, drawerRef, onNavigation);

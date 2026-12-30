@@ -79,9 +79,10 @@ $intents: (primary, success, warning, danger, info);
 }
 
 // The material of a field in the colour of its state.
-@mixin field-material($edge, $hover) {
+@mixin field-material($edge, $hover, $work: #{$focus}) {
   --wr-beckston-edge: #{$edge};
   --wr-beckston-edge-hover: #{$hover};
+  --wr-beckston-edge-work: #{$work};
 }
 
 #{$scope} {
@@ -421,12 +422,17 @@ $large: ".wr-btn--lg, [size='lg']";
   &,
   &:hover,
   &:active {
-    @include paint($ink, $river, $line);
+    @include paint($on-main, $main, $main);
   }
 }
 
 #{$scope} .wr-btn-group {
   --wr-btn-group-divider: #{$line};
+}
+
+// Between two closed buttons the line is closed too.
+#{$scope} .wr-btn-group:not(:has(> .wr-btn:not(:disabled))) {
+  --wr-btn-group-divider: #{$hair};
 }
 
 #{$scope} .wr-kbd {
@@ -468,10 +474,11 @@ $large: ".wr-btn--lg, [size='lg']";
   --wr-#{$block}-border-hover: #{$hair};
 }
 
-// The border and a pixel inside it make the 3px line of a field at work.
+// The border and a pixel inside it make the 3px line of a field at work. A
+// wrong one keeps a red border round the pixel.
 @mixin field-focus($block) {
-  --wr-#{$block}-border: #{$focus};
-  --wr-#{$block}-border-hover: #{$focus};
+  --wr-#{$block}-border: var(--wr-beckston-edge-work);
+  --wr-#{$block}-border-hover: var(--wr-beckston-edge-work);
   --wr-#{$block}-shadow: #{inset($focus)};
 }
 
@@ -520,7 +527,8 @@ $large: ".wr-btn--lg, [size='lg']";
     @include field-off(input-group);
   }
 
-  &:focus-within {
+  &:focus-within,
+  &:has(> .wr-input[readonly]):focus-within {
     @include field-focus(input-group);
   }
 
@@ -592,7 +600,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-select-clear-hover-bg: #{$sunk};
   --wr-select-clear-hover-color: #{$ink};
   @include field-rest(select);
-  --wr-select-border-focus: #{$focus};
+  --wr-select-border-focus: var(--wr-beckston-edge-work);
   --wr-select-focus-shadow: #{inset($focus)};
   --wr-select-padding-y: calc(var(--wr-control-padding-y-md) - 1px);
   --wr-select-padding-x: calc(var(--wr-control-padding-x-md) - 1px);
@@ -641,7 +649,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-#{$block}-color: #{$ink};
   --wr-#{$block}-bg: #{$card};
   --wr-#{$block}-border: var(--wr-beckston-edge);
-  --wr-#{$block}-border-focus: #{$focus};
+  --wr-#{$block}-border-focus: var(--wr-beckston-edge-work);
   --wr-#{$block}-shadow: inset 0 0 0 1px var(--wr-beckston-edge);
   --wr-#{$block}-focus-shadow: #{inset($focus, 2px)};
 
@@ -681,6 +689,12 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-tree-chip-more-bg: transparent;
   --wr-tree-chip-more-color: #{$muted};
   @include trigger(tree-trigger, tree);
+  --wr-tree-trigger-border-hover: var(--wr-beckston-edge-hover);
+
+  &.wr-tree--readonly {
+    @include field-fixed(tree-trigger);
+    --wr-tree-trigger-shadow: #{inset($hair)};
+  }
 }
 
 #{$scope} .wr-input-otp {
@@ -748,14 +762,18 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-editor-task-border: #{$line};
 }
 
+// A tool that is on is chosen, as an option of a segmented is.
+#{$scope} .wr-editor {
+  --wr-editor-tool-active-bg: #{$main};
+  --wr-editor-tool-active-color: #{$on-main};
+}
+
 #{$scope} .wr-editor:not(.wr-editor--flat) {
   --wr-editor-bg: #{$card};
   --wr-editor-border: var(--wr-beckston-edge);
   --wr-editor-shadow: inset 0 0 0 1px var(--wr-beckston-edge);
   --wr-editor-toolbar-bg: transparent;
   --wr-editor-toolbar-border: #{$hair};
-  --wr-editor-tool-active-bg: #{$river};
-  --wr-editor-tool-active-color: #{$ink};
 
   &.wr-editor--disabled {
     --wr-editor-bg: #{$sunk};
@@ -815,7 +833,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     .wr-date-picker.wr-date-picker--invalid,
     .wr-date-range-picker.wr-date-range-picker--invalid
   ) {
-  @include field-material(var(--wr-color-danger-ink), var(--wr-color-danger-ink));
+  @include field-material(var(--wr-color-danger-ink), var(--wr-color-danger-ink), var(--wr-color-danger-ink));
 }
 
 // The hint and the error stand at the far end of the label's line.
@@ -823,6 +841,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-form-field-flow: row wrap;
   --wr-form-field-justify: space-between;
   --wr-form-field-align: baseline;
+  --wr-form-field-line-align: baseline;
   --wr-form-field-gap: 0.375rem 0.75rem;
   --wr-form-field-control-order: 1;
   --wr-form-field-control-basis: 100%;
@@ -944,7 +963,9 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-radio-dot: #{eye(var(--wr-color-primary-dark), var(--wr-beckston-dot), $on-main)};
 }
 
-#{$scope} .wr-form-field--invalid .wr-form-field__control :is(.wr-checkbox, .wr-radio):not([class*='--checked']) {
+#{$scope}
+  :is(.wr-form-item--error, .wr-form-field--invalid .wr-form-field__control)
+  :is(.wr-checkbox, .wr-radio):not([class*='--checked']) {
   &,
   :is(.wr-checkbox__box, .wr-radio__dot) {
     --wr-checkbox-border: var(--wr-color-danger-ink);
@@ -999,6 +1020,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
       --wr-switch-bg: #{plane($muted)} center / 100% var(--wr-beckston-track) no-repeat;
       --wr-switch-thumb: #{eye($muted, calc(var(--wr-switch-thumb-size) / 2 - var(--wr-beckston-rim)), $sunk)};
     }
+  }
+
+  // The eye of the thumb is the ring a spinner would be, so it makes way.
+  &.wr-switch--loading {
+    --wr-switch-thumb: #{$card};
   }
 }
 
@@ -1078,6 +1104,10 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     --wr-knob-handle-border: var(--wr-knob-value-color);
     --wr-knob-handle-border-width: min(var(--wr-knob-stroke) * 0.5px, 4px);
   }
+}
+
+#{$scope} .wr-gauge {
+  --wr-gauge-linecap: butt;
 }
 
 // Progress is the line, and a ring stands where it has got to.
@@ -1495,6 +1525,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-bottom-nav-current-color: #{$ink};
   --wr-bottom-nav-current-icon-color: #{$ink};
   --wr-bottom-nav-current-bg: #{$river};
+  --wr-bottom-nav-pill-radius: var(--wr-border-radius-sm);
   --wr-bottom-nav-row-hover-bg: #{$sunk};
 }
 
@@ -1548,7 +1579,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-select-panel-select-all-hover-bg: #{$river};
   --wr-select-panel-select-all-cursor: #{$ink};
   --wr-option-radius: 1px;
-  --wr-option-hover-bg: #{$river};
+  --wr-option-hover-bg: #{$sunk};
   --wr-option-selected-bg: #{$river};
   --wr-option-selected-color: #{$ink};
   --wr-option-cursor: #{$ink};
@@ -1979,6 +2010,24 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 #{$scope} .wr-timeline-item {
   --wr-timeline-item-connector: #{$route};
   --wr-timeline-item-connector-width: 8px;
+  // The ring of a station is the line itself, which so does not break there.
+  --wr-timeline-item-dot-halo: #{$route};
+}
+
+// The line runs from the middle of a station to the middle of the next, behind
+// both: a triangle is cut out of its ring, and would stand in a gap.
+#{$scope} .wr-timeline--vertical .wr-timeline-item {
+  --wr-timeline-item-connector-start: 0.5rem;
+  --wr-timeline-item-connector-end: calc(-1 * var(--wr-timeline-gap) - 0.5rem);
+
+  // A hollow station would show it through, so the line stops at its ring.
+  &.wr-timeline-item--neutral {
+    --wr-timeline-item-connector-start: 1rem;
+  }
+
+  &:has(+ .wr-timeline-item--neutral) {
+    --wr-timeline-item-connector-end: calc(-1 * var(--wr-timeline-gap) - 0.125rem);
+  }
 }
 
 // A card is a hair, so it does not argue with the controls in it.
@@ -2088,4 +2137,119 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-tour-popup-border: #{$line};
   --wr-tour-popup-shadow: #{frame($line)};
   --wr-tour-popup-title-font-weight: 600;
+}
+
+// The wash behind a dialog hides what is cut off a picture; a mask leaves it seen.
+#{$scope} .wr-image-cropper {
+  --wr-image-cropper-backdrop-bg: rgb(0 0 0 / 50%);
+}
+
+// What floats over a page or a picture is a button of the theme: its shape,
+// its line and its shadow.
+
+#{$scope} .wr-speed-dial {
+  --wr-speed-dial-bg: #{$main};
+  --wr-speed-dial-color: #{$on-main};
+  --wr-speed-dial-shadow: none;
+  --wr-speed-dial-action-bg: #{$card};
+  --wr-speed-dial-action-color: #{$ink};
+  --wr-speed-dial-action-border: #{$line};
+  --wr-speed-dial-action-shadow: #{inset($line)};
+  --wr-speed-dial-action-hover-bg: #{$sunk};
+  --wr-speed-dial-action-hover-color: #{$ink};
+  --wr-speed-dial-action-hover-border: #{$line};
+}
+
+#{$scope} .wr-speed-dial__trigger {
+  --wr-speed-dial-radius: var(--wr-control-radius-md);
+
+  &:hover:not(:disabled) {
+    --wr-speed-dial-bg: var(--wr-color-primary-dark);
+  }
+}
+
+#{$scope} .wr-speed-dial__action {
+  --wr-speed-dial-action-radius: var(--wr-control-radius-md);
+}
+
+#{$scope} .wr-back-top {
+  --wr-back-top-bg: #{$main};
+  --wr-back-top-hover-bg: var(--wr-color-primary-dark);
+  --wr-back-top-color: #{$on-main};
+  --wr-back-top-shadow: none;
+}
+
+#{$scope} .wr-back-top__button {
+  --wr-back-top-radius: var(--wr-control-radius-md);
+}
+
+#{$scope} .wr-carousel {
+  --wr-carousel-nav-bg: #{$card};
+  --wr-carousel-nav-color: #{$ink};
+  --wr-carousel-nav-shadow: #{inset($line, 2px)};
+  --wr-carousel-nav-hover-bg: #{$sunk};
+  --wr-carousel-toggle-bg: #{$card};
+  --wr-carousel-toggle-color: #{$ink};
+  --wr-carousel-toggle-shadow: #{inset($line, 2px)};
+  --wr-carousel-toggle-hover-bg: #{$sunk};
+}
+
+#{$scope} .wr-carousel__nav {
+  --wr-carousel-nav-radius: var(--wr-control-radius-md);
+
+  &:hover:not([aria-disabled='true']) {
+    --wr-carousel-nav-color: #{$ink};
+    --wr-carousel-nav-shadow: #{inset($line, 2px)};
+  }
+}
+
+#{$scope} .wr-carousel__toggle {
+  --wr-carousel-toggle-radius: var(--wr-control-radius-md);
+
+  &:hover {
+    --wr-carousel-toggle-color: #{$ink};
+    --wr-carousel-toggle-shadow: #{inset($line, 2px)};
+  }
+}
+
+#{$scope} .wr-compare {
+  --wr-compare-handle-bg: #{$card};
+  --wr-compare-handle-color: #{$ink};
+  --wr-compare-handle-shadow: #{inset($line, 2px)};
+}
+
+#{$scope} .wr-compare__handle {
+  --wr-compare-handle-radius: var(--wr-control-radius-md);
+}
+
+#{$scope} .wr-image-cropper {
+  --wr-image-cropper-handle-bg: #{$card};
+  --wr-image-cropper-handle-border: #{$line};
+}
+
+#{$scope} .wr-image-cropper__handle {
+  --wr-image-cropper-handle-radius: var(--wr-border-radius-sm);
+}
+
+// The containers painted in the colour of a card.
+$surfaces: ':is(.wr-card, .wr-layout, .wr-table, .wr-dialog-panel, .wr-drawer__panel, .wr-window, .wr-popover-overlay, .wr-dropdown-menu, .wr-popconfirm, .wr-tour-popup, .wr-collapse, .wr-transfer__pane)';
+
+// A ring and a halo are the colour of what they lie on.
+#{$scope} #{$surfaces} .wr-avatar-group {
+  --wr-avatar-group-ring-color: #{$card};
+}
+
+// Square bars for the hue and the alpha.
+#{$scope} .wr-color-picker {
+  --wr-color-picker-slider-radius: 0px;
+}
+
+// A share of a funnel stands on a label with the corners of the theme.
+#{$scope} .wr-funnel-chart {
+  --wr-funnel-chart-gap-label-radius: 0px;
+}
+
+// The first line of an event is as high as the middle of its marker asks.
+#{$scope} .wr-timeline-item__time {
+  --wr-timeline-item-time-line-height: 1rem;
 }

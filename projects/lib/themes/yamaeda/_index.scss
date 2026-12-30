@@ -777,7 +777,7 @@ $bare: ':has(> .wr-btn__label:empty)';
   &,
   &:hover,
   &:active {
-    @include paint($ink, $main-soft, $main);
+    @include paint($on-main, $main, $main);
   }
 }
 
@@ -986,14 +986,13 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   }
 }
 
-// Under the keyboard a closed trigger draws the halo of the ring in place of
-// its shadow, so the halo is the second pixel of a field at work.
+// Under the keyboard a closed trigger draws the line of a field at work.
 @mixin trigger-ring {
   --wr-focus-ring-width: 0px;
   --wr-focus-ring-offset: 1px;
-  --wr-focus-ring-halo: var(--wr-yamaeda-edge-focus);
+  --wr-focus-ring-shadow: var(--wr-yamaeda-ring-focus);
 
-  // Forced colors drop the halo: there the trigger takes an outline.
+  // Forced colors drop the shadow: there the trigger takes an outline.
   @media (forced-colors: active) {
     --wr-focus-ring-width: 2px;
   }
@@ -1079,6 +1078,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
 #{$scope} .wr-tree--combobox {
   @include trigger(tree-trigger, tree);
+  --wr-tree-trigger-border-hover: var(--wr-yamaeda-edge-hover);
+
+  &.wr-tree--readonly {
+    @include field-fixed(tree-trigger);
+  }
 }
 
 // The squares of a code are small leaves, and their figures are set in the
@@ -1160,14 +1164,18 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-corners: #{$leaf-menu};
 }
 
+// A tool that is on is chosen, as an option of a segmented is.
+#{$scope} .wr-editor {
+  --wr-editor-tool-active-bg: #{$main};
+  --wr-editor-tool-active-color: #{$on-main};
+}
+
 #{$scope} .wr-editor:not(.wr-editor--flat) {
   --wr-editor-bg: #{$card};
   --wr-editor-border: var(--wr-yamaeda-edge);
   --wr-editor-shadow: var(--wr-yamaeda-ring);
   --wr-editor-toolbar-bg: transparent;
   --wr-editor-toolbar-border: #{$hair};
-  --wr-editor-tool-active-bg: #{$main-soft};
-  --wr-editor-tool-active-color: #{$main-ink};
   --wr-corners: #{$leaf-menu};
 
   &.wr-editor--disabled {
@@ -1539,6 +1547,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-calendar-border: #{$line};
   --wr-calendar-padding: 0.875rem 0.875rem 0.625rem;
   --wr-calendar-day-radius: #{$leaf-field};
+  // The ring of a chosen day runs outside the flower, on the paper.
+  .wr-calendar__day {
+    --wr-calendar-selected-focus-color: #{$focus};
+  }
+
   --wr-calendar-label-font-family: var(--wr-yamaeda-serif);
   --wr-calendar-label-font-size: 1.375rem;
   --wr-calendar-label-font-weight: 400;
@@ -2560,7 +2573,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
 #{$scope} .wr-option {
   --wr-option-color: #{$ink};
-  --wr-option-hover-bg: #{$main-soft};
+  --wr-option-hover-bg: #{$sunk};
   --wr-option-selected-bg: #{$main-soft};
   --wr-option-selected-color: #{$main-ink};
   --wr-option-cursor: #{$main};
@@ -2588,7 +2601,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
 #{$scope} .wr-cascader__opt {
   --wr-cascader-opt-radius: #{$leaf-row};
-  --wr-cascader-opt-hover-bg: #{$main-soft};
+  --wr-cascader-opt-hover-bg: #{$sunk};
   --wr-cascader-opt-active-bg: #{$main-soft};
   --wr-cascader-opt-active-color: #{$main-ink};
 }
@@ -2634,7 +2647,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 }
 
 #{$scope} .wr-divider {
-  --wr-divider-color: #{$hair};
+  --wr-border-base: #{$hair};
 }
 
 #{$scope} .wr-toolbar {
@@ -2685,4 +2698,146 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
 #{$scope} .wr-qr {
   --wr-corners: #{$leaf-menu};
+}
+
+// The wash behind a dialog hides what is cut off a picture; a mask leaves it seen.
+#{$scope} .wr-image-cropper {
+  --wr-image-cropper-backdrop-bg: rgb(0 0 0 / 50%);
+}
+
+// Titles are regular here, and what a reader marks as strong still has to show.
+#{$scope} .wr-editor {
+  --wr-editor-content-strong-font-weight: 700;
+}
+
+#{$scope} .wr-typeset strong {
+  --wr-font-weight-semibold: 700;
+}
+
+// The bar of the active row follows its corners, so those at its start are
+// square: the bar stands straight.
+#{$scope} .wr-command-palette__option.wr-command-palette__option--active {
+  --wr-command-palette-option-radius: 0 3px 12px 0;
+
+  &:dir(rtl) {
+    --wr-command-palette-option-radius: 3px 0 0 12px;
+  }
+}
+
+// What floats over a page or a picture is a button of the theme: its shape,
+// its line and its shadow.
+
+#{$scope} .wr-speed-dial {
+  --wr-speed-dial-bg: #{$main};
+  --wr-speed-dial-color: #{$on-main};
+  --wr-speed-dial-shadow: none;
+  --wr-speed-dial-action-bg: #{$card};
+  --wr-speed-dial-action-color: #{$ink};
+  --wr-speed-dial-action-border: #{$line};
+  --wr-speed-dial-action-shadow: none;
+  --wr-speed-dial-action-hover-bg: #{$main-soft};
+  --wr-speed-dial-action-hover-color: #{$ink};
+  --wr-speed-dial-action-hover-border: #{$main};
+}
+
+#{$scope} .wr-speed-dial__trigger {
+  --wr-speed-dial-radius: #{$leaf};
+
+  &:hover:not(:disabled) {
+    --wr-speed-dial-bg: var(--wr-color-primary-dark);
+  }
+}
+
+#{$scope} .wr-speed-dial__action {
+  --wr-speed-dial-action-radius: #{$leaf};
+}
+
+#{$scope} .wr-back-top {
+  --wr-back-top-bg: #{$main};
+  --wr-back-top-hover-bg: var(--wr-color-primary-dark);
+  --wr-back-top-color: #{$on-main};
+  --wr-back-top-shadow: none;
+}
+
+#{$scope} .wr-back-top__button {
+  --wr-back-top-radius: #{$leaf};
+}
+
+#{$scope} .wr-carousel {
+  --wr-carousel-nav-bg: #{$card};
+  --wr-carousel-nav-color: #{$ink};
+  --wr-carousel-nav-shadow: #{inset($line)};
+  --wr-carousel-nav-hover-bg: #{$main-soft};
+  --wr-carousel-toggle-bg: #{$card};
+  --wr-carousel-toggle-color: #{$ink};
+  --wr-carousel-toggle-shadow: #{inset($line)};
+  --wr-carousel-toggle-hover-bg: #{$main-soft};
+}
+
+#{$scope} .wr-carousel__nav {
+  --wr-carousel-nav-radius: #{$leaf};
+
+  &:hover:not([aria-disabled='true']) {
+    --wr-carousel-nav-color: #{$ink};
+    --wr-carousel-nav-shadow: #{inset($main)};
+  }
+}
+
+#{$scope} .wr-carousel__toggle {
+  --wr-carousel-toggle-radius: #{$leaf-sm};
+
+  &:hover {
+    --wr-carousel-toggle-color: #{$ink};
+    --wr-carousel-toggle-shadow: #{inset($main)};
+  }
+}
+
+#{$scope} .wr-compare {
+  --wr-compare-handle-bg: #{$card};
+  --wr-compare-handle-color: #{$ink};
+  --wr-compare-handle-shadow: #{inset($line)};
+}
+
+#{$scope} .wr-compare__handle {
+  --wr-compare-handle-radius: #{$leaf-sm};
+}
+
+#{$scope} .wr-image-cropper {
+  --wr-image-cropper-handle-bg: #{$card};
+  --wr-image-cropper-handle-border: #{$line};
+}
+
+#{$scope} .wr-image-cropper__handle {
+  --wr-image-cropper-handle-radius: #{$leaf-box};
+}
+
+// A cell and a meter are leaves too, small ones.
+#{$scope} .wr-heatmap-chart {
+  --wr-heatmap-chart-cell-radius: #{$leaf-box};
+}
+
+#{$scope} .wr-calendar-heatmap {
+  --wr-calendar-heatmap-cell-radius: #{$leaf-box};
+}
+
+#{$scope} .wr-meter-group {
+  --wr-meter-group-bar-radius: #{$leaf-box};
+}
+
+// The containers painted in the colour of a card.
+// A table lies on the page unless one of these holds it.
+$surfaces: ':is(.wr-card, .wr-layout, .wr-dialog-panel, .wr-drawer__panel, .wr-window, .wr-popover-overlay, .wr-dropdown-menu, .wr-popconfirm, .wr-tour-popup, .wr-collapse, .wr-transfer__pane)';
+
+// A ring and a halo are the colour of what they lie on.
+#{$scope} #{$surfaces} .wr-avatar-group {
+  --wr-avatar-group-ring-color: #{$card};
+}
+
+#{$scope} #{$surfaces} .wr-timeline-item {
+  --wr-timeline-item-dot-halo: #{$card};
+}
+
+// The count hangs lower, clear of the line at the top of the bar.
+#{$scope} .wr-bottom-nav__icon > .wr-badge {
+  --wr-badge-anchor-offset-y: 0.5625rem;
 }

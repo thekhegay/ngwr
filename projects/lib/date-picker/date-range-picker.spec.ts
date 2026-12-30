@@ -189,6 +189,18 @@ describe('WrDateRangePicker', () => {
     expect(period()).toBeNull();
   });
 
+  it('commits a refused end once a new bound accepts it', () => {
+    fixture.componentInstance.minDate.set(new Date(2025, 0, 10));
+    fixture.detectChanges();
+    type(startField(), '05.01.2025');
+
+    fixture.componentInstance.minDate.set(new Date(2025, 0, 1));
+    fixture.detectChanges();
+
+    expect(iso(period()?.[0])).toBe('2025-1-5 0:0');
+    expect(startField().value).toBe('05.01.2025');
+  });
+
   it('refuses a typed date the dateFilter rejects, matching what the grid disables', () => {
     fixture.componentInstance.dateFilter.set(d => d.getDate() !== 17);
     fixture.detectChanges();

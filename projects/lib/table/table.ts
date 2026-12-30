@@ -17,6 +17,7 @@ import {
   CdkDropList,
   moveItemInArray,
 } from '@angular/cdk/drag-drop';
+import { CdkScrollable } from '@angular/cdk/scrolling';
 import { DOCUMENT, NgTemplateOutlet, isPlatformBrowser } from '@angular/common';
 import {
   Component,
@@ -112,10 +113,13 @@ const WR_TABLE_UNGROUPED = Symbol('wr-table-ungrouped');
 
 /** One `<tbody>` row descriptor. Not exported — same precedent as the tree's flat node. */
 type RenderRow =
-  | { readonly kind: 'group'; readonly id: string; readonly group: WrTableGroupContext }
+  | { readonly kind: 'group'; readonly id: string; readonly track: unknown; readonly group: WrTableGroupContext }
   | {
       readonly kind: 'row';
+      /** Its place in the body, which the DOM ids are made of. */
       readonly id: string;
+      /** What keeps its DOM: the place, or under `rowKey` the record. */
+      readonly track: unknown;
       readonly row: Record<string, unknown>;
       /** 0 for a flat table and for every root; +1 per level in tree mode. */
       readonly depth: number;
@@ -128,7 +132,12 @@ type RenderRow =
       /** Sibling count, for `aria-setsize`. */
       readonly setsize: number;
     }
-  | { readonly kind: 'group-foot'; readonly id: string; readonly summaries: ReadonlyMap<string, unknown> };
+  | {
+      readonly kind: 'group-foot';
+      readonly id: string;
+      readonly track: unknown;
+      readonly summaries: ReadonlyMap<string, unknown>;
+    };
 
 /** A cell of the group row: a group over its columns, or a blank over columns with none. */
 interface HeadGroup {
@@ -201,7 +210,10 @@ class CellContext implements WrTableCellContext {
 
 /** One cell edit in flight. */
 interface CellEdit {
-  readonly row: Record<string, unknown>;
+  /** The edited record, which under `rowKey` new data replaces. */
+  readonly row: WritableSignal<Record<string, unknown>>;
+  /** The `track` of its row. */
+  readonly track: unknown;
   readonly key: string;
   readonly td: HTMLElement;
   readonly previous: unknown;
@@ -348,7 +360,7 @@ function cellClasses(
 
 /** A flat row descriptor with the tree fields at their flat-table defaults. */
 function flatRow(row: Record<string, unknown>, id: string, posinset: number, setsize: number): RenderRow {
-  return { kind: 'row', id, row, depth: 0, parent: false, open: null, posinset, setsize };
+  return { kind: 'row', id, track: id, row, depth: 0, parent: false, open: null, posinset, setsize };
 }
 
 /**
@@ -398,6 +410,7 @@ function flatRow(row: Record<string, unknown>, id: string, posinset: number, set
     '(focusin)': 'onTreeFocusin($event)',
   },
   imports: [
+    CdkScrollable,
     NgTemplateOutlet,
     CdkDropList,
     CdkDrag,
@@ -919,8 +932,9 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
    * new object to restore the same view a second time; a key left out keeps
    * what the table has. The models it writes fire their own `*Change`, and
    * `pageSizeChange` fires for a new size; `filterChange` and `stateChange` do
-   * not, since the host already holds what it restored. Pairs with
-   * `stateChange` as `[(state)]`.
+   * not, since the host already holds what it restored. A restored filter also
+   * applies to `filterItems` that arrive later or are rebuilt with no `selected`
+   * of their own, until the reader changes it. Pairs with `stateChange` as `[(state)]`.
    * @default null
    */
   readonly state = input<Partial<WrTableState> | null>(null);
@@ -939,11 +953,16 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
   /** The last state emitted, which comes straight back under `[(state)]`. */
   private emittedState: WrTableState | null = null;
 
+  /** The filters `state` asked for, by column, less those the reader has changed since. */
+  private restoredFilters = new Map<string, { readonly values: ReadonlySet<unknown>; applied: boolean }>();
+
   private currentState(): WrTableState {
     const filters: Record<string, readonly unknown[]> = {};
     for (const [key, column] of Object.entries(this.columns())) {
       const selected = column.filterItems?.filter(item => item.selected).map(item => item.value);
+      const waiting = column.filterItems?.length ? undefined : this.restoredFilters.get(key)?.values;
       if (selected?.length) filters[key] = selected;
+      else if (waiting) filters[key] = [...waiting];
     }
     return {
       sort: this.sort(),
@@ -974,18 +993,35 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
     }
     if (page !== undefined && page !== this.page()) this.page.set(page);
     if (filters) {
-      let changed = false;
-      for (const [key, column] of Object.entries(this.columns())) {
-        const wanted = new Set(filters[key] ?? []);
-        for (const item of column.filterItems ?? []) {
-          const selected = wanted.has(item.value);
-          if (!!item.selected === selected) continue;
-          item.selected = selected;
-          changed = true;
-        }
-      }
-      if (changed) markFilterSelectionChanged();
+      this.restoredFilters = new Map(
+        Object.entries(filters)
+          .filter(([, values]) => values.length > 0)
+          .map(([key, values]) => [key, { values: new Set(values), applied: false }])
+      );
+      this.selectFilterItems(Object.keys(this.columns()));
     }
+  }
+
+  /**
+   * Ticks the items of these columns as the restored filters ask. Items `rebuilt`
+   * after that keep a `selected` the host wrote itself, which is how it resets one.
+   */
+  private selectFilterItems(keys: Iterable<string>, rebuilt = false): void {
+    const columns = this.columns();
+    let changed = false;
+    for (const key of keys) {
+      const restored = this.restoredFilters.get(key);
+      const items = columns[key]?.filterItems ?? [];
+      const keep = rebuilt && restored?.applied;
+      for (const item of items) {
+        const selected = restored?.values.has(item.value) ?? false;
+        if (!!item.selected === selected || (keep && item.selected !== undefined)) continue;
+        item.selected = selected;
+        changed = true;
+      }
+      if (restored && items.length > 0) restored.applied = true;
+    }
+    if (changed) markFilterSelectionChanged();
   }
 
   /**
@@ -1263,6 +1299,8 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
   protected readonly showPager = computed<boolean>(() => {
     const size = this.currentPageSize();
     if (size <= 0) return false;
+    // A server page past the end has no rows: the pager is what brings it back.
+    if ((this.total() ?? 0) > 0 && this.page() > 1) return true;
     // With a size menu the pager stays while any size on offer would page the
     // rows, so a reader who picked the largest one can still pick a smaller one.
     const options = this.pageSizeOptions();
@@ -1281,7 +1319,8 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
 
   protected onPagerPage(page: number): void {
     // The pager clamps its own number after the data shrinks and reports it; that is not a reader action.
-    if (page === this.shownPage()) {
+    const last = Math.max(1, Math.ceil(this.resolvedTotal() / this.currentPageSize()));
+    if (page === this.shownPage() || this.page() > last) {
       if (page !== this.page()) this.page.set(page);
       return;
     }
@@ -1476,16 +1515,48 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
         { injector: this.injector }
       );
     });
+    // Rows that trade places move in the DOM, and a moved element loses its focus.
+    effect(() => {
+      this.windowRows();
+      if (!isPlatformBrowser(this.platformId)) return;
+      untracked(() => {
+        if (this.rowKey() === null) return;
+        const host = this.hostEl.nativeElement;
+        const root = host.getRootNode() as Document | ShadowRoot;
+        const held = root.activeElement;
+        if (!(held instanceof HTMLElement) || !host.contains(held)) return;
+        afterNextRender(
+          () => {
+            const now = root.activeElement;
+            if (held.isConnected && (now === null || now === this.doc.body)) held.focus({ preventScroll: true });
+          },
+          { injector: this.injector }
+        );
+      });
+    });
     // An edit whose cell left the screen ends. A row the virtual window
     // dropped still commits, like any other way of leaving the cell; a row or
-    // a column that is gone has nothing to commit to.
+    // a column that is gone has nothing to commit to. Under `rowKey` a new
+    // object for the same record takes the edit over.
     effect(() => {
       const edit = this.editing();
       if (!edit) return;
-      const column = this.cellColumns().some(c => c.key === edit.key && c.editTemplate);
-      if (column && this.dataRows().some(entry => entry.row === edit.row)) return;
-      const windowed = column && this.renderRows().some(entry => entry.kind === 'row' && entry.row === edit.row);
-      untracked(() => this.endEdit(windowed, 'inside'));
+      const row = edit.row();
+      const column = this.cellColumns().find(c => c.key === edit.key && c.editTemplate);
+      if (column && this.dataRows().some(entry => entry.row === row)) return;
+      const keyed = this.rowKey() !== null;
+      const kept = column
+        ? this.renderRows().find(
+            (entry): entry is Extract<RenderRow, { kind: 'row' }> =>
+              entry.kind === 'row' &&
+              (entry.row === row || (keyed && entry.track === edit.track && this.cellEditable(entry.row, column)))
+          )
+        : undefined;
+      const shown = !!kept && this.dataRows().includes(kept);
+      untracked(() => {
+        if (kept) edit.row.set(kept.row);
+        if (!shown) this.endEdit(!!kept, 'inside');
+      });
     });
     effect(() => {
       this.sort();
@@ -1621,6 +1692,11 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
       const state = this.state();
       if (!state || state === this.emittedState) return;
       untracked(() => this.restoreState(state));
+    });
+    // Items a column gets after the restore, or builds anew, are ticked too.
+    effect(() => {
+      this.columns();
+      untracked(() => this.selectFilterItems(this.restoredFilters.keys(), true));
     });
 
     // The bar takes the header's height and starts after the checkbox cell, which lies
@@ -1839,13 +1915,12 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
       onCleanup(() => observer.disconnect());
     });
 
-    // (E) The empty label centres on the visible width of the scroll box, not on
-    // a table wider than it.
+    // (E) The empty label, or the first load's spinner, centres on the visible
+    // width of the scroll box, not on a table wider than it.
     effect(onCleanup => {
       const el = this.scrollEl()?.nativeElement;
       if (
         !el ||
-        this.loading() ||
         this.renderRows().length ||
         !isPlatformBrowser(this.platformId) ||
         typeof ResizeObserver === 'undefined'
@@ -2352,9 +2427,9 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
     return typeof h === 'number' ? `${h}px` : h;
   });
 
-  /** Measured heights (px) of the sticky header and footer, which `scroll-padding` keeps clear; `null` until measured. */
-  /** The scroll box's visible width while the empty row shows, else `null`. */
+  /** The scroll box's visible width while there are no rows, else `null`. */
   protected readonly emptyWidth = signal<number | null>(null);
+  /** Measured heights (px) of the sticky header and footer, which `scroll-padding` keeps clear; `null` until measured. */
   protected readonly stickyEdges = signal<{ head: number | null; foot: number | null }>({ head: null, foot: null });
 
   /** Rendered window [start,end) + spacer pads (px). Pure math, O(1) per scroll frame. */
@@ -2745,6 +2820,7 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
         out.push({
           kind: 'row',
           id: `${prefix}r${i}`,
+          track: `${prefix}r${i}`,
           row,
           depth,
           parent,
@@ -3146,7 +3222,7 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
     const columns = this.cellColumns();
     const tr = edit.td.parentElement as HTMLTableRowElement;
     let index = columns.findIndex(c => c.key === edit.key) + step;
-    while (columns[index] && !this.cellEditable(edit.row, columns[index])) index += step;
+    while (columns[index] && !this.cellEditable(edit.row(), columns[index])) index += step;
     return columns[index] ? tr.cells[index + this.leadingCols()] : undefined;
   }
 
@@ -3157,14 +3233,16 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
   private startEdit(row: Record<string, unknown>, col: CellColumn<T>, td: HTMLElement, typed?: string): boolean {
     if (!this.cellEditable(row, col)) return false;
     const current = untracked(this.editing);
-    if (current?.row === row && current.key === col.key) return true;
+    if (current?.row() === row && current.key === col.key) return true;
     this.endEdit(true, false);
     this.holdWidthsForEdit();
     const previous = row[col.key];
     const pending = signal(previous);
+    const record = signal(row);
     const live = (): boolean => untracked(this.editing) === edit;
     const edit: CellEdit = {
-      row,
+      row: record,
+      track: this.dataRows().find(entry => entry.row === row)?.track,
       key: col.key,
       td,
       previous,
@@ -3173,7 +3251,9 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
         get $implicit(): unknown {
           return pending();
         },
-        row,
+        get row(): Record<string, unknown> {
+          return record();
+        },
         column: col.column as WrTableEditCellContext['column'],
         set: value => pending.set(value),
         commit: value => {
@@ -3223,7 +3303,7 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
     if (focus === 'inside' ? held && edit.td.isConnected : focus) edit.td.focus();
     const value = untracked(edit.pending);
     if (commit && !Object.is(value, edit.previous)) {
-      this.cellEdit.emit({ row: edit.row as T, key: edit.key, value, previous: edit.previous });
+      this.cellEdit.emit({ row: untracked(edit.row) as T, key: edit.key, value, previous: edit.previous });
     }
   }
 
@@ -3321,8 +3401,8 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
 
     if (this.groupBy() === null) {
       const roots = buckets[0].rows;
-      if (this.treeMode()) return this.flattenForest(roots);
-      return roots.map((row, i) => flatRow(row, `r${i}`, i + 1, roots.length));
+      if (this.treeMode()) return this.trackByRecord(this.flattenForest(roots));
+      return this.trackByRecord(roots.map((row, i) => flatRow(row, `r${i}`, i + 1, roots.length)));
     }
 
     const collapsed = new Set(this.collapsedGroups());
@@ -3345,7 +3425,7 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
         index: gi,
         toggle: () => this.toggleGroupCollapse(bucket.value),
       };
-      out.push({ kind: 'group', id: `g${gi}`, group });
+      out.push({ kind: 'group', id: `g${gi}`, track: `g${gi}`, group });
       if (isCollapsed) return;
       bucket.rows.forEach((row, ri) => out.push(flatRow(row, `g${gi}r${ri}`, ri + 1, bucket.rows.length)));
       if (summaryCols.length) {
@@ -3354,11 +3434,37 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
         for (const [key, col] of summaryCols) {
           summaries.set(key, this.computeSummary(col.summary!, bucket.rows, key, context));
         }
-        out.push({ kind: 'group-foot', id: `g${gi}f`, summaries });
+        out.push({ kind: 'group-foot', id: `g${gi}f`, track: `g${gi}f`, summaries });
       }
     });
-    return out;
+    return this.trackByRecord(out);
   });
+
+  /** Objects no row key can equal, one pair per group value: its header's and its footer's. */
+  private readonly groupTracks = new Map<unknown, readonly [object, object]>();
+
+  /**
+   * Under `rowKey` a row keeps its DOM, with the focus, the open popup and the
+   * state inside it, wherever its record goes. Without one it stays in place.
+   */
+  private trackByRecord(entries: readonly RenderRow[]): readonly RenderRow[] {
+    if (this.rowKey() === null) return entries;
+    const taken = new Set<unknown>();
+    let group: readonly [object, object] = [{}, {}];
+    return entries.map(entry => {
+      if (entry.kind === 'group-foot') return { ...entry, track: group[1] };
+      if (entry.kind === 'group') {
+        group = this.groupTracks.get(entry.group.value) ?? [{}, {}];
+        this.groupTracks.set(entry.group.value, group);
+        return { ...entry, track: group[0] };
+      }
+      // A key already taken falls back to the object, and a repeated object to the place.
+      let track: unknown = this.rowKeyOf(entry.row) ?? entry.row;
+      if (taken.has(track)) track = taken.has(entry.row) ? Symbol.for(`wr-table ${entry.id}`) : entry.row;
+      taken.add(track);
+      return { ...entry, track };
+    });
+  }
 
   /** Default band label — the primitive as text, `'—'` for empty, JSON for objects. */
   private groupLabelOf(value: unknown): string {
@@ -3614,6 +3720,7 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
   }
 
   protected onFilter(key: string, items: readonly WrTableFilterItem[]): void {
+    this.restoredFilters.delete(key);
     this.filterChange.emit({ key, items });
     this.readerChanges.update(n => n + 1);
   }

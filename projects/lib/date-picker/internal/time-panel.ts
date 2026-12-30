@@ -284,6 +284,28 @@ export class WrTimePanel implements FormValueControl<Date | null> {
 
   // Typed-input handlers
 
+  /** The box the running click is about to focus. */
+  private entering: EventTarget | null = null;
+
+  protected onMouseDown(event: MouseEvent): void {
+    const box = event.target as HTMLElement;
+    this.entering = (box.getRootNode() as Document).activeElement === box ? null : box;
+  }
+
+  /** A box is retyped whole: typed beside its two digits, the number only clamps. */
+  protected selectAll(event: Event): void {
+    (event.target as HTMLInputElement).select();
+  }
+
+  /**
+   * The browser places a caret after `focus`, undoing its select, so the click that
+   * entered the box selects again. A later click keeps the caret where it was put.
+   */
+  protected onClick(event: MouseEvent): void {
+    if (event.target === this.entering) this.selectAll(event);
+    this.entering = null;
+  }
+
   protected onHoursInput(event: Event): void {
     const raw = (event.target as HTMLInputElement).value;
     // An emptied box is someone mid-retype, not a request for zero: `Number('')`

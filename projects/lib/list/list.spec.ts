@@ -3,6 +3,8 @@ import { TestBed } from '@angular/core/testing';
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
+import { compileSass, matchedDeclarations } from '../spec-sass';
+
 import { WrList } from './list';
 import { WrListItem } from './list-item';
 
@@ -395,5 +397,34 @@ describe('WrList selection', () => {
 
     root().querySelector<HTMLElement>('.outside')!.focus();
     expect(host().touched()).toBe(1);
+  });
+});
+
+describe('a plain WrList inside a row of a list with dividers', () => {
+  @Component({
+    imports: [WrList, WrListItem],
+    template: `
+      <wr-list dividers>
+        <wr-list-item>
+          <wr-list>
+            <wr-list-item>Child</wr-list-item>
+            <wr-list-item>Child</wr-list-item>
+          </wr-list>
+        </wr-list-item>
+        <wr-list-item>Last</wr-list-item>
+      </wr-list>
+    `,
+  })
+  class NestedHost {}
+
+  it('gets no dividers of its own', async () => {
+    const css = compileSass(`@use 'list/styles';`);
+    const fixture = TestBed.createComponent(NestedHost);
+    await fixture.whenStable();
+    const [outer, child] = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('wr-list-item'));
+
+    expect(matchedDeclarations(css, outer).has('border-bottom')).toBe(true);
+    expect(matchedDeclarations(css, child).has('border-bottom')).toBe(false);
+    fixture.destroy();
   });
 });

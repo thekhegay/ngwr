@@ -63,9 +63,9 @@
       color: var(--wr-date-picker-trigger-hover-color);
     }
 
+    // No fade: the glyph is already the muted colour of a disabled field.
     &:disabled {
       cursor: not-allowed;
-      opacity: var(--wr-disabled-opacity);
     }
 
     // CSS size, so it beats the markup's `width` / `height` attributes.
@@ -228,12 +228,6 @@
   &--lg &__separator {
     --wr-date-range-picker-separator-font-size: var(--wr-control-font-size-lg);
     --wr-date-range-picker-separator-line-height: var(--wr-control-line-height-lg);
-  }
-
-  &--disabled {
-    .wr-date-range-picker__separator {
-      opacity: var(--wr-disabled-opacity);
-    }
   }
 }
 

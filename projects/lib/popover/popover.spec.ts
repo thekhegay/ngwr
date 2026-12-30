@@ -1672,3 +1672,31 @@ describe('WrPopover autoFocus', () => {
     expect(document.activeElement).toBe(trigger());
   });
 });
+
+describe('WrPopover beside a description of its trigger', () => {
+  @Component({
+    imports: [WrPopover],
+    template: `<button type="button" aria-describedby="help" wrPopover="More" mode="tooltip">Save</button>`,
+  })
+  class DescribedHost {}
+
+  it('keeps the static description, open and closed', () => {
+    const fixture = TestBed.createComponent(DescribedHost);
+    fixture.detectChanges();
+    const button = (fixture.nativeElement as HTMLElement).querySelector('button')!;
+    const popover = fixture.debugElement.children[0].injector.get(WrPopover);
+
+    expect(button.getAttribute('aria-describedby')).toBe('help');
+
+    popover.open();
+    fixture.detectChanges();
+    const [own, panel] = button.getAttribute('aria-describedby')!.split(' ');
+    expect(own).toBe('help');
+    expect(document.getElementById(panel)).not.toBeNull();
+
+    popover.close();
+    fixture.detectChanges();
+    expect(button.getAttribute('aria-describedby')).toBe('help');
+    fixture.destroy();
+  });
+});

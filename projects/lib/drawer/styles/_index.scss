@@ -95,6 +95,16 @@
   min-height: 0;
 }
 
+// A `<form>` around the content and the footer is one more box on that path: in
+// a mounted component, or projected straight into the panel of `<wr-drawer>`.
+// Zero specificity: the app's own form layout wins.
+:where(.wr-drawer__panel > form, .wr-drawer__panel > * > form):where(:not([hidden]):has(> .wr-drawer__content)) {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
 .wr-drawer__panel {
   --wr-drawer-bg: var(--wr-color-surface);
   --wr-drawer-shadow: var(--wr-shadow-modal);

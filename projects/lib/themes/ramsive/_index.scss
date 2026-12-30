@@ -113,6 +113,16 @@ $colored: ();
   $colored: list.append($colored, string.unquote(".wr-btn--#{$name}, [color='#{$name}']"), comma);
 }
 
+// The ink of a pressed ghost button is short of 4.5:1 on its fill.
+#{$scope} .wr-btn:is(.wr-btn--primary, [color='primary']):is(#{$ghost}):active {
+  --wr-btn-color: color-mix(in srgb, var(--wr-color-primary-ink) 88%, var(--wr-color-on-surface));
+}
+
+// A loading tag keeps its ink.
+#{$scope} .wr-tag {
+  --wr-tag-loading-opacity: 1;
+}
+
 // The buttons that move rows in a transfer are outlined in the primary: they are
 // neutral keys here.
 $move: '.wr-transfer__move';
@@ -218,19 +228,37 @@ $move: '.wr-transfer__move';
   }
 }
 
-// So is the current view of an event calendar, a segment of its group. The
-// intent filter is repeated for the same reason.
+// The views of an event calendar are a segmented: flat in the well, and the
+// current one a raised key. The intent filter is repeated to outrank the rules
+// of a group.
+#{$scope} .wr-event-calendar .wr-btn-group > .wr-event-calendar__view.wr-btn[aria-pressed='false']:not(#{$ghost}) {
+  --wr-btn-color: var(--wr-color-on-surface-muted);
+  --wr-btn-bg: var(--wr-ramsive-inset);
+  --wr-btn-shadow: none;
+
+  &:hover,
+  &:active {
+    --wr-btn-color: var(--wr-color-on-surface);
+    --wr-btn-bg: var(--wr-ramsive-inset);
+    --wr-btn-shadow: none;
+  }
+}
+
+// So is a tool of an editor that is on.
 #{$scope}
   .wr-event-calendar
   .wr-btn-group
-  > .wr-event-calendar__view.wr-btn[aria-pressed='true']:not(#{$ghost}, #{$outlined}) {
+  > .wr-event-calendar__view.wr-btn[aria-pressed='true']:not(#{$ghost}, #{$outlined}),
+#{$scope} .wr-editor .wr-btn.wr-editor__tool--active:not(:disabled) {
   &,
   &:hover,
   &:active {
     --wr-btn-color: var(--wr-color-on-surface);
-    --wr-btn-bg: var(--wr-ramsive-key-pressed);
+    --wr-btn-bg: var(--wr-ramsive-key);
     --wr-btn-border: var(--wr-ramsive-edge);
-    --wr-btn-shadow: var(--wr-ramsive-pressed);
+    --wr-btn-shadow: var(--wr-ramsive-highlight), var(--wr-ramsive-shadow-key);
+    --wr-btn-group-segment-shadow: var(--wr-btn-shadow);
+    --wr-btn-group-raised-shadow: var(--wr-btn-shadow);
     --wr-btn-active-translate: none;
   }
 }
@@ -382,10 +410,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
 #{$scope} .wr-tree--combobox {
   --wr-tree-trigger-border: transparent;
+  --wr-tree-trigger-border-hover: transparent;
   --wr-tree-trigger-shadow: var(--wr-ramsive-shadow-inset);
 }
 
-#{$scope} .wr-tree--combobox:not(.wr-tree--disabled) {
+#{$scope} .wr-tree--combobox:not(.wr-tree--disabled, .wr-tree--readonly) {
   --wr-tree-trigger-bg: var(--wr-ramsive-inset);
 
   &.wr-tree--open,
@@ -484,6 +513,30 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-textarea-border: var(--wr-color-danger);
 }
 
+#{$scope} .wr-form-item--error .wr-input-group {
+  --wr-input-group-border: var(--wr-color-danger);
+  --wr-input-group-border-hover: var(--wr-color-danger);
+}
+
+#{$scope} .wr-form-item--error .wr-select {
+  --wr-select-border: var(--wr-color-danger);
+  --wr-select-border-hover: var(--wr-color-danger);
+}
+
+#{$scope} .wr-form-item--error .wr-cascader {
+  --wr-cascader-border: var(--wr-color-danger);
+  --wr-cascader-border-hover: var(--wr-color-danger);
+}
+
+#{$scope} .wr-form-item--error .wr-tree--combobox {
+  --wr-tree-trigger-border: var(--wr-color-danger);
+  --wr-tree-trigger-border-hover: var(--wr-color-danger);
+}
+
+#{$scope} .wr-form-item--error .wr-input-otp {
+  --wr-input-otp-border: var(--wr-color-danger);
+}
+
 // A group keeps it while focused too, as its component does: the text is
 // being corrected. Both selectors outrank the `:focus-within` rule above.
 #{$scope} .wr-form-field--invalid .wr-form-field__control .wr-input-group {
@@ -560,6 +613,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
   #{$scope} .wr-tree--combobox {
     --wr-tree-trigger-border: var(--wr-border-base);
+    --wr-tree-trigger-border-hover: var(--wr-border-base);
   }
 
   #{$scope} .wr-color-picker__field {
@@ -886,4 +940,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-calendar-radius: 20px;
   --wr-calendar-padding: 12px;
   --wr-calendar-day-radius: 8px;
+}
+
+// The wash behind a dialog hides what is cut off a picture; a mask leaves it seen.
+#{$scope} .wr-image-cropper {
+  --wr-image-cropper-backdrop-bg: rgb(0 0 0 / 50%);
+  --wr-image-cropper-handle-bg: var(--wr-ramsive-knob);
+  --wr-image-cropper-handle-border: var(--wr-ramsive-edge);
 }

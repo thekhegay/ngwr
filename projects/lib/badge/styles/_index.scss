@@ -113,6 +113,13 @@
   --wr-badge-color: var(--wr-color-on-surface);
   --wr-badge-border: var(--wr-border-base);
 
+  // A neutral dot is its fill alone, so it takes a tone a graphic can be seen
+  // in. Before the intents, which win over it.
+  &:where(#{&}--dot) {
+    --wr-badge-bg: var(--wr-color-on-surface-muted);
+    --wr-badge-border: var(--wr-color-on-surface-muted);
+  }
+
   // An intent sets the three hooks rather than the properties they feed, the way
   // `wr-tag` does, so the hooks the docs list still restyle a coloured badge —
   // which is every badge by default, since `color` defaults to `primary`. Writing

@@ -297,6 +297,64 @@ describe('a phone', () => {
   });
 });
 
+describe('a wrong field in focus is not the wrong field at rest', () => {
+  it.each(['howlivan', 'danneburn'])('%s adds to the line in focus, on a closed trigger too', theme => {
+    const rest = setOn(theme, /:is\(\.wr-form-item--error,.*--invalid\)$/);
+    expect(rest.get(`--wr-${theme}-ring-focus`)).not.toBe(rest.get(`--wr-${theme}-ring`));
+    const trigger = setOn(theme, /--invalid\) :is\(\.wr-select__trigger, .*\.wr-tree__trigger\)$/);
+    expect(trigger.get('--wr-focus-ring-shadow')).toBeDefined();
+  });
+});
+
+describe('a wrong choice keeps its box', () => {
+  it('tufte colours the line a form field paints on it', () => {
+    const boxes = setOn('tufte', /--invalid\) :is\(\.wr-checkbox, \.wr-radio\)$/);
+    expect(boxes.get('--wr-form-field-invalid-border')).toBe('var(--wr-color-danger-ink)');
+  });
+});
+
+describe('what stands on the red of a wrong field in brockinger', () => {
+  it('writes the names of choices on the paper', () => {
+    const choice = setOn('brockinger', /\.wr-form-item--error :is\(\.wr-checkbox, \.wr-radio, \.wr-switch\)$/);
+    expect(choice.get('--wr-brockinger-field-ink')).toBe('var(--wr-brockinger-ink)');
+  });
+
+  it.each(['input-number', 'cascader', 'tree--combobox', 'date-picker', 'knob'])('turns the icons of %s', name => {
+    const set = setOn('brockinger', new RegExp(`--invalid.* :is\\(.*\\.wr-${name}\\b.*\\)$`));
+    expect(set.get('--wr-color-on-surface-muted')).toBe('var(--wr-brockinger-red-contrast)');
+  });
+
+  it('draws the ring of a close button in the colour of its mark', () => {
+    const close = setOn('brockinger', /\.wr-alert \.wr-alert__close$/);
+    expect(close.get('--wr-focus-ring-color')).toBe('var(--wr-alert-close)');
+  });
+});
+
+describe('a chosen row is not the row under the pointer', () => {
+  it.each(['tufte', 'beckston', 'yamaeda', 'imhof'])('%s fills them apart', theme => {
+    const option = setOn(theme, /\.wr-(option|select-panel)$/);
+    expect(option.get('--wr-option-selected-bg')).not.toBe(option.get('--wr-option-hover-bg'));
+    const branch = setOn(theme, /\.wr-cascader(__opt|-panel)$/);
+    expect(branch.get('--wr-cascader-opt-active-bg') ?? 'own').not.toBe(branch.get('--wr-cascader-opt-hover-bg'));
+  });
+
+  it('yamaeda rings a chosen day in the colour of the focus, on the paper', () => {
+    const day = setOn('yamaeda', /\.wr-calendar \.wr-calendar__day$/);
+    expect(day.get('--wr-calendar-selected-focus-color')).toBe('var(--wr-yamaeda-focus)');
+  });
+});
+
+describe('a wrong choice under the pointer keeps its red line', () => {
+  it.each(['beckston', 'danneburn', 'tanakoike', 'ratzlaff', 'brockinger', 'rodkovsky', 'kare'])(
+    '%s restates it on the box and the dot of a form item',
+    theme => {
+      const box = setOn(theme, /\.wr-form-item--error.* :is\(\.wr-checkbox.*\.wr-radio__dot\)$/);
+      expect(box.get('--wr-checkbox-border')).toMatch(/danger|red/);
+      expect(box.get('--wr-radio-border')).toMatch(/danger|red/);
+    }
+  );
+});
+
 describe('text holds 4.5:1', () => {
   it('rodkovsky writes "Today" on the ochre of the pointer in coal', () => {
     const hover = setOn('rodkovsky', /\.wr-calendar \.wr-calendar__today:where\(:hover:not\(:disabled\)\)$/);
@@ -352,5 +410,227 @@ describe('a slider at its end on a phone', () => {
   it.each(['rodkovsky', 'tanakoike'])('%s pulls the rail in by what the thumb is wider than the gutter', theme => {
     const slider = setOn(theme, /\.wr-slider:not\(\.wr-slider--vertical, \[orientation=vertical\]\)$/);
     expect(slider.get('--wr-slider-padding-x')).toBe('max(0px, var(--wr-slider-thumb-size) / 2 - 1rem)');
+  });
+});
+
+describe('a toggle that is on is not the button at rest', () => {
+  it.each([
+    ['brockinger', 'info', 'var(--wr-brockinger-fill-strong)'],
+    ['danneburn', 'info', 'var(--wr-danneburn-silver-2)'],
+    ['kare', 'primary', 'var(--wr-kare-sunk)'],
+  ])('%s takes its %s toggle off the ink', (theme, intent, fill) => {
+    const on = setOn(theme, new RegExp(`\\.wr-btn:is\\(\\.wr-btn--${intent}, \\[color=${intent}\\]\\):not\\(.*\\)$`));
+    expect(on.get('--wr-btn-pressed-bg')).toBe(fill);
+  });
+
+  it('brockinger takes a chosen tag of the ink off the ink', () => {
+    const tag = setOn('brockinger', /\.wr-tag:is\(\.wr-tag--primary,.*\):not\(.*\)$/);
+    expect(tag.get('--wr-tag-selected-bg')).toBe('var(--wr-brockinger-fill-strong)');
+  });
+
+  it('ratzlaff draws a line round a neutral one', () => {
+    const on = setOn('ratzlaff', /\.wr-btn\.wr-btn--pressed:not\(.*\)$/);
+    expect(on.get('--wr-btn-pressed-shadow')).toMatch(/^inset 0 0 0 2px/);
+  });
+});
+
+describe('an empty box answers the pointer', () => {
+  it.each(['brockinger', 'kare', 'tufte', 'howlivan'])('%s fills the box and the dot', theme => {
+    const box = setOn(theme, /:not\([^)]*--disabled\) \.wr-checkbox__label:hover \.wr-checkbox__box$/);
+    const dot = setOn(theme, /:not\([^)]*--disabled\) \.wr-radio__label:hover \.wr-radio__dot$/);
+    expect(box.get('--wr-checkbox-bg')).toBeDefined();
+    expect(dot.get('--wr-radio-bg')).toBeDefined();
+  });
+
+  it('ratzlaff lights their edge', () => {
+    const box = setOn(
+      'ratzlaff',
+      /:not\(\.wr-checkbox--checked[^)]*--disabled\) \.wr-checkbox__label:hover \.wr-checkbox__box$/
+    );
+    expect(box.get('--wr-checkbox-border')).toBe('var(--wr-ratzlaff-focus)');
+  });
+});
+
+describe('the keyboard is seen on a chosen row', () => {
+  it('kare sets the cursor into the plate', () => {
+    const row = setOn('kare', /\.wr-option--selected\.wr-option--active$/);
+    expect(row.get('--wr-option-cursor')).toBe('transparent');
+    expect(row.get('--wr-option-selected-bg')).toMatch(/linear-gradient/);
+  });
+
+  it('ratzlaff rings a context menu item inside its row', () => {
+    const item = setOn('ratzlaff', /\.wr-context-menu-item:is\(.*\)$/);
+    expect(item.get('--wr-focus-ring-offset')).toBe('-3px');
+  });
+
+  it('rodkovsky rings the head of a table in the colour of its words', () => {
+    const head = setOn('rodkovsky', /\.wr-table \.wr-table__th$/);
+    expect(head.get('--wr-focus-ring-color')).toBe('var(--wr-table-head-color)');
+  });
+});
+
+describe('a closed or wrong control is told from a live one', () => {
+  it('howlivan rings a chosen box that is wrong, as an empty one', () => {
+    const wrong = setOn('howlivan', /\.wr-form-field--invalid\) :is\(\.wr-checkbox, \.wr-radio\)$/);
+    expect(wrong.get('--wr-checkbox-shadow')).toContain('var(--wr-color-danger)');
+  });
+
+  it.each(['cascader', 'tree-trigger', 'input-otp'])('danneburn dashes a disabled %s', name => {
+    const block = name === 'tree-trigger' ? 'tree' : name;
+    const off = setOn('danneburn', new RegExp(`\\.wr-${block}(--combobox)?\\.wr-${block}--disabled$`));
+    expect(off.get(`--wr-${name}-border-style`)).toBe('dashed');
+  });
+
+  it('danneburn draws the wrong edge of a thin trigger two inside', () => {
+    const wrong = setOn('danneburn', /\.wr-form-field--invalid\b.*/);
+    expect(wrong.get('--wr-danneburn-wrong-edge')).toContain('2px');
+  });
+
+  it('rodkovsky closes the line of a wrong number, group, date and text area with its sign', () => {
+    const framed = themeSheet('rodkovsky')
+      .themed.map(rule => rule.selector)
+      .join(' ');
+    for (const block of [
+      'wr-textarea',
+      'wr-input-number',
+      'wr-input-group',
+      'wr-date-picker',
+      'wr-date-range-picker',
+    ]) {
+      expect(framed).toMatch(new RegExp(`__control > :is\\([^)]*\\.${block}\\b`));
+    }
+  });
+
+  it.each(['brockinger', 'rodkovsky'])('%s greys the field of a disabled slider and its like', theme => {
+    const off = themeSheet(theme)
+      .themed.map(rule => rule.selector)
+      .join(' ');
+    for (const block of ['segmented', 'slider', 'knob', 'rating']) {
+      expect(off).toContain(`.wr-${block}--disabled`);
+    }
+  });
+
+  it('tanakoike keeps a disabled switch that is on as quiet as one that is off', () => {
+    const on = setOn('tanakoike', /\.wr-switch\.wr-switch--disabled\.wr-switch--checked$/);
+    expect(on.get('--wr-switch-bg-checked')).toBe('var(--wr-tanakoike-sunk)');
+  });
+
+  it('tanakoike greys a disabled knob and does not fade it', () => {
+    const knob = setOn('tanakoike', /\.wr-knob\.wr-knob--disabled$/);
+    expect(knob.get('--wr-disabled-opacity')).toBe('1');
+    expect(knob.get('--wr-knob-color')).toBe('var(--wr-tanakoike-muted)');
+  });
+});
+
+describe('small text keeps its ratio', () => {
+  it('danneburn leaves an outlined count unfilled', () => {
+    const counts = themeSheet('danneburn').themed.filter(rule => rule.selector.includes('.wr-badge--count:not('));
+    expect(counts.map(rule => rule.selector.includes('.wr-badge--outlined'))).toEqual([true]);
+  });
+
+  it.each(['brockinger', 'rodkovsky', 'danneburn'])('%s deepens the change of a chosen statistic', theme => {
+    const chosen = setOn(theme, /\.wr-statistic--pressed$/);
+    expect(chosen.get('--wr-statistic-delta-up-color')).toMatch(/^color-mix/);
+    expect(chosen.get('--wr-statistic-delta-down-color')).toMatch(/^color-mix/);
+  });
+
+  it.each(['brockinger', 'rodkovsky', 'ramsive'])('%s keeps the ink of a loading tag', theme => {
+    expect(themeSheet(theme).of('.wr-tag').get('--wr-tag-loading-opacity')).toBe('1');
+  });
+
+  it('ratzlaff sinks a row that is chosen and disabled', () => {
+    const row = setOn('ratzlaff', /\.wr-list__item--selected\.wr-list__item--disabled$/);
+    expect(row.get('--wr-list-selected-bg')).toBe('var(--wr-ratzlaff-sunk)');
+    expect(row.get('--wr-disabled-opacity')).toBe('1');
+  });
+
+  it('tanakoike fits its calendar to a phone', () => {
+    const phone = themeSheet('tanakoike').all.filter(rule => rule.selector.endsWith(' .wr-calendar'));
+    expect(phone.map(rule => declarations(rule.body).get('--wr-calendar-width'))).toContain(
+      'min(22.75rem, 100vw - 3.25rem)'
+    );
+  });
+});
+
+describe('small defects of a theme', () => {
+  it.each(['howlivan', 'imhof', 'kare', 'rodkovsky', 'tufte', 'yamaeda'])('%s leaves a divider its colour', theme => {
+    const divider = themeSheet(theme).of('.wr-divider');
+    expect(divider.get('--wr-border-base')).toBeDefined();
+    expect(divider.has('--wr-divider-color')).toBe(false);
+  });
+
+  it('beckston clears the eye of a loading switch for the spinner', () => {
+    expect(setOn('beckston', /\.wr-switch\.wr-switch--loading$/).get('--wr-switch-thumb')).toBe(
+      'var(--wr-beckston-card)'
+    );
+  });
+
+  it.each(['danneburn', 'tanakoike', 'beckston', 'kare'])('%s closes the line of a closed split button', theme => {
+    const group = setOn(theme, /\.wr-btn-group:not\(:has\(> \.wr-btn:not\(:disabled\)\)\)$/);
+    expect(group.get('--wr-btn-group-divider')).toBeDefined();
+  });
+
+  it.each(['brockinger', 'rodkovsky', 'danneburn'])('%s draws no plate under a disabled arrow', theme => {
+    const arrow = setOn(theme, /\.wr-pagination__nav \.wr-btn:is\(.*disabled.*\)$/);
+    expect(arrow.get('--wr-btn-bg')).toBe('transparent');
+  });
+
+  it('tanakoike rings the x of a tag in the colour of its words', () => {
+    expect(setOn('tanakoike', /\.wr-tag \.wr-tag__remove$/).get('--wr-focus-ring-color')).toBe('var(--wr-tag-color)');
+  });
+
+  it.each(['tanakoike', 'ratzlaff'])('%s gives the title of a calendar a corner of its own', theme => {
+    expect(setOn(theme, /\.wr-calendar \.wr-calendar__label$/).get('--wr-calendar-day-radius')).toBeDefined();
+  });
+});
+
+const TRIGGERS: [block: string, selector: string][] = [
+  ['select', '.wr-select .wr-select__trigger'],
+  ['cascader', '.wr-cascader .wr-cascader__trigger'],
+  ['tree-trigger', '.wr-tree--combobox .wr-tree__trigger'],
+];
+
+describe('a closed trigger under the keyboard', () => {
+  it('keeps the line of yamaeda, right and wrong', () => {
+    for (const [, selector] of TRIGGERS) {
+      const trigger = themeSheet('yamaeda').of(selector);
+      expect(trigger.get('--wr-focus-ring-shadow'), selector).toBe('var(--wr-yamaeda-ring-focus)');
+    }
+  });
+
+  it.each(['rodkovsky', 'tufte'])('%s draws the shadow its field has at work', theme => {
+    for (const [block, selector] of TRIGGERS) {
+      const trigger = themeSheet(theme).of(selector);
+      expect(trigger.get('--wr-focus-ring-shadow'), selector).toBe(`var(--wr-${block}-focus-shadow)`);
+    }
+  });
+
+  it('rodkovsky draws no outline over its frame', () => {
+    for (const [, selector] of TRIGGERS) {
+      expect(themeSheet('rodkovsky').of(selector).get('--wr-focus-ring-color'), selector).toBe('transparent');
+    }
+  });
+
+  it('keeps the second line of a wrong field of kare', () => {
+    for (const [, selector] of TRIGGERS) {
+      const trigger = themeSheet('kare').of(selector);
+      expect(trigger.get('--wr-focus-ring-shadow'), selector).toBe('var(--wr-kare-field-ring)');
+    }
+  });
+});
+
+describe('a wrong field of beckston in focus', () => {
+  it('keeps its red edge round the blue', () => {
+    const { themed } = themeSheet('beckston');
+    const wrong = themed.find(rule => rule.selector.includes('.wr-date-picker--invalid'));
+    expect(declarations(wrong?.body ?? '').get('--wr-beckston-edge-work')).toBe('var(--wr-color-danger-ink)');
+    const group = setOn('beckston', /\.wr-input-group:focus-within$/);
+    expect(group.get('--wr-input-group-border')).toBe('var(--wr-beckston-edge-work)');
+  });
+
+  it('draws a read-only group in focus as a read-only input', () => {
+    const group = setOn('beckston', /\.wr-input-group:has\(> \.wr-input\[readonly\]\):focus-within$/);
+    expect(group.get('--wr-input-group-border')).toBe('var(--wr-beckston-edge-work)');
+    expect(group.get('--wr-input-group-shadow')).toContain('var(--wr-beckston-focus)');
   });
 });

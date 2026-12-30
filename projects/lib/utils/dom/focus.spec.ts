@@ -245,6 +245,18 @@ describe('wrFocusFirstInvalid', () => {
     expect(document.activeElement).toBe(bad);
   });
 
+  it('passes over a marked field in an inert subtree', async () => {
+    const root = render(`
+      <div class="wr-form-field--invalid" inert><input id="shut" aria-invalid="true" /></div>
+      <input id="bad" aria-invalid="true" />
+    `);
+    const bad = field(root, 'bad');
+
+    expect(await wrFocusFirstInvalid(root)).toBe(true);
+    expect(document.activeElement).toBe(bad);
+    expect(ids(wrGetFocusableElements(root))).toEqual(['bad']);
+  });
+
   it('resolves to false and moves nothing when no control is invalid', async () => {
     const root = render(`<input id="fine" /><input id="also" aria-invalid="false" />`);
     field(root, 'fine').focus();

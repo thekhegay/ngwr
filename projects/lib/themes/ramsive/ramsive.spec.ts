@@ -376,12 +376,12 @@ describe('ramsive theme', { timeout: COMPILE_TIMEOUT }, () => {
     expect(themeOf('.wr-mention-panel').get('--wr-mention-panel-option-cursor')).toBe(text);
   });
 
-  it('presses the current view of an event calendar in, in the text colour', () => {
+  it('raises the current view of an event calendar, as a chosen segment', () => {
     const view = themed.find(rule => rule.selector.includes('.wr-event-calendar__view.wr-btn[aria-pressed=true]'));
     const hooks = declarations(view?.body ?? '');
     expect(hooks.get('--wr-btn-color')).toBe('var(--wr-color-on-surface)');
-    expect(hooks.get('--wr-btn-bg')).toBe('var(--wr-ramsive-key-pressed)');
-    expect(hooks.get('--wr-btn-shadow')).toBe('var(--wr-ramsive-pressed)');
+    expect(hooks.get('--wr-btn-bg')).toBe('var(--wr-ramsive-key)');
+    expect(hooks.get('--wr-btn-shadow')).toBe('var(--wr-ramsive-highlight), var(--wr-ramsive-shadow-key)');
   });
 
   it('keeps the danger edge of a focused invalid textarea', () => {
@@ -490,6 +490,7 @@ describe('ramsive theme', { timeout: COMPILE_TIMEOUT }, () => {
       '--wr-select-border',
       '--wr-cascader-border',
       '--wr-tree-trigger-border',
+      '--wr-tree-trigger-border-hover',
       '--wr-color-picker-field-border',
       '--wr-comment-composer-border',
       '--wr-time-picker-cell-border',
@@ -672,6 +673,7 @@ describe('ramsive theme', { timeout: COMPILE_TIMEOUT }, () => {
       'statistic',
       'table',
       'toast',
+      'image-cropper',
     ];
     for (const entry of entries) {
       for (const rule of sheet(entry)) for (const property of declarations(rule.body).keys()) known.add(property);
