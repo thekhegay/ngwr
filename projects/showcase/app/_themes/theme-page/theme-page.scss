@@ -1404,17 +1404,15 @@
   --ngwr-shop-weight: 700;
 
   .ngwr-theme-section {
-    position: relative;
-    padding-block-start: 1.625rem;
-
-    // Three waves laid over each other, as on a step and on a progress bar.
+    // Three waves laid over each other, as on a step and on a progress bar. In the flow:
+    // axe skips the contrast of every text whose ancestor has a placed `::before`.
     &::before {
       $wave: radial-gradient(ellipse 13px 6.5px, transparent 88%, #000000 93% 98%, transparent);
 
       content: '';
-      position: absolute;
-      inset: 0 0 auto;
+      display: block;
       height: 14px;
+      margin-block-end: 0.75rem;
       background: var(--wr-color-primary);
       opacity: 0.75;
       mask:
