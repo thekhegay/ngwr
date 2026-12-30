@@ -1466,7 +1466,7 @@ $round-well: (inset 1.5px 1.5px 0 0.5px #{$lo}, inset -1px -1px 0 0.5px #{$hi});
 }
 
 // A wrong choice: 2px of red round the box.
-#{$scope} :is(.wr-form-item--error, .wr-form-field--invalid) :is(.wr-checkbox, .wr-radio):not([class*='--checked']) {
+#{$scope} :is(.wr-form-item--error, .wr-form-field--invalid) :is(.wr-checkbox, .wr-radio) {
   --wr-checkbox-shadow: #{$sink}, 0 0 0 2px var(--wr-color-danger);
   --wr-radio-shadow: #{$round-well}, 0 0 0 2px var(--wr-color-danger);
 }
@@ -1510,6 +1510,8 @@ $round-well: (inset 1.5px 1.5px 0 0.5px #{$lo}, inset -1px -1px 0 0.5px #{$hi});
     --wr-switch-color: #{$muted};
     --wr-switch-bg: #{$page};
     --wr-switch-bg-checked: #{$line};
+    // A thumb that cannot move is flat.
+    --wr-switch-thumb-shadow: inset 0 0 0 1px #{$muted};
 
     &.wr-switch--checked {
       --wr-switch-bg: #{$line};

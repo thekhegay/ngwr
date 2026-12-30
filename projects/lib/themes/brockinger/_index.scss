@@ -853,7 +853,11 @@ $group-not: ':has(.wr-form-field), .wr-schema-form__array > *';
       .wr-select--disabled,
       .wr-cascader--disabled,
       .wr-tree--disabled,
-      .wr-input-otp--disabled
+      .wr-input-otp--disabled,
+      .wr-segmented--disabled,
+      .wr-slider--disabled,
+      .wr-knob--disabled,
+      .wr-rating--disabled
     ),
     :has(.wr-checkbox--disabled, .wr-radio--disabled, .wr-switch--disabled):not(
       :has(

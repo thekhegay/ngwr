@@ -49,6 +49,7 @@
   --wr-tree-trigger-color: var(--wr-color-on-surface);
   --wr-tree-trigger-bg: var(--wr-color-surface);
   --wr-tree-trigger-border: var(--wr-border-base);
+  --wr-tree-trigger-border-style: solid;
   --wr-tree-trigger-shadow: none;
   --wr-tree-trigger-focus-shadow: 0 0 0 var(--wr-focus-field-halo-width) var(--wr-focus-field-halo);
   // On the md control contract (30px, radius 6) so it lines up with select /
@@ -517,7 +518,7 @@
     appearance: none;
     background: var(--wr-tree-trigger-bg);
     color: var(--wr-tree-trigger-color);
-    border: 1px solid var(--wr-tree-trigger-border);
+    border: 1px var(--wr-tree-trigger-border-style) var(--wr-tree-trigger-border);
     @include theme.smooth-br(var(--wr-tree-trigger-radius));
     box-shadow: var(--wr-tree-trigger-shadow);
     // Density-multiplied like select / input / textarea / button. The comment

@@ -1297,10 +1297,13 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     --wr-switch-track-shadow: none;
     --wr-switch-thumb: #{$muted};
 
+    // On, it is told by the place of the knob: a filled track would be louder
+    // than a live one.
     &.wr-switch--checked {
-      --wr-switch-bg: #{$muted};
-      --wr-switch-track-border: #{$muted};
-      --wr-switch-thumb: #{$paper};
+      --wr-switch-bg: #{$sunk};
+      --wr-switch-bg-checked: #{$sunk};
+      --wr-switch-track-border: var(--wr-tanakoike-edge-off);
+      --wr-switch-thumb: #{$muted};
     }
   }
 }
@@ -1423,8 +1426,21 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     --wr-knob-suffix-color: #{$coal};
   }
 
-  &.wr-knob--disabled .wr-knob__surface {
-    --wr-knob-handle-color: #{$muted};
+  // Grey rather than faded, so the number stays readable.
+  &.wr-knob--disabled {
+    --wr-disabled-opacity: 1;
+    --wr-color-primary: #{$muted};
+    --wr-knob-color: #{$muted};
+    --wr-knob-cap-bg: #{$sunk};
+    --wr-knob-cap-shadow: #{brush($muted, 3px)};
+
+    .wr-knob__suffix {
+      --wr-knob-suffix-color: #{$muted};
+    }
+
+    .wr-knob__surface {
+      --wr-knob-handle-color: #{$muted};
+    }
   }
 }
 
