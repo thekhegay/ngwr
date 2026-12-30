@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2904 hook(s) across 123 page(s). A property is here only when the
+ * 2905 hook(s) across 123 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 97 declaration(s) are one component setting
@@ -3191,6 +3191,7 @@ export const CSS_VARS = {
       { name: "--wr-toast-radius", default: "var(--wr-border-radius-base)", scope: ".wr-toast" },
       { name: "--wr-toast-shadow", default: "var(--wr-shadow-overlay)", scope: ".wr-toast" },
       { name: "--wr-toast-stripe", default: "var(--wr-toast-accent)", scope: ".wr-toast" },
+      { name: "--wr-toast-stripe-width", default: "3px", scope: ".wr-toast" },
       { name: "--wr-toast-title", default: "var(--wr-color-on-surface)", scope: ".wr-toast" },
       { name: "--wr-toast-title-font-size", default: "var(--wr-text-sm)", scope: ".wr-toast" },
       { name: "--wr-toast-title-font-weight", default: "var(--wr-font-weight-semibold)", scope: ".wr-toast" },
