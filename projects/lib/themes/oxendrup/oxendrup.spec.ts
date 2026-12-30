@@ -202,6 +202,11 @@ describe('oxendrup theme', { timeout: COMPILE_TIMEOUT }, () => {
     );
   });
 
+  it('sets the label on an engraving heavy', () => {
+    expect(themeOf('.wr-calendar').get('--wr-calendar-day-font-weight')).toBe('700');
+    expect(themeOf('.wr-segmented .wr-segmented__option--selected').get('--wr-segmented-font-weight')).toBe('600');
+  });
+
   it('rings the chosen day and the current sidebar row in the colour of their label', () => {
     const label = 'var(--wr-color-primary-contrast)';
     const day = setting('.wr-calendar__day', '--wr-calendar-selected-focus-color');

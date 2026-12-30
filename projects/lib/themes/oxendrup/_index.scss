@@ -1320,6 +1320,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     --wr-segmented-option-py: 0.3125rem;
     --wr-segmented-option-px: 1.25rem;
   }
+
+  // Its label stands on the engraving.
+  .wr-segmented__option--selected {
+    --wr-segmented-font-weight: 600;
+  }
 }
 
 // A slider: a track of 5px that the main colour runs along, and a round
@@ -1435,7 +1440,7 @@ $braid-on: color-mix(in srgb, #{$on-main} 55%, transparent);
   --wr-calendar-radius: 4px;
   --wr-calendar-day-radius: 4px;
   --wr-calendar-label-font-weight: 600;
-  --wr-calendar-day-font-weight: 400;
+  --wr-calendar-day-font-weight: 700;
   --wr-calendar-weekday-font-weight: 400;
   --wr-calendar-weekday-text-transform: none;
   --wr-calendar-weekday-letter-spacing: normal;
@@ -1464,10 +1469,6 @@ $braid-on: color-mix(in srgb, #{$on-main} 55%, transparent);
   .wr-calendar__day:is(.wr-calendar__day--in-range, .wr-calendar__day--range-preview) {
     --wr-calendar-hover-bg: color-mix(in srgb, #{$main} 22%, #{$main-soft});
     --wr-calendar-today-color: #{$ink};
-  }
-
-  .wr-calendar__day--today {
-    --wr-calendar-day-font-weight: 700;
   }
 
   .wr-calendar__day:disabled {
