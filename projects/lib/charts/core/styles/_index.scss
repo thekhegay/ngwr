@@ -137,6 +137,57 @@
   }
 }
 
+// ── Refetching ─────────────────────────────────────────────────────────────────────
+//
+// `loadingMode="auto"` over drawn marks: a thin bar along the chart's top edge, as
+// `wr-table` runs over its rows. Zero specificity, so a chart placed by its app stays
+// where it was put.
+:where(.wr-chart--refreshing) {
+  --wr-chart-refresh-height: 0.125rem;
+  --wr-chart-refresh-color: var(--wr-chart-1);
+  --wr-chart-refresh-track: color-mix(in srgb, var(--wr-chart-1) 20%, transparent);
+  --wr-chart-refresh-duration: 1.4s;
+
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    height: var(--wr-chart-refresh-height);
+    background:
+      linear-gradient(var(--wr-chart-refresh-color), var(--wr-chart-refresh-color)) no-repeat 0 0 / 40% 100%,
+      var(--wr-chart-refresh-track);
+    animation: wr-chart-refresh var(--wr-chart-refresh-duration) var(--wr-ease-in-out) infinite;
+    pointer-events: none;
+  }
+}
+
+@keyframes wr-chart-refresh {
+  from {
+    background-position: -67% 0;
+  }
+
+  to {
+    background-position: 167% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.wr-chart--refreshing)::after {
+    animation: none;
+  }
+}
+
+// The gradient is a picture, which forced colors paint as it stands.
+@media (forced-colors: active) {
+  :where(.wr-chart--refreshing)::after {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}
+
 // ── Empty, loading, error ──────────────────────────────────────────────────────────
 //
 // The message a chart shows in place of its marks, centred over the frame it keeps: the

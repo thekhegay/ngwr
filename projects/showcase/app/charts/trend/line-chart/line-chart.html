@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Line Chart"
-  updated="17.12.0"
+  updated="17.15.0"
   description="One or more series of values as lines or as an area chart, overlaid or stacked."
   [keywords]="['line-chart', 'wr-line-chart', 'area-chart', 'stacked-area']"
   [labels]="['Component']"
@@ -160,6 +160,31 @@
             errorLabel="Traffic is unavailable"
           />
         </div>
+      </div>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+  <ngwr-doc-section
+    title="Refetching"
+    description='`loadingMode="auto"` keeps the drawn lines while new data is on its way and runs a thin bar along the top, so a polled chart does not blink. The first load still shows the message. Every chart takes it.'
+  >
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.refetch },
+        { label: 'TS', language: 'angular-ts', code: snippets.refetchTs },
+      ]"
+    >
+      <div style="width: 100%">
+        <button wr-btn type="button" size="sm" outlined style="margin-bottom: 0.75rem" (click)="refetch()">
+          Refresh
+        </button>
+        <wr-line-chart
+          ariaLabel="Response time, ms"
+          loadingMode="auto"
+          [series]="latency()"
+          [xLabels]="xLabels"
+          [height]="180"
+          [loading]="refetching()"
+        />
       </div>
     </ngwr-doc-snippet>
   </ngwr-doc-section>

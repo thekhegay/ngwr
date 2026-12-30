@@ -22,7 +22,7 @@ import {
 } from 'ngwr/charts/core';
 import { wrReadI18nText, useI18nFormatter, useI18nText } from 'ngwr/i18n';
 import { type WrChartTooltipRow, useChartTooltip, wrCoerceChartTooltip } from 'ngwr/popover';
-import { wrCheckStyles, wrClamp } from 'ngwr/utils';
+import { wrCheckStyles, wrClamp, type WrChartLoadingMode } from 'ngwr/utils';
 
 import type { WrWaterfallStep, WrWaterfallValueContext } from './types';
 
@@ -287,6 +287,15 @@ export class WrWaterfallChart {
   readonly loading = input(false, { transform: coerceBooleanProperty });
 
   /**
+   * How `loading` shows. `'overlay'` puts the loading message in place of the marks.
+   * `'auto'` keeps marks that are already drawn under a thin progress bar, for data
+   * refetched on a timer, and shows the message only with nothing to draw. The host
+   * carries `aria-busy` under the bar.
+   * @default 'overlay'
+   */
+  readonly loadingMode = input<WrChartLoadingMode>('overlay');
+
+  /**
    * The chart's data failed to load: the bars give way to the error message. `loading`
    * wins while both are set. @default false
    */
@@ -514,6 +523,7 @@ export class WrWaterfallChart {
   /** What the chart shows in place of its bars, or `null` while it draws them. */
   protected readonly state = useChartState({
     loading: this.loading,
+    loadingMode: this.loadingMode,
     error: this.error,
     empty: computed(() => this.steps().length === 0),
     emptyLabel: this.emptyLabel,

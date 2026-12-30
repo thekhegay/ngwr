@@ -18,7 +18,7 @@ import {
 } from 'ngwr/charts/core';
 import { useI18nFormatter, wrReadI18nText } from 'ngwr/i18n';
 import { useChartTooltip, wrCoerceChartTooltip } from 'ngwr/popover';
-import { wrCheckStyles } from 'ngwr/utils';
+import { wrCheckStyles, type WrChartLoadingMode } from 'ngwr/utils';
 
 /** A point of the drawing, in viewBox units. */
 interface Point {
@@ -150,6 +150,15 @@ export class WrSparkline {
   readonly loading = input(false, { transform: coerceBooleanProperty });
 
   /**
+   * How `loading` shows. `'overlay'` puts the loading message in place of the marks.
+   * `'auto'` keeps marks that are already drawn under a thin progress bar, for data
+   * refetched on a timer, and shows the message only with nothing to draw. The host
+   * carries `aria-busy` under the bar.
+   * @default 'overlay'
+   */
+  readonly loadingMode = input<WrChartLoadingMode>('overlay');
+
+  /**
    * The data failed to load: the line gives way to a dash in the error colour, and the
    * name of a named sparkline says so. `loading` wins over it. @default false
    */
@@ -202,6 +211,7 @@ export class WrSparkline {
   /** What the sparkline shows in place of its line, or `null` while it draws it. */
   protected readonly state = useChartState({
     loading: this.loading,
+    loadingMode: this.loadingMode,
     error: this.error,
     empty: computed(() => this.values().length === 0),
     emptyLabel: this.emptyLabel,

@@ -1,5 +1,5 @@
 // Types
-export type { WrMaybe, WrSafeAny, WrClassInput, WrLoadContext } from './types';
+export type { WrChartLoadingMode, WrMaybe, WrSafeAny, WrClassInput, WrLoadContext } from './types';
 
 // Guards
 export { wrIsDefined, wrIsNonEmptyArray, wrIsObservable } from './guards';

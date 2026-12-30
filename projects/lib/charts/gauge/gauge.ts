@@ -11,7 +11,7 @@ import { Component, type ElementRef, ViewEncapsulation, computed, input, viewChi
 import { WrChartState, useChartNumbers, useChartState, wrChartRound } from 'ngwr/charts/core';
 import { useI18nText } from 'ngwr/i18n';
 import { useChartTooltip, wrCoerceChartTooltip } from 'ngwr/popover';
-import { wrClamp, wrCheckStyles } from 'ngwr/utils';
+import { wrClamp, wrCheckStyles, type WrChartLoadingMode } from 'ngwr/utils';
 
 /**
  * Semicircle progress gauge. Display-only — for interactive use see the
@@ -110,6 +110,15 @@ export class WrGauge {
    * loading message, over the track. @default false
    */
   readonly loading = input(false, { transform: coerceBooleanProperty });
+
+  /**
+   * How `loading` shows. `'overlay'` puts the loading message in place of the marks.
+   * `'auto'` keeps marks that are already drawn under a thin progress bar, for data
+   * refetched on a timer, and shows the message only with nothing to draw. The host
+   * carries `aria-busy` under the bar.
+   * @default 'overlay'
+   */
+  readonly loadingMode = input<WrChartLoadingMode>('overlay');
 
   /**
    * The reading failed to load: the arc and the number give way to the error message.
@@ -212,6 +221,7 @@ export class WrGauge {
   /** Loading, or a failed load, or `null` while the gauge shows its reading. A gauge always has a value, so it is never empty. */
   protected readonly state = useChartState({
     loading: this.loading,
+    loadingMode: this.loadingMode,
     error: this.error,
     empty: computed(() => false),
     emptyLabel: computed(() => null),

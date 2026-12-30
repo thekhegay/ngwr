@@ -34,7 +34,7 @@ import {
 } from 'ngwr/charts/core';
 import { wrReadI18nText, useI18nFormatter, useI18nText } from 'ngwr/i18n';
 import { useChartTooltip, wrCoerceChartTooltip } from 'ngwr/popover';
-import { wrClamp, wrRound, wrCheckStyles } from 'ngwr/utils';
+import { wrClamp, wrRound, wrCheckStyles, type WrChartLoadingMode } from 'ngwr/utils';
 
 /**
  * Instance counter for the sub-label's id, which the drawing's `aria-describedby` names.
@@ -235,6 +235,15 @@ export class WrBulletChart {
    * the loading message on the track. @default false
    */
   readonly loading = input(false, { transform: coerceBooleanProperty });
+
+  /**
+   * How `loading` shows. `'overlay'` puts the loading message in place of the marks.
+   * `'auto'` keeps marks that are already drawn under a thin progress bar, for data
+   * refetched on a timer, and shows the message only with nothing to draw. The host
+   * carries `aria-busy` under the bar.
+   * @default 'overlay'
+   */
+  readonly loadingMode = input<WrChartLoadingMode>('overlay');
 
   /**
    * The measure failed to load: the marks give way to the error message. `loading` wins
@@ -470,6 +479,7 @@ export class WrBulletChart {
   /** What the chart shows in place of its marks, or `null` while it draws them. */
   protected readonly state = useChartState({
     loading: this.loading,
+    loadingMode: this.loadingMode,
     error: this.error,
     empty: computed(() => this.value() === null && this.target() === null),
     emptyLabel: this.emptyLabel,
