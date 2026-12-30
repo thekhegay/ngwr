@@ -223,6 +223,13 @@ const WIDE_ROWS: readonly Record<string, unknown>[] = [
 })
 export default class TablePageComponent {
   protected readonly columns: WrTableColumns = {
+    name: { title: 'Name' },
+    email: { title: 'Email' },
+    role: { title: 'Role' },
+  };
+
+  /** For the demos that answer the sort and the filter. */
+  protected readonly wiredColumns: WrTableColumns = {
     name: { title: 'Name', sortable: true },
     email: { title: 'Email' },
     role: {
@@ -234,6 +241,8 @@ export default class TablePageComponent {
       ],
     },
   };
+
+  protected readonly users: readonly Record<string, unknown>[] = RAW_ROWS;
 
   protected readonly sort = signal<readonly WrTableSortState[]>([]);
   protected readonly roleFilter = signal<readonly string[]>([]);
