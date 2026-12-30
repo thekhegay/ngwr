@@ -519,6 +519,7 @@ export const wrKk: WrI18nCatalog = {
   sidebar: {
     label: 'Бүйір панелі',
     containsCurrent: 'ағымдағы бетті қамтиды',
+    containsUnread: 'оқылмаған элементтерді қамтиды',
     subpages: 'Ішкі беттер: {{title}}',
     separator: ',',
   },

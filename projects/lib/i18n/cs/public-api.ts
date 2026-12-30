@@ -509,6 +509,7 @@ export const wrCs: WrI18nCatalog = {
   sidebar: {
     label: 'Postranní panel',
     containsCurrent: 'obsahuje aktuální stránku',
+    containsUnread: 'obsahuje nepřečtené položky',
     subpages: 'Podstránky položky {{title}}',
     separator: ',',
   },

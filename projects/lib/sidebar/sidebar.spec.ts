@@ -1512,3 +1512,61 @@ describe('WrSidebar groupToggle', () => {
     fixture.destroy();
   });
 });
+
+describe('WrSidebar unread mark', () => {
+  @Component({
+    imports: [WrSidebar],
+    template: '<wr-sidebar [entries]="entries()" [collapsed]="collapsed()" />',
+  })
+  class UnreadHost {
+    readonly collapsed = signal(false);
+    readonly entries = signal<readonly WrSidebarEntry[]>([
+      {
+        title: 'Messages',
+        children: [{ title: 'Folders', children: [{ title: 'Inbox', url: ['/inbox'], unread: true }] }],
+      },
+      { title: 'Reports', children: [{ title: 'Monthly', url: ['/monthly'] }] },
+    ]);
+  }
+
+  let fixture: ReturnType<typeof TestBed.createComponent<UnreadHost>>;
+  const root = (): HTMLElement => fixture.nativeElement as HTMLElement;
+  const marked = (): string[] =>
+    [...root().querySelectorAll('.wr-sidebar__unread')].map(dot =>
+      dot.closest('.wr-sidebar__row')!.querySelector('.wr-sidebar__title')!.firstChild!.textContent!.trim()
+    );
+
+  beforeEach(async () => {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    fixture = TestBed.createComponent(UnreadHost);
+    await fixture.whenStable();
+  });
+
+  afterEach(() => fixture.destroy());
+
+  it('marks the closed group that is in sight, and names it', async () => {
+    expect(marked()).toEqual(['Messages']);
+    const row = root().querySelector<HTMLElement>('.wr-sidebar__row--holds-unread')!;
+    expect(row.textContent.replace(/\s+/g, '')).toBe('Messages,containsunreaditems');
+    expect(row.querySelector('.wr-sidebar__unread')!.getAttribute('aria-hidden')).toBe('true');
+
+    row.click();
+    await fixture.whenStable();
+    expect(marked()).toEqual(['Folders']);
+  });
+
+  it('keeps the mark on the icon of a collapsed sidebar', async () => {
+    fixture.componentInstance.collapsed.set(true);
+    await fixture.whenStable();
+
+    expect(marked()).toEqual(['Messages']);
+  });
+
+  it('draws nothing without `unread`', async () => {
+    fixture.componentInstance.entries.set([{ title: 'Reports', children: [{ title: 'Monthly', url: ['/monthly'] }] }]);
+    await fixture.whenStable();
+
+    expect(marked()).toEqual([]);
+  });
+});

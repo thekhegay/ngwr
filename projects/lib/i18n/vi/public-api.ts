@@ -526,6 +526,7 @@ export const wrVi: WrI18nCatalog = {
   sidebar: {
     label: 'Thanh bên',
     containsCurrent: 'chứa trang hiện tại',
+    containsUnread: 'chứa mục chưa đọc',
     subpages: 'Trang con của {{title}}',
     separator: ',',
   },

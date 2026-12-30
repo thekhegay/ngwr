@@ -2662,6 +2662,7 @@ export const CSS_VARS = {
       { name: "--wr-sidebar-subtitle-line-height", default: "var(--wr-text-xs-leading)", scope: ".wr-sidebar" },
       { name: "--wr-sidebar-toggle-hover-bg", default: "var(--wr-color-fill-strong)", scope: ".wr-sidebar" },
       { name: "--wr-sidebar-toggle-hover-color", default: "var(--wr-color-on-surface)", scope: ".wr-sidebar" },
+      { name: "--wr-sidebar-unread-bg", default: "var(--wr-color-danger)", scope: ".wr-sidebar" },
     ],
   },
   "reference/components/skeleton": {

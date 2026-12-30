@@ -508,6 +508,7 @@ export const wrSv: WrI18nCatalog = {
   sidebar: {
     label: 'Sidopanel',
     containsCurrent: 'innehåller den aktuella sidan',
+    containsUnread: 'innehåller olästa objekt',
     subpages: 'Undersidor till {{title}}',
     separator: ',',
   },

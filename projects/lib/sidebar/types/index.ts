@@ -51,6 +51,12 @@ export interface WrSidebarRow {
    * rules, so the app words it. @default the count itself
    */
   readonly countLabel?: string;
+  /**
+   * Something on this row is unread. A closed group holding such a row, or one
+   * marked itself, shows a dot and says so (`sidebar.containsUnread`). The row
+   * itself draws nothing for it: give it a `count` or a `badge`. @default false
+   */
+  readonly unread?: boolean;
 }
 
 /** A page: one link. */
