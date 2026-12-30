@@ -344,6 +344,17 @@ describe('a chosen row is not the row under the pointer', () => {
   });
 });
 
+describe('a wrong choice under the pointer keeps its red line', () => {
+  it.each(['beckston', 'danneburn', 'tanakoike', 'ratzlaff', 'brockinger', 'rodkovsky', 'kare'])(
+    '%s restates it on the box and the dot of a form item',
+    theme => {
+      const box = setOn(theme, /\.wr-form-item--error.* :is\(\.wr-checkbox.*\.wr-radio__dot\)$/);
+      expect(box.get('--wr-checkbox-border')).toMatch(/danger|red/);
+      expect(box.get('--wr-radio-border')).toMatch(/danger|red/);
+    }
+  );
+});
+
 describe('text holds 4.5:1', () => {
   it('rodkovsky writes "Today" on the ochre of the pointer in coal', () => {
     const hover = setOn('rodkovsky', /\.wr-calendar \.wr-calendar__today:where\(:hover:not\(:disabled\)\)$/);
