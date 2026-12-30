@@ -130,16 +130,6 @@
     color: var(--wr-meter-group-color);
   }
 
-  // The 8px dot every chart's legend keys a row with.
-  &__swatch {
-    width: var(--wr-chart-legend-dot-size);
-    height: var(--wr-chart-legend-dot-size);
-    border-radius: 50%;
-    flex: 0 0 auto;
-    // The key to the slices' colours, so it keeps them where the slices do.
-    forced-color-adjust: none;
-  }
-
   &__legend-label {
     --wr-meter-group-legend-label-font-weight: var(--wr-font-weight-medium);
 
