@@ -574,6 +574,16 @@ export class WrDateRangePicker implements FormValueControl<WrDateRange | null> {
       });
     });
 
+    // By the day they name, not by identity: `[minDate]="today()"` is a new `Date` each pass.
+    const minTime = computed(() => this.minDate()?.getTime());
+    const maxTime = computed(() => this.maxDate()?.getTime());
+    effect(() => {
+      minTime();
+      maxTime();
+      this.dateFilter();
+      untracked(() => this.rereadRefused());
+    });
+
     // A panel that is up when `readonly` turns on has to go, and `disabled` is
     // the same case. The three entrance guards refuse to OPEN the calendar, and
     // the component's whole position on `readonly` — stricter than the single
@@ -851,7 +861,26 @@ export class WrDateRangePicker implements FormValueControl<WrDateRange | null> {
   // Input parsing
 
   private onRangeInput(event: Event, end: RangeEnd): void {
-    const raw = (event.target as HTMLInputElement).value;
+    this.readEnd((event.target as HTMLInputElement).value, end);
+  }
+
+  /** Text refused under the old bounds may be a date the new ones accept. */
+  private rereadRefused(): void {
+    if (this.disabled() || this.readonly()) return;
+    const [refusedStart, refusedEnd] = this.refusals();
+    if (!refusedStart && !refusedEnd) return;
+    if (refusedStart) this.readEnd(this.startText(), 0);
+    if (refusedEnd) this.readEnd(this.endText(), 1);
+
+    // With nobody in the pair, what is now the value is settled as on leaving it.
+    if (this.host.nativeElement.contains(document.activeElement)) return;
+    const [start, finish] = this.commitRange(this.current(), { normalise: true });
+    const [stillStart, stillEnd] = this.refusals();
+    if (!stillStart) this.startText.set(this.display(start));
+    if (!stillEnd) this.endText.set(this.display(finish));
+  }
+
+  private readEnd(raw: string, end: RangeEnd): void {
     (end === 0 ? this.startText : this.endText).set(raw);
 
     const [start, finish] = this.current();

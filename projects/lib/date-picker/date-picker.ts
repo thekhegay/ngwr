@@ -674,6 +674,16 @@ export class WrDatePicker<F extends WrDatePickerValueFormat = 'date'> implements
       });
     });
 
+    // By the day they name, not by identity: `[min]="today()"` is a new `Date` each pass.
+    const minTime = computed(() => this.minDate()?.getTime());
+    const maxTime = computed(() => this.maxDate()?.getTime());
+    effect(() => {
+      minTime();
+      maxTime();
+      this.dateFilter();
+      untracked(() => this.rereadRefused());
+    });
+
     // A panel that is up when `disabled` arrives has to go. `readonly` is
     // deliberately NOT here — this component's contract is that the calendar
     // stays browsable while read-only, and only the write is refused (see
@@ -748,7 +758,18 @@ export class WrDatePicker<F extends WrDatePickerValueFormat = 'date'> implements
   // Template handlers
 
   protected onInput(event: Event): void {
-    const raw = (event.target as HTMLInputElement).value;
+    this.read((event.target as HTMLInputElement).value);
+  }
+
+  /** Text refused under the old bounds may be a date the new ones accept. */
+  private rereadRefused(): void {
+    if (!this.refusal() || this.disabled() || this.readonly()) return;
+    this.read(this.text());
+    // Nobody is typing there, so what is now the value is written canonical.
+    if (!this.refusal() && document.activeElement !== this.inputEl().nativeElement) this.settleText();
+  }
+
+  private read(raw: string): void {
     this.text.set(raw);
     if (!raw) {
       this.commitValue(null);
