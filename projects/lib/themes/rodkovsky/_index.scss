@@ -2100,10 +2100,12 @@ $tinted: ();
 }
 
 #{$scope} .wr-popover-overlay > * {
+  --wr-overlay-arrow-border-width: 3px;
   --wr-popover-border: #{$ink};
 }
 
 #{$scope} .wr-popconfirm {
+  --wr-overlay-arrow-border-width: 3px;
   --wr-popconfirm-border: #{$ink};
 }
 
@@ -2114,6 +2116,7 @@ $tinted: ();
 // Menus. A single 3px frame, and the item under the pointer is a plate. A
 // 3px rule sets a group apart.
 #{$scope} .wr-dropdown-menu {
+  --wr-overlay-arrow-border-width: 3px;
   --wr-dropdown-border: #{$ink};
   --wr-dropdown-padding: 3px;
   --wr-dropdown-font-family: #{$cap};

@@ -24,6 +24,10 @@
 $size: 6px;
 $half: 3px;
 
+/// How thick the two visible faces are: the whole frame of a panel, where a
+/// theme draws one wider than the border.
+$width: var(--wr-overlay-arrow-border-width);
+
 /// Distance from the panel corner for the `-start` / `-end` variants. A theme of
 /// rounder panels moves the arrow past the curve through the property.
 $inset: var(--wr-overlay-arrow-inset);
@@ -84,7 +88,8 @@ $placements: (
   ),
 );
 
-/// Positions the arrow against `$edge`, offset outwards by `$pull`.
+/// Positions the arrow against `$edge`, at `$out` from it, `$middle` from its
+/// centre line.
 ///
 /// `left` / `right` name the panel edge in LTR terms only. Every side-anchored
 /// and `-start` / `-end` placement is expressed as CDK `originX: start | end` —
@@ -98,13 +103,13 @@ $placements: (
 /// wherever the caller feeds `withPositions()` a fallback list whose links each
 /// carry their own `panelClass` — so a flip swaps the modifier and this moves the
 /// arrow with it.
-@mixin at($edge, $align, $pull) {
+@mixin at($edge, $align, $out, $middle) {
   @if $edge == left {
-    inset-inline-start: -$pull;
+    inset-inline-start: $out;
   } @else if $edge == right {
-    inset-inline-end: -$pull;
+    inset-inline-end: $out;
   } @else {
-    #{$edge}: -$pull;
+    #{$edge}: $out;
   }
 
   @if $edge == bottom or $edge == top {
@@ -112,7 +117,7 @@ $placements: (
       // Both halves of the centring pair go logical together, so the arrow
       // stays on the midpoint whichever way the axis runs.
       inset-inline-start: 50%;
-      margin-inline-start: -$half;
+      margin-inline-start: $middle;
     } @else if $align == start {
       inset-inline-start: $inset;
     } @else {
@@ -121,7 +126,7 @@ $placements: (
   } @else {
     @if $align == center {
       top: 50%;
-      margin-top: -$half;
+      margin-top: $middle;
     } @else if $align == start {
       top: $inset;
     } @else {
@@ -149,20 +154,20 @@ $placements: (
 @mixin faces($edge, $color) {
   @if $edge == bottom {
     // rtl-ok: down-right face of a 45°-rotated square — fixed by the rotation
-    border-right: 1px solid $color;
-    border-bottom: 1px solid $color;
+    border-right: $width solid $color;
+    border-bottom: $width solid $color;
   } @else if $edge == top {
     // rtl-ok: up-left face of a 45°-rotated square — fixed by the rotation
-    border-left: 1px solid $color;
-    border-top: 1px solid $color;
+    border-left: $width solid $color;
+    border-top: $width solid $color;
   } @else if $edge == right {
-    border-top: 1px solid $color;
+    border-top: $width solid $color;
     // rtl-ok: down-right face of a 45°-rotated square — fixed by the rotation
-    border-right: 1px solid $color;
+    border-right: $width solid $color;
   } @else {
-    border-bottom: 1px solid $color;
+    border-bottom: $width solid $color;
     // rtl-ok: up-left face of a 45°-rotated square — fixed by the rotation
-    border-left: 1px solid $color;
+    border-left: $width solid $color;
   }
 }
 
@@ -179,10 +184,11 @@ $placements: (
 ///   two read as one shape. A `var()` is fine and preferred.
 /// @param {*} $border - the panel's border colour, or `null` for a panel with no
 ///   border. When set, the two outward faces are painted so the outline reads as
-///   continuous, and the square is pulled one extra pixel outwards so its own
-///   border lines up flush with the panel's instead of leaving the panel border
-///   showing across the arrow's base. A borderless panel has nothing to line up
-///   with, hence the smaller pull.
+///   continuous, `--wr-overlay-arrow-border-width` thick, and the square is
+///   pulled that much further outwards so its own border lines up flush with the
+///   panel's instead of leaving the panel border showing across the arrow's base.
+///   It grows with the width too, so a wider outline keeps its fill. A borderless
+///   panel has nothing to line up with, hence the smaller pull.
 /// @param {Bool} $inert - `true` drops the arrow out of hit-testing. For a
 ///   tooltip, whose arrow overlaps the very control the tooltip describes, so a
 ///   hittable arrow eats clicks meant for it.
@@ -197,6 +203,16 @@ $placements: (
   $inert: false,
   $placements-used: map.keys($placements)
 ) {
+  $side: $size;
+  $out: -$half;
+  $middle: -$half;
+
+  @if $border != null {
+    $side: calc(#{$size} + #{$width} - 1px);
+    $out: calc(-#{$half} - #{$width});
+    $middle: calc(-#{$half} - (#{$width} - 1px) / 2);
+  }
+
   #{$pane} {
     #{$panel} {
       // Containing block for the arrow.
@@ -206,8 +222,8 @@ $placements: (
         content: '';
         display: var(--wr-overlay-arrow-display);
         position: absolute;
-        width: $size;
-        height: $size;
+        width: $side;
+        height: $side;
         background: $background;
         transform: rotate(45deg);
 
@@ -228,17 +244,8 @@ $placements: (
     $edge: list.nth($spec, 1);
     $align: list.nth($spec, 2);
 
-    // A bordered panel pulls one extra pixel, so the square's own border lines
-    // up flush with the panel's instead of leaving the panel border showing
-    // across the arrow's base. A borderless one has nothing to line up with.
-    $pull: $half;
-
-    @if $border != null {
-      $pull: $half + 1px;
-    }
-
     #{$pane}--#{$placement} #{$panel}::after {
-      @include at($edge, $align, $pull);
+      @include at($edge, $align, $out, $middle);
 
       @if $border != null {
         @include faces($edge, $border);

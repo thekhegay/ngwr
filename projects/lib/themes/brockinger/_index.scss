@@ -1655,10 +1655,12 @@ $tinted: ();
 }
 
 #{$scope} .wr-popover-overlay > * {
+  --wr-overlay-arrow-border-width: 2px;
   --wr-popover-border: #{$ink};
 }
 
 #{$scope} .wr-popconfirm {
+  --wr-overlay-arrow-border-width: 2px;
   --wr-popconfirm-border: #{$ink};
 }
 
@@ -1667,6 +1669,7 @@ $tinted: ();
 }
 
 #{$scope} .wr-dropdown-menu {
+  --wr-overlay-arrow-border-width: 2px;
   --wr-dropdown-border: #{$ink};
   --wr-dropdown-padding: 0;
 }
