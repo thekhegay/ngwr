@@ -2193,6 +2193,8 @@ $tinted: ();
 }
 
 #{$scope} .wr-command-palette__option--active {
+  // The row is solid already, and the bar would be a second sliver before it.
+  --wr-color-primary: transparent;
   --wr-command-palette-option-active-bg: #{$ink};
   --wr-command-palette-option-active-color: #{$sheet};
   --wr-command-palette-option-icon-active-color: #{$sheet};

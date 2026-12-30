@@ -2714,3 +2714,13 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 #{$scope} .wr-typeset strong {
   --wr-font-weight-semibold: 700;
 }
+
+// The bar of the active row follows its corners, so those at its start are
+// square: the bar stands straight.
+#{$scope} .wr-command-palette__option.wr-command-palette__option--active {
+  --wr-command-palette-option-radius: 0 3px 12px 0;
+
+  &:dir(rtl) {
+    --wr-command-palette-option-radius: 3px 0 0 12px;
+  }
+}
