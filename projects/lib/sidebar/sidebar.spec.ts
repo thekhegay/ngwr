@@ -1404,6 +1404,10 @@ describe('WrSidebar stylesheet', { timeout: COMPILE_TIMEOUT }, () => {
     expect(rule(css(), '.wr-sidebar__footer')).toContain('padding-block-start: var(--wr-sidebar-slot-gap)');
   });
 
+  it('stands its lines in the middle of a row taller than them', () => {
+    expect(rule(css(), '.wr-sidebar__row')).toContain('align-content: center');
+  });
+
   it('fills a sider it is alone in', () => {
     expect(rule(css(), ':where(.wr-layout-sider > .wr-sidebar:only-child)')).toBe('min-height: 100%;');
   });
