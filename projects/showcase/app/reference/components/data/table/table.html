@@ -46,6 +46,8 @@
             <wr-date-range-picker
               ariaLabel="Due between"
               size="sm"
+              startPlaceholder="From"
+              endPlaceholder="To"
               [value]="value"
               (valueChange)="apply(period($event))"
             />
