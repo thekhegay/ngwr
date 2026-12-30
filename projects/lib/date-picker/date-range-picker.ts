@@ -184,8 +184,9 @@ export class WrDateRangePicker implements FormValueControl<WrDateRange | null> {
   /**
    * Shortest range, in days counting both ends: one day is 1. After the first
    * pick the days that would close a shorter one are disabled, and where the
-   * first day alone is too short, clicking it again unpicks it. Typed text is refused (`minDays`) and a preset
-   * that breaks it is disabled. A value set by the app is shown as it is.
+   * first day alone is too short, clicking it again unpicks it. Typed text is
+   * refused (`minDays`) and a preset that breaks it is disabled. A value set by
+   * the app is shown as it is.
    */
   readonly minDays = input<number | null, unknown>(null, { transform: toDays });
 
@@ -260,9 +261,9 @@ export class WrDateRangePicker implements FormValueControl<WrDateRange | null> {
   /**
    * Whether a date can be typed. `false` sets `inputmode="none"`, so a phone
    * keeps its keyboard down, and refuses typed, pasted and cut text; picking
-   * from the panel stays. Backspace and Delete then clear the end
-   * in that field, and only with
-   * {@link clearable}. The time boxes inside the panel still take typing.
+   * from the panel stays. Backspace and Delete then clear the end in that
+   * field, and only with {@link clearable}. The time boxes inside the panel
+   * still take typing.
    *
    * @default true
    */

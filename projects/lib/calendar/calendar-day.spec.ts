@@ -36,6 +36,18 @@ class Host {
   readonly unit = signal('EUR');
 }
 
+@Component({
+  imports: [WrCalendar, WrCalendarDay],
+  template: `
+    <wr-calendar [date]="date">
+      <ng-template wrCalendarDay><span aria-hidden="true">*</span><span>free</span></ng-template>
+    </wr-calendar>
+  `,
+})
+class Decorated {
+  readonly date = new Date(2025, 0, 15);
+}
+
 describe('ng-template[wrCalendarDay]', () => {
   let fixture: ComponentFixture<Host>;
 
@@ -116,5 +128,14 @@ describe('a calendar with no day template', () => {
     expect(day.hasAttribute('id')).toBe(false);
     expect(day.hasAttribute('aria-labelledby')).toBe(false);
     expect(day.classList.contains('wr-calendar__day--custom')).toBe(false);
+  });
+
+  it('leaves a hidden mark out of the accessible name', async () => {
+    const decorated = TestBed.createComponent(Decorated);
+    const day = await (await TestbedHarnessEnvironment.loader(decorated).getHarness(WrCalendarHarness)).getDay(20);
+
+    expect(await day.getContentText()).toBe('*free');
+    expect(await day.getAccessibleName()).toMatch(/January 20, 2025 free$/);
+    decorated.destroy();
   });
 });
