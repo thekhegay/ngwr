@@ -1614,6 +1614,14 @@ $round-well: (inset 1.5px 1.5px 0 0.5px #{$lo}, inset -1px -1px 0 0.5px #{$hi});
   --wr-gauge-linecap: butt;
 }
 
+#{$scope} .wr-splitter {
+  --wr-splitter-handle-radius: 0px;
+}
+
+#{$scope} .wr-resizable {
+  --wr-resizable-grip-radius: 0px;
+}
+
 #{$scope} .wr-knob__surface {
   --wr-knob-handle-radius: 7px;
   --wr-knob-handle-color: #{$page};

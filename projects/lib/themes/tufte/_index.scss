@@ -1247,6 +1247,14 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-gauge-linecap: butt;
 }
 
+#{$scope} .wr-splitter {
+  --wr-splitter-handle-radius: 0px;
+}
+
+#{$scope} .wr-resizable {
+  --wr-resizable-grip-radius: 0px;
+}
+
 // The ring is 1 unit of the dial's 100, the arc two fifths of its set width,
 // and the handle a bead with the page round it.
 #{$scope} .wr-knob__surface {
