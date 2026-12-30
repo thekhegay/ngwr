@@ -1312,6 +1312,10 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     linear-gradient(light-dark(#fdfdfe, #565c65), light-dark(#cdd3d9, #2d3137));
   --wr-knob-cap-shadow: 0 1px 2px rgb(0 0 0 / 20%);
 
+  .wr-knob__suffix {
+    --wr-knob-suffix-color: #{$ink};
+  }
+
   .wr-knob__surface {
     --wr-knob-handle-color: #ffffff;
     --wr-knob-handle-border: var(--wr-knob-value-color);
@@ -1799,6 +1803,17 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-focus-ring-color: #{$on-row};
 }
 
+// A closed row that is chosen is sunk: faded, white on blue is not read.
+#{$scope} .wr-list__item--selected.wr-list__item--disabled {
+  --wr-disabled-opacity: 1;
+  --wr-list-selected-bg: #{$sunk};
+  --wr-list-selected-color: #{$muted};
+  --wr-list-hover-bg: #{$sunk};
+  --wr-list-active-bg: #{$sunk};
+  --wr-list-aside-color: #{$muted};
+  --wr-color-on-surface-muted: #{$muted};
+}
+
 #{$scope} :is(.wr-tree, .wr-tree-panel) {
   --wr-tree-row-hover-bg: var(--wr-ratzlaff-row-hover);
   --wr-tree-row-selected-bg: var(--wr-ratzlaff-row-flat);
@@ -2126,7 +2141,8 @@ $tag-framed: ".wr-tag--outlined, [outlined]:not([outlined='false'])";
 $tag-quiet: ".wr-tag--transparent, [transparent]:not([transparent='false'])";
 
 #{$scope} .wr-tag {
-  --wr-tag-bg: #{$plastic};
+  // The plate, not the plastic: the ink of a tag holds on it in the dark.
+  --wr-tag-bg: var(--wr-ratzlaff-plate);
   --wr-tag-border: #{$plastic-edge};
   --wr-tag-color: #{$ink};
   --wr-tag-radius: var(--wr-border-radius-pill);

@@ -113,6 +113,16 @@ $colored: ();
   $colored: list.append($colored, string.unquote(".wr-btn--#{$name}, [color='#{$name}']"), comma);
 }
 
+// The ink of a pressed ghost button is short of 4.5:1 on its fill.
+#{$scope} .wr-btn:is(.wr-btn--primary, [color='primary']):is(#{$ghost}):active {
+  --wr-btn-color: color-mix(in srgb, var(--wr-color-primary-ink) 88%, var(--wr-color-on-surface));
+}
+
+// A loading tag keeps its ink.
+#{$scope} .wr-tag {
+  --wr-tag-loading-opacity: 1;
+}
+
 // The buttons that move rows in a transfer are outlined in the primary: they are
 // neutral keys here.
 $move: '.wr-transfer__move';
