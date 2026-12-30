@@ -413,3 +413,12 @@ describe('the chosen segment of rodkovsky', () => {
     );
   });
 });
+
+describe('the small buttons of a howlivan speed dial', () => {
+  it('keep their fill inside the border, so no line shows round the bevel', () => {
+    const action = themeSheet('howlivan').of('.wr-speed-dial__action');
+    expect(action.get('--wr-speed-dial-action-bg')).toBe('var(--wr-howlivan-page) padding-box');
+    expect(action.get('--wr-speed-dial-action-hover-bg')).toBe('var(--wr-howlivan-hi2) padding-box');
+    expect(action.get('--wr-speed-dial-action-border')).toBe('transparent');
+  });
+});
