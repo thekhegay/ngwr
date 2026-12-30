@@ -211,7 +211,7 @@ export const UPDATED = {
   "reference/components/speed-dial": "17.0.0",
   "reference/components/splitter": "17.0.0",
   "reference/components/statistic": "17.4.0",
-  "reference/components/stepper": "17.7.0",
+  "reference/components/stepper": "17.15.0",
   "reference/components/switch": "17.2.0",
   "reference/components/table": "17.15.0",
   "reference/components/tabs": "17.0.0",
