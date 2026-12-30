@@ -317,6 +317,14 @@ $roles: (
   @return radial-gradient(circle, #{$color} calc(#{$radius} - 0.5px), #{$behind} #{$radius});
 }
 
+// A plate of `$fill` for a part with no hook for a line: the black line of the
+// light scheme is the ground under a fill 2px smaller, and in the dark scheme
+// the ground is the fill itself.
+@function plate($fill) {
+  @return linear-gradient(#{$fill}, #{$fill}) center / calc(100% - 4px) calc(100% - 4px) no-repeat,
+    light-dark(#111111, #{$fill});
+}
+
 // The slit of a flap, `$width` across its middle, over the flap itself.
 @function flap($width: 2px) {
   @return linear-gradient(
@@ -1210,6 +1218,10 @@ $blank: "[placeholder='']:not(:disabled, [readonly])";
   --wr-editor-tool-active-color: #{$on-main};
 }
 
+#{$scope} .wr-btn.wr-editor__tool.wr-editor__tool--active {
+  --wr-btn-shadow: #{inset($edge, 2px)};
+}
+
 #{$scope} .wr-editor:not(.wr-editor--flat) {
   --wr-editor-bg: #{$card};
   --wr-editor-border: var(--wr-wisskho-field-edge);
@@ -1526,7 +1538,8 @@ $blank: "[placeholder='']:not(:disabled, [readonly])";
 // and a straight handle of 14 by 28 in the ink.
 #{$scope} .wr-slider {
   --wr-slider-track: #{$card};
-  --wr-slider-fill: #{$main};
+  // The fill lies over the line of the track, so it draws the line again.
+  --wr-slider-fill: linear-gradient(#{$line} 2px, transparent 0 calc(100% - 2px), #{$line} 0), #{$main};
   --wr-slider-track-height: 14px;
   --wr-slider-track-radius: 0px;
   --wr-slider-track-shadow: #{inset($line, 2px)};
@@ -1561,6 +1574,7 @@ $blank: "[placeholder='']:not(:disabled, [readonly])";
 
   // On its side the handle lies across the track.
   &:is(.wr-slider--vertical, [orientation='vertical']) {
+    --wr-slider-fill: linear-gradient(90deg, #{$line} 2px, transparent 0 calc(100% - 2px), #{$line} 0), #{$main};
     --wr-slider-thumb-width: 1.75rem;
     --wr-slider-thumb-height: 0.875rem;
 
@@ -2068,7 +2082,7 @@ $blank: "[placeholder='']:not(:disabled, [readonly])";
   --wr-bottom-nav-border: #{$line};
   --wr-bottom-nav-current-color: #{$on-main};
   --wr-bottom-nav-current-icon-color: #{$on-main};
-  --wr-bottom-nav-current-bg: #{$main};
+  --wr-bottom-nav-current-bg: #{plate($main)};
   --wr-bottom-nav-pill-radius: 0px;
   --wr-bottom-nav-row-radius: 0px;
   --wr-bottom-nav-row-hover-bg: #{$sunk};
@@ -2089,6 +2103,7 @@ $blank: "[placeholder='']:not(:disabled, [readonly])";
   --wr-list-active-bg: #{$hair};
   --wr-list-selected-bg: #{$main-soft};
   --wr-list-selected-color: #{$ink};
+  --wr-list-selected-font-weight: 700;
   --wr-list-aside-color: #{$muted};
 }
 
@@ -2124,6 +2139,9 @@ $blank: "[placeholder='']:not(:disabled, [readonly])";
 
 #{$scope} .wr-mention-panel {
   --wr-mention-panel-border: #{$line};
+  --wr-mention-panel-radius: 0px;
+  --wr-mention-panel-shadow: #{frame($line)};
+  --wr-mention-panel-list-padding-y: 0px;
 }
 
 #{$scope} .wr-mention-panel__option {
@@ -2263,11 +2281,9 @@ $blank: "[placeholder='']:not(:disabled, [readonly])";
   --wr-tooltip-radius: 0px;
 }
 
-// Charts. A bar is straight, on an axis of 3px, in a black line of 2px in the
-// light scheme, which tells a yellow one from the page. The pieces of a pile
-// are 2px apart. A line is 4px with straight ends and no wash under it, and
-// the number of a ring is bold.
-$bar-line: inset 0 0 0 2px #{$edge};
+// Charts. A bar is straight, on an axis of 3px. The pieces of a pile are 2px
+// apart. A line is 4px with straight ends and no wash under it, and the number
+// of a ring is bold.
 
 #{$scope} .wr-bar-chart {
   --wr-chart-zero-width: 3px;
@@ -2275,7 +2291,6 @@ $bar-line: inset 0 0 0 2px #{$edge};
   --wr-bar-chart-halo: #{$ground};
   --wr-bar-chart-plot-gap: 14px;
   --wr-bar-chart-bar-max-size: 5rem;
-  --wr-bar-chart-bar-shadow: #{$bar-line};
 
   .wr-bar-chart__plot {
     --wr-bar-chart-plot-border: #{$line};
@@ -2289,32 +2304,37 @@ $bar-line: inset 0 0 0 2px #{$edge};
 // The component draws 1px past the end of each inner piece of a pile.
 #{$scope} .wr-bar-chart:not(.wr-bar-chart--horizontal) {
   .wr-bar-chart__side > .wr-bar-chart__series-bar:not(:last-child) {
-    --wr-bar-chart-bar-shadow: #{$bar-line}, 0 -2px 0 0 var(--wr-bar-chart-separator);
+    --wr-bar-chart-bar-shadow: 0 -2px 0 0 var(--wr-bar-chart-separator);
   }
 
   .wr-bar-chart__side--down > .wr-bar-chart__series-bar:not(:last-child) {
-    --wr-bar-chart-bar-shadow: #{$bar-line}, 0 2px 0 0 var(--wr-bar-chart-separator);
+    --wr-bar-chart-bar-shadow: 0 2px 0 0 var(--wr-bar-chart-separator);
   }
 }
 
 #{$scope} .wr-bar-chart.wr-bar-chart--horizontal {
   // rtl-ok: the offset of a shadow is physical, and `:dir(rtl)` mirrors it.
   .wr-bar-chart__side > .wr-bar-chart__series-bar:not(:last-child) {
-    --wr-bar-chart-bar-shadow: #{$bar-line}, 2px 0 0 0 var(--wr-bar-chart-separator);
+    --wr-bar-chart-bar-shadow: 2px 0 0 0 var(--wr-bar-chart-separator);
 
     &:dir(rtl) {
-      --wr-bar-chart-bar-shadow: #{$bar-line}, -2px 0 0 0 var(--wr-bar-chart-separator);
+      --wr-bar-chart-bar-shadow: -2px 0 0 0 var(--wr-bar-chart-separator);
     }
   }
 
   // rtl-ok: the offset of a shadow is physical, and `:dir(rtl)` mirrors it.
   .wr-bar-chart__side--down > .wr-bar-chart__series-bar:not(:last-child) {
-    --wr-bar-chart-bar-shadow: #{$bar-line}, -2px 0 0 0 var(--wr-bar-chart-separator);
+    --wr-bar-chart-bar-shadow: -2px 0 0 0 var(--wr-bar-chart-separator);
 
     &:dir(rtl) {
-      --wr-bar-chart-bar-shadow: #{$bar-line}, 2px 0 0 0 var(--wr-bar-chart-separator);
+      --wr-bar-chart-bar-shadow: 2px 0 0 0 var(--wr-bar-chart-separator);
     }
   }
+}
+
+// The colour of a bar is inline, so a yellow one is found by the role it names.
+#{$scope} .wr-bar-chart__bar[style*='--wr-color-primary)'] {
+  --wr-bar-chart-bar-shadow: inset 0 0 0 2px #{$edge};
 }
 
 #{$scope} .wr-line-chart {
@@ -2478,6 +2498,11 @@ $bar-line: inset 0 0 0 2px #{$edge};
   }
 }
 
+// A yellow count is a yellow plate: the black line is drawn inside it.
+#{$scope} .wr-badge.wr-badge--primary:not(.wr-badge--outlined, .wr-badge--dot) {
+  --wr-badge-shadow: #{inset($edge, 2px)}, 0 0 0 2px #{$ground};
+}
+
 @each $name in $intents {
   #{$scope} .wr-badge.wr-badge--outlined.wr-badge--#{$name} {
     --wr-badge-border: var(--wr-color-#{$name}-ink);
@@ -2533,6 +2558,16 @@ $bar-line: inset 0 0 0 2px #{$edge};
     --wr-avatar-initials-color: var(--wr-color-#{$name}-contrast);
     --wr-avatar-content-color: var(--wr-color-#{$name}-contrast);
   }
+}
+
+#{$scope} .wr-avatar.wr-avatar--tint-primary:not(.wr-avatar--loaded) {
+  --wr-avatar-ring: #{$edge};
+  --wr-avatar-ring-width: 2px;
+}
+
+// The reader's own message is a yellow plate.
+#{$scope} .wr-comment.wr-comment--end {
+  --wr-comment-bubble-shadow: #{inset($edge, 2px)};
 }
 
 #{$scope} .wr-avatar-group {
@@ -2612,6 +2647,12 @@ $bar-line: inset 0 0 0 2px #{$edge};
   --wr-dialog-title-bg: #{$page};
   --wr-dialog-title-color: #{$ink};
   --wr-dialog-border: #{$page};
+  // The sign of a question stands on the head, so it takes the ink of its
+  // role there.
+  --wr-dialog-intent-info: var(--wr-color-info-ink);
+  --wr-dialog-intent-success: var(--wr-color-success-ink);
+  --wr-dialog-intent-warning: var(--wr-color-warning-ink);
+  --wr-dialog-intent-danger: var(--wr-color-danger-ink);
 }
 
 #{$scope} .wr-drawer__panel {
@@ -2684,7 +2725,7 @@ $bar-line: inset 0 0 0 2px #{$edge};
   --wr-dropdown-item-font-size: 1rem;
   --wr-dropdown-item-line-height: 1.5rem;
   --wr-dropdown-item-color: #{$ink};
-  --wr-dropdown-item-bg-hover: #{$main};
+  --wr-dropdown-item-bg-hover: #{plate($main)};
   --wr-dropdown-item-icon-color: #{$ink};
   --wr-dropdown-item-chevron-color: #{$muted};
   --wr-dropdown-item-check-color: #{$ink};
@@ -2734,7 +2775,7 @@ $bar-line: inset 0 0 0 2px #{$edge};
   --wr-context-menu-item-line-height: 1.5rem;
   --wr-context-menu-item-color: #{$ink};
   --wr-context-menu-item-disabled-color: #{$muted};
-  --wr-context-menu-item-hover-bg: #{$main};
+  --wr-context-menu-item-hover-bg: #{plate($main)};
   --wr-context-menu-item-hover-color: #{$on-main};
   --wr-context-menu-item-chevron-hover-color: #{$on-main};
   --wr-focus-ring-offset: -2px;
@@ -2783,7 +2824,7 @@ $bar-line: inset 0 0 0 2px #{$edge};
 // main colour, which is its own mark, so the bar before it is not drawn.
 #{$scope} .wr-command-palette__option--active {
   --wr-color-primary: transparent;
-  --wr-command-palette-option-active-bg: #ffd200;
+  --wr-command-palette-option-active-bg: #{plate(#ffd200)};
   --wr-command-palette-option-active-color: #111111;
   --wr-command-palette-option-icon-active-color: #111111;
 
@@ -2792,8 +2833,8 @@ $bar-line: inset 0 0 0 2px #{$edge};
   }
 }
 
-// What opens from a field: the pointer sinks a row, and the chosen one is
-// tinted with a bold word.
+// What opens from a field: the row under the pointer is the plate of a menu,
+// and the chosen one is tinted with a bold word.
 #{$scope} .wr-select-panel {
   --wr-select-panel-border: #{$line};
   --wr-select-panel-padding: 0px;
@@ -2810,12 +2851,20 @@ $bar-line: inset 0 0 0 2px #{$edge};
 
 #{$scope} .wr-option {
   --wr-option-color: #{$ink};
-  --wr-option-hover-bg: #{$sunk};
+  --wr-option-hover-bg: #{plate($main)};
   --wr-option-selected-bg: #{$main-soft};
   --wr-option-selected-color: #{$ink};
   --wr-option-font-weight: 700;
-  --wr-option-cursor: #{$main-ink};
+  --wr-option-cursor: #{$on-main};
   --wr-option-disabled-color: #{$muted};
+
+  &:is(:hover, .wr-option--active):not(.wr-option--selected, .wr-option--disabled) {
+    --wr-option-color: #{$on-main};
+  }
+
+  &.wr-option--selected {
+    --wr-option-cursor: #{$main-ink};
+  }
 }
 
 #{$scope} .wr-option-group {
@@ -2839,10 +2888,15 @@ $bar-line: inset 0 0 0 2px #{$edge};
 
 #{$scope} .wr-cascader__opt {
   --wr-cascader-opt-radius: 0px;
-  --wr-cascader-opt-hover-bg: #{$sunk};
+  --wr-cascader-opt-hover-bg: #{plate($main)};
   --wr-cascader-opt-active-bg: #{$main-soft};
   --wr-cascader-opt-active-color: #{$ink};
   --wr-cascader-opt-active-font-weight: 700;
+
+  &:hover:not(.wr-cascader__opt--active, .wr-cascader__opt--disabled) {
+    --wr-cascader-opt-color: #{$on-main};
+    --wr-cascader-opt-arrow-color: #{$on-main};
+  }
 }
 
 // What floats with no veil under it is the card in the line of 2px, under a
@@ -2859,6 +2913,32 @@ $bar-line: inset 0 0 0 2px #{$edge};
 
 #{$scope} .wr-window__title {
   --wr-window-title-font-weight: 700;
+}
+
+// The strip of windows is a card in the line of 2px, and the tab of the window
+// at work is underlined in the ink.
+#{$scope} .wr-window-taskbar__rail {
+  --wr-window-taskbar-rail-border: #{$line};
+  --wr-window-taskbar-rail-radius: 0px;
+  --wr-window-taskbar-rail-shadow: #{frame($line)};
+}
+
+#{$scope} .wr-window-taskbar__tab {
+  --wr-window-taskbar-tab-radius: 0px;
+  --wr-window-taskbar-tab-active-bg: #{$sunk};
+  --wr-window-taskbar-tab-active-indicator: #{$main-ink};
+  --wr-window-taskbar-tab-hover-bg: #{$sunk};
+}
+
+// A graph: cards in the line, joined by the muted, and what is chosen or
+// linked is drawn in the ink of the main colour, which yellow on a card is not.
+#{$scope} .wr-graph {
+  --wr-graph-card-border: #{$line};
+  --wr-graph-edge-color: #{$muted};
+  --wr-graph-node-hover-shadow: #{frame($line)};
+  --wr-graph-selected-ring-color: #{$main-ink};
+  --wr-graph-linked-edge-color: #{$main-ink};
+  --wr-graph-control-border: #{$line};
 }
 
 // What loads is sunk, or the tint of its role.

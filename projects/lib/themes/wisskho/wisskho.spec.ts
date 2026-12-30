@@ -296,8 +296,10 @@ describe('wisskho theme', { timeout: COMPILE_TIMEOUT }, () => {
       expect(tag[0].selector).toContain(':not(.wr-tag--outlined');
     });
 
-    it('keeps the line round a bar of a chart, a floating button and a button on a picture', () => {
-      expect(themeOf('.wr-bar-chart').get('--wr-bar-chart-bar-shadow')).toBe(`inset 0 0 0 2px ${EDGE}`);
+    it('keeps the line round a yellow bar of a chart, a floating button and a button on a picture', () => {
+      expect(themeOf('.wr-bar-chart__bar[style*="--wr-color-primary)"]').get('--wr-bar-chart-bar-shadow')).toBe(
+        `inset 0 0 0 2px ${EDGE}`
+      );
       expect(themeOf('.wr-speed-dial').get('--wr-speed-dial-shadow')).toBe(`inset 0 0 0 2px ${EDGE}`);
       expect(themeOf('.wr-back-top').get('--wr-back-top-shadow')).toBe(`inset 0 0 0 2px ${EDGE}`);
       const live = themeOf('.wr-carousel__nav:hover:not([aria-disabled=true])');
@@ -306,14 +308,16 @@ describe('wisskho theme', { timeout: COMPILE_TIMEOUT }, () => {
     });
 
     it('is the row under the pointer of a menu, and a removal is red with a white word', () => {
+      // The fill is drawn 2px inside a ground that is black in light and the fill in dark.
+      const plate = `linear-gradient(${MAIN}, ${MAIN}) center/calc(100% - 4px) calc(100% - 4px) no-repeat, light-dark(#111111, ${MAIN})`;
       const item = themeOf('.wr-dropdown-item');
-      expect(item.get('--wr-dropdown-item-bg-hover')).toBe(MAIN);
+      expect(item.get('--wr-dropdown-item-bg-hover')).toBe(plate);
       const live = themeOf('.wr-dropdown-item:is(:hover, :focus-visible):not(.wr-dropdown-item--disabled)');
       expect(live.get('--wr-dropdown-item-color')).toBe(ON_MAIN);
       const removal = themeOf('.wr-dropdown-item.wr-dropdown-item--danger:not(.wr-dropdown-item--disabled)');
       expect(removal.get('--wr-dropdown-item-bg-hover')).toBe('#b3141c');
       expect(contrast('#ffffff', '#b3141c')).toBeGreaterThanOrEqual(4.5);
-      expect(themeOf('.wr-context-menu-item').get('--wr-context-menu-item-hover-bg')).toBe(MAIN);
+      expect(themeOf('.wr-context-menu-item').get('--wr-context-menu-item-hover-bg')).toBe(plate);
       expect(themeOf('.wr-dropdown-menu').get('--wr-dropdown-padding')).toBe('0px');
     });
   });
