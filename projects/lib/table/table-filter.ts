@@ -5,13 +5,15 @@
  * found in the LICENSE file at https://github.com/thekhegay/ngwr/blob/main/LICENSE
  */
 
-import { Component, ViewEncapsulation, computed, input, output, signal } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import { Component, type TemplateRef, ViewEncapsulation, computed, input, output, signal } from '@angular/core';
 
 import { WrDropdown, WrDropdownMenu } from 'ngwr/dropdown';
 import { useI18nFormatter, useI18nText } from 'ngwr/i18n';
+import { WrPopover } from 'ngwr/popover';
 import { wrIsComposing, wrCheckStyles, wrFoldSearchText } from 'ngwr/utils';
 
-import type { WrTableFilterItem } from './types';
+import type { WrTableColumnFilterContext, WrTableFilterItem } from './types';
 
 /**
  * Bumped on every selection change, by EVERY filter.
@@ -41,7 +43,7 @@ export function markFilterSelectionChanged(): void {
   templateUrl: './table-filter.html',
   encapsulation: ViewEncapsulation.None,
   host: { class: 'wr-table-filter', '[class]': 'classes()' },
-  imports: [WrDropdown, WrDropdownMenu],
+  imports: [NgTemplateOutlet, WrDropdown, WrDropdownMenu, WrPopover],
 })
 export class WrTableFilter {
   constructor() {
@@ -98,6 +100,25 @@ export class WrTableFilter {
   /** Fires whenever the selection changes. */
   readonly selectionChange = output<readonly WrTableFilterItem[]>();
 
+  /** The `[wrTableColumnFilter]` template drawn in place of the checkbox list. */
+  readonly template = input<TemplateRef<WrTableColumnFilterContext> | null>(null);
+
+  /** The value of that filter, `null` while it is not set. */
+  readonly value = input<unknown>(null);
+
+  /** Fires when the template applies or clears its value. */
+  readonly valueApplied = output<unknown>();
+
+  private readonly apply = (value: unknown): void => this.valueApplied.emit(value);
+  private readonly reset = (): void => this.valueApplied.emit(null);
+
+  protected readonly context = computed<WrTableColumnFilterContext>(() => ({
+    $implicit: this.value(),
+    value: this.value(),
+    apply: this.apply,
+    reset: this.reset,
+  }));
+
   protected readonly query = signal('');
 
   /** Filtered + selection-tracked view of items. */
@@ -109,6 +130,7 @@ export class WrTableFilter {
   });
 
   protected readonly selectedCount = computed(() => {
+    if (this.template()) return this.value() === null ? 0 : 1;
     selectionVersion();
     return this.items().filter(i => i.selected).length;
   });
@@ -147,6 +169,12 @@ export class WrTableFilter {
    */
   protected onSearchKeydown(event: KeyboardEvent): void {
     if (wrIsComposing(event)) event.stopPropagation();
+  }
+
+  /** The button leaves the panel with the value, and would take the focus with it. */
+  protected onValueReset(event: Event): void {
+    (event.currentTarget as Element).closest<HTMLElement>('.cdk-overlay-pane')?.focus({ preventScroll: true });
+    this.reset();
   }
 
   protected onToggle(item: WrTableFilterItem): void {

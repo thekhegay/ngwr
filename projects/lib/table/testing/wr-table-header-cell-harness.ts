@@ -112,9 +112,28 @@ export class WrTableHeaderCellHarness extends ComponentHarness {
     await button.click();
   }
 
-  /** Whether the column offers a filter dropdown (its definition carries a NON-EMPTY `filterItems`). */
+  /**
+   * Whether the column offers a filter: a NON-EMPTY `filterItems` in its
+   * definition, or a `[wrTableColumnFilter]` template.
+   */
   async isFilterable(): Promise<boolean> {
     return (await this.locatorForOptional('wr-table-filter')()) !== null;
+  }
+
+  /** Whether the column is filtered right now: a ticked item, or a value from its own filter. */
+  async isFilterActive(): Promise<boolean> {
+    const filter = await this.locatorForOptional('wr-table-filter')();
+    return filter !== null && (await filter.hasClass('wr-table-filter--active'));
+  }
+
+  /**
+   * Clicks the filter trigger, which opens the panel or closes an open one. The
+   * panel is in the overlay container: read it through the document root loader.
+   */
+  async openFilter(): Promise<void> {
+    const trigger = await this.locatorForOptional('.wr-table-filter__trigger')();
+    if (!trigger) throw new Error(`WrTableHeaderCellHarness.openFilter(): "${await this.getText()}" has no filter.`);
+    await trigger.click();
   }
 
   /** Which edge the column is frozen against, or `null` when it scrolls with the rest. */

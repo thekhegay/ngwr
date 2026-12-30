@@ -16,6 +16,7 @@ export type {
   WrTableTruncate,
 } from './table-columns';
 export type { WrTableCellContext } from './table-cell-context';
+export type { WrTableColumnFilterContext } from './table-column-filter-context';
 export type { WrTableCellEdit } from './table-cell-edit';
 export type { WrTableChooserColumn } from './table-chooser-column';
 export type { WrTableEditCellContext } from './table-edit-cell-context';

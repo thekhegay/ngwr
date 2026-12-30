@@ -1803,8 +1803,8 @@ export const API = {
     { name: "selectedLabel", description: "Text of the selection bar's count, with `{{count}}` where the number goes. Falls back to `table.selected`.", type: "string | null", default: "null" },
     { name: "clearSelectionLabel", description: "Text of the selection bar's clear button. Falls back to `table.clearSelection`.", type: "string | null", default: "null" },
     { name: "columnsLabel", description: "Text of the column chooser's button and name of its panel. Falls back to `table.columns`.", type: "string | null", default: "null" },
-    { name: "(filterChange)", description: "Fires whenever a column's filter selection changes.", type: "WrTableFilterChange" },
-    { name: "state", description: "Restores the table in one write: the sort, each column's filter selection, the page, the page size, the column order and the hidden columns. A saved view binds here. It is applied when the bound object changes, so hand it a new object to restore the same view a second time; a key left out keeps what the table has. The models it writes fire their own `*Change`, and `pageSizeChange` fires for a new size; `filterChange` and `stateChange` do not, since the host already holds what it restored. A restored filter also applies to `filterItems` that arrive later or are rebuilt with no `selected` of their own, until the reader changes it. Pairs with `stateChange` as `[(state)]`.", type: "Partial<WrTableState> | null", default: "null" },
+    { name: "(filterChange)", description: "Fires when a column's filter selection, or the value of its `[wrTableColumnFilter]`, changes.", type: "WrTableFilterChange" },
+    { name: "state", description: "Restores the table in one write: the sort, each column's filter selection and filter value, the page, the page size, the column order and the hidden columns. A saved view binds here. It is applied when the bound object changes, so hand it a new object to restore the same view a second time; a key left out keeps what the table has. The models it writes fire their own `*Change`, and `pageSizeChange` fires for a new size; `filterChange` and `stateChange` do not, since the host already holds what it restored. A restored filter also applies to `filterItems` that arrive later or are rebuilt with no `selected` of their own, until the reader changes it. Pairs with `stateChange` as `[(state)]`.", type: "Partial<WrTableState> | null", default: "null" },
     { name: "(stateChange)", description: "Fires with the whole state after a change the reader makes: a sort, a filter, a page, a page size, a column drag, a column shown or hidden. One action is one event, so a new page size that also moves the page fires once. A write from the host, through `state` or a model, does not fire.", type: "WrTableState" },
     { name: "(rowClick)", description: "Fires when a body row is clicked, with the row, its index in `items` and the click. Group bands, summary rows and detail rows do not fire it. A click on an interactive element inside the row is that element's own and does not fire: a button, a link, a form field, a label, `[role=button]`, editable content, the table's own toggles and its selection and expand cells. Mark anything else with the `wrTableIgnoreRowClick` attribute, which needs no import: `<app-menu wrTableIgnoreRowClick />`. Pointer only: a row takes no focus and no key for it, so give the same action a control of its own in the row (a link or a button in a cell) for keyboard and screen reader users, or use `rowLink` when the row leads to a URL. The table adds no cursor either: style `.wr-table__tr--clickable`. While it is bound the rows wear `wr-table__tr--clickable` and tint on hover. A row with a `rowLink` does not fire it for a click that follows the link.", type: "WrTableRowClick<T>" },
     { name: "rowLink", description: "Makes a row a link: a function from the row to its href, or to `null` for a row that leads nowhere. Each linked row renders one real `<a>` laid under its cells, so Enter, middle click, ctrl / cmd click and \"copy link\" work anywhere on the row, and the row is one tab stop. The link is named by the row's label cell: the tree column in tree mode, else the first column. Controls in the row stay their own: the same list `rowClick` skips, with `wrTableIgnoreRowClick` for anything else. A plain href loads the page. In a routed app add `WrTableRouting` from `ngwr/table/router` to the table, and the value becomes a router link: a URL string or an array of commands. Linked rows wear `wr-table__tr--link` and tint on hover.", type: "WrTableRowLink<T> | null", default: "null" },
@@ -1837,6 +1837,10 @@ export const API = {
     { name: "showAllLabel", description: "Text of the \"Show all\" row. Falls back to `table.showAllColumns`.", type: "string | null", default: "null" },
     { name: "ariaLabel", description: "Accessible name of the list. Falls back to `table.columns`.", type: "string | null", default: "null" },
   ],
+  // <ng-template[wrTableColumnFilter]>
+  WrTableColumnFilter: [
+    { name: "wrTableColumnFilter", description: "Column key the filter belongs to.", type: "string", required: true },
+  ],
   // <[wrTableEditCell]>
   WrTableEditCell: [
     { name: "wrTableEditCell", description: "Column key the editor applies to.", type: "K", required: true },
@@ -1851,6 +1855,9 @@ export const API = {
     { name: "resetLabel", description: "Label of the clear-selection button. Falls back to `table.reset`.", type: "string | null", default: "null" },
     { name: "items", description: "The values the column can be filtered by. Shown as a checkbox list, so pass the distinct values rather than one entry per row.", type: "readonly WrTableFilterItem[]", required: true },
     { name: "(selectionChange)", description: "Fires whenever the selection changes.", type: "readonly WrTableFilterItem[]" },
+    { name: "template", description: "The `[wrTableColumnFilter]` template drawn in place of the checkbox list.", type: "TemplateRef<WrTableColumnFilterContext> | null", default: "null" },
+    { name: "value", description: "The value of that filter, `null` while it is not set.", type: "unknown", default: "null" },
+    { name: "(valueApplied)", description: "Fires when the template applies or clears its value.", type: "unknown" },
   ],
   // <ng-template[wrTableSelectionBar]>
   WrTableSelectionBar: [

@@ -1,6 +1,7 @@
 export { WrTable } from './table';
 export { WrTableCell } from './table-cell';
 export { WrTableColumnChooser } from './table-column-chooser';
+export { WrTableColumnFilter } from './table-column-filter';
 export { WrTableEditCell } from './table-edit-cell';
 export { WrTableExpand } from './table-expand';
 export { WrTableGroupHeader } from './table-group-header';
@@ -15,6 +16,7 @@ export type {
   WrTableChooserColumn,
   WrTableColumn,
   WrTableColumnAlign,
+  WrTableColumnFilterContext,
   WrTableColumns,
   WrTableCsvOptions,
   WrTableEditCellContext,
