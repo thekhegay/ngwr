@@ -3346,13 +3346,14 @@ $title-bar: #{$bar} 3px 3px / calc(100% - 6px) 1.625rem no-repeat;
   }
 }
 
+// The fill stops at the border, which is not seen: the relief is the edge.
 #{$scope} .wr-speed-dial__action {
   --wr-speed-dial-action-radius: 0px;
-  --wr-speed-dial-action-bg: #{$page};
+  --wr-speed-dial-action-bg: #{$page} padding-box;
   --wr-speed-dial-action-color: #{$ink};
   --wr-speed-dial-action-border: transparent;
   --wr-speed-dial-action-shadow: #{$raise};
-  --wr-speed-dial-action-hover-bg: #{$hi2};
+  --wr-speed-dial-action-hover-bg: #{$hi2} padding-box;
   --wr-speed-dial-action-hover-color: #{$ink};
   --wr-speed-dial-action-hover-border: transparent;
 
