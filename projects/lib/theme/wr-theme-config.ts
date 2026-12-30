@@ -19,8 +19,8 @@ export type WrResolvedTheme = 'light' | 'dark';
 /**
  * A theme by name. The library ships `ramsive`, `brockinger`, `rodkovsky`,
  * `danneburn`, `tanakoike`, `beckston`, `ratzlaff`, `kare`, `tufte`, `yamaeda`,
- * `imhof`, `howlivan` and `oxendrup`, each as `ngwr/themes/<name>`; any other
- * string names a theme of the app's own.
+ * `imhof`, `howlivan`, `oxendrup` and `dreybass`, each as `ngwr/themes/<name>`;
+ * any other string names a theme of the app's own.
  */
 export type WrThemeName =
   | 'ramsive'
@@ -36,6 +36,7 @@ export type WrThemeName =
   | 'imhof'
   | 'howlivan'
   | 'oxendrup'
+  | 'dreybass'
   | (string & {});
 
 /**

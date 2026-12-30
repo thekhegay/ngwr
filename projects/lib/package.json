@@ -1071,6 +1071,9 @@
     },
     "./themes/oxendrup": {
       "sass": "./themes/oxendrup/_index.scss"
+    },
+    "./themes/dreybass": {
+      "sass": "./themes/dreybass/_index.scss"
     }
   }
 }
