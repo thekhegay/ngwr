@@ -260,6 +260,16 @@ export class WrFileUpload implements FormValueControl<File | readonly File[] | n
     return label === '' ? null : label;
   });
 
+  /**
+   * A read-only zone takes no file, so the built-in invitation goes. It stays
+   * where it is all the zone has for a name.
+   */
+  protected readonly quiet = computed(
+    () =>
+      this.readonly() &&
+      [this.zoneName(), this.ariaLabel(), this.fieldAria.labelledBy(), this.helperText()].some(Boolean)
+  );
+
   /** Primary call-to-action label. Falls back to `fileUpload.browse`. */
   readonly pickLabel = input<string | null>(null);
 
