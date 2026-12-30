@@ -1313,10 +1313,15 @@ $bang:
 // The colours of a knob are inputs that default to two roles: here the ring
 // is ink and the arc red.
 #{$scope} .wr-knob {
+  --wr-knob-linecap: butt;
   --wr-border-base: #{$ink};
   --wr-color-primary: #{$red-big};
   --wr-knob-font-family: #{$cap};
   --wr-knob-cap-bg: #{$sheet};
+}
+
+#{$scope} .wr-gauge {
+  --wr-gauge-linecap: butt;
 }
 
 // A bar of slanted stripes in a 3px frame, 2px clear of it. The running bar

@@ -8,6 +8,8 @@
 .wr-gauge {
   --wr-gauge-font-family: var(--wr-font-family-base);
   --wr-gauge-color: var(--wr-color-on-surface);
+  // The ends of the track and of the value.
+  --wr-gauge-linecap: round;
   --wr-gauge-text-padding-bottom: var(--wr-space-sm);
   // The headline figure of a radial chart, the size the donut prints its centre value at.
   --wr-gauge-text-font-size: var(--wr-text-xl);
@@ -30,6 +32,12 @@
     display: block;
     width: 100%;
     height: auto;
+  }
+
+  // Over the template's own `stroke-linecap`, which any declaration beats.
+  &__track,
+  &__value {
+    stroke-linecap: var(--wr-gauge-linecap);
   }
 
   &__text {

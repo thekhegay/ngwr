@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2906 hook(s) across 123 page(s). A property is here only when the
+ * 2907 hook(s) across 123 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 97 declaration(s) are one component setting
@@ -493,6 +493,7 @@ export const CSS_VARS = {
     vars: [
       { name: "--wr-gauge-color", default: "var(--wr-color-on-surface)", scope: ".wr-gauge" },
       { name: "--wr-gauge-font-family", default: "var(--wr-font-family-base)", scope: ".wr-gauge" },
+      { name: "--wr-gauge-linecap", default: "round", scope: ".wr-gauge" },
       { name: "--wr-gauge-suffix-color", default: "var(--wr-chart-label)", scope: ".wr-gauge" },
       { name: "--wr-gauge-suffix-font-size", default: "var(--wr-text-sm)", scope: ".wr-gauge" },
       { name: "--wr-gauge-suffix-font-weight", default: "var(--wr-font-weight-medium)", scope: ".wr-gauge" },
