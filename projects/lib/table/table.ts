@@ -1915,13 +1915,12 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
       onCleanup(() => observer.disconnect());
     });
 
-    // (E) The empty label centres on the visible width of the scroll box, not on
-    // a table wider than it.
+    // (E) The empty label, or the first load's spinner, centres on the visible
+    // width of the scroll box, not on a table wider than it.
     effect(onCleanup => {
       const el = this.scrollEl()?.nativeElement;
       if (
         !el ||
-        this.loading() ||
         this.renderRows().length ||
         !isPlatformBrowser(this.platformId) ||
         typeof ResizeObserver === 'undefined'
@@ -2428,9 +2427,9 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
     return typeof h === 'number' ? `${h}px` : h;
   });
 
-  /** Measured heights (px) of the sticky header and footer, which `scroll-padding` keeps clear; `null` until measured. */
-  /** The scroll box's visible width while the empty row shows, else `null`. */
+  /** The scroll box's visible width while there are no rows, else `null`. */
   protected readonly emptyWidth = signal<number | null>(null);
+  /** Measured heights (px) of the sticky header and footer, which `scroll-padding` keeps clear; `null` until measured. */
   protected readonly stickyEdges = signal<{ head: number | null; foot: number | null }>({ head: null, foot: null });
 
   /** Rendered window [start,end) + spacer pads (px). Pure math, O(1) per scroll frame. */

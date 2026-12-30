@@ -1130,6 +1130,22 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     pointer-events: none;
   }
 
+  &__loading-room {
+    padding: 0;
+  }
+
+  // No rows yet: nothing to veil, and the header stays clear above the spinner.
+  // It rides along in a wide table as the empty label does.
+  &__loading--room {
+    position: sticky;
+    inset: auto;
+    inset-inline-start: 0;
+    box-sizing: border-box;
+    padding: var(--wr-table-empty-padding);
+    background: transparent;
+    backdrop-filter: none;
+  }
+
   // Along the top edge of the header, which is the top of the scroll area under
   // a sticky header too. Above the corner-sticky header cells (z-index 3).
   &__loading-bar {
