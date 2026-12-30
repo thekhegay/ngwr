@@ -945,9 +945,6 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 // The wash behind a dialog hides what is cut off a picture; a mask leaves it seen.
 #{$scope} .wr-image-cropper {
   --wr-image-cropper-backdrop-bg: rgb(0 0 0 / 50%);
-}
-
-#{$scope} .wr-image-cropper {
   --wr-image-cropper-handle-bg: var(--wr-ramsive-knob);
   --wr-image-cropper-handle-border: var(--wr-ramsive-edge);
 }
