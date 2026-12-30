@@ -1029,6 +1029,41 @@ describe('WrDatePicker', () => {
     });
   });
 
+  describe('the time panel follows the field while open', () => {
+    beforeEach(() => {
+      fixture.componentInstance.mode.set('time');
+      fixture.componentInstance.format.set('HH:mm');
+      fixture.componentInstance.picked.set(null);
+      fixture.detectChanges();
+      open();
+    });
+
+    const boxes = (): string[] => [timeInput('Hours').value, timeInput('Minutes').value];
+
+    it('steps from the typed time', () => {
+      type('15:30');
+      expect(boxes()).toEqual(['15', '30']);
+
+      clickThrough(stepper('Increment minutes'));
+      expect([picked()!.getHours(), picked()!.getMinutes()]).toEqual([15, 31]);
+      expect(field().value).toBe('15:31');
+    });
+
+    it('empties with the field and with a write from the app', () => {
+      type('15:30');
+      // Emptied, the panel reads as one opened on an empty picker: the time now.
+      vi.useFakeTimers({ toFake: ['Date'] });
+      vi.setSystemTime(new Date(2025, 0, 15, 9, 45));
+      type('');
+      vi.useRealTimers();
+      expect(boxes()).toEqual(['09', '45']);
+
+      fixture.componentInstance.picked.set(new Date(2025, 0, 15, 8, 5));
+      fixture.detectChanges();
+      expect(boxes()).toEqual(['08', '05']);
+    });
+  });
+
   describe('clear button', () => {
     const clear = (): HTMLElement | null => root().querySelector<HTMLElement>('.wr-date-picker__clear');
 
