@@ -1097,9 +1097,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   }
 }
 
-// A wrong choice: the box in red.
+// A wrong choice: the box in red. A form field paints its own colour on the box,
+// and the theme's is none there, so the boxes are given one.
 #{$scope} :is(.wr-form-item--error, .wr-form-field--invalid) :is(.wr-checkbox, .wr-radio) {
   --wr-tufte-box-edge: var(--wr-color-danger-ink);
+  --wr-form-field-invalid-border: var(--wr-color-danger-ink);
 }
 
 // A straight track of 42 by 22 in a line of ink. Off, the block is an empty

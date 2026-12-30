@@ -306,6 +306,13 @@ describe('a wrong field in focus is not the wrong field at rest', () => {
   });
 });
 
+describe('a wrong choice keeps its box', () => {
+  it('tufte colours the line a form field paints on it', () => {
+    const boxes = setOn('tufte', /--invalid\) :is\(\.wr-checkbox, \.wr-radio\)$/);
+    expect(boxes.get('--wr-form-field-invalid-border')).toBe('var(--wr-color-danger-ink)');
+  });
+});
+
 describe('text holds 4.5:1', () => {
   it('rodkovsky writes "Today" on the ochre of the pointer in coal', () => {
     const hover = setOn('rodkovsky', /\.wr-calendar \.wr-calendar__today:where\(:hover:not\(:disabled\)\)$/);
