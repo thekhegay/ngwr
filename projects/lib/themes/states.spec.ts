@@ -521,3 +521,33 @@ describe('a closed or wrong control is told from a live one', () => {
     expect(knob.get('--wr-knob-color')).toBe('var(--wr-tanakoike-muted)');
   });
 });
+
+describe('small text keeps its ratio', () => {
+  it('danneburn leaves an outlined count unfilled', () => {
+    const counts = themeSheet('danneburn').themed.filter(rule => rule.selector.includes('.wr-badge--count:not('));
+    expect(counts.map(rule => rule.selector.includes('.wr-badge--outlined'))).toEqual([true]);
+  });
+
+  it.each(['brockinger', 'rodkovsky', 'danneburn'])('%s deepens the change of a chosen statistic', theme => {
+    const chosen = setOn(theme, /\.wr-statistic--pressed$/);
+    expect(chosen.get('--wr-statistic-delta-up-color')).toMatch(/^color-mix/);
+    expect(chosen.get('--wr-statistic-delta-down-color')).toMatch(/^color-mix/);
+  });
+
+  it.each(['brockinger', 'rodkovsky', 'ramsive'])('%s keeps the ink of a loading tag', theme => {
+    expect(themeSheet(theme).of('.wr-tag').get('--wr-tag-loading-opacity')).toBe('1');
+  });
+
+  it('ratzlaff sinks a row that is chosen and disabled', () => {
+    const row = setOn('ratzlaff', /\.wr-list__item--selected\.wr-list__item--disabled$/);
+    expect(row.get('--wr-list-selected-bg')).toBe('var(--wr-ratzlaff-sunk)');
+    expect(row.get('--wr-disabled-opacity')).toBe('1');
+  });
+
+  it('tanakoike fits its calendar to a phone', () => {
+    const phone = themeSheet('tanakoike').all.filter(rule => rule.selector.endsWith(' .wr-calendar'));
+    expect(phone.map(rule => declarations(rule.body).get('--wr-calendar-width'))).toContain(
+      'min(22.75rem, 100vw - 3.25rem)'
+    );
+  });
+});
