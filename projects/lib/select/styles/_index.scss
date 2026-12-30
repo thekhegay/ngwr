@@ -599,6 +599,7 @@
   --wr-select-panel-select-all-color: var(--wr-color-on-surface);
   --wr-select-panel-select-all-disabled-color: var(--wr-color-on-surface-muted);
   --wr-option-color: var(--wr-color-on-surface);
+  --wr-option-bg: transparent;
   --wr-option-hover-bg: var(--wr-color-hover);
   --wr-option-selected-bg: var(--wr-color-primary-soft);
   --wr-option-selected-color: var(--wr-color-primary-ink);
@@ -748,6 +749,7 @@
   gap: var(--wr-option-inline-gap, 0.5rem);
   padding: calc(var(--wr-option-padding-y) * var(--wr-density-y, 1)) var(--wr-option-padding-x);
   border-radius: var(--wr-option-radius);
+  background: var(--wr-option-bg);
   color: var(--wr-option-color);
   font-size: var(--wr-option-font-size);
   line-height: var(--wr-option-line-height);
@@ -794,7 +796,7 @@
     opacity: var(--wr-disabled-opacity);
 
     &:hover {
-      background: transparent;
+      background: var(--wr-option-bg);
     }
   }
 
