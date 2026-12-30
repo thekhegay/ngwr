@@ -2701,3 +2701,12 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 #{$scope} .wr-image-cropper {
   --wr-image-cropper-backdrop-bg: rgb(0 0 0 / 50%);
 }
+
+// Titles are regular here, and what a reader marks as strong still has to show.
+#{$scope} .wr-editor {
+  --wr-editor-content-strong-font-weight: 700;
+}
+
+#{$scope} .wr-typeset strong {
+  --wr-font-weight-semibold: 700;
+}

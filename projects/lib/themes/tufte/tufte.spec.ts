@@ -55,6 +55,9 @@ function contrast(a: string, b: string): number {
   return (high + 0.05) / (low + 0.05);
 }
 
+/** What a reader marks as strong is the one bold thing. */
+const STRONG = '--wr-editor-content-strong-font-weight';
+
 describe('tufte hooks', { timeout: COMPILE_TIMEOUT }, () => {
   it.each(HOOKS)('%s declares %s as %s', (entry, hook, value) => {
     const declaring = sheet(entry).filter(rule => !rule.media && declarations(rule.body).has(hook));
@@ -172,7 +175,8 @@ describe('tufte theme', { timeout: COMPILE_TIMEOUT }, () => {
     }
     for (const rule of themed) {
       for (const [property, value] of declarations(rule.body)) {
-        if (property.endsWith('-font-weight')) expect(value, `${rule.selector} ${property}`).toBe('400');
+        if (property.endsWith('-font-weight'))
+          expect(value, `${rule.selector} ${property}`).toBe(property === STRONG ? '700' : '400');
       }
     }
     // `rules()` drops every at-rule, so this reads the sheet itself.

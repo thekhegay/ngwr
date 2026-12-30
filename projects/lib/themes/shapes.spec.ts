@@ -56,3 +56,11 @@ describe('the mask of the image cropper', () => {
     expect(mask).toBe('rgb(0 0 0 / 50%)');
   });
 });
+
+describe('strong text', () => {
+  it.each(['tufte', 'yamaeda', 'imhof'])('%s keeps it bold in the editor and in prose', theme => {
+    const { of } = themeSheet(theme);
+    expect(of('.wr-editor').get('--wr-editor-content-strong-font-weight')).toBe('700');
+    expect(of('.wr-typeset strong').get('--wr-font-weight-semibold')).toBe('700');
+  });
+});
