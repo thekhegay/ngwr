@@ -2014,6 +2014,22 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-timeline-item-dot-halo: #{$route};
 }
 
+// The line runs from the middle of a station to the middle of the next, behind
+// both: a triangle is cut out of its ring, and would stand in a gap.
+#{$scope} .wr-timeline--vertical .wr-timeline-item {
+  --wr-timeline-item-connector-start: 0.5rem;
+  --wr-timeline-item-connector-end: calc(-1 * var(--wr-timeline-gap) - 0.5rem);
+
+  // A hollow station would show it through, so the line stops at its ring.
+  &.wr-timeline-item--neutral {
+    --wr-timeline-item-connector-start: 1rem;
+  }
+
+  &:has(+ .wr-timeline-item--neutral) {
+    --wr-timeline-item-connector-end: calc(-1 * var(--wr-timeline-gap) - 0.125rem);
+  }
+}
+
 // A card is a hair, so it does not argue with the controls in it.
 #{$scope} .wr-card {
   --wr-card-border: #{$hair};
