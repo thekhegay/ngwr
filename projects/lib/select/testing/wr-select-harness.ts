@@ -230,6 +230,13 @@ export class WrSelectHarness extends ComponentHarness {
     if (query) await input.sendKeys(query);
   }
 
+  /** Tag mode: the text in the input that is not a chip yet. */
+  async getDraftText(): Promise<string> {
+    const input = await this.locatorForOptional('.wr-select__tag-input')();
+    if (!input) throw new Error('WrSelectHarness.getDraftText(): this select is not in tag mode.');
+    return input.getProperty<string>('value');
+  }
+
   /** Click the clear (×) control. It only exists on a `clearable` select with a selection. */
   async clear(): Promise<void> {
     const button = await this.locatorForOptional('.wr-select__clear')();

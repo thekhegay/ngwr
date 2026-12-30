@@ -500,6 +500,30 @@
   </ngwr-doc-section>
 
   <ngwr-doc-section
+    title="Keep a refused tag"
+    description="By default a tag `[validate]` refuses is dropped. With `keepRejected` it stays in the field to be fixed: after Enter, a separator or leaving the field. From a paste, the good pieces become chips and the rest stay. `(tagRejected)` reports each refused piece, with or without it."
+  >
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.keepRejected },
+        { label: 'TS', language: 'typescript', code: snippets.keepRejectedTs },
+      ]"
+    >
+      <wr-form-field label="Invite by email" [error]="inviteError()" style="width: 100%; max-width: 28rem">
+        <wr-select
+          mode="tag"
+          placeholder="Type an email, then Enter"
+          keepRejected
+          [(value)]="invited"
+          [validate]="isEmail"
+          (valueChange)="inviteError.set('')"
+          (tagRejected)="refuseInvite($event)"
+        />
+      </wr-form-field>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
     title="Use it in a form"
     description="`[formField]`, `formControlName` and `[(ngModel)]` all bind `value`. See [Forms](/guides/forms)."
   >
