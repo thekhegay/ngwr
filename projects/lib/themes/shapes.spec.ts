@@ -102,3 +102,25 @@ describe('a tool that is on and the chosen view of an event calendar', () => {
     expect(view.get('--wr-btn-bg')).toContain('var(--wr-color-danger)');
   });
 });
+
+describe('the active row of a command palette', () => {
+  it.each(['rodkovsky', 'ratzlaff', 'danneburn'])('%s draws no bar before a solid one', theme => {
+    const row = setOn(theme, /\.wr-command-palette__option--active$/);
+    expect(row.get('--wr-color-primary')).toBe('transparent');
+  });
+
+  it.each(['tanakoike', 'yamaeda'])('%s squares its start, so the bar stands straight', theme => {
+    const row = setOn(theme, /\.wr-command-palette__option\.wr-command-palette__option--active$/);
+    expect(row.get('--wr-command-palette-option-radius')).toMatch(/^0 .* 0$/);
+    const mirrored = setOn(theme, /\.wr-command-palette__option--active:dir\(rtl\)$/);
+    expect(mirrored.get('--wr-command-palette-option-radius')).toContain(' 0 0 ');
+  });
+
+  it('danneburn frames the panel and fills the row in ink', () => {
+    const { of } = themeSheet('danneburn');
+    expect(of('.wr-command-palette__panel').get('--wr-command-palette-panel-border')).toBe('var(--wr-danneburn-ink)');
+    expect(of('.wr-command-palette__panel').get('--wr-command-palette-panel-shadow')).toBe('var(--wr-danneburn-frame)');
+    const row = of('.wr-command-palette__option--active');
+    expect(row.get('--wr-command-palette-option-active-bg')).toBe('var(--wr-danneburn-ink)');
+  });
+});

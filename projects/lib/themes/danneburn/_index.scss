@@ -2023,6 +2023,28 @@ $tinted: ();
   --wr-popover-border: #{$ink};
 }
 
+// The frame of a popover, and the active row in ink, as a chosen row is.
+#{$scope} .wr-command-palette__panel {
+  --wr-command-palette-panel-border: #{$ink};
+  --wr-command-palette-panel-shadow: var(--wr-danneburn-frame);
+}
+
+#{$scope} .wr-command-palette__option--active {
+  // The row is solid already, and the bar would be a second sliver before it.
+  --wr-color-primary: transparent;
+  --wr-command-palette-option-active-bg: #{$ink};
+  --wr-command-palette-option-active-color: #{$page};
+  --wr-command-palette-option-icon-active-color: #{$page};
+
+  .wr-command-palette__option-description {
+    --wr-command-palette-option-description-color: #{$page};
+  }
+
+  .wr-command-palette__option-shortcut {
+    --wr-command-palette-option-shortcut-active-bg: #{$page};
+  }
+}
+
 #{$scope} .wr-popconfirm {
   --wr-overlay-arrow-border-width: 2px;
   --wr-popconfirm-border: #{$ink};

@@ -2390,6 +2390,11 @@ $tag-quiet: ".wr-tag--transparent, [transparent]:not([transparent='false'])";
   }
 }
 
+#{$scope} .wr-command-palette__option--active {
+  // The row is solid already, and the bar would be a second sliver before it.
+  --wr-color-primary: transparent;
+}
+
 #{$scope} .wr-command-palette__search {
   --wr-command-palette-search-border: #{$hair};
 }
