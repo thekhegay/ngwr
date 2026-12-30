@@ -5,15 +5,26 @@
  * found in the LICENSE file at https://github.com/thekhegay/ngwr/blob/main/LICENSE
  */
 
-import { Component, ViewEncapsulation, computed, inject, input, output, signal } from '@angular/core';
+import {
+  Component,
+  ViewEncapsulation,
+  computed,
+  effect,
+  inject,
+  input,
+  output,
+  signal,
+  viewChild,
+} from '@angular/core';
 
 import { WrCalendar, type WrCalendarGranularity, type WrCalendarRange } from 'ngwr/calendar';
-import { WrDateAdapter } from 'ngwr/date';
+import { WrDateAdapter, type WrDatePeriod, wrPeriodEnd, wrPeriodStart } from 'ngwr/date';
 import { wrReadI18nText } from 'ngwr/i18n';
 import { wrCheckStyles } from 'ngwr/utils';
 
 import type { WrDateRange, WrDateRangePreset } from '../types';
 
+import { type WrRangeLimits, rangeAllowed, rangeDays } from './range-length';
 import { WrTimePanel } from './time-panel';
 
 /**
@@ -50,12 +61,18 @@ import { WrTimePanel } from './time-panel';
 export class WrDateRangePanel {
   constructor() {
     if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('date-picker');
+    // A preview reaching a day the limits close would promise a range no click makes.
+    effect(() => {
+      const { min, max } = this.limits();
+      this.calendar().previewOpenOnly.set(min !== null || max !== null);
+    });
   }
 
   readonly value = input<WrDateRange>([null, null]);
   readonly min = input<Date | null>(null);
   readonly max = input<Date | null>(null);
   readonly dateFilter = input<((date: Date) => boolean) | null>(null);
+  readonly limits = input<WrRangeLimits>({ min: null, max: null });
   readonly withTime = input(false);
   /** What a pick names: forwarded to the calendar, which widens each end to its period. */
   readonly granularity = input<WrCalendarGranularity>('day');
@@ -89,6 +106,23 @@ export class WrDateRangePanel {
   readonly presetPicked = output<WrDateRange>();
 
   private readonly adapter = inject<WrDateAdapter<Date>>(WrDateAdapter);
+  private readonly calendar = viewChild.required(WrCalendar);
+
+  /** The end a half-picked range is measured from: the only one it has. */
+  private readonly anchor = computed<Date | null>(() => {
+    const [start, end] = this.value();
+    return start && end ? null : (start ?? end);
+  });
+
+  /** The calendar's filter: the app's, and after the first pick the range length too. */
+  protected readonly openDays = computed<((date: Date) => boolean) | null>(() => {
+    const filter = this.dateFilter();
+    const anchor = this.anchor();
+    const { min, max } = this.limits();
+    if (!anchor || (min === null && max === null)) return filter;
+    // The first pick itself stays open, so that it can be taken back.
+    return date => (!filter || filter(date)) && (this.fitsAnchor(date, anchor) || this.isAnchor(date, anchor));
+  });
 
   protected readonly startTimeLabel = wrReadI18nText('datePicker.startTime', 'Start time');
   protected readonly endTimeLabel = wrReadI18nText('datePicker.endTime', 'End time');
@@ -125,6 +159,7 @@ export class WrDateRangePanel {
     const context = { adapter: this.adapter, today: this.dayStart() };
     const [start, end] = this.value();
     const [min, max] = [this.min(), this.max()];
+    const limits = this.limits();
     return presets.map(preset => {
       const [from, to] = typeof preset.range === 'function' ? preset.range(context) : preset.range;
       const valid = this.adapter.isValid(from) && this.adapter.isValid(to);
@@ -136,10 +171,35 @@ export class WrDateRangePanel {
         disabled:
           !valid ||
           (!!min && this.adapter.compareDate(from, min) < 0) ||
-          (!!max && this.adapter.compareDate(to, max) > 0),
+          (!!max && this.adapter.compareDate(to, max) > 0) ||
+          !rangeAllowed(rangeDays(this.adapter, from, to), limits),
       };
     });
   });
+
+  /** Whether picking `date` beside `anchor` gives a range of an allowed length. */
+  private fitsAnchor(date: Date, anchor: Date): boolean {
+    const [first, last] = this.adapter.compareDate(date, anchor) < 0 ? [date, anchor] : [anchor, date];
+    const period = this.period();
+    const days = period
+      ? rangeDays(this.adapter, wrPeriodStart(this.adapter, first, period), wrPeriodEnd(this.adapter, last, period))
+      : rangeDays(this.adapter, first, last);
+    return rangeAllowed(days, this.limits());
+  }
+
+  private isAnchor(date: Date, anchor: Date): boolean {
+    const period = this.period();
+    if (!period) return this.adapter.isSameDay(date, anchor);
+    return this.adapter.isSameDay(
+      wrPeriodStart(this.adapter, date, period),
+      wrPeriodStart(this.adapter, anchor, period)
+    );
+  }
+
+  private period(): WrDatePeriod | null {
+    const granularity = this.granularity();
+    return granularity === 'day' ? null : granularity;
+  }
 
   private dayOf(date: Date): Date {
     return this.adapter.createDate(this.adapter.getYear(date), this.adapter.getMonth(date), this.adapter.getDate(date));
@@ -157,6 +217,14 @@ export class WrDateRangePanel {
   protected onRangeChange(range: WrCalendarRange): void {
     const [start, end] = range;
     const [prevStart, prevEnd] = this.value();
+
+    // A second click the limits refuse can only be one on the first pick: undo it.
+    const anchor = this.anchor();
+    const onlyAnchor = !!anchor && [start, end].every(date => !date || this.isAnchor(date, anchor));
+    if (anchor && onlyAnchor && !this.fitsAnchor(anchor, anchor)) {
+      this.changed.emit([null, null]);
+      return;
+    }
 
     // `WrCalendar.pickRange` restarts the range whenever it has no start, so a
     // range that was end-only (typed into the end input alone) would lose that

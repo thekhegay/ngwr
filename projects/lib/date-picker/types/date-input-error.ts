@@ -23,6 +23,8 @@
  * - `dateFilter` — the text reads, and the `dateFilter` predicate rejects it.
  * - `minTime` / `maxTime`: the text reads, and the time of day is outside the
  *   bounds. The payload is the bound as `'HH:mm'`.
+ * - `minDays` / `maxDays`: the range picker only. The date reads, and the range
+ *   it would close is too short or too long, counted in days with both ends.
  *
  * The same keys, and the same `min` / `max` payload, as `WrValidators.minDate`
  * and `WrValidators.maxDate`, so one app-wide message covers both.
@@ -33,7 +35,9 @@ export type WrDateInputError =
   | { readonly kind: 'maxDate'; readonly message?: string; readonly date: Date; readonly max: Date }
   | { readonly kind: 'dateFilter'; readonly message?: string; readonly date: Date }
   | { readonly kind: 'minTime'; readonly message?: string; readonly date: Date; readonly minTime: string }
-  | { readonly kind: 'maxTime'; readonly message?: string; readonly date: Date; readonly maxTime: string };
+  | { readonly kind: 'maxTime'; readonly message?: string; readonly date: Date; readonly maxTime: string }
+  | { readonly kind: 'minDays'; readonly message?: string; readonly date: Date; readonly minDays: number }
+  | { readonly kind: 'maxDays'; readonly message?: string; readonly date: Date; readonly maxDays: number };
 
 /** A {@link WrDateInputError} from one end of a `<wr-date-range-picker>`. */
 export type WrDateRangeInputError = WrDateInputError & { readonly end: 'start' | 'end' };

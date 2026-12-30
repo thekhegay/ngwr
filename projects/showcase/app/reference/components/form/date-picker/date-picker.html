@@ -121,6 +121,33 @@
   </ngwr-doc-section>
 
   <ngwr-doc-section
+    title="Range length"
+    description="A report covers at most 31 days: `maxDays` greys out the rest after the first pick. `minDays` sets a shortest range, such as a two-night stay."
+  >
+    <ngwr-doc-snippet [code]="snippets.rangeLength">
+      <div style="display: flex; flex-direction: column; gap: 0.5rem">
+        <wr-date-range-picker
+          #reporting
+          [maxDays]="31"
+          [(value)]="report"
+          format="dd.MM.yyyy"
+          startPlaceholder="From"
+          endPlaceholder="To"
+        />
+        <span style="color: var(--wr-color-on-surface-muted); font-size: 0.875rem">
+          inputErrors: {{ reporting.inputErrors()[0]?.message ?? '-' }}
+        </span>
+      </div>
+    </ngwr-doc-snippet>
+    <ul>
+      <li>Days are counted with both ends: one day is 1, Monday to Sunday is 7.</li>
+      <li>A typed range that breaks the limit is refused as <code>minDays</code> or <code>maxDays</code>.</li>
+      <li>A preset that breaks it is disabled.</li>
+      <li>With <code>minDays</code> above 1, click the first day again to take it back.</li>
+    </ul>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
     title="Time mode"
     description='`mode="time"` shows a time stepper instead of the calendar. The date part of the value is kept.'
   >

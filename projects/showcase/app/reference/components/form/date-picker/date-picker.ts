@@ -54,6 +54,7 @@ export default class DatePickerPageComponent {
   protected readonly bounded = signal<Date | null>(null);
   protected readonly todayPick = signal<Date | null>(null);
   protected readonly refused = signal<Date | null>(null);
+  protected readonly report = signal<WrDateRange | null>(null);
   protected readonly tapped = signal<Date | null>(null);
   protected readonly tappedStay = signal<WrDateRange | null>(null);
   protected readonly day = signal<string | null>('2026-03-14');
@@ -141,6 +142,8 @@ export default class DatePickerPageComponent {
 
     typeable: `<wr-date-picker [typeable]="false" clearable [(value)]="checkIn" />
 <wr-date-range-picker [typeable]="false" clearable [(value)]="stay" />`,
+
+    rangeLength: `<wr-date-range-picker [maxDays]="31" [(value)]="report" />`,
 
     time: `<wr-date-picker mode="time" [(value)]="picked" />`,
 
@@ -303,6 +306,18 @@ export class MyComponent {
       name: 'dateFilter',
       description: 'Predicate disabling individual dates.',
       type: '((date: Date) => boolean) | null',
+      default: 'null',
+    },
+    {
+      name: 'minDays',
+      description: 'Shortest range in days, counting both ends. Breaking days are disabled after the first pick.',
+      type: 'number | null',
+      default: 'null',
+    },
+    {
+      name: 'maxDays',
+      description: 'Longest range in days, counting both ends.',
+      type: 'number | null',
       default: 'null',
     },
     {

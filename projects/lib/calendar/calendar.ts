@@ -208,6 +208,13 @@ export class WrCalendar implements FormValueControl<WrCalendarValue> {
   /** Hovered date during range-mode end-pick — drives the preview highlight. */
   protected readonly hoverDate = signal<Date | null>(null);
 
+  /**
+   * Set by the range picker while the range length is limited: no preview runs to a closed day.
+   *
+   * @internal
+   */
+  readonly previewOpenOnly = signal(false);
+
   /** Which sub-view is currently shown. Cycles `day → month → year` on header click. */
   protected readonly viewMode = signal<WrCalendarViewMode>('day');
 
@@ -952,7 +959,9 @@ export class WrCalendar implements FormValueControl<WrCalendarValue> {
   }
 
   protected onChipEnter(index: number): void {
-    if (this.mode() === 'range' && this.picksChips() && !this.readonly()) this.hoverDate.set(this.chipStart(index));
+    if (this.mode() === 'range' && this.picksChips() && !this.readonly()) {
+      this.hoverDate.set(this.previewOpenOnly() && this.isChipDisabled(index) ? null : this.chipStart(index));
+    }
   }
 
   /**
@@ -1023,7 +1032,9 @@ export class WrCalendar implements FormValueControl<WrCalendarValue> {
 
   protected onCellEnter(date: Date): void {
     // No preview while read-only: it draws the range a click would not make.
-    if ((this.mode() === 'range' || this.period() === 'week') && !this.readonly()) this.hoverDate.set(date);
+    if ((this.mode() === 'range' || this.period() === 'week') && !this.readonly()) {
+      this.hoverDate.set(this.previewOpenOnly() && this.isDisabled(date) ? null : date);
+    }
   }
 
   /**
