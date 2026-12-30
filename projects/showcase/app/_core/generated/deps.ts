@@ -420,6 +420,7 @@ export const DOC_ROUTES: Readonly<
   "guides/themes/imhof": {"title":"Imhof","kind":"Guide","labels":["Core"],"description":"A map on paper: contour lines under the pointer, bars tinted by height and italic headings."},
   "guides/themes/kare": {"title":"Kare","kind":"Guide","labels":["Core"],"description":"Black on white in 1px lines. What is chosen turns into its negative, and where a grey would stand there is a pattern of dots."},
   "guides/themes/overview": {"title":"Themes","kind":"Guide","labels":["Core"],"description":"A theme is an opt-in stylesheet that restyles the catalog through tokens and component hooks."},
+  "guides/themes/oxendrup": {"title":"Oxendrup","kind":"Guide","labels":["Core"],"description":"Engraved fills on cream paper, a braid between steps and signs made of dots."},
   "guides/themes/ramsive": {"title":"Ramsive","kind":"Guide","labels":["Core"],"description":"Raised keys, inset wells and nested corners over a warm canvas."},
   "guides/themes/ratzlaff": {"title":"Ratzlaff","kind":"Guide","labels":["Core"],"description":"What has a colour is gel, what is plain is white plastic, and one number sets the gloss of both."},
   "guides/themes/rodkovsky": {"title":"Rodkovsky","kind":"Guide","labels":["Core"],"description":"A poster of the twenties: warm paper, ink, red, blue and ochre, condensed capitals and double frames."},

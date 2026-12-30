@@ -70,6 +70,7 @@ export const SINCE = {
   "guides/themes/imhof": "17.12.0",
   "guides/themes/kare": "17.12.0",
   "guides/themes/overview": "17.11.0",
+  "guides/themes/oxendrup": "17.15.0",
   "guides/themes/ramsive": "17.11.0",
   "guides/themes/ratzlaff": "17.12.0",
   "guides/themes/rodkovsky": "17.12.0",

@@ -338,6 +338,7 @@ describe('the surfaces that draw it', () => {
       'Yamaeda',
       'Imhof',
       'Howlivan',
+      'Oxendrup',
       'Scrollbar',
       'State in the address',
       'Eject a component',
