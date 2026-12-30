@@ -16,7 +16,8 @@ import {
 
 import type { WrDropdownPosition } from 'ngwr/dropdown';
 
-import type { WrDropdownHarnessFilters, WrDropdownItemHarnessFilters } from './types';
+import type { WrDropdownGroupHarnessFilters, WrDropdownHarnessFilters, WrDropdownItemHarnessFilters } from './types';
+import { WrDropdownGroupHarness } from './wr-dropdown-group-harness';
 import { WrDropdownItemHarness } from './wr-dropdown-item-harness';
 
 /**
@@ -212,6 +213,11 @@ export class WrDropdownHarness extends ContentContainerComponentHarness {
    */
   async getItems(filters: WrDropdownItemHarnessFilters = {}): Promise<WrDropdownItemHarness[]> {
     return this.getAllHarnesses(WrDropdownItemHarness.with(filters));
+  }
+
+  /** The headed groups of this dropdown's menu, in DOM order. */
+  async getGroups(filters: WrDropdownGroupHarnessFilters = {}): Promise<WrDropdownGroupHarness[]> {
+    return this.getAllHarnesses(WrDropdownGroupHarness.with(filters));
   }
 
   /** The labels of the items in this dropdown's menu, in DOM order. */

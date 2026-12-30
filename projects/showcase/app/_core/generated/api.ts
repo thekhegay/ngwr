@@ -761,6 +761,10 @@ export const API = {
     { name: "(opened)", description: "Fires after the menu opens.", type: "void" },
     { name: "(closed)", description: "Fires after the menu closes.", type: "void" },
   ],
+  // <wr-dropdown-group>
+  WrDropdownGroup: [
+    { name: "label", description: "Section heading shown above the items, and the group's accessible name.", type: "string", required: true },
+  ],
   // <wr-dropdown-item>
   WrDropdownItem: [
     { name: "icon", description: "Optional leading icon name.", type: "WrIconName | null", default: "null" },

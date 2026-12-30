@@ -259,6 +259,44 @@ $arrow-gap: 0.5rem;
   background: var(--wr-dropdown-divider-bg);
 }
 
+// A headed section. The hooks and the seam are the ones `wr-option-group` has.
+.wr-dropdown-group {
+  --wr-dropdown-group-border: var(--wr-border-base);
+  --wr-dropdown-group-margin-top: var(--wr-space-xs);
+  --wr-dropdown-group-padding-top: var(--wr-space-xs);
+  --wr-dropdown-group-label-padding: var(--wr-space-sm) var(--wr-space-md) var(--wr-space-xs);
+  --wr-dropdown-group-label-font-size: var(--wr-text-xs);
+  --wr-dropdown-group-label-font-weight: var(--wr-font-weight-semibold);
+  --wr-dropdown-group-label-color: var(--wr-color-on-surface-muted);
+
+  display: flex;
+  flex-direction: column;
+
+  // Every item behind an `@if` leaves a heading over nothing.
+  &:not(:has(.wr-dropdown-item)) {
+    display: none;
+  }
+
+  &__label {
+    padding: var(--wr-dropdown-group-label-padding);
+    color: var(--wr-dropdown-group-label-color);
+    font-size: var(--wr-dropdown-group-label-font-size);
+    font-weight: var(--wr-dropdown-group-label-font-weight);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: default;
+    user-select: none;
+  }
+
+  // A seam above, or the heading reads as one more dim item.
+  .wr-dropdown-item + &,
+  & + & {
+    border-top: 1px solid var(--wr-dropdown-group-border);
+    margin-top: var(--wr-dropdown-group-margin-top);
+    padding-top: var(--wr-dropdown-group-padding-top);
+  }
+}
+
 // An item that opens a submenu. The chevron is two borders of a rotated box:
 // decorative, so it is generated content and never reaches the item's name.
 .wr-dropdown-submenu-trigger {
