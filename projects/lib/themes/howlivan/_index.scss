@@ -281,6 +281,10 @@ $sink: (inset -1px -1px #{$hi}, inset 1px 1px #{$lo}, inset -2px -2px #{$hi2}, i
 $press: (inset -1px -1px #{$hi}, inset 1px 1px #{$k}, inset 2px 2px #{$lo});
 $flat: (inset -1px -1px #{$lo}, inset 1px 1px #{$hi});
 $dent: (inset -1px -1px #{$hi}, inset 1px 1px #{$lo});
+// White on white is no line: what may stand on paper takes a light half that is
+// greyed in light.
+$pale: light-dark(color-mix(in srgb, #{$lo} 55%, #{$hi}), #{$hi});
+$paper-dent: (inset -1px -1px #{$pale}, inset 1px 1px #{$lo});
 // A button under the keyboard: a dark frame round the relief.
 $armed: (inset 0 0 0 1px #{$k}, inset -2px -2px #{$k}, inset 2px 2px #{$hi}, inset -3px -3px #{$lo});
 // The light and the shade on a plate of any colour.
@@ -1415,7 +1419,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 }
 
 // A round well: the shade at its top left and the light at its bottom right.
-$round-well: (inset 1.5px 1.5px 0 0.5px #{$lo}, inset -1px -1px 0 0.5px #{$hi});
+$round-well: (inset 1.5px 1.5px 0 0.5px #{$lo}, inset -1px -1px 0 0.5px #{$pale});
 
 @function dot($color, $radius) {
   @return radial-gradient(circle, #{$color} calc(#{$radius} - 0.5px), transparent #{$radius});
@@ -1648,7 +1652,7 @@ $round-well: (inset 1.5px 1.5px 0 0.5px #{$lo}, inset -1px -1px 0 0.5px #{$hi});
   --wr-progress-padding: 3px;
   --wr-progress-radius: 0px;
   --wr-progress-track: #{$card};
-  --wr-progress-track-shadow: #{$dent};
+  --wr-progress-track-shadow: #{$paper-dent};
   --wr-progress-bar: #{blocks($main)};
   --wr-progress-mark-color: #{$ink};
 
@@ -2479,7 +2483,7 @@ $edge-shade: rgb(0 0 0 / 34%);
   --wr-tag-bg: #{$page};
   --wr-tag-border: transparent;
   --wr-tag-border-width: 0px;
-  --wr-tag-shadow: #{$dent};
+  --wr-tag-shadow: #{$paper-dent};
   --wr-tag-color: #{$ink};
   --wr-tag-radius: 0px;
   --wr-tag-font-weight: 400;
@@ -2507,7 +2511,7 @@ $edge-shade: rgb(0 0 0 / 34%);
   // In a line it is a plate of paper that lies on the page.
   &:is(.wr-tag--outlined, [outlined]:not([outlined='false'])) {
     --wr-tag-bg: #{$card};
-    --wr-tag-shadow: #{$flat};
+    --wr-tag-shadow: inset -1px -1px #{$lo}, inset 1px 1px #{$pale};
   }
 
   // One that can be pressed keeps its relief under the keyboard.
@@ -3395,15 +3399,4 @@ $surfaces: ':is(.wr-card, .wr-layout, .wr-table, .wr-collapse, .wr-transfer__pan
 // A share of a funnel stands on a label with the corners of the theme.
 #{$scope} .wr-funnel-chart {
   --wr-funnel-chart-gap-label-radius: 0px;
-}
-
-// White on a white card is no line, so the light half of a tag is greyed there.
-$pale: light-dark(color-mix(in srgb, #{$lo} 55%, #{$hi}), #{$hi});
-
-#{$scope} :is(.wr-card, .wr-layout) .wr-tag {
-  --wr-tag-shadow: inset -1px -1px #{$pale}, inset 1px 1px #{$lo};
-
-  &:is(.wr-tag--outlined, [outlined]:not([outlined='false'])) {
-    --wr-tag-shadow: inset -1px -1px #{$lo}, inset 1px 1px #{$pale};
-  }
 }
