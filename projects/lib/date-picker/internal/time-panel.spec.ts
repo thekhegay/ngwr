@@ -221,3 +221,42 @@ describe('WrTimePanel typed hours', () => {
     expect(hoursBox(fixture).value).toBe('10');
   });
 });
+
+describe('WrTimePanel retyping a filled box', () => {
+  const mount = (): HTMLInputElement => {
+    TestBed.configureTestingModule({ providers: [provideWr(withDates())] });
+    const fixture = TestBed.createComponent(Host);
+    document.body.appendChild(fixture.nativeElement as HTMLElement);
+    fixture.detectChanges();
+    return (fixture.nativeElement as HTMLElement).querySelector<HTMLInputElement>('.wr-time-picker__input')!;
+  };
+
+  /** A press as the browser runs it: the caret lands after `focus`, before `click`. */
+  const press = (box: HTMLInputElement): void => {
+    box.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+    box.focus();
+    box.setSelectionRange(2, 2);
+    box.click();
+  };
+
+  const selection = (box: HTMLInputElement): (number | null)[] => [box.selectionStart, box.selectionEnd];
+
+  it('selects the number on the click that enters the box, and leaves the caret to the next', () => {
+    const box = mount();
+
+    press(box);
+    expect(selection(box)).toEqual([0, 2]);
+
+    press(box);
+    expect(selection(box)).toEqual([2, 2]);
+  });
+
+  it('selects the number when the box is focused without a click', () => {
+    const box = mount();
+    box.setSelectionRange(2, 2);
+
+    box.focus();
+
+    expect(selection(box)).toEqual([0, 2]);
+  });
+});

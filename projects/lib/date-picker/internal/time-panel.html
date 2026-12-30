@@ -27,6 +27,9 @@
     [value]="hoursDisplay()"
     [disabled]="effectiveDisabled()"
     [readonly]="readonly()"
+    (mousedown)="onMouseDown($event)"
+    (focus)="selectAll($event)"
+    (click)="onClick($event)"
     (input)="onHoursInput($event)"
     (blur)="onBlur($event, hoursDisplay())"
   />
@@ -83,6 +86,9 @@
     [value]="minutesDisplay()"
     [disabled]="effectiveDisabled()"
     [readonly]="readonly()"
+    (mousedown)="onMouseDown($event)"
+    (focus)="selectAll($event)"
+    (click)="onClick($event)"
     (input)="onMinutesInput($event)"
     (blur)="onBlur($event, minutesDisplay())"
   />
@@ -140,6 +146,9 @@
       [value]="secondsDisplay()"
       [disabled]="effectiveDisabled()"
       [readonly]="readonly()"
+      (mousedown)="onMouseDown($event)"
+      (focus)="selectAll($event)"
+      (click)="onClick($event)"
       (input)="onSecondsInput($event)"
       (blur)="onBlur($event, secondsDisplay())"
     />
