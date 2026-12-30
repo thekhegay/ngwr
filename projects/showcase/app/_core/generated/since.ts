@@ -202,7 +202,7 @@ export const UPDATED = {
   "reference/components/radio": "17.8.0",
   "reference/components/result": "17.0.0",
   "reference/components/schema-form": "17.7.0",
-  "reference/components/segmented": "17.8.0",
+  "reference/components/segmented": "17.15.0",
   "reference/components/select": "17.15.0",
   "reference/components/sidebar": "17.13.0",
   "reference/components/skeleton": "15.6.0",

@@ -33,6 +33,23 @@ import { API } from '#core/generated/api';
   providers: [provideWrIcons(wrLucideIcons({ sun: Sun, moon: Moon, cog: Settings }))],
 })
 export default class SegmentedPageComponent {
+  protected readonly routerSnippet = `import { WrSegmented, type WrSegmentedOption } from 'ngwr/segmented';
+import { WrSegmentedRouting } from 'ngwr/segmented/router';
+
+@Component({
+  imports: [RouterOutlet, WrSegmented, WrSegmentedRouting],
+  template: \`
+    <wr-segmented wrSegmentedRouting ariaLabel="Section" [options]="sections" />
+    <router-outlet />
+  \`,
+})
+export class PeoplePage {
+  readonly sections: WrSegmentedOption[] = [
+    { value: 'members', label: 'Members', url: ['members'] },
+    { value: 'groups', label: 'Groups', url: ['groups'] },
+  ];
+}`;
+
   protected readonly range = signal<string>('week');
   protected readonly mode = signal<string>('light');
   protected readonly blockRange = signal<string>('week');
