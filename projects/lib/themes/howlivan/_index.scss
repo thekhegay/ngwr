@@ -3273,6 +3273,11 @@ $title-bar: #{$bar} 3px 3px / calc(100% - 6px) 1.625rem no-repeat;
   --wr-carousel-dot-radius: 0px;
 }
 
+// The current dot lies on any slide, so it carries a rim of its own.
+#{$scope} .wr-carousel__dot--active {
+  --wr-carousel-dot-edge: #{$card};
+}
+
 #{$scope} .wr-back-top {
   --wr-back-top-bg: #{$page};
   --wr-back-top-color: #{$ink};
