@@ -986,14 +986,13 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   }
 }
 
-// Under the keyboard a closed trigger draws the halo of the ring in place of
-// its shadow, so the halo is the second pixel of a field at work.
+// Under the keyboard a closed trigger draws the line of a field at work.
 @mixin trigger-ring {
   --wr-focus-ring-width: 0px;
   --wr-focus-ring-offset: 1px;
-  --wr-focus-ring-halo: var(--wr-yamaeda-edge-focus);
+  --wr-focus-ring-shadow: var(--wr-yamaeda-ring-focus);
 
-  // Forced colors drop the halo: there the trigger takes an outline.
+  // Forced colors drop the shadow: there the trigger takes an outline.
   @media (forced-colors: active) {
     --wr-focus-ring-width: 2px;
   }

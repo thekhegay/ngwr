@@ -583,3 +583,18 @@ describe('small defects of a theme', () => {
     expect(setOn(theme, /\.wr-calendar \.wr-calendar__label$/).get('--wr-calendar-day-radius')).toBeDefined();
   });
 });
+
+const TRIGGERS: [block: string, selector: string][] = [
+  ['select', '.wr-select .wr-select__trigger'],
+  ['cascader', '.wr-cascader .wr-cascader__trigger'],
+  ['tree-trigger', '.wr-tree--combobox .wr-tree__trigger'],
+];
+
+describe('a closed trigger under the keyboard', () => {
+  it('keeps the line of yamaeda, right and wrong', () => {
+    for (const [, selector] of TRIGGERS) {
+      const trigger = themeSheet('yamaeda').of(selector);
+      expect(trigger.get('--wr-focus-ring-shadow'), selector).toBe('var(--wr-yamaeda-ring-focus)');
+    }
+  });
+});
