@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
 import { WrButton } from 'ngwr/button';
@@ -66,7 +66,51 @@ export default class FormFieldPage {
     this.form.markAllAsTouched();
   }
 
+  protected readonly code = signal('');
+  protected readonly codeError = signal('');
+
+  protected editCode(value: string): void {
+    this.code.set(value);
+    this.codeError.set('');
+  }
+
+  // Stands in for the server's answer.
+  protected checkCode(event: Event): void {
+    event.preventDefault();
+    this.codeError.set(this.code() === 'NGWR' ? '' : 'That code is not valid.');
+  }
+
   protected readonly snippets = {
+    serverFiles: [
+      {
+        label: 'HTML',
+        language: 'angular-html',
+        code: `<form (submit)="join($event)">
+  <wr-form-field label="Invite code" [error]="codeError()">
+    <input wrInput [value]="code()" (valueInput)="edit($event)" />
+  </wr-form-field>
+
+  <button wr-btn type="submit">Join</button>
+</form>`,
+      },
+      {
+        label: 'TS',
+        language: 'typescript',
+        code: `readonly code = signal('');
+readonly codeError = signal('');
+
+edit(value: string): void {
+  this.code.set(value);
+  this.codeError.set('');
+}
+
+async join(event: Event): Promise<void> {
+  event.preventDefault();
+  const answer = await this.api.redeem(this.code());
+  this.codeError.set(answer.ok ? '' : answer.reason);
+}`,
+      },
+    ],
     basic: `<wr-form-field label="Email" hint="We'll never share it." required>
   <input wrInput [formControl]="email" type="email" />
   <wr-form-error key="required">Email is required.</wr-form-error>
@@ -165,6 +209,13 @@ export class Signup {
       description: 'Subtext under the control. Hidden when an error is visible.',
       type: 'string',
       default: "''",
+    },
+    {
+      name: 'error',
+      description:
+        "A refusal you word yourself, such as a server's answer. Shown at once and tied to the control. Waits while the control shows an error of its own.",
+      type: 'string | null | undefined',
+      default: 'null',
     },
     {
       name: 'required',

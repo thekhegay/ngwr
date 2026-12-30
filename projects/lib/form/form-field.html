@@ -19,6 +19,9 @@
         {{ message.text }}
       </div>
     }
+    @if (appError(); as text) {
+      <div class="wr-form-error wr-form-field__error" role="alert">{{ text }}</div>
+    }
   </div>
 } @else if (hint()) {
   <small class="wr-form-field__hint" [attr.id]="hintId()">{{ hint() }}</small>

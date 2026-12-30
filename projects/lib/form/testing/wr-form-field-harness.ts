@@ -52,7 +52,10 @@ const HINT = ':scope > .wr-form-field__hint';
  *   otherwise. ngwr ships no copy of its own, so a key neither answers renders
  *   nothing at all, which is {@link hasEmptyErrorBlock}.
  *
- * Nothing renders at all until the projected control is touched or dirty, so a
+ * The field's `error` input reads as a `'resolved'` message with a `null` key,
+ * and shows whether the control was touched or not.
+ *
+ * Nothing else renders until the projected control is touched or dirty, so a
  * spec has to reach that gate first: {@link blurControl} is the shortest way
  * (blur is what marks a bound control touched), and typing through the control's
  * own harness is the other.
