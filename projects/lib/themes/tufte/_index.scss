@@ -1582,6 +1582,8 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-bottom-nav-current-color: #{$ink};
   --wr-bottom-nav-current-icon-color: #{$ink};
   --wr-bottom-nav-current-bg: #{rule($red, 2px)};
+  // Square, or the rule under the icon is cut into a lens.
+  --wr-bottom-nav-pill-radius: 0px;
 }
 
 #{$scope} .wr-anchor {
@@ -2280,4 +2282,9 @@ $framed: ":has(> .wr-tag__remove), [aria-pressed], .wr-tag--outlined, [outlined]
 
 #{$scope} .wr-image-cropper__handle {
   --wr-image-cropper-handle-radius: 0px;
+}
+
+// The count hangs lower, clear of the line at the top of the bar.
+#{$scope} .wr-bottom-nav__icon > .wr-badge {
+  --wr-badge-anchor-offset-y: 0.5625rem;
 }
