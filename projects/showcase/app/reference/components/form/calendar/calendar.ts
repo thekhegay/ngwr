@@ -1,7 +1,8 @@
 import { Component, signal } from '@angular/core';
 import { FormField, form, readonly, required } from '@angular/forms/signals';
 
-import { WrCalendar, type WrCalendarRange } from 'ngwr/calendar';
+import { WrCalendar, WrCalendarDay, type WrCalendarRange } from 'ngwr/calendar';
+import { type WrDateRange, WrDateRangePicker } from 'ngwr/date-picker';
 import { WrFormField } from 'ngwr/form';
 import { WrKbd } from 'ngwr/keyboard';
 import { WrSwitch } from 'ngwr/switch';
@@ -26,6 +27,8 @@ import { API } from '#core/generated/api';
     DocOverviewComponent,
     FormField,
     WrCalendar,
+    WrCalendarDay,
+    WrDateRangePicker,
     WrFormField,
     WrKbd,
     WrSwitch,
@@ -39,6 +42,15 @@ export default class CalendarPageComponent {
   protected readonly single = signal<Date | null>(new Date());
   protected readonly todayPick = signal<Date | null>(null);
   protected readonly range = signal<WrCalendarRange>([null, null]);
+
+  protected readonly today = new Date();
+  protected readonly night = signal<Date | null>(null);
+  protected readonly stay = signal<WrDateRange | null>(null);
+
+  /** A made-up rate: dearer on Friday and Saturday nights. */
+  protected price(date: Date): number {
+    return date.getDay() === 5 || date.getDay() === 6 ? 140 : 95;
+  }
 
   protected readonly minDate = new Date(new Date().getFullYear(), 0, 1);
   protected readonly maxDate = new Date(new Date().getFullYear(), 11, 31);
@@ -65,6 +77,26 @@ export default class CalendarPageComponent {
     today: `<wr-calendar showToday [(date)]="picked" />`,
 
     range: `<wr-calendar mode="range" [(range)]="picked" />`,
+
+    day: `<wr-calendar [(date)]="night" [min]="today">
+  <ng-template wrCalendarDay let-date let-disabled="disabled">
+    @if (!disabled) {
+      \${{ price(date) }}
+    }
+  </ng-template>
+</wr-calendar>`,
+
+    dayTs: `import { WrCalendar, WrCalendarDay } from 'ngwr/calendar';
+
+@Component({ imports: [WrCalendar, WrCalendarDay] })
+export class Booking {
+  protected readonly night = signal<Date | null>(null);
+  protected readonly today = new Date();
+
+  protected price(date: Date): number {
+    return date.getDay() === 5 || date.getDay() === 6 ? 140 : 95;
+  }
+}`,
 
     granularity: `<wr-calendar granularity="week" [(date)]="week" />
 <wr-calendar granularity="quarter" [(date)]="quarter" />

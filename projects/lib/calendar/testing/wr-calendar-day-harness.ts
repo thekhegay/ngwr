@@ -39,9 +39,16 @@ export class WrCalendarDayHarness extends ComponentHarness {
       .addOption('inRange', options.inRange, async (harness, inRange) => (await harness.isInRange()) === inRange);
   }
 
-  /** The day number as rendered. */
+  /** The day number as rendered, without what `wrCalendarDay` adds under it. */
   async getText(): Promise<string> {
-    return (await this.host()).text();
+    const number = await this.locatorForOptional('.wr-calendar__day-number')();
+    return number ? number.text() : (await this.host()).text();
+  }
+
+  /** What the `wrCalendarDay` template draws under the number, `''` without one. */
+  async getContentText(): Promise<string> {
+    const content = await this.locatorForOptional('.wr-calendar__day-content')();
+    return content ? content.text() : '';
   }
 
   /** The day number as a number, for mapping a list of cells to dates. */
@@ -62,7 +69,11 @@ export class WrCalendarDayHarness extends ComponentHarness {
    * against the pair your spec provides, not against an English literal.
    */
   async getAccessibleName(): Promise<string | null> {
-    return (await this.host()).getAttribute('aria-label');
+    const host = await this.host();
+    const label = await host.getAttribute('aria-label');
+    // A templated cell is named by its label and then by the template's text.
+    const content = (await host.getAttribute('aria-labelledby')) ? await this.getContentText() : '';
+    return content ? `${label} ${content}` : label;
   }
 
   /** `'gridcell'` — the cell is a button, and the grid semantics are what a spec should assert. */

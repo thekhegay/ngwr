@@ -214,7 +214,7 @@ export const INSTALL = {
       { path: "ngwr/button", symbols: ["WrButton", "WrButtonGroup"], declarables: ["WrButton", "WrButtonGroup"], styled: true },
   ],
   "reference/components/calendar": [
-      { path: "ngwr/calendar", symbols: ["WrCalendar"], declarables: ["WrCalendar"], styled: true },
+      { path: "ngwr/calendar", symbols: ["WrCalendar", "WrCalendarDay"], declarables: ["WrCalendar", "WrCalendarDay"], styled: true },
   ],
   "reference/components/card": [
       { path: "ngwr/card", symbols: ["WrCard", "WrCardFooter", "WrCardHeader"], declarables: ["WrCard", "WrCardFooter", "WrCardHeader"], styled: true },

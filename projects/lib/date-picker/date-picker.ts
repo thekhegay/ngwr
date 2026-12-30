@@ -19,6 +19,7 @@ import {
   type Signal,
   ViewEncapsulation,
   computed,
+  contentChild,
   effect,
   inject,
   input,
@@ -31,7 +32,7 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import type { FormValueControl } from '@angular/forms/signals';
 
-import { WrCalendar } from 'ngwr/calendar';
+import { WrCalendar, WrCalendarDay } from 'ngwr/calendar';
 import { WrDateAdapter, type WrDateFormat, wrFromDay, wrPeriodEnd, wrToDay } from 'ngwr/date';
 import { wrReadI18nText, useI18nText } from 'ngwr/i18n';
 import { WrInput, WrInputGroup, WrInputSuffix } from 'ngwr/input';
@@ -294,6 +295,8 @@ export class WrDatePicker<F extends WrDatePickerValueFormat = 'date'> implements
 
   /** Read-only — input not typeable, but the trigger icon still opens the overlay. @default false */
   readonly readonly = input(false, { transform: coerceBooleanProperty });
+
+  private readonly dayTemplate = contentChild(WrCalendarDay);
 
   private readonly dayAdapter = inject<WrDateAdapter<Date>>(WrDateAdapter);
   private readonly environment = inject(EnvironmentInjector);
@@ -752,6 +755,7 @@ export class WrDatePicker<F extends WrDatePickerValueFormat = 'date'> implements
       ref.setInput('granularity', this.period() ?? 'day');
       ref.setInput('showToday', this.showToday());
       ref.setInput('readonly', this.readonly());
+      ref.instance.forwardedDay.set(this.dayTemplate()?.template ?? null);
     });
 
     effect(() => {
@@ -787,6 +791,7 @@ export class WrDatePicker<F extends WrDatePickerValueFormat = 'date'> implements
       ref.setInput('showSeconds', this.showSeconds());
       ref.setInput('step', this.step());
       ref.setInput('readonly', this.readonly());
+      ref.setInput('dayTemplate', this.dayTemplate()?.template ?? null);
     });
   }
 
@@ -1179,6 +1184,7 @@ export class WrDatePicker<F extends WrDatePickerValueFormat = 'date'> implements
     ref.setInput('showToday', this.showToday());
     ref.setInput('readonly', this.readonly());
     ref.setInput('autoFocus', this.autoFocusPanel);
+    ref.instance.forwardedDay.set(this.dayTemplate()?.template ?? null);
     ref.instance.date.subscribe(next => {
       if (!next) return;
       this.commit(next);
@@ -1218,6 +1224,7 @@ export class WrDatePicker<F extends WrDatePickerValueFormat = 'date'> implements
     ref.setInput('step', this.step());
     ref.setInput('readonly', this.readonly());
     ref.setInput('autoFocus', this.autoFocusPanel);
+    ref.setInput('dayTemplate', this.dayTemplate()?.template ?? null);
     this.dateTimeRef.set(ref);
     ref.instance.changed.subscribe(next => {
       this.lastFromPanel = next;

@@ -46,6 +46,7 @@
   --wr-calendar-grid-gap: var(--wr-space-xs);
   --wr-calendar-day-font-size: var(--wr-text-sm);
   --wr-calendar-day-font-weight: var(--wr-font-weight-semibold);
+  --wr-calendar-day-content-font-size: var(--wr-text-xs);
   --wr-calendar-months-gap: var(--wr-space-xs);
   --wr-calendar-years-gap: var(--wr-space-xs);
   --wr-calendar-quarters-gap: var(--wr-space-xs);
@@ -423,6 +424,30 @@
       inset: var(--wr-calendar-disabled-mark-inset);
       background: var(--wr-calendar-disabled-mark-bg);
       pointer-events: none;
+    }
+  }
+
+  // A day with `wrCalendarDay` content: the number over it, in a cell that grows to hold both.
+  &__day--custom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: auto;
+    min-height: var(--wr-calendar-cell-size);
+    line-height: var(--wr-leading-tight);
+  }
+
+  &__day-content {
+    max-width: 100%;
+    overflow: hidden;
+    font-size: var(--wr-calendar-day-content-font-size);
+    font-weight: var(--wr-font-weight-regular);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    &:empty {
+      display: none;
     }
   }
 

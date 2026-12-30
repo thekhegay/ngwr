@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2900 hook(s) across 123 page(s). A property is here only when the
+ * 2901 hook(s) across 123 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 87 declaration(s) are one component setting
@@ -1012,6 +1012,7 @@ export const CSS_VARS = {
       { name: "--wr-calendar-chip-font-size", default: "var(--wr-text-sm)", scope: ".wr-calendar" },
       { name: "--wr-calendar-chip-font-weight", default: "var(--wr-font-weight-semibold)", scope: ".wr-calendar" },
       { name: "--wr-calendar-color", default: "var(--wr-color-on-surface)", scope: ".wr-calendar" },
+      { name: "--wr-calendar-day-content-font-size", default: "var(--wr-text-xs)", scope: ".wr-calendar" },
       { name: "--wr-calendar-day-font-size", default: "var(--wr-text-sm)", scope: ".wr-calendar" },
       { name: "--wr-calendar-day-font-weight", default: "var(--wr-font-weight-semibold)", scope: ".wr-calendar" },
       { name: "--wr-calendar-day-radius", default: "var(--wr-border-radius-sm)", scope: ".wr-calendar" },

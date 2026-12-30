@@ -7,6 +7,7 @@
 
 import {
   Component,
+  type TemplateRef,
   ViewEncapsulation,
   computed,
   effect,
@@ -17,7 +18,7 @@ import {
   viewChild,
 } from '@angular/core';
 
-import { WrCalendar, type WrCalendarGranularity, type WrCalendarRange } from 'ngwr/calendar';
+import { WrCalendar, type WrCalendarDayContext, type WrCalendarGranularity, type WrCalendarRange } from 'ngwr/calendar';
 import { WrDateAdapter, type WrDatePeriod, wrPeriodEnd, wrPeriodStart } from 'ngwr/date';
 import { wrReadI18nText } from 'ngwr/i18n';
 import { wrCheckStyles } from 'ngwr/utils';
@@ -66,12 +67,14 @@ export class WrDateRangePanel {
       const { min, max } = this.limits();
       this.calendar().previewOpenOnly.set(min !== null || max !== null);
     });
+    effect(() => this.calendar().forwardedDay.set(this.dayTemplate()));
   }
 
   readonly value = input<WrDateRange>([null, null]);
   readonly min = input<Date | null>(null);
   readonly max = input<Date | null>(null);
   readonly dateFilter = input<((date: Date) => boolean) | null>(null);
+  readonly dayTemplate = input<TemplateRef<WrCalendarDayContext> | null>(null);
   readonly limits = input<WrRangeLimits>({ min: null, max: null });
   readonly withTime = input(false);
   /** What a pick names: forwarded to the calendar, which widens each end to its period. */
