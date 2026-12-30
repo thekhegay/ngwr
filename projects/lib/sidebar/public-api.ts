@@ -3,6 +3,7 @@ export type {
   WrSidebarItem,
   WrSidebarAction,
   WrSidebarGroup,
+  WrSidebarGroupToggle,
   WrSidebarEntry,
   WrSidebarRow,
   WrSidebarBadge,

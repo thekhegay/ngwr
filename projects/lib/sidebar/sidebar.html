@@ -80,7 +80,7 @@
               [attr.aria-expanded]="node.open"
               [attr.aria-controls]="node.listId"
               [attr.aria-label]="subpagesLabel({ title: node.title })"
-              (click)="toggle(node.key)"
+              (click)="toggle(node)"
             >
               <ng-container [ngTemplateOutlet]="chevron" />
             </button>
@@ -92,7 +92,7 @@
             [attr.aria-expanded]="node.open"
             [attr.aria-controls]="node.listId"
             [attr.aria-describedby]="node.subtitleId"
-            (click)="toggle(node.key)"
+            (click)="toggle(node)"
           >
             <ng-container [ngTemplateOutlet]="row" [ngTemplateOutletContext]="{ $implicit: node }" />
           </button>

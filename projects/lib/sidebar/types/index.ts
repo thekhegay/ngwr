@@ -106,6 +106,16 @@ export interface WrSidebarGroup extends WrSidebarRow {
   readonly defaultOpen?: boolean;
 }
 
+/** A group the person has just opened or closed: what `(groupToggle)` emits. */
+export interface WrSidebarGroupToggle {
+  /** The entry, as it was bound in `entries`. */
+  readonly group: WrSidebarGroup;
+  /** The titles from level 1 down to the group, which tell two groups of one name apart. */
+  readonly path: readonly string[];
+  /** Whether the group is open now. */
+  readonly open: boolean;
+}
+
 /**
  * A row that does something instead of going somewhere (open the search, start a
  * new record): a `<button>` with the look and the keyboard of a link row. It has

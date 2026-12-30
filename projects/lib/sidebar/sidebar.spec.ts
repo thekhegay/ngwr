@@ -10,7 +10,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { COMPILE_TIMEOUT, compileSass } from '../spec-sass';
 
-import type { WrSidebarActiveOptions, WrSidebarActiveTone, WrSidebarEntry } from './public-api';
+import type { WrSidebarActiveOptions, WrSidebarActiveTone, WrSidebarEntry, WrSidebarGroupToggle } from './public-api';
 import { WrSidebar } from './sidebar';
 
 /** Minimal valid SVG: the registry rejects markup with no root element. */
@@ -1465,5 +1465,50 @@ describe('WrSidebar stylesheet', { timeout: COMPILE_TIMEOUT }, () => {
     el.setAttribute('activeTone', 'neutral');
 
     expect(el.matches('.wr-sidebar:where([activeTone=neutral])')).toBe(true);
+  });
+});
+
+describe('WrSidebar groupToggle', () => {
+  @Component({
+    imports: [WrSidebar],
+    template: '<wr-sidebar [entries]="entries" (groupToggle)="events.push($event)" />',
+  })
+  class ToggleHost {
+    readonly entries: readonly WrSidebarEntry[] = [
+      {
+        title: 'Settings',
+        defaultOpen: true,
+        children: [{ title: 'Team', url: ['/settings', 'team'], children: [{ title: 'Roles', url: ['/roles'] }] }],
+      },
+    ];
+    readonly events: WrSidebarGroupToggle[] = [];
+  }
+
+  it('says which group the person folded and unfolded, and nothing else', async () => {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({ providers: [provideRouter([{ path: 'roles', component: Page }])] });
+    const fixture = TestBed.createComponent(ToggleHost);
+    const host = fixture.componentInstance;
+    await TestBed.inject(Router).navigateByUrl('/roles');
+    await fixture.whenStable();
+    // `defaultOpen` and `autoExpand` opened both.
+    expect(host.events).toEqual([]);
+
+    const root = fixture.nativeElement as HTMLElement;
+    root.querySelector<HTMLElement>('.wr-sidebar__toggle')!.click();
+    await fixture.whenStable();
+    const settings = root.querySelector<HTMLElement>('button.wr-sidebar__row--group')!;
+    settings.click();
+    await fixture.whenStable();
+    settings.click();
+    await fixture.whenStable();
+
+    expect(host.events.map(event => [event.path, event.open])).toEqual([
+      [['Settings', 'Team'], false],
+      [['Settings'], false],
+      [['Settings'], true],
+    ]);
+    expect(host.events[1].group).toBe(host.entries[0]);
+    fixture.destroy();
   });
 });

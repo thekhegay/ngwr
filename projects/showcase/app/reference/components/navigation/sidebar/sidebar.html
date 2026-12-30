@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Sidebar"
-  updated="17.13.0"
+  updated="17.15.0"
   description="Navigation drawn from data: pages and groups, three levels deep."
   [keywords]="['sidebar', 'navigation', 'nav', 'wr-sidebar']"
   [labels]="['Component']"
@@ -41,6 +41,23 @@
     description="`queryParamsHandling: 'preserve'` carries the URL's query to the next page; `'merge'` adds the row's own `queryParams` to it. A group with a `url` takes the same fields. The current page ignores the query."
   >
     <ngwr-doc-code [code]="snippets.query" language="angular-ts" />
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Remember what was folded"
+    description="`(groupToggle)` says which group the person opened or closed. Save it, and bind it back as `defaultOpen`. Groups that open on their own are not reported."
+  >
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.folded },
+        { label: 'TS', language: 'typescript', code: snippets.foldedTs },
+      ]"
+    >
+      <div style="width: 15rem; max-width: 100%">
+        <wr-sidebar ariaLabel="Folding demo" [entries]="foldEntries" (groupToggle)="remember($event)" />
+        <small class="ngwr-demo-caption">Folded: {{ folded().join(', ') || '(none)' }}</small>
+      </div>
+    </ngwr-doc-snippet>
   </ngwr-doc-section>
 
   <ngwr-doc-section
