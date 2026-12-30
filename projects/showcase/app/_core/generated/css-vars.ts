@@ -830,8 +830,8 @@ export const CSS_VARS = {
     vars: [
       { name: "--wr-badge-anchor-offset-x", default: "0", scope: ".wr-badge" },
       { name: "--wr-badge-anchor-offset-y", default: "0", scope: ".wr-badge" },
-      { name: "--wr-badge-bg", default: "var(--wr-color-fill)", scope: ".wr-badge", overrides: 2 },
-      { name: "--wr-badge-border", default: "var(--wr-border-base)", scope: ".wr-badge", overrides: 1 },
+      { name: "--wr-badge-bg", default: "var(--wr-color-fill)", scope: ".wr-badge", overrides: 3 },
+      { name: "--wr-badge-border", default: "var(--wr-border-base)", scope: ".wr-badge", overrides: 2 },
       { name: "--wr-badge-color", default: "var(--wr-color-on-surface)", scope: ".wr-badge", overrides: 2 },
       { name: "--wr-badge-dot-size", default: "0.5rem", scope: ".wr-badge", overrides: 2 },
       { name: "--wr-badge-font-size", default: "var(--wr-text-xs)", scope: ".wr-badge", overrides: 2 },
