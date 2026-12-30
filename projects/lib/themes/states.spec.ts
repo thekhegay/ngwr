@@ -598,3 +598,19 @@ describe('a closed trigger under the keyboard', () => {
     }
   });
 });
+
+describe('a wrong field of beckston in focus', () => {
+  it('keeps its red edge round the blue', () => {
+    const { themed } = themeSheet('beckston');
+    const wrong = themed.find(rule => rule.selector.includes('.wr-date-picker--invalid'));
+    expect(declarations(wrong?.body ?? '').get('--wr-beckston-edge-work')).toBe('var(--wr-color-danger-ink)');
+    const group = setOn('beckston', /\.wr-input-group:focus-within$/);
+    expect(group.get('--wr-input-group-border')).toBe('var(--wr-beckston-edge-work)');
+  });
+
+  it('draws a read-only group in focus as a read-only input', () => {
+    const group = setOn('beckston', /\.wr-input-group:has\(> \.wr-input\[readonly\]\):focus-within$/);
+    expect(group.get('--wr-input-group-border')).toBe('var(--wr-beckston-edge-work)');
+    expect(group.get('--wr-input-group-shadow')).toContain('var(--wr-beckston-focus)');
+  });
+});
