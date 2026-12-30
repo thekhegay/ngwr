@@ -333,9 +333,16 @@ describe('the edges of howlivan on white', () => {
     );
   });
 
-  it('draws all four sides of a tag on a card', () => {
-    const shadow = themeSheet('howlivan').of(':is(.wr-card, .wr-layout) .wr-tag').get('--wr-tag-shadow');
-    expect(shadow).toContain('color-mix(in srgb, var(--wr-howlivan-lo) 55%, var(--wr-howlivan-hi))');
+  const pale =
+    'light-dark(color-mix(in srgb, var(--wr-howlivan-lo) 55%, var(--wr-howlivan-hi)), var(--wr-howlivan-hi))';
+
+  it.each([
+    ['.wr-tag', '--wr-tag-shadow'],
+    ['.wr-tag:is(.wr-tag--outlined, [outlined]:not([outlined=false]))', '--wr-tag-shadow'],
+    ['.wr-progress', '--wr-progress-track-shadow'],
+    ['.wr-radio', '--wr-radio-shadow'],
+  ])('draws all four sides of %s wherever it stands', (selector, hook) => {
+    expect(themeSheet('howlivan').of(selector).get(hook)).toContain(pale);
   });
 });
 
