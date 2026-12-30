@@ -180,7 +180,7 @@ export const UPDATED = {
   "reference/components/event-calendar": "16.3.0",
   "reference/components/file-upload": "17.8.0",
   "reference/components/form": "16.6.0",
-  "reference/components/form-field": "17.5.0",
+  "reference/components/form-field": "17.15.0",
   "reference/components/graph": "17.0.0",
   "reference/components/icon": "16.0.0",
   "reference/components/image-cropper": "17.0.0",

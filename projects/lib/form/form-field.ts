@@ -47,6 +47,9 @@ const REQUIRED = Validators.required;
  */
 const warnedOnServer = new Set<string>();
 
+/** The key `errorKeys` carries for the `error` input; no validator uses it. */
+const APP_ERROR_KEY = 'wrFieldError';
+
 /** Validator payloads are plain objects; anything else interpolates nothing. */
 function toParams(error: unknown): Record<string, unknown> | undefined {
   return error && typeof error === 'object' ? (error as Record<string, unknown>) : undefined;
@@ -177,6 +180,9 @@ export class WrFormError {
  * `validation.<key>` in the app's i18n catalog, interpolated with the error's
  * payload. A key none of them answers renders nothing, and dev mode says so once.
  *
+ * A refusal that is no validator of the control's, a server's answer for one,
+ * goes in the `error` input.
+ *
  * @example
  * ```html
  * <wr-form-field label="Email" hint="We'll never share it.">
@@ -207,6 +213,15 @@ export class WrFormField implements WrFormFieldContext, AfterContentChecked {
 
   /** Hint text shown below the control. Hidden when an error is visible. */
   readonly hint = input<string>('');
+
+  /**
+   * A refusal the app words itself: a server's answer, or a check outside the
+   * form. Shown at once, touched or not, in place of the hint; the control gets
+   * `aria-invalid` and is described by it. While the bound control shows an error
+   * of its own, that one is shown and this one waits. An empty string, `null` or
+   * `undefined` shows nothing. The app clears it.
+   */
+  readonly error = input<string | null | undefined>(null);
 
   /**
    * Show a `*` next to the label and set `aria-required` on the projected control.
@@ -370,13 +385,18 @@ export class WrFormField implements WrFormFieldContext, AfterContentChecked {
     return c.errors;
   });
 
-  protected readonly hasError = computed(() => {
-    const errs = this.errors();
-    return !!errs && Object.keys(errs).length > 0;
+  private readonly ownKeys = computed(() => Object.keys(this.errors() ?? {}));
+
+  /** The `error` input while nothing of the control's own is showing. */
+  protected readonly appError = computed(() => {
+    const text = this.error();
+    return this.ownKeys().length === 0 && text?.trim() ? text : null;
   });
 
+  protected readonly hasError = computed(() => this.ownKeys().length > 0 || this.appError() !== null);
+
   /** @internal Read by the projected `<wr-form-error>` children to decide which of them renders. */
-  readonly errorKeys = computed<readonly string[]>(() => Object.keys(this.errors() ?? {}));
+  readonly errorKeys = computed<readonly string[]>(() => (this.appError() ? [APP_ERROR_KEY] : this.ownKeys()));
 
   /** @internal Read by the projected control so a screen reader is pointed at the message. */
   readonly describedBy = computed(() => (this.hasError() ? `${this.controlId()}-errors` : null));

@@ -897,6 +897,7 @@ export const API = {
   WrFormField: [
     { name: "label", description: "Label text shown above the control.", type: "string", default: "''" },
     { name: "hint", description: "Hint text shown below the control. Hidden when an error is visible.", type: "string", default: "''" },
+    { name: "error", description: "A refusal the app words itself: a server's answer, or a check outside the form. Shown at once, touched or not, in place of the hint; the control gets `aria-invalid` and is described by it. While the bound control shows an error of its own, that one is shown and this one waits. An empty string, `null` or `undefined` shows nothing. The app clears it.", type: "string | null | undefined", default: "null" },
     { name: "required", description: "Show a `*` next to the label and set `aria-required` on the projected control. Left unset, the field reads it from the bound control: a Signal Forms `required()` rule or `Validators.required` on a reactive control. A value set here wins, `false` included.", type: "boolean | null", default: "null" },
     { name: "optional", description: "Show an \"optional\" marker next to the label — the word comes from `optionalLabel`. Mutually exclusive with `required`.", type: "boolean", default: "false" },
     { name: "optionalLabel", description: "Word inside the optional marker's parentheses. Falls back to `form.optional`, then `'optional'`. The parentheses are the template's, so no locale has to repeat punctuation.", type: "string | null", default: "null" },
