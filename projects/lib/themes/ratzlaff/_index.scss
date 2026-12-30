@@ -2030,7 +2030,8 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 #{$scope} .wr-toast {
   --wr-toast-bg: #{$night};
   --wr-toast-border: #{$night-edge};
-  --wr-toast-stripe: transparent;
+  --wr-toast-stripe: #{$night-edge};
+  --wr-toast-stripe-width: 1px;
   --wr-toast-accent: #{$on-night};
   --wr-toast-title: #{$on-night};
   --wr-toast-message: #{$on-night};
@@ -2047,7 +2048,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
 @each $name in $intents {
   #{$scope} .wr-toast.wr-toast--#{$name} {
-    --wr-toast-stripe: transparent;
+    --wr-toast-stripe: #{$night-edge};
     --wr-toast-accent: var(--wr-ratzlaff-#{$name}-on-night);
     --wr-toast-action-color: #{$on-night};
   }
