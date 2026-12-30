@@ -79,9 +79,10 @@ $intents: (primary, success, warning, danger, info);
 }
 
 // The material of a field in the colour of its state.
-@mixin field-material($edge, $hover) {
+@mixin field-material($edge, $hover, $work: #{$focus}) {
   --wr-beckston-edge: #{$edge};
   --wr-beckston-edge-hover: #{$hover};
+  --wr-beckston-edge-work: #{$work};
 }
 
 #{$scope} {
@@ -473,10 +474,11 @@ $large: ".wr-btn--lg, [size='lg']";
   --wr-#{$block}-border-hover: #{$hair};
 }
 
-// The border and a pixel inside it make the 3px line of a field at work.
+// The border and a pixel inside it make the 3px line of a field at work. A
+// wrong one keeps a red border round the pixel.
 @mixin field-focus($block) {
-  --wr-#{$block}-border: #{$focus};
-  --wr-#{$block}-border-hover: #{$focus};
+  --wr-#{$block}-border: var(--wr-beckston-edge-work);
+  --wr-#{$block}-border-hover: var(--wr-beckston-edge-work);
   --wr-#{$block}-shadow: #{inset($focus)};
 }
 
@@ -525,7 +527,8 @@ $large: ".wr-btn--lg, [size='lg']";
     @include field-off(input-group);
   }
 
-  &:focus-within {
+  &:focus-within,
+  &:has(> .wr-input[readonly]):focus-within {
     @include field-focus(input-group);
   }
 
@@ -597,7 +600,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-select-clear-hover-bg: #{$sunk};
   --wr-select-clear-hover-color: #{$ink};
   @include field-rest(select);
-  --wr-select-border-focus: #{$focus};
+  --wr-select-border-focus: var(--wr-beckston-edge-work);
   --wr-select-focus-shadow: #{inset($focus)};
   --wr-select-padding-y: calc(var(--wr-control-padding-y-md) - 1px);
   --wr-select-padding-x: calc(var(--wr-control-padding-x-md) - 1px);
@@ -646,7 +649,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-#{$block}-color: #{$ink};
   --wr-#{$block}-bg: #{$card};
   --wr-#{$block}-border: var(--wr-beckston-edge);
-  --wr-#{$block}-border-focus: #{$focus};
+  --wr-#{$block}-border-focus: var(--wr-beckston-edge-work);
   --wr-#{$block}-shadow: inset 0 0 0 1px var(--wr-beckston-edge);
   --wr-#{$block}-focus-shadow: #{inset($focus, 2px)};
 
@@ -830,7 +833,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     .wr-date-picker.wr-date-picker--invalid,
     .wr-date-range-picker.wr-date-range-picker--invalid
   ) {
-  @include field-material(var(--wr-color-danger-ink), var(--wr-color-danger-ink));
+  @include field-material(var(--wr-color-danger-ink), var(--wr-color-danger-ink), var(--wr-color-danger-ink));
 }
 
 // The hint and the error stand at the far end of the label's line.
