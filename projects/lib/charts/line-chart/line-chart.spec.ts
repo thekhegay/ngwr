@@ -249,6 +249,16 @@ describe('WrLineChart', () => {
     expect(dots().map(dot => Math.round(cx(dot)))).toEqual([0, 400, 600]);
   });
 
+  it('reads null as a gap, never as a zero', () => {
+    fixture.componentInstance.series.set([{ label: 'Visits', data: [12, null, 9, 22] }]);
+    fixture.componentInstance.xLabels.set(['Mon', 'Tue', 'Wed', 'Thu']);
+    fixture.detectChanges();
+
+    expect(lines()[0].getAttribute('d')).not.toContain('200.00');
+    expect(dots().map(dot => Math.round(cx(dot)))).toEqual([0, 400, 600]);
+    expect(allPaths().join()).not.toContain('NaN');
+  });
+
   it('centres each x label on the point it names', () => {
     // The strip used to lay the labels out as equal centred flex slots — bar-chart geometry —
     // while the plot draws point `i` edge-to-edge at `i / (count - 1)`. Only the middle label
