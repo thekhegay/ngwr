@@ -19,4 +19,5 @@ export default [
   { path: t.yamaeda.path, loadComponent: () => import('./yamaeda/yamaeda') },
   { path: t.imhof.path, loadComponent: () => import('./imhof/imhof') },
   { path: t.howlivan.path, loadComponent: () => import('./howlivan/howlivan') },
+  { path: t.oxendrup.path, loadComponent: () => import('./oxendrup/oxendrup') },
 ] satisfies Routes;

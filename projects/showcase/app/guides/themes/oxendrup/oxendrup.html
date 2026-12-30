@@ -1,0 +1,282 @@
+<ngwr-doc-page
+  title="Oxendrup"
+  since="17.15.0"
+  description="Engraved fills on cream paper, a braid between steps and signs made of dots."
+  [keywords]="['oxendrup', 'theme', 'engraving', 'braid', 'dots', 'paper', 'data-wr-theme']"
+  [labels]="['Core']"
+>
+  <ngwr-doc-section
+    title="Try it"
+    description="The switch puts the theme on the whole site. Settings in the header turn it off."
+  >
+    <ngwr-doc-snippet>
+      <wr-switch [checked]="applied()" (checkedChange)="apply($event)">Apply Oxendrup to this site</wr-switch>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section title="A tribute">
+    <p>A tribute to Ootje Oxenaar and Jaap Drupsteen.</p>
+    <p>
+      The thin arcs over a fill and the woven line follow the look of fine engraving on printed paper. No picture,
+      pattern or name is copied.
+    </p>
+    <p>It is not affiliated with or endorsed by anyone.</p>
+    <p>The theme ships no font. Text takes Avenir Next where the system has it, then Nunito Sans, then Segoe UI.</p>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section title="Colours" description="Every role has a colour of its own, in the light scheme and the dark.">
+    <div class="ngwr-table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Colour</th>
+            <th scope="col">Says</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (c of roles; track c.what) {
+            <tr>
+              <th scope="row">{{ c.what }}</th>
+              <td>{{ c.how }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <ngwr-doc-snippet>
+      <div class="ngwr-preview">
+        <button wr-btn type="button" color="primary">Primary</button>
+        <button wr-btn type="button" color="success">Success</button>
+        <button wr-btn type="button" color="warning">Warning</button>
+        <button wr-btn type="button" color="danger">Danger</button>
+        <button wr-btn type="button" color="info">Info</button>
+      </div>
+    </ngwr-doc-snippet>
+    <ngwr-doc-snippet>
+      <div class="ngwr-preview">
+        <wr-tag [color]="null">Draft</wr-tag>
+        <wr-tag color="primary">Chosen</wr-tag>
+        <wr-tag color="success">Paid</wr-tag>
+        <wr-tag color="warning">Waiting</wr-tag>
+        <wr-tag color="danger">Failed</wr-tag>
+        <wr-tag color="info">New</wr-tag>
+      </div>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Buttons"
+    description="Thin arcs run over a coloured fill and stay under the pointer and a press. A button with no fill is a card in a line."
+  >
+    <ngwr-doc-snippet>
+      <ngwr-button-preview />
+    </ngwr-doc-snippet>
+    <ngwr-doc-snippet>
+      <div class="ngwr-preview">
+        <button wr-btn type="button" color="danger">Delete</button>
+        <button wr-btn type="button" color="danger" outlined>Delete</button>
+        <button wr-btn type="button" ghost>More</button>
+        <button wr-btn type="button" disabled>Closed</button>
+        <button wr-btn type="button" color="primary" loading>Saving</button>
+        <button wr-btn type="button" size="sm">Small</button>
+        <button wr-btn type="button" size="lg">Large</button>
+      </div>
+    </ngwr-doc-snippet>
+    <ngwr-doc-snippet>
+      <ngwr-pagination-preview />
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Fields"
+    description="A card in a 1.5px line. Focus draws a blue line over the border, a wrong value a 2px line in the colour of danger."
+  >
+    <ngwr-doc-snippet [files]="snippets.form">
+      <form wrForm columns="2" style="width: 100%">
+        <wr-form-field label="Name">
+          <input wrInput value="Alice Kim" />
+        </wr-form-field>
+        <wr-form-field label="Email" hint="For the receipt">
+          <input wrInput type="email" placeholder="alice@example.com" />
+        </wr-form-field>
+        <wr-form-field label="Phone">
+          <input wrInput type="tel" [formControl]="phone" />
+          <wr-form-error key="required">Enter a number</wr-form-error>
+        </wr-form-field>
+        <wr-form-field label="City">
+          <input wrInput [formControl]="city" />
+        </wr-form-field>
+        <wr-form-field label="Order number" wrFormSpan>
+          <input wrInput readonly value="4812" />
+        </wr-form-field>
+      </form>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section title="The states of a field" description="What each state draws.">
+    <div class="ngwr-table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Part or state</th>
+            <th scope="col">Drawn as</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (c of field; track c.what) {
+            <tr>
+              <th scope="row">{{ c.what }}</th>
+              <td>{{ c.how }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Choices"
+    description="A checkbox and a radio are flat. A switch that is on and the chosen segment carry the engraving."
+  >
+    <ngwr-doc-snippet>
+      <div class="ngwr-demo-pair">
+        <div class="ngwr-preview ngwr-preview--stack">
+          <ngwr-checkbox-preview />
+          <ngwr-radio-preview />
+          <ngwr-knob-preview />
+        </div>
+        <div class="ngwr-preview ngwr-preview--stack">
+          <ngwr-switch-preview />
+          <ngwr-segmented-preview />
+          <ngwr-slider-preview />
+        </div>
+      </div>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Dates"
+    description="The chosen day is an engraved fill, and today has a short line under its number."
+  >
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.range },
+        { label: 'TS', language: 'angular-ts', code: snippets.rangeTs },
+      ]"
+    >
+      <wr-calendar mode="range" [(range)]="range" />
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Tabs and steps"
+    description="Tabs are words on a line with a 3px bar under the open one. Steps are joined by the braid, and by a plain line when they stand on their side."
+  >
+    <ngwr-doc-snippet>
+      <ngwr-tabs-preview />
+    </ngwr-doc-snippet>
+    <ngwr-doc-snippet>
+      <ngwr-stepper-preview />
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Panels and menus"
+    description="A card is a lighter sheet in a line. A menu floats on a soft shadow, with a tint under the pointer."
+  >
+    <ngwr-doc-snippet>
+      <div class="ngwr-demo-pair">
+        <ngwr-card-preview />
+        <ngwr-dropdown-preview />
+      </div>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Messages"
+    description="The tint of the role with a dashed strip and a sign of dots: three, two, one, or a bar. Progress is the braid in a framed track."
+  >
+    <ngwr-doc-snippet>
+      <ngwr-alert-preview />
+    </ngwr-doc-snippet>
+    <ngwr-doc-snippet>
+      <ngwr-progress-preview />
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Windows"
+    description="A dialog has the braid at its top, in the colour of danger when it asks to remove. A window keeps a plain bar."
+  >
+    <ngwr-doc-snippet>
+      <div class="ngwr-demo-pair">
+        <ngwr-dialog-preview />
+        <ngwr-window-preview />
+      </div>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Charts"
+    description="Square bars with upright hairlines and a 3px line. The parts of a stack stand 2px apart."
+  >
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.charts },
+        { label: 'TS', language: 'angular-ts', code: snippets.chartsTs },
+      ]"
+    >
+      <div class="ngwr-demo-pair">
+        <wr-line-chart [series]="years" [xLabels]="months" [height]="200" />
+        <wr-donut-chart
+          [segments]="cities"
+          legendPosition="end"
+          [size]="160"
+          centerValue="1 248"
+          centerLabel="orders"
+        />
+      </div>
+    </ngwr-doc-snippet>
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.bars },
+        { label: 'TS', language: 'angular-ts', code: snippets.barsTs },
+      ]"
+    >
+      <wr-bar-chart [data]="week" showValues style="width: 100%" />
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section title="Install" description="Load the stylesheet, then name the theme on the root element.">
+    <ngwr-doc-code [code]="snippets.styles" language="scss" />
+    <ngwr-doc-code [code]="snippets.attribute" language="html" />
+    <p>
+      Or switch it at runtime, as the
+      <a class="ngwr-doc-link" routerLink="/guides/themes/overview">Themes</a> guide shows.
+    </p>
+    <ngwr-doc-code [code]="snippets.runtime" language="typescript" />
+  </ngwr-doc-section>
+
+  <ngwr-doc-section title="What it changes" description="Light and dark both.">
+    <div class="ngwr-table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Element</th>
+            <th scope="col">Under Oxendrup</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (c of changes; track c.what) {
+            <tr>
+              <th scope="row">{{ c.what }}</th>
+              <td>{{ c.how }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </ngwr-doc-section>
+
+  <ngwr-doc-see-also [links]="related" />
+</ngwr-doc-page>

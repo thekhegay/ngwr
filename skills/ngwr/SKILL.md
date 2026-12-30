@@ -135,9 +135,9 @@ guess gets backwards.
   your own dark values as `light-dark(<light>, <dark>)`. There are no `-rgb`
   tokens either: `color-mix(in srgb, var(--wr-color-primary) 12%, transparent)`,
   never `rgba(var(--wr-color-primary-rgb), 0.12)`.
-- **Another look is one sheet and one attribute.** Twelve themes ship:
+- **Another look is one sheet and one attribute.** Thirteen themes ship:
   `ramsive`, `brockinger`, `rodkovsky`, `danneburn`, `tanakoike`, `beckston`,
-  `ratzlaff`, `kare`, `tufte`, `yamaeda`, `imhof` and `howlivan`. Load
+  `ratzlaff`, `kare`, `tufte`, `yamaeda`, `imhof`, `howlivan` and `oxendrup`. Load
   `@use 'ngwr/themes/<name>'` after `@use 'ngwr/theme'`, then set
   `data-wr-theme="<name>"` on `<html>`, or call `setName('<name>')` on
   `inject(WrTheme)` from `ngwr/theme`. The sheet without the attribute changes
