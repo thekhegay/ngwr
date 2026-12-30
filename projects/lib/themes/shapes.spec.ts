@@ -211,7 +211,7 @@ describe('the ring of a stacked avatar and the halo of a marker', () => {
     const { of } = themeSheet(theme);
     const halo = '--wr-timeline-item-dot-halo';
     expect(of('.wr-timeline-item').get(halo)).toBe(`var(--wr-${theme}-${page})`);
-    expect(of(':is(.wr-card, .wr-layout) .wr-timeline-item').get(halo)).toBe(`var(--wr-${theme}-${card})`);
+    expect(setOn(theme, /:is\(\.wr-card, [^)]*\) \.wr-timeline-item$/).get(halo)).toBe(`var(--wr-${theme}-${card})`);
   });
 
   it.each([
@@ -221,8 +221,41 @@ describe('the ring of a stacked avatar and the halo of a marker', () => {
     ['yamaeda', 'card'],
     ['imhof', 'card'],
   ])('%s rings a face on a card in the %s', (theme, card) => {
-    const ring = themeSheet(theme).of(':is(.wr-card, .wr-layout) .wr-avatar-group').get('--wr-avatar-group-ring-color');
+    const ring = setOn(theme, /:is\(\.wr-card, [^)]*\) \.wr-avatar-group$/).get('--wr-avatar-group-ring-color');
     expect(ring).toBe(`var(--wr-${theme}-${card})`);
+  });
+
+  /** The containers a theme takes for cards, as its rule lists them. */
+  const surfaces = (theme: string, end: string): string[] => {
+    const rule = themeSheet(theme).themed.find(
+      found => found.selector.includes(':is(.wr-card, ') && found.selector.endsWith(end)
+    );
+    return /:is\(([^)]*)\)/.exec(rule?.selector ?? '')?.[1].split(', ') ?? [];
+  };
+
+  it.each(['beckston', 'tanakoike'])('%s rings a face in a table, a dialog and a drawer too', theme => {
+    expect(surfaces(theme, '.wr-avatar-group')).toEqual(
+      expect.arrayContaining(['.wr-table', '.wr-dialog-panel', '.wr-drawer__panel', '.wr-popover-overlay'])
+    );
+  });
+
+  it.each(['yamaeda', 'imhof'])('%s leaves a bare table to the page', theme => {
+    const list = surfaces(theme, '.wr-avatar-group');
+    expect(list).toEqual(expect.arrayContaining(['.wr-dialog-panel', '.wr-drawer__panel']));
+    expect(list).not.toContain('.wr-table');
+  });
+
+  it('ratzlaff takes the well for a table and keeps the page on a striped dialog', () => {
+    expect(surfaces('ratzlaff', '.wr-avatar-group')).not.toContain('.wr-dialog-panel');
+    const { of } = themeSheet('ratzlaff');
+    expect(of('.wr-table .wr-avatar-group').get('--wr-avatar-group-ring-color')).toBe('var(--wr-ratzlaff-well)');
+    expect(of('.wr-table .wr-timeline-item').get('--wr-timeline-item-dot-halo')).toBe('var(--wr-ratzlaff-well)');
+  });
+
+  it('howlivan takes a table for paper, and a dialog for the page', () => {
+    const list = surfaces('howlivan', '.wr-timeline-item');
+    expect(list).toContain('.wr-table');
+    expect(list).not.toContain('.wr-dialog-panel');
   });
 });
 
