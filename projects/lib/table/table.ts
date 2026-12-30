@@ -933,11 +933,10 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
 
   /**
    * Restores the table in one write: the sort, each column's filter selection
-   * and filter value,
-   * the page, the page size, the column order and the hidden columns. A saved
-   * view binds here. It is applied when the bound object changes, so hand it a
-   * new object to restore the same view a second time; a key left out keeps
-   * what the table has. The models it writes fire their own `*Change`, and
+   * and filter value, the page, the page size, the column order and the hidden
+   * columns. A saved view binds here. It is applied when the bound object
+   * changes, so hand it a new object to restore the same view a second time; a
+   * key left out keeps what the table has. The models it writes fire their own `*Change`, and
    * `pageSizeChange` fires for a new size; `filterChange` and `stateChange` do
    * not, since the host already holds what it restored. A restored filter also
    * applies to `filterItems` that arrive later or are rebuilt with no `selected`
@@ -1350,10 +1349,6 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
     this.readerChanges.update(n => n + 1);
   }
 
-  /**
-   * Typed at the context's own default: the directive's `T` is whatever each
-   * template declared, and the table hands every one the same record.
-   */
   private readonly columnFilters = contentChildren(WrTableColumnFilter);
 
   /** The `[wrTableColumnFilter]` template per column key. */
@@ -1361,6 +1356,10 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
     () => new Map(this.columnFilters().map(filter => [filter.columnKey(), filter.template]))
   );
 
+  /**
+   * Typed at the context's own default: the directive's `T` is whatever each
+   * template declared, and the table hands every one the same record.
+   */
   private readonly cellTemplates = contentChildren<WrTableCell<Record<string, unknown>>>(WrTableCell);
 
   /** Map of column key → custom template (if provided via `[wrTableCell]`). */
