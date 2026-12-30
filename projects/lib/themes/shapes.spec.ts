@@ -16,6 +16,7 @@ const THEMES = [
   'howlivan',
   'imhof',
   'kare',
+  'oxendrup',
   'ramsive',
   'ratzlaff',
   'rodkovsky',
@@ -130,7 +131,7 @@ describe('the active row of a command palette', () => {
 });
 
 describe('a button that floats', () => {
-  const dressed = ['danneburn', 'tanakoike', 'beckston', 'ratzlaff', 'tufte', 'yamaeda', 'imhof'];
+  const dressed = ['danneburn', 'tanakoike', 'beckston', 'ratzlaff', 'tufte', 'yamaeda', 'imhof', 'oxendrup'];
 
   it.each(dressed)('%s draws the speed dial, the arrows and the handles as its buttons', theme => {
     const { of } = themeSheet(theme);

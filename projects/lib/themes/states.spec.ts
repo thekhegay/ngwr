@@ -63,7 +63,7 @@ describe('a breadcrumb link answers the pointer', () => {
     ]);
   });
 
-  it.each(['tanakoike', 'beckston', 'ratzlaff', 'kare', 'tufte', 'yamaeda', 'imhof', 'howlivan'])(
+  it.each(['tanakoike', 'beckston', 'ratzlaff', 'kare', 'tufte', 'yamaeda', 'imhof', 'howlivan', 'oxendrup'])(
     '%s thickens it',
     theme => {
       const hover = setOn(theme, /\.wr-breadcrumbs__link:hover$/);
@@ -207,7 +207,7 @@ describe('the selection bar', () => {
 });
 
 describe('a context menu is drawn as a dropdown', () => {
-  const themes = ['brockinger', 'kare', 'rodkovsky', 'tufte'];
+  const themes = ['brockinger', 'kare', 'rodkovsky', 'tufte', 'oxendrup'];
   // What the two components call by different names.
   const renamed: Record<string, string> = { 'item-hover-bg': 'item-bg-hover' };
   const box = ['border', 'radius', 'padding', 'font-family'];
@@ -283,9 +283,12 @@ describe('a phone', () => {
         .flatMap(rule => [...declarations(rule.body)])
     );
 
-  it.each(['howlivan', 'imhof', 'yamaeda', 'danneburn'])('%s keeps 44px sidebar rows for a finger', theme => {
-    expect(inMedia(theme, /\.wr-sidebar$/).get('--wr-sidebar-row-height')).toBe('2.75rem');
-  });
+  it.each(['howlivan', 'imhof', 'yamaeda', 'danneburn', 'oxendrup'])(
+    '%s keeps 44px sidebar rows for a finger',
+    theme => {
+      expect(inMedia(theme, /\.wr-sidebar$/).get('--wr-sidebar-row-height')).toBe('2.75rem');
+    }
+  );
 
   it.each(['tanakoike', 'tufte', 'yamaeda', 'imhof'])('%s keeps the calendar of a range on the screen', theme => {
     const width = setOn(theme, /\.wr-date-range-panel \.wr-calendar$/).get('--wr-calendar-width');
@@ -331,7 +334,7 @@ describe('what stands on the red of a wrong field in brockinger', () => {
 });
 
 describe('a chosen row is not the row under the pointer', () => {
-  it.each(['tufte', 'beckston', 'yamaeda', 'imhof'])('%s fills them apart', theme => {
+  it.each(['tufte', 'beckston', 'yamaeda', 'imhof', 'oxendrup'])('%s fills them apart', theme => {
     const option = setOn(theme, /\.wr-(option|select-panel)$/);
     expect(option.get('--wr-option-selected-bg')).not.toBe(option.get('--wr-option-hover-bg'));
     const branch = setOn(theme, /\.wr-cascader(__opt|-panel)$/);
@@ -395,9 +398,12 @@ describe('text holds 4.5:1', () => {
     expect(hover.get('--wr-sidebar-badge-danger-bg')).toBe('var(--wr-rodkovsky-sheet)');
   });
 
-  it.each(['danneburn', 'imhof', 'tanakoike', 'yamaeda'])('%s draws a loading tag at full strength', theme => {
-    expect(themeSheet(theme).of('.wr-tag').get('--wr-tag-loading-opacity')).toBe('1');
-  });
+  it.each(['danneburn', 'imhof', 'tanakoike', 'yamaeda', 'oxendrup'])(
+    '%s draws a loading tag at full strength',
+    theme => {
+      expect(themeSheet(theme).of('.wr-tag').get('--wr-tag-loading-opacity')).toBe('1');
+    }
+  );
 
   it('keeps the loading tag of the default look dimmed', () => {
     const tag = sheet('badge').map(rule => declarations(rule.body));
@@ -553,11 +559,14 @@ describe('small text keeps its ratio', () => {
 });
 
 describe('small defects of a theme', () => {
-  it.each(['howlivan', 'imhof', 'kare', 'rodkovsky', 'tufte', 'yamaeda'])('%s leaves a divider its colour', theme => {
-    const divider = themeSheet(theme).of('.wr-divider');
-    expect(divider.get('--wr-border-base')).toBeDefined();
-    expect(divider.has('--wr-divider-color')).toBe(false);
-  });
+  it.each(['howlivan', 'imhof', 'kare', 'rodkovsky', 'tufte', 'yamaeda', 'oxendrup'])(
+    '%s leaves a divider its colour',
+    theme => {
+      const divider = themeSheet(theme).of('.wr-divider');
+      expect(divider.get('--wr-border-base')).toBeDefined();
+      expect(divider.has('--wr-divider-color')).toBe(false);
+    }
+  );
 
   it('beckston clears the eye of a loading switch for the spinner', () => {
     expect(setOn('beckston', /\.wr-switch\.wr-switch--loading$/).get('--wr-switch-thumb')).toBe(

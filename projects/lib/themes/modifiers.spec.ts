@@ -46,6 +46,7 @@ const KEPT_BY: Readonly<Record<string, readonly string[]>> = {
   yamaeda: [],
   imhof: [],
   howlivan: [],
+  oxendrup: [],
 };
 
 /** `[block, modifier, hook]` of every hook a component's own modifier sets. */
