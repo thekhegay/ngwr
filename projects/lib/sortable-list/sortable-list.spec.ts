@@ -151,6 +151,17 @@ describe('WrSortableList', () => {
     press('ArrowDown');
 
     expect(rows()).toEqual(['1. Nine', '2. One', '3. Three', '4. Two']);
+
+    // Back to where the new order had it.
+    press('Escape');
+    expect(rows()).toEqual(['1. Nine', '2. One', '3. Two', '4. Three']);
+
+    // Put down without a move of the user's own, it reports none.
+    press(' ');
+    fixture.componentInstance.items.update(items => [{ id: 8, label: 'Eight' }, ...items]);
+    fixture.detectChanges();
+    press(' ');
+    expect(fixture.componentInstance.events).toEqual([]);
   });
 
   it('keeps every row on its document position after a reorder, an add and a remove', () => {

@@ -395,6 +395,11 @@ export class WrSortableList<T = unknown> implements WrSortableListContext {
     const grabbed = this.grabbedIndex();
     // Items replaced during the grab leave the held row, which the key came from, elsewhere.
     if (grabbed !== null && this.items() !== this.heldItems) {
+      // Its start moves along, so Escape and Space count only the user's own moves.
+      if (this.grabOrigin?.list === this) {
+        const from = Math.min(Math.max(this.grabOrigin.index + index - grabbed, 0), this.items().length - 1);
+        this.grabOrigin = { list: this, index: from };
+      }
       this.grabbedIndex.set(index);
       this.heldItems = this.items();
     }
