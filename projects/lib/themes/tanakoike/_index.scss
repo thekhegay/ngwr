@@ -2533,3 +2533,13 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 #{$scope} .wr-image-cropper {
   --wr-image-cropper-backdrop-bg: rgb(0 0 0 / 50%);
 }
+
+// The bar of the active row follows its corners, so those at its start are
+// square: the bar stands straight.
+#{$scope} .wr-command-palette__option.wr-command-palette__option--active {
+  --wr-command-palette-option-radius: 0 var(--wr-border-radius-sm) var(--wr-border-radius-sm) 0;
+
+  &:dir(rtl) {
+    --wr-command-palette-option-radius: var(--wr-border-radius-sm) 0 0 var(--wr-border-radius-sm);
+  }
+}
