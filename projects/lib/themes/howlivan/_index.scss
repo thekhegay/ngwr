@@ -3368,7 +3368,8 @@ $title-bar: #{$bar} 3px 3px / calc(100% - 6px) 1.625rem no-repeat;
 
 // A handle of the cropper has no hook for a shadow, so its relief is its fill.
 #{$scope} .wr-image-cropper {
-  --wr-image-cropper-handle-bg: #{layer($page, 2px, 4px), layer($hi2, 1px, 3px), layer($lo, 1px, 2px), layer($hi, 0px, 1px), $k};
+  --wr-image-cropper-handle-bg:
+    #{layer($page, 2px, 4px), layer($hi2, 1px, 3px), layer($lo, 1px, 2px), layer($hi, 0px, 1px), $k};
   --wr-image-cropper-handle-border: transparent;
 }
 
