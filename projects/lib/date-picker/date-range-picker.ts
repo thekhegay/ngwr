@@ -240,6 +240,17 @@ export class WrDateRangePicker implements FormValueControl<WrDateRange | null> {
   readonly disabled = input(false, { transform: coerceBooleanProperty });
 
   /**
+   * Whether a date can be typed. `false` sets `inputmode="none"`, so a phone
+   * keeps its keyboard down, and refuses typed, pasted and cut text; picking
+   * from the panel stays. Backspace and Delete then clear the end
+   * in that field, and only with
+   * {@link clearable}. The time boxes inside the panel still take typing.
+   *
+   * @default true
+   */
+  readonly typeable = input(true, { transform: coerceBooleanProperty });
+
+  /**
    * Read-only — neither the inputs nor the calendar can change the value.
    *
    * Deliberately stricter than `wr-date-picker`, which still opens its popup
@@ -795,6 +806,12 @@ export class WrDateRangePicker implements FormValueControl<WrDateRange | null> {
   protected onFieldKey(event: KeyboardEvent, end: RangeEnd): void {
     if (this.disabled() || this.readonly()) return;
 
+    if (!this.typeable() && (event.key === 'Backspace' || event.key === 'Delete')) {
+      event.preventDefault();
+      if (this.clearable()) this.readEnd('', end);
+      return;
+    }
+
     if (event.key === 'Enter') {
       this.onEnter();
       return;
@@ -861,7 +878,15 @@ export class WrDateRangePicker implements FormValueControl<WrDateRange | null> {
   // Input parsing
 
   private onRangeInput(event: Event, end: RangeEnd): void {
-    this.readEnd((event.target as HTMLInputElement).value, end);
+    const field = event.target as HTMLInputElement;
+    // What `beforeinput` cannot cancel, a composition above all, is put back.
+    if (!this.typeable()) field.value = (end === 0 ? this.startText : this.endText)();
+    else this.readEnd(field.value, end);
+  }
+
+  /** Cancelled before it is drawn, so refused text never shows. */
+  protected onBeforeInput(event: Event): void {
+    if (!this.typeable()) event.preventDefault();
   }
 
   /** Text refused under the old bounds may be a date the new ones accept. */

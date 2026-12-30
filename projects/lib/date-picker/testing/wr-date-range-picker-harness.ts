@@ -107,8 +107,24 @@ export class WrDateRangePickerHarness extends WrDatePickerHarnessBase {
 
   /** Empty both fields, which clears the range, with or without the `clearable` button. */
   async clear(): Promise<void> {
-    await (await this.field('start')).clear();
-    await (await this.field('end')).clear();
+    if (await this.isTypeable()) {
+      await (await this.field('start')).clear();
+      await (await this.field('end')).clear();
+      return;
+    }
+
+    const button = await this.locatorForOptional('.wr-date-picker__clear')();
+    if (button) return button.click();
+    if ((await this.getStartText()) || (await this.getEndText())) {
+      throw new Error(
+        `${this.harnessName}.clear(): [typeable]="false" without [clearable] leaves nothing to clear with.`
+      );
+    }
+  }
+
+  /** Whether dates can be typed: `false` under `[typeable]="false"`. */
+  async isTypeable(): Promise<boolean> {
+    return (await (await this.field('start')).getAttribute('inputmode')) !== 'none';
   }
 
   /** Whether the picker refuses interaction. */
@@ -217,6 +233,9 @@ export class WrDateRangePickerHarness extends WrDatePickerHarnessBase {
   }
 
   private async type(end: WrDateRangePickerEnd, text: string): Promise<void> {
+    if (!(await this.isTypeable())) {
+      throw new Error(`${this.harnessName}: [typeable]="false" refuses typed text. Pick from the popup.`);
+    }
     const field = await this.field(end);
     await field.clear();
     // `sendKeys()` with an empty string throws — clearing was the whole request.

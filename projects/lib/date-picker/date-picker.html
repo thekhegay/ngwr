@@ -20,8 +20,10 @@
     [placeholder]="placeholder()"
     [disabled]="disabled()"
     [readonly]="readonly()"
+    [attr.inputmode]="typeable() ? null : 'none'"
     (click)="openOnInput()"
     (keydown)="onFieldKey($event)"
+    (beforeinput)="onBeforeInput($event)"
     (input)="onInput($event)"
     (blur)="onBlur($event)"
   />

@@ -98,6 +98,29 @@
   </ngwr-doc-section>
 
   <ngwr-doc-section
+    title="Picking on a phone"
+    description='`[typeable]="false"` keeps the phone keyboard down: a tap opens the panel and nothing covers it.'
+  >
+    <ngwr-doc-snippet [code]="snippets.typeable">
+      <div style="display: flex; flex-direction: column; gap: 0.5rem">
+        <wr-date-picker [typeable]="false" clearable [(value)]="tapped" placeholder="Check-in" />
+        <wr-date-range-picker
+          [typeable]="false"
+          clearable
+          [(value)]="tappedStay"
+          startPlaceholder="From"
+          endPlaceholder="To"
+        />
+      </div>
+    </ngwr-doc-snippet>
+    <ul>
+      <li>Typed, pasted and cut text is refused. Picking and clearing stay.</li>
+      <li>Backspace and Delete clear only with <code>clearable</code>.</li>
+      <li>This is not <code>readonly</code>, which stops picking too.</li>
+    </ul>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
     title="Time mode"
     description='`mode="time"` shows a time stepper instead of the calendar. The date part of the value is kept.'
   >

@@ -282,6 +282,16 @@ export class WrDatePicker<F extends WrDatePickerValueFormat = 'date'> implements
    */
   readonly disabled = input(false, { transform: coerceBooleanProperty });
 
+  /**
+   * Whether a date can be typed. `false` sets `inputmode="none"`, so a phone
+   * keeps its keyboard down, and refuses typed, pasted and cut text; picking
+   * from the panel stays. Backspace and Delete then clear the value, and only with
+   * {@link clearable}. The time boxes inside the panel still take typing.
+   *
+   * @default true
+   */
+  readonly typeable = input(true, { transform: coerceBooleanProperty });
+
   /** Read-only — input not typeable, but the trigger icon still opens the overlay. @default false */
   readonly readonly = input(false, { transform: coerceBooleanProperty });
 
@@ -783,7 +793,15 @@ export class WrDatePicker<F extends WrDatePickerValueFormat = 'date'> implements
   // Template handlers
 
   protected onInput(event: Event): void {
-    this.read((event.target as HTMLInputElement).value);
+    const field = event.target as HTMLInputElement;
+    // What `beforeinput` cannot cancel, a composition above all, is put back.
+    if (!this.typeable()) field.value = this.text();
+    else this.read(field.value);
+  }
+
+  /** Cancelled before it is drawn, so refused text never shows. */
+  protected onBeforeInput(event: Event): void {
+    if (!this.typeable()) event.preventDefault();
   }
 
   /** Text refused under the old bounds may be a date the new ones accept. */
@@ -989,6 +1007,12 @@ export class WrDatePicker<F extends WrDatePickerValueFormat = 'date'> implements
    */
   protected onFieldKey(event: KeyboardEvent): void {
     if (this.disabled()) return;
+
+    if (!this.typeable() && (event.key === 'Backspace' || event.key === 'Delete')) {
+      event.preventDefault();
+      if (this.clearable() && !this.readonly()) this.read('');
+      return;
+    }
 
     if (event.key === 'Enter') {
       this.onEnter();

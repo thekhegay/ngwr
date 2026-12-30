@@ -20,8 +20,10 @@
     [placeholder]="startPlaceholder()"
     [disabled]="disabled()"
     [readonly]="readonly()"
+    [attr.inputmode]="typeable() ? null : 'none'"
     (click)="openOnInput(0)"
     (keydown)="onFieldKey($event, 0)"
+    (beforeinput)="onBeforeInput($event)"
     (input)="onStartInput($event)"
     (blur)="onBlur($event)"
   />
@@ -48,8 +50,10 @@
     [placeholder]="endPlaceholder()"
     [disabled]="disabled()"
     [readonly]="readonly()"
+    [attr.inputmode]="typeable() ? null : 'none'"
     (click)="openOnInput(1)"
     (keydown)="onFieldKey($event, 1)"
+    (beforeinput)="onBeforeInput($event)"
     (input)="onEndInput($event)"
     (blur)="onBlur($event)"
   />
