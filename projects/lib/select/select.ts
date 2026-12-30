@@ -2351,6 +2351,8 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
       '\\n'
     );
     if (!split) return;
+    // One piece pasted into a draft is part of it, not a tag of its own.
+    if (this.draft() && text.split(split).length === 1) return;
 
     event.preventDefault();
     this.addTags(text.split(split));

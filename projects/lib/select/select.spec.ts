@@ -1627,6 +1627,20 @@ describe('WrSelect tag paste splitting', () => {
     expect(tags()).toEqual(['red', 'blue']);
     expect(field().value.trim()).toBe('green');
   });
+
+  it('leaves one pasted piece to the browser while there is a draft', () => {
+    insert('john.');
+
+    expect(paste('smith').defaultPrevented).toBe(false);
+    expect(tags()).toEqual([]);
+  });
+
+  it('still takes a pasted list while there is a draft', () => {
+    insert('john.');
+
+    expect(paste('a,b').defaultPrevented).toBe(true);
+    expect(tags()).toEqual(['a', 'b']);
+  });
 });
 
 /**
