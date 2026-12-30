@@ -84,6 +84,7 @@ export default class TreePageComponent {
   protected readonly multiSelected = signal<readonly string[]>([]);
   protected readonly expanded = signal<readonly string[]>(['src', 'src/app']);
 
+  protected readonly revealed = signal<string | null>('src/app/components/icon.ts');
   protected readonly comboSingle = signal<string | null>(null);
   protected readonly sizes: readonly WrTreeSize[] = ['sm', 'md', 'lg'];
   protected readonly comboSized = signal<string | null>(null);
@@ -224,6 +225,8 @@ intoFolders: WrTreeCanDrop = (node, target) => target.parent === null || !!targe
   placeholder="Pick a folder"
   [(value)]="picked"
 />`,
+
+    reveal: `<wr-tree openOn="overlay" revealValue [nodes]="folders" [(value)]="picked" />`,
 
     overlaySizes: `<wr-tree openOn="overlay" size="sm" [nodes]="folders" [(value)]="picked" />
 <wr-tree openOn="overlay" size="lg" [nodes]="folders" [(value)]="picked" />`,

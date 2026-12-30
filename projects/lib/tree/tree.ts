@@ -317,6 +317,15 @@ export class WrTree<TId = string> implements FormValueControl<unknown> {
   readonly defaultExpandAll = input(false, { transform: coerceBooleanProperty });
 
   /**
+   * In `openOn="overlay"`, each open expands the way to the selected nodes and
+   * scrolls to the first of them. The branches it opens are added to
+   * `expanded`. A node under a `loadChildren` answer that has not arrived is
+   * not found. Under `cascade` a checked branch is reached and not opened.
+   * @default false
+   */
+  readonly revealValue = input(false, { transform: coerceBooleanProperty });
+
+  /**
    * Window the visible-node list so a large tree keeps only ~one viewport of
    * rows in the DOM. Opt-in and OFF by default — a tree without it renders
    * byte-identically to today. Works in both `inline` and `overlay` shapes;
@@ -969,6 +978,7 @@ export class WrTree<TId = string> implements FormValueControl<unknown> {
     effect(() => {
       if (!this.isOverlay()) return;
       if (this.isOpen()) {
+        const opening = !this.overlayRef;
         this.openOverlay();
         // Once per OPEN, which is what the input documents. Reading `expanded()`
         // as part of the guard made it a dependency of this effect, so closing
@@ -980,6 +990,7 @@ export class WrTree<TId = string> implements FormValueControl<unknown> {
             if (this.expanded().length === 0) this.expanded.set(this.collectExpandableIds(this.nodes()));
           });
         }
+        if (opening && this.overlayRef && this.revealValue()) untracked(() => this.reveal());
       } else {
         this.didExpandAll = false;
         this.closeOverlay();
@@ -1973,6 +1984,45 @@ export class WrTree<TId = string> implements FormValueControl<unknown> {
     };
     walk(list);
     return out;
+  }
+
+  /** Expands the way to the selection, puts the cursor on it and brings it into view. */
+  private reveal(): void {
+    const { byId, parents } = this.lookup();
+    const selected = new Set(this.selected().filter(id => byId.has(id)));
+    // A cascade selection holds a checked branch whole: reaching its top is enough.
+    const targets = [...selected].filter(id => {
+      const parent = parents.get(id);
+      return !this.isCascade() || parent === undefined || !selected.has(parent);
+    });
+    if (!targets.length) return;
+
+    const open = new Set(this.expanded());
+    for (const id of targets) {
+      for (let at = parents.get(id); at !== undefined; at = parents.get(at)) open.add(at);
+    }
+    if (open.size > new Set(this.expanded()).size) this.expanded.set([...open]);
+
+    const wanted = new Set(targets);
+    const index = this.flat().findIndex(row => !row.status && wanted.has(row.node.id));
+    if (index < 0) return;
+    this.cursorId.set({ id: this.flat()[index].node.id });
+    afterNextRender(() => this.scrollToRow(index), { injector: this.injector });
+  }
+
+  private scrollToRow(index: number): void {
+    if (this.virtualized()) {
+      this.ensureVisible(index);
+      return;
+    }
+    // The panel scrolls here, not the list. Not `scrollIntoView`: it moves the page too.
+    const panel = this.overlayRef?.overlayElement.querySelector<HTMLElement>('.wr-tree-panel');
+    const row = panel?.querySelector<HTMLElement>(`[data-tree-index="${index}"]`);
+    if (!panel || !row) return;
+    const top = row.getBoundingClientRect().top - panel.getBoundingClientRect().top - panel.clientTop;
+    const below = top + row.offsetHeight - panel.clientHeight;
+    if (top < 0) panel.scrollTop += top;
+    else if (below > 0) panel.scrollTop += below;
   }
 
   private openOverlay(): void {
