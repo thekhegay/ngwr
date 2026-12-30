@@ -330,6 +330,20 @@ describe('what stands on the red of a wrong field in brockinger', () => {
   });
 });
 
+describe('a chosen row is not the row under the pointer', () => {
+  it.each(['tufte', 'beckston', 'yamaeda', 'imhof'])('%s fills them apart', theme => {
+    const option = setOn(theme, /\.wr-(option|select-panel)$/);
+    expect(option.get('--wr-option-selected-bg')).not.toBe(option.get('--wr-option-hover-bg'));
+    const branch = setOn(theme, /\.wr-cascader(__opt|-panel)$/);
+    expect(branch.get('--wr-cascader-opt-active-bg') ?? 'own').not.toBe(branch.get('--wr-cascader-opt-hover-bg'));
+  });
+
+  it('yamaeda rings a chosen day in the colour of the focus, on the paper', () => {
+    const day = setOn('yamaeda', /\.wr-calendar \.wr-calendar__day$/);
+    expect(day.get('--wr-calendar-selected-focus-color')).toBe('var(--wr-yamaeda-focus)');
+  });
+});
+
 describe('text holds 4.5:1', () => {
   it('rodkovsky writes "Today" on the ochre of the pointer in coal', () => {
     const hover = setOn('rodkovsky', /\.wr-calendar \.wr-calendar__today:where\(:hover:not\(:disabled\)\)$/);

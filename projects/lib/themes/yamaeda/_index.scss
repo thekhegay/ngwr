@@ -1544,6 +1544,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-calendar-border: #{$line};
   --wr-calendar-padding: 0.875rem 0.875rem 0.625rem;
   --wr-calendar-day-radius: #{$leaf-field};
+  // The ring of a chosen day runs outside the flower, on the paper.
+  .wr-calendar__day {
+    --wr-calendar-selected-focus-color: #{$focus};
+  }
+
   --wr-calendar-label-font-family: var(--wr-yamaeda-serif);
   --wr-calendar-label-font-size: 1.375rem;
   --wr-calendar-label-font-weight: 400;
@@ -2565,7 +2570,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
 #{$scope} .wr-option {
   --wr-option-color: #{$ink};
-  --wr-option-hover-bg: #{$main-soft};
+  --wr-option-hover-bg: #{$sunk};
   --wr-option-selected-bg: #{$main-soft};
   --wr-option-selected-color: #{$main-ink};
   --wr-option-cursor: #{$main};
@@ -2593,7 +2598,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
 #{$scope} .wr-cascader__opt {
   --wr-cascader-opt-radius: #{$leaf-row};
-  --wr-cascader-opt-hover-bg: #{$main-soft};
+  --wr-cascader-opt-hover-bg: #{$sunk};
   --wr-cascader-opt-active-bg: #{$main-soft};
   --wr-cascader-opt-active-color: #{$main-ink};
 }
