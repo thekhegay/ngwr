@@ -1,0 +1,35 @@
+<wr-card class="ngwr-stripes__card">
+  <svg class="ngwr-stripes__corner" viewBox="0 0 400 220" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
+    <path class="ngwr-stripes__blue" d="M-200 44H296a46 46 0 0 1 46 46V900" />
+    <path class="ngwr-stripes__ochre" d="M-200 60H296a30 30 0 0 1 30 30V900" />
+  </svg>
+  <div class="ngwr-stripes__body ngwr-stripes__body--plan">
+    <h3>Home plan</h3>
+    <p>Two numbers, calls at home</p>
+    <strong class="ngwr-stripes__price">$9</strong>
+    <button wr-btn type="button" [color]="taken() ? null : 'primary'" (click)="taken.set(!taken())">
+      {{ taken() ? 'Leave the plan' : 'Take the plan' }}
+    </button>
+  </div>
+</wr-card>
+
+<wr-card class="ngwr-stripes__card">
+  <div class="ngwr-stripes__body ngwr-stripes__body--call">
+    <h3 aria-live="polite">{{ calling() ? 'Connecting' : 'Call ended' }}</h3>
+    <p>Almaty, 250 12 48</p>
+    <div class="ngwr-stripes__line" [class.ngwr-stripes__line--on]="calling()" aria-hidden="true"><span></span></div>
+    <button wr-btn type="button" (click)="calling.set(!calling())">{{ calling() ? 'Hang up' : 'Call again' }}</button>
+  </div>
+</wr-card>
+
+<wr-card class="ngwr-stripes__card">
+  <div class="ngwr-stripes__body ngwr-stripes__body--none">
+    <svg class="ngwr-stripes__handset" viewBox="0 0 120 120" aria-hidden="true">
+      <path
+        d="M22 34c8-9 18-10 25-3l9 10c5 6 4 12-1 17-4 4-4 7 1 13l5 5c6 5 9 5 13 1 5-5 11-6 17-1l10 9c7 7 6 17-3 25-12 10-30 6-52-15C24 74 12 47 22 34z"
+      />
+    </svg>
+    <h3>No calls yet</h3>
+    <p>The first one shows here</p>
+  </div>
+</wr-card>

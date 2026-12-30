@@ -56,4 +56,9 @@ export const SITE_THEMES: readonly SiteTheme[] = [
     label: 'Oxendrup',
     line: 'A tribute to Ootje Oxenaar and Jaap Drupsteen',
   },
+  {
+    value: 'dreybass',
+    label: 'Dreybass',
+    line: 'A tribute to Henry Dreyfuss and Saul Bass',
+  },
 ];

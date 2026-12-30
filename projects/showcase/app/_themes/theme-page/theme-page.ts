@@ -61,7 +61,8 @@ type Layout =
   | 'leaf'
   | 'sheet'
   | 'plate'
-  | 'note';
+  | 'note'
+  | 'stripes';
 type Period = 'day' | 'week' | 'month' | 'year';
 
 interface Order {
@@ -96,6 +97,8 @@ const CHARTS: Readonly<
       sliced?: boolean;
       pie?: boolean;
       area?: boolean;
+      /** The largest share in the hole of a ring with straight slices. */
+      middle?: boolean;
       /** A grid under the week, for a theme that cuts it into the bars. */
       grid?: boolean;
       /** The shares of the ring again, as bars that take the place of its legend. */
@@ -116,6 +119,7 @@ const CHARTS: Readonly<
   sheet: { axis: false, bars: 260, ring: 218, thickness: 41, round: true, sliced: true, area: true },
   plate: { axis: false, bars: 240, ring: 200, thickness: 45, round: false },
   note: { axis: false, bars: 240, ring: 218, thickness: 44, round: true, sliced: true, area: true },
+  stripes: { axis: false, bars: 240, ring: 218, thickness: 44, round: false, area: true, middle: true },
 };
 
 /**
@@ -126,7 +130,8 @@ const CHARTS: Readonly<
  * the same line without a rule, for a desk with windows on it or for one drawn in
  * single cells, a page of a book in one weight and italic, a leaflet with a curl at the end
  * of every rule, a sheet of a map with a scale at the end of each, a grey plate
- * with a groove cut after each name, and a note with a braid over each section.
+ * with a groove cut after each name, a note with a braid over each section, and
+ * two stripes that run from each name to the edge of the window.
  */
 @Component({
   selector: 'ngwr-theme-page',

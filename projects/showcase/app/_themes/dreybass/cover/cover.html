@@ -1,0 +1,23 @@
+<svg class="ngwr-dreybass-cover" viewBox="0 0 400 500" aria-hidden="true">
+  <rect width="400" height="500" fill="#fbf9f4" />
+  <path class="ngwr-dreybass-cover__blue" d="M34 520V248a52 52 0 0 1 52-52h60" />
+  <path class="ngwr-dreybass-cover__ochre" d="M53 520V248a33 33 0 0 1 33-33h60" />
+
+  <g transform="translate(92 140) scale(0.59)">
+    <g ngwr-dreybass-body></g>
+    @for (key of keys; track key.sign) {
+      <rect class="ngwr-dreybass-cover__edge" width="87" height="68" rx="11" [attr.x]="key.x" [attr.y]="key.y + 4" />
+      <rect class="ngwr-dreybass-cover__key" width="87" height="68" rx="11" [attr.x]="key.x" [attr.y]="key.y" />
+      <text
+        class="ngwr-dreybass-cover__sign"
+        [attr.x]="key.x + 43.5"
+        [attr.y]="key.y + 46"
+        [textContent]="key.sign"
+      ></text>
+    }
+  </g>
+
+  <text class="ngwr-dreybass-cover__title" x="18" y="98" textLength="362" lengthAdjust="spacingAndGlyphs">
+    dreybass
+  </text>
+</svg>

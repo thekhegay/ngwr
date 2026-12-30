@@ -1,0 +1,16 @@
+.ngwr-theme-page__behind {
+  background: var(--wr-dreybass-sunk);
+  fill: none;
+}
+
+.ngwr-dreybass {
+  &__blue {
+    stroke: var(--wr-dreybass-blue);
+    stroke-width: 26;
+  }
+
+  &__ochre {
+    stroke: var(--wr-dreybass-ochre);
+    stroke-width: 18;
+  }
+}

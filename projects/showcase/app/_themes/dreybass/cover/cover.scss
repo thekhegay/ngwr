@@ -1,0 +1,56 @@
+:host {
+  display: block;
+}
+
+// Paper in both schemes. Under the pointer the handset comes off.
+.ngwr-dreybass-cover {
+  --shell: #e8dcc0;
+  --shell-shadow: rgb(32 28 24 / 13%);
+  --lift: var(--ngwr-cover-live, 0);
+
+  display: block;
+  width: 100%;
+  direction: ltr;
+
+  &__blue,
+  &__ochre {
+    fill: none;
+  }
+
+  &__blue {
+    stroke: #007cc0;
+    stroke-width: 20;
+  }
+
+  &__ochre {
+    stroke: #cf9022;
+    stroke-width: 12;
+  }
+
+  &__edge {
+    fill: #b9ae9a;
+  }
+
+  &__key {
+    fill: #f4eddf;
+  }
+
+  &__sign,
+  &__title {
+    font-family: 'Helvetica Neue', helvetica, 'Segoe UI', arial, sans-serif;
+  }
+
+  &__sign {
+    fill: #211d1a;
+    font-size: 32px;
+    font-weight: 600;
+    text-anchor: middle;
+  }
+
+  &__title {
+    fill: #201c18;
+    font-size: 100px;
+    font-weight: 700;
+    letter-spacing: -0.065em;
+  }
+}

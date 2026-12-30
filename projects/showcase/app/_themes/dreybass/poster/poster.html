@@ -1,0 +1,65 @@
+<div class="container">
+  <div class="ngwr-poster">
+    <svg class="ngwr-poster__wire" viewBox="0 0 1296 640" aria-hidden="true">
+      <path class="ngwr-poster__blue" d="M-1400 560H620a88 88 0 0 0 88-88V212a92 92 0 0 1 92-92h40" />
+      <path class="ngwr-poster__ochre" d="M-1400 588H620a116 116 0 0 0 116-116V212a64 64 0 0 1 64-64h40" />
+    </svg>
+    <span class="ngwr-poster__band" aria-hidden="true"></span>
+
+    <div class="ngwr-poster__text">
+      <h1 class="ngwr-poster__name">dreybass</h1>
+      <div class="ngwr-poster__about">
+        <p>
+          A tribute to Henry Dreyfuss and Saul Bass. One designed telephones, the other ran a blue and an ochre stripe
+          along the vans of the telephone company. The telephone here is drawn anew, and it dials.
+        </p>
+        <p>Not affiliated with or endorsed by them, their estates or any company.</p>
+      </div>
+
+      <div class="ngwr-poster__dial">
+        <span class="ngwr-poster__label" id="dreybass-dialled">Number dialled</span>
+        <output class="ngwr-poster__number" dir="ltr" aria-labelledby="dreybass-dialled">{{ dialled() }}</output>
+        <button wr-btn type="button" size="sm" (click)="digits.set('')">Clear</button>
+      </div>
+
+      <fieldset class="ngwr-poster__shells">
+        <legend class="ngwr-poster__label">Telephone</legend>
+        @for (option of shells; track option.value) {
+          <label [class]="`ngwr-poster__shell ngwr-poster__shell--${option.value}`">
+            <input
+              class="cdk-visually-hidden"
+              type="radio"
+              name="dreybass-shell"
+              [value]="option.value"
+              [checked]="shell() === option.value"
+              (change)="shell.set(option.value)"
+            />
+            <span class="cdk-visually-hidden">{{ option.name }}</span>
+          </label>
+        }
+      </fieldset>
+    </div>
+
+    <div [class]="`ngwr-poster__phone ngwr-poster__shell--${shell()}`">
+      <svg class="ngwr-poster__body" viewBox="0 0 500 560" aria-hidden="true"><g ngwr-dreybass-body></g></svg>
+      <div class="ngwr-poster__pad" role="group" aria-label="Keys" dir="ltr">
+        @for (key of keys; track key.sign) {
+          <button class="ngwr-poster__key" type="button" [attr.aria-label]="key.name ?? null" (click)="dial($index)">
+            <small aria-hidden="true">{{ key.letters }}</small>
+            {{ key.sign }}
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+
+  <ul class="ngwr-poster__dyes" aria-label="Colours">
+    @for (dye of dyes; track dye.name) {
+      <li class="ngwr-poster__dye">
+        <span class="ngwr-poster__sample" [style.background]="dye.tint"></span>
+        <strong>{{ dye.name }}</strong>
+        {{ dye.use }}
+      </li>
+    }
+  </ul>
+</div>

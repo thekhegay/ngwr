@@ -74,6 +74,10 @@ export const routing: Routes = [
     loadComponent: () => import('./_themes/oxendrup/oxendrup'),
   },
   {
+    path: `${ROUTES.themes.path}/${ROUTES.themes.dreybass.path}`,
+    loadComponent: () => import('./_themes/dreybass/dreybass'),
+  },
+  {
     path: '',
     loadComponent: () => import('#layout'),
     children: [

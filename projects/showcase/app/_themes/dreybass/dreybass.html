@@ -1,0 +1,30 @@
+<ngwr-theme-page name="dreybass" label="Dreybass" layout="stripes" [notes]="notes" [guide]="guide">
+  <ngwr-dreybass-poster themePoster />
+
+  <ngwr-theme-section
+    title="The two stripes"
+    note="They turn a corner, show what is loading and lead through the steps."
+    [parts]="stripes"
+  >
+    <ngwr-dreybass-stripes />
+  </ngwr-theme-section>
+
+  <ngwr-theme-section
+    title="At work"
+    note="The menu is a dark panel, and the open page on it is a light key."
+    [parts]="shop"
+  >
+    <ngwr-theme-shop [url]="url" />
+  </ngwr-theme-section>
+
+  <svg
+    class="ngwr-theme-page__behind"
+    themeWindow
+    viewBox="0 0 860 320"
+    preserveAspectRatio="xMaxYMid slice"
+    aria-hidden="true"
+  >
+    <path class="ngwr-dreybass__blue" d="M-600 214H640a70 70 0 0 0 70-70V-400" />
+    <path class="ngwr-dreybass__ochre" d="M-600 242H640a98 98 0 0 0 98-98V-400" />
+  </svg>
+</ngwr-theme-page>
