@@ -1140,6 +1140,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
       var(--wr-howlivan-opener) / 2 + 2px - 0.5em - var(--wr-tree-trigger-multi-padding-x)
     );
   }
+  --wr-tree-trigger-border-hover: var(--wr-tree-trigger-border);
 }
 
 // The figures of a code are bold, in the face of the theme.

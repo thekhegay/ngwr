@@ -709,6 +709,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
 #{$scope} .wr-tree--combobox {
   @include trigger(tree-trigger, tree);
+  --wr-tree-trigger-border-hover: var(--wr-danneburn-edge);
+
+  &.wr-tree--readonly {
+    @include field-fixed(tree-trigger);
+  }
 }
 
 #{$scope} .wr-input-otp {

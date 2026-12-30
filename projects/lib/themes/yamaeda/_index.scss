@@ -1079,6 +1079,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
 #{$scope} .wr-tree--combobox {
   @include trigger(tree-trigger, tree);
+  --wr-tree-trigger-border-hover: var(--wr-yamaeda-edge-hover);
+
+  &.wr-tree--readonly {
+    @include field-fixed(tree-trigger);
+  }
 }
 
 // The squares of a code are small leaves, and their figures are set in the

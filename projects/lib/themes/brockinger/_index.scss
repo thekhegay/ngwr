@@ -524,11 +524,12 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-tree-trigger-color: var(--wr-brockinger-field-ink);
   --wr-tree-trigger-bg: var(--wr-brockinger-field);
   --wr-tree-trigger-border: var(--wr-brockinger-edge);
+  --wr-tree-trigger-border-hover: var(--wr-brockinger-edge);
   --wr-tree-trigger-border-focus: var(--wr-brockinger-edge-focus);
   --wr-tree-trigger-shadow: var(--wr-brockinger-frame);
   --wr-tree-trigger-focus-shadow: var(--wr-brockinger-frame-focus);
 
-  &:hover:not(.wr-tree--disabled, .wr-tree--open, :focus-within) {
+  &:hover:not(.wr-tree--disabled, .wr-tree--readonly, .wr-tree--open, :focus-within) {
     --wr-tree-trigger-bg: var(--wr-brockinger-field-hover);
   }
 
