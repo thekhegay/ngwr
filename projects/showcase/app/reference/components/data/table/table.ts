@@ -682,7 +682,14 @@ readonly rowTone: WrTableRowClass = row => TONES[row['status'] as string] ?? nul
   protected readonly snippets = {
     periodFilter: `<wr-table [columns]="columns" [items]="rows()" (filterChange)="onFilter($event)">
   <ng-template wrTableColumnFilter="due" let-value="value" let-apply="apply">
-    <wr-date-range-picker ariaLabel="Due between" size="sm" [value]="value" (valueChange)="apply(period($event))" />
+    <wr-date-range-picker
+      ariaLabel="Due between"
+      size="sm"
+      startPlaceholder="From"
+      endPlaceholder="To"
+      [value]="value"
+      (valueChange)="apply(period($event))"
+    />
   </ng-template>
 </wr-table>
 
