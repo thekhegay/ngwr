@@ -597,6 +597,19 @@ describe('a closed trigger under the keyboard', () => {
       expect(trigger.get('--wr-focus-ring-shadow'), selector).toBe('var(--wr-yamaeda-ring-focus)');
     }
   });
+
+  it.each(['rodkovsky'])('%s draws the shadow its field has at work', theme => {
+    for (const [block, selector] of TRIGGERS) {
+      const trigger = themeSheet(theme).of(selector);
+      expect(trigger.get('--wr-focus-ring-shadow'), selector).toBe(`var(--wr-${block}-focus-shadow)`);
+    }
+  });
+
+  it('rodkovsky draws no outline over its frame', () => {
+    for (const [, selector] of TRIGGERS) {
+      expect(themeSheet('rodkovsky').of(selector).get('--wr-focus-ring-color'), selector).toBe('transparent');
+    }
+  });
 });
 
 describe('a wrong field of beckston in focus', () => {

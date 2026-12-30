@@ -630,11 +630,12 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   }
 }
 
-// A trigger is a button: its keyboard ring is turned inward and made as thin
-// as the second line of a focused field.
-@mixin trigger-ring {
-  --wr-focus-ring-width: 1px;
-  --wr-focus-ring-offset: -7px;
+// A trigger is a button: under the keyboard it draws the frame of a field at
+// work, or the line of a read-only one, in place of the ring.
+@mixin trigger-ring($block) {
+  // Not seen, but forced colors drop the shadow and paint this outline.
+  --wr-focus-ring-color: transparent;
+  --wr-focus-ring-shadow: var(--wr-#{$block}-focus-shadow);
 }
 
 #{$scope} .wr-select {
@@ -682,7 +683,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   }
 
   .wr-select__trigger {
-    @include trigger-ring;
+    @include trigger-ring(select);
   }
 }
 
@@ -716,7 +717,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   }
 
   .wr-cascader__trigger {
-    @include trigger-ring;
+    @include trigger-ring(cascader);
   }
 }
 
@@ -749,7 +750,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   }
 
   .wr-tree__trigger {
-    @include trigger-ring;
+    @include trigger-ring(tree-trigger);
   }
 }
 
