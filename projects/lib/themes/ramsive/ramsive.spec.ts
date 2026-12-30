@@ -490,6 +490,7 @@ describe('ramsive theme', { timeout: COMPILE_TIMEOUT }, () => {
       '--wr-select-border',
       '--wr-cascader-border',
       '--wr-tree-trigger-border',
+      '--wr-tree-trigger-border-hover',
       '--wr-color-picker-field-border',
       '--wr-comment-composer-border',
       '--wr-time-picker-cell-border',

@@ -1140,6 +1140,15 @@ $bang:
   --wr-radio-border: var(--wr-rodkovsky-box-edge);
 }
 
+// The hover rules above outweigh the danger edge of a form item, so it is restated.
+#{$scope}
+  .wr-form-item--error
+  :is(.wr-checkbox, .wr-radio):not([class*='--checked'])
+  :is(.wr-checkbox__label .wr-checkbox__box, .wr-radio__label .wr-radio__dot) {
+  --wr-checkbox-border: var(--wr-color-danger);
+  --wr-radio-border: var(--wr-color-danger);
+}
+
 // A straight track of 52 by 28 with a square in it.
 #{$scope} .wr-switch {
   --wr-switch-track-width: 3.25rem;
