@@ -2811,3 +2811,16 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 #{$scope} .wr-image-cropper__handle {
   --wr-image-cropper-handle-radius: #{$leaf-box};
 }
+
+// A cell and a meter are leaves too, small ones.
+#{$scope} .wr-heatmap-chart {
+  --wr-heatmap-chart-cell-radius: #{$leaf-box};
+}
+
+#{$scope} .wr-calendar-heatmap {
+  --wr-calendar-heatmap-cell-radius: #{$leaf-box};
+}
+
+#{$scope} .wr-meter-group {
+  --wr-meter-group-bar-radius: #{$leaf-box};
+}
