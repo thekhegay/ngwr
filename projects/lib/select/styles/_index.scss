@@ -247,6 +247,11 @@
     box-shadow: var(--wr-select-focus-shadow);
   }
 
+  // As a read-only input: the hook has to outrank a reset's `font: inherit`.
+  :where(&--readonly) &__trigger {
+    font-weight: var(--wr-select-font-weight);
+  }
+
   &__value,
   &__placeholder {
     flex: 1 1 auto;
