@@ -609,6 +609,12 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 }
 
 // Today is red, as in the calendar.
+// A tool that is on is chosen, as an option of a segmented is.
+#{$scope} .wr-editor {
+  --wr-editor-tool-active-bg: #{$ink};
+  --wr-editor-tool-active-color: #{$paper};
+}
+
 #{$scope} .wr-event-calendar__colhead {
   --wr-event-calendar-colhead-today-color: #{$red-ink};
 }
