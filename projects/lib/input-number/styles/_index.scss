@@ -199,10 +199,6 @@
     }
   }
 
-  &--disabled {
-    opacity: var(--wr-disabled-opacity);
-  }
-
   // Touch density: the halves stand side by side, so each is as tall as the
   // field instead of half of it. The field keeps its height.
   :where([data-wr-density='touch']) & &__steppers.wr-input-group__affix {
