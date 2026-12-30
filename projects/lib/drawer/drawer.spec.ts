@@ -5,7 +5,9 @@ import { TestBed } from '@angular/core/testing';
 import { WrButton } from 'ngwr/button';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { WrDrawerClose, WrDrawerFooter, WrDrawerTitle } from './directives';
+import { compileSass, matchedDeclarations } from '../spec-sass';
+
+import { WrDrawerClose, WrDrawerContent, WrDrawerFooter, WrDrawerTitle } from './directives';
 import { WrDrawer } from './drawer';
 import type { WrDrawerAutoFocus, WrDrawerPosition } from './types';
 
@@ -1120,5 +1122,30 @@ describe('WrDrawer keepOpen', () => {
     await fixture.whenStable();
 
     expect(panel()).toBeNull();
+  });
+});
+
+@Component({
+  imports: [WrDrawer, WrDrawerContent, WrDrawerFooter],
+  template: `
+    <wr-drawer [open]="true">
+      <form>
+        <div wrDrawerContent>Fields</div>
+        <div wrDrawerFooter><button type="submit">Save</button></div>
+      </form>
+    </wr-drawer>
+  `,
+})
+class FormHost {}
+
+describe('a form around the content and the footer of <wr-drawer>', () => {
+  it('is a bounded column, so the content scrolls', async () => {
+    const form = TestBed.createComponent(FormHost);
+    await form.whenStable();
+
+    const styles = matchedDeclarations(compileSass(`@use 'drawer/styles';`), document.querySelector('form')!);
+    expect(styles.get('flex-direction')).toBe('column');
+    expect(styles.get('min-height')).toBe('0');
+    form.destroy();
   });
 });
