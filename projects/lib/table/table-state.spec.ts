@@ -369,6 +369,20 @@ describe('WrTable state, filter options that arrive later', () => {
     expect(host.columns()['role'].filterItems!.map(item => !!item.selected)).toEqual([false, true]);
   });
 
+  it('ticks options that arrive with `selected: false`, and leaves a later reset by the host', async () => {
+    const reset = (): WrTableColumns => ({
+      ...columns(),
+      role: { title: 'Role', filterItems: columns()['role'].filterItems!.map(item => ({ ...item, selected: false })) },
+    });
+    host.columns.set(reset());
+    await settle();
+    expect(count()).toBe('1');
+
+    host.columns.set(reset());
+    await settle();
+    expect(count()).toBeUndefined();
+  });
+
   it('leaves a filter the reader has changed', async () => {
     host.columns.set(columns());
     await settle();
