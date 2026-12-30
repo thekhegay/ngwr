@@ -42,3 +42,10 @@ describe('the caption buttons of a window', () => {
     expect(button.get('--wr-window-chrome-action-hover-bg')).toContain('var(--wr-window-chrome-color)');
   });
 });
+
+describe('the current dot of a carousel', () => {
+  it('howlivan rims it apart from a slide of its own colour', () => {
+    const dot = setOn('howlivan', /\.wr-carousel__dot--active$/);
+    expect(dot.get('--wr-carousel-dot-edge')).toBe('var(--wr-howlivan-card)');
+  });
+});
