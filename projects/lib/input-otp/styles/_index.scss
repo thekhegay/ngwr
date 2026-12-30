@@ -10,6 +10,8 @@
   --wr-input-otp-color: var(--wr-color-on-surface);
   --wr-input-otp-focus: var(--wr-color-primary);
   --wr-input-otp-size: 2.5rem; // md cell (40px)
+  // A cell is square. A theme whose cell is a card taller than wide narrows it.
+  --wr-input-otp-width: var(--wr-input-otp-size);
   --wr-input-otp-font: var(--wr-text-lg); // 18px
   --wr-input-otp-font-family: var(--wr-font-family-base);
   --wr-input-otp-radius: var(--wr-control-radius-md);
@@ -37,7 +39,7 @@
   font-family: var(--wr-input-otp-font-family);
 
   &__cell {
-    width: var(--wr-input-otp-size);
+    width: var(--wr-input-otp-width);
     height: var(--wr-input-otp-size);
     padding: var(--wr-input-otp-cell-padding-top) 0 0;
     text-align: center;
