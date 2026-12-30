@@ -112,10 +112,13 @@ const WR_TABLE_UNGROUPED = Symbol('wr-table-ungrouped');
 
 /** One `<tbody>` row descriptor. Not exported — same precedent as the tree's flat node. */
 type RenderRow =
-  | { readonly kind: 'group'; readonly id: string; readonly group: WrTableGroupContext }
+  | { readonly kind: 'group'; readonly id: string; readonly track: unknown; readonly group: WrTableGroupContext }
   | {
       readonly kind: 'row';
+      /** Its place in the body, which the DOM ids are made of. */
       readonly id: string;
+      /** What keeps its DOM: the place, or under `rowKey` the record. */
+      readonly track: unknown;
       readonly row: Record<string, unknown>;
       /** 0 for a flat table and for every root; +1 per level in tree mode. */
       readonly depth: number;
@@ -128,7 +131,12 @@ type RenderRow =
       /** Sibling count, for `aria-setsize`. */
       readonly setsize: number;
     }
-  | { readonly kind: 'group-foot'; readonly id: string; readonly summaries: ReadonlyMap<string, unknown> };
+  | {
+      readonly kind: 'group-foot';
+      readonly id: string;
+      readonly track: unknown;
+      readonly summaries: ReadonlyMap<string, unknown>;
+    };
 
 /** A cell of the group row: a group over its columns, or a blank over columns with none. */
 interface HeadGroup {
@@ -348,7 +356,7 @@ function cellClasses(
 
 /** A flat row descriptor with the tree fields at their flat-table defaults. */
 function flatRow(row: Record<string, unknown>, id: string, posinset: number, setsize: number): RenderRow {
-  return { kind: 'row', id, row, depth: 0, parent: false, open: null, posinset, setsize };
+  return { kind: 'row', id, track: id, row, depth: 0, parent: false, open: null, posinset, setsize };
 }
 
 /**
@@ -1477,6 +1485,25 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
         },
         { injector: this.injector }
       );
+    });
+    // Rows that trade places move in the DOM, and a moved element loses its focus.
+    effect(() => {
+      this.windowRows();
+      if (!isPlatformBrowser(this.platformId)) return;
+      untracked(() => {
+        if (this.rowKey() === null) return;
+        const host = this.hostEl.nativeElement;
+        const root = host.getRootNode() as Document | ShadowRoot;
+        const held = root.activeElement;
+        if (!(held instanceof HTMLElement) || !host.contains(held)) return;
+        afterNextRender(
+          () => {
+            const now = root.activeElement;
+            if (held.isConnected && (now === null || now === this.doc.body)) held.focus({ preventScroll: true });
+          },
+          { injector: this.injector }
+        );
+      });
     });
     // An edit whose cell left the screen ends. A row the virtual window
     // dropped still commits, like any other way of leaving the cell; a row or
@@ -2747,6 +2774,7 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
         out.push({
           kind: 'row',
           id: `${prefix}r${i}`,
+          track: `${prefix}r${i}`,
           row,
           depth,
           parent,
@@ -3323,8 +3351,8 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
 
     if (this.groupBy() === null) {
       const roots = buckets[0].rows;
-      if (this.treeMode()) return this.flattenForest(roots);
-      return roots.map((row, i) => flatRow(row, `r${i}`, i + 1, roots.length));
+      if (this.treeMode()) return this.trackByRecord(this.flattenForest(roots));
+      return this.trackByRecord(roots.map((row, i) => flatRow(row, `r${i}`, i + 1, roots.length)));
     }
 
     const collapsed = new Set(this.collapsedGroups());
@@ -3347,7 +3375,7 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
         index: gi,
         toggle: () => this.toggleGroupCollapse(bucket.value),
       };
-      out.push({ kind: 'group', id: `g${gi}`, group });
+      out.push({ kind: 'group', id: `g${gi}`, track: `g${gi}`, group });
       if (isCollapsed) return;
       bucket.rows.forEach((row, ri) => out.push(flatRow(row, `g${gi}r${ri}`, ri + 1, bucket.rows.length)));
       if (summaryCols.length) {
@@ -3356,11 +3384,37 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
         for (const [key, col] of summaryCols) {
           summaries.set(key, this.computeSummary(col.summary!, bucket.rows, key, context));
         }
-        out.push({ kind: 'group-foot', id: `g${gi}f`, summaries });
+        out.push({ kind: 'group-foot', id: `g${gi}f`, track: `g${gi}f`, summaries });
       }
     });
-    return out;
+    return this.trackByRecord(out);
   });
+
+  /** Objects no row key can equal, one pair per group value: its header's and its footer's. */
+  private readonly groupTracks = new Map<unknown, readonly [object, object]>();
+
+  /**
+   * Under `rowKey` a row keeps its DOM, with the focus, the open popup and the
+   * state inside it, wherever its record goes. Without one it stays in place.
+   */
+  private trackByRecord(entries: readonly RenderRow[]): readonly RenderRow[] {
+    if (this.rowKey() === null) return entries;
+    const taken = new Set<unknown>();
+    let group: readonly [object, object] = [{}, {}];
+    return entries.map(entry => {
+      if (entry.kind === 'group-foot') return { ...entry, track: group[1] };
+      if (entry.kind === 'group') {
+        group = this.groupTracks.get(entry.group.value) ?? [{}, {}];
+        this.groupTracks.set(entry.group.value, group);
+        return { ...entry, track: group[0] };
+      }
+      // A key already taken falls back to the object, and a repeated object to the place.
+      let track: unknown = this.rowKeyOf(entry.row) ?? entry.row;
+      if (taken.has(track)) track = taken.has(entry.row) ? entry.id : entry.row;
+      taken.add(track);
+      return { ...entry, track };
+    });
+  }
 
   /** Default band label — the primitive as text, `'—'` for empty, JSON for objects. */
   private groupLabelOf(value: unknown): string {
