@@ -206,7 +206,7 @@ export class WrDateRangePickerHarness extends WrDatePickerHarnessBase {
   /**
    * Click a preset by its label. That commits the range and closes the popup.
    * Throws for a label the popup does not show, and for a preset the picker
-   * disabled because it reaches outside `minDate` / `maxDate`.
+   * disabled because it breaks `minDate` / `maxDate` or `minDays` / `maxDays`.
    */
   async selectPreset(label: string): Promise<void> {
     const buttons = await this.presetButtons();
@@ -220,8 +220,8 @@ export class WrDateRangePickerHarness extends WrDatePickerHarnessBase {
     }
     if (await button.getProperty<boolean>('disabled')) {
       throw new Error(
-        `${this.harnessName}.selectPreset(${JSON.stringify(label)}): the preset is disabled — its range reaches ` +
-          'outside minDate / maxDate.'
+        `${this.harnessName}.selectPreset(${JSON.stringify(label)}): the preset is disabled — its range breaks ` +
+          'minDate / maxDate or minDays / maxDays.'
       );
     }
 

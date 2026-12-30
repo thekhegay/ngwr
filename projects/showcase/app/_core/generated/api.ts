@@ -604,6 +604,8 @@ export const API = {
     { name: "minDate", description: "Min selectable date, applied to both ends.", type: "Date | null", default: "null" },
     { name: "maxDate", description: "Max selectable date, applied to both ends.", type: "Date | null", default: "null" },
     { name: "dateFilter", description: "Predicate to disable specific dates (forwarded to the calendar).", type: "((date: Date) => boolean) | null", default: "null" },
+    { name: "minDays", description: "Shortest range, in days counting both ends: one day is 1. After the first pick the days that would close a shorter one are disabled, and where the first day alone is too short, clicking it again unpicks it. Typed text is refused (`minDays`) and a preset that breaks it is disabled. A value set by the app is shown as it is.", type: "number | null", default: "null" },
+    { name: "maxDays", description: "Longest range, in days counting both ends: the upper end of {@link minDays}, refused as `maxDays`.", type: "number | null", default: "null" },
     { name: "timeFormat", description: "12 / 24-hour clock, in the time panels and in both fields, unless `format` is set. `'auto'` follows the locale. Applies in `datetime` mode.", type: "'auto' | '12h' | '24h'", default: "'auto'" },
     { name: "showSeconds", description: "Show seconds, in the time panels and in both fields, unless `format` is set. Applies in `datetime` mode.", type: "boolean", default: "false" },
     { name: "step", description: "Minute / second step for the time panels.", type: "number", default: "1" },

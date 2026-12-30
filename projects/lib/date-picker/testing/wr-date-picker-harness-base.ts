@@ -281,8 +281,8 @@ export abstract class WrDatePickerHarnessBase extends ComponentHarness {
     const cell = await this.getDay(dayOfMonth);
     if (await cell.isDisabled()) {
       throw new Error(
-        `${this.harnessName}.selectDay(${dayOfMonth}): that day is disabled — min / max or dateFilter rules it ` +
-          'out, and a disabled cell swallows the click rather than picking anything.'
+        `${this.harnessName}.selectDay(${dayOfMonth}): that day is disabled — min / max, dateFilter or minDays / maxDays ` +
+          'rules it out, and a disabled cell swallows the click rather than picking anything.'
       );
     }
 
