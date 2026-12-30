@@ -482,7 +482,7 @@
                 </td>
               }
               @for (col of cellColumns(); track col.key) {
-                @let cellEdit = edit !== null && edit.row === entry.row && edit.key === col.key ? edit : null;
+                @let cellEdit = edit !== null && edit.row() === entry.row && edit.key === col.key ? edit : null;
                 <td
                   [class]="col.tdClass"
                   [class.wr-table__td--pin-left]="col.pinLeft"

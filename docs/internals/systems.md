@@ -436,7 +436,8 @@ one component folder. Reach for them instead of hand-rolling:
   their own tab stops. One cell edits at a time, its editor in the cell's place;
   the table emits `cellEdit` and never writes `items`. A click outside, Tab,
   Enter and a row the virtual window drops commit the value last passed to
-  `set`; Escape, a sort, a hidden column and a removed row drop it. Three pairs
+  `set`; Escape, a sort, a hidden column and a removed row drop it. Under
+  `rowKey` a new object for the same record takes the open edit over. Three pairs
   are refused rather than half-supported: tree + `groupBy`, tree +
   `[wrTableExpand]`, tree + `virtualScroll`. Excel (`.xlsx`)
   export is deliberately NOT shipped (would need a third-party dep). Don't

@@ -209,7 +209,10 @@ class CellContext implements WrTableCellContext {
 
 /** One cell edit in flight. */
 interface CellEdit {
-  readonly row: Record<string, unknown>;
+  /** The edited record, which under `rowKey` new data replaces. */
+  readonly row: WritableSignal<Record<string, unknown>>;
+  /** The `track` of its row. */
+  readonly track: unknown;
   readonly key: string;
   readonly td: HTMLElement;
   readonly previous: unknown;
@@ -1507,14 +1510,26 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
     });
     // An edit whose cell left the screen ends. A row the virtual window
     // dropped still commits, like any other way of leaving the cell; a row or
-    // a column that is gone has nothing to commit to.
+    // a column that is gone has nothing to commit to. Under `rowKey` a new
+    // object for the same record takes the edit over.
     effect(() => {
       const edit = this.editing();
       if (!edit) return;
+      const row = edit.row();
       const column = this.cellColumns().some(c => c.key === edit.key && c.editTemplate);
-      if (column && this.dataRows().some(entry => entry.row === edit.row)) return;
-      const windowed = column && this.renderRows().some(entry => entry.kind === 'row' && entry.row === edit.row);
-      untracked(() => this.endEdit(windowed, 'inside'));
+      if (column && this.dataRows().some(entry => entry.row === row)) return;
+      const keyed = this.rowKey() !== null;
+      const kept = column
+        ? this.renderRows().find(
+            (entry): entry is Extract<RenderRow, { kind: 'row' }> =>
+              entry.kind === 'row' && (entry.row === row || (keyed && entry.track === edit.track))
+          )
+        : undefined;
+      const shown = !!kept && this.dataRows().includes(kept);
+      untracked(() => {
+        if (kept) edit.row.set(kept.row);
+        if (!shown) this.endEdit(!!kept, 'inside');
+      });
     });
     effect(() => {
       this.sort();
@@ -3176,7 +3191,7 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
     const columns = this.cellColumns();
     const tr = edit.td.parentElement as HTMLTableRowElement;
     let index = columns.findIndex(c => c.key === edit.key) + step;
-    while (columns[index] && !this.cellEditable(edit.row, columns[index])) index += step;
+    while (columns[index] && !this.cellEditable(edit.row(), columns[index])) index += step;
     return columns[index] ? tr.cells[index + this.leadingCols()] : undefined;
   }
 
@@ -3187,14 +3202,16 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
   private startEdit(row: Record<string, unknown>, col: CellColumn<T>, td: HTMLElement, typed?: string): boolean {
     if (!this.cellEditable(row, col)) return false;
     const current = untracked(this.editing);
-    if (current?.row === row && current.key === col.key) return true;
+    if (current?.row() === row && current.key === col.key) return true;
     this.endEdit(true, false);
     this.holdWidthsForEdit();
     const previous = row[col.key];
     const pending = signal(previous);
+    const record = signal(row);
     const live = (): boolean => untracked(this.editing) === edit;
     const edit: CellEdit = {
-      row,
+      row: record,
+      track: this.dataRows().find(entry => entry.row === row)?.track,
       key: col.key,
       td,
       previous,
@@ -3203,7 +3220,9 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
         get $implicit(): unknown {
           return pending();
         },
-        row,
+        get row(): Record<string, unknown> {
+          return record();
+        },
         column: col.column as WrTableEditCellContext['column'],
         set: value => pending.set(value),
         commit: value => {
@@ -3253,7 +3272,7 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
     if (focus === 'inside' ? held && edit.td.isConnected : focus) edit.td.focus();
     const value = untracked(edit.pending);
     if (commit && !Object.is(value, edit.previous)) {
-      this.cellEdit.emit({ row: edit.row as T, key: edit.key, value, previous: edit.previous });
+      this.cellEdit.emit({ row: untracked(edit.row) as T, key: edit.key, value, previous: edit.previous });
     }
   }
 
