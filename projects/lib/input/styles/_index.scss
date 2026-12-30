@@ -65,6 +65,12 @@
     font-weight: var(--wr-input-font-weight);
   }
 
+  // A theme weighs a read-only value through the hook, which has to outrank the
+  // element selector of a reset's `font: inherit`.
+  :where(&)[readonly] {
+    font-weight: var(--wr-input-font-weight);
+  }
+
   // A native type sizes itself from its inner parts (`date` came out 2px taller
   // than `text`, `search` 2px shorter), so the field states its own height.
   &:where(:not(textarea)) {
