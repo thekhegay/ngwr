@@ -2371,7 +2371,7 @@ $tinted: ();
 }
 
 // A ring and a halo are the colour of what they lie on.
-#{$scope} .wr-card .wr-timeline-item {
+#{$scope} :is(.wr-card, .wr-layout) .wr-timeline-item {
   --wr-timeline-item-dot-halo: #{$sheet};
 }
 

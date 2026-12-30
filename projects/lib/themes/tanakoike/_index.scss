@@ -2639,10 +2639,10 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-timeline-item-dot-halo: #{$page};
 }
 
-#{$scope} .wr-card .wr-avatar-group {
+#{$scope} :is(.wr-card, .wr-layout) .wr-avatar-group {
   --wr-avatar-group-ring-color: #{$paper};
 }
 
-#{$scope} .wr-card .wr-timeline-item {
+#{$scope} :is(.wr-card, .wr-layout) .wr-timeline-item {
   --wr-timeline-item-dot-halo: #{$paper};
 }

@@ -2826,11 +2826,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 }
 
 // A ring and a halo are the colour of what they lie on.
-#{$scope} .wr-card .wr-avatar-group {
+#{$scope} :is(.wr-card, .wr-layout) .wr-avatar-group {
   --wr-avatar-group-ring-color: #{$card};
 }
 
-#{$scope} .wr-card .wr-timeline-item {
+#{$scope} :is(.wr-card, .wr-layout) .wr-timeline-item {
   --wr-timeline-item-dot-halo: #{$card};
 }
 

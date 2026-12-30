@@ -2509,8 +2509,8 @@ $tag-quiet: ".wr-tag--transparent, [transparent]:not([transparent='false'])";
 }
 
 // The buttons that move rows in a transfer are outlined in the primary: they are
-// plastic keys here.
-#{$scope} .wr-btn.wr-transfer__move:not(#{$off}) {
+// plastic keys here. The outline is named to outrank the rule of that intent.
+#{$scope} .wr-btn.wr-transfer__move:is(#{$outlined}):not(#{$off}) {
   @include plastic-key;
 }
 
@@ -2519,10 +2519,10 @@ $tag-quiet: ".wr-tag--transparent, [transparent]:not([transparent='false'])";
   --wr-timeline-item-dot-halo: #{$page};
 }
 
-#{$scope} .wr-card .wr-avatar-group {
+#{$scope} :is(.wr-card, .wr-layout) .wr-avatar-group {
   --wr-avatar-group-ring-color: #{$card};
 }
 
-#{$scope} .wr-card .wr-timeline-item {
+#{$scope} :is(.wr-card, .wr-layout) .wr-timeline-item {
   --wr-timeline-item-dot-halo: #{$card};
 }
