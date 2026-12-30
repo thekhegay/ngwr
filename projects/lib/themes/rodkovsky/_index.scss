@@ -360,7 +360,12 @@ $off: ':is([disabled], :disabled, .wr-btn--aria-disabled):not(.wr-btn--loading)'
     }
 
     &:active {
-      @include pressed;
+      // Warning is ochre at rest, so its press is the sheet and a double frame.
+      @if $name == warning {
+        @include paint($ink, $sheet, $ink, double($ink));
+      } @else {
+        @include pressed;
+      }
     }
   }
 
@@ -1501,6 +1506,11 @@ $bars: (
   .wr-table__th .wr-checkbox {
     --wr-checkbox-shadow: 0 0 0 1px #{$sheet};
   }
+}
+
+// The ring of what stands on the head is the colour of its words.
+#{$scope} .wr-table .wr-table__th {
+  --wr-focus-ring-color: var(--wr-table-head-color);
 }
 
 #{$scope} .wr-table-sort {

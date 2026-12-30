@@ -496,6 +496,16 @@ $large: ".wr-btn--lg, [size='lg']";
   }
 }
 
+// The main button is the ink, so its press and its toggle are not the negative.
+#{$scope} .wr-btn:is(#{intent(primary)}):not(#{$quiet}, #{$outlined}) {
+  --wr-btn-pressed-bg: #{$sunk};
+  --wr-btn-pressed-color: #{$ink};
+
+  &:active:not(#{$off}, .wr-btn--pressed) {
+    @include paint($ink, $sunk, $ink);
+  }
+}
+
 #{$scope} .wr-btn:is(#{$ghost}):not(#{$off}, .wr-btn--pressed) {
   &:not(#{intent(primary)}, #{intent(success)}, #{intent(warning)}, #{intent(danger)}, #{intent(info)}) {
     @include paint($ink, transparent, transparent);
@@ -987,6 +997,12 @@ $bar:
     --wr-checkbox-border: var(--wr-kare-edge);
   }
 
+  &:not(.wr-checkbox--checked, .wr-checkbox--indeterminate, .wr-checkbox--disabled)
+    .wr-checkbox__label:hover
+    .wr-checkbox__box {
+    --wr-checkbox-bg: #{$sunk};
+  }
+
   &.wr-checkbox--disabled .wr-checkbox__label:hover .wr-checkbox__box {
     --wr-checkbox-border: #{$muted};
   }
@@ -1027,6 +1043,10 @@ $bar:
 
   .wr-radio__label:hover .wr-radio__dot {
     --wr-radio-border: var(--wr-kare-edge);
+  }
+
+  &:not(.wr-radio--checked, .wr-radio--disabled) .wr-radio__label:hover .wr-radio__dot {
+    --wr-radio-bg: #{$sunk};
   }
 
   &.wr-radio--disabled .wr-radio__label:hover .wr-radio__dot {
@@ -1247,6 +1267,12 @@ $bar:
   --wr-calendar-chip-font-weight: 400;
   --wr-calendar-grid-gap: 0px;
   --wr-calendar-hover-bg: #{$sunk};
+
+  // The band of a range is the sunk fill, so the pointer lifts a day out of it.
+  :is(.wr-calendar__day--in-range, .wr-calendar__day--range-preview) {
+    --wr-calendar-hover-bg: #{$page};
+  }
+
   --wr-calendar-accent: #{$ink};
   --wr-calendar-accent-contrast: #{$page};
   --wr-calendar-accent-ink: #{$ink};
@@ -1394,7 +1420,7 @@ $bar:
   --wr-tabs-padding-y: 0.375rem;
   --wr-tabs-padding-x: 1rem;
   --wr-tabs-tab-bg: #{$page};
-  --wr-tabs-hover-bg: #{$page};
+  --wr-tabs-hover-bg: #{$sunk};
   --wr-tabs-active-bg: #{$page};
   --wr-tabs-tab-radius: 7px 7px 0 0;
   --wr-tabs-tab-shadow: #{inset($ink)};
@@ -2057,6 +2083,20 @@ $patterns: (
 // The pointer leaves a chosen option as it is.
 #{$scope} .wr-option--selected {
   --wr-option-hover-bg: #{$page};
+}
+
+// A bar at the edge of the chosen row would merge with the white of the panel,
+// so the cursor on it is a bar set into the plate.
+#{$scope} .wr-option--selected.wr-option--active {
+  --wr-option-cursor: transparent;
+  // rtl-ok: the bar stands at the start of the row, and `:dir(rtl)` mirrors it.
+  --wr-option-selected-bg: linear-gradient(#{$ink}, #{$ink}) left 4px center / 3px calc(100% - 8px) no-repeat, #{$page};
+
+  &:dir(rtl) {
+    // rtl-ok: the mirror of the bar above.
+    --wr-option-selected-bg:
+      linear-gradient(#{$ink}, #{$ink}) right 4px center / 3px calc(100% - 8px) no-repeat, #{$page};
+  }
 }
 
 #{$scope} .wr-select-frame {

@@ -192,6 +192,8 @@ $intents: (primary, success, warning, danger, info);
     0 2px 3px light-dark(rgb(0 0 0 / 24%), rgb(0 0 0 / 47%)),
     inset 0 1px 1px light-dark(#ffffff, rgb(255 255 255 / 25%));
   --wr-ratzlaff-pressed-shadow: inset 0 2px 5px rgb(0 0 0 / 27%);
+  // Dark plastic cannot lighten far under its ink, so the pointer rims it.
+  --wr-ratzlaff-rim: inset 0 0 0 1px light-dark(transparent, rgb(255 255 255 / 55%));
   // A small round thing of plastic: a box to tick, a step ahead.
   --wr-ratzlaff-bead-image: linear-gradient(
     light-dark(#ffffff, #7a818b),
@@ -223,7 +225,7 @@ $intents: (primary, success, warning, danger, info);
   --wr-ratzlaff-row-flat: light-dark(#2f6fc4, #2f66ae);
   --wr-ratzlaff-on-row: #ffffff;
   --wr-ratzlaff-row-even: light-dark(#edf3fb, #20242a);
-  --wr-ratzlaff-row-hover: light-dark(#dfeafa, #2a3039);
+  --wr-ratzlaff-row-hover: light-dark(#dfeafa, #364152);
   --wr-ratzlaff-side: light-dark(#e4eaf1, #262b32);
 
   // Neutrals.
@@ -406,6 +408,7 @@ $large: ".wr-btn--lg, [size='lg']";
 
   &:hover {
     @include paint($color, var(--wr-ratzlaff-plastic-hover), $border);
+    --wr-btn-shadow: var(--wr-ratzlaff-rim), var(--wr-ratzlaff-plastic-shadow);
   }
 
   &:active {
@@ -421,7 +424,7 @@ $large: ".wr-btn--lg, [size='lg']";
     0 3px 5px color-mix(in srgb, var(--wr-ratzlaff-tint), rgb(0 0 0 / 60%) 45%), inset 0 1px 1px rgb(255 255 255 / 60%);
 
   &:hover {
-    --wr-ratzlaff-lift: 4.5%;
+    --wr-ratzlaff-lift: 16%;
     @include paint(var(--wr-color-#{$name}-contrast), $gel, $edge);
   }
 
@@ -469,6 +472,20 @@ $large: ".wr-btn--lg, [size='lg']";
   @include plastic-key;
 }
 
+// A neutral toggle that is on has a line round it: pressed plastic alone is too
+// near the plastic at rest.
+#{$scope}
+  .wr-btn.wr-btn--pressed:not(
+    #{intent(primary)},
+    #{intent(success)},
+    #{intent(warning)},
+    #{intent(danger)},
+    #{intent(info)},
+    #{$off}
+  ) {
+  --wr-btn-pressed-shadow: inset 0 0 0 2px #{$muted}, var(--wr-ratzlaff-pressed-shadow);
+}
+
 @each $name in $intents {
   #{$scope} .wr-btn:is(#{intent($name)}):not(#{$quiet}, #{$outlined}, #{$off}, .wr-btn--pressed) {
     @include gel-key($name);
@@ -480,6 +497,7 @@ $large: ".wr-btn--lg, [size='lg']";
 
     &:hover {
       @include paint(var(--wr-color-#{$name}-ink), var(--wr-ratzlaff-plate-hover), var(--wr-color-#{$name}-ink));
+      --wr-btn-shadow: var(--wr-ratzlaff-rim), var(--wr-ratzlaff-plastic-shadow);
     }
 
     &:active {
@@ -1037,7 +1055,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   .wr-checkbox:not(.wr-checkbox--checked, .wr-checkbox--indeterminate, .wr-checkbox--disabled)
   .wr-checkbox__label:hover
   .wr-checkbox__box {
-  --wr-checkbox-border: #{$plastic-edge};
+  --wr-checkbox-border: #{$focus};
 }
 
 #{$scope}
@@ -1111,7 +1129,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 }
 
 #{$scope} .wr-radio:not(.wr-radio--checked, .wr-radio--disabled) .wr-radio__label:hover .wr-radio__dot {
-  --wr-radio-border: #{$plastic-edge};
+  --wr-radio-border: #{$focus};
 }
 
 #{$scope} .wr-radio.wr-radio--checked:not(.wr-radio--disabled) .wr-radio__label:hover .wr-radio__dot {
@@ -1531,7 +1549,8 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-tabs-indicator: transparent;
   --wr-tabs-indicator-width: 0px;
   --wr-tabs-strip-gap: 0px;
-  --wr-tabs-strip-bg: #{$plastic};
+  // The plate, not the plastic: the ink of a tab holds on it in the dark.
+  --wr-tabs-strip-bg: var(--wr-ratzlaff-plate);
   --wr-tabs-strip-radius: var(--wr-border-radius-pill);
   --wr-tabs-strip-shadow: #{inset($plastic-edge)};
   --wr-tabs-strip-inline-size: fit-content;
@@ -1539,7 +1558,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-tabs-padding-y: 0.3125rem;
   --wr-tabs-padding-x: 1.25rem;
   --wr-tabs-tab-radius: 0px;
-  --wr-tabs-hover-bg: rgb(0 0 0 / 5%);
+  --wr-tabs-hover-bg: light-dark(rgb(0 0 0 / 5%), rgb(255 255 255 / 14%));
   --wr-tabs-active-bg: #{$gel};
   --wr-focus-ring-offset: -3px;
 
@@ -1892,7 +1911,9 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
   &:is(:hover, :focus-visible, [aria-expanded='true']) {
     --wr-color-on-surface-muted: color-mix(in srgb, #{$on-row} 86%, transparent);
+    // The ring is white, so it stands inside the blue row.
     --wr-focus-ring-color: #{$on-row};
+    --wr-focus-ring-offset: -3px;
   }
 }
 

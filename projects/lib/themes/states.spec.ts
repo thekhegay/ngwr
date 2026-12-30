@@ -412,3 +412,59 @@ describe('a slider at its end on a phone', () => {
     expect(slider.get('--wr-slider-padding-x')).toBe('max(0px, var(--wr-slider-thumb-size) / 2 - 1rem)');
   });
 });
+
+describe('a toggle that is on is not the button at rest', () => {
+  it.each([
+    ['brockinger', 'info', 'var(--wr-brockinger-fill-strong)'],
+    ['danneburn', 'info', 'var(--wr-danneburn-silver-2)'],
+    ['kare', 'primary', 'var(--wr-kare-sunk)'],
+  ])('%s takes its %s toggle off the ink', (theme, intent, fill) => {
+    const on = setOn(theme, new RegExp(`\\.wr-btn:is\\(\\.wr-btn--${intent}, \\[color=${intent}\\]\\):not\\(.*\\)$`));
+    expect(on.get('--wr-btn-pressed-bg')).toBe(fill);
+  });
+
+  it('brockinger takes a chosen tag of the ink off the ink', () => {
+    const tag = setOn('brockinger', /\.wr-tag:is\(\.wr-tag--primary,.*\):not\(.*\)$/);
+    expect(tag.get('--wr-tag-selected-bg')).toBe('var(--wr-brockinger-fill-strong)');
+  });
+
+  it('ratzlaff draws a line round a neutral one', () => {
+    const on = setOn('ratzlaff', /\.wr-btn\.wr-btn--pressed:not\(.*\)$/);
+    expect(on.get('--wr-btn-pressed-shadow')).toMatch(/^inset 0 0 0 2px/);
+  });
+});
+
+describe('an empty box answers the pointer', () => {
+  it.each(['brockinger', 'kare', 'tufte', 'howlivan'])('%s fills the box and the dot', theme => {
+    const box = setOn(theme, /:not\([^)]*--disabled\) \.wr-checkbox__label:hover \.wr-checkbox__box$/);
+    const dot = setOn(theme, /:not\([^)]*--disabled\) \.wr-radio__label:hover \.wr-radio__dot$/);
+    expect(box.get('--wr-checkbox-bg')).toBeDefined();
+    expect(dot.get('--wr-radio-bg')).toBeDefined();
+  });
+
+  it('ratzlaff lights their edge', () => {
+    const box = setOn(
+      'ratzlaff',
+      /:not\(\.wr-checkbox--checked[^)]*--disabled\) \.wr-checkbox__label:hover \.wr-checkbox__box$/
+    );
+    expect(box.get('--wr-checkbox-border')).toBe('var(--wr-ratzlaff-focus)');
+  });
+});
+
+describe('the keyboard is seen on a chosen row', () => {
+  it('kare sets the cursor into the plate', () => {
+    const row = setOn('kare', /\.wr-option--selected\.wr-option--active$/);
+    expect(row.get('--wr-option-cursor')).toBe('transparent');
+    expect(row.get('--wr-option-selected-bg')).toMatch(/linear-gradient/);
+  });
+
+  it('ratzlaff rings a context menu item inside its row', () => {
+    const item = setOn('ratzlaff', /\.wr-context-menu-item:is\(.*\)$/);
+    expect(item.get('--wr-focus-ring-offset')).toBe('-3px');
+  });
+
+  it('rodkovsky rings the head of a table in the colour of its words', () => {
+    const head = setOn('rodkovsky', /\.wr-table \.wr-table__th$/);
+    expect(head.get('--wr-focus-ring-color')).toBe('var(--wr-table-head-color)');
+  });
+});
