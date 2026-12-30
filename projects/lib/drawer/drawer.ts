@@ -520,17 +520,17 @@ export class WrDrawer {
         .subscribe(() => this.dismiss());
     }
 
-    if (this.closeOnEscape()) {
-      this.overlayRef
-        .keydownEvents()
-        .pipe(takeUntilDestroyed(this.destroyRef))
-        .subscribe(event => {
-          if (event.key === 'Escape' && !wrIsComposing(event)) {
-            event.preventDefault();
-            this.dismiss();
-          }
-        });
-    }
+    // Always subscribed: CDK hands a key to the topmost overlay with a subscriber,
+    // so without one Escape reaches the overlay underneath.
+    this.overlayRef
+      .keydownEvents()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(event => {
+        if (event.key === 'Escape' && !wrIsComposing(event) && this.closeOnEscape()) {
+          event.preventDefault();
+          this.dismiss();
+        }
+      });
   }
 
   /** Take the drawer out of wherever it is drawn. Focus is the caller's. */

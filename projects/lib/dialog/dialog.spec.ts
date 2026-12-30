@@ -391,6 +391,18 @@ describe('WrDialog', () => {
     expect(panel()).toBeTruthy();
   });
 
+  it('keeps Escape from the dialog underneath when closeOnEscape is false', async () => {
+    const first = await open();
+    const second = await open({ closeOnEscape: false });
+
+    document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+    await settle();
+
+    expect(document.querySelectorAll('.wr-dialog-panel')).toHaveLength(2);
+    second.close();
+    first.close();
+  });
+
   it('closes on a backdrop click', async () => {
     await open();
     expect(backdrop()).toBeTruthy();
