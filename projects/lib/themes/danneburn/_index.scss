@@ -2074,3 +2074,79 @@ $tinted: ();
 #{$scope} .wr-image-cropper {
   --wr-image-cropper-backdrop-bg: rgb(0 0 0 / 50%);
 }
+
+// What floats over a page or a picture is a button of the theme: its shape,
+// its line and its shadow.
+
+#{$scope} .wr-speed-dial {
+  --wr-speed-dial-bg: #{$red};
+  --wr-speed-dial-color: #{$on-red};
+  --wr-speed-dial-shadow: none;
+  --wr-speed-dial-action-bg: #{$page};
+  --wr-speed-dial-action-color: #{$ink};
+  --wr-speed-dial-action-border: #{$ink};
+  --wr-speed-dial-action-shadow: #{line($ink)};
+  --wr-speed-dial-action-hover-bg: #{$ink};
+  --wr-speed-dial-action-hover-color: #{$page};
+  --wr-speed-dial-action-hover-border: #{$ink};
+}
+
+#{$scope} .wr-speed-dial__trigger {
+
+  &:hover:not(:disabled) {
+    --wr-speed-dial-bg: #{$ink};
+    --wr-speed-dial-color: #{$page};
+  }
+}
+
+#{$scope} .wr-back-top {
+  --wr-back-top-bg: #{$red};
+  --wr-back-top-hover-bg: #{$ink};
+  --wr-back-top-color: #{$on-red};
+  --wr-back-top-shadow: none;
+}
+
+#{$scope} .wr-back-top__button {
+
+  &:hover {
+    --wr-back-top-color: #{$page};
+  }
+}
+
+#{$scope} .wr-carousel {
+  --wr-carousel-nav-bg: #{$page};
+  --wr-carousel-nav-color: #{$ink};
+  --wr-carousel-nav-shadow: #{line($ink, var(--wr-danneburn-line))};
+  --wr-carousel-nav-hover-bg: #{$ink};
+  --wr-carousel-toggle-bg: #{$page};
+  --wr-carousel-toggle-color: #{$ink};
+  --wr-carousel-toggle-shadow: #{line($ink, var(--wr-danneburn-line))};
+  --wr-carousel-toggle-hover-bg: #{$ink};
+}
+
+#{$scope} .wr-carousel__nav {
+
+  &:hover:not([aria-disabled='true']) {
+    --wr-carousel-nav-color: #{$page};
+    --wr-carousel-nav-shadow: #{line($ink, var(--wr-danneburn-line))};
+  }
+}
+
+#{$scope} .wr-carousel__toggle {
+
+  &:hover {
+    --wr-carousel-toggle-color: #{$page};
+    --wr-carousel-toggle-shadow: #{line($ink, var(--wr-danneburn-line))};
+  }
+}
+
+#{$scope} .wr-compare {
+  --wr-compare-handle-bg: #{$page};
+  --wr-compare-handle-color: #{$ink};
+  --wr-compare-handle-shadow: #{line($ink, var(--wr-danneburn-line))};
+}
+
+#{$scope} .wr-image-cropper {
+  --wr-image-cropper-handle-bg: #{$page};
+  --wr-image-cropper-handle-border: #{$ink};
+}

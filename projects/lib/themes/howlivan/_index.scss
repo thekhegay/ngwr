@@ -3310,3 +3310,68 @@ $title-bar: #{$bar} 3px 3px / calc(100% - 6px) 1.625rem no-repeat;
 #{$scope} .wr-image-cropper {
   --wr-image-cropper-backdrop-bg: rgb(0 0 0 / 50%);
 }
+
+// What floats over a page or a picture is a square plate with a relief.
+#{$scope} .wr-speed-dial__trigger {
+  --wr-howlivan-hi: color-mix(in srgb, #{$main}, #ffffff 58%);
+  --wr-howlivan-hi2: color-mix(in srgb, #{$main}, #ffffff 22%);
+  --wr-howlivan-lo: color-mix(in srgb, #{$main}, #000000 42%);
+  --wr-howlivan-k: #000000;
+  --wr-speed-dial-radius: 0px;
+  --wr-speed-dial-bg: #{$main};
+  --wr-speed-dial-color: #{$on-main};
+  --wr-speed-dial-shadow: #{$raise};
+
+  &:hover:not(:disabled) {
+    --wr-speed-dial-bg: var(--wr-color-primary-dark);
+  }
+
+  &:active:not(:disabled) {
+    --wr-speed-dial-shadow: inset 2px 2px #{$k}, inset -1px -1px #{$hi};
+  }
+}
+
+#{$scope} .wr-speed-dial__action {
+  --wr-speed-dial-action-radius: 0px;
+  --wr-speed-dial-action-bg: #{$page};
+  --wr-speed-dial-action-color: #{$ink};
+  --wr-speed-dial-action-border: transparent;
+  --wr-speed-dial-action-shadow: #{$raise};
+  --wr-speed-dial-action-hover-bg: #{$hi2};
+  --wr-speed-dial-action-hover-color: #{$ink};
+  --wr-speed-dial-action-hover-border: transparent;
+
+  &:active {
+    --wr-speed-dial-action-shadow: #{$press};
+  }
+}
+
+#{$scope} .wr-compare {
+  --wr-compare-handle-bg: #{$page};
+  --wr-compare-handle-color: #{$ink};
+  --wr-compare-handle-shadow: #{$raise};
+}
+
+#{$scope} .wr-compare__handle {
+  --wr-compare-handle-radius: 0px;
+}
+
+// A handle of the cropper has no hook for a shadow, so its relief is its fill.
+#{$scope} .wr-image-cropper {
+  --wr-image-cropper-handle-bg: #{layer($page, 2px, 4px), layer($hi2, 1px, 3px), layer($lo, 1px, 2px), layer($hi, 0px, 1px), $k};
+  --wr-image-cropper-handle-border: transparent;
+}
+
+#{$scope} .wr-image-cropper__handle {
+  --wr-image-cropper-handle-radius: 0px;
+}
+
+// The button that sends a comment asks for a pill.
+#{$scope} .wr-btn.wr-comment-composer__send {
+  --wr-btn-radius: 0px;
+}
+
+// A move that cannot be made keeps its plate, and its arrow is grey.
+#{$scope} .wr-btn.wr-transfer__move:is(#{$off}) {
+  --wr-btn-color: color-mix(in srgb, #{$muted} 55%, #{$page});
+}

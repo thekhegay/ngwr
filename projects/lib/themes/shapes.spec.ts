@@ -124,3 +124,40 @@ describe('the active row of a command palette', () => {
     expect(row.get('--wr-command-palette-option-active-bg')).toBe('var(--wr-danneburn-ink)');
   });
 });
+
+describe('a button that floats', () => {
+  const dressed = ['danneburn', 'tanakoike', 'beckston', 'ratzlaff', 'tufte', 'yamaeda', 'imhof'];
+
+  it.each(dressed)('%s draws the speed dial, the arrows and the handles as its buttons', theme => {
+    const { of } = themeSheet(theme);
+    for (const [selector, hook] of [
+      ['.wr-speed-dial', '--wr-speed-dial-action-shadow'],
+      ['.wr-back-top', '--wr-back-top-shadow'],
+      ['.wr-carousel', '--wr-carousel-nav-shadow'],
+      ['.wr-compare', '--wr-compare-handle-shadow'],
+      ['.wr-image-cropper', '--wr-image-cropper-handle-border'],
+    ]) {
+      expect(of(selector).get(hook)).toBeDefined();
+    }
+  });
+
+  it.each(['danneburn', 'tanakoike', 'beckston'])('%s inks the border of a dial action, so one ring shows', theme => {
+    const dial = themeSheet(theme).of('.wr-speed-dial');
+    expect(dial.get('--wr-speed-dial-action-border')).toMatch(/var\(--wr-[a-z]+-(ink|line)\)/);
+  });
+
+  it('howlivan raises the dial, the handles and squares the send button', () => {
+    const { of } = themeSheet('howlivan');
+    expect(of('.wr-speed-dial__action').get('--wr-speed-dial-action-shadow')).toContain('var(--wr-howlivan-hi)');
+    expect(of('.wr-compare').get('--wr-compare-handle-shadow')).toContain('var(--wr-howlivan-hi)');
+    expect(of('.wr-image-cropper').get('--wr-image-cropper-handle-bg')).toContain('var(--wr-howlivan-hi)');
+    expect(of('.wr-btn.wr-comment-composer__send').get('--wr-btn-radius')).toBe('0px');
+    const off = setOn('howlivan', /\.wr-btn\.wr-transfer__move:is\(.*\)$/);
+    expect(off.get('--wr-btn-color')).toMatch(/^color-mix/);
+  });
+
+  it('ratzlaff draws the moves of a transfer in plastic', () => {
+    const move = setOn('ratzlaff', /\.wr-btn\.wr-transfer__move:not\(.*\)$/);
+    expect(move.get('--wr-btn-bg')).toBe('var(--wr-ratzlaff-plastic)');
+  });
+});

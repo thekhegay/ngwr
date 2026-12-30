@@ -2735,3 +2735,99 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 #{$scope} .wr-typeset strong {
   --wr-font-weight-semibold: 700;
 }
+
+// What floats over a page or a picture is a button of the theme: its shape,
+// its line and its shadow.
+
+#{$scope} .wr-speed-dial {
+  --wr-speed-dial-bg: #{$main};
+  --wr-speed-dial-color: #{$on-main};
+  --wr-speed-dial-shadow: none;
+  --wr-speed-dial-action-bg: #{$card};
+  --wr-speed-dial-action-color: #{$ink};
+  --wr-speed-dial-action-border: #{$line};
+  --wr-speed-dial-action-shadow: none;
+  --wr-speed-dial-action-hover-bg: #{$card};
+  --wr-speed-dial-action-hover-color: #{$ink};
+  --wr-speed-dial-action-hover-border: #{$line};
+}
+
+#{$scope} .wr-speed-dial__trigger {
+  --wr-speed-dial-radius: 9px;
+
+  &:hover:not(:disabled) {
+    --wr-speed-dial-bg: #{$main};
+    --wr-speed-dial-shadow: #{contours(1, $main, color-mix(in srgb, #{$on-main} 62%, #{$main}))};
+  }
+}
+
+#{$scope} .wr-speed-dial__action {
+  --wr-speed-dial-action-radius: 9px;
+
+  &:hover {
+    --wr-speed-dial-action-shadow: #{contours(1, $card, $line)};
+  }
+}
+
+#{$scope} .wr-back-top {
+  --wr-back-top-bg: #{$main};
+  --wr-back-top-hover-bg: #{$main};
+  --wr-back-top-color: #{$on-main};
+  --wr-back-top-shadow: none;
+}
+
+#{$scope} .wr-back-top__button {
+  --wr-back-top-radius: 9px;
+
+  &:hover {
+    --wr-back-top-shadow: #{contours(1, $main, color-mix(in srgb, #{$on-main} 62%, #{$main}))};
+  }
+}
+
+#{$scope} .wr-carousel {
+  --wr-carousel-nav-bg: #{$card};
+  --wr-carousel-nav-color: #{$ink};
+  --wr-carousel-nav-shadow: #{inset($line)};
+  --wr-carousel-nav-hover-bg: #{$card};
+  --wr-carousel-toggle-bg: #{$card};
+  --wr-carousel-toggle-color: #{$ink};
+  --wr-carousel-toggle-shadow: #{inset($line)};
+  --wr-carousel-toggle-hover-bg: #{$card};
+}
+
+#{$scope} .wr-carousel__nav {
+  --wr-carousel-nav-radius: 9px;
+
+  &:hover:not([aria-disabled='true']) {
+    --wr-carousel-nav-color: #{$ink};
+    --wr-carousel-nav-shadow: #{inset($line)}, #{contours(1, $card, $line)};
+  }
+}
+
+#{$scope} .wr-carousel__toggle {
+  --wr-carousel-toggle-radius: 7px;
+
+  &:hover {
+    --wr-carousel-toggle-color: #{$ink};
+    --wr-carousel-toggle-shadow: #{inset($line)}, #{contours(1, $card, $line)};
+  }
+}
+
+#{$scope} .wr-compare {
+  --wr-compare-handle-bg: #{$card};
+  --wr-compare-handle-color: #{$ink};
+  --wr-compare-handle-shadow: #{inset($line)};
+}
+
+#{$scope} .wr-compare__handle {
+  --wr-compare-handle-radius: 7px;
+}
+
+#{$scope} .wr-image-cropper {
+  --wr-image-cropper-handle-bg: #{$card};
+  --wr-image-cropper-handle-border: #{$line};
+}
+
+#{$scope} .wr-image-cropper__handle {
+  --wr-image-cropper-handle-radius: 3px;
+}
