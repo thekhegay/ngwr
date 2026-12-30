@@ -1912,7 +1912,7 @@ $own-fill: '.wr-tag, .wr-badge, .wr-alert, .wr-btn:not(#{$ghost}), .wr-chip, .wr
 // Navigation. Tabs stand on a line of light: plates with two small round
 // corners, and the open one is taller and covers the line.
 #{$scope} .wr-tabs {
-  --wr-tabs-border: #{$hi};
+  --wr-tabs-border: #{$etch};
   --wr-tabs-border-width: 1px;
   --wr-tabs-color: #{$ink};
   --wr-tabs-color-hover: #{$ink};
@@ -3394,4 +3394,15 @@ $title-bar: #{$bar} 3px 3px / calc(100% - 6px) 1.625rem no-repeat;
 // A share of a funnel stands on a label with the corners of the theme.
 #{$scope} .wr-funnel-chart {
   --wr-funnel-chart-gap-label-radius: 0px;
+}
+
+// White on a white card is no line, so the light half of a tag is greyed there.
+$pale: light-dark(color-mix(in srgb, #{$lo} 55%, #{$hi}), #{$hi});
+
+#{$scope} .wr-card .wr-tag {
+  --wr-tag-shadow: inset -1px -1px #{$pale}, inset 1px 1px #{$lo};
+
+  &:is(.wr-tag--outlined, [outlined]:not([outlined='false'])) {
+    --wr-tag-shadow: inset -1px -1px #{$lo}, inset 1px 1px #{$pale};
+  }
 }
