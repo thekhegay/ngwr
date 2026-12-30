@@ -1397,6 +1397,12 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     --wr-checkbox-border: transparent;
   }
 
+  &:not(.wr-checkbox--checked, .wr-checkbox--indeterminate, .wr-checkbox--disabled)
+    .wr-checkbox__label:hover
+    .wr-checkbox__box {
+    --wr-checkbox-bg: #{$sunk};
+  }
+
   // The ring of the keyboard leaves the well as it is.
   .wr-checkbox__box {
     --wr-focus-ring-shadow: var(--wr-checkbox-shadow);
@@ -1448,6 +1454,10 @@ $round-well: (inset 1.5px 1.5px 0 0.5px #{$lo}, inset -1px -1px 0 0.5px #{$hi});
 
   .wr-radio__label:hover .wr-radio__dot {
     --wr-radio-border: transparent;
+  }
+
+  &:not(.wr-radio--checked, .wr-radio--disabled) .wr-radio__label:hover .wr-radio__dot {
+    --wr-radio-bg: #{$sunk};
   }
 
   .wr-radio__dot {

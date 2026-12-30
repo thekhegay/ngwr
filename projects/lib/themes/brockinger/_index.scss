@@ -309,6 +309,13 @@ $colored: ();
   }
 }
 
+// A toggle that is on takes the look of a press where its fill is the ink already.
+#{$scope} .wr-btn:is(#{intent(info)}):not(#{$quiet}, #{$outlined}) {
+  --wr-btn-pressed-bg: #{$fill-strong};
+  --wr-btn-pressed-border: #{$ink};
+  --wr-btn-pressed-color: #{$ink};
+}
+
 // The pages of a pagination carry no frame: the current one is filled.
 #{$scope} .wr-pagination .wr-pagination__nav .wr-btn:not(#{$off}) {
   @include paint($ink, transparent);
@@ -1065,6 +1072,18 @@ $group-not: ':has(.wr-form-field), .wr-schema-form__array > *';
   }
 }
 
+// An empty box or dot takes the tint under the pointer, as a button does.
+#{$scope}
+  .wr-checkbox:not(.wr-checkbox--checked, .wr-checkbox--indeterminate, .wr-checkbox--disabled)
+  .wr-checkbox__label:hover
+  .wr-checkbox__box {
+  --wr-checkbox-bg: #{$fill};
+}
+
+#{$scope} .wr-radio:not(.wr-radio--checked, .wr-radio--disabled) .wr-radio__label:hover .wr-radio__dot {
+  --wr-radio-bg: #{$fill};
+}
+
 // The components set these two on the box itself, under the pointer and in an
 // invalid field, so they are restated there.
 #{$scope} .wr-checkbox .wr-checkbox__label:hover .wr-checkbox__box,
@@ -1229,6 +1248,7 @@ $group-not: ':has(.wr-form-field), .wr-schema-form__array > *';
 
   // Today's red on the fill of a range is short of 4.5:1 in the light scheme.
   :is(.wr-calendar__day--in-range, .wr-calendar__day--range-preview) {
+    --wr-calendar-hover-bg: #{$paper};
     --wr-calendar-today-color: color-mix(in srgb, #{$red-ink} 90%, #{$ink});
   }
 }
@@ -1543,6 +1563,17 @@ $tinted: ();
   --wr-tag-selected-bg: #{$ink};
   --wr-tag-selected-border: #{$ink};
   --wr-tag-selected-color: #{$paper};
+}
+
+// A chosen tag of the ink would be the tag at rest.
+#{$scope}
+  .wr-tag:is(.wr-tag--primary, [color='primary'], .wr-tag--info, [color='info']):not(
+    .wr-tag--outlined,
+    [outlined]:not([outlined='false'])
+  ) {
+  --wr-tag-selected-bg: #{$fill-strong};
+  --wr-tag-selected-border: #{$ink};
+  --wr-tag-selected-color: #{$ink};
 }
 
 @each $name in theme.$colors {

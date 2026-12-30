@@ -470,7 +470,7 @@ $large: ".wr-btn--lg, [size='lg']";
     }
 
     &:active {
-      @include paint($on, $fill, $fill);
+      @include paint($word, $sunk, $word);
     }
   }
 
@@ -1042,6 +1042,12 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     --wr-checkbox-border: var(--wr-tufte-box-edge, #{$ink});
   }
 
+  &:not(.wr-checkbox--checked, .wr-checkbox--indeterminate, .wr-checkbox--disabled)
+    .wr-checkbox__label:hover
+    .wr-checkbox__box {
+    --wr-checkbox-bg: #{$sunk};
+  }
+
   &.wr-checkbox--disabled .wr-checkbox__label:hover .wr-checkbox__box {
     --wr-checkbox-border: #{$line};
   }
@@ -1083,6 +1089,10 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
   .wr-radio__label:hover .wr-radio__dot {
     --wr-radio-border: var(--wr-tufte-box-edge, #{$ink});
+  }
+
+  &:not(.wr-radio--checked, .wr-radio--disabled) .wr-radio__label:hover .wr-radio__dot {
+    --wr-radio-bg: #{$sunk};
   }
 
   &.wr-radio--disabled .wr-radio__label:hover .wr-radio__dot {
@@ -1535,6 +1545,8 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
 // A count over the corner of an icon hides it.
 #{$scope} .wr-sidebar--collapsed .wr-sidebar__row {
+  // Icons have no word to underline.
+  --wr-sidebar-row-hover-bg: #{$sunk};
   --wr-sidebar-badge-bg: #{$page};
   --wr-sidebar-badge-hover-bg: #{$page};
   --wr-sidebar-row-active-badge-bg: #{$page};

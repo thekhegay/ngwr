@@ -341,6 +341,12 @@ $off: ':is([disabled], :disabled, .wr-btn--aria-disabled):not(.wr-btn--loading)'
   }
 }
 
+// Info is the ink already, so a toggle that is on takes the silver of a press.
+#{$scope} .wr-btn:is(#{intent(info)}):not(#{$quiet}, #{$outlined}) {
+  --wr-btn-pressed-bg: #{$silver-2};
+  --wr-btn-pressed-color: #{$ink};
+}
+
 // What destroys is outlined in red and fills with it under the pointer.
 #{$scope} .wr-btn:is(#{intent(danger)}):not(#{$quiet}, #{$off}, .wr-btn--pressed) {
   @include paint($red-ink, transparent, $red-ink);
