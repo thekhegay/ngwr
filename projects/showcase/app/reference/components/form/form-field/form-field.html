@@ -81,7 +81,12 @@
     title="An error from the server"
     description="`error` shows a refusal no validator knows about, at once. The control is marked invalid and described by it. An error of the control's own comes first."
   >
-    <ngwr-doc-snippet [files]="snippets.serverFiles">
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.server },
+        { label: 'TS', language: 'typescript', code: snippets.serverTs },
+      ]"
+    >
       <form (submit)="checkCode($event)" style="display: flex; flex-direction: column; gap: 1rem; max-width: 24rem">
         <wr-form-field label="Invite code" hint="Any code but NGWR is refused." [error]="codeError()">
           <input wrInput [value]="code()" (valueInput)="editCode($event)" placeholder="NGWR" />

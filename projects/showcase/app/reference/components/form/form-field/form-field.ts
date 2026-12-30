@@ -81,22 +81,15 @@ export default class FormFieldPage {
   }
 
   protected readonly snippets = {
-    serverFiles: [
-      {
-        label: 'HTML',
-        language: 'angular-html',
-        code: `<form (submit)="join($event)">
+    server: `<form (submit)="join($event)">
   <wr-form-field label="Invite code" [error]="codeError()">
     <input wrInput [value]="code()" (valueInput)="edit($event)" />
   </wr-form-field>
 
   <button wr-btn type="submit">Join</button>
 </form>`,
-      },
-      {
-        label: 'TS',
-        language: 'typescript',
-        code: `readonly code = signal('');
+
+    serverTs: `readonly code = signal('');
 readonly codeError = signal('');
 
 edit(value: string): void {
@@ -109,8 +102,6 @@ async join(event: Event): Promise<void> {
   const answer = await this.api.redeem(this.code());
   this.codeError.set(answer.ok ? '' : answer.reason);
 }`,
-      },
-    ],
     basic: `<wr-form-field label="Email" hint="We'll never share it." required>
   <input wrInput [formControl]="email" type="email" />
   <wr-form-error key="required">Email is required.</wr-form-error>
