@@ -444,6 +444,8 @@
       width: calc(var(--wr-event-calendar-span) * 100% - 2 * var(--wr-event-calendar-chip-inset));
       height: var(--wr-event-calendar-band-height);
       padding: var(--wr-event-calendar-chip-padding-y) var(--wr-event-calendar-chip-padding-x);
+      // The height is fixed and taller than the line, so a baseline row would sit at the top.
+      align-items: center;
     }
 
     &--time {
