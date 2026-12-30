@@ -115,7 +115,7 @@
 
   // A neutral dot is its fill alone, so it takes a tone a graphic can be seen
   // in. Before the intents, which win over it.
-  &--dot {
+  &:where(#{&}--dot) {
     --wr-badge-bg: var(--wr-color-on-surface-muted);
     --wr-badge-border: var(--wr-color-on-surface-muted);
   }
