@@ -32,6 +32,7 @@ import {
 
 import { wrReadI18nText, useI18nFormatter } from 'ngwr/i18n';
 import { WR_OVERLAY, wrFollowDirection } from 'ngwr/overlay';
+import { WrPlatform } from 'ngwr/platform';
 import { wrIsComposing, wrToClassList, wrCheckStyles, wrFoldSearchText, type WrClassInput } from 'ngwr/utils';
 
 import { getCaretCoordinates } from './caret';
@@ -188,6 +189,8 @@ export class WrMention<T extends WrMentionItem = WrMentionItem> {
   private readonly destroyRef = inject(DestroyRef);
   private readonly injector = inject(Injector);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  /** Android keyboards hold ordinary words in a composition until the space after them. */
+  private readonly android = /android/i.test(inject(WrPlatform).userAgent ?? '');
 
   private overlayRef: OverlayRef | null = null;
   private panelRef: ComponentRef<WrMentionPanel> | null = null;
@@ -274,11 +277,15 @@ export class WrMention<T extends WrMentionItem = WrMentionItem> {
    * `@やま` is a reading on its way to `@山田`, and matching the reading opens a
    * panel that then eats the Enter meant to accept the conversion. So the field
    * is read once, on `compositionend`, when the text is real.
+   *
+   * Never raised on Android, where waiting would hide the list until the word
+   * it filters by is over.
    */
   private composing = false;
 
   /** @internal */
   protected onCompositionStart(): void {
+    if (this.android) return;
     this.composing = true;
     // A panel opened before the conversion started would take the arrows and the
     // Enter that now belong to the candidate window.
