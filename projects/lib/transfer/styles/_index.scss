@@ -30,8 +30,9 @@
   font-family: var(--wr-transfer-font-family);
   color: var(--wr-transfer-color);
 
+  // The boxes, buttons and search dim themselves; a second fade on the host would stack on them.
   &--disabled {
-    opacity: var(--wr-disabled-opacity);
+    --wr-transfer-color: var(--wr-color-on-surface-muted);
   }
 
   &__pane {

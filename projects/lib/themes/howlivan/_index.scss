@@ -1778,6 +1778,10 @@ $own-fill: '.wr-tag, .wr-badge, .wr-alert, .wr-btn:not(#{$ghost}), .wr-chip, .wr
   --wr-date-picker-trigger-hover-color: #{$main-ink};
 }
 
+#{$scope} :is(.wr-date-picker--disabled, .wr-date-range-picker--disabled) .wr-date-picker__trigger {
+  --wr-date-picker-trigger-color: #{$muted};
+}
+
 #{$scope} .wr-event-calendar {
   --wr-event-calendar-line: #{$rule};
   --wr-event-calendar-fill: #{$page};
