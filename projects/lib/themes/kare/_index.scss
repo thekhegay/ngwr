@@ -555,6 +555,11 @@ $large: ".wr-btn--lg, [size='lg']";
   --wr-btn-group-divider: #{$ink};
 }
 
+// Between two closed buttons the line is closed too.
+#{$scope} .wr-btn-group:not(:has(> .wr-btn:not(:disabled))) {
+  --wr-btn-group-divider: #{$muted};
+}
+
 // A page number is bare: the pointer frames it and the current one is the
 // negative.
 #{$scope} .wr-pagination .wr-pagination__nav .wr-btn {
@@ -2163,7 +2168,7 @@ $patterns: (
 }
 
 #{$scope} .wr-divider {
-  --wr-divider-color: #{$ink};
+  --wr-border-base: #{$ink};
 }
 
 #{$scope} .wr-toolbar {

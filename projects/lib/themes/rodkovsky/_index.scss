@@ -469,6 +469,11 @@ $off: ':is([disabled], :disabled, .wr-btn--aria-disabled):not(.wr-btn--loading)'
   }
 }
 
+// An arrow that cannot turn has no plate, as a live one has none.
+#{$scope} .wr-pagination .wr-pagination__nav .wr-btn:is(#{$off}) {
+  @include paint($muted, transparent, transparent, none);
+}
+
 // So is the current view of an event calendar.
 #{$scope} .wr-event-calendar .wr-event-calendar__view.wr-btn[aria-pressed='true']:not(#{$off}) {
   &,
@@ -2265,7 +2270,7 @@ $tinted: ();
 }
 
 #{$scope} .wr-divider {
-  --wr-divider-color: #{$ink};
+  --wr-border-base: #{$ink};
 }
 
 #{$scope} .wr-toolbar {

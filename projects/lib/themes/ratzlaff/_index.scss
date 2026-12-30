@@ -1399,6 +1399,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   }
 }
 
+// The title is a bar, so it does not take the round of a day.
+#{$scope} .wr-calendar .wr-calendar__label {
+  --wr-calendar-day-radius: var(--wr-border-radius-base);
+}
+
 // With a time row the two are one plate, as a range with times is.
 #{$scope} .wr-date-time-panel .wr-calendar {
   --wr-calendar-bg: var(--wr-color-surface);

@@ -415,6 +415,11 @@ $off: ':is([disabled], :disabled, .wr-btn--aria-disabled):not(.wr-btn--loading)'
   }
 }
 
+// An arrow that cannot turn has no plate, as a live one has none.
+#{$scope} .wr-pagination .wr-pagination__nav .wr-btn:is(#{$off}) {
+  @include paint($muted, transparent, transparent);
+}
+
 #{$scope} .wr-event-calendar .wr-event-calendar__view.wr-btn[aria-pressed='true']:not(#{$off}) {
   &,
   &:hover,
@@ -425,6 +430,11 @@ $off: ':is([disabled], :disabled, .wr-btn--aria-disabled):not(.wr-btn--loading)'
 
 #{$scope} .wr-btn-group {
   --wr-btn-group-divider: #{$ink};
+}
+
+// Between two closed buttons the line is closed too.
+#{$scope} .wr-btn-group:not(:has(> .wr-btn:not(:disabled))) {
+  --wr-btn-group-divider: #{$hair};
 }
 
 #{$scope} .wr-kbd {

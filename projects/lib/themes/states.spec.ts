@@ -551,3 +551,35 @@ describe('small text keeps its ratio', () => {
     );
   });
 });
+
+describe('small defects of a theme', () => {
+  it.each(['howlivan', 'imhof', 'kare', 'rodkovsky', 'tufte', 'yamaeda'])('%s leaves a divider its colour', theme => {
+    const divider = themeSheet(theme).of('.wr-divider');
+    expect(divider.get('--wr-border-base')).toBeDefined();
+    expect(divider.has('--wr-divider-color')).toBe(false);
+  });
+
+  it('beckston clears the eye of a loading switch for the spinner', () => {
+    expect(setOn('beckston', /\.wr-switch\.wr-switch--loading$/).get('--wr-switch-thumb')).toBe(
+      'var(--wr-beckston-card)'
+    );
+  });
+
+  it.each(['danneburn', 'tanakoike', 'beckston', 'kare'])('%s closes the line of a closed split button', theme => {
+    const group = setOn(theme, /\.wr-btn-group:not\(:has\(> \.wr-btn:not\(:disabled\)\)\)$/);
+    expect(group.get('--wr-btn-group-divider')).toBeDefined();
+  });
+
+  it.each(['brockinger', 'rodkovsky', 'danneburn'])('%s draws no plate under a disabled arrow', theme => {
+    const arrow = setOn(theme, /\.wr-pagination__nav \.wr-btn:is\(.*disabled.*\)$/);
+    expect(arrow.get('--wr-btn-bg')).toBe('transparent');
+  });
+
+  it('tanakoike rings the x of a tag in the colour of its words', () => {
+    expect(setOn('tanakoike', /\.wr-tag \.wr-tag__remove$/).get('--wr-focus-ring-color')).toBe('var(--wr-tag-color)');
+  });
+
+  it.each(['tanakoike', 'ratzlaff'])('%s gives the title of a calendar a corner of its own', theme => {
+    expect(setOn(theme, /\.wr-calendar \.wr-calendar__label$/).get('--wr-calendar-day-radius')).toBeDefined();
+  });
+});

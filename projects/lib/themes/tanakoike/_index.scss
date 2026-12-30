@@ -548,6 +548,11 @@ $round: ':has(> .wr-btn__label:empty):not(.wr-btn--block, [block]:not([block="fa
   --wr-btn-group-divider: #{$line};
 }
 
+// Between two closed buttons the line is closed too.
+#{$scope} .wr-btn-group:not(:has(> .wr-btn:not(:disabled))) {
+  --wr-btn-group-divider: #{$hair};
+}
+
 #{$scope} .wr-btn-group > .wr-btn {
   --wr-btn-group-start-start-radius: 17px 23px;
   --wr-btn-group-end-start-radius: 25px 18px;
@@ -1548,6 +1553,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   }
 }
 
+// The title is a bar, so it does not take the round of a day.
+#{$scope} .wr-calendar .wr-calendar__label {
+  --wr-calendar-day-radius: #{$s};
+}
+
 #{$scope} .wr-date-picker-overlay:has(.wr-calendar) {
   --wr-date-picker-panel-shadow: none;
   --wr-corners: #{$big};
@@ -2224,6 +2234,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-statistic-hover-bg: #{$sunk};
   --wr-statistic-pressed-bg: #{$main-soft};
   --wr-statistic-pressed-border: #{$main-ink};
+}
+
+// The ring of the x is the colour of its words, which holds on every tag.
+#{$scope} .wr-tag .wr-tag__remove {
+  --wr-focus-ring-color: var(--wr-tag-color);
 }
 
 // A tag is a small label on the tint of its role, solid or `transparent`
