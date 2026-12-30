@@ -3383,8 +3383,12 @@ $title-bar: #{$bar} 3px 3px / calc(100% - 6px) 1.625rem no-repeat;
   --wr-btn-color: color-mix(in srgb, #{$muted} 55%, #{$page});
 }
 
+// The containers painted in the colour of a card.
+// What floats is the grey of the page here, so only these are paper.
+$surfaces: ':is(.wr-card, .wr-layout, .wr-table, .wr-collapse, .wr-transfer__pane)';
+
 // A ring and a halo are the colour of what they lie on.
-#{$scope} :is(.wr-card, .wr-layout) .wr-timeline-item {
+#{$scope} #{$surfaces} .wr-timeline-item {
   --wr-timeline-item-dot-halo: #{$card};
 }
 

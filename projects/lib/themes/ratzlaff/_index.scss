@@ -2514,15 +2514,28 @@ $tag-quiet: ".wr-tag--transparent, [transparent]:not([transparent='false'])";
   @include plastic-key;
 }
 
+// The containers painted in the colour of a card.
+// A dialog and a window are striped as the page is.
+$surfaces: ':is(.wr-card, .wr-layout, .wr-drawer__panel, .wr-popover-overlay, .wr-dropdown-menu, .wr-popconfirm, .wr-tour-popup, .wr-collapse, .wr-transfer__pane)';
+
 // A ring and a halo are the colour of what they lie on.
 #{$scope} .wr-timeline-item {
   --wr-timeline-item-dot-halo: #{$page};
 }
 
-#{$scope} :is(.wr-card, .wr-layout) .wr-avatar-group {
+#{$scope} #{$surfaces} .wr-avatar-group {
   --wr-avatar-group-ring-color: #{$card};
 }
 
-#{$scope} :is(.wr-card, .wr-layout) .wr-timeline-item {
+#{$scope} #{$surfaces} .wr-timeline-item {
   --wr-timeline-item-dot-halo: #{$card};
+}
+
+// A table is a well, darker than a card in dark.
+#{$scope} .wr-table .wr-avatar-group {
+  --wr-avatar-group-ring-color: #{$well};
+}
+
+#{$scope} .wr-table .wr-timeline-item {
+  --wr-timeline-item-dot-halo: #{$well};
 }
