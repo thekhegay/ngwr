@@ -313,6 +313,23 @@ describe('a wrong choice keeps its box', () => {
   });
 });
 
+describe('what stands on the red of a wrong field in brockinger', () => {
+  it('writes the names of choices on the paper', () => {
+    const choice = setOn('brockinger', /\.wr-form-item--error :is\(\.wr-checkbox, \.wr-radio, \.wr-switch\)$/);
+    expect(choice.get('--wr-brockinger-field-ink')).toBe('var(--wr-brockinger-ink)');
+  });
+
+  it.each(['input-number', 'cascader', 'tree--combobox', 'date-picker', 'knob'])('turns the icons of %s', name => {
+    const set = setOn('brockinger', new RegExp(`--invalid.* :is\\(.*\\.wr-${name}\\b.*\\)$`));
+    expect(set.get('--wr-color-on-surface-muted')).toBe('var(--wr-brockinger-red-contrast)');
+  });
+
+  it('draws the ring of a close button in the colour of its mark', () => {
+    const close = setOn('brockinger', /\.wr-alert \.wr-alert__close$/);
+    expect(close.get('--wr-focus-ring-color')).toBe('var(--wr-alert-close)');
+  });
+});
+
 describe('text holds 4.5:1', () => {
   it('rodkovsky writes "Today" on the ochre of the pointer in coal', () => {
     const hover = setOn('rodkovsky', /\.wr-calendar \.wr-calendar__today:where\(:hover:not\(:disabled\)\)$/);
