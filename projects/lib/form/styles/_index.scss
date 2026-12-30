@@ -166,6 +166,9 @@
   --wr-form-field-flow: column;
   --wr-form-field-justify: normal;
   --wr-form-field-align: normal;
+  // How the parts of one line stand to each other: `baseline` for a theme that
+  // puts the hint on the label's line. `--wr-form-field-align` places the lines.
+  --wr-form-field-line-align: normal;
   --wr-form-field-padding: 0;
   --wr-form-field-bg: transparent;
   --wr-form-field-shadow: none;
@@ -191,6 +194,7 @@
   flex-flow: var(--wr-form-field-flow);
   justify-content: var(--wr-form-field-justify);
   align-content: var(--wr-form-field-align);
+  align-items: var(--wr-form-field-line-align);
   gap: var(--wr-form-field-gap);
   font-family: var(--wr-form-field-font-family);
 
