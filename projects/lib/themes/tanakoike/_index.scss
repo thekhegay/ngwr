@@ -2483,6 +2483,14 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-window-chrome-inactive-bg: #{$sunk};
 }
 
+// The caption buttons take the ink of the bar they stand on.
+#{$scope} .wr-window:not(.wr-window--os-macos) .wr-window__chrome-action {
+  --wr-window-chrome-action-color: var(--wr-window-chrome-color);
+  --wr-window-chrome-action-hover-bg: color-mix(in srgb, var(--wr-window-chrome-color) 18%, transparent);
+  --wr-window-chrome-action-active-color: var(--wr-window-chrome-color);
+  --wr-window-chrome-action-active-bg: color-mix(in srgb, var(--wr-window-chrome-color) 12%, transparent);
+}
+
 #{$scope} .wr-command-palette__panel {
   --wr-command-palette-panel-border: #{$line};
   --wr-command-palette-panel-shadow: #{frame($line, 2px)};
