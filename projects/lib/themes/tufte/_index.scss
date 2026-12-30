@@ -2030,10 +2030,13 @@ $framed: ":has(> .wr-tag__remove), [aria-pressed], .wr-tag--outlined, [outlined]
   --wr-select-panel-select-all-hover-bg: #{$sunk};
 }
 
+// The sunk fill is the pointer's. A chosen row has no fill and stands on a red
+// rule, as the current tab does.
 #{$scope} .wr-option {
   --wr-option-color: #{$ink};
   --wr-option-hover-bg: #{$sunk};
-  --wr-option-selected-bg: #{$sunk};
+  --wr-option-selected-bg: linear-gradient(#{$red}, #{$red}) bottom / calc(100% - 2 * var(--wr-option-padding-x)) 2px
+    no-repeat;
   --wr-option-selected-color: #{$ink};
   --wr-option-cursor: #{$ink};
   --wr-option-disabled-color: #{$muted};
@@ -2049,7 +2052,8 @@ $framed: ":has(> .wr-tag__remove), [aria-pressed], .wr-tag--outlined, [outlined]
 
 #{$scope} .wr-cascader__opt {
   --wr-cascader-opt-hover-bg: #{$sunk};
-  --wr-cascader-opt-active-bg: #{$sunk};
+  --wr-cascader-opt-active-bg: linear-gradient(#{$red}, #{$red}) bottom / calc(100% - 2 * var(--wr-cascader-opt-px)) 2px
+    no-repeat;
   --wr-cascader-opt-active-color: #{$ink};
 }
 
