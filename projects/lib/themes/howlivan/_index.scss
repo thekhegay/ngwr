@@ -3383,7 +3383,7 @@ $title-bar: #{$bar} 3px 3px / calc(100% - 6px) 1.625rem no-repeat;
 }
 
 // A ring and a halo are the colour of what they lie on.
-#{$scope} .wr-card .wr-timeline-item {
+#{$scope} :is(.wr-card, .wr-layout) .wr-timeline-item {
   --wr-timeline-item-dot-halo: #{$card};
 }
 
@@ -3395,7 +3395,7 @@ $title-bar: #{$bar} 3px 3px / calc(100% - 6px) 1.625rem no-repeat;
 // White on a white card is no line, so the light half of a tag is greyed there.
 $pale: light-dark(color-mix(in srgb, #{$lo} 55%, #{$hi}), #{$hi});
 
-#{$scope} .wr-card .wr-tag {
+#{$scope} :is(.wr-card, .wr-layout) .wr-tag {
   --wr-tag-shadow: inset -1px -1px #{$pale}, inset 1px 1px #{$lo};
 
   &:is(.wr-tag--outlined, [outlined]:not([outlined='false'])) {
