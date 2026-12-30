@@ -183,8 +183,13 @@ export class WrTableFilter {
     this.emitSelected();
   }
 
-  protected onReset(): void {
+  protected onReset(event: Event): void {
     for (const item of this.items()) item.selected = false;
+    // The button leaves with the selection. A key pressed on it goes on from the search.
+    if ((event as MouseEvent).detail === 0) {
+      const panel = (event.currentTarget as Element).closest('.wr-table-filter__panel');
+      panel?.querySelector<HTMLElement>('.wr-table-filter__search')?.focus({ focusVisible: true });
+    }
     selectionVersion.update(v => v + 1);
     this.selectionChange.emit([]);
   }

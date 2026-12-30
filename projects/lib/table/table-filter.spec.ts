@@ -123,6 +123,21 @@ describe('WrTableFilter', () => {
     expect(fixture.componentInstance.emitted()).toEqual([]);
   });
 
+  it('goes on from the search when the reset button leaves under the keyboard', () => {
+    open();
+    options()[0].click();
+    fixture.detectChanges();
+
+    const reset = document.querySelector<HTMLElement>('.wr-table-filter__reset')!;
+    reset.focus();
+    // `click()` is what Enter on a button gives: no pointer, `detail` 0.
+    reset.click();
+    fixture.detectChanges();
+
+    expect(document.querySelector('.wr-table-filter__reset')).toBeNull();
+    expect(document.activeElement).toBe(document.querySelector('.wr-table-filter__search'));
+  });
+
   it('says which options are on, not only with the check it paints', () => {
     open();
     expect(options().map(o => o.getAttribute('aria-pressed'))).toEqual(['false', 'false']);

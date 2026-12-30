@@ -94,7 +94,7 @@
     </div>
 
     @if (selectedCount() > 0) {
-      <button type="button" class="wr-table-filter__reset" (click)="onReset()">{{ resolvedResetLabel() }}</button>
+      <button type="button" class="wr-table-filter__reset" (click)="onReset($event)">{{ resolvedResetLabel() }}</button>
     }
   </div>
 </wr-dropdown-menu>

@@ -106,7 +106,8 @@ because it is guidance rather than a plan.
   page for a context menu, through the CDK keyboard dispatcher, which listens
   only while an overlay is open), a letter typed there goes to the panel's
   typeahead, and Tab walks into the cascader and the tree, whose panels hold a
-  tab stop; a menu has none, so Tab closes it. `autoFocus` restores the focus on
+  tab stop; a menu of items has none, so Tab closes it, while one that holds
+  controls instead (the column filter of `wr-table`) is walked like a popover. `autoFocus` restores the focus on
   open. On a DIRECTIVE the input is prefixed (`wrDropdownAutoFocus`,
   `wrContextMenuAutoFocus`, `wrPopoverAutoFocus`, `wrPopconfirmAutoFocus`,
   `wrColorPickerTriggerAutoFocus`): it sits on the consumer's own element,
