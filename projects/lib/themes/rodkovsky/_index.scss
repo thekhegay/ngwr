@@ -1908,6 +1908,12 @@ $bars: (
   --wr-statistic-hover-bg: #{$tint};
 }
 
+// The words of a change are deepened on the fill of a chosen statistic.
+#{$scope} .wr-statistic--pressed {
+  --wr-statistic-delta-up-color: color-mix(in srgb, var(--wr-color-success-ink) 75%, #{$ink});
+  --wr-statistic-delta-down-color: color-mix(in srgb, var(--wr-color-danger-ink) 75%, #{$ink});
+}
+
 // A tag is a 2px frame, or the solid colour of its kind. Its two pale
 // variants are an outline and the same solid.
 $tinted: ();
@@ -1923,6 +1929,7 @@ $tinted: ();
 }
 
 #{$scope} .wr-tag {
+  --wr-tag-loading-opacity: 1;
   --wr-tag-border-width: 2px;
   --wr-tag-radius: 0px;
   --wr-tag-font-family: #{$cap};
@@ -1968,6 +1975,18 @@ $tinted: ();
       --wr-tag-border: var(--wr-color-#{$name});
     }
   }
+}
+
+// The pointer dims a chosen tag, so the red under it is the deeper step.
+#{$scope}
+  .wr-tag:is(.wr-tag--danger, [color='danger']):not(
+    .wr-tag--outlined,
+    [outlined]:not([outlined='false']),
+    .wr-tag--transparent,
+    [transparent]:not([transparent='false'])
+  ):where([aria-pressed]):hover {
+  --wr-tag-bg: var(--wr-color-danger-dark);
+  --wr-tag-border: var(--wr-color-danger-dark);
 }
 
 // A badge with no colour is the tint, and a count is a red circle.

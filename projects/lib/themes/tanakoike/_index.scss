@@ -1565,6 +1565,14 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-corners: #{$big};
 }
 
+// A phone is narrower than the calendar, so it takes what there is.
+@media (width <= 26rem) {
+  #{$scope} .wr-calendar {
+    --wr-calendar-width: min(22.75rem, 100vw - 3.25rem);
+    --wr-calendar-padding: 0.625rem;
+  }
+}
+
 // The calendar of a range does not shrink with its pane, so it takes what a phone has.
 #{$scope} .wr-date-range-panel .wr-calendar {
   --wr-calendar-width: min(22.75rem, 100vw - 3.25rem);
