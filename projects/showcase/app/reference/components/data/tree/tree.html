@@ -43,6 +43,15 @@
     </ngwr-doc-snippet>
   </ngwr-doc-section>
 
+  <ngwr-doc-section
+    title="Open the way to the value"
+    description="With `revealValue`, the panel opens the branches above the picked node and scrolls to it."
+  >
+    <ngwr-doc-snippet [code]="snippets.reveal">
+      <wr-tree openOn="overlay" revealValue ariaLabel="File" [nodes]="folders" [(value)]="revealed" />
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
   <ngwr-doc-section title="Combobox mode — sizes" description="`size` is `sm`, `md` (default) or `lg`, on the trigger.">
     <ngwr-doc-snippet [code]="snippets.overlaySizes">
       <div style="display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap">
