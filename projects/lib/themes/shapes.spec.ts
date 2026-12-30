@@ -70,6 +70,8 @@ describe('a tool that is on and the chosen view of an event calendar', () => {
     const { of } = themeSheet(theme);
     const editor = of('.wr-editor');
     const segmented = of('.wr-segmented');
+    expect(segmented.get('--wr-segmented-selected-bg')).toBeDefined();
+    expect(segmented.get('--wr-segmented-selected-color')).toBeDefined();
     expect(editor.get('--wr-editor-tool-active-bg')).toBe(segmented.get('--wr-segmented-selected-bg'));
     expect(editor.get('--wr-editor-tool-active-color')).toBe(segmented.get('--wr-segmented-selected-color'));
   });
@@ -77,6 +79,7 @@ describe('a tool that is on and the chosen view of an event calendar', () => {
   it.each(['beckston', 'yamaeda', 'imhof'])('%s fills the view the same way', theme => {
     const view = setOn(theme, /\.wr-event-calendar__view\.wr-btn\[aria-pressed=true\]:not\(.*\)$/);
     const fill = themeSheet(theme).of('.wr-segmented').get('--wr-segmented-selected-bg');
+    expect(fill).toBeDefined();
     expect(view.get('--wr-btn-bg')).toBe(fill);
   });
 
@@ -157,7 +160,8 @@ describe('a button that floats', () => {
   });
 
   it('ratzlaff draws the moves of a transfer in plastic', () => {
-    const move = setOn('ratzlaff', /\.wr-btn\.wr-transfer__move:not\(.*\)$/);
+    // Without the outline in it the selector loses to the rule of an outlined intent.
+    const move = setOn('ratzlaff', /\.wr-btn\.wr-transfer__move:is\(\.wr-btn--outlined, .*\):not\(.*\)$/);
     expect(move.get('--wr-btn-bg')).toBe('var(--wr-ratzlaff-plastic)');
   });
 });
@@ -206,7 +210,7 @@ describe('the ring of a stacked avatar and the halo of a marker', () => {
     const { of } = themeSheet(theme);
     const halo = '--wr-timeline-item-dot-halo';
     expect(of('.wr-timeline-item').get(halo)).toBe(`var(--wr-${theme}-${page})`);
-    expect(of('.wr-card .wr-timeline-item').get(halo)).toBe(`var(--wr-${theme}-${card})`);
+    expect(of(':is(.wr-card, .wr-layout) .wr-timeline-item').get(halo)).toBe(`var(--wr-${theme}-${card})`);
   });
 
   it.each([
@@ -216,7 +220,7 @@ describe('the ring of a stacked avatar and the halo of a marker', () => {
     ['yamaeda', 'card'],
     ['imhof', 'card'],
   ])('%s rings a face on a card in the %s', (theme, card) => {
-    const ring = themeSheet(theme).of('.wr-card .wr-avatar-group').get('--wr-avatar-group-ring-color');
+    const ring = themeSheet(theme).of(':is(.wr-card, .wr-layout) .wr-avatar-group').get('--wr-avatar-group-ring-color');
     expect(ring).toBe(`var(--wr-${theme}-${card})`);
   });
 });
@@ -296,7 +300,7 @@ describe('the edges of howlivan on white', () => {
   });
 
   it('draws all four sides of a tag on a card', () => {
-    const shadow = themeSheet('howlivan').of('.wr-card .wr-tag').get('--wr-tag-shadow');
+    const shadow = themeSheet('howlivan').of(':is(.wr-card, .wr-layout) .wr-tag').get('--wr-tag-shadow');
     expect(shadow).toContain('color-mix(in srgb, var(--wr-howlivan-lo) 55%, var(--wr-howlivan-hi))');
   });
 });
@@ -304,6 +308,7 @@ describe('the edges of howlivan on white', () => {
 describe('a timeline', () => {
   it('rings a station of beckston in the colour of its line', () => {
     const item = themeSheet('beckston').of('.wr-timeline-item');
+    expect(item.get('--wr-timeline-item-connector')).toBeDefined();
     expect(item.get('--wr-timeline-item-dot-halo')).toBe(item.get('--wr-timeline-item-connector'));
   });
 
