@@ -449,3 +449,14 @@ describe('the line of a beckston timeline', () => {
     expect(line.get('bottom')).toBe('var(--wr-timeline-item-connector-end)');
   });
 });
+
+describe('a read-only select of danneburn under the keyboard', () => {
+  it('draws the line of a read-only field, and a wrong one keeps its red', () => {
+    const { themed, of } = themeSheet('danneburn');
+    const own = '.wr-select.wr-select--readonly .wr-select__trigger';
+    expect(of(own).get('--wr-focus-ring-shadow')).toBe('var(--wr-select-focus-shadow)');
+    // The two selectors weigh the same, so the wrong one has to come later.
+    const at = (end: string): number => themed.findIndex(rule => !rule.media && rule.selector.endsWith(end));
+    expect(at(':is(.wr-select__trigger, .wr-cascader__trigger, .wr-tree__trigger)')).toBeGreaterThan(at(own));
+  });
+});
