@@ -16,7 +16,6 @@ import type { WrInputHarnessFilters } from './types';
  * On a `<select>`, `getValue` reads the DOM value and `setValue` picks the option
  * whose `value` attribute is the string given (`[ngValue]` writes a generated one).
  *
- *
  * There is no `<wr-input>` component to wrap: ngwr styles the native control in
  * place, which is why the value, the placeholder and the disabled state are all
  * read straight off the host. {@link setValue} dispatches `input` AND `change`,
