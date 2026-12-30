@@ -1970,6 +1970,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 }
 
 #{$scope} .wr-dropdown-menu {
+  --wr-overlay-arrow-border-width: 2px;
   --wr-dropdown-border: #{$line};
   --wr-dropdown-padding: 8px;
   --wr-corners: #{$big};
@@ -2497,11 +2498,13 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 }
 
 #{$scope} .wr-popover-overlay > * {
+  --wr-overlay-arrow-border-width: 2px;
   --wr-popover-border: #{$line};
   --wr-corners: #{$big};
 }
 
 #{$scope} .wr-popconfirm {
+  --wr-overlay-arrow-border-width: 3px;
   --wr-popconfirm-border: #{$line};
   --wr-popconfirm-shadow: #{frame($line, 2px)};
   --wr-corners: #{$big};
