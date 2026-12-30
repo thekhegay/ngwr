@@ -132,6 +132,7 @@ export const ROUTES = {
     yamaeda: { path: 'yamaeda', title: 'Yamaeda' },
     imhof: { path: 'imhof', title: 'Imhof' },
     howlivan: { path: 'howlivan', title: 'Howlivan' },
+    oxendrup: { path: 'oxendrup', title: 'Oxendrup' },
   },
   guides: {
     path: 'guides',

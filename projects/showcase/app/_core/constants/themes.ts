@@ -51,4 +51,9 @@ export const SITE_THEMES: readonly SiteTheme[] = [
     label: 'Howlivan',
     line: 'A tribute to Virginia Howlett and Kent Sullivan',
   },
+  {
+    value: 'oxendrup',
+    label: 'Oxendrup',
+    line: 'A tribute to Ootje Oxenaar and Jaap Drupsteen',
+  },
 ];

@@ -1,0 +1,3 @@
+@for (part of parts(); track $index) {
+  <svg:path [class]="`ngwr-bloom__${part.paint}`" [attr.d]="part.d" [attr.transform]="part.transform" />
+}

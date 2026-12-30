@@ -1,0 +1,60 @@
+<div class="container">
+  <div [class]="`ngwr-poster ngwr-poster--${value()}`">
+    <svg class="ngwr-poster__weave" viewBox="0 0 1296 540" preserveAspectRatio="none" aria-hidden="true">
+      <path [attr.d]="weave" />
+    </svg>
+    <p class="ngwr-poster__micro" aria-hidden="true">{{ micro }}</p>
+
+    <div class="ngwr-poster__text">
+      <div class="ngwr-poster__touch" aria-hidden="true"><span></span><span></span><span></span></div>
+      <h1 class="ngwr-poster__name">oxendrup</h1>
+      <div class="ngwr-poster__about">
+        <p>
+          A tribute to Ootje Oxenaar and Jaap Drupsteen, who designed Dutch banknotes. The notes, the flowers and the
+          lines here are drawn anew.
+        </p>
+        <p>Not affiliated with or endorsed by them, their estates or any bank.</p>
+      </div>
+      <fieldset class="ngwr-poster__values">
+        <legend>Value</legend>
+        @for (option of values; track option) {
+          <label [class]="`ngwr-poster__value ngwr-poster__value--${option}`">
+            <input
+              class="cdk-visually-hidden"
+              type="radio"
+              name="oxendrup-value"
+              [value]="option"
+              [checked]="value() === option"
+              (change)="value.set(option)"
+            />
+            {{ option }}
+          </label>
+        }
+      </fieldset>
+    </div>
+
+    <div class="ngwr-poster__picture" aria-hidden="true">
+      <svg class="ngwr-poster__ring" viewBox="-120 -120 240 240">
+        @for (turn of ring; track turn) {
+          <path [attr.d]="thread" [attr.transform]="turn" />
+        }
+      </svg>
+      <!-- Drawn again for each value, so it turns into place. -->
+      @for (shown of [value()]; track shown) {
+        <svg class="ngwr-poster__bloom" viewBox="-204 -204 408 408"><g ngwr-oxendrup-bloom [value]="shown"></g></svg>
+      }
+    </div>
+    <b class="ngwr-poster__worth" aria-hidden="true">{{ value() }}</b>
+    <span class="ngwr-poster__serial" aria-hidden="true"><span dir="ltr">1248 730 261</span></span>
+  </div>
+
+  <ul class="ngwr-poster__dyes" aria-label="Colours">
+    @for (dye of dyes; track dye.name) {
+      <li class="ngwr-poster__dye">
+        <span class="ngwr-poster__sample" [style.background]="dye.tint"></span>
+        <strong>{{ dye.name }}</strong>
+        {{ dye.use }}
+      </li>
+    }
+  </ul>
+</div>

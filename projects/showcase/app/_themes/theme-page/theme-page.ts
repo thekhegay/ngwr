@@ -49,7 +49,19 @@ import type { ThemeNotes, ThemeSigns } from './theme-notes';
 import { ROUTES, wrLink, wrPath } from '#routes';
 
 type Layout =
-  'poster' | 'banner' | 'panels' | 'manual' | 'label' | 'line' | 'desk' | 'pixel' | 'book' | 'leaf' | 'sheet' | 'plate';
+  | 'poster'
+  | 'banner'
+  | 'panels'
+  | 'manual'
+  | 'label'
+  | 'line'
+  | 'desk'
+  | 'pixel'
+  | 'book'
+  | 'leaf'
+  | 'sheet'
+  | 'plate'
+  | 'note';
 type Period = 'day' | 'week' | 'month' | 'year';
 
 interface Order {
@@ -103,6 +115,7 @@ const CHARTS: Readonly<
   leaf: { axis: false, bars: 260, ring: 216, thickness: 42, round: true, sliced: true, area: true },
   sheet: { axis: false, bars: 260, ring: 218, thickness: 41, round: true, sliced: true, area: true },
   plate: { axis: false, bars: 240, ring: 200, thickness: 45, round: false },
+  note: { axis: false, bars: 240, ring: 218, thickness: 44, round: true, sliced: true, area: true },
 };
 
 /**
@@ -112,8 +125,8 @@ const CHARTS: Readonly<
  * its name large and the words at the far side, a line of text over a body, and
  * the same line without a rule, for a desk with windows on it or for one drawn in
  * single cells, a page of a book in one weight and italic, a leaflet with a curl at the end
- * of every rule, a sheet of a map with a scale at the end of each, and a grey
- * plate with a groove cut after each name.
+ * of every rule, a sheet of a map with a scale at the end of each, a grey plate
+ * with a groove cut after each name, and a note with a braid over each section.
  */
 @Component({
   selector: 'ngwr-theme-page',

@@ -435,6 +435,45 @@
       --art-knob-edge: var(--art-raise);
       --art-knob-radius: 0;
     }
+
+    // Woven lines on tinted paper, and thin arcs over the main button.
+    &[data-art='oxendrup'] {
+      --art-line: light-dark(#8f86a8, #6d6496);
+      --art-paper: light-dark(#fffdf8, #201d38);
+      --art-main:
+        repeating-radial-gradient(
+          circle at 14% -190%,
+          light-dark(rgb(255 255 255 / 24%), rgb(26 21 51 / 24%)) 0 1px,
+          transparent 1px 4px
+        ),
+        light-dark(#4b2e83, #bda4f4);
+      --art-box-radius: 0.375rem;
+      --art-canvas:
+        repeating-radial-gradient(
+          ellipse 90% 62% at 88% 112%,
+          transparent 0 7px,
+          light-dark(rgb(230 162 26 / 62%), rgb(246 197 90 / 50%)) 7.5px 8px,
+          transparent 8.5px
+        ),
+        repeating-radial-gradient(
+          ellipse 78% 74% at 6% -18%,
+          transparent 0 7px,
+          light-dark(rgb(230 162 26 / 62%), rgb(246 197 90 / 50%)) 7.5px 8px,
+          transparent 8.5px
+        ),
+        light-dark(#fbeecb, #372a18);
+      --art-panel: var(--art-paper);
+      --art-panel-edge: 0 0 0 1px var(--art-line);
+      --art-panel-radius: 0.25rem;
+      --art-field: var(--art-paper);
+      --art-field-edge: inset 0 0 0 1px var(--art-line);
+      --art-field-radius: 0.25rem;
+      --art-key: var(--art-paper);
+      --art-key-edge: inset 0 0 0 1px var(--art-line);
+      --art-key-radius: 0.25rem;
+      --art-track: var(--art-main);
+      --art-knob: light-dark(#ffffff, #1a1533);
+    }
   }
 
   &__panel {
