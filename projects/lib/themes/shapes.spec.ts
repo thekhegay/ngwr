@@ -161,3 +161,16 @@ describe('a button that floats', () => {
     expect(move.get('--wr-btn-bg')).toBe('var(--wr-ratzlaff-plastic)');
   });
 });
+
+describe('the marks of a chart', () => {
+  it.each(['howlivan', 'imhof'])('%s squares them on the scope, not on the bar chart alone', theme => {
+    expect(themeSheet(theme).root.get('--wr-chart-bar-radius')).toBe('0px');
+  });
+
+  it('yamaeda cuts a small leaf out of a cell and of a meter', () => {
+    const { of } = themeSheet('yamaeda');
+    expect(of('.wr-heatmap-chart').get('--wr-heatmap-chart-cell-radius')).toBe('7px 2px 7px 2px');
+    expect(of('.wr-calendar-heatmap').get('--wr-calendar-heatmap-cell-radius')).toBe('7px 2px 7px 2px');
+    expect(of('.wr-meter-group').get('--wr-meter-group-bar-radius')).toBe('7px 2px 7px 2px');
+  });
+});
