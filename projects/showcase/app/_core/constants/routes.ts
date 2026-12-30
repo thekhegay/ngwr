@@ -133,6 +133,7 @@ export const ROUTES = {
     imhof: { path: 'imhof', title: 'Imhof' },
     howlivan: { path: 'howlivan', title: 'Howlivan' },
     oxendrup: { path: 'oxendrup', title: 'Oxendrup' },
+    dreybass: { path: 'dreybass', title: 'Dreybass' },
   },
   guides: {
     path: 'guides',

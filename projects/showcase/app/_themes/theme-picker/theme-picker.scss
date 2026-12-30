@@ -474,6 +474,28 @@
       --art-track: var(--art-main);
       --art-knob: light-dark(#ffffff, #1a1533);
     }
+
+    // The two stripes run behind a card, and a key has an edge under it.
+    &[data-art='dreybass'] {
+      --art-line: light-dark(#d5ccbd, #4a433c);
+      --art-main: light-dark(#00629b, #5cb8ee);
+      --art-box-radius: 0.875rem;
+      --art-canvas:
+        linear-gradient(light-dark(#007cc0, #2a93d5) 0 1.125rem, transparent 0 1.375rem, light-dark(#cf9022, #d99a2b) 0)
+          50% 50% / 100% 2.125rem no-repeat,
+        light-dark(#f1ebdf, #332d28);
+      --art-panel: light-dark(#ffffff, #272320);
+      --art-panel-edge: 0 0 0 1px light-dark(#e0d9cd, #3b352f);
+      --art-panel-radius: 0.875rem;
+      --art-field: var(--art-panel);
+      --art-field-edge: inset 0 0 0 1px light-dark(#978d81, #7b7268);
+      --art-field-radius: 0.4375rem;
+      --art-key: var(--art-panel);
+      --art-key-edge: inset 0 0 0 1px var(--art-line), 0 2px 0 light-dark(#cfc5b4, #15110e);
+      --art-key-radius: 0.4375rem;
+      --art-main-edge: 0 2px 0 color-mix(in srgb, var(--art-main), #000000 32%);
+      --art-track: var(--art-main);
+    }
   }
 
   &__panel {

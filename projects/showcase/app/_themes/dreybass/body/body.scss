@@ -1,0 +1,48 @@
+.ngwr-phone-body {
+  &__shell,
+  &__light,
+  &__edge,
+  &__cradle {
+    transition: fill 260ms;
+  }
+
+  &__shell {
+    fill: var(--shell);
+  }
+
+  &__light {
+    fill: color-mix(in srgb, var(--shell), #ffffff 42%);
+  }
+
+  &__edge {
+    fill: color-mix(in srgb, var(--shell), #000000 20%);
+  }
+
+  &__cradle {
+    fill: color-mix(in srgb, var(--shell), #000000 34%);
+  }
+
+  &__plate {
+    fill: #2a2725;
+  }
+
+  &__shadow {
+    fill: var(--shell-shadow, light-dark(rgb(32 28 24 / 13%), rgb(0 0 0 / 47%)));
+  }
+
+  &__handset {
+    transform-box: fill-box;
+    transform-origin: 0 100%;
+    translate: 0 calc(var(--lift, 0) * -16px);
+    rotate: calc(var(--lift, 0) * -3deg);
+    transition:
+      translate 420ms cubic-bezier(0.3, 0, 0.2, 1),
+      rotate 420ms cubic-bezier(0.3, 0, 0.2, 1);
+
+    @media (prefers-reduced-motion: reduce) {
+      translate: none;
+      rotate: none;
+      transition: none;
+    }
+  }
+}

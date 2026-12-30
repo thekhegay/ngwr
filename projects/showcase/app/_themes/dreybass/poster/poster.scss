@@ -1,0 +1,362 @@
+@use 'sass:list';
+@use 'lib/styles/breakpoints' as bp;
+@use '../../dyes';
+@use '../shells';
+
+:host {
+  display: block;
+  padding-block-start: 1.5rem;
+}
+
+.ngwr-poster {
+  // One unit of the drawing.
+  --u: 1px;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(500 * var(--u));
+  gap: 6.25rem;
+  min-height: 40rem;
+  isolation: isolate;
+
+  @include bp.media-down(xxl) {
+    --u: 0.86px;
+
+    gap: 2.5rem;
+    min-height: 0;
+  }
+
+  @include bp.media-down(lg) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  @include bp.media-down(sm) {
+    --u: min(0.66px, (100vw - 1.5rem) / 500);
+  }
+
+  // It stands still while the page grows, so the end stays under the handset.
+  &__wire {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    z-index: -1;
+    width: 1296px;
+    max-width: none;
+    height: 640px;
+    overflow: visible;
+    fill: none;
+    pointer-events: none;
+
+    &:dir(rtl) {
+      scale: -1 1;
+    }
+
+    @include bp.media-down(xxl) {
+      display: none;
+    }
+  }
+
+  &__blue {
+    stroke: var(--wr-dreybass-blue);
+    stroke-width: 26;
+  }
+
+  &__ochre {
+    stroke: var(--wr-dreybass-ochre);
+    stroke-width: 18;
+  }
+
+  // The same stripes with no turn, where there is no room for one. They end behind
+  // the foot of the telephone.
+  &__band {
+    --wide: 26px;
+    --narrow: 18px;
+
+    grid-area: 1 / 1;
+    z-index: -1;
+    align-self: end;
+    height: calc(var(--wide) + var(--narrow) + 6px);
+    margin-block-end: calc(45 * var(--u));
+    margin-inline: -50vw -6rem;
+    background: linear-gradient(
+      var(--wr-dreybass-blue) 0 var(--wide),
+      transparent 0 calc(var(--wide) + 6px),
+      var(--wr-dreybass-ochre) 0
+    );
+
+    @include bp.media-up(xxl) {
+      display: none;
+    }
+
+    @include bp.media-down(lg) {
+      --wide: 18px;
+      --narrow: 13px;
+
+      margin-block-end: 0.75rem;
+      margin-inline-end: -50vw;
+    }
+  }
+
+  &__text {
+    grid-area: 1 / 1;
+    padding-block-start: 3.625rem;
+
+    @include bp.media-down(xxl) {
+      padding-block: 2rem 6.875rem;
+    }
+
+    @include bp.media-down(lg) {
+      padding-block: 0.75rem 4.5rem;
+    }
+  }
+
+  &__name {
+    margin: 0;
+    margin-inline-start: -0.05em;
+    padding-block-end: 0.1em;
+    font-size: 9.875rem;
+    font-weight: 700;
+    line-height: 0.88;
+    letter-spacing: -0.065em;
+
+    @include bp.media-down(xxl) {
+      font-size: clamp(5.25rem, 10.4vw, 8.5rem);
+    }
+
+    @include bp.media-down(sm) {
+      font-size: clamp(3.875rem, 21vw, 5.75rem);
+    }
+  }
+
+  &__about {
+    display: grid;
+    gap: 0.5rem;
+    max-width: 32rem;
+    margin-block-start: 1.25rem;
+    font-size: 1.0625rem;
+    line-height: 1.45;
+    text-wrap: pretty;
+
+    p {
+      margin: 0;
+    }
+
+    p + p {
+      font-size: 0.9375rem;
+    }
+  }
+
+  &__label {
+    font-weight: 600;
+  }
+
+  &__dial {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-block-start: 1.625rem;
+
+    @include bp.media-down(sm) {
+      flex-wrap: wrap;
+      gap: 0.5rem 0.75rem;
+
+      .ngwr-poster__label {
+        flex: 1 0 100%;
+      }
+    }
+  }
+
+  // The window of the number, on the panel of the theme.
+  &__number {
+    flex: 0 1 16.875rem;
+    min-width: 0;
+    height: 3.375rem;
+    padding-inline: 1rem;
+    border-radius: 9px;
+    overflow: hidden;
+    background: light-dark(#2f2c29, #0f0d0b);
+    color: #f6f0e4;
+    font-size: 2rem;
+    font-weight: 600;
+    font-variant-numeric: lining-nums tabular-nums;
+    line-height: 3.375rem;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+
+    @include bp.media-down(sm) {
+      flex: 1 1 0;
+      font-size: 1.75rem;
+    }
+  }
+
+  &__shells {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.625rem;
+    margin: 1.375rem 0 0;
+    padding: 0;
+    border: 0;
+
+    // Beside the colours: a legend takes a line of its own unless it floats.
+    legend {
+      float: left;
+      margin-inline-end: 0.875rem;
+      padding: 0;
+      line-height: 2.25rem;
+
+      &:dir(rtl) {
+        float: right;
+      }
+
+      @include bp.media-down(sm) {
+        float: none;
+        line-height: 2rem;
+      }
+    }
+  }
+
+  &__shell {
+    @each $name, $paint in shells.$shells {
+      &--#{$name} {
+        --shell: #{list.nth($paint, 1)};
+        --shell-dot: #{list.nth($paint, 2)};
+      }
+    }
+  }
+
+  // The dot is the choice, the ring around is the focus.
+  &__shells &__shell {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--shell);
+    box-shadow:
+      inset 0 -4px 0 color-mix(in srgb, var(--shell), #000000 22%),
+      0 0 0 1px var(--wr-border-base);
+    cursor: pointer;
+
+    &::before {
+      content: '';
+      width: 0.75rem;
+      height: 0.75rem;
+      margin-block-end: 4px;
+      border-radius: 50%;
+      background: var(--shell-dot);
+      scale: 0;
+      transition: scale var(--wr-transition-short);
+    }
+
+    &:hover::before {
+      scale: 0.5;
+    }
+
+    &:has(:checked)::before {
+      scale: 1;
+    }
+
+    &:has(:focus-visible) {
+      outline: var(--wr-focus-ring-width) solid var(--wr-focus-ring-color);
+      outline-offset: 3px;
+    }
+  }
+
+  &__phone {
+    position: relative;
+    grid-area: 1 / 2;
+    align-self: start;
+    width: calc(500 * var(--u));
+    height: calc(560 * var(--u));
+    margin-block-start: calc(40 * var(--u));
+
+    @include bp.media-down(xxl) {
+      align-self: end;
+    }
+
+    @include bp.media-down(lg) {
+      grid-area: auto;
+      justify-self: center;
+      margin-block-start: 0;
+    }
+  }
+
+  &__body {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+  }
+
+  &__pad {
+    position: absolute;
+    inset: calc(182 * var(--u)) calc(110 * var(--u)) calc(80 * var(--u));
+    display: grid;
+    grid-template: repeat(4, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
+    gap: calc(9 * var(--u));
+  }
+
+  &__key {
+    --edge: calc(4 * var(--u));
+
+    display: grid;
+    grid-template-rows: calc(14 * var(--u)) minmax(0, 1fr);
+    place-items: center;
+    padding: calc(7 * var(--u)) 0 calc(6 * var(--u));
+    border: 0;
+    border-radius: calc(11 * var(--u));
+    background: #f4eddf;
+    color: #211d1a;
+    box-shadow: 0 var(--edge) 0 #b9ae9a;
+    font: inherit;
+    font-size: calc(28 * var(--u));
+    font-weight: 600;
+    font-variant-numeric: lining-nums tabular-nums;
+    line-height: 1;
+    cursor: pointer;
+    touch-action: manipulation;
+
+    small {
+      grid-row: 1;
+      color: #4d463e;
+      font-size: calc(10 * var(--u));
+      letter-spacing: 0.09em;
+    }
+
+    &:hover {
+      background: #ffffff;
+    }
+
+    &:active {
+      translate: 0 calc(3 * var(--u));
+      box-shadow: 0 calc(1 * var(--u)) 0 #b9ae9a;
+    }
+
+    &:focus-visible {
+      outline: var(--wr-focus-ring-width) solid #7cc6f2;
+      outline-offset: 2px;
+    }
+  }
+
+  &__dyes {
+    @include dyes.list;
+  }
+
+  &__dye {
+    @include dyes.dye;
+
+    strong {
+      font-weight: 600;
+    }
+  }
+
+  &__sample {
+    display: block;
+    height: 3.375rem;
+    margin-block-end: 0.625rem;
+    border-radius: 9px;
+  }
+}

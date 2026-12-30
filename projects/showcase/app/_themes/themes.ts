@@ -11,6 +11,7 @@ import { Footer } from '../_layout/footer/footer';
 import { BeckstonCover } from './beckston/cover/cover';
 import { BrockingerCover } from './brockinger/cover/cover';
 import { DanneburnCover } from './danneburn/cover/cover';
+import { DreybassCover } from './dreybass/cover/cover';
 import { HowlivanCover } from './howlivan/cover/cover';
 import { ImhofCover } from './imhof/cover/cover';
 import { KareCover } from './kare/cover/cover';
@@ -43,6 +44,7 @@ import { ROUTES, wrPath } from '#routes';
     DanneburnCover,
     DocCodeComponent,
     Footer,
+    DreybassCover,
     HowlivanCover,
     ImhofCover,
     KareCover,
