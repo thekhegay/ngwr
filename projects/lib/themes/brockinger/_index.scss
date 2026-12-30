@@ -1240,6 +1240,15 @@ $group-not: ':has(.wr-form-field), .wr-schema-form__array > *';
   --wr-gauge-linecap: butt;
 }
 
+// The grips are bars of the same square print.
+#{$scope} .wr-splitter {
+  --wr-splitter-handle-radius: 0px;
+}
+
+#{$scope} .wr-resizable {
+  --wr-resizable-grip-radius: 0px;
+}
+
 #{$scope} .wr-progress {
   --wr-progress-track: #{$fill-strong};
 }
