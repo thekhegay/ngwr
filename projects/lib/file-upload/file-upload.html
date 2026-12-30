@@ -10,8 +10,8 @@
   [attr.aria-label]="zoneName()"
   [attr.aria-labelledby]="labelledBy()"
   [attr.aria-disabled]="disabled() || null"
-  [attr.aria-invalid]="fieldAria.ariaInvalid()"
-  [attr.aria-describedby]="fieldAria.describedBy()"
+  [attr.aria-invalid]="errorText() ? 'true' : fieldAria.ariaInvalid()"
+  [attr.aria-describedby]="describedBy()"
   (click)="openPicker()"
   (keydown)="onZoneKey($event)"
   (dragenter)="onDragEnter($event)"
@@ -38,6 +38,10 @@
     }
   </div>
 </div>
+
+@if (errorText(); as message) {
+  <div class="wr-file-upload__zone-error" role="alert" [id]="errorId">{{ message }}</div>
+}
 
 <!--
   The real <input type="file"> is never operated directly — the zone above is
