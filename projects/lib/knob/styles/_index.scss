@@ -110,6 +110,11 @@
     font-size: var(--wr-knob-suffix-font-size);
     color: var(--wr-knob-suffix-color);
     font-weight: var(--wr-knob-suffix-font-weight);
+
+    // Its margin would push a bare number off the centre.
+    &:empty {
+      display: none;
+    }
   }
 
   // A read-only dial still reads its value out, so it keeps the visual and only
