@@ -174,3 +174,22 @@ describe('the marks of a chart', () => {
     expect(of('.wr-meter-group').get('--wr-meter-group-bar-radius')).toBe('7px 2px 7px 2px');
   });
 });
+
+describe('a line of howlivan in the dark', () => {
+  const etch = 'light-dark(var(--wr-howlivan-lo), var(--wr-howlivan-hi))';
+
+  it.each([
+    ['.wr-divider', '--wr-border-base'],
+    ['.wr-collapse', '--wr-collapse-border'],
+    ['.wr-page-header', '--wr-page-header-border'],
+    ['.wr-anchor', '--wr-anchor-border'],
+  ])('%s takes the light of the groove', (selector, hook) => {
+    expect(themeSheet('howlivan').of(selector).get(hook)).toBe(etch);
+  });
+
+  it('etches the line of a timeline with both halves', () => {
+    const connector = themeSheet('howlivan').of('.wr-timeline-item').get('--wr-timeline-item-connector');
+    expect(connector).toContain('var(--wr-howlivan-hi)');
+    expect(connector).toContain('var(--wr-howlivan-lo)');
+  });
+});
