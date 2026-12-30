@@ -46,6 +46,14 @@ function follows(a: HTMLElement, b: HTMLElement): boolean {
 /** Counted, not random: the list prerenders, so the id has to match on rehydration. */
 let sortableListUid = 0;
 
+/** Where the dragged item is now: the items can be replaced while it is held. */
+function indexAtDrop<T>(items: readonly T[], event: Pick<CdkDragDrop<unknown>, 'item' | 'previousIndex'>): number {
+  const item = event.item?.data as T;
+  if (items[event.previousIndex] === item) return event.previousIndex;
+  const found = items.indexOf(item);
+  return found < 0 ? event.previousIndex : found;
+}
+
 /**
  * Drag-to-reorder list. Wraps CDK's `cdkDropList` + `cdkDrag` with a
  * signal-based items binding — the source array is updated in place and
@@ -247,6 +255,9 @@ export class WrSortableList<T = unknown> implements WrSortableListContext {
   private readonly movedToText = useI18nFormatter('sortableList.movedTo', 'Moved to {{list}}. {{index}} of {{total}}.');
   private readonly listPositionText = useI18nFormatter('sortableList.listPosition', 'list {{index}} of {{total}}');
 
+  /** The array the grabbed index points into. */
+  private heldItems: readonly T[] | null = null;
+
   /** Where the held row started, which can be another list. Escape puts it back there. */
   private grabOrigin: WrSortableMoveEnd<T> | null = null;
 
@@ -292,22 +303,24 @@ export class WrSortableList<T = unknown> implements WrSortableListContext {
     if (event.item && this.lists().some(list => list.cancelledDrags.delete(event.item))) return;
     if (event.previousContainer !== event.container) {
       const source = event.previousContainer.data;
-      const item = source.removeAt(event.previousIndex);
+      const index = indexAtDrop(source.items(), event);
+      const item = source.removeAt(index);
       this.insertAt(item, event.currentIndex);
       this.move.emit({
         item,
-        from: { list: source, index: event.previousIndex },
+        from: { list: source, index },
         to: { list: this, index: event.currentIndex },
       });
       return;
     }
     if (event.previousIndex === event.currentIndex) return;
+    const previousIndex = indexAtDrop(this.items(), event);
     const next = this.items().slice();
-    moveItemInArray(next, event.previousIndex, event.currentIndex);
+    moveItemInArray(next, previousIndex, event.currentIndex);
     this.items.set(next);
     this.reorder.emit({
       items: next,
-      previousIndex: event.previousIndex,
+      previousIndex,
       currentIndex: event.currentIndex,
       item: next[event.currentIndex],
     });
@@ -380,6 +393,11 @@ export class WrSortableList<T = unknown> implements WrSortableListContext {
     if (this.disabled() || event.target !== event.currentTarget) return;
 
     const grabbed = this.grabbedIndex();
+    // Items replaced during the grab leave the held row, which the key came from, elsewhere.
+    if (grabbed !== null && this.items() !== this.heldItems) {
+      this.grabbedIndex.set(index);
+      this.heldItems = this.items();
+    }
     const horizontal = this.orientation() === 'horizontal';
     // The horizontal arrows name a SIDE of the row, so they follow the reading
     // direction: a horizontal list under `dir="rtl"` paints index 0 at the right,
@@ -444,6 +462,7 @@ export class WrSortableList<T = unknown> implements WrSortableListContext {
   private grab(index: number): void {
     this.grabOrigin = { list: this, index };
     this.grabbedIndex.set(index);
+    this.heldItems = this.items();
     this.announcement.set(this.grabbedText(this.position(index)));
   }
 
@@ -484,6 +503,7 @@ export class WrSortableList<T = unknown> implements WrSortableListContext {
     target.insertAt(item, to);
     target.grabOrigin = origin;
     target.grabbedIndex.set(to);
+    target.heldItems = target.items();
     const list =
       target.ariaLabel() ?? target.listPositionText({ index: group.indexOf(target) + 1, total: group.length });
     target.announcement.set(target.movedToText({ list, ...target.position(to) }));
@@ -555,6 +575,7 @@ export class WrSortableList<T = unknown> implements WrSortableListContext {
     const next = this.items().slice();
     moveItemInArray(next, from, to);
     this.items.set(next);
+    this.heldItems = next;
     this.focusRow(to);
   }
 

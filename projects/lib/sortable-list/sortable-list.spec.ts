@@ -125,6 +125,34 @@ describe('WrSortableList', () => {
     expect(rows()).toEqual(['1. Nine']);
   });
 
+  it('moves the dragged item when the items were replaced during the drag', () => {
+    const drag = fixture.debugElement.queryAll(By.directive(CdkDrag))[1].injector.get(CdkDrag);
+    fixture.componentInstance.items.set([{ id: 9, label: 'Nine' }, ...ROWS.map(row => ({ ...row }))]);
+    fixture.detectChanges();
+
+    dropList().dropped.emit({ item: drag, previousIndex: 1, currentIndex: 3 } as CdkDragDrop<Row[]>);
+    fixture.detectChanges();
+
+    expect(rows()).toEqual(['1. Nine', '2. One', '3. Three', '4. Two']);
+    expect(fixture.componentInstance.events[0].previousIndex).toBe(2);
+  });
+
+  it('moves the grabbed item when the items were replaced during the grab', () => {
+    const press = (key: string): void => {
+      const row = [...root().querySelectorAll<HTMLElement>('.wr-sortable-list__item')].find(el =>
+        el.textContent.includes('Two')
+      )!;
+      row.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+      fixture.detectChanges();
+    };
+    press(' ');
+    fixture.componentInstance.items.set([{ id: 9, label: 'Nine' }, ...ROWS.map(row => ({ ...row }))]);
+    fixture.detectChanges();
+    press('ArrowDown');
+
+    expect(rows()).toEqual(['1. Nine', '2. One', '3. Three', '4. Two']);
+  });
+
   it('keeps every row on its document position after a reorder, an add and a remove', () => {
     const items = (): HTMLElement[] => [...root().querySelectorAll<HTMLElement>('.wr-sortable-list__item')];
     const grabbed = (): string[] =>
