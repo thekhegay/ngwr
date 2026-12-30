@@ -457,6 +457,8 @@ $on-bar: #ffffff;
   --wr-chart-label: #{$muted};
   --wr-chart-track: #{$hair};
   --wr-chart-separator: #{$card};
+  // Square: every mark of every chart.
+  --wr-chart-bar-radius: 0px;
 
   @media (prefers-contrast: more) {
     @include more;
@@ -2389,7 +2391,6 @@ $bar-relief: (inset 2px 2px rgb(255 255 255 / 42%), inset -2px -2px rgb(0 0 0 / 
 
 #{$scope} .wr-bar-chart {
   --wr-bar-chart-bar-max-size: 3.75rem;
-  --wr-chart-bar-radius: 0px;
   --wr-bar-chart-separator: #{$card};
   --wr-bar-chart-halo: #{$card};
 

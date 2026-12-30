@@ -520,6 +520,8 @@ $roles: (
   --wr-chart-zero: #{$ink};
   --wr-chart-label: #{$muted};
   --wr-chart-track: #{$hair};
+  // Square: every mark of every chart.
+  --wr-chart-bar-radius: 0px;
   --wr-chart-separator: #{$page};
 
   @media (prefers-contrast: more) {
@@ -2151,7 +2153,6 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 // them, which is the colour of their key.
 #{$scope} .wr-bar-chart {
   --wr-bar-chart-bar-max-size: 4.375rem;
-  --wr-chart-bar-radius: 0px;
   --wr-bar-chart-separator: #{$page};
   --wr-bar-chart-halo: #{$page};
 
