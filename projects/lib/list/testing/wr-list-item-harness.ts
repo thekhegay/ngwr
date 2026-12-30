@@ -34,6 +34,11 @@ export class WrListItemHarness extends ComponentHarness {
     return (await this.locatorFor('.wr-list__body')()).text();
   }
 
+  /** Whether the row's content wraps, by its own `wrap` or its list's. */
+  async isWrapping(): Promise<boolean> {
+    return (await this.host()).hasClass('wr-list__item--wrap');
+  }
+
   /** Whether the row is an option of a selectable list, from `role="option"`. */
   async isOption(): Promise<boolean> {
     return (await (await this.host()).getAttribute('role')) === 'option';

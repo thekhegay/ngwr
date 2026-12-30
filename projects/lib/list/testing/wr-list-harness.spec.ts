@@ -219,3 +219,21 @@ describe('WrListHarness inside a form field', () => {
     expect(await list.isInvalid()).toBe(false);
   });
 });
+
+@Component({
+  imports: [WrList, WrListItem],
+  template: `
+    <wr-list wrap><wr-list-item>One</wr-list-item></wr-list>
+    <wr-list><wr-list-item>Two</wr-list-item></wr-list>
+  `,
+})
+class WrapHost {}
+
+describe('WrListItemHarness and a wrapping row', () => {
+  it('says which rows wrap', async () => {
+    const fixture = TestBed.createComponent(WrapHost);
+    const items = await TestbedHarnessEnvironment.loader(fixture).getAllHarnesses(WrListItemHarness);
+
+    expect(await Promise.all(items.map(item => item.isWrapping()))).toEqual([true, false]);
+  });
+});

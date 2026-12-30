@@ -83,6 +83,14 @@ export class WrList implements FormValueControl<unknown>, WrListContext {
   /** Use compact padding on every item. @default false */
   readonly dense = input(false, { transform: coerceBooleanProperty });
 
+  /**
+   * Let every row's content wrap onto more lines. By default a row is one line,
+   * cut with an ellipsis. The leading and trailing slots stay centred on the row.
+   *
+   * @default false
+   */
+  readonly wrap = input(false, { transform: coerceBooleanProperty });
+
   /** Optional accessible label for the list. */
   readonly ariaLabel = input<string>('');
 

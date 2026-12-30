@@ -54,6 +54,13 @@ export default class ListPage {
   <wr-list-item value="invoices">Invoices</wr-list-item>
 </wr-list>`;
 
+  protected readonly wrapSnippet = `<wr-list bordered dividers wrap ariaLabel="Deliveries">
+  <wr-list-item>
+    Office chairs, 12 pieces, to the warehouse on Abay Avenue
+    <span ngProjectAs="[wrListItemTrailing]">Today</span>
+  </wr-list-item>
+</wr-list>`;
+
   protected readonly rows: readonly Row[] = [
     { label: 'Reports', meta: '12' },
     { label: 'Invoices', meta: '4' },
@@ -107,6 +114,13 @@ export default class ListPage {
     },
     { name: 'dense', sub: true, description: 'Compact vertical padding.', type: 'boolean', default: 'false' },
     {
+      name: 'wrap',
+      sub: true,
+      description: 'Lets every row wrap instead of cutting it with an ellipsis.',
+      type: 'boolean',
+      default: 'false',
+    },
+    {
       name: 'ariaLabel',
       sub: true,
       description: 'Optional accessible label for the list.',
@@ -158,6 +172,13 @@ export default class ListPage {
       name: 'interactive',
       sub: true,
       description: 'Hover state, a tab stop and Enter / Space activation.',
+      type: 'boolean',
+      default: 'false',
+    },
+    {
+      name: 'wrap',
+      sub: true,
+      description: 'Lets this row wrap instead of cutting it with an ellipsis.',
       type: 'boolean',
       default: 'false',
     },
