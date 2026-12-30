@@ -72,6 +72,7 @@
   --wr-tree-clear-radius: var(--wr-border-radius-pill);
   --wr-tree-color: var(--wr-color-on-surface);
   --wr-tree-trigger-border-focus: var(--wr-color-primary);
+  --wr-tree-trigger-border-hover: var(--wr-border-strong);
   --wr-tree-placeholder: var(--wr-color-placeholder);
   --wr-tree-chevron-color: var(--wr-color-on-surface-muted);
   // The room after the chevron, on top of the padding: below zero it moves to the edge.
@@ -460,6 +461,11 @@
       height: 0;
     }
 
+    // Before `--disabled`, so a field that is both takes the disabled fill.
+    &.wr-tree--readonly {
+      --wr-tree-trigger-bg: var(--wr-color-fill-subtle);
+    }
+
     // A field is not faded: its trigger and chips paint the disabled colours.
     &.wr-tree--disabled {
       --wr-tree-trigger-color: var(--wr-color-on-surface-muted);
@@ -535,6 +541,11 @@
     &:disabled {
       cursor: not-allowed;
     }
+  }
+
+  // As the select's: the states sit in `:where()`, under an invalid field's (0,3,0).
+  :where(&:not(#{&}--disabled, #{&}--readonly, #{&}--open)) &__trigger:hover:where(:not(:focus-visible)) {
+    border-color: var(--wr-tree-trigger-border-hover);
   }
 
   &--open &__trigger {

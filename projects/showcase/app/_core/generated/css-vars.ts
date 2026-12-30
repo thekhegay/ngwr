@@ -13,10 +13,10 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2900 hook(s) across 123 page(s). A property is here only when the
+ * 2901 hook(s) across 123 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
- * declares it also owns it: 96 declaration(s) are one component setting
+ * declares it also owns it: 97 declaration(s) are one component setting
  * another's hook (`--wr-icon-size` inside its own `<wr-icon>`) and belong on
  * the owner's page, not on the setter's. A row marked `host` is one the
  * component writes on its own host, from an input or from its state, and never
@@ -3303,9 +3303,10 @@ export const CSS_VARS = {
       { name: "--wr-tree-toggle-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-tree" },
       { name: "--wr-tree-toggle-hover-color", default: "var(--wr-color-primary)", scope: ".wr-tree" },
       { name: "--wr-tree-toggle-radius", default: "var(--wr-border-radius-sm)", scope: ".wr-tree" },
-      { name: "--wr-tree-trigger-bg", default: "var(--wr-color-surface)", scope: ".wr-tree", overrides: 1 },
+      { name: "--wr-tree-trigger-bg", default: "var(--wr-color-surface)", scope: ".wr-tree", overrides: 2 },
       { name: "--wr-tree-trigger-border", default: "var(--wr-border-base)", scope: ".wr-tree" },
       { name: "--wr-tree-trigger-border-focus", default: "var(--wr-color-primary)", scope: ".wr-tree" },
+      { name: "--wr-tree-trigger-border-hover", default: "var(--wr-border-strong)", scope: ".wr-tree" },
       { name: "--wr-tree-trigger-color", default: "var(--wr-color-on-surface)", scope: ".wr-tree", overrides: 1 },
       { name: "--wr-tree-trigger-focus-shadow", default: "0 0 0 var(--wr-focus-field-halo-width) var(--wr-focus-field-halo)", scope: ".wr-tree" },
       { name: "--wr-tree-trigger-font-family", default: "var(--wr-font-family-base)", scope: ".wr-tree" },

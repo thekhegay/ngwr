@@ -1047,6 +1047,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
 #{$scope} .wr-tree--combobox {
   @include trigger(tree-trigger, tree);
+  --wr-tree-trigger-border-hover: var(--wr-imhof-edge-hover);
+
+  &.wr-tree--readonly {
+    @include field-fixed(tree-trigger);
+  }
 }
 
 // The figures of a code are set in the face of numbers.
