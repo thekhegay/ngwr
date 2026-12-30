@@ -2466,9 +2466,17 @@ describe('WrTable expand state over many rows', () => {
 
 @Component({
   imports: [WrTable],
-  template: `<wr-table [columns]="columns" [items]="items()" [total]="total()" [pageSize]="10" [(page)]="page" />`,
+  template: `<wr-table
+    [columns]="columns"
+    [items]="items()"
+    [total]="total()"
+    [pageSize]="10"
+    [(page)]="page"
+    (stateChange)="states.push($event)"
+  />`,
 })
 class ServerPageHost {
+  readonly states: unknown[] = [];
   protected readonly columns: WrTableColumns = { name: { title: 'Name' } };
   readonly items = signal<readonly Record<string, unknown>[]>([{ name: 'Row 11' }]);
   readonly total = signal(11);
@@ -2489,6 +2497,8 @@ describe('WrTable server paging past the end', () => {
 
     expect(fixture.componentInstance.page()).toBe(1);
     expect((fixture.nativeElement as HTMLElement).querySelector('wr-pagination')).toBeNull();
+    // Nobody turned the page, so there is no reader change to report.
+    expect(fixture.componentInstance.states).toEqual([]);
   });
 
   it('keeps the page while the total reads 0', async () => {
