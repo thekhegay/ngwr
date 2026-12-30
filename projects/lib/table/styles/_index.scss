@@ -255,14 +255,15 @@ $row-controls: "a[href], button, input, select, textarea, label, [role='button']
     table-layout: fixed;
   }
 
-  &__table--fixed &__td,
-  &__table--fixed &__foot-cell {
+  // Its own cells only, not those of a table in an expanded row.
+  &__table--fixed > :where(tbody) > :where(tr) > &__td,
+  &__table--fixed > :where(tbody, tfoot) > :where(tr) > &__foot-cell {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
-  &__table--fixed &__th {
+  &__table--fixed > :where(thead) > :where(tr) > &__th {
     overflow: hidden;
   }
 
