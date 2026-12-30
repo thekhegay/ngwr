@@ -2851,3 +2851,8 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 #{$scope} .wr-color-picker {
   --wr-color-picker-slider-radius: 0px;
 }
+
+// A share of a funnel stands on a label with the corners of the theme.
+#{$scope} .wr-funnel-chart {
+  --wr-funnel-chart-gap-label-radius: 4px;
+}

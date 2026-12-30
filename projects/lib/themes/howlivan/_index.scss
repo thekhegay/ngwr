@@ -3385,3 +3385,8 @@ $title-bar: #{$bar} 3px 3px / calc(100% - 6px) 1.625rem no-repeat;
 #{$scope} .wr-card .wr-timeline-item {
   --wr-timeline-item-dot-halo: #{$card};
 }
+
+// A share of a funnel stands on a label with the corners of the theme.
+#{$scope} .wr-funnel-chart {
+  --wr-funnel-chart-gap-label-radius: 0px;
+}
