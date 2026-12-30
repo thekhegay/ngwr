@@ -778,8 +778,15 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-tree-trigger-bg: #{$page};
   --wr-tree-trigger-border: var(--wr-kare-edge);
   --wr-tree-trigger-border-focus: var(--wr-kare-edge);
+  --wr-tree-trigger-border-hover: var(--wr-kare-edge);
   --wr-tree-trigger-shadow: var(--wr-kare-field-ring);
   --wr-tree-trigger-focus-shadow: var(--wr-kare-field-focus);
+
+  &.wr-tree--readonly {
+    --wr-tree-trigger-border-focus: transparent;
+    --wr-tree-trigger-focus-shadow: 0 0 0 1px #{$page}, 0 0 0 3px #{$focus};
+    @include field-fixed(tree-trigger);
+  }
 
   &.wr-tree--disabled {
     --wr-tree-trigger-color: #{$muted};

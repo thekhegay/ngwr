@@ -382,10 +382,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
 #{$scope} .wr-tree--combobox {
   --wr-tree-trigger-border: transparent;
+  --wr-tree-trigger-border-hover: transparent;
   --wr-tree-trigger-shadow: var(--wr-ramsive-shadow-inset);
 }
 
-#{$scope} .wr-tree--combobox:not(.wr-tree--disabled) {
+#{$scope} .wr-tree--combobox:not(.wr-tree--disabled, .wr-tree--readonly) {
   --wr-tree-trigger-bg: var(--wr-ramsive-inset);
 
   &.wr-tree--open,
@@ -501,6 +502,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
 #{$scope} .wr-form-item--error .wr-tree--combobox {
   --wr-tree-trigger-border: var(--wr-color-danger);
+  --wr-tree-trigger-border-hover: var(--wr-color-danger);
 }
 
 #{$scope} .wr-form-item--error .wr-input-otp {

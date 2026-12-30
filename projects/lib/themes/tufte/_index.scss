@@ -838,6 +838,16 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-tree-trigger-border-focus: transparent;
   --wr-tree-trigger-shadow: var(--wr-tufte-rule);
   --wr-tree-trigger-focus-shadow: var(--wr-tufte-rule-focus);
+  --wr-tree-trigger-border-hover: transparent;
+
+  &:hover:not(.wr-tree--disabled, .wr-tree--readonly, .wr-tree--open, :focus-within) {
+    @include field-hover(tree-trigger);
+  }
+
+  &.wr-tree--readonly {
+    --wr-tree-trigger-focus-shadow: #{ring()};
+    @include field-fixed(tree-trigger);
+  }
 
   &.wr-tree--disabled {
     --wr-tree-trigger-color: #{$muted};

@@ -709,12 +709,21 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-tree-trigger-color: #{$ink};
   --wr-tree-trigger-bg: var(--wr-rodkovsky-field);
   --wr-tree-trigger-border: var(--wr-rodkovsky-edge);
+  --wr-tree-trigger-border-hover: var(--wr-rodkovsky-edge);
   --wr-tree-trigger-border-focus: var(--wr-rodkovsky-edge-focus);
   --wr-tree-trigger-shadow: var(--wr-rodkovsky-field-frame);
   --wr-tree-trigger-focus-shadow: var(--wr-rodkovsky-field-frame-focus);
 
-  &:hover:not(.wr-tree--disabled, .wr-tree--open, :focus-within) {
+  &:hover:not(.wr-tree--disabled, .wr-tree--readonly, .wr-tree--open, :focus-within) {
     --wr-tree-trigger-bg: var(--wr-rodkovsky-field-hover);
+  }
+
+  &.wr-tree--readonly {
+    --wr-tree-trigger-bg: transparent;
+    --wr-tree-trigger-border: transparent;
+    --wr-tree-trigger-border-focus: transparent;
+    --wr-tree-trigger-shadow: var(--wr-rodkovsky-field-line);
+    --wr-tree-trigger-focus-shadow: var(--wr-rodkovsky-field-line-focus);
   }
 
   &.wr-tree--disabled {
