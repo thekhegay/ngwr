@@ -89,5 +89,24 @@ function compileSass(source: string, options: CompileSassOptions = {}): string {
   return result.css;
 }
 
-export { COMPILE_TIMEOUT, compileSass, LIB };
+/**
+ * The declarations of every rule in `css` whose selector matches `el`, a later
+ * one winning. Reads which elements a rule reaches: jsdom lays nothing out, and
+ * specificity is not weighed.
+ */
+function matchedDeclarations(css: string, el: Element): Map<string, string> {
+  const out = new Map<string, string>();
+  for (const [, selector, body] of css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    try {
+      if (!el.matches(selector.trim())) continue;
+    } catch {
+      // Pseudo-elements and keyframe steps match nothing.
+      continue;
+    }
+    for (const [, prop, value] of body.matchAll(/([\w-]+)\s*:\s*([^;]+);/g)) out.set(prop, value.trim());
+  }
+  return out;
+}
+
+export { COMPILE_TIMEOUT, compileSass, LIB, matchedDeclarations };
 export type { CompileSassOptions, SassStyle };

@@ -1,16 +1,16 @@
 import { FocusMonitor, type FocusOrigin } from '@angular/cdk/a11y';
 import { type Direction, Directionality } from '@angular/cdk/bidi';
 import { Location } from '@angular/common';
-import { Component, type Type, inject, signal } from '@angular/core';
+import { ApplicationRef, Component, type Type, inject, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import { WrButton } from 'ngwr/button';
 import { WrI18n, provideWrI18n, provideWrI18nStaticLoader } from 'ngwr/i18n';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { compileSass } from '../spec-sass';
+import { compileSass, matchedDeclarations } from '../spec-sass';
 
-import { WrDrawerClose, WrDrawerTitle } from './directives';
+import { WrDrawerClose, WrDrawerContent, WrDrawerFooter, WrDrawerTitle } from './directives';
 import { WrDrawerManager } from './drawer-manager';
 import { WrDrawerRef } from './drawer-ref';
 import type { WrDrawerOptions } from './types';
@@ -847,5 +847,29 @@ describe('the dismiss button of a drawer', () => {
     await settle();
     expect(button()).toBe('Mine');
     named.close();
+  });
+});
+
+@Component({
+  imports: [WrDrawerTitle, WrDrawerContent, WrDrawerFooter],
+  template: `
+    <form>
+      <h2 wrDrawerTitle>Edit</h2>
+      <div wrDrawerContent>Fields</div>
+      <div wrDrawerFooter><button type="submit">Save</button></div>
+    </form>
+  `,
+})
+class FormPanel {}
+
+describe('a form around the content and the footer of a service drawer', () => {
+  it('is a bounded column, so the content scrolls', async () => {
+    const ref = TestBed.inject(WrDrawerManager).open(FormPanel);
+    await TestBed.inject(ApplicationRef).whenStable();
+
+    const styles = matchedDeclarations(compileSass(`@use 'drawer/styles';`), document.querySelector('form')!);
+    expect(styles.get('flex-direction')).toBe('column');
+    expect(styles.get('min-height')).toBe('0');
+    ref.close();
   });
 });
