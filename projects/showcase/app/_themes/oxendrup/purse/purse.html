@@ -1,0 +1,33 @@
+<svg class="ngwr-purse__shared" width="0" height="0" aria-hidden="true">
+  <symbol id="ngwr-oxendrup-strip" viewBox="0 0 420 120" preserveAspectRatio="xMidYMid slice">
+    <path [attr.d]="strip" />
+  </symbol>
+</svg>
+
+<ol class="ngwr-purse__notes">
+  @for (note of notes; track note.value) {
+    <li [class]="`ngwr-purse__note ngwr-purse__note--${note.value}`">
+      <svg class="ngwr-purse__strip" aria-hidden="true"><use href="#ngwr-oxendrup-strip" /></svg>
+      <svg class="ngwr-purse__bloom" viewBox="-204 -204 408 408" aria-hidden="true">
+        <g ngwr-oxendrup-bloom [value]="note.value"></g>
+      </svg>
+      <b class="ngwr-purse__worth">{{ note.value }}</b>
+      <span class="ngwr-purse__name">
+        <strong>{{ note.flower }}</strong>
+        <span>Series {{ $index + 1 }}</span>
+      </span>
+    </li>
+  }
+</ol>
+
+<ul class="ngwr-purse__signs">
+  @for (sign of signs; track sign.name) {
+    <li>
+      <wr-tag class="ngwr-purse__sign" aria-hidden="true" [color]="sign.color" />
+      <span>
+        <strong>{{ sign.name }}</strong>
+        {{ sign.means }}
+      </span>
+    </li>
+  }
+</ul>

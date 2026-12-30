@@ -1,0 +1,319 @@
+@use 'lib/styles/breakpoints' as bp;
+@use 'showcase/styles/mixins' as site;
+@use '../../dyes';
+@use '../notes';
+
+:host {
+  display: block;
+  padding-block-start: 1.5rem;
+
+  @include bp.media-down(md) {
+    padding-block-start: 1rem;
+  }
+}
+
+.ngwr-poster {
+  --way: 100deg;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 29.375rem;
+  gap: 1.25rem;
+  min-height: 35rem;
+  padding: 2.75rem 3rem 2.5rem;
+  border: 1.5px solid var(--wr-border-base);
+  border-radius: 6px;
+  overflow: hidden;
+  background: linear-gradient(
+    var(--way),
+    var(--note-paper) 12%,
+    var(--note-tint) 52%,
+    color-mix(in oklab, var(--note-first) 26%, var(--note-paper))
+  );
+  isolation: isolate;
+
+  @include notes.paper;
+  @include notes.classes('--');
+
+  &:dir(rtl) {
+    --way: -100deg;
+  }
+
+  @include bp.media-down(xl) {
+    grid-template-columns: minmax(0, 1fr) 22.5rem;
+    column-gap: 2.5rem;
+  }
+
+  @include bp.media-down(lg) {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 2.75rem 1.75rem 3.75rem;
+  }
+
+  @include bp.media-down(sm) {
+    padding: 2.375rem 1.125rem 4.125rem;
+  }
+
+  // Pale under the words.
+  &__weave {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: var(--note-first);
+    opacity: 0.62;
+    mask: linear-gradient(90deg, rgb(0 0 0 / 27%), rgb(0 0 0 / 60%) 40%, #000000 60%);
+
+    path {
+      vector-effect: non-scaling-stroke;
+    }
+
+    &:dir(rtl) {
+      scale: -1 1;
+    }
+  }
+
+  &__micro {
+    position: absolute;
+    inset: 14px 3rem auto;
+    margin: 0;
+    overflow: hidden;
+    color: var(--wr-color-on-surface-muted);
+    font-size: 7px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.09em;
+    white-space: nowrap;
+    direction: ltr;
+
+    @include bp.media-down(lg) {
+      inset-inline: 1.75rem;
+    }
+
+    @include bp.media-down(sm) {
+      inset-inline: 1.125rem;
+    }
+  }
+
+  &__text {
+    display: grid;
+    align-content: space-between;
+    gap: 1.625rem;
+  }
+
+  &__touch {
+    display: flex;
+    gap: 9px;
+
+    span {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--wr-color-on-surface);
+    }
+  }
+
+  &__name {
+    margin: 0;
+    margin-inline-start: -0.05em;
+    padding-block-end: 0.08em;
+    font-size: 7.75rem;
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.055em;
+
+    @include bp.media-down(xl) {
+      font-size: 5.75rem;
+    }
+
+    @include bp.media-down(sm) {
+      font-size: clamp(3rem, 17vw, 4.625rem);
+    }
+  }
+
+  // Its own piece of paper, clear of the lines.
+  &__about {
+    display: grid;
+    gap: 0.5rem;
+    max-width: 32rem;
+    margin-inline-start: -0.875rem;
+    padding: 0.75rem 0.875rem;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--note-paper) 86%, transparent);
+    font-size: 1.0625rem;
+    line-height: 1.45;
+    text-wrap: pretty;
+
+    p {
+      margin: 0;
+    }
+
+    p + p {
+      font-size: 0.9375rem;
+    }
+  }
+
+  &__values {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    // Beside the values: a legend takes a line of its own unless it floats.
+    legend {
+      float: left;
+      margin-inline-end: 0.5rem;
+      padding: 0;
+      font-weight: 600;
+      line-height: 2.625rem;
+
+      &:dir(rtl) {
+        float: right;
+      }
+
+      @include bp.media-down(sm) {
+        float: none;
+        width: 100%;
+        line-height: 1.5;
+      }
+    }
+  }
+
+  &__value {
+    display: grid;
+    place-items: center;
+    min-width: 3.25rem;
+    height: 2.625rem;
+    padding-inline: 0.625rem;
+    border: 1.5px solid var(--note-first);
+    border-radius: 4px;
+    background: var(--note-tint);
+    font-weight: 700;
+    font-variant-numeric: lining-nums tabular-nums;
+    cursor: pointer;
+
+    @include notes.classes('--');
+
+    &:is(:hover, :has(:checked)) {
+      border-color: var(--wr-color-on-surface);
+    }
+
+    &:has(:checked) {
+      box-shadow:
+        inset 0 -5px var(--note-first),
+        inset 0 0 0 1px var(--wr-color-on-surface);
+    }
+
+    // The ring outside, the mark of the choice inside.
+    &:has(:focus-visible) {
+      outline: var(--wr-focus-ring-width) solid var(--wr-focus-ring-color);
+      outline-offset: var(--wr-focus-ring-offset);
+    }
+
+    @include bp.media-down(sm) {
+      min-width: 2.75rem;
+      padding-inline: 0.5rem;
+    }
+  }
+
+  &__picture {
+    position: relative;
+    align-self: center;
+    aspect-ratio: 1;
+
+    @include bp.media-down(lg) {
+      justify-self: center;
+      width: min(20.625rem, 82%);
+    }
+  }
+
+  &__ring,
+  &__bloom {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+  }
+
+  &__ring {
+    inset: -7.2%;
+    width: 114.4%;
+    height: 114.4%;
+    fill: none;
+    stroke: var(--note-first);
+    stroke-width: 0.5;
+  }
+
+  &__bloom {
+    border-radius: 50%;
+    background: var(--note-paper);
+    animation: ngwr-poster-turn 620ms cubic-bezier(0.2, 0.7, 0.2, 1);
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+
+  &__worth,
+  &__serial {
+    position: absolute;
+    inset-inline-end: 2rem;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  &__worth {
+    inset-block-start: 1.625rem;
+    font-size: 4.625rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.05em;
+
+    @include bp.media-down(xl) {
+      font-size: 3.625rem;
+    }
+
+    @include bp.media-down(lg) {
+      inset-block: auto 2.125rem;
+      inset-inline: 1.625rem auto;
+    }
+  }
+
+  &__serial {
+    inset-block-end: 1.25rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+  }
+
+  &__dyes {
+    @include dyes.list;
+  }
+
+  &__dye {
+    @include dyes.dye;
+
+    strong {
+      font-weight: 600;
+    }
+  }
+
+  &__sample {
+    display: block;
+    height: 3.375rem;
+    margin-block-end: 0.625rem;
+    border-radius: 4px;
+  }
+}
+
+@keyframes ngwr-poster-turn {
+  from {
+    rotate: -38deg;
+    scale: 0.86;
+    opacity: 0.2;
+  }
+}

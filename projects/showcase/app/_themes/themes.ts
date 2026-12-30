@@ -14,6 +14,7 @@ import { DanneburnCover } from './danneburn/cover/cover';
 import { HowlivanCover } from './howlivan/cover/cover';
 import { ImhofCover } from './imhof/cover/cover';
 import { KareCover } from './kare/cover/cover';
+import { OxendrupCover } from './oxendrup/cover/cover';
 import { RamsiveCover } from './ramsive/cover/cover';
 import { RatzlaffCover } from './ratzlaff/cover/cover';
 import { RodkovskyCover } from './rodkovsky/cover/cover';
@@ -45,6 +46,7 @@ import { ROUTES, wrPath } from '#routes';
     HowlivanCover,
     ImhofCover,
     KareCover,
+    OxendrupCover,
     RamsiveCover,
     RatzlaffCover,
     RodkovskyCover,

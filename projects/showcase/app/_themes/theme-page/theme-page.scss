@@ -701,7 +701,8 @@
 .ngwr-theme-page--book,
 .ngwr-theme-page--leaf,
 .ngwr-theme-page--sheet,
-.ngwr-theme-page--plate {
+.ngwr-theme-page--plate,
+.ngwr-theme-page--note {
   .ngwr-theme-page__sections {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -776,6 +777,38 @@
 
   .ngwr-theme-page__end {
     padding: 2.5rem 0 3rem;
+  }
+}
+
+// The table of the shop on the paper of the shop, and the window over a sheet
+// with a drawing on it.
+.ngwr-theme-page--leaf,
+.ngwr-theme-page--sheet,
+.ngwr-theme-page--note {
+  .ngwr-theme-section .ngwr-shop .wr-table {
+    --wr-table-bg: var(--wr-color-surface);
+  }
+
+  .ngwr-theme-page__behind,
+  .ngwr-theme-page__dialog {
+    grid-area: 1 / 1;
+
+    @container (width >= 36rem) {
+      grid-area: 1 / 1 / auto / span 5;
+    }
+  }
+
+  // As tall as the window's sheet, whatever the drawing measures.
+  .ngwr-theme-page__behind {
+    contain: size;
+    align-self: stretch;
+    width: 100%;
+    height: 100%;
+  }
+
+  .ngwr-theme-page__dialog {
+    position: relative;
+    align-items: center;
   }
 }
 
@@ -1135,11 +1168,6 @@
     font-weight: 400;
   }
 
-  // The table is on the paper of the shop.
-  .ngwr-theme-section .ngwr-shop .wr-table {
-    --wr-table-bg: var(--wr-color-surface);
-  }
-
   .ngwr-shop {
     border-color: var(--wr-border-base);
 
@@ -1157,22 +1185,7 @@
     --wr-statistic-value-letter-spacing: -0.03em;
   }
 
-  // A sheet of mint with a drawing on it, and the window over both.
-  .ngwr-theme-page__behind,
-  .ngwr-theme-page__dialog {
-    grid-area: 1 / 1;
-
-    @container (width >= 36rem) {
-      grid-area: 1 / 1 / auto / span 5;
-    }
-  }
-
-  // As tall as the window's sheet, whatever the drawing measures.
   .ngwr-theme-page__behind {
-    contain: size;
-    align-self: stretch;
-    width: 100%;
-    height: 100%;
     border-radius: 56px 8px;
 
     &:dir(rtl) {
@@ -1181,8 +1194,6 @@
   }
 
   .ngwr-theme-page__dialog {
-    position: relative;
-    align-items: center;
     padding: 3.5rem 1.25rem 9rem;
   }
 
@@ -1249,11 +1260,6 @@
     font-weight: 400;
   }
 
-  // The table is on the paper of the shop.
-  .ngwr-theme-section .ngwr-shop .wr-table {
-    --wr-table-bg: var(--wr-color-surface);
-  }
-
   .ngwr-shop {
     margin: 4px;
     box-shadow:
@@ -1289,28 +1295,11 @@
     clip-path: polygon(50% 0, 100% 100%, 0 100%);
   }
 
-  // Relief under a window.
-  .ngwr-theme-page__behind,
-  .ngwr-theme-page__dialog {
-    grid-area: 1 / 1;
-
-    @container (width >= 36rem) {
-      grid-area: 1 / 1 / auto / span 5;
-    }
-  }
-
-  // As tall as the window's sheet, whatever the drawing measures.
   .ngwr-theme-page__behind {
-    contain: size;
-    align-self: stretch;
-    width: 100%;
-    height: 100%;
     border: 1px solid var(--wr-color-on-surface);
   }
 
   .ngwr-theme-page__dialog {
-    position: relative;
-    align-items: center;
     padding: 4rem 1.25rem;
   }
 
@@ -1401,6 +1390,80 @@
 
   .ngwr-theme-page__end {
     background: relief.$groove 0 0 / 100% 2px no-repeat;
+  }
+}
+
+// A note: the braid over each section, and one weight for names and figures.
+.ngwr-theme-page--note {
+  --ngwr-theme-best: var(--wr-color-primary);
+  --ngwr-shop-edge: 1px;
+  --ngwr-shop-radius: 6px;
+  --ngwr-shop-swatch-radius: 2px;
+  --ngwr-shop-title-size: 1.5625rem;
+  --ngwr-shop-tracking: 0;
+  --ngwr-shop-weight: 700;
+
+  .ngwr-theme-section {
+    position: relative;
+    padding-block-start: 1.625rem;
+
+    // Three waves laid over each other, as on a step and on a progress bar.
+    &::before {
+      $wave: radial-gradient(ellipse 13px 6.5px, transparent 88%, #000000 93% 98%, transparent);
+
+      content: '';
+      position: absolute;
+      inset: 0 0 auto;
+      height: 14px;
+      background: var(--wr-color-primary);
+      opacity: 0.75;
+      mask:
+        $wave 0 50% / 26px 14px repeat-x,
+        $wave 8.67px 50% / 26px 14px repeat-x,
+        $wave 17.33px 50% / 26px 14px repeat-x;
+    }
+
+    &__title {
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+  }
+
+  .ngwr-theme-section .wr-statistic.ngwr-theme-page__minor {
+    --wr-statistic-value-font-size: clamp(4.5rem, 10cqi, 7.25rem);
+    --wr-statistic-value-font-weight: 800;
+    --wr-statistic-value-letter-spacing: -0.045em;
+
+    // The face leaves room before a figure, and at this size it shows.
+    .wr-statistic__value {
+      margin-inline-start: -0.06em;
+    }
+  }
+
+  .ngwr-shop {
+    border-color: var(--wr-border-base);
+  }
+
+  // Broad columns, a narrow gap apart.
+  .ngwr-theme-section .ngwr-theme-page__week.wr-bar-chart {
+    --wr-bar-chart-bar-max-size: 8rem;
+    --wr-bar-chart-plot-gap: 1rem;
+
+    @include bp.media-down(sm) {
+      --wr-bar-chart-plot-gap: 0.5rem;
+    }
+  }
+
+  .ngwr-theme-page__behind {
+    border-radius: 6px;
+  }
+
+  .ngwr-theme-page__dialog {
+    padding: 4rem 1.25rem;
+  }
+
+  .ngwr-theme-page__end {
+    background: var(--wr-oxendrup-sunk, var(--wr-color-fill));
   }
 }
 

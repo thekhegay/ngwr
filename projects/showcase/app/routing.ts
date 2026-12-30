@@ -70,6 +70,10 @@ export const routing: Routes = [
     loadComponent: () => import('./_themes/howlivan/howlivan'),
   },
   {
+    path: `${ROUTES.themes.path}/${ROUTES.themes.oxendrup.path}`,
+    loadComponent: () => import('./_themes/oxendrup/oxendrup'),
+  },
+  {
     path: '',
     loadComponent: () => import('#layout'),
     children: [
