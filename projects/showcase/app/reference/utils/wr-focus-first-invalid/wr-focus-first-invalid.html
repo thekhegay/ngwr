@@ -25,6 +25,7 @@
     >
       <form
         #demo
+        novalidate
         (submit)="save($event)"
         style="display: flex; flex-direction: column; gap: 1rem; width: 100%; max-width: 24rem"
       >
@@ -72,6 +73,13 @@
             <th scope="row">A tab never opened</th>
             <td>
               Its fields are not in the page, so they are not found. So is any tab without <code>keepMounted</code>.
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">A Signal Forms <code>required</code></th>
+            <td>
+              It also sets the native attribute, and the browser then stops the submit before your handler. Write
+              <code>novalidate</code> on the form, or bind <code>[formRoot]</code>, which sets it.
             </td>
           </tr>
           <tr>
