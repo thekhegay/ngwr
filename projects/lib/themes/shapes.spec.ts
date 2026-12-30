@@ -253,3 +253,18 @@ describe('a month between the arrows and the parts of a colour picker', () => {
     expect(themeSheet(theme).of('.wr-color-picker').get('--wr-color-picker-slider-radius')).toBe('0px');
   });
 });
+
+describe('the lines and labels of a chart', () => {
+  it('ratzlaff cuts the ends of a line square, so its dashes stay apart', () => {
+    expect(themeSheet('ratzlaff').of('.wr-line-chart').get('--wr-line-chart-line-cap')).toBe('butt');
+  });
+
+  it.each([
+    ['beckston', '0px'],
+    ['tufte', '0px'],
+    ['howlivan', '0px'],
+    ['imhof', '4px'],
+  ])('%s does not print the share of a funnel on a pill', (theme, radius) => {
+    expect(themeSheet(theme).of('.wr-funnel-chart').get('--wr-funnel-chart-gap-label-radius')).toBe(radius);
+  });
+});

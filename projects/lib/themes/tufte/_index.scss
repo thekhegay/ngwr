@@ -2293,3 +2293,8 @@ $framed: ":has(> .wr-tag__remove), [aria-pressed], .wr-tag--outlined, [outlined]
 #{$scope} .wr-color-picker {
   --wr-color-picker-slider-radius: 0px;
 }
+
+// A share of a funnel stands on a label with the corners of the theme.
+#{$scope} .wr-funnel-chart {
+  --wr-funnel-chart-gap-label-radius: 0px;
+}
