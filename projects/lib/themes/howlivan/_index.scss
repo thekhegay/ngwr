@@ -3272,7 +3272,7 @@ $title-bar: #{$bar} 3px 3px / calc(100% - 6px) 1.625rem no-repeat;
   --wr-carousel-toggle-hover-bg: #{$hi2};
   --wr-carousel-toggle-shadow: #{$raise};
   --wr-carousel-dot-bg: #{$lo};
-  --wr-carousel-dot-active-bg: #{$main};
+  --wr-carousel-dot-active-bg: #ffffff;
   --wr-carousel-dot-active-radius: 0px;
 }
 
@@ -3287,9 +3287,10 @@ $title-bar: #{$bar} 3px 3px / calc(100% - 6px) 1.625rem no-repeat;
   --wr-carousel-dot-radius: 0px;
 }
 
-// The current dot lies on any slide, so it carries a rim of its own.
+// The current dot lies on any slide, so it is light in a dark rim in both
+// schemes.
 #{$scope} .wr-carousel__dot--active {
-  --wr-carousel-dot-edge: #{$card};
+  --wr-carousel-dot-edge: #{$k};
 }
 
 #{$scope} .wr-back-top {
