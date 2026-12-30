@@ -73,7 +73,8 @@ $overhang: calc((var(--wr-splitter-divider-line-size) - var(--wr-splitter-divide
     );
   }
 
-  &--horizontal &__divider {
+  // Child combinators: a splitter in a pane takes its own axis.
+  &--horizontal > &__divider {
     margin-inline: $overhang;
 
     @include theme.resize-handle-axis(
@@ -86,7 +87,7 @@ $overhang: calc((var(--wr-splitter-divider-line-size) - var(--wr-splitter-divide
     );
   }
 
-  &--vertical &__divider {
+  &--vertical > &__divider {
     margin-block: $overhang;
 
     @include theme.resize-handle-axis(
@@ -100,19 +101,19 @@ $overhang: calc((var(--wr-splitter-divider-line-size) - var(--wr-splitter-divide
   }
 
   // At an edge the whole strip stays inside the host, which may clip.
-  &--horizontal &__divider--at-start {
+  &--horizontal > &__divider--at-start {
     margin-inline-start: 0;
   }
 
-  &--horizontal &__divider--at-end {
+  &--horizontal > &__divider--at-end {
     margin-inline-end: 0;
   }
 
-  &--vertical &__divider--at-start {
+  &--vertical > &__divider--at-start {
     margin-block-start: 0;
   }
 
-  &--vertical &__divider--at-end {
+  &--vertical > &__divider--at-end {
     margin-block-end: 0;
   }
 
@@ -120,11 +121,11 @@ $overhang: calc((var(--wr-splitter-divider-line-size) - var(--wr-splitter-divide
     box-shadow: var(--wr-splitter-handle-shadow);
   }
 
-  &--collapsed &__divider {
+  &--collapsed > &__divider {
     cursor: pointer;
   }
 
-  &--disabled &__divider {
+  &--disabled > &__divider {
     cursor: not-allowed;
   }
 }
