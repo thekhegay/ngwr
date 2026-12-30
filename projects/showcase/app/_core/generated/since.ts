@@ -194,7 +194,7 @@ export const UPDATED = {
   "reference/components/load-state": "17.2.0",
   "reference/components/mention": "15.6.0",
   "reference/components/page-header": "16.6.0",
-  "reference/components/pagination": "17.7.0",
+  "reference/components/pagination": "17.15.0",
   "reference/components/popconfirm": "17.4.0",
   "reference/components/popover": "16.7.0",
   "reference/components/progress": "16.7.0",
