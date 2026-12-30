@@ -2239,6 +2239,36 @@ $patterns: (
   --wr-carousel-dot-radius: 0px;
 }
 
+// An arrow and a handle lie on a picture: solid, in the frame of a button.
+#{$scope} .wr-carousel {
+  --wr-carousel-nav-bg: #{$page};
+  --wr-carousel-nav-color: #{$ink};
+  --wr-carousel-nav-shadow: inset 0 0 0 1px #{$ink};
+  --wr-carousel-nav-hover-bg: #{$ink};
+  --wr-carousel-toggle-bg: #{$page};
+  --wr-carousel-toggle-color: #{$ink};
+  --wr-carousel-toggle-shadow: inset 0 0 0 1px #{$ink};
+  --wr-carousel-toggle-hover-bg: #{$ink};
+}
+
+#{$scope} .wr-carousel__nav {
+  &:hover:not([aria-disabled='true']) {
+    --wr-carousel-nav-color: #{$page};
+  }
+}
+
+#{$scope} .wr-carousel__toggle {
+  &:hover {
+    --wr-carousel-toggle-color: #{$page};
+  }
+}
+
+#{$scope} .wr-compare {
+  --wr-compare-handle-bg: #{$page};
+  --wr-compare-handle-color: #{$ink};
+  --wr-compare-handle-shadow: inset 0 0 0 1px #{$ink};
+}
+
 #{$scope} .wr-compare__handle {
   --wr-compare-handle-radius: 0px;
 }
