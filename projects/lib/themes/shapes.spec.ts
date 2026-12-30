@@ -397,3 +397,9 @@ describe('the open branch of a danneburn cascader', () => {
     expect(row.get('--wr-cascader-opt-arrow-color')).toBe(select.get('--wr-option-selected-color'));
   });
 });
+
+describe('the end of a knob', () => {
+  it.each(['brockinger', 'rodkovsky', 'kare'])('%s leaves the arc its square end', theme => {
+    expect(themeSheet(theme).of('.wr-knob__surface').get('--wr-knob-handle-radius')).toBe('0px');
+  });
+});
