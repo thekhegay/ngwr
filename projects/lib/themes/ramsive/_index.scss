@@ -585,6 +585,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
   #{$scope} .wr-tree--combobox {
     --wr-tree-trigger-border: var(--wr-border-base);
+    --wr-tree-trigger-border-hover: var(--wr-border-base);
   }
 
   #{$scope} .wr-color-picker__field {

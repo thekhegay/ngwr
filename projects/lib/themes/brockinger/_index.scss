@@ -1079,6 +1079,15 @@ $group-not: ':has(.wr-form-field), .wr-schema-form__array > *';
   --wr-radio-border: var(--wr-brockinger-box-edge);
 }
 
+// The hover rules above outweigh the danger edge of a form item, so it is restated.
+#{$scope}
+  .wr-form-item--error
+  :is(.wr-checkbox, .wr-radio):not([class*='--checked'])
+  :is(.wr-checkbox__label .wr-checkbox__box, .wr-radio__label .wr-radio__dot) {
+  --wr-checkbox-border: var(--wr-color-danger);
+  --wr-radio-border: var(--wr-color-danger);
+}
+
 #{$scope} .wr-switch {
   --wr-switch-track-width: 2.75rem;
   --wr-switch-track-height: 1.5rem;

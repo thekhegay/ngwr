@@ -1131,7 +1131,9 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-radio-border: #{$hair};
 }
 
-#{$scope} .wr-form-field--invalid .wr-form-field__control :is(.wr-checkbox, .wr-radio):not([class*='--checked']) {
+#{$scope}
+  :is(.wr-form-item--error, .wr-form-field--invalid .wr-form-field__control)
+  :is(.wr-checkbox, .wr-radio):not([class*='--checked']) {
   &,
   :is(.wr-checkbox__box, .wr-radio__dot) {
     --wr-checkbox-border: var(--wr-color-danger-ink);
