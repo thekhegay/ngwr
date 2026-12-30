@@ -610,6 +610,13 @@ describe('a closed trigger under the keyboard', () => {
       expect(themeSheet('rodkovsky').of(selector).get('--wr-focus-ring-color'), selector).toBe('transparent');
     }
   });
+
+  it('keeps the second line of a wrong field of kare', () => {
+    for (const [, selector] of TRIGGERS) {
+      const trigger = themeSheet('kare').of(selector);
+      expect(trigger.get('--wr-focus-ring-shadow'), selector).toBe('var(--wr-kare-field-ring)');
+    }
+  });
 });
 
 describe('a wrong field of beckston in focus', () => {
