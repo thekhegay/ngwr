@@ -1589,6 +1589,12 @@ $foot-ring:
   --wr-cascader-panel-border: #{$ink};
   --wr-cascader-col-border: #{$hair};
   --wr-cascader-opt-radius: 1.25rem;
+  --wr-cascader-opt-active-bg: #{$ink};
+  --wr-cascader-opt-active-color: #{$page};
+}
+
+#{$scope} .wr-cascader-panel .wr-cascader__opt--active {
+  --wr-cascader-opt-arrow-color: #{$page};
 }
 
 #{$scope} .wr-dropdown-menu {

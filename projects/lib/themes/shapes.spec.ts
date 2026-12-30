@@ -385,3 +385,15 @@ describe('a code of rodkovsky', () => {
     expect(cell.get('--wr-input-otp-shadow')).toBe('inset 0 0 0 2px var(--wr-rodkovsky-edge-off)');
   });
 });
+
+describe('the open branch of a danneburn cascader', () => {
+  it('is a capsule of ink, as the chosen row of a select', () => {
+    const { of } = themeSheet('danneburn');
+    const panel = of('.wr-cascader-panel');
+    const select = of('.wr-select-panel');
+    expect(panel.get('--wr-cascader-opt-active-bg')).toBe(select.get('--wr-option-selected-bg'));
+    expect(panel.get('--wr-cascader-opt-active-color')).toBe(select.get('--wr-option-selected-color'));
+    const row = of('.wr-cascader-panel .wr-cascader__opt--active');
+    expect(row.get('--wr-cascader-opt-arrow-color')).toBe(select.get('--wr-option-selected-color'));
+  });
+});
