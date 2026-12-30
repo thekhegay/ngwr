@@ -429,6 +429,11 @@ $large: ".wr-btn--lg, [size='lg']";
   --wr-btn-group-divider: #{$line};
 }
 
+// Between two closed buttons the line is closed too.
+#{$scope} .wr-btn-group:not(:has(> .wr-btn:not(:disabled))) {
+  --wr-btn-group-divider: #{$hair};
+}
+
 #{$scope} .wr-kbd {
   --wr-kbd-bg: #{$card};
   --wr-kbd-border: #{$line};
@@ -1007,6 +1012,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
       --wr-switch-bg: #{plane($muted)} center / 100% var(--wr-beckston-track) no-repeat;
       --wr-switch-thumb: #{eye($muted, calc(var(--wr-switch-thumb-size) / 2 - var(--wr-beckston-rim)), $sunk)};
     }
+  }
+
+  // The eye of the thumb is the ring a spinner would be, so it makes way.
+  &.wr-switch--loading {
+    --wr-switch-thumb: #{$card};
   }
 }
 
