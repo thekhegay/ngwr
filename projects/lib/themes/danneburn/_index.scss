@@ -2047,3 +2047,8 @@ $tinted: ();
 #{$scope} .wr-table__tr .wr-btn:is(#{intent(warning)}):is(#{$ghost}):not(#{$off}, .wr-btn--pressed):hover {
   --wr-btn-color: color-mix(in srgb, var(--wr-color-warning-ink) 90%, #{$ink});
 }
+
+// The wash behind a dialog hides what is cut off a picture; a mask leaves it seen.
+#{$scope} .wr-image-cropper {
+  --wr-image-cropper-backdrop-bg: rgb(0 0 0 / 50%);
+}

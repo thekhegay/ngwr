@@ -2411,3 +2411,8 @@ $tag-quiet: ".wr-tag--transparent, [transparent]:not([transparent='false'])";
   --wr-tour-popup-border: #{$line};
   --wr-tour-popup-title-font-weight: 600;
 }
+
+// The wash behind a dialog hides what is cut off a picture; a mask leaves it seen.
+#{$scope} .wr-image-cropper {
+  --wr-image-cropper-backdrop-bg: rgb(0 0 0 / 50%);
+}

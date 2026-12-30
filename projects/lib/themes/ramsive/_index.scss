@@ -923,3 +923,8 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-calendar-padding: 12px;
   --wr-calendar-day-radius: 8px;
 }
+
+// The wash behind a dialog hides what is cut off a picture; a mask leaves it seen.
+#{$scope} .wr-image-cropper {
+  --wr-image-cropper-backdrop-bg: rgb(0 0 0 / 50%);
+}

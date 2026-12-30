@@ -1841,3 +1841,8 @@ $tinted: ();
     --wr-btn-color: color-mix(in srgb, var(--wr-color-#{$name}-ink) 86%, #{$ink});
   }
 }
+
+// The wash behind a dialog hides what is cut off a picture; a mask leaves it seen.
+#{$scope} .wr-image-cropper {
+  --wr-image-cropper-backdrop-bg: rgb(0 0 0 / 50%);
+}
