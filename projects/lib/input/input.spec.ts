@@ -378,3 +378,58 @@ describe('WrInput valueInput', () => {
     expect(input.value).toBe('Linus');
   });
 });
+
+describe('WrInput and the attributes its template gives the field', () => {
+  @Component({
+    imports: [WrInput],
+    template: `
+      <input wrInput [id]="id()" aria-describedby="help" aria-invalid="true" />
+      <textarea wrInput [attr.aria-describedby]="hint()"></textarea>
+    `,
+  })
+  class BareHost {
+    readonly id = signal('name');
+    readonly hint = signal<string | null>('hint');
+  }
+
+  @Component({
+    imports: [WrFormField, WrInput],
+    template: `
+      <wr-form-field label="Email" hint="Work address">
+        <input wrInput aria-describedby="help" aria-invalid="true" />
+      </wr-form-field>
+    `,
+  })
+  class DescribedHost {}
+
+  it('keeps a bound id and static aria attributes outside a form field', () => {
+    const fixture = TestBed.createComponent(BareHost);
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    const box = root.querySelector('input')!;
+    const area = root.querySelector('textarea')!;
+
+    expect(box.id).toBe('name');
+    expect(box.getAttribute('aria-describedby')).toBe('help');
+    expect(box.getAttribute('aria-invalid')).toBe('true');
+    expect(area.getAttribute('aria-describedby')).toBe('hint');
+
+    fixture.componentInstance.id.set('full-name');
+    fixture.componentInstance.hint.set(null);
+    fixture.detectChanges();
+
+    expect(box.id).toBe('full-name');
+    expect(area.hasAttribute('aria-describedby')).toBe(false);
+  });
+
+  it('reads the template description together with the hint of its field', () => {
+    const fixture = TestBed.createComponent(DescribedHost);
+    fixture.detectChanges();
+    const box = (fixture.nativeElement as HTMLElement).querySelector('input')!;
+    const ids = box.getAttribute('aria-describedby')!.split(' ');
+
+    expect(ids).toHaveLength(2);
+    expect(ids[0]).toBe('help');
+    expect(box.getAttribute('aria-invalid')).toBe('true');
+  });
+});

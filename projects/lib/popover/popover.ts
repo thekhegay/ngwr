@@ -16,6 +16,7 @@ import {
   DestroyRef,
   Directive,
   ElementRef,
+  HostAttributeToken,
   Injector,
   PLATFORM_ID,
   ViewContainerRef,
@@ -155,7 +156,7 @@ let popoverUid = 0;
     '[attr.aria-haspopup]': 'isTooltip() || disabled() ? null : "dialog"',
     '[attr.aria-expanded]': 'isTooltip() || disabled() ? null : isOpen()',
     '[attr.aria-controls]': '!isTooltip() && isOpen() ? panelId : null',
-    '[attr.aria-describedby]': 'isTooltip() && isOpen() && !namesHost() ? panelId : null',
+    '[attr.aria-describedby]': 'describedBy()',
     '(click)': 'onClick($event)',
     '(mouseenter)': 'onMouseEnter()',
     '(mouseleave)': 'onMouseLeave($event)',
@@ -298,6 +299,9 @@ export class WrPopover implements AfterViewInit {
   /** Auto-generated id for `aria-controls` / `aria-describedby`. */
   protected readonly panelId = `wr-popover-${++popoverUid}`;
 
+  /** The template's own description, which stays beside the tooltip's. */
+  private readonly ownDescribedBy = inject(new HostAttributeToken('aria-describedby'), { optional: true });
+
   private readonly resolvedAriaLabel = useI18nText(this.ariaLabel, 'popover.label', 'Popover');
 
   private readonly resolvedPosition = computed<WrPopoverPosition>(
@@ -327,6 +331,11 @@ export class WrPopover implements AfterViewInit {
   /** Whether the tooltip text is the host's accessible name, so it must not describe it too. */
   protected readonly namesHost = signal(false);
   private readonly onServer = isPlatformServer(inject(PLATFORM_ID));
+
+  protected describedBy(): string | null {
+    const panel = this.isTooltip() && this.isOpen() && !this.namesHost() ? this.panelId : null;
+    return [this.ownDescribedBy, panel].filter(Boolean).join(' ') || null;
+  }
 
   constructor() {
     if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('popover');

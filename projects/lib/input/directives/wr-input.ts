@@ -6,7 +6,7 @@
  */
 
 import { coerceBooleanProperty } from '@angular/cdk/coercion';
-import { Directive, ElementRef, computed, inject, input, output, HostAttributeToken } from '@angular/core';
+import { Directive, ElementRef, HostAttributeToken, type OnInit, computed, inject, input, output } from '@angular/core';
 
 import { WR_FORM_FIELD, useFormFieldAria } from 'ngwr/form';
 import { wrCheckStyles } from 'ngwr/utils';
@@ -39,14 +39,14 @@ import type { WrInputSize } from '../types';
   host: {
     class: 'wr-input',
     '[class]': 'classes()',
-    '[attr.id]': 'resolvedId()',
+    '[attr.id]': 'resolvedId',
     '[attr.aria-invalid]': 'ariaInvalid()',
     '[attr.aria-describedby]': 'describedBy()',
     '[attr.aria-required]': 'ariaRequired()',
     '(input)': 'onInput()',
   },
 })
-export class WrInput {
+export class WrInput implements OnInit {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly field = inject(WR_FORM_FIELD, { optional: true });
 
@@ -58,11 +58,19 @@ export class WrInput {
   private readonly ownId = this.host.nativeElement.getAttribute('id');
 
   /**
+   * What the template bound, read once with no field around: a host binding's first
+   * `null` takes the attribute off the element.
+   */
+  private bound: Readonly<Record<'id' | 'describedBy' | 'invalid', string | null>> | null = null;
+
+  /**
    * Adopts the surrounding `<wr-form-field>`'s `controlId`, so the label it
    * already rendered actually points at this element. Without this the `for`
    * referenced an id that existed nowhere and the input had no label at all.
    */
-  protected readonly resolvedId = computed(() => this.ownId ?? this.field?.controlId() ?? null);
+  protected get resolvedId(): string | null {
+    return this.ownId ?? this.field?.controlId() ?? this.bound?.id ?? null;
+  }
 
   constructor() {
     if (typeof ngDevMode === 'undefined' || ngDevMode) wrCheckStyles('input');
@@ -86,8 +94,29 @@ export class WrInput {
   // these three announced the error and never the hint — and `<input wrInput>` is
   // the control the report was filed against.
   private readonly fieldAria = useFormFieldAria();
-  protected readonly describedBy = this.fieldAria.describedBy;
-  protected readonly ariaInvalid = this.fieldAria.ariaInvalid;
+
+  private readonly ownDescribedBy = inject(new HostAttributeToken('aria-describedby'), { optional: true });
+  private readonly ownInvalid = inject(new HostAttributeToken('aria-invalid'), { optional: true });
+
+  /** The template's own description is read along with the field's. */
+  protected describedBy(): string | null {
+    const ids = [this.ownDescribedBy, this.fieldAria.describedBy()].filter(Boolean).join(' ');
+    return ids || (this.bound?.describedBy ?? null);
+  }
+
+  protected ariaInvalid(): string | null {
+    return this.fieldAria.ariaInvalid() ?? this.ownInvalid ?? this.bound?.invalid ?? null;
+  }
+
+  ngOnInit(): void {
+    if (this.field) return;
+    const el = this.host.nativeElement;
+    this.bound = {
+      id: el.getAttribute('id'),
+      describedBy: el.getAttribute('aria-describedby'),
+      invalid: el.getAttribute('aria-invalid'),
+    };
+  }
 
   /**
    * The field's text on every `input` event, typed as a string. A typed
