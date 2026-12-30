@@ -1408,6 +1408,12 @@ describe('WrSidebar stylesheet', { timeout: COMPILE_TIMEOUT }, () => {
     expect(rule(css(), '.wr-sidebar__row')).toContain('align-content: center');
   });
 
+  it('gives the slots an inset of their own, and none when it is collapsed', () => {
+    const sheet = css();
+    expect(sheet).toMatch(/\.wr-sidebar__footer\s*\{[^}]*padding-inline: var\(--wr-sidebar-slot-padding\)/);
+    expect(sheet).toMatch(/\.wr-sidebar--collapsed \.wr-sidebar__footer\s*\{[^}]*padding-inline: 0/);
+  });
+
   it('fills a sider it is alone in', () => {
     expect(rule(css(), ':where(.wr-layout-sider > .wr-sidebar:only-child)')).toBe('min-height: 100%;');
   });
