@@ -484,6 +484,29 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-textarea-border: var(--wr-color-danger);
 }
 
+#{$scope} .wr-form-item--error .wr-input-group {
+  --wr-input-group-border: var(--wr-color-danger);
+  --wr-input-group-border-hover: var(--wr-color-danger);
+}
+
+#{$scope} .wr-form-item--error .wr-select {
+  --wr-select-border: var(--wr-color-danger);
+  --wr-select-border-hover: var(--wr-color-danger);
+}
+
+#{$scope} .wr-form-item--error .wr-cascader {
+  --wr-cascader-border: var(--wr-color-danger);
+  --wr-cascader-border-hover: var(--wr-color-danger);
+}
+
+#{$scope} .wr-form-item--error .wr-tree--combobox {
+  --wr-tree-trigger-border: var(--wr-color-danger);
+}
+
+#{$scope} .wr-form-item--error .wr-input-otp {
+  --wr-input-otp-border: var(--wr-color-danger);
+}
+
 // A group keeps it while focused too, as its component does: the text is
 // being corrected. Both selectors outrank the `:focus-within` rule above.
 #{$scope} .wr-form-field--invalid .wr-form-field__control .wr-input-group {
