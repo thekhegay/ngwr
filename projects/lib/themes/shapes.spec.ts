@@ -319,8 +319,8 @@ describe('the frames and hints of rodkovsky', () => {
     expect(themeSheet('rodkovsky').of(selector).get(hook)).toBe('var(--wr-rodkovsky-ink)');
   });
 
-  it('prints an optional step lighter than its label', () => {
-    const hint = themeSheet('rodkovsky').of('.wr-stepper__optional');
+  it('prints the hint of a step lighter than its label', () => {
+    const hint = themeSheet('rodkovsky').of(':is(.wr-stepper__description, .wr-stepper__optional)');
     expect(hint.get('--wr-stepper-hint-font-weight')).toBe('400');
     expect(hint.get('--wr-stepper-muted')).toBe('var(--wr-rodkovsky-muted)');
   });
