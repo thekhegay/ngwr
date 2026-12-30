@@ -28,6 +28,7 @@ import { WR_FORM_FIELD, useFormFieldAria } from 'ngwr/form';
 import { WrIcon } from 'ngwr/icon';
 import { wrCheckStyles, wrHostAriaLabel } from 'ngwr/utils';
 
+import { WR_SEGMENTED_ROUTING } from './tokens';
 import type { WrSegmentedOption } from './types';
 
 /**
@@ -220,11 +221,39 @@ export class WrSegmented<T = unknown> implements FormValueControl<T | null> {
   protected readonly describedBy = this.fieldAria.describedBy;
   protected readonly ariaInvalid = this.fieldAria.ariaInvalid;
 
-  /** Index of the selected option, or `-1` when nothing is selected. */
-  protected readonly selectedIndex = computed(() => {
-    const v = this.value();
-    return this.options().findIndex(o => o.value === v);
+  private readonly routing = inject(WR_SEGMENTED_ROUTING, { optional: true });
+
+  /** The href of every option that is a link. */
+  private readonly links = computed(() => {
+    const links = new Map<WrSegmentedOption<T>, string>();
+    for (const option of this.options()) {
+      if (!option.url) continue;
+      if (!this.routing) {
+        throw new Error(
+          '<wr-segmented>: an option sets `url`, but no routing adapter is provided. ' +
+            "Add `WrSegmentedRouting` from 'ngwr/segmented/router' to the `imports` of the component that " +
+            'declares the strip and put `wrSegmentedRouting` on it.'
+        );
+      }
+      links.set(option, this.routing.href(option.url, option));
+    }
+    return links;
   });
+
+  /** The link of the current route. Of several that match, the longest: `/people/groups` over `/people`. */
+  private readonly currentLink = computed(() => {
+    let current: WrSegmentedOption<T> | null = null;
+    let length = -1;
+    for (const [option, href] of this.links()) {
+      if (href.length <= length || !this.routing!.isActive(option.url!, option.exact ?? false, option)) continue;
+      current = option;
+      length = href.length;
+    }
+    return current;
+  });
+
+  /** Index of the selected option, or `-1` when nothing is selected. */
+  protected readonly selectedIndex = computed(() => this.options().findIndex(o => this.isSelected(o)));
 
   /** Flips true after the first paint so the thumb only animates user-driven changes, not the initial snap. */
   private readonly mounted = signal(false);
@@ -318,11 +347,24 @@ export class WrSegmented<T = unknown> implements FormValueControl<T | null> {
    * has no tab stop of its own, and a disabled segment has none either.
    */
   focus(options?: FocusOptions): void {
-    this.host.nativeElement.querySelector<HTMLButtonElement>('.wr-segmented__option:not(:disabled)')?.focus(options);
+    this.host.nativeElement
+      .querySelector<HTMLElement>('.wr-segmented__option:not(:disabled, [aria-disabled="true"])')
+      ?.focus(options);
   }
 
   protected isSelected(option: WrSegmentedOption<T>): boolean {
-    return this.value() === option.value;
+    const link = this.currentLink();
+    if (link) return option === link;
+    return !option.url && this.value() === option.value;
+  }
+
+  protected href(option: WrSegmentedOption<T>): string | null {
+    return this.disabled() || option.disabled ? null : this.links().get(option)!;
+  }
+
+  protected follow(option: WrSegmentedOption<T>, event: MouseEvent): void {
+    if (this.disabled() || option.disabled) event.preventDefault();
+    else this.routing!.navigate(option.url!, event, option);
   }
 
   protected select(option: WrSegmentedOption<T>): void {

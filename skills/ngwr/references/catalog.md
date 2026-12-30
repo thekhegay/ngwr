@@ -49,7 +49,7 @@ root barrel for components: the root `ngwr` exports only `provideWr()`.
 | `ngwr/busy` | `import { WrBusy } from 'ngwr/busy'` | `[wrBusy]` |
 | `ngwr/button` | `import { WrButton } from 'ngwr/button'` | `wr-btn-group` `wr-btn` `button[wr-btn]` `a[wr-btn]` |
 | `ngwr/button/testing` | `import { WrButtonHarness } from 'ngwr/button/testing'` | — |
-| `ngwr/calendar` | `import { WrCalendar } from 'ngwr/calendar'` | `wr-calendar` |
+| `ngwr/calendar` | `import { WrCalendar } from 'ngwr/calendar'` | `ng-template[wrCalendarDay]` `wr-calendar` |
 | `ngwr/calendar/testing` | `import { WrCalendarDayHarness } from 'ngwr/calendar/testing'` | — |
 | `ngwr/card` | `import { WrCard } from 'ngwr/card'` | `wr-card` `wr-card-header` `wr-card-footer` |
 | `ngwr/carousel` | `import { WrCarousel } from 'ngwr/carousel'` | `wr-carousel-slide` `wr-carousel` |
@@ -123,7 +123,7 @@ root barrel for components: the root `ngwr` exports only `provideWr()`.
 | `ngwr/divider` | `import { WrDivider } from 'ngwr/divider'` | `wr-divider` |
 | `ngwr/drawer` | `import { WrDrawer } from 'ngwr/drawer'` | `[wrDrawerClose]` `[wrDrawerContent]` `[wrDrawerFooter]` `[wrDrawerTitle]` `wr-drawer` |
 | `ngwr/drawer/testing` | `import { WrDrawerHarness } from 'ngwr/drawer/testing'` | — |
-| `ngwr/dropdown` | `import { WrDropdown } from 'ngwr/dropdown'` | `wr-dropdown-divider` `wr-dropdown-item` `wr-dropdown-menu` `[wrDropdownSubmenu]` `[wrDropdown]` |
+| `ngwr/dropdown` | `import { WrDropdown } from 'ngwr/dropdown'` | `wr-dropdown-divider` `wr-dropdown-group` `wr-dropdown-item` `wr-dropdown-menu` `[wrDropdownSubmenu]` `[wrDropdown]` |
 | `ngwr/dropdown/testing` | `import { WrDropdownHarness } from 'ngwr/dropdown/testing'` | — |
 | `ngwr/editor` | `import { WrEditor } from 'ngwr/editor'` | `wr-editor` |
 | `ngwr/editor/testing` | `import { WrEditorHarness } from 'ngwr/editor/testing'` | — |
@@ -165,7 +165,7 @@ root barrel for components: the root `ngwr` exports only `provideWr()`.
 | `ngwr/icon` | `import { WrIcon } from 'ngwr/icon'` | `wr-icon` |
 | `ngwr/image-cropper` | `import { WrImageCropper } from 'ngwr/image-cropper'` | `wr-image-cropper` |
 | `ngwr/image-cropper/testing` | `import { WrImageCropperHarness } from 'ngwr/image-cropper/testing'` | — |
-| `ngwr/input` | `import { WrInput } from 'ngwr/input'` | `[wrInputPrefix]` `[wrInputSuffix]` `input[wrInput]` `textarea[wrInput]` `wr-input-group` `wr-password-toggle` |
+| `ngwr/input` | `import { WrInput } from 'ngwr/input'` | `[wrInputPrefix]` `[wrInputSuffix]` `input[wrInput]` `textarea[wrInput]` `select[wrInput]` `wr-input-group` `wr-password-toggle` |
 | `ngwr/input-number` | `import { WrInputNumber } from 'ngwr/input-number'` | `wr-input-number` |
 | `ngwr/input-number/testing` | `import { WrInputNumberHarness } from 'ngwr/input-number/testing'` | — |
 | `ngwr/input-otp` | `import { WrInputOtp } from 'ngwr/input-otp'` | `wr-input-otp` |
@@ -214,6 +214,7 @@ root barrel for components: the root `ngwr` exports only `provideWr()`.
 | `ngwr/schema-form/testing` | `import { WrSchemaFormArrayHarness } from 'ngwr/schema-form/testing'` | — |
 | `ngwr/scroll` | `import { WrScroll, WrScrollFollow } from 'ngwr/scroll'` | `[wrScrollFollow]` |
 | `ngwr/segmented` | `import { WrSegmented } from 'ngwr/segmented'` | `wr-segmented` |
+| `ngwr/segmented/router` | `import { WrSegmentedRouting } from 'ngwr/segmented/router'` | `[wrSegmentedRouting]` |
 | `ngwr/segmented/testing` | `import { WrSegmentedHarness } from 'ngwr/segmented/testing'` | — |
 | `ngwr/select` | `import { WrSelect } from 'ngwr/select'` | `ng-template[wrSelectLoadError]` `wr-option-group` `ng-template[wrOptionLeading]` `wr-option` `[wrSelectHeader]` `[wrSelectFooter]` `wr-select` |
 | `ngwr/select/testing` | `import { WrOptionHarness } from 'ngwr/select/testing'` | — |
@@ -237,7 +238,7 @@ root barrel for components: the root `ngwr` exports only `provideWr()`.
 | `ngwr/storage` | `import { WrStorage } from 'ngwr/storage'` | — |
 | `ngwr/switch` | `import { WrSwitch } from 'ngwr/switch'` | `wr-switch` |
 | `ngwr/switch/testing` | `import { WrSwitchHarness } from 'ngwr/switch/testing'` | — |
-| `ngwr/table` | `import { WrTable } from 'ngwr/table'` | `[wrTableCell]` `wr-table-column-chooser` `[wrTableEditCell]` `ng-template[wrTableExpand]` `wr-table-filter` `ng-template[wrTableGroupHeader]` `ng-template[wrTableSelectionBar]` `wr-table-sort` `wr-table` |
+| `ngwr/table` | `import { WrTable } from 'ngwr/table'` | `[wrTableCell]` `wr-table-column-chooser` `ng-template[wrTableColumnFilter]` `[wrTableEditCell]` `ng-template[wrTableExpand]` `wr-table-filter` `ng-template[wrTableGroupHeader]` `ng-template[wrTableSelectionBar]` `wr-table-sort` `wr-table` |
 | `ngwr/table/router` | `import { WrTableRouting } from 'ngwr/table/router'` | `[wrTableRouting]` |
 | `ngwr/table/testing` | `import { WrTableCellHarness } from 'ngwr/table/testing'` | — |
 | `ngwr/tabs` | `import { WrTabs } from 'ngwr/tabs'` | `wr-tab` `wr-tabs` |

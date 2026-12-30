@@ -834,6 +834,9 @@
       "sass": "./segmented/styles/_index.scss",
       "default": "./segmented/public-api.ts"
     },
+    "./segmented/router": {
+      "default": "./segmented/router/public-api.ts"
+    },
     "./segmented/testing": {
       "default": "./segmented/testing/public-api.ts"
     },
