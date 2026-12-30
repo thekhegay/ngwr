@@ -30,3 +30,16 @@ describe('the chips of a disabled select', () => {
     COMPILE_TIMEOUT
   );
 });
+
+describe('the input of a tag select nothing can be typed into', () => {
+  it(
+    'takes no line of its own beside the chips',
+    () => {
+      // Read off the selectors: they outweigh the later rule that sizes the input.
+      expect(css).toMatch(
+        /\.wr-select--disabled \.wr-select__chip ~ \.wr-select__tag-input,\s*\.wr-select--readonly \.wr-select__chip ~ \.wr-select__tag-input \{\s*flex: 1 1 0;/
+      );
+    },
+    COMPILE_TIMEOUT
+  );
+});
