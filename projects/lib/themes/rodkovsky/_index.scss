@@ -2374,3 +2374,35 @@ $tinted: ();
 #{$scope} .wr-card .wr-timeline-item {
   --wr-timeline-item-dot-halo: #{$sheet};
 }
+
+// The frames take the ink, and no tan hairline.
+#{$scope} .wr-event-calendar {
+  --wr-event-calendar-line: #{$ink};
+}
+
+#{$scope} .wr-layout-header {
+  --wr-layout-header-border: #{$ink};
+}
+
+#{$scope} .wr-layout-footer {
+  --wr-layout-footer-border: #{$ink};
+}
+
+#{$scope} .wr-layout-sider {
+  --wr-layout-sider-border: #{$ink};
+}
+
+#{$scope} .wr-graph {
+  --wr-graph-card-border: #{$ink};
+  --wr-graph-control-border: #{$ink};
+}
+
+#{$scope} .wr-bottom-nav {
+  --wr-bottom-nav-border: #{$ink};
+}
+
+// A hint under a step is quieter than its label.
+#{$scope} .wr-stepper__optional {
+  --wr-stepper-muted: #{$muted};
+  --wr-stepper-hint-font-weight: 400;
+}

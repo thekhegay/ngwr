@@ -268,3 +268,36 @@ describe('the lines and labels of a chart', () => {
     expect(themeSheet(theme).of('.wr-funnel-chart').get('--wr-funnel-chart-gap-label-radius')).toBe(radius);
   });
 });
+
+describe('the frames and hints of rodkovsky', () => {
+  it.each([
+    ['.wr-event-calendar', '--wr-event-calendar-line'],
+    ['.wr-layout-header', '--wr-layout-header-border'],
+    ['.wr-layout-footer', '--wr-layout-footer-border'],
+    ['.wr-layout-sider', '--wr-layout-sider-border'],
+    ['.wr-graph', '--wr-graph-card-border'],
+    ['.wr-graph', '--wr-graph-control-border'],
+    ['.wr-bottom-nav', '--wr-bottom-nav-border'],
+  ])('%s takes the ink for %s', (selector, hook) => {
+    expect(themeSheet('rodkovsky').of(selector).get(hook)).toBe('var(--wr-rodkovsky-ink)');
+  });
+
+  it('prints an optional step lighter than its label', () => {
+    const hint = themeSheet('rodkovsky').of('.wr-stepper__optional');
+    expect(hint.get('--wr-stepper-hint-font-weight')).toBe('400');
+    expect(hint.get('--wr-stepper-muted')).toBe('var(--wr-rodkovsky-muted)');
+  });
+});
+
+describe('the edges of howlivan on white', () => {
+  it('keeps a line under tabs in light', () => {
+    expect(themeSheet('howlivan').of('.wr-tabs').get('--wr-tabs-border')).toBe(
+      'light-dark(var(--wr-howlivan-lo), var(--wr-howlivan-hi))'
+    );
+  });
+
+  it('draws all four sides of a tag on a card', () => {
+    const shadow = themeSheet('howlivan').of('.wr-card .wr-tag').get('--wr-tag-shadow');
+    expect(shadow).toContain('color-mix(in srgb, var(--wr-howlivan-lo) 55%, var(--wr-howlivan-hi))');
+  });
+});
