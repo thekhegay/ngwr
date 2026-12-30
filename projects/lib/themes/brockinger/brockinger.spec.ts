@@ -405,7 +405,7 @@ const HOOKS: [
     '.wr-segmented',
     '--wr-segmented-hover-bg',
     'transparent',
-    '.wr-segmented__option:hover:not(:disabled):not(.wr-segmented__option--selected)',
+    '.wr-segmented__option:hover:not(:disabled):not(.wr-segmented__option--selected):where(:not([aria-disabled=true]))',
     'background',
     'var(--wr-segmented-hover-bg)',
   ],
