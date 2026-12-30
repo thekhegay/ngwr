@@ -858,6 +858,100 @@ describe('WrDropdown', () => {
  * own border colour, 8px from trigger to menu, and `content: none` with a 4px gap
  * under `[arrow]="false"`.
  */
+/** Controls in place of items, as in the column filter of a table. */
+@Component({
+  imports: [WrDropdown, WrDropdownMenu],
+  template: `
+    <button type="button" class="trigger" [wrDropdown]="menu">Filter</button>
+    <wr-dropdown-menu #menu>
+      <input class="search" type="search" aria-label="Search" />
+      <button type="button" class="option">Admin</button>
+      <button type="button" class="reset">Reset</button>
+    </wr-dropdown-menu>
+  `,
+})
+class PanelHost {}
+
+describe('WrDropdown holding controls instead of items', () => {
+  let fixture: ReturnType<typeof TestBed.createComponent<PanelHost>>;
+
+  const el = (selector: string): HTMLElement => document.querySelector<HTMLElement>(selector)!;
+  const isOpen = (): boolean => document.querySelector('.wr-dropdown-menu') !== null;
+
+  const key = (name: string, init: KeyboardEventInit = {}): KeyboardEvent => {
+    const event = new KeyboardEvent('keydown', { key: name, bubbles: true, cancelable: true, ...init });
+    document.activeElement!.dispatchEvent(event);
+    fixture.detectChanges();
+    return event;
+  };
+
+  beforeEach(() => {
+    // jsdom lays nothing out, and an element with no box is no focus stop.
+    vi.spyOn(HTMLElement.prototype, 'getClientRects').mockReturnValue([{}] as unknown as DOMRectList);
+    TestBed.resetTestingModule();
+    fixture = TestBed.createComponent(PanelHost);
+    fixture.detectChanges();
+    el('.trigger').focus();
+    key('Enter');
+  });
+
+  afterEach(() => {
+    fixture.destroy();
+    vi.restoreAllMocks();
+  });
+
+  it('opens with focus on the trigger, and Tab or an arrow walks in', () => {
+    expect(isOpen()).toBe(true);
+    expect(document.activeElement).toBe(el('.trigger'));
+
+    expect(key('Tab').defaultPrevented).toBe(true);
+    expect(document.activeElement).toBe(el('.search'));
+
+    el('.trigger').focus();
+    key('ArrowDown');
+    expect(document.activeElement).toBe(el('.search'));
+
+    el('.trigger').focus();
+    key('ArrowUp');
+    expect(document.activeElement).toBe(el('.reset'));
+    expect(isOpen()).toBe(true);
+  });
+
+  it('leaves Tab to the browser between the controls, in either direction', () => {
+    for (const [from, shiftKey] of [
+      ['.search', false],
+      ['.option', false],
+      ['.option', true],
+      ['.reset', true],
+    ] as const) {
+      el(from).focus();
+      expect(key('Tab', { shiftKey }).defaultPrevented, `${from}, shift ${shiftKey}`).toBe(false);
+      expect(isOpen(), `${from}, shift ${shiftKey}`).toBe(true);
+      expect(document.activeElement).toBe(el(from));
+    }
+  });
+
+  it('closes past the last control, and the browser moves on from the trigger', () => {
+    el('.reset').focus();
+    expect(key('Tab').defaultPrevented).toBe(false);
+    expect(document.activeElement).toBe(el('.trigger'));
+    expect(isOpen()).toBe(false);
+  });
+
+  it('steps back onto the trigger before the first control', () => {
+    el('.search').focus();
+    expect(key('Tab', { shiftKey: true }).defaultPrevented).toBe(true);
+    expect(document.activeElement).toBe(el('.trigger'));
+    expect(isOpen()).toBe(false);
+  });
+
+  it('leaves the arrows typed in a control to that control', () => {
+    el('.search').focus();
+    expect(key('ArrowDown').defaultPrevented).toBe(false);
+    expect(document.activeElement).toBe(el('.search'));
+  });
+});
+
 describe('the dropdown arrow stylesheet', () => {
   const code = readFileSync(join(process.cwd(), 'projects/lib/dropdown/styles/_index.scss'), 'utf8')
     .split('\n')
