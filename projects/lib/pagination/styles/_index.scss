@@ -129,6 +129,12 @@
   // from. Turn the glyphs around with the strip, the same way the carousel's
   // arrows do — "previous" is the inline start in both directions.
   &__nav-btn {
+    // An arrow is a picture: centred in the box, where inline it would hang from
+    // the text baseline.
+    .wr-btn__label {
+      display: flex;
+    }
+
     [dir='rtl'] & svg {
       transform: scaleX(-1);
     }
