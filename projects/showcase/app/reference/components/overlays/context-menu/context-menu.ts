@@ -103,11 +103,11 @@ export default class ContextMenuPageComponent {
 
   <wr-context-menu-item icon="copy" (click)="copy()">
     Copy
-    <span class="my-kbd">⌘C</span>
+    <wr-kbd wrContextMenuItemEnd size="sm">⌘C</wr-kbd>
   </wr-context-menu-item>
   <wr-context-menu-item icon="document" (click)="paste()">
     Paste
-    <span class="my-kbd">⌘V</span>
+    <wr-kbd wrContextMenuItemEnd size="sm">⌘V</wr-kbd>
   </wr-context-menu-item>
 </wr-context-menu>`,
     exportAs: `<div [wrContextMenu]="menu" tabindex="0" #area="wrContextMenuTrigger">Right-click me</div>
@@ -167,6 +167,12 @@ export default class ContextMenuPageComponent {
       type: 'WrContextMenuPanel | null',
       default: 'null',
       description: 'Nested menu. Opens on hover or the arrow key toward it.',
+    },
+    {
+      name: '[wrContextMenuItemEnd]',
+      type: 'slot',
+      default: '—',
+      description: 'A shortcut or a count, at the far edge of the row.',
     },
   ];
 }

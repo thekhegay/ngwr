@@ -1,4 +1,5 @@
 import { type Direction, Directionality } from '@angular/cdk/bidi';
+import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { Component, signal, viewChild } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
@@ -10,6 +11,7 @@ import { WrContextMenu } from './context-menu';
 import { WrContextMenuDivider } from './context-menu-divider';
 import { WrContextMenuItem } from './context-menu-item';
 import { WrContextMenuPanel } from './context-menu-panel';
+import { WrContextMenuItemHarness } from './testing/wr-context-menu-item-harness';
 
 @Component({
   imports: [WrContextMenu, WrContextMenuPanel, WrContextMenuItem, WrContextMenuDivider],
@@ -1129,5 +1131,38 @@ describe('WrContextMenu panelClass', () => {
     expect(root.classList.contains('w-64')).toBe(true);
     expect(submenu.classList.contains('w-40')).toBe(true);
     expect(submenu.classList.contains('w-64')).toBe(false);
+  });
+});
+
+describe('WrContextMenuItem end slot', () => {
+  @Component({
+    imports: [WrContextMenu, WrContextMenuPanel, WrContextMenuItem],
+    template: `
+      <div class="target" [wrContextMenu]="menu">Right-click me</div>
+      <wr-context-menu #menu>
+        <wr-context-menu-item>Copy<kbd wrContextMenuItemEnd>Ctrl C</kbd></wr-context-menu-item>
+        <wr-context-menu-item>Paste</wr-context-menu-item>
+      </wr-context-menu>
+    `,
+  })
+  class EndHost {}
+
+  it('puts the marked content after the label, and leaves a plain row empty there', async () => {
+    TestBed.resetTestingModule();
+    const fixture = TestBed.createComponent(EndHost);
+    await fixture.whenStable();
+    (fixture.nativeElement as HTMLElement)
+      .querySelector('.target')!
+      .dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true }));
+    await fixture.whenStable();
+
+    const [copy, paste] = [...document.querySelectorAll('.wr-context-menu-item')];
+    expect(copy.querySelector('.wr-context-menu-item__label')!.textContent.trim()).toBe('Copy');
+    expect(copy.querySelector('.wr-context-menu-item__end > kbd')!.textContent).toBe('Ctrl C');
+    const [first] =
+      await TestbedHarnessEnvironment.documentRootLoader(fixture).getAllHarnesses(WrContextMenuItemHarness);
+    expect(await first.getEndText()).toBe('Ctrl C');
+    expect(paste.querySelector('.wr-context-menu-item__end')!.matches(':empty')).toBe(true);
+    fixture.destroy();
   });
 });
