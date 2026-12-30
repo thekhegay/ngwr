@@ -2631,3 +2631,16 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-image-cropper-handle-bg: #{$paper};
   --wr-image-cropper-handle-border: #{$line};
 }
+
+// A ring and a halo are the colour of what they lie on.
+#{$scope} .wr-timeline-item {
+  --wr-timeline-item-dot-halo: #{$page};
+}
+
+#{$scope} .wr-card .wr-avatar-group {
+  --wr-avatar-group-ring-color: #{$paper};
+}
+
+#{$scope} .wr-card .wr-timeline-item {
+  --wr-timeline-item-dot-halo: #{$paper};
+}

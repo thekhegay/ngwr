@@ -193,3 +193,31 @@ describe('a line of howlivan in the dark', () => {
     expect(connector).toContain('var(--wr-howlivan-lo)');
   });
 });
+
+describe('the ring of a stacked avatar and the halo of a marker', () => {
+  it.each([
+    ['beckston', 'page', 'card'],
+    ['ratzlaff', 'page', 'card'],
+    ['tanakoike', 'page', 'paper'],
+    ['yamaeda', 'page', 'card'],
+    ['imhof', 'page', 'card'],
+    ['howlivan', 'page', 'card'],
+    ['rodkovsky', 'paper', 'sheet'],
+  ])('%s takes the %s for a halo, and the %s on a card', (theme, page, card) => {
+    const { of } = themeSheet(theme);
+    const halo = '--wr-timeline-item-dot-halo';
+    expect(of('.wr-timeline-item').get(halo)).toBe(`var(--wr-${theme}-${page})`);
+    expect(of('.wr-card .wr-timeline-item').get(halo)).toBe(`var(--wr-${theme}-${card})`);
+  });
+
+  it.each([
+    ['beckston', 'card'],
+    ['ratzlaff', 'card'],
+    ['tanakoike', 'paper'],
+    ['yamaeda', 'card'],
+    ['imhof', 'card'],
+  ])('%s rings a face on a card in the %s', (theme, card) => {
+    const ring = themeSheet(theme).of('.wr-card .wr-avatar-group').get('--wr-avatar-group-ring-color');
+    expect(ring).toBe(`var(--wr-${theme}-${card})`);
+  });
+});

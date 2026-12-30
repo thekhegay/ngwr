@@ -2832,3 +2832,12 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 #{$scope} .wr-image-cropper__handle {
   --wr-image-cropper-handle-radius: 3px;
 }
+
+// A ring and a halo are the colour of what they lie on.
+#{$scope} .wr-card .wr-avatar-group {
+  --wr-avatar-group-ring-color: #{$card};
+}
+
+#{$scope} .wr-card .wr-timeline-item {
+  --wr-timeline-item-dot-halo: #{$card};
+}
