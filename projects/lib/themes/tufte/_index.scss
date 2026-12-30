@@ -2298,3 +2298,8 @@ $framed: ":has(> .wr-tag__remove), [aria-pressed], .wr-tag--outlined, [outlined]
 #{$scope} .wr-funnel-chart {
   --wr-funnel-chart-gap-label-radius: 0px;
 }
+
+// The first line of an event is as high as the middle of its marker asks.
+#{$scope} .wr-timeline-item__time {
+  --wr-timeline-item-time-line-height: 1rem;
+}

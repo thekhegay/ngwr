@@ -2254,3 +2254,18 @@ $patterns: (
 #{$scope} .wr-image-cropper {
   --wr-image-cropper-backdrop-bg: rgb(0 0 0 / 50%);
 }
+
+// In dark a white shadow runs into a white button, so the page parts them.
+#{$scope} .wr-speed-dial {
+  $parted: 0 0 0 2px light-dark(transparent, #{$page}), 4px 4px 0 light-dark(transparent, #{$ink}),
+    2px 2px 0 light-dark(#{$ink}, transparent);
+
+  --wr-speed-dial-shadow: #{$parted};
+  --wr-speed-dial-action-shadow: #{$parted};
+}
+
+#{$scope} .wr-back-top {
+  --wr-back-top-shadow:
+    0 0 0 2px light-dark(transparent, #{$page}), 4px 4px 0 light-dark(transparent, #{$ink}),
+    2px 2px 0 light-dark(#{$ink}, transparent);
+}
