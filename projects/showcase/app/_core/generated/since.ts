@@ -220,7 +220,7 @@ export const UPDATED = {
   "reference/components/toast": "17.2.0",
   "reference/components/toolbar": "17.7.0",
   "reference/components/transfer": "17.8.0",
-  "reference/components/tree": "17.3.0",
+  "reference/components/tree": "17.15.0",
   "reference/components/virtual-scroll": "17.6.0",
   "reference/components/window": "17.3.0",
   "reference/directives/autofocus": "16.6.0",
