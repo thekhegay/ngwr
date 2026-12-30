@@ -305,12 +305,21 @@ export class WrTabs implements WrTabsContext {
     });
     afterNextRender(() => {
       const el = this.stripRef()?.nativeElement;
-      if (!el || typeof ResizeObserver === 'undefined') return;
+      if (!el) return;
+      const update = (): void => this.updateFades();
       // Re-evaluate when the strip's size changes (e.g. the container narrows
       // and the tabs start overflowing).
-      const ro = new ResizeObserver(() => this.updateFades());
-      ro.observe(el);
-      destroyRef.onDestroy(() => ro.disconnect());
+      if (typeof ResizeObserver !== 'undefined') {
+        const resized = new ResizeObserver(update);
+        resized.observe(el);
+        destroyRef.onDestroy(() => resized.disconnect());
+      }
+      // Tabs that come, go or are relabelled change the overflow without resizing the strip.
+      if (typeof MutationObserver !== 'undefined') {
+        const changed = new MutationObserver(update);
+        changed.observe(el, { childList: true, characterData: true, subtree: true });
+        destroyRef.onDestroy(() => changed.disconnect());
+      }
     });
   }
 
