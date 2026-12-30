@@ -727,10 +727,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   }
 }
 
-// A closed trigger under the keyboard draws the halo of the ring and not its
-// focus shadow: the ring stands off the line as the shadow does.
+// A closed trigger under the keyboard draws the ring in place of its focus
+// shadow: the lines of the field stay under it, and the ring stands off them.
 @mixin trigger-ring {
   --wr-focus-ring-offset: 1px;
+  --wr-focus-ring-shadow: var(--wr-kare-field-ring);
 }
 
 #{$scope} .wr-select {
