@@ -64,6 +64,9 @@ const NAMEABLE = 'button, a[href], [role="button"], [role="link"]';
 /** Marks an `aria-label` the server wrote, so the browser takes it over instead of reading it as the consumer's. */
 const SERVER_NAMED = 'data-wr-named';
 
+/** A trigger whose menu, list or dialog is open. `aria-expanded` alone is also a fold, which keeps its tooltip. */
+const OPEN_POPUP = '[aria-haspopup]:not([aria-haspopup="false"])[aria-expanded="true"]';
+
 /** Whether anything inside `el` gives it an accessible name. */
 function hasNamingContent(el: Element): boolean {
   for (const node of Array.from(el.childNodes)) {
@@ -663,7 +666,12 @@ export class WrPopover implements AfterViewInit {
     const text = this.content();
     if (typeof text === 'string' && !text) return;
     this.clearTimers();
-    this.showTimer = setTimeout(() => this.open(), this.showDelay());
+    this.showTimer = setTimeout(() => {
+      // The press that opened a popup came before the delay ran out. A tooltip
+      // over it would hide it and, being the top overlay, take its keys.
+      const anchor = this.origin() ?? this.host.nativeElement;
+      if (!anchor.matches(OPEN_POPUP) && !anchor.querySelector(OPEN_POPUP)) this.open();
+    }, this.showDelay());
   }
 
   private scheduleHide(): void {
