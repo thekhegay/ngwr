@@ -422,3 +422,30 @@ describe('the small buttons of a howlivan speed dial', () => {
     expect(action.get('--wr-speed-dial-action-border')).toBe('transparent');
   });
 });
+
+describe('the line of a beckston timeline', () => {
+  const item = '.wr-timeline--vertical .wr-timeline-item';
+
+  it('runs from station to station, behind both', () => {
+    const { of } = themeSheet('beckston');
+    expect(of(item).get('--wr-timeline-item-connector-start')).toBe('0.5rem');
+    expect(of(item).get('--wr-timeline-item-connector-end')).toBe('calc(-1 * var(--wr-timeline-gap) - 0.5rem)');
+  });
+
+  it('stops at the ring of a hollow one', () => {
+    const { of } = themeSheet('beckston');
+    expect(of(`${item}.wr-timeline-item--neutral`).get('--wr-timeline-item-connector-start')).toBe('1rem');
+    expect(of(`${item}:has(+ .wr-timeline-item--neutral)`).get('--wr-timeline-item-connector-end')).toBe(
+      'calc(-1 * var(--wr-timeline-gap) - 0.125rem)'
+    );
+  });
+
+  it('leaves the default line where it was', () => {
+    const own = declared('timeline', '.wr-timeline-item');
+    expect(own.get('--wr-timeline-item-connector-start')).toBe('1rem');
+    expect(own.get('--wr-timeline-item-connector-end')).toBe('-1.25rem');
+    const line = declared('timeline', '.wr-timeline--vertical .wr-timeline-item::before');
+    expect(line.get('top')).toBe('var(--wr-timeline-item-connector-start)');
+    expect(line.get('bottom')).toBe('var(--wr-timeline-item-connector-end)');
+  });
+});

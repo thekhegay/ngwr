@@ -33,6 +33,10 @@
   // `::before` inside the orientation rules further down.
   --wr-timeline-item-connector: var(--wr-border-base);
   --wr-timeline-item-connector-width: 1.5px;
+  // Where the line of a vertical timeline starts in its item, and how far past
+  // the item it ends.
+  --wr-timeline-item-connector-start: 1rem;
+  --wr-timeline-item-connector-end: -1.25rem;
   // Horizontal only — the vertical layout puts the body beside the dot.
   --wr-timeline-item-body-margin-top: var(--wr-space-sm);
   --wr-timeline-item-dot-color: var(--wr-color-primary);
@@ -150,8 +154,8 @@
       content: '';
       position: absolute;
       inset-inline-start: calc(0.34375rem + 0.75px - var(--wr-timeline-item-connector-width) / 2);
-      top: 1rem;
-      bottom: -1.25rem;
+      top: var(--wr-timeline-item-connector-start);
+      bottom: var(--wr-timeline-item-connector-end);
       width: var(--wr-timeline-item-connector-width);
       background: var(--wr-timeline-item-connector);
     }
