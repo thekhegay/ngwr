@@ -832,6 +832,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     --wr-select-color: #{$muted};
     @include field-off(select);
   }
+
+  // The keyboard ring keeps the line of the field, in place of its halo.
+  .wr-select__trigger {
+    --wr-focus-ring-shadow: var(--wr-select-focus-shadow);
+  }
 }
 
 #{$scope} .wr-cascader {
@@ -852,6 +857,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   &.wr-cascader--disabled {
     --wr-cascader-color: #{$muted};
     @include field-off(cascader);
+  }
+
+  // The keyboard ring keeps the line of the field, in place of its halo.
+  .wr-cascader__trigger {
+    --wr-focus-ring-shadow: var(--wr-cascader-focus-shadow);
   }
 }
 
@@ -877,6 +887,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     --wr-tree-trigger-color: #{$muted};
     --wr-tree-trigger-bg: #{$sunk};
     --wr-tree-trigger-shadow: none;
+  }
+
+  // The keyboard ring keeps the line of the field, in place of its halo.
+  .wr-tree__trigger {
+    --wr-focus-ring-shadow: var(--wr-tree-trigger-focus-shadow);
   }
 }
 
