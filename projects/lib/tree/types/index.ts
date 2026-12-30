@@ -23,11 +23,11 @@ export interface WrTreeNode<TId = string> {
 }
 
 /**
- * Loads the children of a node that set `hasChildren`. Called once, on the
- * first expand; the answer is cached by node id. An array, a Promise or an
+ * Loads the children of a node that set `hasChildren`. Called on the first
+ * expand; the answer is cached by node id until the tree's `reload()`. An array, a Promise or an
  * Observable (its first value is taken), as `wr-select`'s search loader. The
  * second argument carries an `AbortSignal` for `fetch`, aborted when the tree
- * is destroyed with the call pending.
+ * is destroyed or the node reloaded with the call pending.
  */
 export type WrTreeChildrenLoader<TId = string> = (
   node: WrTreeNode<TId>,
