@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Select"
-  updated="17.9.0"
+  updated="17.15.0"
   description="Pick one or several values from a list, with search and free-text tags."
   [keywords]="['select', 'wr-select', 'wr-option', 'overlay']"
   [labels]="['Component', 'CDK Overlay']"
@@ -331,6 +331,27 @@
           Picked: <code>{{ serverPicked() ?? '—' }}</code>
         </span>
       </div>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Load more on scroll"
+    description="`(scrollEnd)` fires when the open list is near its end, or does not fill the panel. Append the next page to `[options]` and set `[loading]` meanwhile. It works with `virtualScroll` too. A `[loader]` replaces its results, so page through `[options]`."
+  >
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.scrollEnd },
+        { label: 'TS', language: 'typescript', code: snippets.scrollEndTs },
+      ]"
+    >
+      <wr-select
+        placeholder="Pick a customer"
+        style="width: 100%; max-width: 18rem"
+        [options]="pagedCustomers()"
+        [loading]="pagePending()"
+        [(value)]="pagedPick"
+        (scrollEnd)="loadNextPage()"
+      />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
 

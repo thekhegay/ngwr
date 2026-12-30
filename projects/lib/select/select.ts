@@ -19,6 +19,7 @@ import {
   TemplateRef,
   ViewContainerRef,
   ViewEncapsulation,
+  afterEveryRender,
   afterNextRender,
   computed,
   contentChild,
@@ -90,6 +91,9 @@ import type {
 } from './types';
 
 let listboxUid = 0;
+
+/** How far from its end, in px, the list counts as scrolled there. */
+const SCROLL_END_PX = 48;
 
 /**
  * `activeIndex` while the keyboard cursor is on the select-all row, which is no
@@ -636,6 +640,20 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
    * the {@link searchChange} output. @default false
    */
   readonly loading = input(false, { transform: coerceBooleanProperty });
+
+  /**
+   * The open list is scrolled near its end, or its options do not fill it: the
+   * moment to load the next page. Fires once for each number of options, and
+   * never while `loading`; closing the list, or a list with another first option,
+   * starts over. Append the page to `[options]`. A `[loader]` replaces its
+   * results, so it cannot page.
+   *
+   * @example
+   * ```html
+   * <wr-select [options]="customers()" [loading]="pending()" (scrollEnd)="loadNextPage()" />
+   * ```
+   */
+  readonly scrollEnd = output<void>();
 
   /** Search mode: results returned by the async loader. @internal */
   protected readonly loadedOptions = signal<readonly T[]>([]);
@@ -2106,7 +2124,9 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
         if (raf) return;
         raf = requestAnimationFrame(() => {
           raf = 0;
-          if (el) this.scrollTop.set(el.scrollTop);
+          if (!el) return;
+          this.scrollTop.set(el.scrollTop);
+          this.checkScrollEnd();
         });
       };
       queueMicrotask(() => {
@@ -2140,7 +2160,42 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
         ro?.disconnect();
       });
     });
+
+    // Read after every render: a list that does not fill its panel never scrolls.
+    afterEveryRender({ read: () => this.watchScrollEnd() });
   }
+
+  private scrollEndTarget: HTMLElement | null = null;
+
+  /** The list `scrollEnd` last fired for: its size and first option. */
+  private scrollEndSeen = '';
+
+  private watchScrollEnd(): void {
+    const el = this.isOpen() ? (this.virtualActive() ? this.vlistElement : this.panelElement) : null;
+    if (el !== this.scrollEndTarget) {
+      this.scrollEndTarget?.removeEventListener('scroll', this.checkScrollEnd);
+      // The virtual list has its own scroll listener, which checks too.
+      if (!this.virtualActive()) el?.addEventListener('scroll', this.checkScrollEnd, { passive: true });
+      this.scrollEndTarget = el;
+    }
+    if (el) this.checkScrollEnd();
+    else this.scrollEndSeen = '';
+  }
+
+  private readonly checkScrollEnd = (): void => {
+    const el = this.scrollEndTarget;
+    if (!el || this.isLoading() || this.loadFailed()) return;
+    if (el.scrollHeight - el.scrollTop - el.clientHeight > SCROLL_END_PX) return;
+    const count = this.visibleCount();
+    if (count === 0) return;
+    const first = this.virtualActive()
+      ? this.displayWith()(this.filteredDynamicOptions()[0])
+      : el.querySelector('.wr-option:not(.wr-option--hidden)')?.textContent?.trim();
+    const seen = `${count}\n${first}`;
+    if (seen === this.scrollEndSeen) return;
+    this.scrollEndSeen = seen;
+    this.scrollEnd.emit();
+  };
 
   // WrSelectContext
 

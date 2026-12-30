@@ -290,6 +290,21 @@ export class WrSelectHarness extends ComponentHarness {
     await button.click();
   }
 
+  /**
+   * Open the panel if needed, then take its list to the end, which is what makes
+   * the select emit `scrollEnd`. In jsdom nothing has a height, so opening alone
+   * already counts as the end.
+   */
+  async scrollToEnd(): Promise<void> {
+    await this.open();
+    // Home and End move the caret in a text field; up from the first row wraps to the last.
+    const search = await this.searchInput();
+    if (search) await search.sendKeys(TestKey.UP_ARROW);
+    else await (await this.control()).sendKeys(TestKey.END);
+    const list = (await this.inPanel('.wr-select-panel__vlist')) ?? (await this.panel());
+    await list.dispatchEvent('scroll');
+  }
+
   /** Whether the panel is showing its async loading row. */
   async isLoading(): Promise<boolean> {
     return (await this.inPanel('.wr-select-panel__loading')) !== null;
@@ -318,6 +333,10 @@ export class WrSelectHarness extends ComponentHarness {
   /** The text input of a search or tag select, or `null` for the button trigger. */
   private async searchInput(): Promise<TestElement | null> {
     return this.locatorForOptional('.wr-select__search-input, .wr-select__tag-input')();
+  }
+
+  private async panel(): Promise<TestElement> {
+    return this.documentRootLocatorFactory().locatorFor(`#${await this.panelId()}`)();
   }
 
   /** One element inside THIS select's panel, or `null`. */
