@@ -68,6 +68,19 @@ describe('WrDrawerManager', () => {
     opener.remove();
   });
 
+  it('keeps Escape from the drawer underneath when closeOnEscape is false', async () => {
+    const drawers = setup(false);
+    const first = drawers.open(Panel);
+    const second = drawers.open(Panel, { closeOnEscape: false });
+
+    document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+    await TestBed.inject(ApplicationRef).whenStable();
+
+    expect(document.querySelectorAll('.wr-drawer__panel')).toHaveLength(2);
+    second.close();
+    first.close();
+  });
+
   it('names a panel with no title by ariaLabel, and lets a title win', () => {
     const drawers = setup(false);
     const plain = drawers.open(Panel, { ariaLabel: 'Filters' });

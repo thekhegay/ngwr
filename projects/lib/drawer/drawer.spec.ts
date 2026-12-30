@@ -1168,3 +1168,40 @@ describe('the drawer body and the scroll dispatcher', () => {
     fixture.destroy();
   });
 });
+
+describe('a <wr-drawer> with closeOnEscape off, over another', () => {
+  @Component({
+    imports: [WrDrawer],
+    template: `
+      <wr-drawer [(open)]="first">Under</wr-drawer>
+      <wr-drawer [(open)]="second" [closeOnEscape]="escapes()">Over</wr-drawer>
+    `,
+  })
+  class StackHost {
+    readonly first = signal(false);
+    readonly second = signal(false);
+    readonly escapes = signal(false);
+  }
+
+  it('keeps Escape, and reads the input when the key arrives', async () => {
+    const fixture = TestBed.createComponent(StackHost);
+    const { first, second, escapes } = fixture.componentInstance;
+    const escape = async (): Promise<void> => {
+      document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+      await fixture.whenStable();
+    };
+    first.set(true);
+    await fixture.whenStable();
+    second.set(true);
+    await fixture.whenStable();
+
+    await escape();
+    expect([first(), second()]).toEqual([true, true]);
+
+    escapes.set(true);
+    await fixture.whenStable();
+    await escape();
+    expect([first(), second()]).toEqual([true, false]);
+    fixture.destroy();
+  });
+});
