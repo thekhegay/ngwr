@@ -12,7 +12,7 @@
     description="Pass `[entries]`: pages and groups. Every group above the current route opens."
   >
     <ngwr-doc-snippet [code]="snippets.template">
-      <div class="demo-sidebar">
+      <div class="ngwr-demo-frame ngwr-demo-frame--outlined ngwr-demo-frame--clip demo-sidebar">
         <wr-sidebar [entries]="entries" />
       </div>
     </ngwr-doc-snippet>
@@ -81,7 +81,7 @@
     description="An entry with `action` instead of `url` is a button that calls it and is never the current page. `shortcut` draws the chord and announces it; the app binds the chord itself."
   >
     <ngwr-doc-snippet [files]="actionFiles">
-      <div class="demo-sidebar">
+      <div class="ngwr-demo-frame ngwr-demo-frame--outlined ngwr-demo-frame--clip demo-sidebar">
         <wr-sidebar ariaLabel="Actions demo" [entries]="actionEntries" />
       </div>
       <p class="demo-sidebar__note" aria-live="polite">Last action: {{ lastAction() }}</p>
@@ -93,7 +93,7 @@
     description="Mark any element `wrSidebarHeader` or `wrSidebarFooter`. The footer sits at the end of the host: the bottom of a full-height sider. An unfilled slot takes no room."
   >
     <ngwr-doc-snippet [code]="snippets.slots" language="angular-html">
-      <div class="demo-sidebar demo-sidebar--tall">
+      <div class="ngwr-demo-frame ngwr-demo-frame--outlined ngwr-demo-frame--clip demo-sidebar demo-sidebar--tall">
         <wr-sidebar ariaLabel="Slots demo" [entries]="slotEntries">
           <button wr-btn wrSidebarHeader block color="primary" type="button">New page</button>
           <button wr-btn wrSidebarFooter block outlined type="button">Sign out</button>
@@ -151,13 +151,13 @@
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption">Primary (default)</p>
-          <div class="demo-sidebar">
+          <div class="ngwr-demo-frame ngwr-demo-frame--outlined ngwr-demo-frame--clip demo-sidebar">
             <wr-sidebar ariaLabel="Primary tone demo" [entries]="toneEntries" />
           </div>
         </div>
         <div>
           <p class="ngwr-demo-pair__caption"><code>activeTone="neutral"</code></p>
-          <div class="demo-sidebar">
+          <div class="ngwr-demo-frame ngwr-demo-frame--outlined ngwr-demo-frame--clip demo-sidebar">
             <wr-sidebar ariaLabel="Neutral tone demo" activeTone="neutral" [entries]="toneEntries" />
           </div>
         </div>
@@ -176,7 +176,7 @@
         { label: 'SCSS', language: 'scss', code: snippets.barHook },
       ]"
     >
-      <div class="demo-sidebar">
+      <div class="ngwr-demo-frame ngwr-demo-frame--outlined ngwr-demo-frame--clip demo-sidebar">
         <wr-sidebar ariaLabel="Active bar demo" style="--wr-sidebar-row-active-bar-width: 3px" [entries]="barEntries" />
       </div>
     </ngwr-doc-snippet>
