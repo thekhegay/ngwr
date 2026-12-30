@@ -607,9 +607,12 @@ export class WrFileUpload implements FormValueControl<File | readonly File[] | n
       next = accepted.length > 0 ? [accepted[accepted.length - 1]] : [...this.files()];
     }
 
-    this.files.set(next);
+    // A batch refused whole leaves the value alone: an app that uploads on change
+    // would send the files it already holds again.
+    const added = next.some(file => accepted.includes(file));
+    if (added) this.files.set(next);
     this.touch.emit();
-    this.emit();
+    if (added) this.emit();
     if (rejections.length > 0) this.rejected.emit(rejections);
   }
 
