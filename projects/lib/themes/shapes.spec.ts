@@ -478,6 +478,12 @@ describe('the arrows of a carousel and the handle of a compare', () => {
     }
     expect(of('.wr-compare').get('--wr-compare-handle-bg')).toBe(fill);
     expect(of('.wr-compare').get('--wr-compare-handle-shadow')).toBe(frame);
-    expect(of('.wr-carousel__toggle:hover').get('--wr-carousel-toggle-color')).toBe(fill);
+    // The plate turns ink, and the frame turns with it: on an ink slide it is all that shows.
+    const turned = `inset 0 0 0 ${width} ${fill}`;
+    const toggle = of('.wr-carousel__toggle:hover');
+    expect(toggle.get('--wr-carousel-toggle-color')).toBe(fill);
+    expect(toggle.get('--wr-carousel-toggle-shadow')).toBe(turned);
+    const nav = setOn(theme, /\.wr-carousel__nav:hover:not\(.*\)$/);
+    expect(nav.get('--wr-carousel-nav-shadow')).toBe(turned);
   });
 });
