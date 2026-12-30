@@ -17,6 +17,8 @@
   --wr-input-otp-cell-font-family: var(--wr-font-family-mono, monospace);
   --wr-input-otp-cell-font-weight: var(--wr-font-weight-medium);
   --wr-input-otp-cell-line-height: var(--wr-leading-none);
+  // For a face whose figures do not stand in the middle of their line.
+  --wr-input-otp-cell-padding-top: 0px;
   --wr-input-otp-caret-color: auto;
   --wr-input-otp-placeholder: var(--wr-color-placeholder);
   --wr-input-otp-disabled-bg: var(--wr-color-fill-strong);
@@ -37,7 +39,7 @@
   &__cell {
     width: var(--wr-input-otp-size);
     height: var(--wr-input-otp-size);
-    padding: 0;
+    padding: var(--wr-input-otp-cell-padding-top) 0 0;
     text-align: center;
     font-family: var(--wr-input-otp-cell-font-family);
     font-size: max(var(--wr-input-otp-font), var(--wr-density-field-font-min, 0px));

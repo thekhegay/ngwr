@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2907 hook(s) across 123 page(s). A property is here only when the
+ * 2908 hook(s) across 123 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 97 declaration(s) are one component setting
@@ -2085,6 +2085,7 @@ export const CSS_VARS = {
       { name: "--wr-input-otp-cell-font-family", default: "var(--wr-font-family-mono, monospace)", scope: ".wr-input-otp" },
       { name: "--wr-input-otp-cell-font-weight", default: "var(--wr-font-weight-medium)", scope: ".wr-input-otp" },
       { name: "--wr-input-otp-cell-line-height", default: "var(--wr-leading-none)", scope: ".wr-input-otp" },
+      { name: "--wr-input-otp-cell-padding-top", default: "0px", scope: ".wr-input-otp" },
       { name: "--wr-input-otp-color", default: "var(--wr-color-on-surface)", scope: ".wr-input-otp" },
       { name: "--wr-input-otp-disabled-bg", default: "var(--wr-color-fill-strong)", scope: ".wr-input-otp" },
       { name: "--wr-input-otp-disabled-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-input-otp" },
