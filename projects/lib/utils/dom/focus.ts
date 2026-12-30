@@ -248,6 +248,9 @@ export interface WrFocusFirstInvalidOptions {
  * is: `submit()` or `markAllAsTouched()`, then this call with an `injector`,
  * which waits for the next render. Without one it looks at once.
  *
+ * A plain `<form>` with Signal Forms needs `novalidate` (`[formRoot]` sets it):
+ * the browser otherwise stops the submit itself, before any handler runs.
+ *
  * Scrolling is smooth unless the user asked for reduced motion. On the server
  * it does nothing and resolves to `false`.
  *

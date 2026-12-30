@@ -51,7 +51,7 @@ export default class WrFocusFirstInvalidPage {
     if (!sent) void wrFocusFirstInvalid(this.demo().nativeElement, { injector: this.injector, reveal: true });
   }
 
-  protected readonly revealHtml = `<form #demo (submit)="save($event)">
+  protected readonly revealHtml = `<form #demo novalidate (submit)="save($event)">
   <wr-collapse title="Company">
     <wr-form-field label="Company name" required>
       <input wrInput [formField]="company.name" />
@@ -80,7 +80,7 @@ import { wrFocusFirstInvalid } from 'ngwr/utils';
 
 @Component({
   template: \`
-    <form #formEl (submit)="$event.preventDefault(); save()">
+    <form #formEl novalidate (submit)="$event.preventDefault(); save()">
       <wr-form-field label="Name">
         <input wrInput [formField]="profile.name" />
       </wr-form-field>
