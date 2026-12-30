@@ -21,6 +21,7 @@ import {
   inject,
   input,
   isDevMode,
+  output,
   signal,
   untracked,
   viewChildren,
@@ -53,6 +54,7 @@ import type {
   WrSidebarBadgeTone,
   WrSidebarEntry,
   WrSidebarGroup,
+  WrSidebarGroupToggle,
 } from './types';
 
 function isGroup(entry: WrSidebarEntry): entry is WrSidebarGroup {
@@ -199,6 +201,8 @@ interface SidebarNode {
   readonly countTail: string;
   /** Where the row links to. `null` is plain text for a page, a whole-row toggle for a group. */
   readonly url: readonly (string | number)[] | null;
+  /** The entry of a group row, and `null` on every other. */
+  readonly group: WrSidebarGroup | null;
   readonly queryParams: Params | undefined;
   readonly queryParamsHandling: QueryParamsHandling | undefined;
   readonly fragment: string | undefined;
@@ -363,6 +367,13 @@ export class WrSidebar {
    */
   readonly collapsed = input(false, { transform: coerceBooleanProperty });
 
+  /**
+   * A group the person opened or closed with its row or arrow, so the app can
+   * save it and restore it through `defaultOpen`. What `autoExpand`,
+   * `autoCollapse` and `defaultOpen` open or close is not reported.
+   */
+  readonly groupToggle = output<WrSidebarGroupToggle>();
+
   /** Spoken after a closed group that holds the current page. */
   protected readonly containsCurrentLabel = wrReadI18nText('sidebar.containsCurrent', 'contains the current page');
 
@@ -499,6 +510,7 @@ export class WrSidebar {
           badgeTail: badge && (count !== null || holdsActive) ? sep : '',
           countTail: count !== null && holdsActive ? sep : '',
           url,
+          group: isGroup(entry) ? entry : null,
           queryParams: queryOf(entry),
           queryParamsHandling: handlingOf(entry),
           fragment: fragmentOf(entry),
@@ -646,15 +658,18 @@ export class WrSidebar {
     });
   }
 
-  protected toggle(key: string): void {
+  protected toggle(node: SidebarNode): void {
+    const key = node.key;
+    const open = !this.opened().has(key);
     // Opened or closed by hand, so never closed for the user afterwards.
     this.autoOpened.delete(key);
     this.opened.update(prev => {
       const next = new Set(prev);
-      if (next.has(key)) next.delete(key);
-      else next.add(key);
+      if (open) next.add(key);
+      else next.delete(key);
       return next;
     });
+    this.groupToggle.emit({ group: node.group!, path: key.split(KEY_SEPARATOR), open });
   }
 
   /** Types the template's recursive context, which `ng-template` leaves as `any`. */

@@ -5,7 +5,7 @@ import { WrButton } from 'ngwr/button';
 import { wrLucideIcons, provideWrIcons } from 'ngwr/icon';
 import { WrLayout, WrLayoutContent, WrLayoutSider } from 'ngwr/layout';
 import { WrTooltip } from 'ngwr/popover';
-import { WrSidebar, type WrSidebarEntry } from 'ngwr/sidebar';
+import { WrSidebar, type WrSidebarEntry, type WrSidebarGroupToggle } from 'ngwr/sidebar';
 
 import SidebarPreview from './sidebar.preview';
 
@@ -112,6 +112,28 @@ export default class SidebarPage {
     },
   ];
 
+  protected readonly folded = signal<readonly string[]>([]);
+
+  protected readonly foldEntries: readonly WrSidebarEntry[] = [
+    {
+      title: 'Warehouse',
+      icon: 'archive',
+      defaultOpen: true,
+      children: [{ title: 'Stock', url: ['/reference/components', 'table'] }],
+    },
+    {
+      title: 'Settings',
+      icon: 'layers',
+      defaultOpen: true,
+      children: [{ title: 'Team', url: ['/reference/components', 'tabs'] }],
+    },
+  ];
+
+  protected remember({ path, open }: WrSidebarGroupToggle): void {
+    const key = path.join(' / ');
+    this.folded.update(list => (open ? list.filter(item => item !== key) : [...list, key]));
+  }
+
   protected readonly lastAction = signal('none yet');
 
   protected readonly actionEntries: readonly WrSidebarEntry[] = [
@@ -181,6 +203,19 @@ export default class SidebarPage {
   ];
 
   protected readonly snippets = {
+    folded: `<wr-sidebar [entries]="entries" (groupToggle)="remember($event)" />`,
+    foldedTs: `private readonly folded = new Set<string>(JSON.parse(localStorage.getItem('menu') ?? '[]'));
+
+entries: WrSidebarEntry[] = [
+  { title: 'Settings', defaultOpen: !this.folded.has('Settings'), children: [{ title: 'Team', url: ['/team'] }] },
+];
+
+remember({ path, open }: WrSidebarGroupToggle): void {
+  const key = path.join('/');
+  if (open) this.folded.delete(key);
+  else this.folded.add(key);
+  localStorage.setItem('menu', JSON.stringify([...this.folded]));
+}`,
     slots: `<wr-sidebar [entries]="entries">
   <button wr-btn wrSidebarHeader block color="primary" (click)="create()">New page</button>
   <button wr-btn wrSidebarFooter block outlined (click)="signOut()">Sign out</button>
@@ -299,6 +334,12 @@ export default class SidebarPage {
       description: 'Icons of level 1 alone: titles as tooltips, groups in a panel beside the icon.',
       type: 'boolean',
       default: 'false',
+    },
+    {
+      name: '(groupToggle)',
+      description: 'The person opened or closed a group: `{ group, path, open }`.',
+      type: 'WrSidebarGroupToggle',
+      default: '—',
     },
     {
       name: '[wrSidebarHeader]',
