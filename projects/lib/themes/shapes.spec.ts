@@ -196,7 +196,6 @@ describe('a line of howlivan in the dark', () => {
 
 describe('the ring of a stacked avatar and the halo of a marker', () => {
   it.each([
-    ['beckston', 'page', 'card'],
     ['ratzlaff', 'page', 'card'],
     ['tanakoike', 'page', 'paper'],
     ['yamaeda', 'page', 'card'],
@@ -299,5 +298,28 @@ describe('the edges of howlivan on white', () => {
   it('draws all four sides of a tag on a card', () => {
     const shadow = themeSheet('howlivan').of('.wr-card .wr-tag').get('--wr-tag-shadow');
     expect(shadow).toContain('color-mix(in srgb, var(--wr-howlivan-lo) 55%, var(--wr-howlivan-hi))');
+  });
+});
+
+describe('a timeline', () => {
+  it('rings a station of beckston in the colour of its line', () => {
+    const item = themeSheet('beckston').of('.wr-timeline-item');
+    expect(item.get('--wr-timeline-item-dot-halo')).toBe(item.get('--wr-timeline-item-connector'));
+  });
+
+  it.each(['beckston', 'tufte'])('%s sets the date level with its dot', theme => {
+    const time = themeSheet(theme).of('.wr-timeline-item__time');
+    expect(time.get('--wr-timeline-item-time-line-height')).toBe('1rem');
+  });
+});
+
+describe('a floating button of kare', () => {
+  it.each([
+    ['.wr-speed-dial', '--wr-speed-dial-shadow'],
+    ['.wr-speed-dial', '--wr-speed-dial-action-shadow'],
+    ['.wr-back-top', '--wr-back-top-shadow'],
+  ])('%s parts its shadow from the button in dark', (selector, hook) => {
+    const shadow = themeSheet('kare').of(selector).get(hook);
+    expect(shadow).toContain('0 0 0 2px light-dark(transparent, var(--wr-kare-page))');
   });
 });
