@@ -10,8 +10,12 @@ import { ComponentHarness, HarnessPredicate } from '@angular/cdk/testing';
 import type { WrInputHarnessFilters } from './types';
 
 /**
- * Test harness for `[wrInput]` — the directive form, on a real `<input>` or
- * `<textarea>`.
+ * Test harness for `[wrInput]` — the directive form, on a real `<input>`,
+ * `<textarea>` or `<select>`.
+ *
+ * On a `<select>`, `getValue` reads the DOM value and `setValue` picks the option
+ * whose `value` attribute is the string given (`[ngValue]` writes a generated one).
+ *
  *
  * There is no `<wr-input>` component to wrap: ngwr styles the native control in
  * place, which is why the value, the placeholder and the disabled state are all
@@ -30,7 +34,7 @@ import type { WrInputHarnessFilters } from './types';
  * @see https://ngwr.dev/guides/testing
  */
 export class WrInputHarness extends ComponentHarness {
-  static hostSelector = 'input[wrInput], textarea[wrInput]';
+  static hostSelector = 'input[wrInput], textarea[wrInput], select[wrInput]';
 
   /** Build a predicate that narrows the query — pass to `getHarness` / `getAllHarnesses`. */
   static with(options: WrInputHarnessFilters = {}): HarnessPredicate<WrInputHarness> {
@@ -59,12 +63,22 @@ export class WrInputHarness extends ComponentHarness {
    */
   async setValue(value: string): Promise<void> {
     const host = await this.host();
+    if ((await this.getTagName()) === 'select') {
+      const options = await this.locatorForAll('option')();
+      const values = await Promise.all(options.map(option => option.getProperty<string>('value')));
+      const index = values.indexOf(value);
+      if (index < 0) throw new Error(`WrInputHarness.setValue: no option has the value "${value}".`);
+      // `selectOptions` sends `change` alone; Signal Forms and `valueInput` hear `input`.
+      await host.selectOptions(index);
+      await host.dispatchEvent('input');
+      return;
+    }
     await host.clear();
     await host.sendKeys(value);
     await host.dispatchEvent('change');
   }
 
-  /** Clear the field, dispatching the same pair of events as {@link setValue}. */
+  /** Clear the field, dispatching the same pair of events as {@link setValue}. Not for a `<select>`. */
   async clear(): Promise<void> {
     const host = await this.host();
     await host.clear();
@@ -72,7 +86,8 @@ export class WrInputHarness extends ComponentHarness {
   }
 
   async getPlaceholder(): Promise<string> {
-    return (await this.host()).getProperty<string>('placeholder');
+    // A `<select>` has none.
+    return (await (await this.host()).getProperty<string | undefined>('placeholder')) ?? '';
   }
 
   async isDisabled(): Promise<boolean> {
@@ -80,10 +95,10 @@ export class WrInputHarness extends ComponentHarness {
   }
 
   async isReadonly(): Promise<boolean> {
-    return (await this.host()).getProperty<boolean>('readOnly');
+    return (await (await this.host()).getProperty<boolean | undefined>('readOnly')) ?? false;
   }
 
-  /** `input` or `textarea` — the directive styles both. */
+  /** `input`, `textarea` or `select` — the directive styles all three. */
   async getTagName(): Promise<string> {
     return (await (await this.host()).getProperty<string>('tagName')).toLowerCase();
   }

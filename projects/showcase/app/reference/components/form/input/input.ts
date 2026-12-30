@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { Copy } from 'lucide';
 import { WrButton } from 'ngwr/button';
 import { WrCopyToClipboard } from 'ngwr/directives';
+import { WrFormField } from 'ngwr/form';
 import { provideWrIcons, wrLucideIcons } from 'ngwr/icon';
 import { WrInput, WrInputGroup, WrInputPrefix, WrInputSuffix, WrPasswordToggle } from 'ngwr/input';
 import { NgxMaskDirective, provideNgxMask } from 'ngx-mask';
@@ -33,6 +34,7 @@ import {
     NgxMaskDirective,
     WrButton,
     WrCopyToClipboard,
+    WrFormField,
     WrInput,
     WrInputGroup,
     WrInputPrefix,
@@ -59,11 +61,20 @@ export default class InputComponent {
   protected readonly cvc = signal('');
   protected readonly date = signal('');
   protected readonly money = signal('');
+  protected readonly country = signal('');
 
   protected readonly snippets = {
     basic: `<input wrInput placeholder="Type here…" [(ngModel)]="text" />`,
 
     valueInput: `<input wrInput placeholder="Type here…" (valueInput)="query.set($event)" />`,
+
+    select: `<wr-form-field label="Country" hint="We ship to these.">
+  <select wrInput [formControl]="country">
+    <option value="">Choose a country</option>
+    <option value="kz">Kazakhstan</option>
+    <option value="gb">United Kingdom of Great Britain and Northern Ireland</option>
+  </select>
+</wr-form-field>`,
 
     types: `<input wrInput type="email" placeholder="you@example.com" />
 <input wrInput type="number" placeholder="0" />
@@ -157,7 +168,7 @@ export class MyForm {}`,
   protected readonly directiveApi: readonly DocApiRow[] = [
     {
       name: 'wrInput',
-      description: 'Styles a native `<input>` or `<textarea>`.',
+      description: 'Styles a native `<input>`, `<textarea>` or `<select>`.',
       type: 'attribute',
       default: '—',
     },

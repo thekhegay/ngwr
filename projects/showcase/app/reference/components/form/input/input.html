@@ -1,7 +1,7 @@
 <ngwr-doc-page
   title="Input"
-  updated="17.10.0"
-  description="A directive that styles a native `<input>` or `<textarea>`."
+  updated="17.15.0"
+  description="A directive that styles a native `<input>`, `<textarea>` or `<select>`."
   [keywords]="['input', 'wrInput', 'mask', 'ngx-mask', 'text']"
   [labels]="['Directive', 'a11y']"
 >
@@ -29,6 +29,21 @@
       <input wrInput type="email" placeholder="you@example.com" />
       <input wrInput type="number" placeholder="0" />
       <input wrInput type="search" placeholder="Search" />
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Native select"
+    description="`wrInput` on a `<select>` gives it the look of the fields and a chevron. The list is the system's own, which suits phones. A `multiple` select, or one with `size` above 1, has no chevron."
+  >
+    <ngwr-doc-snippet [code]="snippets.select">
+      <wr-form-field label="Country" hint="We ship to these.">
+        <select wrInput [(ngModel)]="country">
+          <option value="">Choose a country</option>
+          <option value="kz">Kazakhstan</option>
+          <option value="gb">United Kingdom of Great Britain and Northern Ireland</option>
+        </select>
+      </wr-form-field>
     </ngwr-doc-snippet>
   </ngwr-doc-section>
 
