@@ -2060,7 +2060,7 @@ export const API = {
     { name: "trackBy", description: "`trackBy` function for the inner `*cdkVirtualFor`. Defaults to identity (recreates rows when the item reference changes).", type: "TrackByFunction<T>", default: "(_, item) => item" },
     { name: "nearEndThreshold", description: "How many items from the end `(nearEnd)` fires at: when the rendered range ends within this many items of the last one.", type: "number", default: "5" },
     { name: "(rangeChange)", description: "Fires when the rendered range or the item count changes, with `{ start, end, total }`. The range is what the viewport holds in the DOM, buffer included, and `end` is exclusive. Nothing fires before the viewport has measured itself.", type: "WrVirtualScrollRange" },
-    { name: "(nearEnd)", description: "Fires when the rendered range comes within `nearEndThreshold` items of the end, once per `items().length`: load the next page here. It fires again only after the count changes, so a page that still leaves the end in the window asks for the next one. An empty list never fires.", type: "WrVirtualScrollRange" },
+    { name: "(nearEnd)", description: "Fires when the rendered range comes within `nearEndThreshold` items of the end, once per `items().length`: load the next page here. It fires again only after the count changes, so a page that still leaves the end in the window asks for the next one. An empty list never fires, and the count starts over after one.", type: "WrVirtualScrollRange" },
   ],
   // <wr-waterfall-chart>
   WrWaterfallChart: [

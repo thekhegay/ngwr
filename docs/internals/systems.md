@@ -478,7 +478,7 @@ one component folder. Reach for them instead of hand-rolling:
   `cdk-virtual-scroll-viewport`; the three above deliberately don't use it (the
   CDK viewport can't host `<tr>` / role-owned list children). It alone reports
   where the user is (17.6): `(rangeChange)` with the CDK's rendered range and
-  the item count, and `(nearEnd)`, once per `items().length`, read in an
+  the item count, and `(nearEnd)`, once per `items().length` (an emptied list starts over), read in an
   `afterRenderEffect` so a new `items` and the range computed for it arrive
   together. Cascader is
   deferred: its roving tab stop moves REAL focus between options rather than
