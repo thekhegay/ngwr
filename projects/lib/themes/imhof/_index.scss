@@ -2201,6 +2201,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 }
 
 #{$scope} .wr-gauge {
+  --wr-gauge-linecap: butt;
   --wr-gauge-font-family: var(--wr-imhof-serif);
 }
 

@@ -1232,6 +1232,14 @@ $group-not: ':has(.wr-form-field), .wr-schema-form__array > *';
   }
 }
 
+#{$scope} .wr-knob {
+  --wr-knob-linecap: butt;
+}
+
+#{$scope} .wr-gauge {
+  --wr-gauge-linecap: butt;
+}
+
 #{$scope} .wr-progress {
   --wr-progress-track: #{$fill-strong};
 }

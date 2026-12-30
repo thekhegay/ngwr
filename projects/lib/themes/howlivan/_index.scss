@@ -1610,6 +1610,10 @@ $round-well: (inset 1.5px 1.5px 0 0.5px #{$lo}, inset -1px -1px 0 0.5px #{$hi});
   --wr-knob-handle-border-width: 3;
 }
 
+#{$scope} .wr-gauge {
+  --wr-gauge-linecap: butt;
+}
+
 #{$scope} .wr-knob__surface {
   --wr-knob-handle-radius: 7px;
   --wr-knob-handle-color: #{$page};

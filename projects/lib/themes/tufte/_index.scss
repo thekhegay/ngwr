@@ -1243,6 +1243,10 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-knob-handle-border-width: 3;
 }
 
+#{$scope} .wr-gauge {
+  --wr-gauge-linecap: butt;
+}
+
 // The ring is 1 unit of the dial's 100, the arc two fifths of its set width,
 // and the handle a bead with the page round it.
 #{$scope} .wr-knob__surface {
