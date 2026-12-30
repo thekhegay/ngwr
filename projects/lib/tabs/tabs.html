@@ -77,6 +77,7 @@
         role="tabpanel"
         tabindex="0"
         [hidden]="tab !== activeTab()"
+        (wr-reveal)="reveal(tab, $event)"
         [attr.id]="panelId(tab.key())"
         [attr.aria-labelledby]="headerId(tab.key())"
       >

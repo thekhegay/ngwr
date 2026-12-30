@@ -182,6 +182,13 @@ export class WrStepper implements WrStepperContext {
     if (this.isReachable(index)) this.goTo(index);
   }
 
+  /** @internal `WrStepperContext` — see the token's docs. */
+  reveal(index: number): boolean {
+    if (index < 0 || index === this.active() || !this.isReachable(index)) return false;
+    this.goTo(index);
+    return true;
+  }
+
   // Imperative API
 
   goTo(index: number): void {

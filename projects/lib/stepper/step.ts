@@ -35,6 +35,7 @@ import type { WrStepStatus } from './types';
   host: {
     class: 'wr-step',
     '[class.wr-step--active]': 'isActive()',
+    '(wr-reveal)': 'onReveal($event)',
   },
 })
 export class WrStep {
@@ -75,4 +76,9 @@ export class WrStep {
   private readonly stepper = inject(WR_STEPPER);
 
   protected readonly isActive = computed(() => this.index() === this.stepper.active());
+
+  /** `wrFocusFirstInvalid` asks for a field in this step. */
+  protected onReveal(event: Event): void {
+    if (this.stepper.reveal?.(this.index())) event.preventDefault();
+  }
 }
