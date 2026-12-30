@@ -1099,6 +1099,10 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   }
 }
 
+#{$scope} .wr-gauge {
+  --wr-gauge-linecap: butt;
+}
+
 // Progress is the line, and a ring stands where it has got to.
 #{$scope} .wr-progress {
   --wr-progress-height: 0.5rem;

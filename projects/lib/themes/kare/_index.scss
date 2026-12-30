@@ -1223,8 +1223,13 @@ $bar:
 // The colours of a dial are inputs that default to two roles: the ring is a
 // hair, as a track, and the arc the ink.
 #{$scope} .wr-knob {
+  --wr-knob-linecap: butt;
   --wr-border-base: #{$hair};
   --wr-knob-cap-bg: #{$page};
+}
+
+#{$scope} .wr-gauge {
+  --wr-gauge-linecap: butt;
 }
 
 // A framed bar of 16px that fills with the pattern.
