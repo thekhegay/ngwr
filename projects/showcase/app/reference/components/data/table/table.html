@@ -13,7 +13,7 @@
   >
     <ngwr-doc-snippet [code]="snippets.basic">
       <div style="width: 100%">
-        <wr-table [columns]="columns" [items]="visibleRows()" />
+        <wr-table [columns]="columns" [items]="users" />
       </div>
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -24,7 +24,7 @@
   >
     <ngwr-doc-snippet [code]="snippets.custom">
       <div style="width: 100%">
-        <wr-table [columns]="columns" [items]="visibleRows()" [(sort)]="sort" (filterChange)="onFilter($event)">
+        <wr-table [columns]="wiredColumns" [items]="visibleRows()" [(sort)]="sort" (filterChange)="onFilter($event)">
           <ng-template wrTableCell="role" let-value>
             <wr-tag [color]="value === 'admin' ? 'danger' : value === 'editor' ? 'primary' : null" transparent>
               {{ value }}
@@ -341,11 +341,11 @@
       <div class="ngwr-demo-pair">
         <div>
           <p class="ngwr-demo-pair__caption">Default, <code>md</code></p>
-          <wr-table [columns]="columns" [items]="visibleRows()" />
+          <wr-table [columns]="columns" [items]="users" />
         </div>
         <div>
           <p class="ngwr-demo-pair__caption">Compact, <code>sm</code></p>
-          <wr-table size="sm" [columns]="columns" [items]="visibleRows()" />
+          <wr-table size="sm" [columns]="columns" [items]="users" />
         </div>
       </div>
     </ngwr-doc-snippet>
@@ -509,13 +509,7 @@
   >
     <ngwr-doc-snippet [code]="snippets.selection">
       <div style="width: 100%">
-        <wr-table
-          rowSelection="multiple"
-          rowKey="email"
-          [(selection)]="selected"
-          [columns]="columns"
-          [items]="visibleRows()"
-        />
+        <wr-table rowSelection="multiple" rowKey="email" [(selection)]="selected" [columns]="columns" [items]="users" />
         <div style="margin-top: 0.75rem; font-size: 0.875rem; color: var(--wr-color-on-surface-muted)">
           selected: <strong>{{ selected().length }}</strong>
         </div>
@@ -630,7 +624,7 @@
   >
     <ngwr-doc-snippet [code]="snippets.expandable">
       <div style="width: 100%">
-        <wr-table rowKey="email" [(expanded)]="expanded" [columns]="columns" [items]="visibleRows()">
+        <wr-table rowKey="email" [(expanded)]="expanded" [columns]="columns" [items]="users">
           <ng-template wrTableExpand let-row>
             <div style="font-size: 0.875rem; color: var(--wr-color-on-surface-muted)">
               <strong>{{ row.name }}</strong> — {{ row.email }} · role: {{ row.role }}
@@ -669,7 +663,7 @@
   >
     <ngwr-doc-snippet [code]="snippets.grouping">
       <div style="width: 100%">
-        <wr-table groupBy="role" [(collapsedGroups)]="groupCollapsed" [columns]="columns" [items]="visibleRows()" />
+        <wr-table groupBy="role" [(collapsedGroups)]="groupCollapsed" [columns]="columns" [items]="users" />
       </div>
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -691,7 +685,7 @@
   >
     <ngwr-doc-snippet [code]="snippets.groupHeader">
       <div style="width: 100%">
-        <wr-table groupBy="role" [columns]="columns" [items]="visibleRows()">
+        <wr-table groupBy="role" [columns]="columns" [items]="users">
           <ng-template wrTableGroupHeader let-value let-count="count">
             <wr-tag color="primary" transparent>{{ value }}</wr-tag>
             <small style="color: var(--wr-color-on-surface-muted)">{{ count }} users</small>
@@ -707,7 +701,7 @@
   >
     <ngwr-doc-snippet [code]="snippets.csv">
       <div style="display: flex; width: 100%; flex-direction: column; gap: 0.75rem">
-        <wr-table #csvTable [columns]="columns" [items]="visibleRows()" />
+        <wr-table #csvTable [columns]="columns" [items]="users" />
         <div>
           <wr-btn size="sm" (click)="csvTable.exportCsv({ filename: 'users.csv' })">Export CSV</wr-btn>
         </div>
@@ -754,7 +748,7 @@
   >
     <ngwr-doc-snippet [code]="snippets.reorderable">
       <div style="width: 100%">
-        <wr-table reorderable [columns]="columns" [items]="visibleRows()" />
+        <wr-table reorderable [columns]="columns" [items]="users" />
       </div>
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -959,7 +953,7 @@
   >
     <ngwr-doc-snippet code='<div style="width: 360px"><wr-table responsive [columns]="columns" [items]="rows" /></div>'>
       <div style="width: 360px; max-width: 100%">
-        <wr-table responsive [columns]="columns" [items]="visibleRows()" />
+        <wr-table responsive [columns]="columns" [items]="users" />
       </div>
     </ngwr-doc-snippet>
   </ngwr-doc-section>
