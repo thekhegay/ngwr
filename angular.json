@@ -189,6 +189,11 @@
                 "input": "projects/showcase/styles/themes/dreybass.scss",
                 "bundleName": "theme-dreybass",
                 "inject": false
+              },
+              {
+                "input": "projects/showcase/styles/themes/wisskho.scss",
+                "bundleName": "theme-wisskho",
+                "inject": false
               }
             ],
             "stylePreprocessorOptions": {

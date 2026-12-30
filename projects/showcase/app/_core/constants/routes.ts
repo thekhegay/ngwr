@@ -157,6 +157,7 @@ export const ROUTES = {
       howlivan: { path: 'howlivan', title: 'Howlivan' },
       oxendrup: { path: 'oxendrup', title: 'Oxendrup' },
       dreybass: { path: 'dreybass', title: 'Dreybass' },
+      wisskho: { path: 'wisskho', title: 'Wisskho' },
     },
     scrollbar: { path: 'scrollbar', title: 'Scrollbar' },
     grid: { path: 'grid', title: 'Grid' },

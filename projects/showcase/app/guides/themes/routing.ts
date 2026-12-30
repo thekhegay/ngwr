@@ -21,4 +21,5 @@ export default [
   { path: t.howlivan.path, loadComponent: () => import('./howlivan/howlivan') },
   { path: t.oxendrup.path, loadComponent: () => import('./oxendrup/oxendrup') },
   { path: t.dreybass.path, loadComponent: () => import('./dreybass/dreybass') },
+  { path: t.wisskho.path, loadComponent: () => import('./wisskho/wisskho') },
 ] satisfies Routes;

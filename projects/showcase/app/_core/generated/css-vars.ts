@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2931 hook(s) across 123 page(s). A property is here only when the
+ * 2938 hook(s) across 123 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 97 declaration(s) are one component setting
@@ -1355,6 +1355,7 @@ export const CSS_VARS = {
       { name: "--wr-comment-bubble-padding-x", default: "var(--wr-space-md)", scope: ".wr-comment" },
       { name: "--wr-comment-bubble-padding-y", default: "var(--wr-space-sm)", scope: ".wr-comment" },
       { name: "--wr-comment-bubble-radius", default: "var(--wr-border-radius-lg)", scope: ".wr-comment" },
+      { name: "--wr-comment-bubble-shadow", default: "none", scope: ".wr-comment" },
       { name: "--wr-comment-bubble-time-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-comment", overrides: 1 },
       { name: "--wr-comment-composer-bg", default: "var(--wr-color-surface)", scope: ".wr-comment-composer", overrides: 2 },
       { name: "--wr-comment-composer-border", default: "var(--wr-border-base)", scope: ".wr-comment-composer", overrides: 1 },
@@ -2112,6 +2113,7 @@ export const CSS_VARS = {
       { name: "--wr-input-otp-radius", default: "var(--wr-control-radius-md)", scope: ".wr-input-otp", overrides: 3 },
       { name: "--wr-input-otp-shadow", default: "none", scope: ".wr-input-otp" },
       { name: "--wr-input-otp-size", default: "2.5rem", scope: ".wr-input-otp", overrides: 2 },
+      { name: "--wr-input-otp-width", default: "var(--wr-input-otp-size)", scope: ".wr-input-otp" },
     ],
   },
   "reference/components/keyboard": {
@@ -2809,12 +2811,17 @@ export const CSS_VARS = {
       { name: "--wr-statistic-pressed-bg", default: "var(--wr-color-fill-strong)", scope: ".wr-statistic" },
       { name: "--wr-statistic-pressed-border", default: "var(--wr-color-primary)", scope: ".wr-statistic" },
       { name: "--wr-statistic-radius", default: "var(--wr-border-radius-base)", scope: ".wr-statistic" },
+      { name: "--wr-statistic-value-align", default: "auto", scope: ".wr-statistic" },
+      { name: "--wr-statistic-value-bg", default: "none", scope: ".wr-statistic" },
+      { name: "--wr-statistic-value-color", default: "inherit", scope: ".wr-statistic" },
       { name: "--wr-statistic-value-font-family", default: "inherit", scope: ".wr-statistic" },
       { name: "--wr-statistic-value-font-size", default: "var(--wr-text-3xl)", scope: ".wr-statistic" },
       { name: "--wr-statistic-value-font-weight", default: "var(--wr-font-weight-semibold)", scope: ".wr-statistic" },
       { name: "--wr-statistic-value-gap", default: "var(--wr-space-xs)", scope: ".wr-statistic" },
       { name: "--wr-statistic-value-letter-spacing", default: "var(--wr-tracking-tight)", scope: ".wr-statistic" },
       { name: "--wr-statistic-value-line-height", default: "var(--wr-leading-tight)", scope: ".wr-statistic" },
+      { name: "--wr-statistic-value-padding", default: "0px", scope: ".wr-statistic" },
+      { name: "--wr-statistic-value-radius", default: "0px", scope: ".wr-statistic" },
     ],
   },
   "reference/components/stepper": {

@@ -1,0 +1,43 @@
+@use '../../../lib/themes/wisskho';
+
+// What the site draws by hand wears the material of the theme too. Each reader
+// falls back to the default look.
+:root[data-wr-theme='wisskho'] {
+  --ngwr-key-bg: var(--wr-color-surface);
+  --ngwr-key-bg-hover: var(--wr-color-hover);
+  --ngwr-key-border: var(--wr-border-base);
+  --ngwr-key-shadow: inset 0 0 0 1px var(--wr-border-base);
+  --ngwr-card-shadow: none;
+  --ngwr-tab-active: var(--wr-color-primary-ink);
+  // The open link of the header is a flap: a yellow plate would need its
+  // black line, which the header has no hook for.
+  --ngwr-nav-active-bg: var(--wr-wisskho-flap);
+  --ngwr-nav-active-hover-bg: var(--wr-wisskho-flap);
+  --ngwr-nav-active-ink: #f6f6f0;
+  --ngwr-hover-edge: var(--wr-border-strong);
+  --ngwr-hover-bg: var(--wr-color-hover);
+  --ngwr-hover-ink: var(--wr-color-on-surface);
+
+  // The site clears the fill of a first-level row for the bar it draws in the
+  // other themes. Here the row is a plate with a label of its own.
+  ngwr-sidebar .wr-sidebar .wr-sidebar__row--active {
+    --wr-sidebar-row-active-bg: var(--wr-color-primary);
+  }
+
+  // The column is the menu, not a block of it in a light gutter. These are
+  // the two tones the theme gives a sidebar.
+  ngwr-sidebar {
+    background: light-dark(#ffd200, #262626);
+    border-inline-end: 2px solid var(--wr-border-base);
+  }
+
+  // The line at the end of the menu is the column's, drawn above.
+  ngwr-sidebar .wr-sidebar {
+    --wr-sidebar-shadow: none;
+  }
+
+  // A demo stands on a card, so what reads the ground under it reads the card.
+  :is(ngwr-doc-overview, ngwr-doc-snippet) {
+    --wr-wisskho-ground: var(--wr-wisskho-card);
+  }
+}

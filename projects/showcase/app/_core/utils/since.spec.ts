@@ -340,6 +340,7 @@ describe('the surfaces that draw it', () => {
       'Howlivan',
       'Oxendrup',
       'Dreybass',
+      'Wisskho',
       'Scrollbar',
       'State in the address',
       'Eject a component',
