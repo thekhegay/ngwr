@@ -678,7 +678,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-#{$block}-bg: var(--wr-danneburn-field) padding-box;
   --wr-#{$block}-border: var(--wr-danneburn-edge);
   --wr-#{$block}-border-focus: var(--wr-danneburn-edge-focus);
-  --wr-#{$block}-shadow: #{line(var(--wr-danneburn-edge))};
+  --wr-#{$block}-shadow: var(--wr-danneburn-wrong-edge, #{line(var(--wr-danneburn-edge))});
   --wr-#{$block}-focus-shadow: var(--wr-danneburn-wrong-focus, #{line(var(--wr-danneburn-edge-focus), 2px)});
 
   &:hover:not(.wr-#{$name}--disabled, .wr-#{$name}--readonly, .wr-#{$name}--open, :focus-within) {
@@ -693,7 +693,8 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     --wr-#{$block}-color: #{$muted};
     --wr-#{$block}-bg: transparent;
     --wr-#{$block}-border: var(--wr-danneburn-edge-off);
-    --wr-#{$block}-shadow: #{line(var(--wr-danneburn-edge-off))};
+    --wr-#{$block}-border-style: dashed;
+    --wr-#{$block}-shadow: none;
   }
 
   .wr-#{$name}__trigger {
@@ -731,7 +732,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-input-otp-color: #{$ink};
   --wr-input-otp-border: var(--wr-danneburn-edge);
   --wr-input-otp-focus: var(--wr-danneburn-edge-focus);
-  --wr-input-otp-shadow: #{line(var(--wr-danneburn-edge))};
+  --wr-input-otp-shadow: var(--wr-danneburn-wrong-edge, #{line(var(--wr-danneburn-edge))});
   --wr-input-otp-focus-shadow: var(--wr-danneburn-wrong-focus, #{line(var(--wr-danneburn-edge-focus), 2px)});
   --wr-input-otp-cell-font-family: var(--wr-font-family-base);
   --wr-input-otp-cell-font-weight: 400;
@@ -751,6 +752,12 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     --wr-input-otp-gap: 0.625rem;
   }
 
+  &.wr-input-otp--disabled {
+    --wr-input-otp-border: var(--wr-danneburn-edge-off);
+    --wr-input-otp-border-style: dashed;
+    --wr-input-otp-shadow: none;
+  }
+
   .wr-input-otp__cell:focus {
     --wr-input-otp-bg: #{$page};
   }
@@ -767,7 +774,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 #{$scope} .wr-comment-composer {
   --wr-comment-composer-bg: var(--wr-danneburn-field);
   --wr-comment-composer-border: var(--wr-danneburn-edge);
-  --wr-comment-composer-shadow: #{line(var(--wr-danneburn-edge))};
+  --wr-comment-composer-shadow: var(--wr-danneburn-wrong-edge, #{line(var(--wr-danneburn-edge))});
 
   &.wr-comment-composer--readonly {
     @include field-fixed(comment-composer);
@@ -789,7 +796,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 #{$scope} .wr-editor:not(.wr-editor--flat) {
   --wr-editor-bg: var(--wr-danneburn-field);
   --wr-editor-border: var(--wr-danneburn-edge);
-  --wr-editor-shadow: #{line(var(--wr-danneburn-edge))};
+  --wr-editor-shadow: var(--wr-danneburn-wrong-edge, #{line(var(--wr-danneburn-edge))});
   --wr-editor-toolbar-bg: transparent;
   --wr-editor-toolbar-border: #{$hair};
   --wr-editor-tool-active-bg: #{$ink};
@@ -858,6 +865,8 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   ) {
   @include field-material($page, $page, $red, $red);
   --wr-danneburn-ring: #{line($red)};
+  // A trigger draws one pixel less of border than a field, so its wrong edge is two inside.
+  --wr-danneburn-wrong-edge: #{line($red, 2px)};
   --wr-danneburn-wrong-focus: #{line($red), 0 0 0 3px $page, 0 0 0 5px $red};
   --wr-danneburn-ring-focus: var(--wr-danneburn-wrong-focus);
 

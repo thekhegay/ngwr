@@ -919,7 +919,7 @@ describe('rodkovsky theme', { timeout: COMPILE_TIMEOUT }, () => {
       expect(invalid.get('--wr-rodkovsky-edge-focus'), state).toBe('var(--wr-rodkovsky-red-big)');
       expect(invalid.get('--wr-rodkovsky-field-frame'), state).toBe('inset 0 0 0 2px var(--wr-rodkovsky-red-big)');
     }
-    const BANG = `${INVALID}:has(> .wr-form-field__control > :is(.wr-input, .wr-select, .wr-cascader, .wr-tree--combobox))`;
+    const BANG = `${INVALID}:has(> .wr-form-field__control > :is(.wr-input, .wr-textarea, .wr-input-number, .wr-input-group, .wr-date-picker, .wr-date-range-picker, .wr-select, .wr-cascader, .wr-tree--combobox))`;
     expect(themeOf(BANG).get('--wr-form-field-control-padding')).toBe('0 40px 0 0');
     expect(themeOf(`${BANG}:dir(rtl)`).get('--wr-form-field-control-padding')).toBe('0 0 0 40px');
   });

@@ -468,3 +468,56 @@ describe('the keyboard is seen on a chosen row', () => {
     expect(head.get('--wr-focus-ring-color')).toBe('var(--wr-table-head-color)');
   });
 });
+
+describe('a closed or wrong control is told from a live one', () => {
+  it('howlivan rings a chosen box that is wrong, as an empty one', () => {
+    const wrong = setOn('howlivan', /\.wr-form-field--invalid\) :is\(\.wr-checkbox, \.wr-radio\)$/);
+    expect(wrong.get('--wr-checkbox-shadow')).toContain('var(--wr-color-danger)');
+  });
+
+  it.each(['cascader', 'tree-trigger', 'input-otp'])('danneburn dashes a disabled %s', name => {
+    const block = name === 'tree-trigger' ? 'tree' : name;
+    const off = setOn('danneburn', new RegExp(`\\.wr-${block}(--combobox)?\\.wr-${block}--disabled$`));
+    expect(off.get(`--wr-${name}-border-style`)).toBe('dashed');
+  });
+
+  it('danneburn draws the wrong edge of a thin trigger two inside', () => {
+    const wrong = setOn('danneburn', /\.wr-form-field--invalid\b.*/);
+    expect(wrong.get('--wr-danneburn-wrong-edge')).toContain('2px');
+  });
+
+  it('rodkovsky closes the line of a wrong number, group, date and text area with its sign', () => {
+    const framed = themeSheet('rodkovsky')
+      .themed.map(rule => rule.selector)
+      .join(' ');
+    for (const block of [
+      'wr-textarea',
+      'wr-input-number',
+      'wr-input-group',
+      'wr-date-picker',
+      'wr-date-range-picker',
+    ]) {
+      expect(framed).toMatch(new RegExp(`__control > :is\\([^)]*\\.${block}\\b`));
+    }
+  });
+
+  it.each(['brockinger', 'rodkovsky'])('%s greys the field of a disabled slider and its like', theme => {
+    const off = themeSheet(theme)
+      .themed.map(rule => rule.selector)
+      .join(' ');
+    for (const block of ['segmented', 'slider', 'knob', 'rating']) {
+      expect(off).toContain(`.wr-${block}--disabled`);
+    }
+  });
+
+  it('tanakoike keeps a disabled switch that is on as quiet as one that is off', () => {
+    const on = setOn('tanakoike', /\.wr-switch\.wr-switch--disabled\.wr-switch--checked$/);
+    expect(on.get('--wr-switch-bg-checked')).toBe('var(--wr-tanakoike-sunk)');
+  });
+
+  it('tanakoike greys a disabled knob and does not fade it', () => {
+    const knob = setOn('tanakoike', /\.wr-knob\.wr-knob--disabled$/);
+    expect(knob.get('--wr-disabled-opacity')).toBe('1');
+    expect(knob.get('--wr-knob-color')).toBe('var(--wr-tanakoike-muted)');
+  });
+});
