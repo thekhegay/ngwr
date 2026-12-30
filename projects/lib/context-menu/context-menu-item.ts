@@ -42,7 +42,8 @@ const SUBMENU_TRANSITION_MS = 220;
 /**
  * Single row inside a `<wr-context-menu>`. Mirrors `<wr-dropdown-item>` —
  * rendered as a menu item with an optional leading icon and an optional
- * nested `[submenu]` that opens to the right on hover.
+ * nested `[submenu]` that opens to the right on hover. An element marked
+ * `wrContextMenuItemEnd`, such as a shortcut, stands at the far edge of the row.
  *
  * @example
  * ```html

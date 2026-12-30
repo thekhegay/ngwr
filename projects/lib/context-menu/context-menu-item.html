@@ -2,6 +2,7 @@
   <wr-icon class="wr-context-menu-item__icon" [name]="name" size="14" />
 }
 <span class="wr-context-menu-item__label"><ng-content /></span>
+<span class="wr-context-menu-item__end"><ng-content select="[wrContextMenuItemEnd]" /></span>
 @if (submenu()) {
   <svg
     class="wr-icon__svg wr-context-menu-item__chevron"

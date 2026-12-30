@@ -179,6 +179,15 @@
     }
   }
 
+  // A shortcut or a count, pushed to the far edge by the label's `flex-grow`.
+  &__end {
+    flex: 0 0 auto;
+
+    &:empty {
+      display: none;
+    }
+  }
+
   // Trailing chevron, shown only on items that own a `[submenu]`.
   // `wr-icon__svg` styles the SVG to 1em (≈ font-size of the row).
   &__chevron {
