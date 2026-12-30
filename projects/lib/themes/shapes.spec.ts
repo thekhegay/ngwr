@@ -101,7 +101,7 @@ describe('the active row of a command palette', () => {
     expect(row.get('--wr-color-primary')).toBe('transparent');
   });
 
-  it.each(['tanakoike', 'yamaeda'])('%s squares its start, so the bar stands straight', theme => {
+  it.each(['tanakoike', 'yamaeda', 'dreybass'])('%s squares its start, so the bar stands straight', theme => {
     const row = setOn(theme, /\.wr-command-palette__option\.wr-command-palette__option--active$/);
     expect(row.get('--wr-command-palette-option-radius')).toMatch(/^0 .* 0$/);
     const mirrored = setOn(theme, /\.wr-command-palette__option--active:dir\(rtl\)$/);
@@ -118,7 +118,17 @@ describe('the active row of a command palette', () => {
 });
 
 describe('a button that floats', () => {
-  const dressed = ['danneburn', 'tanakoike', 'beckston', 'ratzlaff', 'tufte', 'yamaeda', 'imhof', 'oxendrup'];
+  const dressed = [
+    'danneburn',
+    'tanakoike',
+    'beckston',
+    'ratzlaff',
+    'tufte',
+    'yamaeda',
+    'imhof',
+    'oxendrup',
+    'dreybass',
+  ];
 
   it.each(dressed)('%s draws the speed dial, the arrows and the handles as its buttons', theme => {
     const { of } = themeSheet(theme);
