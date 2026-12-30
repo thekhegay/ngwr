@@ -297,6 +297,15 @@ describe('a phone', () => {
   });
 });
 
+describe('a wrong field in focus is not the wrong field at rest', () => {
+  it.each(['howlivan', 'danneburn'])('%s adds to the line in focus, on a closed trigger too', theme => {
+    const rest = setOn(theme, /:is\(\.wr-form-item--error,.*--invalid\)$/);
+    expect(rest.get(`--wr-${theme}-ring-focus`)).not.toBe(rest.get(`--wr-${theme}-ring`));
+    const trigger = setOn(theme, /--invalid\) :is\(\.wr-select__trigger, .*\.wr-tree__trigger\)$/);
+    expect(trigger.get('--wr-focus-ring-shadow')).toBeDefined();
+  });
+});
+
 describe('text holds 4.5:1', () => {
   it('rodkovsky writes "Today" on the ochre of the pointer in coal', () => {
     const hover = setOn('rodkovsky', /\.wr-calendar \.wr-calendar__today:where\(:hover:not\(:disabled\)\)$/);

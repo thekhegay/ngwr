@@ -814,8 +814,8 @@ $any-intent: '#{intent(primary)}, #{intent(success)}, #{intent(warning)}, #{inte
   --wr-#{$block}-border-hover: #{$line};
 }
 
-// A wrong value: 2px of red round the well, at rest too. The sign and the
-// words under the field say it without the colour.
+// A wrong value: 2px of red round the well, at rest too, and the blue of work
+// round that. The sign and the words under the field say it without the colour.
 #{$scope}
   :is(
     .wr-form-item--error,
@@ -824,8 +824,12 @@ $any-intent: '#{intent(primary)}, #{intent(success)}, #{intent(warning)}, #{inte
     .wr-date-range-picker.wr-date-range-picker--invalid
   ) {
   --wr-howlivan-ring: 0 0 0 2px var(--wr-color-danger);
-  --wr-howlivan-ring-focus: 0 0 0 2px var(--wr-color-danger);
-  --wr-howlivan-ring-color: var(--wr-color-danger);
+  --wr-howlivan-ring-focus: 0 0 0 2px var(--wr-color-danger), 0 0 0 4px #{$main};
+
+  // A closed trigger under the keyboard draws this and not its focus shadow.
+  :is(.wr-select__trigger, .wr-cascader__trigger, .wr-tree__trigger) {
+    --wr-focus-ring-shadow: var(--wr-howlivan-ring-focus);
+  }
 }
 
 #{$scope} .wr-input {
@@ -1032,7 +1036,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 @mixin trigger-ring {
   --wr-focus-ring-width: 0px;
   --wr-focus-ring-offset: 2px;
-  --wr-focus-ring-halo: var(--wr-howlivan-ring-color, #{$main});
+  --wr-focus-ring-halo: #{$main};
 
   // Forced colors drop the halo: there the trigger takes an outline.
   @media (forced-colors: active) {

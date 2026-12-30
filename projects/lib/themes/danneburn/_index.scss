@@ -673,7 +673,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-#{$block}-border: var(--wr-danneburn-edge);
   --wr-#{$block}-border-focus: var(--wr-danneburn-edge-focus);
   --wr-#{$block}-shadow: #{line(var(--wr-danneburn-edge))};
-  --wr-#{$block}-focus-shadow: #{line(var(--wr-danneburn-edge-focus), 2px)};
+  --wr-#{$block}-focus-shadow: var(--wr-danneburn-wrong-focus, #{line(var(--wr-danneburn-edge-focus), 2px)});
 
   &:hover:not(.wr-#{$name}--disabled, .wr-#{$name}--readonly, .wr-#{$name}--open, :focus-within) {
     --wr-#{$block}-bg: var(--wr-danneburn-field-hover) padding-box;
@@ -726,7 +726,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-input-otp-border: var(--wr-danneburn-edge);
   --wr-input-otp-focus: var(--wr-danneburn-edge-focus);
   --wr-input-otp-shadow: #{line(var(--wr-danneburn-edge))};
-  --wr-input-otp-focus-shadow: #{line(var(--wr-danneburn-edge-focus), 2px)};
+  --wr-input-otp-focus-shadow: var(--wr-danneburn-wrong-focus, #{line(var(--wr-danneburn-edge-focus), 2px)});
   --wr-input-otp-cell-font-family: var(--wr-font-family-base);
   --wr-input-otp-cell-font-weight: 400;
   --wr-input-otp-disabled-bg: transparent;
@@ -776,7 +776,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   &:focus-within {
     --wr-comment-composer-bg: #{$page};
     --wr-comment-composer-border: var(--wr-danneburn-edge-focus);
-    --wr-comment-composer-shadow: #{line(var(--wr-danneburn-edge-focus), 2px)};
+    --wr-comment-composer-shadow: var(--wr-danneburn-wrong-focus, #{line(var(--wr-danneburn-edge-focus), 2px)});
   }
 }
 
@@ -798,7 +798,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   &:focus-within {
     --wr-editor-bg: #{$page};
     --wr-editor-border: var(--wr-danneburn-edge-focus);
-    --wr-editor-shadow: #{line(var(--wr-danneburn-edge-focus), 2px)};
+    --wr-editor-shadow: var(--wr-danneburn-wrong-focus, #{line(var(--wr-danneburn-edge-focus), 2px)});
   }
 }
 
@@ -841,7 +841,8 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-file-upload-hint-strong-color: #{$ink};
 }
 
-// A wrong value: the page under a red line, at rest too.
+// A wrong value: the page under a red line, at rest too. At work a second red
+// line stands off it, as round a button under the keyboard.
 #{$scope}
   :is(
     .wr-form-item--error,
@@ -851,6 +852,13 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   ) {
   @include field-material($page, $page, $red, $red);
   --wr-danneburn-ring: #{line($red)};
+  --wr-danneburn-wrong-focus: #{line($red), 0 0 0 3px $page, 0 0 0 5px $red};
+  --wr-danneburn-ring-focus: var(--wr-danneburn-wrong-focus);
+
+  // A closed trigger under the keyboard draws this and not its focus shadow.
+  :is(.wr-select__trigger, .wr-cascader__trigger, .wr-tree__trigger) {
+    --wr-focus-ring-shadow: var(--wr-danneburn-wrong-focus);
+  }
 }
 
 // On silver a silver capsule is lost: there a field is the page in a hair.
