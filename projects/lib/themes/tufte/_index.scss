@@ -2111,7 +2111,7 @@ $framed: ":has(> .wr-tag__remove), [aria-pressed], .wr-tag--outlined, [outlined]
 }
 
 #{$scope} .wr-divider {
-  --wr-divider-color: #{$line};
+  --wr-border-base: #{$line};
 }
 
 #{$scope} .wr-toolbar {

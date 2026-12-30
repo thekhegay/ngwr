@@ -2666,7 +2666,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 }
 
 #{$scope} .wr-divider {
-  --wr-divider-color: #{$hair};
+  --wr-border-base: #{$hair};
 }
 
 #{$scope} .wr-toolbar {

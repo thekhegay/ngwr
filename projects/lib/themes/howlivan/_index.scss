@@ -3168,7 +3168,7 @@ $title-bar: #{$bar} 3px 3px / calc(100% - 6px) 1.625rem no-repeat;
 
 // A line across the page is the shade: it shows on the page and on paper.
 #{$scope} .wr-divider {
-  --wr-divider-color: #{$lo};
+  --wr-border-base: #{$lo};
 }
 
 #{$scope} .wr-toolbar {
