@@ -751,6 +751,10 @@
     // Bare measured 4.17:1 light / 3.65:1 dark.
     color: var(--wr-option-selected-color);
     font-weight: var(--wr-option-font-weight);
+
+    &:hover {
+      background: var(--wr-option-selected-bg);
+    }
   }
 
   &--disabled {
