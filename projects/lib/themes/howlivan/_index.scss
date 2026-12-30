@@ -288,6 +288,10 @@ $gloss: (inset 1px 1px rgb(255 255 255 / 50%), inset -1px -1px rgb(0 0 0 / 50%))
 // A line cut into the page: the shade over the light.
 $groove: linear-gradient(#{$lo} 50%, #{$hi} 0);
 
+// A line of 1px is one half of the groove: the shade in light, and in dark the
+// light, since the shade is lost there.
+$etch: light-dark(#{$lo}, #{$hi});
+
 // A thin line that holds on the page as well as on paper: the hair is lost on
 // the grey.
 $rule: color-mix(in srgb, #{$line} 45%, transparent);
@@ -2178,7 +2182,7 @@ $own-fill: '.wr-tag, .wr-badge, .wr-alert, .wr-btn:not(#{$ghost}), .wr-chip, .wr
 }
 
 #{$scope} .wr-anchor {
-  --wr-anchor-border: #{$lo};
+  --wr-anchor-border: #{$etch};
   --wr-anchor-link-radius: 0px;
   --wr-anchor-link-color: #{$ink};
   --wr-anchor-link-hover-color: #{$main-ink};
@@ -2571,7 +2575,7 @@ $edge-shade: rgb(0 0 0 / 34%);
 
 #{$scope} .wr-page-header {
   --wr-page-header-title-font-weight: 700;
-  --wr-page-header-border: #{$lo};
+  --wr-page-header-border: #{$etch};
 }
 
 #{$scope} .wr-result {
@@ -2644,7 +2648,7 @@ $edge-shade: rgb(0 0 0 / 34%);
 }
 
 #{$scope} .wr-collapse {
-  --wr-collapse-border: #{$lo};
+  --wr-collapse-border: #{$etch};
   --wr-collapse-radius: 0px;
   --wr-collapse-header-font-weight: 400;
   --wr-collapse-header-hover-bg: #{$hi2};
@@ -3175,7 +3179,7 @@ $title-bar: #{$bar} 3px 3px / calc(100% - 6px) 1.625rem no-repeat;
 
 // A line across the page is the shade: it shows on the page and on paper.
 #{$scope} .wr-divider {
-  --wr-border-base: #{$lo};
+  --wr-border-base: #{$etch};
 }
 
 #{$scope} .wr-toolbar {
@@ -3223,9 +3227,14 @@ $title-bar: #{$bar} 3px 3px / calc(100% - 6px) 1.625rem no-repeat;
 }
 
 #{$scope} .wr-timeline-item {
-  --wr-timeline-item-connector: #{$lo};
+  --wr-timeline-item-connector: linear-gradient(90deg, #{$lo} 50%, #{$hi} 0);
+  --wr-timeline-item-connector-width: 2px;
   --wr-timeline-item-dot-color: #{$main};
   --wr-timeline-item-dot-halo: #{$page};
+}
+
+#{$scope} .wr-timeline--horizontal .wr-timeline-item {
+  --wr-timeline-item-connector: #{$groove};
 }
 
 #{$scope} .wr-color-picker {
