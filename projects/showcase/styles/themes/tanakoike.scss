@@ -11,15 +11,12 @@
   --ngwr-tab-active: var(--wr-color-primary-ink);
   --ngwr-nav-active-bg: var(--wr-tanakoike-kraft);
   --ngwr-nav-active-hover-bg: var(--wr-tanakoike-kraft);
+  // The current section is printed on cardboard, which is light in both schemes.
+  --ngwr-nav-active-ink: var(--wr-tanakoike-coal);
   // Burgundy is the main action and what is on, never the pointer.
   --ngwr-hover-edge: var(--wr-color-on-surface);
   --ngwr-hover-bg: var(--wr-color-hover);
   --ngwr-hover-ink: var(--wr-color-on-surface);
-
-  // The current section is printed on cardboard, which is light in both schemes.
-  ngwr-header a {
-    --ngwr-tab-active: var(--wr-tanakoike-coal);
-  }
 
   // The site's own navigation lies on the page, where the theme makes a menu
   // a sheet of cardboard: here the current row is the cardboard.

@@ -11,14 +11,10 @@
   --ngwr-tab-active: var(--wr-color-primary-ink);
   --ngwr-nav-active-bg: var(--wr-color-primary);
   --ngwr-nav-active-hover-bg: var(--wr-color-primary);
+  --ngwr-nav-active-ink: var(--wr-color-primary-contrast);
   --ngwr-hover-edge: var(--wr-border-strong);
   --ngwr-hover-bg: var(--wr-color-fill);
   --ngwr-hover-ink: var(--wr-color-on-surface);
-
-  // The current section is a plane of blue, as the current row beside it.
-  ngwr-header a {
-    --ngwr-tab-active: var(--wr-color-primary-contrast);
-  }
 
   // The green needs a margin around its rows, and the titles a wider column
   // for it.

@@ -12,14 +12,10 @@
   --ngwr-tab-active: var(--wr-color-primary-ink);
   --ngwr-nav-active-bg: var(--wr-color-primary);
   --ngwr-nav-active-hover-bg: var(--wr-color-primary);
+  --ngwr-nav-active-ink: var(--wr-color-primary-contrast);
   --ngwr-hover-edge: var(--wr-border-strong);
   --ngwr-hover-bg: var(--wr-color-hover);
   --ngwr-hover-ink: var(--wr-color-on-surface);
-
-  // The current section is a plane of blue, as the current row beside it.
-  ngwr-header a {
-    --ngwr-tab-active: var(--wr-color-primary-contrast);
-  }
 
   // White is for what is read or typed into, so a demo lies on the page. A
   // chart keeps its paper: its colours are measured on white.
