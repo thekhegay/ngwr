@@ -2007,6 +2007,8 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 #{$scope} .wr-timeline-item {
   --wr-timeline-item-connector: #{$route};
   --wr-timeline-item-connector-width: 8px;
+  // The ring of a station is the line itself, which so does not break there.
+  --wr-timeline-item-dot-halo: #{$route};
 }
 
 // A card is a hair, so it does not argue with the controls in it.
@@ -2211,16 +2213,8 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 }
 
 // A ring and a halo are the colour of what they lie on.
-#{$scope} .wr-timeline-item {
-  --wr-timeline-item-dot-halo: #{$page};
-}
-
 #{$scope} .wr-card .wr-avatar-group {
   --wr-avatar-group-ring-color: #{$card};
-}
-
-#{$scope} .wr-card .wr-timeline-item {
-  --wr-timeline-item-dot-halo: #{$card};
 }
 
 // Square bars for the hue and the alpha.
@@ -2231,4 +2225,9 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 // A share of a funnel stands on a label with the corners of the theme.
 #{$scope} .wr-funnel-chart {
   --wr-funnel-chart-gap-label-radius: 0px;
+}
+
+// The first line of an event is as high as the middle of its marker asks.
+#{$scope} .wr-timeline-item__time {
+  --wr-timeline-item-time-line-height: 1rem;
 }
