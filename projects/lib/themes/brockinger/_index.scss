@@ -1242,6 +1242,11 @@ $group-not: ':has(.wr-form-field), .wr-schema-form__array > *';
   --wr-knob-linecap: butt;
 }
 
+// The handle is a circle, which would round the end of the arc again.
+#{$scope} .wr-knob__surface {
+  --wr-knob-handle-radius: 0px;
+}
+
 #{$scope} .wr-gauge {
   --wr-gauge-linecap: butt;
 }
