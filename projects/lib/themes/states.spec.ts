@@ -598,7 +598,7 @@ describe('a closed trigger under the keyboard', () => {
     }
   });
 
-  it.each(['rodkovsky'])('%s draws the shadow its field has at work', theme => {
+  it.each(['rodkovsky', 'tufte'])('%s draws the shadow its field has at work', theme => {
     for (const [block, selector] of TRIGGERS) {
       const trigger = themeSheet(theme).of(selector);
       expect(trigger.get('--wr-focus-ring-shadow'), selector).toBe(`var(--wr-${block}-focus-shadow)`);
