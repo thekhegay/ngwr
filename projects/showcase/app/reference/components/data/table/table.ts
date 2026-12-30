@@ -699,6 +699,7 @@ protected onFilter(change: WrTableFilterChange): void {
     amountFilter: `<wr-table [columns]="columns" [items]="rows()" (filterChange)="onFilter($event)">
   <ng-template wrTableColumnFilter="amount" let-value="value" let-apply="apply">
     <wr-input-number
+      mode="number"
       size="sm"
       ariaLabel="Amount from"
       placeholder="From"
@@ -706,6 +707,7 @@ protected onFilter(change: WrTableFilterChange): void {
       (valueChange)="apply(amountRange($event, value?.to ?? null))"
     />
     <wr-input-number
+      mode="number"
       size="sm"
       ariaLabel="Amount to"
       placeholder="To"
