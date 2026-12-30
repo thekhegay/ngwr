@@ -661,6 +661,32 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-brockinger-toggle-color: #{$red};
 }
 
+// A choice has no fill of its own: its name stays on the paper, in ink.
+#{$scope} .wr-form-item--error :is(.wr-checkbox, .wr-radio, .wr-switch) {
+  --wr-brockinger-field-ink: #{$ink};
+}
+
+// What stands on the red of a wrong field and paints with the roles of the page
+// takes the label colour of the red: icons, hints, the sign of a number. A drop
+// zone under a file is grey, and keeps its own.
+$flush: '.wr-input-number, .wr-cascader, .wr-tree--combobox';
+
+#{$scope} .wr-form-item--error :is(#{$flush}, .wr-date-picker, .wr-date-range-picker),
+#{$scope} .wr-form-item--error .wr-file-upload:not(.wr-file-upload--dragging) .wr-file-upload__zone,
+#{$scope}
+  .wr-form-field.wr-form-field--invalid:not(:has(.wr-form-field), .wr-schema-form__array > *)
+  :is(#{$flush}, .wr-date-picker, .wr-date-range-picker, .wr-knob),
+#{$scope}
+  .wr-form-field.wr-form-field--invalid:not(:has(.wr-form-field), .wr-schema-form__array > *)
+  .wr-file-upload:not(.wr-file-upload--dragging)
+  .wr-file-upload__zone,
+#{$scope} :is(.wr-date-picker.wr-date-picker--invalid, .wr-date-range-picker.wr-date-range-picker--invalid) {
+  --wr-brockinger-muted: #{$on-red};
+  --wr-color-on-surface: #{$on-red};
+  --wr-color-on-surface-muted: #{$on-red};
+  --wr-color-primary-ink: #{$on-red};
+}
+
 $cell-frame: 0 0 0 2px $ink;
 $cell-frame-focus:
   0 0 0 2px $ink,
@@ -866,6 +892,11 @@ $group-not: ':has(.wr-form-field), .wr-schema-form__array > *';
   }
 }
 
+#{$scope} .wr-form-field.wr-form-field--invalid:not(#{$group-not}) .wr-slider {
+  --wr-slider-label: #{$on-red};
+  --wr-slider-mark-label-color: #{$on-red};
+}
+
 // The controls of a cell: flush with it, a prefix or a suffix on the value
 // line, a button of 26px with no frame.
 #{$scope} .wr-form-field .wr-input-group {
@@ -907,6 +938,11 @@ $group-not: ':has(.wr-form-field), .wr-schema-form__array > *';
     --wr-input-otp-bg: #{$ink};
     --wr-input-otp-color: #{$paper};
   }
+}
+
+// The squares stay grey on a red cell, so their dots stay grey ink.
+#{$scope} .wr-form-field.wr-form-field--invalid .wr-input-otp {
+  --wr-color-placeholder: var(--wr-color-gray-5);
 }
 
 // The month is the cell's content, so it leaves its own frame.
@@ -1341,6 +1377,11 @@ $group-not: ':has(.wr-form-field), .wr-schema-form__array > *';
     --wr-alert-close: #{$ink};
     --wr-alert-icon-color: #{$ink};
   }
+}
+
+// The ring stands on the fill of the message, so it takes the colour of the mark.
+#{$scope} .wr-alert .wr-alert__close {
+  --wr-focus-ring-color: var(--wr-alert-close);
 }
 
 @each $name in (success, warning, danger) {
