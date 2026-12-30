@@ -438,6 +438,11 @@ $off: ':is([disabled], :disabled, .wr-btn--aria-disabled):not(.wr-btn--loading)'
   }
 }
 
+// The lift is for capitals: an arrow is drawn in the middle already.
+#{$scope} .wr-pagination .wr-pagination__nav .wr-pagination__nav-btn.wr-btn {
+  --wr-btn-label-shift: #{lift(0px)};
+}
+
 // The pages of a pagination carry no frame: the current one is the plate.
 #{$scope} .wr-pagination .wr-pagination__nav .wr-btn:not(#{$off}) {
   @include paint($ink, transparent, transparent, none);
