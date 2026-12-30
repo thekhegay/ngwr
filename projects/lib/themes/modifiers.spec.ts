@@ -49,6 +49,7 @@ const KEPT_BY: Readonly<Record<string, readonly string[]>> = {
   oxendrup: [],
   // The stripes of a slider read two colours of the theme, and a disabled one turns both.
   dreybass: ['slider--disabled --wr-slider-fill'],
+  wisskho: [],
 };
 
 /** `[block, modifier, hook]` of every hook a component's own modifier sets. */
