@@ -60,6 +60,9 @@ function contrast(a: string, b: string): number {
   return (high + 0.05) / (low + 0.05);
 }
 
+/** What a reader marks as strong is the one bold thing. */
+const STRONG = '--wr-editor-content-strong-font-weight';
+
 describe('imhof hooks', { timeout: COMPILE_TIMEOUT }, () => {
   it.each(HOOKS)('%s declares %s as %s', (entry, hook, value) => {
     const declaring = sheet(entry).filter(rule => !rule.media && declarations(rule.body).has(hook));
@@ -184,7 +187,8 @@ describe('imhof theme', { timeout: COMPILE_TIMEOUT }, () => {
     }
     for (const rule of themed) {
       for (const [property, value] of declarations(rule.body)) {
-        if (/-(font-)?weight$/.test(property)) expect(value, `${rule.selector} ${property}`).toBe('400');
+        if (/-(font-)?weight$/.test(property))
+          expect(value, `${rule.selector} ${property}`).toBe(property === STRONG ? '700' : '400');
         if (property.endsWith('-font-family') && property !== '--wr-font-family-base') {
           expect(value, `${rule.selector} ${property}`).toBe('var(--wr-imhof-serif)');
         }
