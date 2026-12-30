@@ -146,6 +146,15 @@ export class WrPaginationHarness extends ComponentHarness {
   }
 
   /**
+   * Whether the pager is `compact`: the range and two arrows. It has no page
+   * cells, so {@link getPages} answers `[]` and the current and total page
+   * reads throw.
+   */
+  async isCompact(): Promise<boolean> {
+    return (await this.host()).hasClass('wr-pagination--compact');
+  }
+
+  /**
    * Whether the whole control refuses interaction.
    *
    * Read from the host modifier, because a `role="navigation"` landmark has no ARIA

@@ -1187,6 +1187,12 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
   readonly paginationSize = input<WrPaginationSize>('md');
 
   /**
+   * The pager as the range and two arrows: `compact` of `<wr-pagination>`.
+   * @default false
+   */
+  readonly paginationCompact = input(false, { transform: coerceBooleanProperty });
+
+  /**
    * Accessible name of the pager's navigation landmark. `null` keeps the generic
    * `pagination.label`. Set it when the page holds more than one pager, so each
    * landmark has its own name: two tables on one page, or a table in a dialog
