@@ -368,6 +368,10 @@
       // calibrated against. Bare measured 4.17:1 light / 3.65:1 dark.
       color: var(--wr-cascader-opt-active-color);
       font-weight: var(--wr-cascader-opt-active-font-weight);
+
+      &:hover {
+        background: var(--wr-cascader-opt-active-bg);
+      }
     }
 
     // The column clips what leaves its padding, so the ring stays inside it.
