@@ -679,6 +679,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   .wr-select__trigger {
     @include trigger-ring(1px);
   }
+
+  // Read only there is no border to add to the halo, so the shadow stays.
+  &.wr-select--readonly .wr-select__trigger {
+    --wr-focus-ring-shadow: var(--wr-select-focus-shadow);
+  }
 }
 
 // A cascader and a tree draw their trigger with a 1px line of their own: the
