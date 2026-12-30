@@ -418,6 +418,9 @@ describe('wisskho theme', { timeout: COMPILE_TIMEOUT }, () => {
       expect(themeOf('.wr-sidebar:dir(rtl)').get('--wr-sidebar-shadow')).toBe(`inset 2px 0 0 0 ${LINE}`);
       expect(menu.get('--wr-sidebar-row-height')).toBe('2.875rem');
       expect(menu.get('--wr-sidebar-row-radius')).toBe('0px');
+      // Rows run edge to edge, and only the slots above and below them keep an inset.
+      expect(menu.get('--wr-sidebar-padding')).toMatch(/ 0$/);
+      expect(menu.get('--wr-sidebar-slot-padding')).toBe('var(--wr-space-lg)');
     });
 
     it('marks the current row black with a white word in light, and yellow with a black one in dark', () => {
@@ -625,6 +628,24 @@ describe('wisskho theme', { timeout: COMPILE_TIMEOUT }, () => {
     for (const surface of ['.wr-card', '.wr-dialog-panel', '.wr-drawer__panel', '.wr-popover-overlay']) {
       expect(card[0].selector).toContain(surface);
     }
+  });
+
+  it('closes the fill of a slider and of a bar that runs with no end with the line they lie over', () => {
+    const sides = (fill = ''): number => fill.split(`${LINE} 2px`).length - 1;
+    const slider = themeOf('.wr-slider').get('--wr-slider-fill');
+    const running = themeOf('.wr-progress.wr-progress--indeterminate').get('--wr-progress-bar');
+    for (const fill of [slider, running]) {
+      expect(sides(fill)).toBe(2);
+      expect(fill).toContain('linear-gradient(90deg,');
+    }
+  });
+
+  it('draws plain bars and the swatch of their chip in one colour, and leaves a series its own', () => {
+    const plain = 'light-dark(#1b1b1b, #8a8a82)';
+    for (const part of ['.wr-bar-chart:not(.wr-bar-chart--series)', '.wr-bar-chart__tooltip']) {
+      expect(setting(part, '--wr-chart-1').map(set => set.get('--wr-chart-1'))).toEqual([plain]);
+    }
+    expect(themeOf('.wr-bar-chart').has('--wr-chart-1')).toBe(false);
   });
 
   it('keeps a bar straight on an axis of 3px, parts a pile by 2px and draws a line with straight ends', () => {

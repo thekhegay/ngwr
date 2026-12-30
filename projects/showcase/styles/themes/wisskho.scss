@@ -32,8 +32,10 @@
   }
 
   // The line at the end of the menu is the column's, drawn above.
+  // The column has a gutter of its own, so a row keeps the common inset.
   ngwr-sidebar .wr-sidebar {
     --wr-sidebar-shadow: none;
+    --wr-sidebar-row-padding-x: var(--wr-space-sm);
   }
 
   // A demo stands on a card, so what reads the ground under it reads the card.
