@@ -1839,6 +1839,12 @@ $foot-ring:
   --wr-statistic-hover-bg: #{$silver};
 }
 
+// The words of a change are deepened on the fill of a chosen statistic.
+#{$scope} .wr-statistic--pressed {
+  --wr-statistic-delta-up-color: color-mix(in srgb, var(--wr-color-success-ink) 75%, #{$ink});
+  --wr-statistic-delta-down-color: color-mix(in srgb, var(--wr-color-danger-ink) 75%, #{$ink});
+}
+
 // A tag is a small capsule in the line.
 $tinted: ();
 
@@ -1904,7 +1910,7 @@ $tinted: ();
   }
 
   // A count is the lamp with a number in it.
-  &.wr-badge--count:not([class*='wr-badge--success'], [class*='wr-badge--warning']) {
+  &.wr-badge--count:not([class*='wr-badge--success'], [class*='wr-badge--warning'], .wr-badge--outlined) {
     --wr-badge-bg: #{$red};
     --wr-badge-color: #{$on-red};
     --wr-badge-border: #{$page};

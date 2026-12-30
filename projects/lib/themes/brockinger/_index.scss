@@ -1550,6 +1550,12 @@ $group-not: ':has(.wr-form-field), .wr-schema-form__array > *';
   --wr-statistic-label-font-weight: 700;
 }
 
+// The words of a change are deepened on the fill of a chosen statistic.
+#{$scope} .wr-statistic--pressed {
+  --wr-statistic-delta-up-color: color-mix(in srgb, var(--wr-color-success-ink) 75%, #{$ink});
+  --wr-statistic-delta-down-color: color-mix(in srgb, var(--wr-color-danger-ink) 75%, #{$ink});
+}
+
 // A tag with no colour is the neutral fill. A coloured one is solid by
 // default, and its two pale variants are an outline and the same solid.
 $tinted: ();
@@ -1564,6 +1570,7 @@ $tinted: ();
 }
 
 #{$scope} .wr-tag {
+  --wr-tag-loading-opacity: 1;
   --wr-tag-selected-bg: #{$ink};
   --wr-tag-selected-border: #{$ink};
   --wr-tag-selected-color: #{$paper};
