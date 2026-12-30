@@ -690,7 +690,7 @@ $any-intent: '#{intent(primary)}, #{intent(success)}, #{intent(warning)}, #{inte
 #{$scope} .wr-btn.wr-editor__tool {
   @include dotted(-3px);
 
-  &:not(#{$off}, .wr-btn--pressed) {
+  &:not(#{$off}, .wr-btn--pressed, .wr-editor__tool--active) {
     @include paint($ink, transparent);
     @include relief(none);
 
@@ -746,7 +746,8 @@ $any-intent: '#{intent(primary)}, #{intent(success)}, #{intent(warning)}, #{inte
   }
 }
 
-#{$scope} .wr-event-calendar .wr-event-calendar__view.wr-btn[aria-pressed='true']:not(#{$off}) {
+#{$scope} .wr-event-calendar .wr-event-calendar__view.wr-btn[aria-pressed='true']:not(#{$off}),
+#{$scope} .wr-editor .wr-btn.wr-editor__tool--active:not(#{$off}) {
   &,
   &:hover,
   &:active {
@@ -1234,8 +1235,6 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-editor-shadow: var(--wr-howlivan-ring);
   --wr-editor-toolbar-bg: #{$page};
   --wr-editor-toolbar-border: #{$lo};
-  --wr-editor-tool-active-bg: #{$check};
-  --wr-editor-tool-active-color: #{$ink};
   --wr-corners: 0px;
 
   &.wr-editor--disabled {

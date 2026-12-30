@@ -228,19 +228,40 @@ $move: '.wr-transfer__move';
   }
 }
 
-// So is the current view of an event calendar, a segment of its group. The
-// intent filter is repeated for the same reason.
+// The views of an event calendar are a segmented: flat in the well, and the
+// current one a raised key. The intent filter is repeated to outrank the rules
+// of a group.
 #{$scope}
   .wr-event-calendar
   .wr-btn-group
-  > .wr-event-calendar__view.wr-btn[aria-pressed='true']:not(#{$ghost}, #{$outlined}) {
+  > .wr-event-calendar__view.wr-btn[aria-pressed='false']:not(#{$ghost}) {
+  --wr-btn-color: var(--wr-color-on-surface-muted);
+  --wr-btn-bg: var(--wr-ramsive-inset);
+  --wr-btn-shadow: none;
+
+  &:hover,
+  &:active {
+    --wr-btn-color: var(--wr-color-on-surface);
+    --wr-btn-bg: var(--wr-ramsive-inset);
+    --wr-btn-shadow: none;
+  }
+}
+
+// So is a tool of an editor that is on.
+#{$scope}
+  .wr-event-calendar
+  .wr-btn-group
+  > .wr-event-calendar__view.wr-btn[aria-pressed='true']:not(#{$ghost}, #{$outlined}),
+#{$scope} .wr-editor .wr-btn.wr-editor__tool--active:not(:disabled) {
   &,
   &:hover,
   &:active {
     --wr-btn-color: var(--wr-color-on-surface);
-    --wr-btn-bg: var(--wr-ramsive-key-pressed);
+    --wr-btn-bg: var(--wr-ramsive-key);
     --wr-btn-border: var(--wr-ramsive-edge);
-    --wr-btn-shadow: var(--wr-ramsive-pressed);
+    --wr-btn-shadow: var(--wr-ramsive-highlight), var(--wr-ramsive-shadow-key);
+    --wr-btn-group-segment-shadow: var(--wr-btn-shadow);
+    --wr-btn-group-raised-shadow: var(--wr-btn-shadow);
     --wr-btn-active-translate: none;
   }
 }

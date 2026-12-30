@@ -605,7 +605,8 @@ $large: ".wr-btn--lg, [size='lg']";
   }
 }
 
-#{$scope} .wr-event-calendar .wr-event-calendar__view.wr-btn[aria-pressed='true']:not(#{$off}) {
+#{$scope} .wr-event-calendar .wr-event-calendar__view.wr-btn[aria-pressed='true']:not(#{$off}),
+#{$scope} .wr-editor .wr-btn.wr-editor__tool--active:not(#{$off}) {
   &,
   &:hover,
   &:active {
@@ -924,8 +925,6 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-editor-shadow: var(--wr-ratzlaff-well-shadow);
   --wr-editor-toolbar-bg: var(--wr-ratzlaff-chrome);
   --wr-editor-toolbar-border: var(--wr-ratzlaff-chrome-edge);
-  --wr-editor-tool-active-bg: #{$main-soft};
-  --wr-editor-tool-active-color: #{$main-ink};
 
   &.wr-editor--disabled {
     --wr-editor-bg: #{$sunk};

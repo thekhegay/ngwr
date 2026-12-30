@@ -588,7 +588,23 @@ $large: ".wr-btn--lg, [size='lg']";
   &:hover,
   &:active {
     --wr-btn-font-style: italic;
-    @include paint($ink, $sunk, $ink);
+    @include paint($ink, linear-gradient(#{$red}, #{$red}) center bottom 0.25rem / calc(100% - 1.375rem) 1.5px no-repeat, $line);
+  }
+}
+
+// A tool that is on is ruled in red under its glyph, as a chosen word is.
+#{$scope} .wr-editor .wr-btn.wr-editor__tool--active:not(#{$off}) {
+  --wr-editor-tool-mark: 0px;
+
+  &,
+  &:hover,
+  &:active {
+    @include paint($ink, linear-gradient(#{$red}, #{$red}) center bottom 0.1875rem / calc(100% - 0.75rem) 1.5px no-repeat, transparent);
+  }
+
+  // Forced colors drop the rule, and the bar of the tool takes its place.
+  @media (forced-colors: active) {
+    --wr-editor-tool-mark: 2px;
   }
 }
 
@@ -924,8 +940,6 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-editor-shadow: none;
   --wr-editor-toolbar-bg: transparent;
   --wr-editor-toolbar-border: #{$hair};
-  --wr-editor-tool-active-bg: #{$sunk};
-  --wr-editor-tool-active-color: #{$ink};
 
   &.wr-editor--disabled {
     --wr-editor-bg: #{$sunk};
