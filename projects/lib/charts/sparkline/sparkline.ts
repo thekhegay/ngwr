@@ -30,7 +30,7 @@ interface Point {
 const at = (point: Point): string => `${point.x.toFixed(2)} ${point.y.toFixed(2)}`;
 
 /**
- * Tiny inline trend line. SVG path drawn from `[data]: number[]` — no
+ * Tiny inline trend line. SVG path drawn from `[data]` — no
  * axes, no labels, just the shape. Optional area fill + tip dot.
  *
  * The line is the first colour of the chart palette (`--wr-chart-1`) unless `color`
@@ -67,11 +67,11 @@ export class WrSparkline {
    * The values, left to right. Evenly spaced — a sparkline carries no x axis, so
    * pass an already-ordered series rather than points with their own timestamps.
    *
-   * A reading that is not a finite number, `NaN` or `null`, keeps its place and is a
+   * A reading that is `null` or not a finite number keeps its place and is a
    * gap: the line breaks across it, the points after it stay where they belong, and it
    * has no tooltip and no row in the data table.
    */
-  readonly data = input<readonly number[]>([]);
+  readonly data = input<readonly (number | null)[]>([]);
 
   /**
    * Accessible name. A sparkline usually sits beside the number it summarises, where

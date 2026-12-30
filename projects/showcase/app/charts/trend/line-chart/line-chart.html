@@ -164,6 +164,19 @@
     </ngwr-doc-snippet>
   </ngwr-doc-section>
   <ngwr-doc-section
+    title="Gaps"
+    description="`null` is a missing reading: the line breaks there, the tooltip leaves it out and its table cell is empty. It is never drawn as zero."
+  >
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.gaps },
+        { label: 'TS', language: 'angular-ts', code: snippets.gapsTs },
+      ]"
+    >
+      <wr-line-chart style="width: 100%" ariaLabel="Response time, ms" [series]="outage" [xLabels]="xLabels" />
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+  <ngwr-doc-section
     title="Refetching"
     description='`loadingMode="auto"` keeps the drawn lines while new data is on its way and runs a thin bar along the top, so a polled chart does not blink. The first load still shows the message. Every chart takes it.'
   >

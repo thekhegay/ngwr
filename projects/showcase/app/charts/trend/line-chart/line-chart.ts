@@ -77,6 +77,8 @@ export default class LineChartPageComponent {
 
   protected readonly usd = (value: number): string => this.usdFormat.format(value);
 
+  protected readonly outage: readonly WrLineSeries[] = [{ label: 'p95', data: [182, 190, null, null, 196, 188, 179] }];
+
   protected readonly latency = signal<readonly WrLineSeries[]>([
     { label: 'p95', data: [182, 190, 174, 210, 196, 188, 179] },
   ]);
@@ -92,6 +94,10 @@ export default class LineChartPageComponent {
   }
 
   protected readonly snippets = {
+    gaps: `<wr-line-chart ariaLabel="Response time, ms" [series]="series" [xLabels]="xLabels" />`,
+    gapsTs: `protected readonly series: WrLineSeries[] = [
+  { label: 'p95', data: [182, 190, null, null, 196, 188, 179] },
+];`,
     refetch: `<wr-line-chart
   ariaLabel="Response time, ms"
   loadingMode="auto"
@@ -165,7 +171,7 @@ usd = (value: number): string => usdFormat.format(value);`,
 
   protected readonly typeSnippet = `interface WrLineSeries {
   label: string;
-  data: readonly number[];
+  data: readonly (number | null)[];
   color?: string;
 }`;
 
@@ -176,9 +182,8 @@ usd = (value: number): string => usdFormat.format(value);`,
     { name: 'label', description: 'Legend label.', type: 'string', required: true, sub: true },
     {
       name: 'data',
-      description:
-        'Y values, evenly spaced along the x axis. A non-finite value (`NaN`) is a hole: the line breaks there.',
-      type: 'readonly number[]',
+      description: 'Y values, evenly spaced along the x axis. `null` is a gap: the line breaks there.',
+      type: 'readonly (number | null)[]',
       required: true,
       sub: true,
     },

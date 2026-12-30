@@ -10,7 +10,7 @@ import { WrSparkline } from './sparkline';
   template: `<wr-sparkline ariaLabel="Latency" dataTable [data]="data()" [showArea]="showArea()" />`,
 })
 class Host {
-  readonly data = signal<readonly number[]>([3, 4, Number.NaN, 6, 7]);
+  readonly data = signal<readonly (number | null)[]>([3, 4, null, 6, 7]);
   readonly showArea = signal(false);
 }
 
@@ -34,7 +34,7 @@ describe('WrSparkline gaps', () => {
     [...root().querySelectorAll('.wr-chart-table tbody tr')].map(row =>
       [...row.querySelectorAll('th, td')].map(cell => (cell.textContent ?? '').trim())
     );
-  const set = (data: readonly number[]): void => {
+  const set = (data: readonly (number | null)[]): void => {
     fixture.componentInstance.data.set(data);
     fixture.detectChanges();
   };
@@ -125,7 +125,7 @@ describe('WrSparkline gaps', () => {
   });
 
   it('takes null for a gap, as a chart fed from an API meets it', () => {
-    set([3, null as unknown as number, 5]);
+    set([3, null, 5]);
 
     expect(runs(d('line'))).toEqual([
       [2, 2],
