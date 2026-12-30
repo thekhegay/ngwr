@@ -11,15 +11,10 @@
   --ngwr-tab-active: var(--wr-color-primary-ink);
   --ngwr-nav-active-bg: var(--wr-color-primary);
   --ngwr-nav-active-hover-bg: var(--wr-color-primary);
+  --ngwr-nav-active-ink: var(--wr-color-primary-contrast);
   --ngwr-hover-edge: var(--wr-border-strong);
   --ngwr-hover-bg: var(--wr-color-hover);
   --ngwr-hover-ink: var(--wr-color-on-surface);
-
-  // The current section is a plate of the main colour, as the current row
-  // beside it.
-  ngwr-header a {
-    --ngwr-tab-active: var(--wr-color-primary-contrast);
-  }
 
   // The site clears the fill of a first-level row for the bar it draws in the
   // other themes. A light label needs the fill under it, engraved as in the theme.

@@ -120,13 +120,16 @@
       // `routerLinkActive` toggles this class via partial-match (default),
       // so `/components/button` also lights up "Components" in the nav.
       &--active {
-        --ngwr-header-nav-link-color: var(--ngwr-tab-active, var(--wr-color-on-surface-muted));
+        --ngwr-header-nav-link-color: var(
+          --ngwr-nav-active-ink,
+          var(--ngwr-tab-active, var(--wr-color-on-surface-muted))
+        );
         --ngwr-header-nav-link-bg: var(--ngwr-nav-active-bg, var(--wr-color-fill));
       }
 
       // Still a link (to the section's root), so it still answers the pointer.
       &--active:hover {
-        --ngwr-header-nav-link-color: var(--wr-color-on-surface);
+        --ngwr-header-nav-link-color: var(--ngwr-nav-active-ink, var(--wr-color-on-surface));
         --ngwr-header-nav-link-bg: var(--ngwr-nav-active-hover-bg, var(--wr-color-fill-strong));
       }
     }
@@ -404,12 +407,12 @@
       }
 
       &--active {
-        color: var(--ngwr-tab-active, var(--wr-color-on-surface-muted));
+        color: var(--ngwr-nav-active-ink, var(--ngwr-tab-active, var(--wr-color-on-surface-muted)));
         background: var(--ngwr-nav-active-bg, var(--wr-color-fill));
       }
 
       &--active:hover {
-        color: var(--wr-color-on-surface);
+        color: var(--ngwr-nav-active-ink, var(--wr-color-on-surface));
         background: var(--ngwr-nav-active-hover-bg, var(--wr-color-fill-strong));
       }
     }
