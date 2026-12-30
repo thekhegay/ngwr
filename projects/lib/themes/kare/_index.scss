@@ -1041,6 +1041,15 @@ $bar:
   }
 }
 
+// The hover rules above outweigh the danger edge of a form item, so it is restated.
+#{$scope}
+  .wr-form-item--error
+  :is(.wr-checkbox, .wr-radio):not([class*='--checked'])
+  :is(.wr-checkbox__label .wr-checkbox__box, .wr-radio__label .wr-radio__dot) {
+  --wr-checkbox-border: var(--wr-color-danger);
+  --wr-radio-border: var(--wr-color-danger);
+}
+
 // A straight track of 44 by 22 with a block in it. On, it is the negative.
 #{$scope} .wr-switch {
   --wr-switch-track-width: 2.75rem;
