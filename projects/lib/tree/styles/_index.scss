@@ -460,9 +460,25 @@
       height: 0;
     }
 
+    // A field is not faded: its trigger and chips paint the disabled colours.
     &.wr-tree--disabled {
       --wr-tree-trigger-color: var(--wr-color-on-surface-muted);
       --wr-tree-trigger-bg: var(--wr-color-fill);
+
+      opacity: 1;
+    }
+
+    // On the chip itself, so it wins over a colour set higher up. The fill is
+    // drained and not replaced, since a theme may draw a chip with it.
+    &.wr-tree--disabled .wr-tree__chip {
+      --wr-tree-chip-color: var(--wr-color-on-surface-muted);
+      --wr-tree-chip-more-color: var(--wr-color-on-surface-muted);
+
+      filter: grayscale(1);
+    }
+
+    &.wr-tree--disabled .wr-tree__chip-remove {
+      display: none;
     }
   }
 

@@ -118,8 +118,4 @@
   &:where([rounded]:not([rounded='false'])) &__cell {
     corner-shape: round;
   }
-
-  &--disabled {
-    opacity: var(--wr-disabled-opacity);
-  }
 }

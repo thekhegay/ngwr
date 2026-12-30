@@ -535,9 +535,21 @@
     }
   }
 
+  // Days, arrows and chips fade themselves. A fade on the host too would leave
+  // the chosen date unreadable.
   &--disabled {
     pointer-events: none;
+  }
+
+  &--disabled &__label,
+  &--disabled &__weekdays {
     opacity: var(--wr-disabled-opacity);
+  }
+
+  // The chosen date keeps the colour made for its fill.
+  &--disabled &__day--selected,
+  &--disabled &__chip--selected {
+    color: var(--wr-calendar-accent-contrast);
   }
 
   // Still focusable and browsable, so only the cue changes: a day no longer picks.
