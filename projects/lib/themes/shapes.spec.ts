@@ -91,7 +91,7 @@ describe('a tool that is on and the chosen view of an event calendar', () => {
   });
 
   it('howlivan leaves the tool that is on out of the flat tools', () => {
-    const flat = themeSheet('howlivan').themed.find(rule => /\.wr-btn\.wr-editor__tool:not\(/.test(rule.selector));
+    const flat = themeSheet('howlivan').themed.find(rule => rule.selector.includes('.wr-btn.wr-editor__tool:not('));
     expect(flat?.selector).toContain('.wr-editor__tool--active');
   });
 

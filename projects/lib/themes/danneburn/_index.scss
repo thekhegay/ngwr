@@ -2093,7 +2093,6 @@ $tinted: ();
 }
 
 #{$scope} .wr-speed-dial__trigger {
-
   &:hover:not(:disabled) {
     --wr-speed-dial-bg: #{$ink};
     --wr-speed-dial-color: #{$page};
@@ -2108,7 +2107,6 @@ $tinted: ();
 }
 
 #{$scope} .wr-back-top__button {
-
   &:hover {
     --wr-back-top-color: #{$page};
   }
@@ -2126,7 +2124,6 @@ $tinted: ();
 }
 
 #{$scope} .wr-carousel__nav {
-
   &:hover:not([aria-disabled='true']) {
     --wr-carousel-nav-color: #{$page};
     --wr-carousel-nav-shadow: #{line($ink, var(--wr-danneburn-line))};
@@ -2134,7 +2131,6 @@ $tinted: ();
 }
 
 #{$scope} .wr-carousel__toggle {
-
   &:hover {
     --wr-carousel-toggle-color: #{$page};
     --wr-carousel-toggle-shadow: #{line($ink, var(--wr-danneburn-line))};

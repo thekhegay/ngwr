@@ -588,7 +588,11 @@ $large: ".wr-btn--lg, [size='lg']";
   &:hover,
   &:active {
     --wr-btn-font-style: italic;
-    @include paint($ink, linear-gradient(#{$red}, #{$red}) center bottom 0.25rem / calc(100% - 1.375rem) 1.5px no-repeat, $line);
+    @include paint(
+      $ink,
+      linear-gradient(#{$red}, #{$red}) center bottom 0.25rem / calc(100% - 1.375rem) 1.5px no-repeat,
+      $line
+    );
   }
 }
 
@@ -599,7 +603,11 @@ $large: ".wr-btn--lg, [size='lg']";
   &,
   &:hover,
   &:active {
-    @include paint($ink, linear-gradient(#{$red}, #{$red}) center bottom 0.1875rem / calc(100% - 0.75rem) 1.5px no-repeat, transparent);
+    @include paint(
+      $ink,
+      linear-gradient(#{$red}, #{$red}) center bottom 0.1875rem / calc(100% - 0.75rem) 1.5px no-repeat,
+      transparent
+    );
   }
 
   // Forced colors drop the rule, and the bar of the tool takes its place.

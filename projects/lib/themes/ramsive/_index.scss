@@ -231,10 +231,7 @@ $move: '.wr-transfer__move';
 // The views of an event calendar are a segmented: flat in the well, and the
 // current one a raised key. The intent filter is repeated to outrank the rules
 // of a group.
-#{$scope}
-  .wr-event-calendar
-  .wr-btn-group
-  > .wr-event-calendar__view.wr-btn[aria-pressed='false']:not(#{$ghost}) {
+#{$scope} .wr-event-calendar .wr-btn-group > .wr-event-calendar__view.wr-btn[aria-pressed='false']:not(#{$ghost}) {
   --wr-btn-color: var(--wr-color-on-surface-muted);
   --wr-btn-bg: var(--wr-ramsive-inset);
   --wr-btn-shadow: none;
