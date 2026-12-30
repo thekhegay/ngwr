@@ -884,8 +884,8 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
 $group-not: ':has(.wr-form-field), .wr-schema-form__array > *';
 // What wears a frame of its own on one line, and so takes the red plate.
-$framed: '.wr-input, .wr-select, .wr-cascader, .wr-tree--combobox';
-$disabled: '.wr-input:disabled, .wr-textarea--disabled, .wr-select--disabled, .wr-cascader--disabled, .wr-tree--disabled, .wr-input-otp--disabled';
+$framed: '.wr-input, .wr-textarea, .wr-input-number, .wr-input-group, .wr-date-picker, .wr-date-range-picker, .wr-select, .wr-cascader, .wr-tree--combobox';
+$disabled: '.wr-input:disabled, .wr-textarea--disabled, .wr-select--disabled, .wr-cascader--disabled, .wr-tree--disabled, .wr-input-otp--disabled, .wr-segmented--disabled, .wr-slider--disabled, .wr-knob--disabled, .wr-rating--disabled';
 
 // The label is a sign that stands on the frame of the control: a plate in the
 // colour of the frame, with the hint or the error at the far end of its line.

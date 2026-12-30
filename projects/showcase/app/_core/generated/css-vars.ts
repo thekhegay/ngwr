@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2901 hook(s) across 123 page(s). A property is here only when the
+ * 2904 hook(s) across 123 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 97 declaration(s) are one component setting
@@ -1124,6 +1124,7 @@ export const CSS_VARS = {
       { name: "--wr-cascader-border", default: "var(--wr-border-base)", scope: ".wr-cascader" },
       { name: "--wr-cascader-border-focus", default: "var(--wr-color-primary)", scope: ".wr-cascader" },
       { name: "--wr-cascader-border-hover", default: "var(--wr-border-strong)", scope: ".wr-cascader" },
+      { name: "--wr-cascader-border-style", default: "solid", scope: ".wr-cascader" },
       { name: "--wr-cascader-chevron-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-cascader" },
       { name: "--wr-cascader-chevron-margin", default: "0px", scope: ".wr-cascader" },
       { name: "--wr-cascader-clear-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-cascader" },
@@ -2077,6 +2078,7 @@ export const CSS_VARS = {
     vars: [
       { name: "--wr-input-otp-bg", default: "var(--wr-color-surface)", scope: ".wr-input-otp" },
       { name: "--wr-input-otp-border", default: "var(--wr-border-base)", scope: ".wr-input-otp" },
+      { name: "--wr-input-otp-border-style", default: "solid", scope: ".wr-input-otp" },
       { name: "--wr-input-otp-caret-color", default: "auto", scope: ".wr-input-otp" },
       { name: "--wr-input-otp-cell-font-family", default: "var(--wr-font-family-mono, monospace)", scope: ".wr-input-otp" },
       { name: "--wr-input-otp-cell-font-weight", default: "var(--wr-font-weight-medium)", scope: ".wr-input-otp" },
@@ -3307,6 +3309,7 @@ export const CSS_VARS = {
       { name: "--wr-tree-trigger-border", default: "var(--wr-border-base)", scope: ".wr-tree" },
       { name: "--wr-tree-trigger-border-focus", default: "var(--wr-color-primary)", scope: ".wr-tree" },
       { name: "--wr-tree-trigger-border-hover", default: "var(--wr-border-strong)", scope: ".wr-tree" },
+      { name: "--wr-tree-trigger-border-style", default: "solid", scope: ".wr-tree" },
       { name: "--wr-tree-trigger-color", default: "var(--wr-color-on-surface)", scope: ".wr-tree", overrides: 1 },
       { name: "--wr-tree-trigger-focus-shadow", default: "0 0 0 var(--wr-focus-field-halo-width) var(--wr-focus-field-halo)", scope: ".wr-tree" },
       { name: "--wr-tree-trigger-font-family", default: "var(--wr-font-family-base)", scope: ".wr-tree" },
