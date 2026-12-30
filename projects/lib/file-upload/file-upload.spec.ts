@@ -193,6 +193,19 @@ describe('WrFileUpload', () => {
       expect(rejections().map(r => r.file.name)).toEqual(['huge.png']);
     });
 
+    it('leaves the value alone when every file of a batch is refused', () => {
+      fixture.componentInstance.multiple.set(true);
+      fixture.componentInstance.maxSize.set(100);
+      fixture.detectChanges();
+      choose(file('a.png'), file('b.png'));
+      const before = picked();
+
+      drop(file('huge.png', 'image/png', 5000));
+
+      expect(picked()).toBe(before);
+      expect(rejections().map(r => r.reason)).toEqual(['size']);
+    });
+
     it('rejects the overflow past maxFiles, with a count reason', () => {
       fixture.componentInstance.multiple.set(true);
       fixture.componentInstance.maxFiles.set(2);
