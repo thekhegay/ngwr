@@ -1,10 +1,12 @@
 @switch (loadingForm()) {
   @case ('overlay') {
-    <!-- The status box at the end says the load; these two are its picture. -->
-    <div class="wr-table__loading">
-      <span class="wr-table__sr-only" aria-hidden="true">{{ resolvedLoadingLabel() }}</span>
-      <wr-spinner size="lg" aria-hidden="true" />
-    </div>
+    @if (renderRows().length) {
+      <!-- The status box at the end says the load; these two are its picture. -->
+      <div class="wr-table__loading">
+        <span class="wr-table__sr-only" aria-hidden="true">{{ resolvedLoadingLabel() }}</span>
+        <wr-spinner size="lg" aria-hidden="true" />
+      </div>
+    }
   }
   @case ('bar') {
     <div class="wr-table__loading-bar">
@@ -595,6 +597,17 @@
            the opposite of what `items`'s docs promise. And the veil is translucent,
            so on the documented `[items]="[]" [loading]="true"` pair the row read
            "No data" through the spinner. -->
+      <!-- With no rows the veil would cover the header alone, so it takes a row of its own. -->
+      @if (loadingForm() === 'overlay' && !renderRows().length) {
+        <tr>
+          <td class="wr-table__loading-room" [attr.colspan]="totalCols()">
+            <div class="wr-table__loading wr-table__loading--room" [style.inline-size.px]="emptyWidth()">
+              <span class="wr-table__sr-only" aria-hidden="true">{{ resolvedLoadingLabel() }}</span>
+              <wr-spinner size="lg" aria-hidden="true" />
+            </div>
+          </td>
+        </tr>
+      }
       @if (!loading() && !renderRows().length) {
         <tr>
           <td class="wr-table__empty" [attr.colspan]="totalCols()">
