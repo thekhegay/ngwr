@@ -139,6 +139,10 @@ describe('WrTable rows under rowKey', () => {
     await settle();
 
     expect(buttons()).toHaveLength(5);
+    // A key that reads like a place in the body.
+    host.items.set([{ ...user(1), id: 'r2' } as unknown as User, nameless, nameless]);
+    await settle();
+    expect(buttons()).toHaveLength(3);
     expect(warn).not.toHaveBeenCalled();
     warn.mockRestore();
   });

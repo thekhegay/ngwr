@@ -1317,7 +1317,8 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
 
   protected onPagerPage(page: number): void {
     // The pager clamps its own number after the data shrinks and reports it; that is not a reader action.
-    if (page === this.shownPage()) {
+    const last = Math.max(1, Math.ceil(this.resolvedTotal() / this.currentPageSize()));
+    if (page === this.shownPage() || this.page() > last) {
       if (page !== this.page()) this.page.set(page);
       return;
     }
@@ -1539,13 +1540,14 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
       const edit = this.editing();
       if (!edit) return;
       const row = edit.row();
-      const column = this.cellColumns().some(c => c.key === edit.key && c.editTemplate);
+      const column = this.cellColumns().find(c => c.key === edit.key && c.editTemplate);
       if (column && this.dataRows().some(entry => entry.row === row)) return;
       const keyed = this.rowKey() !== null;
       const kept = column
         ? this.renderRows().find(
             (entry): entry is Extract<RenderRow, { kind: 'row' }> =>
-              entry.kind === 'row' && (entry.row === row || (keyed && entry.track === edit.track))
+              entry.kind === 'row' &&
+              (entry.row === row || (keyed && entry.track === edit.track && this.cellEditable(entry.row, column)))
           )
         : undefined;
       const shown = !!kept && this.dataRows().includes(kept);
@@ -3457,7 +3459,7 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
       }
       // A key already taken falls back to the object, and a repeated object to the place.
       let track: unknown = this.rowKeyOf(entry.row) ?? entry.row;
-      if (taken.has(track)) track = taken.has(entry.row) ? entry.id : entry.row;
+      if (taken.has(track)) track = taken.has(entry.row) ? Symbol.for(`wr-table ${entry.id}`) : entry.row;
       taken.add(track);
       return { ...entry, track };
     });

@@ -470,6 +470,18 @@ describe('WrTable inline editing', () => {
       expect(host.edits).toEqual([{ row: host.items()[0], key: 'price', value: 501, previous: 10 }]);
     });
 
+    it('drops the edit when the new object may no longer be edited', async () => {
+      host.editable.set(row => row.price < 500);
+      await settle();
+      await dblclick(cell(0, 'Name'));
+      await type(editor('name-editor'), 'Renamed');
+      host.items.set([{ ...product(1), price: 500 }, product(2)]);
+      await settle();
+
+      expect(editingCells()).toEqual([]);
+      expect(host.edits).toEqual([]);
+    });
+
     it('commits an edit whose row new data pushes out of the virtual window', async () => {
       host.items.set(Array.from({ length: 200 }, (_, i) => product(i + 1)));
       host.virtual.set(true);
