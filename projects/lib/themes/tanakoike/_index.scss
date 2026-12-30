@@ -2543,3 +2543,91 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     --wr-command-palette-option-radius: var(--wr-border-radius-sm) 0 0 var(--wr-border-radius-sm);
   }
 }
+
+// What floats over a page or a picture is a button of the theme: its shape,
+// its line and its shadow.
+
+#{$scope} .wr-speed-dial {
+  --wr-speed-dial-bg: #{$main};
+  --wr-speed-dial-color: #{$on-main};
+  --wr-speed-dial-shadow: #{brush($main, 2px)};
+  --wr-speed-dial-action-bg: #{$paper};
+  --wr-speed-dial-action-color: #{$ink};
+  --wr-speed-dial-action-border: #{$line};
+  --wr-speed-dial-action-shadow: #{brush($line, 1px)};
+  --wr-speed-dial-action-hover-bg: #{$tint};
+  --wr-speed-dial-action-hover-color: #{$ink};
+  --wr-speed-dial-action-hover-border: #{$line};
+}
+
+#{$scope} .wr-speed-dial__trigger {
+  --wr-speed-dial-radius: #{$ball};
+
+  &:hover:not(:disabled) {
+    --wr-speed-dial-bg: var(--wr-color-primary-dark);
+    --wr-speed-dial-shadow: #{brush(var(--wr-color-primary-dark), 2px)};
+  }
+}
+
+#{$scope} .wr-speed-dial__action {
+  --wr-speed-dial-action-radius: #{$ball};
+}
+
+#{$scope} .wr-back-top {
+  --wr-back-top-bg: #{$main};
+  --wr-back-top-hover-bg: var(--wr-color-primary-dark);
+  --wr-back-top-color: #{$on-main};
+  --wr-back-top-shadow: #{brush($main, 2px)};
+}
+
+#{$scope} .wr-back-top__button {
+  --wr-back-top-radius: #{$ball};
+
+  &:hover {
+    --wr-back-top-shadow: #{brush(var(--wr-color-primary-dark), 2px)};
+  }
+}
+
+#{$scope} .wr-carousel {
+  --wr-carousel-nav-bg: #{$paper};
+  --wr-carousel-nav-color: #{$ink};
+  --wr-carousel-nav-shadow: #{brush($line, 2px)};
+  --wr-carousel-nav-hover-bg: #{$tint};
+  --wr-carousel-toggle-bg: #{$paper};
+  --wr-carousel-toggle-color: #{$ink};
+  --wr-carousel-toggle-shadow: #{brush($line, 2px)};
+  --wr-carousel-toggle-hover-bg: #{$tint};
+}
+
+#{$scope} .wr-carousel__nav {
+  --wr-carousel-nav-radius: #{$ball};
+
+  &:hover:not([aria-disabled='true']) {
+    --wr-carousel-nav-color: #{$ink};
+    --wr-carousel-nav-shadow: #{brush($line, 2px)};
+  }
+}
+
+#{$scope} .wr-carousel__toggle {
+  --wr-carousel-toggle-radius: #{$ball};
+
+  &:hover {
+    --wr-carousel-toggle-color: #{$ink};
+    --wr-carousel-toggle-shadow: #{brush($line, 2px)};
+  }
+}
+
+#{$scope} .wr-compare {
+  --wr-compare-handle-bg: #{$paper};
+  --wr-compare-handle-color: #{$ink};
+  --wr-compare-handle-shadow: #{brush($line, 2px)};
+}
+
+#{$scope} .wr-compare__handle {
+  --wr-compare-handle-radius: #{$ball};
+}
+
+#{$scope} .wr-image-cropper {
+  --wr-image-cropper-handle-bg: #{$paper};
+  --wr-image-cropper-handle-border: #{$line};
+}
