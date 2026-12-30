@@ -137,7 +137,7 @@ function poppy(): BloomPart[] {
 function cone(): BloomPart[] {
   const paints: readonly Paint[] = ['first', 'second', 'first', 'heart'];
   const scales = times(118, i => 118 - i).flatMap((i): BloomPart[] => {
-    const reach = 16.8 * sqrt(i);
+    const reach = 15.8 * sqrt(i);
     const size = 11 + reach * 0.115;
     const transform = `rotate(${degrees((i * GOLDEN) % TURN)}) translate(${at(0, -reach)})`;
     const [side, long] = [+(size * 0.92).toFixed(1), +size.toFixed(1)];
