@@ -2319,6 +2319,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-result-title-font-weight: 400;
 }
 
+#{$scope} .wr-empty {
+  --wr-empty-title-font-family: var(--wr-yamaeda-serif);
+  --wr-empty-title-font-weight: 400;
+}
+
 // A face is a leaf, of what is sunk or of the colour of a role.
 #{$scope} .wr-avatar {
   --wr-avatar-ring: transparent;

@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2967 hook(s) across 123 page(s). A property is here only when the
+ * 2969 hook(s) across 123 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 97 declaration(s) are one component setting
@@ -1810,7 +1810,9 @@ export const CSS_VARS = {
       { name: "--wr-empty-padding-x", default: "var(--wr-space-lg)", scope: ".wr-empty" },
       { name: "--wr-empty-padding-y", default: "var(--wr-space-xl)", scope: ".wr-empty" },
       { name: "--wr-empty-title-color", default: "var(--wr-color-on-surface)", scope: ".wr-empty" },
+      { name: "--wr-empty-title-font-family", default: "inherit", scope: ".wr-empty" },
       { name: "--wr-empty-title-font-size", default: "var(--wr-text-base)", scope: ".wr-empty" },
+      { name: "--wr-empty-title-font-style", default: "inherit", scope: ".wr-empty" },
       { name: "--wr-empty-title-font-weight", default: "var(--wr-font-weight-semibold)", scope: ".wr-empty" },
     ],
   },
