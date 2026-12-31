@@ -199,6 +199,11 @@
                 "input": "projects/showcase/styles/themes/chaudring.scss",
                 "bundleName": "theme-chaudring",
                 "inject": false
+              },
+              {
+                "input": "projects/showcase/styles/themes/herkins.scss",
+                "bundleName": "theme-herkins",
+                "inject": false
               }
             ],
             "stylePreprocessorOptions": {

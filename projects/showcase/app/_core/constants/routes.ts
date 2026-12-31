@@ -161,6 +161,7 @@ export const ROUTES = {
       dreybass: { path: 'dreybass', title: 'Dreybass' },
       wisskho: { path: 'wisskho', title: 'Wisskho' },
       chaudring: { path: 'chaudring', title: 'Chaudring' },
+      herkins: { path: 'herkins', title: 'Herkins' },
     },
     scrollbar: { path: 'scrollbar', title: 'Scrollbar' },
     grid: { path: 'grid', title: 'Grid' },

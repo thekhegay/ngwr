@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2963 hook(s) across 123 page(s). A property is here only when the
+ * 2967 hook(s) across 123 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 97 declaration(s) are one component setting
@@ -545,6 +545,8 @@ export const CSS_VARS = {
       { name: "--wr-line-chart-area-opacity", default: "0.15", scope: ".wr-line-chart", overrides: 1 },
       { name: "--wr-line-chart-color", default: "var(--wr-color-on-surface)", scope: ".wr-line-chart" },
       { name: "--wr-line-chart-crosshair-color", default: "var(--wr-chart-axis)", scope: ".wr-line-chart" },
+      { name: "--wr-line-chart-dot-center", default: "var(--wr-chart-separator)", scope: ".wr-line-chart" },
+      { name: "--wr-line-chart-dot-center-size", default: "0px", scope: ".wr-line-chart" },
       { name: "--wr-line-chart-dot-size", default: "var(--wr-chart-marker)", scope: ".wr-line-chart" },
       { name: "--wr-line-chart-end-color", default: "var(--wr-line-chart-series-color)", scope: ".wr-line-chart__end" },
       { name: "--wr-line-chart-end-ring-width", default: "0px", scope: ".wr-line-chart" },
@@ -2867,6 +2869,7 @@ export const CSS_VARS = {
       { name: "--wr-stepper-header-button-color", default: "var(--wr-color-on-surface)", scope: ".wr-stepper__header-button" },
       { name: "--wr-stepper-header-button-gap", default: "var(--wr-space-md)", scope: ".wr-stepper__header-button", overrides: 1 },
       { name: "--wr-stepper-header-gap", default: "var(--wr-space-md)", scope: ".wr-stepper__header", overrides: 1 },
+      { name: "--wr-stepper-hint-font-family", default: "inherit", scope: ".wr-stepper__description" },
       { name: "--wr-stepper-hint-font-size", default: "var(--wr-text-xs)", scope: ".wr-stepper__description" },
       { name: "--wr-stepper-hint-font-weight", default: "var(--wr-font-weight-medium)", scope: ".wr-stepper__description" },
       { name: "--wr-stepper-hint-letter-spacing", default: "var(--wr-tracking-normal)", scope: ".wr-stepper__description", overrides: 1 },
@@ -2883,6 +2886,7 @@ export const CSS_VARS = {
       { name: "--wr-stepper-indicator-radius", default: "50%", scope: ".wr-stepper" },
       { name: "--wr-stepper-indicator-shadow", default: "none", scope: ".wr-stepper" },
       { name: "--wr-stepper-indicator-size", default: "1.75rem", scope: ".wr-stepper" },
+      { name: "--wr-stepper-label-font-family", default: "inherit", scope: ".wr-stepper__label" },
       { name: "--wr-stepper-label-font-size", default: "var(--wr-text-sm)", scope: ".wr-stepper__label" },
       { name: "--wr-stepper-label-font-style", default: "normal", scope: ".wr-stepper__label" },
       { name: "--wr-stepper-label-font-weight", default: "var(--wr-font-weight-medium)", scope: ".wr-stepper__label" },

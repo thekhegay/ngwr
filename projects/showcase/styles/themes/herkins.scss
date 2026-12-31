@@ -1,0 +1,44 @@
+@use '../../../lib/themes/herkins';
+
+// What the site draws by hand wears the material of the theme too. Each reader
+// falls back to the default look.
+:root[data-wr-theme='herkins'] {
+  --ngwr-key-bg: transparent;
+  --ngwr-key-bg-hover: var(--wr-color-hover);
+  --ngwr-key-border: var(--wr-border-base);
+  --ngwr-key-shadow: none;
+  --ngwr-card-shadow: none;
+  --ngwr-tab-active: var(--wr-color-primary-ink);
+  --ngwr-link-line: var(--wr-color-primary-ink);
+  // The open link of the header is filled flat with the main colour.
+  --ngwr-nav-active-bg: var(--wr-color-primary);
+  --ngwr-nav-active-hover-bg: var(--wr-color-primary);
+  --ngwr-nav-active-ink: var(--wr-color-primary-contrast);
+  --ngwr-hover-edge: var(--wr-border-strong);
+  --ngwr-hover-bg: var(--wr-color-hover);
+  --ngwr-hover-ink: var(--wr-color-on-surface);
+
+  // The site clears the fill of a first-level row for the bar it draws in the
+  // other themes. Here the row is filled with the text of the coat.
+  ngwr-sidebar .wr-sidebar .wr-sidebar__row--active {
+    --wr-sidebar-row-active-bg: var(--wr-color-primary);
+  }
+
+  // The column is the menu, not a block of it in a light gutter.
+  ngwr-sidebar {
+    background: var(--wr-herkins-coat);
+  }
+
+  // The column has a gutter of its own, so a row keeps the common inset.
+  ngwr-sidebar .wr-sidebar {
+    --wr-sidebar-padding: 0;
+    --wr-sidebar-row-padding-x: var(--wr-space-sm);
+    --wr-sidebar-row-height: 2.25rem;
+    --wr-sidebar-row-font-size: 0.9375rem;
+  }
+
+  // A demo stands on a card, so what reads the ground under it reads the card.
+  :is(ngwr-doc-overview, ngwr-doc-snippet) {
+    --wr-herkins-ground: var(--wr-herkins-card);
+  }
+}
