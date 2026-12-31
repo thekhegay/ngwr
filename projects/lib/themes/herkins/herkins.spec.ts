@@ -402,6 +402,14 @@ describe('herkins theme', { timeout: COMPILE_TIMEOUT }, () => {
       expect(reading.get('--wr-knob-text-font-weight')).toBe('400');
     });
 
+    it('sets the title of an empty state as the title of a result', () => {
+      for (const part of ['empty', 'result']) {
+        const block = themeOf(`.wr-${part}`);
+        expect(block.get(`--wr-${part}-title-font-family`), part).toBe(SERIF);
+        expect(block.get(`--wr-${part}-title-font-weight`), part).toBe('400');
+      }
+    });
+
     it('sets the title of a step in the serif and its hint in the sans', () => {
       expect(themeOf('.wr-stepper .wr-stepper__label').get('--wr-stepper-label-font-family')).toBe(SERIF);
       expect(

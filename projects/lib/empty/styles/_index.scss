@@ -22,6 +22,8 @@
   --wr-empty-icon-size: 2.5rem;
   --wr-empty-icon-margin-bottom: var(--wr-space-xs);
   --wr-empty-title-font-size: var(--wr-text-base);
+  --wr-empty-title-font-family: inherit;
+  --wr-empty-title-font-style: inherit;
   --wr-empty-title-font-weight: var(--wr-font-weight-semibold);
   --wr-empty-description-font-size: var(--wr-text-sm);
   --wr-empty-actions-gap: var(--wr-space-sm);
@@ -65,6 +67,12 @@
     color: var(--wr-empty-title-color);
     font-size: var(--wr-empty-title-font-size);
     font-weight: var(--wr-empty-title-font-weight);
+
+    // Zero specificity: an app's own rule for its heading wins.
+    :where(&) {
+      font-family: var(--wr-empty-title-font-family, inherit);
+      font-style: var(--wr-empty-title-font-style, inherit);
+    }
   }
 
   &__description {

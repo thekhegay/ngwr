@@ -1852,8 +1852,7 @@
 
   .ngwr-theme-section__title,
   .ngwr-theme-page__end h2,
-  .ngwr-shop :is(h3, h4, .ngwr-shop__brand),
-  .wr-empty__title {
+  .ngwr-shop :is(h3, h4, .ngwr-shop__brand) {
     font-family: var(--wr-herkins-serif, inherit);
     font-weight: 400;
   }
