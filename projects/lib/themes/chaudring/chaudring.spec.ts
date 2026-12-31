@@ -342,6 +342,7 @@ describe('chaudring theme', { timeout: COMPILE_TIMEOUT }, () => {
       );
       expect(month.get('--wr-calendar-day-outside-bg')).toBe('light-dark(#dcdfe5, #1c1e22)');
       expect(month.get('--wr-calendar-cell-font-weight')).toBe('700');
+      expect(month.get('--wr-calendar-overflow')).toBe('clip');
     });
   });
 
@@ -358,6 +359,11 @@ describe('chaudring theme', { timeout: COMPILE_TIMEOUT }, () => {
       const [kind] = setting(`.wr-tag--${role}`, '--wr-chaudring-on-kind');
       expect(kind.get('--wr-chaudring-on-kind')).toBe(`var(--wr-color-${role}-contrast)`);
     }
+  });
+
+  it('raises a tag without a box to the line of the words in a row of a table', () => {
+    const [cell] = setting('.wr-table__td .wr-tag:not(', '--wr-tag-label-shift');
+    expect(cell.get('--wr-tag-label-shift')).toBe('-0.5px');
   });
 
   describe('a crumb', () => {
@@ -439,6 +445,7 @@ describe('chaudring theme', { timeout: COMPILE_TIMEOUT }, () => {
     ['calendar', '--wr-calendar-day-bg', 'transparent', 'background'],
     ['calendar', '--wr-calendar-day-shadow', 'none', 'box-shadow'],
     ['calendar', '--wr-calendar-cell-font-weight', 'inherit', 'font-weight'],
+    ['calendar', '--wr-calendar-overflow', 'visible', 'overflow'],
     ['dropdown', '--wr-dropdown-item-bg', 'transparent', 'background'],
     ['dropdown', '--wr-dropdown-item-font-weight', 'inherit', 'font-weight'],
     ['select', '--wr-option-bg', 'transparent', 'background'],

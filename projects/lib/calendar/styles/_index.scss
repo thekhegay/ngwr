@@ -9,6 +9,8 @@
   --wr-calendar-color: var(--wr-color-on-surface);
   --wr-calendar-muted: var(--wr-color-on-surface-muted);
   --wr-calendar-radius: var(--wr-border-radius-base);
+  // `clip` keeps a header and days without padding inside the round corners.
+  --wr-calendar-overflow: visible;
   --wr-calendar-day-radius: var(--wr-border-radius-sm);
   --wr-calendar-cell-size: 2rem;
   --wr-calendar-accent: var(--wr-color-primary);
@@ -109,6 +111,7 @@
   background: var(--wr-calendar-bg);
   border: var(--wr-calendar-border-width) solid var(--wr-calendar-border);
   @include theme.smooth-br(var(--wr-calendar-radius));
+  overflow: var(--wr-calendar-overflow);
   box-shadow: var(--wr-calendar-shadow);
   color: var(--wr-calendar-color);
   font-family: var(--wr-calendar-font-family);
