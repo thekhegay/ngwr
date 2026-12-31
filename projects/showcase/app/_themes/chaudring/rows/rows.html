@@ -1,0 +1,42 @@
+<div class="ngwr-rows">
+  <div>
+    <h3>Delivery</h3>
+    <wr-list bordered dividers ariaLabel="Delivery">
+      @for (row of delivery; track row.label) {
+        <wr-list-item>
+          {{ row.label }}
+          <wr-switch ngProjectAs="[wrListItemTrailing]" [ariaLabel]="row.label" [(checked)]="row.on" />
+        </wr-list-item>
+      }
+    </wr-list>
+    <p>With no answer the order goes back to the store.</p>
+  </div>
+
+  <div>
+    <h3>City</h3>
+    <wr-list bordered dividers selection="single" ariaLabel="City" [(value)]="city">
+      @for (name of cities; track name) {
+        <wr-list-item [value]="name">
+          {{ name }}
+          <wr-icon
+            ngProjectAs="[wrListItemTrailing]"
+            class="ngwr-rows__tick"
+            name="sign-good"
+            [class.ngwr-rows__tick--on]="city() === name"
+          />
+        </wr-list-item>
+      }
+    </wr-list>
+    <p>Up and Down move along the rows, Space picks one.</p>
+  </div>
+
+  <div>
+    <h3>Sending</h3>
+    <div class="ngwr-rows__keys">
+      <ngwr-chaudring-slide label="slide to send" (slid)="said.set('Sent. The courier comes on Thursday.')" />
+      <button wr-btn type="button" size="lg" color="danger" (click)="cancel()">Cancel the order</button>
+      <button wr-btn type="button" size="lg" (click)="said.set('It goes out tomorrow.')">Send tomorrow</button>
+    </div>
+    <p role="status">{{ said() }}</p>
+  </div>
+</div>

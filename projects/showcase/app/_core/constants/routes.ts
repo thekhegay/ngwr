@@ -135,6 +135,7 @@ export const ROUTES = {
     oxendrup: { path: 'oxendrup', title: 'Oxendrup' },
     dreybass: { path: 'dreybass', title: 'Dreybass' },
     wisskho: { path: 'wisskho', title: 'Wisskho' },
+    chaudring: { path: 'chaudring', title: 'Chaudring' },
   },
   guides: {
     path: 'guides',

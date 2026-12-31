@@ -524,6 +524,34 @@
       --art-knob-size: 0.75rem;
       --art-knob-radius: 0;
     }
+
+    // A white group on stripes. The main key and the switch shine, and the switch says it is on by a stroke.
+    &[data-art='chaudring'] {
+      --art-gloss: linear-gradient(#ffffff57, #ffffff1f 28%, #ffffff12 50%, #ffffff00 50%, #ffffff0d);
+      --art-line: light-dark(#a5abb5, #5a5f69);
+      --art-canvas:
+        repeating-linear-gradient(90deg, transparent 0 5px, light-dark(#ffffff57, #ffffff08) 5px 7px),
+        light-dark(#c9ced6, #0b0c0e);
+      --art-panel: light-dark(#ffffff, #1f2125);
+      --art-panel-edge: 0 0 0 1px var(--art-line), 0 2px 0 light-dark(#ffffff, transparent);
+      --art-panel-radius: 0.6875rem;
+      --art-field: var(--art-panel);
+      --art-field-edge: inset 0 0 0 1px light-dark(#7d8593, #737884), inset 0 3px 3px light-dark(#0c0d0f1c, #00000077);
+      --art-key: linear-gradient(light-dark(#ffffff, #3b3f47), light-dark(#e4e7ec, #282b31));
+      --art-key-edge: inset 0 0 0 1px light-dark(#8f97a5, #565b66);
+      --art-main: var(--art-gloss), light-dark(#1c5fcb, #5b9bff);
+      --art-main-edge: inset 0 0 0 1px light-dark(#123f86, #3c66a8);
+      --art-switch-radius: 0.3125rem;
+      --art-switch-padding: 0;
+      --art-track:
+        linear-gradient(light-dark(#ffffff, #071426) 0 0) 0.5rem 50% / 2px 0.5rem no-repeat, var(--art-gloss),
+        light-dark(#1c5fcb, #5b9bff);
+      --art-track-edge: var(--art-main-edge);
+      --art-knob: linear-gradient(#fdfdfe, #c9ced6);
+      --art-knob-size: 1.125rem;
+      --art-knob-radius: 0.3125rem;
+      --art-knob-edge: inset 0 0 0 1px #7d8593;
+    }
   }
 
   &__panel {

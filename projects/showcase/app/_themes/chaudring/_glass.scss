@@ -1,0 +1,12 @@
+// The materials of the page: the shine lies over a colour and is cut off in the
+// middle. Declares no rules, so an emulated sheet may load it.
+$gloss: var(--wr-chaudring-gloss, none);
+$stripes: var(--wr-chaudring-pinstripe, none), var(--wr-chaudring-page, var(--wr-color-canvas));
+
+// The bar over a screen: slate with a white word, in both schemes.
+$slate: linear-gradient(light-dark(#566c88, #3b4350), light-dark(#4f6685, #20252e));
+$bar: linear-gradient(#ffffff2b, #ffffff0a 50%, transparent 50%), $slate;
+$bar-edge: light-dark(#33465f, #000000);
+
+// A light under what is pressed into the page or printed on it.
+$up: 0 1px 0 var(--wr-chaudring-up, transparent);

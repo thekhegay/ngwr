@@ -1,0 +1,26 @@
+<div class="ngwr-poster">
+  <div class="container">
+    <div class="ngwr-poster__stage">
+      <div class="ngwr-poster__words">
+        <h1 class="ngwr-poster__name">chaudring</h1>
+        <p class="ngwr-poster__lead">
+          A tribute to Bas Ording and Imran Chaudhri. In 2007 they drew a screen for the finger: white rows, gloss and
+          thin stripes. The signs here are drawn anew.
+        </p>
+        <p>Not affiliated with or endorsed by them or any company.</p>
+        <p class="ngwr-poster__hint">The screen works: open an order, flip a switch, slide to send.</p>
+      </div>
+      <ngwr-chaudring-phone class="ngwr-poster__phone" />
+    </div>
+
+    <ul class="ngwr-poster__dyes" aria-label="Colours">
+      @for (dye of dyes; track dye.name) {
+        <li class="ngwr-poster__dye">
+          <span class="ngwr-poster__sample" [style.background-color]="dye.tint"></span>
+          <strong>{{ dye.name }}</strong>
+          {{ dye.use }}
+        </li>
+      }
+    </ul>
+  </div>
+</div>

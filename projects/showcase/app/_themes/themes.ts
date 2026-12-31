@@ -10,6 +10,7 @@ import { Footer } from '../_layout/footer/footer';
 
 import { BeckstonCover } from './beckston/cover/cover';
 import { BrockingerCover } from './brockinger/cover/cover';
+import { ChaudringCover } from './chaudring/cover/cover';
 import { DanneburnCover } from './danneburn/cover/cover';
 import { DreybassCover } from './dreybass/cover/cover';
 import { HowlivanCover } from './howlivan/cover/cover';
@@ -42,6 +43,7 @@ import { ROUTES, wrPath } from '#routes';
     WrTypography,
     BeckstonCover,
     BrockingerCover,
+    ChaudringCover,
     DanneburnCover,
     DocCodeComponent,
     Footer,
