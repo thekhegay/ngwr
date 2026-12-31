@@ -638,6 +638,9 @@ export const INSTALL = {
       { path: "ngwr/theme", symbols: ["WrTheme"], declarables: [], styled: true },
       { path: "ngwr/typography", symbols: ["WrTypography"], declarables: ["WrTypography"], styled: true },
   ],
+  "themes/chaudring": [
+      { path: "ngwr/icon", symbols: ["provideWrIcons", "wrSvgIcon"], declarables: [], styled: true },
+  ],
   "themes/kare": [
       { path: "ngwr/icon", symbols: ["provideWrIcons", "wrSvgIcon"], declarables: [], styled: true },
   ],
