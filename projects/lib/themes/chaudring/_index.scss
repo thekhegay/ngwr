@@ -764,7 +764,7 @@ $surfaces: ':is(.wr-card, .wr-dialog-panel, .wr-drawer__panel, .wr-window, .wr-p
 // The stripes lie on a layout only, and its head is a bar. Text set straight
 // on the stripes stays in the ink: the muted is kept for what lies on a card.
 #{$scope} .wr-layout {
-  --wr-layout-bg: #{var(--wr-chaudring-pinstripe)}, #{$page};
+  --wr-layout-bg: var(--wr-chaudring-pinstripe), #{$page};
 }
 
 #{$scope} .wr-layout-header {
@@ -1803,6 +1803,7 @@ $groove: light-dark(#c4c9d2, #4a4f59);
     --wr-slider-track-shadow: #{inset($line)};
     --wr-slider-thumb: #{$off};
     --wr-slider-thumb-image: none;
+    --wr-slider-thumb-border: transparent;
     --wr-slider-thumb-shadow: 0 0 0 1px #{$line};
     --wr-slider-mark-active-color: #{$muted};
     --wr-slider-mark-color: #{$line};
