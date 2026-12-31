@@ -38,7 +38,7 @@ describe('chaudring theme', { timeout: COMPILE_TIMEOUT }, () => {
   const PAIR = /^light-dark\((#[0-9a-f]{6}), (#[0-9a-f]{6})\)$/;
   const MATERIALS = ['gloss', 'sheen', 'glint', 'ball', 'bar-gloss', 'dock-gloss', 'pinstripe'];
   const NIGHTS = ':is(.wr-toast, .wr-tooltip:not(.wr-chart-tooltip), .wr-alert.wr-alert--offline)';
-  const QUESTION = '.wr-dialog-panel[role=alertdialog]';
+  const QUESTION = '.wr-dialog-panel:is([role=alertdialog], :has(.wr-dialog-confirm))';
   const ACT = 'linear-gradient(#2a70d8, #1755bd)';
   const RULED = `linear-gradient(${HAIR}, ${HAIR}) top/100% 1px no-repeat`;
 
@@ -345,6 +345,21 @@ describe('chaudring theme', { timeout: COMPILE_TIMEOUT }, () => {
     });
   });
 
+  it('puts the ball of a tag under a sign it brings, unless the tag is a pill', () => {
+    const [md, sm, lg] = setting('> .wr-icon.wr-tag__adornment', '--wr-tag-icon-size');
+    expect(md.get('--wr-tag-icon-bg')).toBe('var(--wr-chaudring-ball), var(--wr-chaudring-kind)');
+    expect(md.get('--wr-tag-icon-color')).toBe('var(--wr-chaudring-on-kind)');
+    expect([sm, md, lg].map(set => set.get('--wr-tag-icon-size'))).toEqual(['0.5rem', '0.625rem', '0.75rem']);
+    expect(
+      themed.filter(rule => rule.selector.includes('.wr-tag__adornment') && rule.body.includes('--wr-tag-icon-bg'))
+        .length
+    ).toBe(1);
+    for (const role of ROLES) {
+      const [kind] = setting(`.wr-tag--${role}`, '--wr-chaudring-on-kind');
+      expect(kind.get('--wr-chaudring-on-kind')).toBe(`var(--wr-color-${role}-contrast)`);
+    }
+  });
+
   describe('a crumb', () => {
     it('is a slate plate with a point at its start, mirrored for rtl', () => {
       const trail = themeOf('.wr-breadcrumbs');
@@ -357,6 +372,15 @@ describe('chaudring theme', { timeout: COMPILE_TIMEOUT }, () => {
         expect(contrast('#ffffff', stop), stop).toBeGreaterThanOrEqual(4.5);
       }
     });
+
+    it('without a link is parted from the next by a stroke', () => {
+      const [after] = setting(
+        '.wr-breadcrumbs__item:not(:has(> .wr-breadcrumbs__link)) + .wr-breadcrumbs__item',
+        '--wr-breadcrumbs-separator-bg'
+      );
+      expect(after.get('--wr-breadcrumbs-separator-width')).toBe('13px');
+      expect(after.get('--wr-breadcrumbs-separator-bg')).toContain('linear-gradient(105deg');
+    });
   });
 
   describe('a row', () => {
@@ -367,9 +391,25 @@ describe('chaudring theme', { timeout: COMPILE_TIMEOUT }, () => {
       expect(themeOf('.wr-dropdown-item:first-child').get('--wr-dropdown-item-bg')).toBe('transparent');
     });
 
-    it('of a list is under a hairline too', () => {
+    it('of a menu on a right click is the same', () => {
+      const item = themeOf('.wr-context-menu-item');
+      expect(item.get('--wr-context-menu-item-font-weight')).toBe('700');
+      expect(item.get('--wr-context-menu-item-bg')).toBe(RULED);
+      expect(themeOf('.wr-context-menu-item:first-child').get('--wr-context-menu-item-bg')).toBe('transparent');
+    });
+
+    it.each(['dropdown', 'context-menu'])('after a divider of a %s draws no second line', menu => {
+      expect(themeOf(`.wr-${menu}-divider + .wr-${menu}-item`).get(`--wr-${menu}-item-bg`)).toBe('transparent');
+    });
+
+    it('of a panel of options is under a hairline too', () => {
       expect(themeOf('.wr-option').get('--wr-option-bg')).toBe(RULED);
       expect(themeOf('.wr-option:first-child').get('--wr-option-bg')).toBe('transparent');
+    });
+
+    it('of a list is a bold word on the card', () => {
+      expect(themeOf('.wr-list').get('--wr-list-body-font-weight')).toBe('700');
+      expect(themeOf('.wr-list.wr-list--bordered').get('--wr-list-bg')).toBe('var(--wr-chaudring-card)');
     });
 
     it('under the pointer is blue with a white word, and a removal is red', () => {
@@ -385,15 +425,29 @@ describe('chaudring theme', { timeout: COMPILE_TIMEOUT }, () => {
   });
 
   it.each([
+    ['dialog', '--wr-dialog-confirm-align', 'start', 'text-align'],
+    ['dialog', '--wr-dialog-confirm-btn-flex', '0 1 auto', 'flex'],
     ['switch', '--wr-switch-thumb-width', 'var(--wr-switch-thumb-size)', 'width'],
     ['breadcrumbs', '--wr-breadcrumbs-link-bg', 'transparent', 'background'],
     ['breadcrumbs', '--wr-breadcrumbs-link-padding', '0', 'padding'],
+    ['breadcrumbs', '--wr-breadcrumbs-link-font-weight', 'inherit', 'font-weight'],
+    ['badge', '--wr-tag-icon-color', 'inherit', 'color'],
+    ['badge', '--wr-tag-icon-bg', 'transparent', 'background'],
+    ['badge', '--wr-tag-icon-border', '0', 'border'],
+    ['badge', '--wr-tag-icon-radius', '0', 'border-radius'],
+    ['badge', '--wr-tag-icon-padding', '0', 'padding'],
     ['calendar', '--wr-calendar-day-bg', 'transparent', 'background'],
     ['calendar', '--wr-calendar-day-shadow', 'none', 'box-shadow'],
-    ['calendar', '--wr-calendar-cell-font-weight', 'normal', 'font-weight'],
+    ['calendar', '--wr-calendar-cell-font-weight', 'inherit', 'font-weight'],
     ['dropdown', '--wr-dropdown-item-bg', 'transparent', 'background'],
     ['dropdown', '--wr-dropdown-item-font-weight', 'inherit', 'font-weight'],
     ['select', '--wr-option-bg', 'transparent', 'background'],
+    ['context-menu', '--wr-context-menu-item-bg', 'transparent', 'background'],
+    ['context-menu', '--wr-context-menu-item-font-weight', 'inherit', 'font-weight'],
+    ['list', '--wr-list-body-font-weight', 'inherit', 'font-weight'],
+    ['bottom-nav', '--wr-bottom-nav-item-current-bg', 'transparent', 'background'],
+    ['bottom-nav', '--wr-bottom-nav-item-radius', '0', 'border-radius'],
+    ['bottom-nav', '--wr-bottom-nav-item-margin', '0', 'margin'],
   ])('adds to %s the hook %s, which draws nothing new by default', (entry, hook, value, property) => {
     const own = sheet(entry);
     const declared = own.map(rule => declarations(rule.body).get(hook)).filter(Boolean);
