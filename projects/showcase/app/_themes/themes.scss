@@ -62,6 +62,23 @@
   &__poster {
     grid-column: 1 / -1;
     overflow: hidden;
+
+    // A sheet nobody has drawn on, in the size of the others.
+    &--blank {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 4 / 5;
+      border: 2px dashed var(--wr-border-strong);
+      color: var(--wr-color-on-surface-muted);
+      font-size: 4rem;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+
+      .ngwr-themes__item:is(:hover, :has(.ngwr-themes__link:focus-visible)) & {
+        border-color: var(--ngwr-hover-edge, var(--wr-color-primary));
+        color: var(--ngwr-tab-active, var(--wr-color-primary-ink));
+      }
+    }
   }
 
   &__text {
