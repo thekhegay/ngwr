@@ -1077,6 +1077,9 @@
     },
     "./themes/wisskho": {
       "sass": "./themes/wisskho/_index.scss"
+    },
+    "./themes/chaudring": {
+      "sass": "./themes/chaudring/_index.scss"
     }
   }
 }
