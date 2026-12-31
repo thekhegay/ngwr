@@ -1639,6 +1639,8 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-knob-value-width: 3px;
   --wr-knob-handle-radius: calc(var(--wr-knob-stroke, 8) * 0.75px);
   --wr-knob-handle-color: #{$ground};
+  // The component writes the colour of the arc here too.
+  --wr-knob-handle-border: var(--wr-knob-value-color, #{$main-ink});
 }
 
 #{$scope} .wr-knob__text {
@@ -1694,6 +1696,8 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-calendar-border-width: 1px;
   --wr-calendar-radius: 2px;
   --wr-calendar-padding: 1rem;
+  // Wide enough for the ragged sides of the brush to clear two figures.
+  --wr-calendar-width: 23rem;
   --wr-calendar-cell-size: 3rem;
   --wr-calendar-day-radius: 2px;
   --wr-calendar-today-radius: 2px;
@@ -1742,6 +1746,12 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     --wr-calendar-selected-bg: #{brush($main)};
     --wr-calendar-selected-focus-color: #{$on-main};
   }
+}
+
+// The calendar of a range does not shrink with its pane, so it takes what a
+// phone has.
+#{$scope} .wr-date-range-panel .wr-calendar {
+  --wr-calendar-width: min(23rem, 100vw - 3.25rem);
 }
 
 #{$scope} .wr-date-time-panel__time {
@@ -2098,8 +2108,11 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-bottom-nav-row-hover-bg: #{$sunk};
 }
 
+// In the bar the fill is under the icon alone, so the word below it stays in
+// the ink.
 #{$scope} .wr-bottom-nav {
   --wr-bottom-nav-font-weight: 400;
+  --wr-bottom-nav-current-color: #{$ink};
 }
 
 #{$scope} .wr-anchor {
@@ -2234,8 +2247,10 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 // every role is the other scheme's. What it offers is underlined.
 #{$scope} .wr-toast {
   --wr-toast-bg: #{$page};
-  --wr-toast-border: #{$page};
-  --wr-toast-stripe: transparent;
+  // A hairline parts the toasts of a pile.
+  --wr-toast-border: #{$hair};
+  --wr-toast-stripe: #{$hair};
+  --wr-toast-stripe-width: 1px;
   --wr-toast-accent: #{$ink};
   --wr-toast-title: #{$ink};
   --wr-toast-message: #{$ink};
@@ -2249,11 +2264,23 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-toast-action-icon-hover-color: #{$ink};
 }
 
+// What a toast offers is a word over a line, as a quiet button.
+#{$scope} .wr-toast__action--run {
+  --wr-toast-action-radius: 0px;
+  --wr-toast-action-padding-x: 0px;
+  --wr-toast-action-shadow: inset 0 -1px 0 currentcolor;
+  --wr-toast-action-hover-bg: transparent;
+
+  &:hover {
+    --wr-toast-action-shadow: inset 0 -2px 0 currentcolor;
+  }
+}
+
 // Night has no bar of colour: the sign carries the kind, in the ink of its
 // role.
 @each $name in $intents {
   #{$scope} .wr-toast.wr-toast--#{$name} {
-    --wr-toast-stripe: transparent;
+    --wr-toast-stripe: #{$hair};
     --wr-toast-accent: var(--wr-color-#{$name}-ink);
     --wr-toast-action-color: #{$ink};
   }
@@ -2288,6 +2315,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-tooltip-border: #{$line};
   --wr-tooltip-shadow: none;
   --wr-tooltip-radius: 2px;
+  --wr-tooltip-font-size: 0.9375rem;
 }
 
 // Charts. The top of a bar is ragged, as the edge of a stroke, over an axis
@@ -2374,6 +2402,8 @@ $ragged-down:
   --wr-line-chart-grid-color: #{$line};
   --wr-line-chart-grid-dash: 2 4;
   --wr-line-chart-dot-size: 10px;
+  --wr-line-chart-dot-center-size: 6px;
+  --wr-line-chart-dot-center: #{$ground};
   --wr-line-chart-hover-center: #{$ground};
 }
 
@@ -2402,7 +2432,8 @@ $ragged-down:
   --wr-chart-legend-value-font-weight: 600;
   --wr-chart-legend-value-margin: auto;
   --wr-chart-legend-side-toggle-grow: 1;
-  --wr-chart-legend-side-rule: #{$hair};
+  --wr-chart-legend-side-rule: 1px solid #{$hair};
+  --wr-chart-legend-side-padding-y: 0.3125rem;
   --wr-chart-legend-toggle-radius: 2px;
   --wr-chart-legend-toggle-hover-bg: #{$sunk};
 }
