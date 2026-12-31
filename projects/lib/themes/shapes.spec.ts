@@ -96,10 +96,13 @@ describe('a tool that is on and the chosen view of an event calendar', () => {
 });
 
 describe('the active row of a command palette', () => {
-  it.each(['rodkovsky', 'ratzlaff', 'danneburn', 'wisskho'])('%s draws no bar before a solid one', theme => {
-    const row = setOn(theme, /\.wr-command-palette__option--active$/);
-    expect(row.get('--wr-color-primary')).toBe('transparent');
-  });
+  it.each(['rodkovsky', 'ratzlaff', 'danneburn', 'wisskho', 'chaudring'])(
+    '%s draws no bar before a solid one',
+    theme => {
+      const row = setOn(theme, /\.wr-command-palette__option--active$/);
+      expect(row.get('--wr-color-primary')).toBe('transparent');
+    }
+  );
 
   it.each(['tanakoike', 'yamaeda', 'dreybass'])('%s squares its start, so the bar stands straight', theme => {
     const row = setOn(theme, /\.wr-command-palette__option\.wr-command-palette__option--active$/);
@@ -129,6 +132,7 @@ describe('a button that floats', () => {
     'oxendrup',
     'dreybass',
     'wisskho',
+    'chaudring',
   ];
 
   it.each(dressed)('%s draws the speed dial, the arrows and the handles as its buttons', theme => {
