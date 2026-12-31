@@ -714,7 +714,7 @@ $nights: '.wr-toast, .wr-tooltip:not(.wr-chart-tooltip), .wr-alert.wr-alert--off
 }
 
 // A question and a message: `confirm()` and `alert()` open an `alertdialog`.
-$question: ".wr-dialog-panel[role='alertdialog']";
+$question: ".wr-dialog-panel:is([role='alertdialog'], :has(.wr-dialog-confirm))";
 
 #{$scope} #{$question} {
   @include tones(navy);
@@ -2207,6 +2207,7 @@ $crumb-end: light-dark(#4b6080, #333b48);
   --wr-breadcrumbs-link-color: #ffffff;
   --wr-breadcrumbs-current-color: #{$ink};
   --wr-breadcrumbs-current-font-weight: 700;
+  --wr-breadcrumbs-link-font-weight: 700;
   --wr-breadcrumbs-font-size: 0.875rem;
   // The mark between two links is not drawn: twice the gap is the 6px between
   // two plates.
@@ -2226,12 +2227,15 @@ $crumb-end: light-dark(#4b6080, #333b48);
     --wr-breadcrumbs-link-radius: 5px 0 0 5px;
   }
 
-  .wr-breadcrumbs__link {
-    --wr-font-weight-regular: 700;
-  }
-
   .wr-breadcrumbs__link:hover {
     --wr-breadcrumbs-link-decoration: underline 2px;
+  }
+
+  // A crumb without a link has no plate, so a stroke parts it from the next.
+  .wr-breadcrumbs__item:not(:has(> .wr-breadcrumbs__link)) + .wr-breadcrumbs__item {
+    --wr-breadcrumbs-separator-width: 13px;
+    --wr-breadcrumbs-separator-height: 12px;
+    --wr-breadcrumbs-separator-bg: linear-gradient(105deg, transparent 44%, #{$muted} 44% 56%, transparent 56%);
   }
 }
 
@@ -2350,12 +2354,17 @@ $crumb-end: light-dark(#4b6080, #333b48);
   --wr-bottom-nav-border: #000000;
   --wr-bottom-nav-color: #{$on-dock};
   --wr-bottom-nav-hover-color: #ffffff;
-  --wr-bottom-nav-height: 3.375rem;
+  --wr-bottom-nav-height: 3.125rem;
+  --wr-bottom-nav-pill-height: 1.5rem;
+  --wr-bottom-nav-font-size: 0.75rem;
+  --wr-bottom-nav-line-height: 1rem;
   --wr-bottom-nav-font-weight: 700;
   --wr-bottom-nav-current-color: #ffffff;
   --wr-bottom-nav-current-icon-color: #7db4ff;
-  --wr-bottom-nav-current-bg: #ffffff26;
-  --wr-bottom-nav-pill-radius: 6px;
+  --wr-bottom-nav-current-bg: transparent;
+  --wr-bottom-nav-item-current-bg: #ffffff26;
+  --wr-bottom-nav-item-radius: 6px;
+  --wr-bottom-nav-item-margin: 2px 3px;
 }
 
 #{$scope} .wr-bottom-nav__sheet {
@@ -2372,15 +2381,30 @@ $crumb-end: light-dark(#4b6080, #333b48);
   --wr-anchor-link-active-indicator: #{$main};
 }
 
+// The main shape of the theme: a white card of rows of 44px with a bold word
+// and a hairline between.
 #{$scope} .wr-list {
-  --wr-list-divider-color: #{$hair};
+  --wr-list-item-padding-y: 0.625rem;
+  --wr-list-item-padding-x: 0.8125rem;
+  --wr-list-item-gap: 0.625rem;
+  --wr-list-body-font-weight: 700;
+
+  &.wr-list--bordered {
+    --wr-list-bg: #{$card};
+    --wr-list-divider-color: #{$line};
+  }
+
+  &.wr-list--dense {
+    --wr-list-item-padding-y: 0.375rem;
+  }
 }
 
 #{$scope} .wr-list__item {
+  --wr-list-divider-color: #{$hair};
   --wr-list-hover-bg: #{$sunk};
   --wr-list-active-bg: #{$hair};
   --wr-list-selected-bg: #{$chosen};
-  --wr-list-selected-color: #{$ink};
+  --wr-list-selected-color: #{$main-ink};
   --wr-list-selected-font-weight: 700;
   --wr-list-aside-color: #{$muted};
 }
@@ -2583,7 +2607,7 @@ $crumb-end: light-dark(#4b6080, #333b48);
 
 #{$scope} .wr-line-chart {
   --wr-line-chart-line-width: 3.5px;
-  --wr-line-chart-area-opacity: 0%;
+  --wr-line-chart-area-opacity: 0.1;
 }
 
 #{$scope} .wr-donut-chart {
@@ -2625,6 +2649,9 @@ $crumb-end: light-dark(#4b6080, #333b48);
   --wr-statistic-pressed-border: #{$main-ink};
 }
 
+// A pill: a tag with a line, with a tint, or chosen.
+$pill: ".wr-tag--outlined, [outlined]:not([outlined='false']), .wr-tag--transparent, [transparent]:not([transparent='false']), .wr-tag--selected";
+
 // A tag has no fill and no line: a bold word in the ink of its role after a
 // ball of 18px in the colour of the role, lit from above. With a line, with a
 // tint or chosen it is a pill and has no ball.
@@ -2632,6 +2659,7 @@ $crumb-end: light-dark(#4b6080, #333b48);
   // Dimmed, the label of a loading tag is short of 4.5:1.
   --wr-tag-loading-opacity: 1;
   --wr-chaudring-kind: #{$rim};
+  --wr-chaudring-on-kind: #{$card};
   --wr-tag-bg: transparent;
   --wr-tag-border: transparent;
   --wr-tag-border-width: 1px;
@@ -2669,14 +2697,7 @@ $crumb-end: light-dark(#4b6080, #333b48);
     --wr-tag-padding-x: 0px;
   }
 
-  // A pill: with a line, with a tint, or chosen.
-  &:is(
-    .wr-tag--outlined,
-    [outlined]:not([outlined='false']),
-    .wr-tag--transparent,
-    [transparent]:not([transparent='false']),
-    .wr-tag--selected
-  ) {
+  &:is(#{$pill}) {
     --wr-tag-mark: none;
     --wr-tag-padding-x: 0.6875rem;
 
@@ -2702,9 +2723,29 @@ $crumb-end: light-dark(#4b6080, #333b48);
     --wr-tag-border: #{$main-ink};
   }
 
-  // A tag that brings its own sign or spinner gets no ball beside it.
+  // A tag that brings its own sign has the ball under it, and one that loads
+  // has a spinner for a ball.
   &:has(> .wr-tag__adornment) {
     --wr-tag-mark: none;
+  }
+
+  &:not(#{$pill}) > .wr-icon.wr-tag__adornment {
+    --wr-tag-icon-size: 0.625rem;
+    --wr-tag-icon-padding: 0.1875rem;
+    --wr-tag-icon-border: 1px solid #00000033;
+    --wr-tag-icon-radius: 50%;
+    --wr-tag-icon-bg: #{$ball}, var(--wr-chaudring-kind);
+    --wr-tag-icon-color: var(--wr-chaudring-on-kind);
+  }
+
+  &:is(.wr-tag--sm, [size='sm']):not(#{$pill}) > .wr-icon.wr-tag__adornment {
+    --wr-tag-icon-size: 0.5rem;
+    --wr-tag-icon-padding: 0.125rem;
+  }
+
+  &:is(.wr-tag--lg, [size='lg']):not(#{$pill}) > .wr-icon.wr-tag__adornment {
+    --wr-tag-icon-size: 0.75rem;
+    --wr-tag-icon-padding: 0.25rem;
   }
 }
 
@@ -2712,6 +2753,7 @@ $crumb-end: light-dark(#4b6080, #333b48);
   #{$scope} .wr-tag:is(.wr-tag--#{$name}, [color='#{$name}']) {
     $word: var(--wr-color-#{$name}-ink);
     --wr-chaudring-kind: var(--wr-color-#{$name});
+    --wr-chaudring-on-kind: var(--wr-color-#{$name}-contrast);
     --wr-tag-color: #{$word};
     --wr-tag-selected-bg: var(--wr-color-#{$name}-soft);
     --wr-tag-selected-border: #{$word};
@@ -2933,6 +2975,8 @@ $crumb-end: light-dark(#4b6080, #333b48);
   --wr-dialog-title-font-size: 1.375rem;
   --wr-dialog-title-line-height: 1.75rem;
   --wr-dialog-title-padding: 1.25rem 1.25rem 0.5rem;
+  --wr-dialog-confirm-align: center;
+  --wr-dialog-confirm-btn-flex: 1 1 0;
   --wr-dialog-close-color: #ffffff;
   --wr-dialog-close-hover-color: #ffffff;
   --wr-dialog-close-hover-bg: #ffffff2e;
@@ -3073,6 +3117,11 @@ $crumb-end: light-dark(#4b6080, #333b48);
   --wr-dropdown-divider-margin-y: 0px;
 }
 
+// A divider draws the line itself.
+#{$scope} .wr-dropdown-divider + .wr-dropdown-item {
+  --wr-dropdown-item-bg: transparent;
+}
+
 #{$scope} .wr-context-menu {
   --wr-context-menu-border: #{$line};
   --wr-context-menu-padding: 0px;
@@ -3092,9 +3141,11 @@ $crumb-end: light-dark(#4b6080, #333b48);
   --wr-context-menu-item-padding-x: 0.875rem;
   --wr-context-menu-item-gap: 0.6875rem;
   --wr-context-menu-item-font-size: 1rem;
+  --wr-context-menu-item-font-weight: 700;
   --wr-context-menu-item-line-height: 1.5rem;
   --wr-context-menu-item-color: #{$ink};
   --wr-context-menu-item-disabled-color: #{$muted};
+  --wr-context-menu-item-bg: #{ruled($hair)};
   --wr-context-menu-item-hover-bg: #{$act};
   --wr-context-menu-item-hover-color: #{$on-act};
   --wr-context-menu-item-chevron-hover-color: #{$on-act};
@@ -3102,6 +3153,7 @@ $crumb-end: light-dark(#4b6080, #333b48);
   --wr-focus-ring-color: #{$on-act};
 
   &:first-child {
+    --wr-context-menu-item-bg: transparent;
     --wr-context-menu-item-radius: 11px 11px 0 0;
   }
 
@@ -3117,6 +3169,11 @@ $crumb-end: light-dark(#4b6080, #333b48);
     --wr-context-menu-item-color: var(--wr-color-danger-ink);
     --wr-context-menu-item-hover-bg: #{$del};
   }
+}
+
+// A divider draws the line itself.
+#{$scope} .wr-context-menu-divider + .wr-context-menu-item {
+  --wr-context-menu-item-bg: transparent;
 }
 
 #{$scope} .wr-command-palette__panel {
