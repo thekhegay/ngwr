@@ -140,6 +140,8 @@
   &__suffix {
     font-size: var(--wr-statistic-affix-font-size);
     font-weight: var(--wr-statistic-affix-font-weight);
+    // The inherited line, on the baseline of the figure, would make the value taller.
+    line-height: 1;
     color: var(--wr-statistic-affix-color);
   }
 
