@@ -1080,6 +1080,9 @@
     },
     "./themes/chaudring": {
       "sass": "./themes/chaudring/_index.scss"
+    },
+    "./themes/herkins": {
+      "sass": "./themes/herkins/_index.scss"
     }
   }
 }
