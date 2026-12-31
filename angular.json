@@ -194,6 +194,11 @@
                 "input": "projects/showcase/styles/themes/wisskho.scss",
                 "bundleName": "theme-wisskho",
                 "inject": false
+              },
+              {
+                "input": "projects/showcase/styles/themes/chaudring.scss",
+                "bundleName": "theme-chaudring",
+                "inject": false
               }
             ],
             "stylePreprocessorOptions": {
