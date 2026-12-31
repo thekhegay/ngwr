@@ -263,7 +263,7 @@ $roles: (
     ),
     ink: (
       #a3101a,
-      #ff7d78,
+      #ff8b85,
     ),
     soft: (
       #f7e2e0,
@@ -2041,6 +2041,12 @@ $head: light-dark(#5b6b82, #3b4350);
     --wr-table-cell-padding-x: 1.125rem;
   }
 
+  // The row of totals, the pager and the toolbar read the ground of the head:
+  // they are sunk, and keep the ink.
+  :is(.wr-table__foot-cell, .wr-table__pager, .wr-table__toolbar) {
+    --wr-table-head-bg: #{$sunk};
+  }
+
   // What stands on the head is white, and so is the ring of the focus there.
   :is(thead, .wr-table__head, .wr-table__th) {
     --wr-focus-ring-color: #ffffff;
@@ -2817,6 +2823,11 @@ $crumb-end: light-dark(#4b6080, #333b48);
     --wr-avatar-initials-color: var(--wr-color-#{$name}-contrast);
     --wr-avatar-content-color: var(--wr-color-#{$name}-contrast);
   }
+}
+
+// In a group the fill of an avatar is an image too, so it goes under the gloss.
+#{$scope} .wr-avatar-group > .wr-avatar:not(.wr-avatar--loaded, .wr-avatar-group__more) {
+  --wr-avatar-image: #{$gloss}, linear-gradient(var(--wr-avatar-bg), var(--wr-avatar-bg));
 }
 
 #{$scope} .wr-avatar-group {
