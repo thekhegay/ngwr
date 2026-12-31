@@ -16,17 +16,14 @@
   --ngwr-hover-edge: var(--wr-border-strong);
   --ngwr-hover-bg: var(--wr-color-hover);
   --ngwr-hover-ink: var(--wr-color-on-surface);
+  // Code is read, and its muted comments need white under them.
+  --ngwr-code-well: var(--wr-color-surface);
 
   // White is for what is read or typed into, so a demo lies on the page. A
   // chart keeps its paper: its colours are measured on white.
   :is(ngwr-doc-overview, ngwr-doc-snippet):not(:has([class*='-chart'], .wr-gauge, .wr-sparkline, .wr-meter-group)),
   ngwr-doc-playground .card:not(:has([class*='-chart'], .wr-gauge, .wr-sparkline, .wr-meter-group)) {
     background: var(--wr-color-canvas);
-  }
-
-  // Code is read, and its muted comments need white under them.
-  ngwr-doc-code {
-    --ngwr-doc-code-bg: var(--wr-color-surface);
   }
 
   // The site clears the fill of a first-level row for the bar it draws in the
