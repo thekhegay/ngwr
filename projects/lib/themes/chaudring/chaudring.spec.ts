@@ -422,6 +422,23 @@ describe('chaudring theme', { timeout: COMPILE_TIMEOUT }, () => {
     expect(on.length).toBeGreaterThan(0);
   });
 
+  it('keeps the fill of an avatar under the gloss in a group, where the fill is an image', () => {
+    const grouped = themeOf('.wr-avatar-group > .wr-avatar:not(.wr-avatar--loaded, .wr-avatar-group__more)');
+    expect(grouped.get('--wr-avatar-image')).toBe(
+      `${GLOSS}, linear-gradient(var(--wr-avatar-bg), var(--wr-avatar-bg))`
+    );
+  });
+
+  it('sinks the totals, the pager and the toolbar of a table, which read the ground of its head', () => {
+    const head = themeOf('.wr-table').get('--wr-table-head-bg') ?? '';
+    const pair = PAIR.exec(head);
+    expect(pair, head).not.toBeNull();
+    for (const stop of [pair?.[1] ?? '', pair?.[2] ?? ''])
+      expect(contrast('#ffffff', stop)).toBeGreaterThanOrEqual(4.5);
+    const rest = themeOf('.wr-table :is(.wr-table__foot-cell, .wr-table__pager, .wr-table__toolbar)');
+    expect(rest.get('--wr-table-head-bg')).toBe('var(--wr-chaudring-sunk)');
+  });
+
   it('gives every series a colour that is told from the ground of both schemes', () => {
     const grounds = colours('--wr-chaudring-page');
     const cards = colours('--wr-chaudring-card');
