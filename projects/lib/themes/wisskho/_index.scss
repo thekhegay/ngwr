@@ -2356,7 +2356,7 @@ $blank: "[placeholder='']:not(:disabled, [readonly])";
   --wr-line-chart-line-width: 4px;
   --wr-line-chart-line-cap: butt;
   --wr-line-chart-line-join: miter;
-  --wr-line-chart-area-opacity: 0%;
+  --wr-line-chart-area-opacity: 0.1;
 }
 
 #{$scope} .wr-donut-chart {
