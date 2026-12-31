@@ -17,6 +17,8 @@
   --ngwr-hover-edge: var(--wr-border-strong);
   --ngwr-hover-bg: var(--wr-color-hover);
   --ngwr-hover-ink: var(--wr-color-on-surface);
+  // Grey comments need the coat under them in dark: any lighter blue is under 4.5.
+  --ngwr-code-well: light-dark(var(--wr-color-fill), var(--wr-herkins-coat));
 
   // The site clears the fill of a first-level row for the bar it draws in the
   // other themes. Here the row is filled with the text of the coat.
