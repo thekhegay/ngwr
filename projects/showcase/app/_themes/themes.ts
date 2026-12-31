@@ -22,6 +22,7 @@ import { RodkovskyCover } from './rodkovsky/cover/cover';
 import { TanakoikeCover } from './tanakoike/cover/cover';
 import { ThemeSwitch } from './theme-switch';
 import { TufteCover } from './tufte/cover/cover';
+import { WisskhoCover } from './wisskho/cover/cover';
 import { YamaedaCover } from './yamaeda/cover/cover';
 
 import { DocCodeComponent } from '#core/components';
@@ -54,6 +55,7 @@ import { ROUTES, wrPath } from '#routes';
     RodkovskyCover,
     TanakoikeCover,
     TufteCover,
+    WisskhoCover,
     YamaedaCover,
   ],
 })

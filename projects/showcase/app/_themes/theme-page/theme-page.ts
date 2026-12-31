@@ -62,7 +62,8 @@ type Layout =
   | 'sheet'
   | 'plate'
   | 'note'
-  | 'stripes';
+  | 'stripes'
+  | 'signs';
 type Period = 'day' | 'week' | 'month' | 'year';
 
 interface Order {
@@ -120,6 +121,7 @@ const CHARTS: Readonly<
   plate: { axis: false, bars: 240, ring: 200, thickness: 45, round: false },
   note: { axis: false, bars: 240, ring: 218, thickness: 44, round: true, sliced: true, area: true },
   stripes: { axis: false, bars: 240, ring: 218, thickness: 44, round: false, area: true, middle: true },
+  signs: { axis: false, bars: 240, ring: 218, thickness: 50, round: false, middle: true },
 };
 
 /**
@@ -130,8 +132,9 @@ const CHARTS: Readonly<
  * the same line without a rule, for a desk with windows on it or for one drawn in
  * single cells, a page of a book in one weight and italic, a leaflet with a curl at the end
  * of every rule, a sheet of a map with a scale at the end of each, a grey plate
- * with a groove cut after each name, a note with a braid over each section, and
- * two stripes that run from each name to the edge of the window.
+ * with a groove cut after each name, a note with a braid over each section, two
+ * stripes that run from each name to the edge of the window, and a sign with an
+ * arrow before each name.
  */
 @Component({
   selector: 'ngwr-theme-page',

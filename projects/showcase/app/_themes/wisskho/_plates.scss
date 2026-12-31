@@ -1,0 +1,22 @@
+// The plates of an airport sign, the same in both schemes. Declares no rules.
+$yellow: #ffd200;
+$yellow-hover: #ffe04d;
+$yellow-press: #f2c600;
+$green: #00754a;
+$green-hover: #00663f;
+$green-press: #005836;
+$black: #111111;
+$white: #ffffff;
+
+// The case of a flap board, a flap and the letter on it.
+$case: #141414;
+$flap: linear-gradient(#2e2e2e 50%, #262626 50%);
+$letter: #f6f6f0;
+
+// What a sign hangs on.
+$rod: light-dark(#111111, #6a6a63);
+
+// `$count` rods, the first and the last at the edges of the box.
+@function rods($count) {
+  @return linear-gradient(90deg, #{$rod} 4px, transparent 0) 0 0 / calc((100% - 4px) / #{$count - 1}) 100%;
+}

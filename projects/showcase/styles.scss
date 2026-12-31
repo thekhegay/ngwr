@@ -236,11 +236,11 @@ mark {
   font-weight: inherit;
   text-decoration: underline;
   text-underline-offset: 2px;
-  text-decoration-color: color-mix(in srgb, var(--wr-color-primary) 40%, transparent);
+  text-decoration-color: color-mix(in srgb, var(--ngwr-link-line, var(--wr-color-primary)) 40%, transparent);
   transition: text-decoration-color var(--wr-transition-base);
 
   &:hover {
-    text-decoration-color: var(--wr-color-primary);
+    text-decoration-color: var(--ngwr-link-line, var(--wr-color-primary));
   }
 
   &:focus-visible {

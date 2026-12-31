@@ -1,0 +1,70 @@
+<div class="ngwr-poster">
+  <div class="container"><div class="ngwr-poster__rods"></div></div>
+
+  <div class="ngwr-poster__sign">
+    <div class="container ngwr-poster__plates">
+      <div class="ngwr-poster__lead">
+        <svg class="ngwr-poster__arrow" viewBox="0 0 24 24" aria-hidden="true">
+          <path transform="rotate(45 12 12)" [attr.d]="arrow" />
+        </svg>
+        <h1 class="ngwr-poster__name">wisskho</h1>
+      </div>
+      <div class="ngwr-poster__tell">
+        <p>
+          A tribute to Benno Wissing and Kho Liang Ie. In 1967 one drew the signs of an airport, the other its halls.
+          The signs here are drawn anew, and the board turns.
+        </p>
+        <p>Not affiliated with or endorsed by them, their estates or any airport.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="ngwr-poster__rods ngwr-poster__rods--long"></div>
+
+    <div class="ngwr-poster__board" dir="ltr">
+      <div class="ngwr-poster__line ngwr-poster__line--head" aria-hidden="true">
+        <span>Time</span>
+        <span>To</span>
+        <span>Gate</span>
+        <span class="ngwr-poster__part--status">Status</span>
+      </div>
+      <ol class="ngwr-poster__lines" aria-label="Departures">
+        @for (line of lines(); track $index) {
+          <li class="ngwr-poster__line">
+            <span class="cdk-visually-hidden">
+              {{ line.time }} to {{ line.city }}, gate {{ line.gate }}, {{ line.status }}
+            </span>
+            @for (part of line.parts; track part.name) {
+              <span [class]="`ngwr-poster__part ngwr-poster__part--${part.name}`" aria-hidden="true">
+                @for (cell of part.cells; track $index) {
+                  <span class="ngwr-poster__flap" [class.ngwr-poster__flap--turning]="cell.turning">{{
+                    cell.sign
+                  }}</span>
+                }
+              </span>
+            }
+            <span class="ngwr-poster__lamp" [attr.data-status]="line.status"></span>
+          </li>
+        }
+      </ol>
+    </div>
+
+    <div class="ngwr-poster__under">
+      <button wr-btn type="button" color="primary" icon="arrow-forward" iconPosition="end" (click)="next()">
+        Next flight
+      </button>
+      <p class="ngwr-poster__hint" aria-live="polite">{{ gone() || 'The board turns letter by letter.' }}</p>
+    </div>
+
+    <ul class="ngwr-poster__dyes" aria-label="Colours">
+      @for (dye of dyes; track dye.name) {
+        <li class="ngwr-poster__dye">
+          <span class="ngwr-poster__sample" [style.background]="dye.tint"></span>
+          <strong>{{ dye.name }}</strong>
+          {{ dye.use }}
+        </li>
+      }
+    </ul>
+  </div>
+</div>

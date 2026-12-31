@@ -61,4 +61,9 @@ export const SITE_THEMES: readonly SiteTheme[] = [
     label: 'Dreybass',
     line: 'A tribute to Henry Dreyfuss and Saul Bass',
   },
+  {
+    value: 'wisskho',
+    label: 'Wisskho',
+    line: 'A tribute to Benno Wissing and Kho Liang Ie',
+  },
 ];

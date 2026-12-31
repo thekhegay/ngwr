@@ -703,7 +703,8 @@
 .ngwr-theme-page--sheet,
 .ngwr-theme-page--plate,
 .ngwr-theme-page--note,
-.ngwr-theme-page--stripes {
+.ngwr-theme-page--stripes,
+.ngwr-theme-page--signs {
   .ngwr-theme-page__sections {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -786,7 +787,8 @@
 .ngwr-theme-page--leaf,
 .ngwr-theme-page--sheet,
 .ngwr-theme-page--note,
-.ngwr-theme-page--stripes {
+.ngwr-theme-page--stripes,
+.ngwr-theme-page--signs {
   .ngwr-theme-section .ngwr-shop .wr-table {
     --wr-table-bg: var(--wr-color-surface);
   }
@@ -1580,6 +1582,97 @@
 
   .ngwr-theme-page__end {
     background: var(--wr-dreybass-sunk, var(--wr-color-fill));
+  }
+}
+
+// A yellow plate with the arrow before each name, and the menu of the shop is a sign.
+.ngwr-theme-page--signs {
+  --ngwr-theme-best: var(--wr-color-primary);
+  --ngwr-shop-radius: 2px;
+  --ngwr-shop-title-size: 1.625rem;
+  --ngwr-shop-tracking: -0.025em;
+  --ngwr-shop-weight: 700;
+
+  .ngwr-theme-section {
+    &__head {
+      align-items: center;
+      gap: 0.25rem 1.125rem;
+    }
+
+    &__title {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+
+      &::before {
+        content: '';
+        flex: none;
+        width: 1.1875em;
+        aspect-ratio: 1;
+        background: var(--wr-color-primary)
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23111' stroke-width='3.6' d='M3 12H19M12 4.5L19.5 12 12 19.5' transform='rotate(45 12 12)'/%3E%3C/svg%3E")
+          50% / 70% no-repeat;
+      }
+
+      &:dir(rtl)::before {
+        scale: -1 1;
+      }
+
+      @include bp.media-up(md) {
+        gap: 1rem;
+        font-size: 2.5rem;
+      }
+    }
+
+    &__parts {
+      flex-basis: 100%;
+    }
+  }
+
+  .ngwr-theme-section .wr-statistic.ngwr-theme-page__minor {
+    --wr-statistic-value-font-size: clamp(4.5rem, 10cqi, 7.625rem);
+    --wr-statistic-value-letter-spacing: -0.02em;
+    --wr-statistic-value-line-height: 1.25;
+    --wr-statistic-value-padding: 0 0.18em;
+    --wr-statistic-value-radius: 5px;
+  }
+
+  .ngwr-shop {
+    border-color: var(--wr-wisskho-line, var(--wr-border-base));
+
+    &__brand {
+      font-size: 1.625rem;
+    }
+  }
+
+  // Over the orders the menu has its line under it, not at its side.
+  @container (width < 56rem) {
+    .ngwr-theme-section .ngwr-shop__menu.wr-sidebar {
+      --wr-sidebar-shadow: 0 2px 0 var(--wr-wisskho-line, var(--wr-border-base));
+    }
+  }
+
+  // Yellow on white stands in a black line, a bar like a button.
+  .ngwr-theme-page__week .wr-bar-chart__bar[style*='--ngwr-theme-best'] {
+    --wr-bar-chart-bar-shadow: inset 0 0 0 2px light-dark(#111111, transparent);
+  }
+
+  .ngwr-theme-page__behind {
+    justify-self: center;
+    width: min(16.5rem, 60%);
+    height: 50%;
+  }
+
+  .ngwr-theme-page__dialog {
+    padding: 4.5rem 1.25rem 1.5rem;
+  }
+
+  .ngwr-theme-page__end {
+    background: var(--wr-wisskho-sunk, var(--wr-color-fill));
   }
 }
 

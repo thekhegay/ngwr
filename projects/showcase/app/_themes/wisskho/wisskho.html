@@ -1,0 +1,13 @@
+<ngwr-theme-page name="wisskho" label="Wisskho" layout="signs" [notes]="notes" [guide]="guide">
+  <ngwr-wisskho-poster themePoster />
+
+  <ngwr-theme-section title="Signs" note="Yellow leads on, green tells. Each one takes you there." [parts]="signs">
+    <ngwr-wisskho-signs />
+  </ngwr-theme-section>
+
+  <ngwr-theme-section title="At work" note="The menu is a sign, and the totals stand on the board." [parts]="shop">
+    <ngwr-theme-shop [url]="url" />
+  </ngwr-theme-section>
+
+  <div class="ngwr-theme-page__behind" themeWindow></div>
+</ngwr-theme-page>

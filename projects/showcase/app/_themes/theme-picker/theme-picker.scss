@@ -496,6 +496,34 @@
       --art-main-edge: 0 2px 0 color-mix(in srgb, var(--art-main), #000000 32%);
       --art-track: var(--art-main);
     }
+
+    // The card hangs on two rods. Yellow stands in a black line where the paper is white.
+    &[data-art='wisskho'] {
+      --art-rod: linear-gradient(light-dark(#111111, #6a6a63) 0 0);
+      --art-line: light-dark(#111111, #8a8a82);
+      --art-plate: inset 0 0 0 2px light-dark(#111111, transparent);
+      --art-box-radius: 0.125rem;
+      --art-canvas:
+        var(--art-rod) 30% 0 / 3px 50% no-repeat, var(--art-rod) 70% 0 / 3px 50% no-repeat, light-dark(#e6e6df, #121212);
+      --art-panel: light-dark(#ffffff, #1d1d1d);
+      --art-panel-edge: 0 0 0 2px var(--art-line);
+      --art-panel-radius: 0.125rem;
+      --art-field: var(--art-panel);
+      --art-field-edge: inset 0 0 0 2px var(--art-line);
+      --art-field-radius: 0.125rem;
+      --art-key: var(--art-panel);
+      --art-key-edge: inset 0 0 0 2px var(--art-line);
+      --art-key-radius: 0.125rem;
+      --art-main: #ffd200;
+      --art-main-edge: var(--art-plate);
+      --art-switch-radius: 0.125rem;
+      --art-switch-padding: 0.25rem;
+      --art-track: #ffd200;
+      --art-track-edge: var(--art-plate);
+      --art-knob: #111111;
+      --art-knob-size: 0.75rem;
+      --art-knob-radius: 0;
+    }
   }
 
   &__panel {
