@@ -1,0 +1,83 @@
+@use 'showcase/styles/mixins' as site;
+
+$arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 48'%3E%3Cpath d='M18 19h14v-7l15 12-15 12v-7H18z' fill='%235b636f'/%3E%3C/svg%3E");
+
+@mixin key {
+  appearance: none;
+  width: 4rem;
+  height: 3rem;
+  border: 0;
+  border-radius: 10px;
+  background:
+    $arrow 50% / 100% no-repeat,
+    linear-gradient(#ffffff, #c3c8d0);
+  box-shadow: 0 1px 3px #000000aa;
+}
+
+:host {
+  position: relative;
+  display: block;
+  height: 3.5rem;
+  padding: 0.25rem;
+  border-radius: 14px;
+  background: linear-gradient(#1b1d21, #3a3d43);
+  box-shadow:
+    inset 0 2px 4px #000000aa,
+    0 1px 0 #ffffff40;
+}
+
+:host(:has(:focus-visible)) {
+  @include site.focus-ring;
+}
+
+:host(.ngwr-slide--off) {
+  opacity: 0.75;
+}
+
+.ngwr-slide {
+  &__words {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding-inline: 4.75rem 0.5rem;
+    color: #f4f5f7;
+    font-size: 0.9375rem;
+    line-height: 1.2;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  &__key {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 3rem;
+    margin: 0;
+    border-radius: 10px;
+    background: none;
+    appearance: none;
+    cursor: grab;
+
+    &:active {
+      cursor: grabbing;
+    }
+
+    &:disabled {
+      cursor: default;
+    }
+
+    &::-webkit-slider-thumb {
+      @include key;
+    }
+
+    &::-moz-range-thumb {
+      @include key;
+    }
+
+    // The ring goes round the groove.
+    &:focus-visible {
+      outline: none;
+    }
+  }
+}

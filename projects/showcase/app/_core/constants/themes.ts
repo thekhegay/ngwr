@@ -66,4 +66,9 @@ export const SITE_THEMES: readonly SiteTheme[] = [
     label: 'Wisskho',
     line: 'A tribute to Benno Wissing and Kho Liang Ie',
   },
+  {
+    value: 'chaudring',
+    label: 'Chaudring',
+    line: 'A tribute to Bas Ording and Imran Chaudhri',
+  },
 ];

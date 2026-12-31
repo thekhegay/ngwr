@@ -1,0 +1,52 @@
+@use '../glass';
+
+:host {
+  display: block;
+  container-type: inline-size;
+}
+
+.ngwr-rows {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem 1.625rem;
+
+  @container (width >= 40rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @container (width >= 62rem) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  h3 {
+    margin: 0 0 0.5rem;
+    margin-inline-start: 0.875rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-shadow: glass.$up;
+  }
+
+  p {
+    margin: 0;
+    padding: 0.5625rem 0.875rem 0;
+    font-size: 0.875rem;
+    text-align: center;
+    text-wrap: pretty;
+  }
+
+  &__keys {
+    display: grid;
+    gap: 0.625rem;
+  }
+
+  &__tick {
+    visibility: hidden;
+    color: var(--wr-color-primary);
+    font-size: 1.125rem;
+
+    &--on {
+      visibility: visible;
+    }
+  }
+}

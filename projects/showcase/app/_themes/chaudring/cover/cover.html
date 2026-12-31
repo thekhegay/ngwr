@@ -1,0 +1,58 @@
+<svg class="ngwr-chaudring-cover" viewBox="0 0 400 500" aria-hidden="true">
+  <defs>
+    <linearGradient id="ngwr-chaudring-bar" x2="0" y2="1">
+      <stop offset="0" stop-color="#8d9cb1" />
+      <stop offset="0.5" stop-color="#60758f" />
+      <stop offset="0.5" stop-color="#536985" />
+      <stop offset="1" stop-color="#4f6685" />
+    </linearGradient>
+    <linearGradient id="ngwr-chaudring-key" x2="0" y2="1">
+      <stop offset="0" stop-color="#6a96de" />
+      <stop offset="0.28" stop-color="#3872d1" />
+      <stop offset="0.5" stop-color="#2c6bcf" />
+      <stop offset="0.5" stop-color="#1c5fcb" />
+      <stop offset="1" stop-color="#2867ce" />
+    </linearGradient>
+    <linearGradient id="ngwr-chaudring-metal" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="1" stop-color="#c9ced6" />
+    </linearGradient>
+    <linearGradient id="ngwr-chaudring-groove" x2="0" y2="1">
+      <stop offset="0" stop-color="#14161a" />
+      <stop offset="1" stop-color="#3a3d43" />
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="500" fill="#c9ced6" />
+  <path class="ngwr-chaudring-cover__stripes" [attr.d]="stripes" />
+
+  <rect width="400" height="26" fill="#0b0c0e" />
+  <text class="ngwr-chaudring-cover__small" x="200" y="18">12:48</text>
+  <rect y="26" width="400" height="56" fill="url(#ngwr-chaudring-bar)" />
+  <rect y="81" width="400" height="1" fill="#33465f" />
+  <text class="ngwr-chaudring-cover__bar" x="200" y="63">Themes</text>
+
+  <text class="ngwr-chaudring-cover__title" x="15" y="173" textLength="366" lengthAdjust="spacingAndGlyphs">
+    chaudring
+  </text>
+
+  <rect x="20" y="212.5" width="360" height="116" rx="13" fill="#ffffff" />
+  <rect x="20" y="211.5" width="360" height="116" rx="13" fill="#ffffff" stroke="#a5abb5" />
+  <path d="M20 269.5H380" stroke="#d5d8dd" />
+  @for (row of rows; track row.word) {
+    <text class="ngwr-chaudring-cover__row" x="38" [attr.y]="row.y + 37">{{ row.word }}</text>
+    <g [attr.transform]="`translate(274 ${row.y + 12})`">
+      <rect width="90" height="34" rx="7" fill="url(#ngwr-chaudring-key)" stroke="#123e85" />
+      <path d="M22 10V24" stroke="#ffffff" stroke-width="3.5" />
+      <rect x="45" width="45" height="34" rx="7" fill="url(#ngwr-chaudring-metal)" stroke="#7d8593" />
+    </g>
+  }
+
+  <rect x="20" y="398" width="360" height="76" rx="18" fill="#ffffff" opacity="0.5" />
+  <rect x="20" y="397" width="360" height="76" rx="18" fill="url(#ngwr-chaudring-groove)" />
+  <text class="ngwr-chaudring-cover__words" x="238" y="443">slide to open</text>
+  <g class="ngwr-chaudring-cover__key">
+    <rect x="26" y="403" width="88" height="64" rx="13" fill="url(#ngwr-chaudring-metal)" />
+    <path d="M50 428H69V418L91 435 69 452V442H50Z" fill="#5b636f" />
+  </g>
+</svg>

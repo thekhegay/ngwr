@@ -1,0 +1,14 @@
+<span class="ngwr-slide__words" aria-hidden="true" [style.opacity]="fade()">{{ label() }}</span>
+<input
+  #key
+  class="ngwr-slide__key"
+  type="range"
+  min="0"
+  max="100"
+  [attr.aria-label]="label()"
+  [disabled]="disabled()"
+  [value]="value()"
+  (input)="move(+key.value)"
+  (change)="release()"
+  (keydown)="step($event)"
+/>

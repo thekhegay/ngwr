@@ -82,6 +82,10 @@ export const routing: Routes = [
     loadComponent: () => import('./_themes/wisskho/wisskho'),
   },
   {
+    path: `${ROUTES.themes.path}/${ROUTES.themes.chaudring.path}`,
+    loadComponent: () => import('./_themes/chaudring/chaudring'),
+  },
+  {
     path: '',
     loadComponent: () => import('#layout'),
     children: [
