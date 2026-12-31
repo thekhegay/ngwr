@@ -133,6 +133,7 @@ describe('a button that floats', () => {
     'dreybass',
     'wisskho',
     'chaudring',
+    'herkins',
   ];
 
   it.each(dressed)('%s draws the speed dial, the arrows and the handles as its buttons', theme => {

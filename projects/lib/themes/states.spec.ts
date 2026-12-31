@@ -79,6 +79,7 @@ describe('a breadcrumb link answers the pointer', () => {
     'dreybass',
     'wisskho',
     'chaudring',
+    'herkins',
   ])('%s thickens it', theme => {
     const hover = setOn(theme, /\.wr-breadcrumbs__link:hover$/);
     expect(hover.get('--wr-breadcrumbs-link-decoration')).toMatch(/^underline [23]px$/);
@@ -110,6 +111,7 @@ describe('the arrow of a current sidebar group', () => {
     ['dreybass', 'var(--wr-dreybass-on-key)'],
     ['wisskho', 'var(--wr-color-primary-contrast)'],
     ['chaudring', '#ffffff'],
+    ['herkins', 'var(--wr-color-primary-contrast)'],
     ['yamaeda', 'var(--wr-color-primary-contrast)'],
   ])('%s draws it for the fill of the row beside it', (theme, colour) => {
     const toggle = setOn(theme, /\] \.wr-sidebar__row--active \+ \.wr-sidebar__toggle$/);
@@ -237,7 +239,17 @@ describe('the selection bar', () => {
 });
 
 describe('a context menu is drawn as a dropdown', () => {
-  const themes = ['brockinger', 'kare', 'rodkovsky', 'tufte', 'oxendrup', 'dreybass', 'wisskho', 'chaudring'];
+  const themes = [
+    'brockinger',
+    'kare',
+    'rodkovsky',
+    'tufte',
+    'oxendrup',
+    'dreybass',
+    'wisskho',
+    'chaudring',
+    'herkins',
+  ];
   // What the two components call by different names.
   const renamed: Record<string, string> = { 'item-hover-bg': 'item-bg-hover' };
   const box = ['border', 'radius', 'padding', 'font-family'];
@@ -274,20 +286,23 @@ describe('a context menu is drawn as a dropdown', () => {
 });
 
 describe('the tick box of a table filter', () => {
-  it.each(['howlivan', 'kare', 'tanakoike', 'tufte', 'wisskho', 'chaudring'])('%s draws it as its checkbox', theme => {
-    const { of } = themeSheet(theme);
-    const panel = of('.wr-table-filter__panel');
-    const box = of('.wr-checkbox');
-    const on = setOn(
-      theme,
-      /\.wr-checkbox(\.wr-checkbox--checked|:is\(\.wr-checkbox--checked, \.wr-checkbox--indeterminate\))$/
-    );
-    expect(panel.get('--wr-table-filter-check-size') ?? '1rem').toBe(box.get('--wr-checkbox-size'));
-    expect(panel.get('--wr-table-filter-check-radius')).toBe(box.get('--wr-checkbox-radius'));
-    expect(panel.get('--wr-table-filter-check-border-width')).toBe(box.get('--wr-checkbox-border-width'));
-    expect(panel.get('--wr-table-filter-check-on-bg')).toBe(on.get('--wr-checkbox-bg'));
-    expect(panel.get('--wr-table-filter-check-on-color')).toBe(on.get('--wr-checkbox-mark'));
-  });
+  it.each(['howlivan', 'kare', 'tanakoike', 'tufte', 'wisskho', 'chaudring', 'herkins'])(
+    '%s draws it as its checkbox',
+    theme => {
+      const { of } = themeSheet(theme);
+      const panel = of('.wr-table-filter__panel');
+      const box = of('.wr-checkbox');
+      const on = setOn(
+        theme,
+        /\.wr-checkbox(\.wr-checkbox--checked|:is\(\.wr-checkbox--checked, \.wr-checkbox--indeterminate\))$/
+      );
+      expect(panel.get('--wr-table-filter-check-size') ?? '1rem').toBe(box.get('--wr-checkbox-size'));
+      expect(panel.get('--wr-table-filter-check-radius')).toBe(box.get('--wr-checkbox-radius'));
+      expect(panel.get('--wr-table-filter-check-border-width')).toBe(box.get('--wr-checkbox-border-width'));
+      expect(panel.get('--wr-table-filter-check-on-bg')).toBe(on.get('--wr-checkbox-bg'));
+      expect(panel.get('--wr-table-filter-check-on-color')).toBe(on.get('--wr-checkbox-mark'));
+    }
+  );
 });
 
 describe('shapes', () => {
@@ -364,7 +379,7 @@ describe('what stands on the red of a wrong field in brockinger', () => {
 });
 
 describe('a chosen row is not the row under the pointer', () => {
-  it.each(['tufte', 'beckston', 'yamaeda', 'imhof', 'oxendrup', 'dreybass', 'wisskho', 'chaudring'])(
+  it.each(['tufte', 'beckston', 'yamaeda', 'imhof', 'oxendrup', 'dreybass', 'wisskho', 'chaudring', 'herkins'])(
     '%s fills them apart',
     theme => {
       const option = setOn(theme, /\.wr-(option|select-panel)$/);
@@ -431,7 +446,7 @@ describe('text holds 4.5:1', () => {
     expect(hover.get('--wr-sidebar-badge-danger-bg')).toBe('var(--wr-rodkovsky-sheet)');
   });
 
-  it.each(['danneburn', 'imhof', 'tanakoike', 'yamaeda', 'oxendrup', 'dreybass', 'wisskho', 'chaudring'])(
+  it.each(['danneburn', 'imhof', 'tanakoike', 'yamaeda', 'oxendrup', 'dreybass', 'wisskho', 'chaudring', 'herkins'])(
     '%s draws a loading tag at full strength',
     theme => {
       expect(themeSheet(theme).of('.wr-tag').get('--wr-tag-loading-opacity')).toBe('1');
@@ -603,6 +618,7 @@ describe('small defects of a theme', () => {
     'dreybass',
     'wisskho',
     'chaudring',
+    'herkins',
   ])('%s leaves a divider its colour', theme => {
     const divider = themeSheet(theme).of('.wr-divider');
     expect(divider.get('--wr-border-base')).toBeDefined();

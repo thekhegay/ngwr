@@ -51,6 +51,7 @@ const KEPT_BY: Readonly<Record<string, readonly string[]>> = {
   dreybass: ['slider--disabled --wr-slider-fill'],
   wisskho: [],
   chaudring: [],
+  herkins: [],
 };
 
 /** `[block, modifier, hook]` of every hook a component's own modifier sets. */

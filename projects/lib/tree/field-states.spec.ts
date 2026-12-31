@@ -29,6 +29,7 @@ const THEMES = [
   'dreybass',
   'wisskho',
   'chaudring',
+  'herkins',
 ];
 
 describe('a tree in a field', () => {
