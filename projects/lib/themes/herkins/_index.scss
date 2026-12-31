@@ -419,8 +419,8 @@ $at-work:
     --wr-herkins-ground: #{$coat};
     --wr-herkins-ink: #{$on-coat};
     --wr-herkins-focus: #{$coat-focus};
-    // The pointer on the coat: a tenth of its text.
-    --wr-herkins-sunk: color-mix(in srgb, #{$on-coat} 10%, #{$coat});
+    // The pointer on the coat: a little of its text, so muted text stays readable.
+    --wr-herkins-sunk: color-mix(in srgb, #{$on-coat} 8%, #{$coat});
     --wr-herkins-hair: color-mix(in srgb, #{$on-coat} 22%, #{$coat});
   } @else {
     --wr-herkins-page: #{tone(page)};
@@ -1606,7 +1606,8 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   &:dir(rtl):not(.wr-slider--vertical, [orientation='vertical']) {
     // rtl-ok: a gradient has no logical direction, so the last tick is counted
     // from the other edge.
-    --wr-slider-track: #{rule($line)}, linear-gradient(#{$line}, #{$line}) 0 0 / 1px 100% no-repeat,
+    --wr-slider-track:
+      #{rule($line)}, linear-gradient(#{$line}, #{$line}) 0 0 / 1px 100% no-repeat,
       repeating-linear-gradient(270deg, #{$line} 0 1px, transparent 1px calc(10% - 0.1px));
   }
 
@@ -1730,9 +1731,13 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
     --wr-calendar-day-font-weight: 400;
   }
 
-  // A day in a range is tinted already, so the pointer deepens it a step.
+  // A day in a range is tinted already, so the pointer deepens it a step: a
+  // smaller one in the dark scheme, where the main colour is white.
   .wr-calendar__day:is(.wr-calendar__day--in-range, .wr-calendar__day--range-preview) {
-    --wr-calendar-hover-bg: color-mix(in srgb, #{$main} 22%, #{$main-soft});
+    --wr-calendar-hover-bg: light-dark(
+      color-mix(in srgb, #{$main} 22%, #{$main-soft}),
+      color-mix(in srgb, #{$main} 14%, #{$main-soft})
+    );
   }
 
   .wr-calendar__day:disabled {
@@ -2339,13 +2344,13 @@ $ragged-down:
   --wr-bar-chart-halo: #{$ground};
   --wr-bar-chart-plot-gap: 20px;
   --wr-bar-chart-bar-max-size: 5rem;
-  --wr-bar-chart-value-font-family: #{$serif};
 
   .wr-bar-chart__plot {
     --wr-bar-chart-plot-border: #{$line};
   }
 
   .wr-bar-chart__value {
+    --wr-bar-chart-value-font-family: #{$serif};
     --wr-bar-chart-value-color: #{$ink};
     --wr-bar-chart-value-font-size: 1.25rem;
     --wr-bar-chart-value-line-height: 1.5rem;
