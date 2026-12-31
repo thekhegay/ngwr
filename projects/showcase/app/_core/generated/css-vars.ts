@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2948 hook(s) across 123 page(s). A property is here only when the
+ * 2962 hook(s) across 123 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 97 declaration(s) are one component setting
@@ -852,6 +852,11 @@ export const CSS_VARS = {
       { name: "--wr-tag-font-style", default: "normal", scope: ".wr-tag" },
       { name: "--wr-tag-font-weight", default: "var(--wr-font-weight-medium)", scope: ".wr-tag" },
       { name: "--wr-tag-gap", default: "var(--wr-space-xs)", scope: ".wr-tag" },
+      { name: "--wr-tag-icon-bg", default: "transparent", scope: ".wr-tag" },
+      { name: "--wr-tag-icon-border", default: "0", scope: ".wr-tag" },
+      { name: "--wr-tag-icon-color", default: "inherit", scope: ".wr-tag" },
+      { name: "--wr-tag-icon-padding", default: "0", scope: ".wr-tag" },
+      { name: "--wr-tag-icon-radius", default: "0", scope: ".wr-tag" },
       { name: "--wr-tag-icon-size", default: "var(--wr-icon-size-sm)", scope: ".wr-tag", overrides: 2 },
       { name: "--wr-tag-label-shift", default: "0px", scope: ".wr-tag" },
       { name: "--wr-tag-letter-spacing", default: "inherit", scope: ".wr-tag" },
@@ -896,6 +901,9 @@ export const CSS_VARS = {
       { name: "--wr-bottom-nav-height", default: "3.5rem", scope: ".wr-bottom-nav" },
       { name: "--wr-bottom-nav-hover-color", default: "var(--wr-color-on-surface)", scope: ".wr-bottom-nav" },
       { name: "--wr-bottom-nav-icon-size", default: "var(--wr-icon-size-lg)", scope: ".wr-bottom-nav" },
+      { name: "--wr-bottom-nav-item-current-bg", default: "transparent", scope: ".wr-bottom-nav" },
+      { name: "--wr-bottom-nav-item-margin", default: "0", scope: ".wr-bottom-nav" },
+      { name: "--wr-bottom-nav-item-radius", default: "0", scope: ".wr-bottom-nav" },
       { name: "--wr-bottom-nav-line-height", default: "var(--wr-text-xs-leading)", scope: ".wr-bottom-nav" },
       { name: "--wr-bottom-nav-pill-height", default: "1.75rem", scope: ".wr-bottom-nav" },
       { name: "--wr-bottom-nav-pill-radius", default: "var(--wr-border-radius-pill)", scope: ".wr-bottom-nav" },
@@ -927,6 +935,7 @@ export const CSS_VARS = {
       { name: "--wr-breadcrumbs-link-bg", default: "transparent", scope: ".wr-breadcrumbs" },
       { name: "--wr-breadcrumbs-link-color", default: "var(--wr-color-primary-ink)", scope: ".wr-breadcrumbs" },
       { name: "--wr-breadcrumbs-link-decoration", default: "none", scope: ".wr-breadcrumbs", overrides: 1 },
+      { name: "--wr-breadcrumbs-link-font-weight", default: "inherit", scope: ".wr-breadcrumbs" },
       { name: "--wr-breadcrumbs-link-gap", default: "var(--wr-space-sm)", scope: ".wr-breadcrumbs" },
       { name: "--wr-breadcrumbs-link-padding", default: "0", scope: ".wr-breadcrumbs" },
       { name: "--wr-breadcrumbs-link-radius", default: "var(--wr-border-radius-sm)", scope: ".wr-breadcrumbs" },
@@ -1012,7 +1021,7 @@ export const CSS_VARS = {
       { name: "--wr-calendar-body-gap", default: "var(--wr-space-sm)", scope: ".wr-calendar" },
       { name: "--wr-calendar-border", default: "var(--wr-border-base)", scope: ".wr-calendar" },
       { name: "--wr-calendar-border-width", default: "1px", scope: ".wr-calendar" },
-      { name: "--wr-calendar-cell-font-weight", default: "normal", scope: ".wr-calendar" },
+      { name: "--wr-calendar-cell-font-weight", default: "inherit", scope: ".wr-calendar" },
       { name: "--wr-calendar-cell-size", default: "2rem", scope: ".wr-calendar", overrides: 1 },
       { name: "--wr-calendar-chip-font-size", default: "var(--wr-text-sm)", scope: ".wr-calendar" },
       { name: "--wr-calendar-chip-font-weight", default: "var(--wr-font-weight-semibold)", scope: ".wr-calendar" },
@@ -1404,6 +1413,7 @@ export const CSS_VARS = {
       { name: "--wr-context-menu-divider-height", default: "1px", scope: ".wr-context-menu-divider" },
       { name: "--wr-context-menu-divider-margin-y", default: "var(--wr-space-xs)", scope: ".wr-context-menu-divider" },
       { name: "--wr-context-menu-font-family", default: "inherit", scope: ".wr-context-menu" },
+      { name: "--wr-context-menu-item-bg", default: "transparent", scope: ".wr-context-menu-item" },
       { name: "--wr-context-menu-item-chevron-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-context-menu-item" },
       { name: "--wr-context-menu-item-chevron-hover-color", default: "var(--wr-color-primary)", scope: ".wr-context-menu-item" },
       { name: "--wr-context-menu-item-chevron-margin-inline-start", default: "var(--wr-space-xs)", scope: ".wr-context-menu-item" },
@@ -1411,6 +1421,7 @@ export const CSS_VARS = {
       { name: "--wr-context-menu-item-disabled-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-context-menu-item" },
       { name: "--wr-context-menu-item-font-size", default: "var(--wr-text-sm)", scope: ".wr-context-menu-item" },
       { name: "--wr-context-menu-item-font-style", default: "inherit", scope: ".wr-context-menu-item" },
+      { name: "--wr-context-menu-item-font-weight", default: "inherit", scope: ".wr-context-menu-item" },
       { name: "--wr-context-menu-item-gap", default: "var(--wr-space-sm)", scope: ".wr-context-menu-item" },
       { name: "--wr-context-menu-item-hover-bg", default: "var(--wr-color-primary-soft)", scope: ".wr-context-menu-item" },
       { name: "--wr-context-menu-item-hover-color", default: "var(--wr-color-primary-ink)", scope: ".wr-context-menu-item" },
@@ -1581,6 +1592,8 @@ export const CSS_VARS = {
       { name: "--wr-dialog-close-radius", default: "var(--wr-border-radius-sm)", scope: ".wr-dialog-panel" },
       { name: "--wr-dialog-close-shadow", default: "none", scope: ".wr-dialog-panel" },
       { name: "--wr-dialog-color", default: "var(--wr-color-on-surface)", scope: ".wr-dialog-panel" },
+      { name: "--wr-dialog-confirm-align", default: "start", scope: ".wr-dialog-panel" },
+      { name: "--wr-dialog-confirm-btn-flex", default: "0 1 auto", scope: ".wr-dialog-panel" },
       { name: "--wr-dialog-content-color", default: "var(--wr-color-on-surface)", scope: ".wr-dialog-panel" },
       { name: "--wr-dialog-content-font-size", default: "var(--wr-text-base)", scope: ".wr-dialog-panel", overrides: 2 },
       { name: "--wr-dialog-content-line-height", default: "var(--wr-text-base-leading)", scope: ".wr-dialog-panel", overrides: 2 },
@@ -2212,6 +2225,7 @@ export const CSS_VARS = {
       { name: "--wr-list-active-bg", default: "color-mix(in srgb, var(--wr-color-primary) 8%, transparent)", scope: ".wr-list" },
       { name: "--wr-list-aside-color", default: "color-mix(in srgb, var(--wr-color-on-surface) 65%, transparent)", scope: ".wr-list" },
       { name: "--wr-list-bg", default: "transparent", scope: ".wr-list" },
+      { name: "--wr-list-body-font-weight", default: "inherit", scope: ".wr-list" },
       { name: "--wr-list-color", default: "var(--wr-color-on-surface)", scope: ".wr-list" },
       { name: "--wr-list-divider-color", default: "var(--wr-border-base)", scope: ".wr-list" },
       { name: "--wr-list-font-family", default: "var(--wr-font-family-base)", scope: ".wr-list" },
