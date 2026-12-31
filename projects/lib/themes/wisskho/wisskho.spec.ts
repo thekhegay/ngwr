@@ -661,7 +661,7 @@ describe('wisskho theme', { timeout: COMPILE_TIMEOUT }, () => {
     const line = themeOf('.wr-line-chart');
     expect(line.get('--wr-line-chart-line-width')).toBe('4px');
     expect(line.get('--wr-line-chart-line-cap')).toBe('butt');
-    expect(line.get('--wr-line-chart-area-opacity')).toBe('0%');
+    expect(line.get('--wr-line-chart-area-opacity')).toBe('0.1');
     expect(themeOf('.wr-donut-chart').get('--wr-donut-chart-slice-gap-width')).toBe('3px');
     expect(themeOf('.wr-chart-legend').get('--wr-chart-legend-dot-size')).toBe('14px');
   });
