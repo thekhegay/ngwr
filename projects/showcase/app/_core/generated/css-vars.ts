@@ -13,7 +13,7 @@
  * that shows them. Rename a hook or retune a default in `projects/lib` and
  * re-run; this follows. The scan is `scripts/lib/build-css-var-map.ts`.
  *
- * 2939 hook(s) across 123 page(s). A property is here only when the
+ * 2948 hook(s) across 123 page(s). A property is here only when the
  * library READS it — a hook nothing reads is reported by the generator as a
  * finding rather than listed as a knob — and only when the component that
  * declares it also owns it: 97 declaration(s) are one component setting
@@ -924,9 +924,11 @@ export const CSS_VARS = {
       { name: "--wr-breadcrumbs-font-size", default: "var(--wr-text-sm)", scope: ".wr-breadcrumbs" },
       { name: "--wr-breadcrumbs-gap", default: "var(--wr-space-sm)", scope: ".wr-breadcrumbs" },
       { name: "--wr-breadcrumbs-item-max-width", default: "16rem", scope: ".wr-breadcrumbs" },
+      { name: "--wr-breadcrumbs-link-bg", default: "transparent", scope: ".wr-breadcrumbs" },
       { name: "--wr-breadcrumbs-link-color", default: "var(--wr-color-primary-ink)", scope: ".wr-breadcrumbs" },
       { name: "--wr-breadcrumbs-link-decoration", default: "none", scope: ".wr-breadcrumbs", overrides: 1 },
       { name: "--wr-breadcrumbs-link-gap", default: "var(--wr-space-sm)", scope: ".wr-breadcrumbs" },
+      { name: "--wr-breadcrumbs-link-padding", default: "0", scope: ".wr-breadcrumbs" },
       { name: "--wr-breadcrumbs-link-radius", default: "var(--wr-border-radius-sm)", scope: ".wr-breadcrumbs" },
       { name: "--wr-breadcrumbs-separator", default: "'/'", scope: ".wr-breadcrumbs", host: true },
       { name: "--wr-breadcrumbs-separator-bg", default: "transparent", scope: ".wr-breadcrumbs" },
@@ -1010,14 +1012,17 @@ export const CSS_VARS = {
       { name: "--wr-calendar-body-gap", default: "var(--wr-space-sm)", scope: ".wr-calendar" },
       { name: "--wr-calendar-border", default: "var(--wr-border-base)", scope: ".wr-calendar" },
       { name: "--wr-calendar-border-width", default: "1px", scope: ".wr-calendar" },
+      { name: "--wr-calendar-cell-font-weight", default: "normal", scope: ".wr-calendar" },
       { name: "--wr-calendar-cell-size", default: "2rem", scope: ".wr-calendar", overrides: 1 },
       { name: "--wr-calendar-chip-font-size", default: "var(--wr-text-sm)", scope: ".wr-calendar" },
       { name: "--wr-calendar-chip-font-weight", default: "var(--wr-font-weight-semibold)", scope: ".wr-calendar" },
       { name: "--wr-calendar-color", default: "var(--wr-color-on-surface)", scope: ".wr-calendar" },
+      { name: "--wr-calendar-day-bg", default: "transparent", scope: ".wr-calendar" },
       { name: "--wr-calendar-day-content-font-size", default: "var(--wr-text-xs)", scope: ".wr-calendar" },
       { name: "--wr-calendar-day-font-size", default: "var(--wr-text-sm)", scope: ".wr-calendar" },
       { name: "--wr-calendar-day-font-weight", default: "var(--wr-font-weight-semibold)", scope: ".wr-calendar" },
       { name: "--wr-calendar-day-radius", default: "var(--wr-border-radius-sm)", scope: ".wr-calendar" },
+      { name: "--wr-calendar-day-shadow", default: "none", scope: ".wr-calendar" },
       { name: "--wr-calendar-disabled-mark", default: "none", scope: ".wr-calendar" },
       { name: "--wr-calendar-disabled-mark-bg", default: "none", scope: ".wr-calendar" },
       { name: "--wr-calendar-disabled-mark-inset", default: "0px", scope: ".wr-calendar" },
@@ -1684,6 +1689,7 @@ export const CSS_VARS = {
       { name: "--wr-dropdown-group-label-padding", default: "var(--wr-space-sm) var(--wr-space-md) var(--wr-space-xs)", scope: ".wr-dropdown-group" },
       { name: "--wr-dropdown-group-margin-top", default: "var(--wr-space-xs)", scope: ".wr-dropdown-group" },
       { name: "--wr-dropdown-group-padding-top", default: "var(--wr-space-xs)", scope: ".wr-dropdown-group" },
+      { name: "--wr-dropdown-item-bg", default: "transparent", scope: ".wr-dropdown-item" },
       { name: "--wr-dropdown-item-bg-hover", default: "var(--wr-color-hover)", scope: ".wr-dropdown-item" },
       { name: "--wr-dropdown-item-check-color", default: "var(--wr-dropdown-item-color)", scope: ".wr-dropdown-item" },
       { name: "--wr-dropdown-item-check-size", default: "1rem", scope: ".wr-dropdown-item" },
@@ -1693,6 +1699,7 @@ export const CSS_VARS = {
       { name: "--wr-dropdown-item-disabled-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-dropdown-item" },
       { name: "--wr-dropdown-item-font-size", default: "var(--wr-text-sm)", scope: ".wr-dropdown-item" },
       { name: "--wr-dropdown-item-font-style", default: "normal", scope: ".wr-dropdown-item" },
+      { name: "--wr-dropdown-item-font-weight", default: "inherit", scope: ".wr-dropdown-item" },
       { name: "--wr-dropdown-item-gap", default: "var(--wr-space-sm)", scope: ".wr-dropdown-item" },
       { name: "--wr-dropdown-item-icon-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-dropdown-item" },
       { name: "--wr-dropdown-item-label-shift", default: "0px", scope: ".wr-dropdown-item" },
@@ -2511,6 +2518,7 @@ export const CSS_VARS = {
   "reference/components/select": {
     subpath: "ngwr/select",
     vars: [
+      { name: "--wr-option-bg", default: "transparent", scope: ".wr-select-panel" },
       { name: "--wr-option-color", default: "var(--wr-color-on-surface)", scope: ".wr-select-panel" },
       { name: "--wr-option-cursor", default: "var(--wr-color-primary)", scope: ".wr-select-panel" },
       { name: "--wr-option-disabled-color", default: "var(--wr-color-on-surface-muted)", scope: ".wr-select-panel" },
@@ -2887,6 +2895,7 @@ export const CSS_VARS = {
       { name: "--wr-switch-thumb-radius", default: "50%", scope: ".wr-switch" },
       { name: "--wr-switch-thumb-shadow", default: "var(--wr-shadow-xs)", scope: ".wr-switch" },
       { name: "--wr-switch-thumb-size", default: "0.875rem", scope: ".wr-switch", overrides: 2 },
+      { name: "--wr-switch-thumb-width", default: "var(--wr-switch-thumb-size)", scope: ".wr-switch" },
       { name: "--wr-switch-track-border", default: "transparent", scope: ".wr-switch" },
       { name: "--wr-switch-track-border-width", default: "0px", scope: ".wr-switch" },
       { name: "--wr-switch-track-height", default: "1.125rem", scope: ".wr-switch", overrides: 2 },

@@ -1,0 +1,44 @@
+@use '../../../lib/themes/chaudring';
+
+// What the site draws by hand wears the material of the theme too. Each reader
+// falls back to the default look.
+:root[data-wr-theme='chaudring'] {
+  --ngwr-key-bg: var(--wr-chaudring-paper);
+  --ngwr-key-bg-hover: var(--wr-chaudring-paper-hover);
+  --ngwr-key-border: var(--wr-chaudring-edge);
+  --ngwr-key-shadow: 0 1px 0 var(--wr-chaudring-up);
+  --ngwr-card-shadow: 0 1px 0 var(--wr-chaudring-up);
+  --ngwr-tab-active: var(--wr-color-primary-ink);
+  // The open link of the header is the open tab of a strip: slate, with a
+  // white word.
+  --ngwr-nav-active-bg: light-dark(#4a5b73, #3b4350);
+  --ngwr-nav-active-hover-bg: light-dark(#4a5b73, #3b4350);
+  --ngwr-nav-active-ink: #ffffff;
+  --ngwr-hover-edge: var(--wr-border-strong);
+  --ngwr-hover-bg: var(--wr-color-hover);
+  --ngwr-hover-ink: var(--wr-color-on-surface);
+
+  // The site clears the fill of a first-level row for the bar it draws in the
+  // other themes. Here the row is a plate with a white label.
+  ngwr-sidebar .wr-sidebar .wr-sidebar__row--active {
+    --wr-sidebar-row-active-bg: linear-gradient(#2a70d8, #1755bd);
+  }
+
+  // The column is the menu, not a block of it in a gutter.
+  ngwr-sidebar {
+    background: var(--wr-chaudring-card);
+    border-inline-end: 1px solid var(--wr-border-base);
+  }
+
+  // The line at the end of the menu is the column's, drawn above.
+  // The column has a gutter of its own, so a row keeps the common inset.
+  ngwr-sidebar .wr-sidebar {
+    --wr-sidebar-shadow: none;
+    --wr-sidebar-row-padding-x: var(--wr-space-sm);
+  }
+
+  // A demo stands on a card, so what reads the ground under it reads the card.
+  :is(ngwr-doc-overview, ngwr-doc-snippet) {
+    --wr-chaudring-ground: var(--wr-chaudring-card);
+  }
+}

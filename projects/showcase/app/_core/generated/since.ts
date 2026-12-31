@@ -65,6 +65,7 @@ export const SINCE = {
   "guides/state-in-the-address": "17.9.0",
   "guides/themes/beckston": "17.12.0",
   "guides/themes/brockinger": "17.12.0",
+  "guides/themes/chaudring": "17.15.0",
   "guides/themes/danneburn": "17.12.0",
   "guides/themes/dreybass": "17.15.0",
   "guides/themes/howlivan": "17.12.0",
