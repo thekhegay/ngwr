@@ -46,7 +46,8 @@
 .ngwr-theme-menu .wr-dropdown-menu {
   --wr-dropdown-min-width: calc(12.25rem - 2px);
 
-  max-height: 60dvh;
+  // Cuts a long list in the middle of a row, so it shows that more follows.
+  max-height: calc(round(down, 100dvh - 12rem, 2.25rem) - 0.75rem);
   overflow-y: auto;
 }
 
