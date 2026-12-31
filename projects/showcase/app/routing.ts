@@ -86,6 +86,10 @@ export const routing: Routes = [
     loadComponent: () => import('./_themes/chaudring/chaudring'),
   },
   {
+    path: `${ROUTES.themes.path}/${ROUTES.themes.herkins.path}`,
+    loadComponent: () => import('./_themes/herkins/herkins'),
+  },
+  {
     path: '',
     loadComponent: () => import('#layout'),
     children: [

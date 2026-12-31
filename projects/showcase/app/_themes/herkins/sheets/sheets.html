@@ -1,0 +1,11 @@
+<ul class="ngwr-sheets">
+  @for (sheet of sheets; track sheet.title) {
+    <li class="ngwr-sheets__sheet">
+      <ngwr-herkins-print class="ngwr-sheets__print" [plant]="sheet.plant" />
+      <wr-empty class="ngwr-sheets__empty" [icon]="false" [title]="sheet.title">
+        {{ sheet.line }}
+        <button wrEmptyActions wr-btn type="button" [color]="$first ? 'primary' : null">{{ sheet.action }}</button>
+      </wr-empty>
+    </li>
+  }
+</ul>

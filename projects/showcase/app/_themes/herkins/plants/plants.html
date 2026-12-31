@@ -1,0 +1,11 @@
+<svg width="0" height="0" aria-hidden="true">
+  @for (item of plants; track item.name) {
+    <symbol [attr.id]="id(item.name)" [attr.viewBox]="box" preserveAspectRatio="xMidYMax slice">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        @for (stroke of item.strokes; track $index) {
+          <path [attr.stroke-width]="stroke.width" [attr.d]="stroke.d" />
+        }
+      </g>
+    </symbol>
+  }
+</svg>

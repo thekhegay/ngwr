@@ -182,7 +182,7 @@
         ariaLabel="Orders by month, 2026 against 2025"
         legendPosition="top"
         [showAxis]="charts().axis"
-        [showDots]="false"
+        [showDots]="charts().dots ?? false"
         [showArea]="charts().area ?? false"
         [smooth]="charts().round"
         [height]="220"

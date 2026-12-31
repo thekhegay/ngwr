@@ -64,7 +64,8 @@ type Layout =
   | 'note'
   | 'stripes'
   | 'signs'
-  | 'group';
+  | 'group'
+  | 'print';
 type Period = 'day' | 'week' | 'month' | 'year';
 
 interface Order {
@@ -103,6 +104,8 @@ const CHARTS: Readonly<
       middle?: boolean;
       /** A grid under the week, for a theme that cuts it into the bars. */
       grid?: boolean;
+      /** A ring at each point of the lines. */
+      dots?: boolean;
       /** The shares of the ring again, as bars that take the place of its legend. */
       strips?: boolean;
     }
@@ -124,6 +127,7 @@ const CHARTS: Readonly<
   stripes: { axis: false, bars: 240, ring: 218, thickness: 44, round: false, area: true, middle: true },
   signs: { axis: false, bars: 240, ring: 218, thickness: 50, round: false, middle: true },
   group: { axis: false, bars: 240, ring: 218, thickness: 50, round: true, sliced: true },
+  print: { axis: false, bars: 240, ring: 218, thickness: 47, round: false, middle: true, dots: true },
 };
 
 /**
@@ -136,7 +140,8 @@ const CHARTS: Readonly<
  * of every rule, a sheet of a map with a scale at the end of each, a grey plate
  * with a groove cut after each name, a note with a braid over each section, two
  * stripes that run from each name to the edge of the window, a sign with an
- * arrow before each name, and white groups on a striped page.
+ * arrow before each name, white groups on a striped page, and a print with a
+ * dimension line from each name to its words.
  */
 @Component({
   selector: 'ngwr-theme-page',

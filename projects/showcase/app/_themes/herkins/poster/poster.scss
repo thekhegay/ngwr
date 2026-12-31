@@ -1,0 +1,127 @@
+@use 'lib/styles/breakpoints' as bp;
+@use '../../dyes';
+
+:host {
+  display: block;
+  padding-block-start: 2rem;
+
+  @include bp.media-down(md) {
+    padding-block-start: 1.25rem;
+  }
+}
+
+.ngwr-poster {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem;
+
+  @include bp.media-up(lg) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.28fr);
+  }
+
+  @include bp.media-up(xl) {
+    gap: 4rem;
+  }
+
+  &__name {
+    margin: 0;
+    margin-inline-start: -0.038em;
+    padding-block-end: 0.06em;
+    font-family: var(--wr-herkins-serif);
+    font-size: clamp(4.125rem, 23vw, 8.125rem);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+
+    @include bp.media-up(lg) {
+      font-size: clamp(5.5rem, 11.5vw, 9.875rem);
+    }
+  }
+
+  &__about {
+    display: grid;
+    gap: 0.5rem;
+    max-width: 44ch;
+    margin-block-start: 1rem;
+    font-size: 1.1875rem;
+    line-height: 1.45;
+    text-wrap: pretty;
+
+    p {
+      margin: 0;
+    }
+
+    p + p {
+      color: var(--wr-color-on-surface-muted);
+      font-size: 0.9375rem;
+    }
+
+    @include bp.media-down(sm) {
+      font-size: 1.0625rem;
+    }
+  }
+
+  &__sun {
+    display: grid;
+    gap: 0.5rem;
+    max-width: 27.5rem;
+    margin-block-start: 2rem;
+  }
+
+  &__minutes {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    font-weight: 600;
+
+    b {
+      font-family: var(--wr-herkins-serif);
+      font-size: 1.875rem;
+      font-weight: 400;
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1;
+    }
+  }
+
+  &__plants {
+    justify-self: start;
+    margin-block-start: 0.75rem;
+  }
+
+  &__plate {
+    height: min(35rem, 92vw);
+
+    @include bp.media-up(lg) {
+      height: 33.75rem;
+    }
+
+    @include bp.media-up(xl) {
+      height: 38.75rem;
+    }
+  }
+
+  &__dyes {
+    @include dyes.list;
+  }
+
+  &__dye {
+    @include dyes.dye;
+
+    strong {
+      font-weight: 600;
+    }
+
+    // Paper on paper.
+    &:nth-child(2) .ngwr-poster__sample {
+      box-shadow: inset 0 0 0 1px var(--wr-herkins-line);
+    }
+  }
+
+  &__sample {
+    display: block;
+    height: 3.375rem;
+    margin-block-end: 0.625rem;
+    border-radius: 2px;
+  }
+}
