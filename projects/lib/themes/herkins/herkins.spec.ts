@@ -396,6 +396,12 @@ describe('herkins theme', { timeout: COMPILE_TIMEOUT }, () => {
       expect(themeOf('.wr-gauge').get('--wr-gauge-suffix-font-weight')).toBe('400');
     });
 
+    it('sets the reading of a dial at 32px', () => {
+      const reading = themeOf('.wr-knob__text');
+      expect(reading.get('--wr-knob-text-font-size')).toBe('2rem');
+      expect(reading.get('--wr-knob-text-font-weight')).toBe('400');
+    });
+
     it('sets the title of a step in the serif and its hint in the sans', () => {
       expect(themeOf('.wr-stepper .wr-stepper__label').get('--wr-stepper-label-font-family')).toBe(SERIF);
       expect(
@@ -435,6 +441,16 @@ describe('herkins theme', { timeout: COMPILE_TIMEOUT }, () => {
       expect(chart.get('--wr-line-chart-dot-center-size')).toBe('6px');
       expect(chart.get('--wr-line-chart-dot-center')).toBe('var(--wr-herkins-ground)');
     });
+  });
+
+  it('keeps the gaps of a dialog from adding up, only between neighbours', () => {
+    const title = themeOf('.wr-dialog__title:has(+ .wr-dialog__content)').get('--wr-dialog-title-padding');
+    expect(title).toBe('var(--wr-dialog-padding-y) var(--wr-dialog-padding-x) 0px');
+    const alone = themeOf('.wr-dialog__content');
+    expect(alone.get('--wr-herkins-gap-above')).toBe('var(--wr-dialog-padding-y)');
+    expect(alone.get('--wr-herkins-gap-below')).toBe('var(--wr-dialog-padding-y)');
+    expect(themeOf('.wr-dialog__title + .wr-dialog__content').get('--wr-herkins-gap-above')).toBe('0.625rem');
+    expect(themeOf('.wr-dialog__content:has(+ .wr-dialog__footer)').get('--wr-herkins-gap-below')).toBe('0px');
   });
 
   it('draws the handle of a dial as a ring of its value, and a gauge with straight ends', () => {
