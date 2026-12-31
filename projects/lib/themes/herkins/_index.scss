@@ -1645,6 +1645,7 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 }
 
 #{$scope} .wr-knob__text {
+  --wr-knob-text-font-size: 2rem;
   --wr-knob-text-font-weight: 400;
 }
 
@@ -2691,6 +2692,31 @@ $second-line:
     --wr-dialog-title-font-size: 2rem;
     --wr-dialog-title-line-height: 2.375rem;
   }
+}
+
+// No line parts the title, the text and the buttons, so their paddings would
+// add up. The gap closes only between neighbours: a dialog with no title or no
+// footer keeps its full padding.
+#{$scope} .wr-dialog__title:has(+ .wr-dialog__content) {
+  --wr-dialog-title-padding: var(--wr-dialog-padding-y) var(--wr-dialog-padding-x) 0px;
+}
+
+#{$scope} .wr-dialog__content {
+  --wr-herkins-gap-above: var(--wr-dialog-padding-y);
+  --wr-herkins-gap-below: var(--wr-dialog-padding-y);
+  --wr-dialog-content-padding: var(--wr-herkins-gap-above) var(--wr-dialog-padding-x) var(--wr-herkins-gap-below);
+}
+
+#{$scope} .wr-dialog__title + .wr-dialog__content {
+  --wr-herkins-gap-above: 0.625rem;
+}
+
+#{$scope} .wr-dialog__content:has(+ .wr-dialog__footer) {
+  --wr-herkins-gap-below: 0px;
+}
+
+#{$scope} .wr-dialog__content + .wr-dialog__footer {
+  --wr-dialog-footer-padding: 1.375rem var(--wr-dialog-padding-x) var(--wr-dialog-padding-y);
 }
 
 #{$scope} .wr-drawer__panel {
