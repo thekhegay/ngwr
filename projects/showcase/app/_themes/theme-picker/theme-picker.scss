@@ -552,6 +552,37 @@
       --art-knob-radius: 0.3125rem;
       --art-knob-edge: inset 0 0 0 1px #7d8593;
     }
+
+    &[data-art='herkins'] {
+      --art-main-ink: light-dark(#12467f, #e9f3f7);
+      --art-line: light-dark(#4a6f9b, #86aace);
+      --art-canvas: light-dark(#12467f, #0a2344);
+      --art-panel: light-dark(#ffffff, #143a67);
+      --art-panel-edge: 0 0 0 1px light-dark(#ffffff, var(--art-line));
+      --art-panel-radius: 0.125rem;
+      --art-field: transparent;
+      --art-field-edge: inset 0 0 0 1px var(--art-line);
+      --art-field-radius: 0.125rem;
+      --art-key: transparent;
+      --art-key-edge: inset 0 0 0 1px var(--art-line);
+      --art-key-radius: 0.125rem;
+      // The brush: bristles at both sides of a solid middle.
+      --art-main:
+        conic-gradient(from 58deg at 0 50%, var(--art-main-ink) 64deg, transparent 65deg) 1px 0 / 6px 34% no-repeat,
+        conic-gradient(from 58deg at 0 50%, var(--art-main-ink) 64deg, transparent 65deg) 0 48% / 7px 26% no-repeat,
+        conic-gradient(from 58deg at 0 50%, var(--art-main-ink) 64deg, transparent 65deg) 2px 100% / 5px 40% no-repeat,
+        conic-gradient(from 238deg at 100% 50%, var(--art-main-ink) 64deg, transparent 65deg) 100% 0 / 7px 30% no-repeat,
+        conic-gradient(from 238deg at 100% 50%, var(--art-main-ink) 64deg, transparent 65deg) calc(100% - 2px) 45% / 5px
+          34% no-repeat,
+        conic-gradient(from 238deg at 100% 50%, var(--art-main-ink) 64deg, transparent 65deg) 100% 100% / 7px 36%
+          no-repeat,
+        linear-gradient(var(--art-main-ink) 0 0) 50% 0 / calc(100% - 13px) 100% no-repeat;
+      --art-main-edge: none;
+      --art-track: var(--art-main-ink);
+      --art-knob: light-dark(#ffffff, #0f3057);
+      --art-knob-size: 0.75rem;
+      --art-switch-padding: 0.25rem;
+    }
   }
 
   &__panel {

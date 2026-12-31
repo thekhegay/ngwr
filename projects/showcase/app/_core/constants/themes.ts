@@ -71,4 +71,9 @@ export const SITE_THEMES: readonly SiteTheme[] = [
     label: 'Chaudring',
     line: 'A tribute to Bas Ording and Imran Chaudhri',
   },
+  {
+    value: 'herkins',
+    label: 'Herkins',
+    line: 'A tribute to John Herschel and Anna Atkins',
+  },
 ];

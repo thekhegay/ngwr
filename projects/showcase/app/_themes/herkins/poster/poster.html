@@ -1,0 +1,35 @@
+<div class="container">
+  <div class="ngwr-poster">
+    <div class="ngwr-poster__text">
+      <h1 class="ngwr-poster__name">herkins</h1>
+      <div class="ngwr-poster__about">
+        <p>
+          A tribute to John Herschel and Anna Atkins. In 1842 he found the blue print in sunlight, and a year later she
+          began a book of seaweed printed that way. The plants here are drawn anew.
+        </p>
+        <p>Not affiliated with or endorsed by their estates or any museum.</p>
+      </div>
+
+      <div class="ngwr-poster__sun">
+        <div class="ngwr-poster__minutes" aria-hidden="true">
+          <span>Minutes in the sun</span>
+          <b>{{ minutes() }}</b>
+        </div>
+        <wr-slider ariaLabel="Minutes in the sun" min="0" max="15" [showValue]="false" [(value)]="minutes" />
+        <wr-segmented class="ngwr-poster__plants" ariaLabel="Plant" [options]="plants" [(value)]="plant" />
+      </div>
+    </div>
+
+    <ngwr-herkins-print class="ngwr-poster__plate" [plant]="plant() ?? 'weed'" [style.--sun.%]="sun()" />
+  </div>
+
+  <ul class="ngwr-poster__dyes" aria-label="Colours">
+    @for (dye of dyes; track dye.name) {
+      <li class="ngwr-poster__dye">
+        <span class="ngwr-poster__sample" [style.background]="dye.tint"></span>
+        <strong>{{ dye.name }}</strong>
+        {{ dye.use }}
+      </li>
+    }
+  </ul>
+</div>

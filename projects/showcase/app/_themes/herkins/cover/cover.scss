@@ -1,0 +1,39 @@
+:host {
+  display: block;
+}
+
+// Under the pointer the coat is wet again, and once left in the sun it turns blue.
+.ngwr-herkins-cover {
+  --sun: calc((1 - var(--ngwr-cover-live, 0)) * 100%);
+
+  display: block;
+  width: 100%;
+  direction: ltr;
+
+  &__coat {
+    fill: color-mix(in oklab, #c2c878, #12467f var(--sun));
+    transition: fill 700ms ease-out;
+  }
+
+  &__plant {
+    fill: none;
+    stroke: color-mix(in oklab, #8d9350, #f1f7f8 var(--sun));
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: stroke 700ms ease-out;
+  }
+
+  &__coat,
+  &__plant {
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  &__title {
+    fill: #0f2f55;
+    font-family: 'STIX Two Text', cambria, georgia, serif;
+    font-size: 122px;
+    letter-spacing: -0.035em;
+  }
+}

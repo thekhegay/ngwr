@@ -1,0 +1,46 @@
+@use 'lib/styles/breakpoints' as bp;
+
+.ngwr-sheets {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include bp.media-up(md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  @include bp.media-up(lg) {
+    gap: 2.25rem;
+  }
+
+  &__print {
+    height: 15.625rem;
+
+    @include bp.media-up(md) {
+      height: 12rem;
+    }
+
+    @include bp.media-up(lg) {
+      height: 15.625rem;
+    }
+  }
+
+  // Under the edge of its print, from the start.
+  &__empty {
+    --wr-empty-gap: 0.1875rem;
+    --wr-empty-padding-x: 0;
+    --wr-empty-padding-y: 0;
+    --wr-empty-title-font-size: 1.75rem;
+    --wr-empty-description-font-size: 1.0625rem;
+    --wr-empty-actions-margin-top: 0.875rem;
+
+    align-items: flex-start;
+    min-height: 0;
+    margin-block-start: 0.875rem;
+    text-align: start;
+  }
+}
