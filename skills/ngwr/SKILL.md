@@ -137,7 +137,7 @@ guess gets backwards.
   never `rgba(var(--wr-color-primary-rgb), 0.12)`.
 - **Another look is one sheet and one attribute.** These themes ship:
   `ramsive`, `brockinger`, `rodkovsky`, `danneburn`, `tanakoike`, `beckston`,
-  `ratzlaff`, `kare`, `tufte`, `yamaeda`, `imhof`, `howlivan`, `oxendrup`, `dreybass`, `wisskho` and `chaudring`. Load
+  `ratzlaff`, `kare`, `tufte`, `yamaeda`, `imhof`, `howlivan`, `oxendrup`, `dreybass`, `wisskho`, `chaudring` and `herkins`. Load
   `@use 'ngwr/themes/<name>'` after `@use 'ngwr/theme'`, then set
   `data-wr-theme="<name>"` on `<html>`, or call `setName('<name>')` on
   `inject(WrTheme)` from `ngwr/theme`. The sheet without the attribute changes

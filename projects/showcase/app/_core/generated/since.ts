@@ -68,6 +68,7 @@ export const SINCE = {
   "guides/themes/chaudring": "17.15.0",
   "guides/themes/danneburn": "17.12.0",
   "guides/themes/dreybass": "17.15.0",
+  "guides/themes/herkins": "17.15.0",
   "guides/themes/howlivan": "17.12.0",
   "guides/themes/imhof": "17.12.0",
   "guides/themes/kare": "17.12.0",

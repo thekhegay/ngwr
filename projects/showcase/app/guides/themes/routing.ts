@@ -23,4 +23,5 @@ export default [
   { path: t.dreybass.path, loadComponent: () => import('./dreybass/dreybass') },
   { path: t.wisskho.path, loadComponent: () => import('./wisskho/wisskho') },
   { path: t.chaudring.path, loadComponent: () => import('./chaudring/chaudring') },
+  { path: t.herkins.path, loadComponent: () => import('./herkins/herkins') },
 ] satisfies Routes;
