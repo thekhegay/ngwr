@@ -58,6 +58,12 @@
   // every variant: contrast on a fill, ink on a tint, round in a pill. Its box
   // is the tag's content height, 22px less the border and the block padding.
   --wr-tag-icon-size: var(--wr-icon-size-sm);
+  // A frame round the icon.
+  --wr-tag-icon-color: inherit;
+  --wr-tag-icon-bg: transparent;
+  --wr-tag-icon-border: 0;
+  --wr-tag-icon-radius: 0;
+  --wr-tag-icon-padding: 0;
   --wr-tag-remove-size: 1rem;
   --wr-tag-remove-icon-size: 0.75rem;
   --wr-tag-remove-color: var(--wr-tag-color);
@@ -152,7 +158,11 @@
   // Icon slot sizing
   &__adornment {
     --wr-icon-size: var(--wr-tag-icon-size);
-    color: inherit;
+    padding: var(--wr-tag-icon-padding);
+    border: var(--wr-tag-icon-border);
+    border-radius: var(--wr-tag-icon-radius);
+    color: var(--wr-tag-icon-color);
+    background: var(--wr-tag-icon-bg);
     flex: 0 0 auto;
   }
 

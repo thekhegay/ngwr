@@ -117,6 +117,10 @@
   --wr-dialog-intent-success: var(--wr-color-success);
   --wr-dialog-intent-warning: var(--wr-color-warning);
   --wr-dialog-intent-danger: var(--wr-color-danger);
+  // Where the words of `confirm()` and `alert()` stand, and how their buttons
+  // share the row.
+  --wr-dialog-confirm-align: start;
+  --wr-dialog-confirm-btn-flex: 0 1 auto;
   --wr-dialog-color: var(--wr-color-on-surface);
   --wr-dialog-title-color: var(--wr-color-on-surface);
   --wr-dialog-close-color: var(--wr-color-on-surface-muted);
@@ -391,6 +395,20 @@
 // `confirm()` and `alert()`: the intent icon sits before the title as a flex
 // item, so a title that wraps keeps its lines clear of the icon.
 .wr-dialog-confirm {
+  // Zero specificity: an app's own rule wins.
+  :where(&) {
+    // rtl-ok: `start` by default, and a theme sets `center`.
+    text-align: var(--wr-dialog-confirm-align);
+  }
+
+  :where(& .wr-dialog__title) {
+    justify-content: var(--wr-dialog-confirm-align);
+  }
+
+  :where(& .wr-dialog__footer > .wr-btn) {
+    flex: var(--wr-dialog-confirm-btn-flex);
+  }
+
   .wr-dialog__title {
     display: flex;
     align-items: flex-start;

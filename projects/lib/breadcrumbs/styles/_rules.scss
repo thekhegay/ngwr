@@ -30,6 +30,7 @@
   // A link as a plate.
   --wr-breadcrumbs-link-bg: transparent;
   --wr-breadcrumbs-link-padding: 0;
+  --wr-breadcrumbs-link-font-weight: inherit;
   --wr-breadcrumbs-current-gap: var(--wr-space-sm);
   --wr-breadcrumbs-current-font-weight: var(--wr-font-weight-semibold);
   // Read only under `truncate`.
@@ -84,6 +85,11 @@
     text-decoration: var(--wr-breadcrumbs-link-decoration);
     border-radius: var(--wr-breadcrumbs-link-radius);
     transition: color 0.15s ease;
+
+    // Zero specificity: an app's own `a` rule wins.
+    :where(&) {
+      font-weight: var(--wr-breadcrumbs-link-font-weight);
+    }
 
     // Through the hook, so a theme can answer the pointer with a line of its own.
     &:where(:hover) {
