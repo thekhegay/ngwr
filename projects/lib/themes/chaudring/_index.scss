@@ -1879,6 +1879,7 @@ $facets-rtl:
   --wr-calendar-border: #{$line};
   --wr-calendar-border-width: 1px;
   --wr-calendar-radius: 14px;
+  --wr-calendar-overflow: clip;
   --wr-calendar-padding: 0px;
   --wr-calendar-gap: 0px;
   --wr-calendar-body-gap: 0px;
@@ -2747,6 +2748,12 @@ $pill: ".wr-tag--outlined, [outlined]:not([outlined='false']), .wr-tag--transpar
     --wr-tag-icon-size: 0.75rem;
     --wr-tag-icon-padding: 0.25rem;
   }
+}
+
+// In a row of a table a tag without a box stands on the line of the words
+// beside it.
+#{$scope} .wr-table__td .wr-tag:not(#{$pill}) {
+  --wr-tag-label-shift: -0.5px;
 }
 
 @each $name in $intents {
