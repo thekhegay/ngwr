@@ -3083,11 +3083,6 @@ $on-picture-live: #{inset($card, 1.5px)};
   --wr-carousel-dot-active-bg: #{$card};
 }
 
-#{$scope} .wr-carousel__dot {
-  --wr-carousel-dot-radius: 0px;
-  --wr-carousel-dot-active-radius: 0px;
-}
-
 #{$scope} .wr-carousel__dot--active {
   --wr-carousel-dot-edge: #{$ink};
 }
