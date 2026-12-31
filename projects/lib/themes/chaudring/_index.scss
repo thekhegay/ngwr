@@ -1051,10 +1051,10 @@ $large: ".wr-btn--lg, [size='lg']";
 }
 
 // Fields. The card in a line of 1px, 44px tall, with a shadow inside its top
-// edge. The pointer turns the line to the ink. Work lays 3px of the focus
-// over the line. A wrong value is 2px in the ink of danger, which stays seen
-// inside the ring. The shadow inside stays through all of them: only a field
-// that is off and one that is read only are flat.
+// edge. The pointer turns the line to the ink. Work turns it to the focus
+// and draws 2px of the focus outside. A wrong value is 2px in the ink of
+// danger, which stays seen inside the ring. The shadow inside stays through
+// all of them: only a field that is off and one that is read only are flat.
 @mixin field-rest($block) {
   --wr-#{$block}-bg: #{$card};
   --wr-#{$block}-border: var(--wr-chaudring-field-edge);
