@@ -2420,6 +2420,9 @@ $ragged-down:
 
 #{$scope} .wr-gauge {
   --wr-gauge-font-family: #{$serif};
+  --wr-gauge-linecap: butt;
+  --wr-gauge-text-font-weight: 400;
+  --wr-gauge-suffix-font-weight: 400;
 }
 
 // The key of a series is a square of 14px, and a side legend is a list with
