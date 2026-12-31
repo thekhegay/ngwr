@@ -72,7 +72,7 @@
   --wr-calendar-day-bg: transparent;
   --wr-calendar-day-shadow: none;
   --wr-calendar-day-outside-bg: initial;
-  --wr-calendar-cell-font-weight: normal;
+  --wr-calendar-cell-font-weight: inherit;
   // The fill of what is chosen, apart from the accent: the focus outline takes
   // its colour from the accent, which a gradient or `transparent` here leaves alone.
   --wr-calendar-selected-bg: initial;
@@ -293,11 +293,6 @@
     gap: 0;
   }
 
-  // Zero specificity: an app's own `button` rule wins.
-  :where(&__day) {
-    font-weight: var(--wr-calendar-cell-font-weight);
-  }
-
   &__day {
     position: relative;
     appearance: none;
@@ -309,6 +304,7 @@
     height: var(--wr-calendar-cell-size);
     font-family: inherit;
     font-size: var(--wr-calendar-day-font-size);
+    font-weight: var(--wr-calendar-cell-font-weight);
     line-height: var(--wr-calendar-cell-size);
     color: var(--wr-calendar-color);
     border-radius: var(--wr-calendar-day-radius);

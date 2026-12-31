@@ -24,6 +24,8 @@
   --wr-list-selected-bg: var(--wr-color-primary-soft);
   --wr-list-selected-color: var(--wr-color-primary-ink);
   --wr-list-selected-font-weight: var(--wr-font-weight-medium);
+  // The words between the two slots, apart from what stands in the slots.
+  --wr-list-body-font-weight: inherit;
   --wr-list-font-family: var(--wr-font-family-base);
   --wr-list-font-size: var(--wr-text-sm);
   --wr-list-color: var(--wr-color-on-surface);
@@ -128,6 +130,10 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+
+    :where(&) {
+      font-weight: var(--wr-list-body-font-weight);
+    }
   }
 
   &__item--wrap > &__body {
