@@ -1,0 +1,40 @@
+<svg class="ngwr-wisskho-cover" viewBox="0 0 400 500" aria-hidden="true">
+  <rect width="400" height="500" fill="#f2f2ee" />
+  <path class="ngwr-wisskho-cover__rods" d="M62 0V60M338 0V60M62 340V400M338 340V400" />
+
+  <rect y="44" width="400" height="244" fill="#ffd200" />
+  <rect y="44" width="400" height="4" fill="#ffe466" />
+  <rect y="282" width="400" height="6" fill="#deb700" />
+  <g transform="translate(12 56) scale(4.7)">
+    <path class="ngwr-wisskho-cover__arrow" [attr.d]="arrow" />
+  </g>
+  <text class="ngwr-wisskho-cover__title" x="17" y="261" textLength="364" lengthAdjust="spacingAndGlyphs">wisskho</text>
+
+  <rect y="288" width="400" height="5" fill="#111111" />
+  <rect y="293" width="400" height="58" fill="#00754a" />
+  <rect y="346" width="400" height="5" fill="#005e3b" />
+  <g class="ngwr-wisskho-cover__glyphs">
+    <path transform="translate(20 303) scale(1.55)" d="M12 10.5V20M12 4V7.2" />
+    <path transform="translate(66 303) scale(1.55)" d="M9 4.5L3.5 10 9 15.5M4 10H15a5 5 0 0 1 0 10H9" />
+  </g>
+
+  <rect x="6" y="386" width="388" height="130" rx="3" fill="#141414" />
+  @for (cell of cells; track $index) {
+    <rect
+      width="35"
+      height="44"
+      rx="3"
+      [attr.x]="cell.x"
+      [attr.y]="cell.y"
+      [attr.fill]="cell.gate ? '#ffd200' : '#2a2a2a'"
+    />
+    <text
+      class="ngwr-wisskho-cover__sign"
+      [attr.x]="cell.x + 17.5"
+      [attr.y]="cell.y + 32"
+      [attr.fill]="cell.gate ? '#111111' : '#f6f6f0'"
+      [textContent]="cell.sign"
+    ></text>
+    <path class="ngwr-wisskho-cover__slit" [attr.d]="`M${cell.x} ${cell.y + 22}h35`" />
+  }
+</svg>

@@ -1,0 +1,6 @@
+@use 'plates';
+
+// Two rods from the ceiling. The dialog covers their ends.
+.ngwr-theme-page__behind {
+  background: plates.rods(2);
+}
