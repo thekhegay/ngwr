@@ -28,6 +28,10 @@
   --wr-line-chart-line-join: round;
   --wr-line-chart-line-cap: round;
   --wr-line-chart-dot-size: var(--wr-chart-marker);
+  // The middle of a dot, for a theme that draws a point as a ring: its diameter, none
+  // at 0, and its colour.
+  --wr-line-chart-dot-center-size: 0px;
+  --wr-line-chart-dot-center: var(--wr-chart-separator);
   // A mark on the last point of a line: its diameter, none at 0, and the ring of the
   // surface that parts it from the line.
   --wr-line-chart-end-size: 0px;
@@ -240,6 +244,12 @@
     stroke-width: var(--wr-line-chart-dot-size);
   }
 
+  &__dot-center {
+    stroke: var(--wr-line-chart-dot-center);
+    stroke-width: var(--wr-line-chart-dot-center-size);
+    pointer-events: none;
+  }
+
   &__end {
     // The series' own colour, which the component writes on this element.
     --wr-line-chart-end-color: var(--wr-line-chart-series-color);
@@ -431,6 +441,7 @@
     stroke: CanvasText;
   }
 
+  .wr-line-chart__dot-center,
   .wr-line-chart__end-ring,
   .wr-line-chart__hover-dot-ring {
     stroke: Canvas;
