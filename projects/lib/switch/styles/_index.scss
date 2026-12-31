@@ -48,6 +48,11 @@
     user-select: none;
   }
 
+  // No words, so no gap for them either.
+  &__text:empty {
+    display: none;
+  }
+
   &__input {
     position: absolute;
     width: 1px;
