@@ -120,6 +120,25 @@
     }
   }
 
+  // `error`: the refusal of the whole control. A property, not the border hook, so
+  // it holds over a theme that paints the zone.
+  &--invalid &__zone {
+    --wr-file-upload-zone-invalid-border: var(--wr-color-danger);
+
+    border-color: var(--wr-file-upload-zone-invalid-border);
+  }
+
+  &__zone-error {
+    --wr-file-upload-zone-error-color: var(--wr-color-danger-ink);
+    --wr-file-upload-zone-error-font-size: var(--wr-text-xs);
+    --wr-file-upload-zone-error-line-height: var(--wr-text-xs-leading);
+
+    margin-top: var(--wr-space-xs);
+    color: var(--wr-file-upload-zone-error-color);
+    font-size: var(--wr-file-upload-zone-error-font-size);
+    line-height: var(--wr-file-upload-zone-error-line-height);
+  }
+
   // Native <input type="file"> stays in the DOM (so the picker can be opened
   // programmatically) but is visually hidden.
   &__picker {

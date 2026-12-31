@@ -49,7 +49,23 @@ import type { ThemeNotes, ThemeSigns } from './theme-notes';
 import { ROUTES, wrLink, wrPath } from '#routes';
 
 type Layout =
-  'poster' | 'banner' | 'panels' | 'manual' | 'label' | 'line' | 'desk' | 'pixel' | 'book' | 'leaf' | 'sheet' | 'plate';
+  | 'poster'
+  | 'banner'
+  | 'panels'
+  | 'manual'
+  | 'label'
+  | 'line'
+  | 'desk'
+  | 'pixel'
+  | 'book'
+  | 'leaf'
+  | 'sheet'
+  | 'plate'
+  | 'note'
+  | 'stripes'
+  | 'signs'
+  | 'group'
+  | 'print';
 type Period = 'day' | 'week' | 'month' | 'year';
 
 interface Order {
@@ -84,8 +100,12 @@ const CHARTS: Readonly<
       sliced?: boolean;
       pie?: boolean;
       area?: boolean;
+      /** The largest share in the hole of a ring with straight slices. */
+      middle?: boolean;
       /** A grid under the week, for a theme that cuts it into the bars. */
       grid?: boolean;
+      /** A ring at each point of the lines. */
+      dots?: boolean;
       /** The shares of the ring again, as bars that take the place of its legend. */
       strips?: boolean;
     }
@@ -103,6 +123,11 @@ const CHARTS: Readonly<
   leaf: { axis: false, bars: 260, ring: 216, thickness: 42, round: true, sliced: true, area: true },
   sheet: { axis: false, bars: 260, ring: 218, thickness: 41, round: true, sliced: true, area: true },
   plate: { axis: false, bars: 240, ring: 200, thickness: 45, round: false },
+  note: { axis: false, bars: 240, ring: 218, thickness: 44, round: true, sliced: true, area: true },
+  stripes: { axis: false, bars: 240, ring: 218, thickness: 44, round: false, area: true, middle: true },
+  signs: { axis: false, bars: 240, ring: 218, thickness: 50, round: false, middle: true },
+  group: { axis: false, bars: 240, ring: 218, thickness: 50, round: true, sliced: true },
+  print: { axis: false, bars: 240, ring: 218, thickness: 47, round: false, middle: true, dots: true },
 };
 
 /**
@@ -112,8 +137,11 @@ const CHARTS: Readonly<
  * its name large and the words at the far side, a line of text over a body, and
  * the same line without a rule, for a desk with windows on it or for one drawn in
  * single cells, a page of a book in one weight and italic, a leaflet with a curl at the end
- * of every rule, a sheet of a map with a scale at the end of each, and a grey
- * plate with a groove cut after each name.
+ * of every rule, a sheet of a map with a scale at the end of each, a grey plate
+ * with a groove cut after each name, a note with a braid over each section, two
+ * stripes that run from each name to the edge of the window, a sign with an
+ * arrow before each name, white groups on a striped page, and a print with a
+ * dimension line from each name to its words.
  */
 @Component({
   selector: 'ngwr-theme-page',

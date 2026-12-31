@@ -54,6 +54,7 @@
   [class.wr-collapse__body--open]="open()"
   [attr.aria-hidden]="!open()"
   [attr.inert]="!open() ? '' : null"
+  (wr-reveal)="reveal($event)"
 >
   <div class="wr-collapse__content">
     <div class="wr-collapse__inner">

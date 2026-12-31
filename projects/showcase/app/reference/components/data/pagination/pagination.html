@@ -3,7 +3,7 @@
   description="Page navigation for a long list."
   [keywords]="['pagination', 'wr-pagination']"
   [labels]="['Component']"
-  updated="17.7.0"
+  updated="17.15.0"
 >
   <ngwr-doc-overview><ngwr-pagination-preview /></ngwr-doc-overview>
 
@@ -12,6 +12,15 @@
       <div style="width: 100%">
         <wr-pagination [total]="120" [(page)]="page" />
       </div>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Compact"
+    description="`compact` shows the range and two arrows, with no page buttons. For a narrow panel or a list where nobody jumps to page 9. In a table it is `paginationCompact`."
+  >
+    <ngwr-doc-snippet [code]="snippets.compact">
+      <wr-pagination compact [total]="336" [pageSize]="25" [(page)]="compactPage" />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
 

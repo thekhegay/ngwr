@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Context Menu"
-  updated="17.14.0"
+  updated="17.15.0"
   description="A right-click menu for any element."
   [keywords]="['context menu', 'right click', 'menu', 'submenu', 'wr-context-menu']"
   [labels]="['Overlay']"
@@ -71,7 +71,7 @@
 
   <ngwr-doc-section
     title="Custom templates"
-    description="The menu and its items render any content you project, such as a header or a key hint."
+    description="The menu renders what you project, such as a header. Mark a key hint `wrContextMenuItemEnd` and it stands at the far edge of its row."
   >
     <ngwr-doc-snippet [code]="snippets.custom">
       <div [wrContextMenu]="customMenu" class="ngwr-cm-demo" tabindex="0">Right-click for a richer menu</div>
@@ -84,16 +84,16 @@
         <wr-context-menu-divider />
         <wr-context-menu-item icon="copy" (click)="pick('copy')">
           Copy
-          <wr-kbd size="sm" class="ngwr-cm-kbd">⌘C</wr-kbd>
+          <wr-kbd wrContextMenuItemEnd size="sm">⌘C</wr-kbd>
         </wr-context-menu-item>
         <wr-context-menu-item icon="document" (click)="pick('paste')">
           Paste
-          <wr-kbd size="sm" class="ngwr-cm-kbd">⌘V</wr-kbd>
+          <wr-kbd wrContextMenuItemEnd size="sm">⌘V</wr-kbd>
         </wr-context-menu-item>
         <wr-context-menu-divider />
         <wr-context-menu-item icon="trash" (click)="pick('delete')">
           Delete
-          <wr-kbd size="sm" class="ngwr-cm-kbd">⌫</wr-kbd>
+          <wr-kbd wrContextMenuItemEnd size="sm">⌫</wr-kbd>
         </wr-context-menu-item>
       </wr-context-menu>
     </ngwr-doc-snippet>

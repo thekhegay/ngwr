@@ -1,0 +1,12 @@
+<ul class="ngwr-signs">
+  @for (sign of signs; track sign.label) {
+    <li>
+      <a class="ngwr-signs__sign" [class.ngwr-signs__sign--green]="sign.turn === undefined" [routerLink]="sign.url">
+        <svg class="ngwr-signs__glyph" viewBox="0 0 24 24" aria-hidden="true">
+          <path [attr.d]="sign.glyph" [attr.transform]="`rotate(${sign.turn ?? 0} 12 12)`" />
+        </svg>
+        {{ sign.label }}
+      </a>
+    </li>
+  }
+</ul>

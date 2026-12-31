@@ -1556,6 +1556,14 @@ $bar:
   --wr-sidebar-row-hover-bg: #{$page};
 }
 
+// The arrow of a group that is a page lies on the negative and is not part of it.
+#{$scope} .wr-sidebar__row--active + .wr-sidebar__toggle {
+  --wr-sidebar-chevron: #{$page};
+  --wr-sidebar-toggle-hover-bg: #{$page};
+  --wr-sidebar-toggle-hover-color: #{$ink};
+  --wr-focus-ring-color: #{pair(map.get($tones, focus), true)};
+}
+
 #{$scope} :is(.wr-bottom-nav, .wr-bottom-nav__sheet) {
   --wr-bottom-nav-current-color: #{$ink};
   --wr-bottom-nav-current-icon-color: #{$page};

@@ -7,7 +7,10 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { declarations, selectors, sheet, themeSheet } from './spec-theme';
+import { declarations, selectors, sheet, THEMES, themeSheet } from './spec-theme';
+
+// Compiled while the file loads, which has no timeout.
+THEMES.forEach(themeSheet);
 
 /** What the theme sets on the selectors that end in `end`, under any scope. */
 function setOn(theme: string, end: RegExp): Map<string, string> {
@@ -63,13 +66,24 @@ describe('a breadcrumb link answers the pointer', () => {
     ]);
   });
 
-  it.each(['tanakoike', 'beckston', 'ratzlaff', 'kare', 'tufte', 'yamaeda', 'imhof', 'howlivan'])(
-    '%s thickens it',
-    theme => {
-      const hover = setOn(theme, /\.wr-breadcrumbs__link:hover$/);
-      expect(hover.get('--wr-breadcrumbs-link-decoration')).toMatch(/^underline [23]px$/);
-    }
-  );
+  it.each([
+    'tanakoike',
+    'beckston',
+    'ratzlaff',
+    'kare',
+    'tufte',
+    'yamaeda',
+    'imhof',
+    'howlivan',
+    'oxendrup',
+    'dreybass',
+    'wisskho',
+    'chaudring',
+    'herkins',
+  ])('%s thickens it', theme => {
+    const hover = setOn(theme, /\.wr-breadcrumbs__link:hover$/);
+    expect(hover.get('--wr-breadcrumbs-link-decoration')).toMatch(/^underline [23]px$/);
+  });
 });
 
 describe('the chevron of a chosen row', () => {
@@ -85,6 +99,24 @@ describe('the chevron of a chosen row', () => {
   it('ratzlaff draws it in the colour of the open option of a cascader', () => {
     const row = setOn('ratzlaff', /\.wr-cascader__opt--active$/);
     expect(row.get('--wr-cascader-opt-arrow-color')).toBe('var(--wr-ratzlaff-on-row)');
+  });
+});
+
+describe('the arrow of a current sidebar group', () => {
+  it.each([
+    ['howlivan', 'var(--wr-color-primary-contrast)'],
+    ['imhof', 'var(--wr-color-primary-contrast)'],
+    ['kare', 'var(--wr-kare-page)'],
+    ['oxendrup', 'var(--wr-color-primary-contrast)'],
+    ['dreybass', 'var(--wr-dreybass-on-key)'],
+    ['wisskho', 'var(--wr-color-primary-contrast)'],
+    ['chaudring', '#ffffff'],
+    ['herkins', 'var(--wr-color-primary-contrast)'],
+    ['yamaeda', 'var(--wr-color-primary-contrast)'],
+  ])('%s draws it for the fill of the row beside it', (theme, colour) => {
+    const toggle = setOn(theme, /\] \.wr-sidebar__row--active \+ \.wr-sidebar__toggle$/);
+    expect(toggle.get('--wr-sidebar-chevron')).toBe(colour);
+    expect(toggle.get('--wr-sidebar-toggle-hover-color')).toBeDefined();
   });
 });
 
@@ -207,7 +239,17 @@ describe('the selection bar', () => {
 });
 
 describe('a context menu is drawn as a dropdown', () => {
-  const themes = ['brockinger', 'kare', 'rodkovsky', 'tufte'];
+  const themes = [
+    'brockinger',
+    'kare',
+    'rodkovsky',
+    'tufte',
+    'oxendrup',
+    'dreybass',
+    'wisskho',
+    'chaudring',
+    'herkins',
+  ];
   // What the two components call by different names.
   const renamed: Record<string, string> = { 'item-hover-bg': 'item-bg-hover' };
   const box = ['border', 'radius', 'padding', 'font-family'];
@@ -244,20 +286,23 @@ describe('a context menu is drawn as a dropdown', () => {
 });
 
 describe('the tick box of a table filter', () => {
-  it.each(['howlivan', 'kare', 'tanakoike', 'tufte'])('%s draws it as its checkbox', theme => {
-    const { of } = themeSheet(theme);
-    const panel = of('.wr-table-filter__panel');
-    const box = of('.wr-checkbox');
-    const on = setOn(
-      theme,
-      /\.wr-checkbox(\.wr-checkbox--checked|:is\(\.wr-checkbox--checked, \.wr-checkbox--indeterminate\))$/
-    );
-    expect(panel.get('--wr-table-filter-check-size') ?? '1rem').toBe(box.get('--wr-checkbox-size'));
-    expect(panel.get('--wr-table-filter-check-radius')).toBe(box.get('--wr-checkbox-radius'));
-    expect(panel.get('--wr-table-filter-check-border-width')).toBe(box.get('--wr-checkbox-border-width'));
-    expect(panel.get('--wr-table-filter-check-on-bg')).toBe(on.get('--wr-checkbox-bg'));
-    expect(panel.get('--wr-table-filter-check-on-color')).toBe(on.get('--wr-checkbox-mark'));
-  });
+  it.each(['howlivan', 'kare', 'tanakoike', 'tufte', 'wisskho', 'chaudring', 'herkins'])(
+    '%s draws it as its checkbox',
+    theme => {
+      const { of } = themeSheet(theme);
+      const panel = of('.wr-table-filter__panel');
+      const box = of('.wr-checkbox');
+      const on = setOn(
+        theme,
+        /\.wr-checkbox(\.wr-checkbox--checked|:is\(\.wr-checkbox--checked, \.wr-checkbox--indeterminate\))$/
+      );
+      expect(panel.get('--wr-table-filter-check-size') ?? '1rem').toBe(box.get('--wr-checkbox-size'));
+      expect(panel.get('--wr-table-filter-check-radius')).toBe(box.get('--wr-checkbox-radius'));
+      expect(panel.get('--wr-table-filter-check-border-width')).toBe(box.get('--wr-checkbox-border-width'));
+      expect(panel.get('--wr-table-filter-check-on-bg')).toBe(on.get('--wr-checkbox-bg'));
+      expect(panel.get('--wr-table-filter-check-on-color')).toBe(on.get('--wr-checkbox-mark'));
+    }
+  );
 });
 
 describe('shapes', () => {
@@ -283,9 +328,12 @@ describe('a phone', () => {
         .flatMap(rule => [...declarations(rule.body)])
     );
 
-  it.each(['howlivan', 'imhof', 'yamaeda', 'danneburn'])('%s keeps 44px sidebar rows for a finger', theme => {
-    expect(inMedia(theme, /\.wr-sidebar$/).get('--wr-sidebar-row-height')).toBe('2.75rem');
-  });
+  it.each(['howlivan', 'imhof', 'yamaeda', 'danneburn', 'oxendrup', 'dreybass'])(
+    '%s keeps 44px sidebar rows for a finger',
+    theme => {
+      expect(inMedia(theme, /\.wr-sidebar$/).get('--wr-sidebar-row-height')).toBe('2.75rem');
+    }
+  );
 
   it.each(['tanakoike', 'tufte', 'yamaeda', 'imhof'])('%s keeps the calendar of a range on the screen', theme => {
     const width = setOn(theme, /\.wr-date-range-panel \.wr-calendar$/).get('--wr-calendar-width');
@@ -331,12 +379,15 @@ describe('what stands on the red of a wrong field in brockinger', () => {
 });
 
 describe('a chosen row is not the row under the pointer', () => {
-  it.each(['tufte', 'beckston', 'yamaeda', 'imhof'])('%s fills them apart', theme => {
-    const option = setOn(theme, /\.wr-(option|select-panel)$/);
-    expect(option.get('--wr-option-selected-bg')).not.toBe(option.get('--wr-option-hover-bg'));
-    const branch = setOn(theme, /\.wr-cascader(__opt|-panel)$/);
-    expect(branch.get('--wr-cascader-opt-active-bg') ?? 'own').not.toBe(branch.get('--wr-cascader-opt-hover-bg'));
-  });
+  it.each(['tufte', 'beckston', 'yamaeda', 'imhof', 'oxendrup', 'dreybass', 'wisskho', 'chaudring', 'herkins'])(
+    '%s fills them apart',
+    theme => {
+      const option = setOn(theme, /\.wr-(option|select-panel)$/);
+      expect(option.get('--wr-option-selected-bg')).not.toBe(option.get('--wr-option-hover-bg'));
+      const branch = setOn(theme, /\.wr-cascader(__opt|-panel)$/);
+      expect(branch.get('--wr-cascader-opt-active-bg') ?? 'own').not.toBe(branch.get('--wr-cascader-opt-hover-bg'));
+    }
+  );
 
   it('yamaeda rings a chosen day in the colour of the focus, on the paper', () => {
     const day = setOn('yamaeda', /\.wr-calendar \.wr-calendar__day$/);
@@ -395,9 +446,12 @@ describe('text holds 4.5:1', () => {
     expect(hover.get('--wr-sidebar-badge-danger-bg')).toBe('var(--wr-rodkovsky-sheet)');
   });
 
-  it.each(['danneburn', 'imhof', 'tanakoike', 'yamaeda'])('%s draws a loading tag at full strength', theme => {
-    expect(themeSheet(theme).of('.wr-tag').get('--wr-tag-loading-opacity')).toBe('1');
-  });
+  it.each(['danneburn', 'imhof', 'tanakoike', 'yamaeda', 'oxendrup', 'dreybass', 'wisskho', 'chaudring', 'herkins'])(
+    '%s draws a loading tag at full strength',
+    theme => {
+      expect(themeSheet(theme).of('.wr-tag').get('--wr-tag-loading-opacity')).toBe('1');
+    }
+  );
 
   it('keeps the loading tag of the default look dimmed', () => {
     const tag = sheet('badge').map(rule => declarations(rule.body));
@@ -553,7 +607,19 @@ describe('small text keeps its ratio', () => {
 });
 
 describe('small defects of a theme', () => {
-  it.each(['howlivan', 'imhof', 'kare', 'rodkovsky', 'tufte', 'yamaeda'])('%s leaves a divider its colour', theme => {
+  it.each([
+    'howlivan',
+    'imhof',
+    'kare',
+    'rodkovsky',
+    'tufte',
+    'yamaeda',
+    'oxendrup',
+    'dreybass',
+    'wisskho',
+    'chaudring',
+    'herkins',
+  ])('%s leaves a divider its colour', theme => {
     const divider = themeSheet(theme).of('.wr-divider');
     expect(divider.get('--wr-border-base')).toBeDefined();
     expect(divider.has('--wr-divider-color')).toBe(false);

@@ -5,7 +5,7 @@ description: Build Angular UIs with the ngwr component library (standalone, sign
 
 # ngwr
 
-An Angular 22 UI library: 261 tree-shakable entry points, 136 of them shipping a selector.
+An Angular 22 UI library: 262 tree-shakable entry points, 137 of them shipping a selector.
 Standalone, signals-first, zoneless, `ViewEncapsulation.None`. No runtime
 dependencies.
 
@@ -135,9 +135,9 @@ guess gets backwards.
   your own dark values as `light-dark(<light>, <dark>)`. There are no `-rgb`
   tokens either: `color-mix(in srgb, var(--wr-color-primary) 12%, transparent)`,
   never `rgba(var(--wr-color-primary-rgb), 0.12)`.
-- **Another look is one sheet and one attribute.** Twelve themes ship:
+- **Another look is one sheet and one attribute.** These themes ship:
   `ramsive`, `brockinger`, `rodkovsky`, `danneburn`, `tanakoike`, `beckston`,
-  `ratzlaff`, `kare`, `tufte`, `yamaeda`, `imhof` and `howlivan`. Load
+  `ratzlaff`, `kare`, `tufte`, `yamaeda`, `imhof`, `howlivan`, `oxendrup`, `dreybass`, `wisskho`, `chaudring` and `herkins`. Load
   `@use 'ngwr/themes/<name>'` after `@use 'ngwr/theme'`, then set
   `data-wr-theme="<name>"` on `<html>`, or call `setName('<name>')` on
   `inject(WrTheme)` from `ngwr/theme`. The sheet without the attribute changes

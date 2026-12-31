@@ -243,6 +243,8 @@ const UNPAGED: Readonly<Record<string, string>> = {
     "`wrUnsavedChangesGuard(question)`, a `canDeactivate` guard that asks through `WrDialog.confirm()` before the router leaves a page whose component returns `true` from `wrHasUnsavedChanges()`; the title and labels are the caller's. `wrWarnBeforeUnload(unsaved)` arms the browser's `beforeunload` prompt while there is something to lose.",
   'ngwr/tabs/router':
     '`WrTabsRouting`, the `wrTabsRouting` attribute on `<wr-tabs>` that lets a `<wr-tab routerLink>` follow the active route. A tab with a `routerLink` and no adapter throws.',
+  'ngwr/segmented/router':
+    '`WrSegmentedRouting`, the `wrSegmentedRouting` attribute on `<wr-segmented>` that makes an option with a `url` a router link and selects the one the current route matches. An option with a `url` and no adapter throws.',
   'ngwr/bottom-nav/router':
     '`WrBottomNavRouting`, the `wrBottomNavRouting` attribute on `<wr-bottom-nav>` that makes an item with a `url` a router link and marks the one the current route matches. An item with a `url` and no adapter throws.',
   'ngwr/table/router':

@@ -1,5 +1,6 @@
 import { Component, signal } from '@angular/core';
 
+import { WrButton } from 'ngwr/button';
 import { WrLineChart, type WrLineSeries } from 'ngwr/charts/line-chart';
 
 import {
@@ -15,7 +16,15 @@ import { API } from '#core/generated/api';
 @Component({
   selector: 'ngwr-line-chart-page',
   templateUrl: './line-chart.html',
-  imports: [WrLineChart, DocPageComponent, DocSectionComponent, DocSnippetComponent, DocCodeComponent, DocApiComponent],
+  imports: [
+    WrButton,
+    WrLineChart,
+    DocPageComponent,
+    DocSectionComponent,
+    DocSnippetComponent,
+    DocCodeComponent,
+    DocApiComponent,
+  ],
 })
 export default class LineChartPageComponent {
   protected readonly series: readonly WrLineSeries[] = [
@@ -68,7 +77,39 @@ export default class LineChartPageComponent {
 
   protected readonly usd = (value: number): string => this.usdFormat.format(value);
 
+  protected readonly outage: readonly WrLineSeries[] = [{ label: 'p95', data: [182, 190, null, null, 196, 188, 179] }];
+
+  protected readonly latency = signal<readonly WrLineSeries[]>([
+    { label: 'p95', data: [182, 190, 174, 210, 196, 188, 179] },
+  ]);
+  protected readonly refetching = signal(false);
+
+  protected refetch(): void {
+    if (this.refetching()) return;
+    this.refetching.set(true);
+    setTimeout(() => {
+      this.latency.update(all => all.map(s => ({ ...s, data: [...s.data.slice(1), s.data[0]] })));
+      this.refetching.set(false);
+    }, 1500);
+  }
+
   protected readonly snippets = {
+    gaps: `<wr-line-chart ariaLabel="Response time, ms" [series]="series" [xLabels]="xLabels" />`,
+    gapsTs: `protected readonly series: WrLineSeries[] = [
+  { label: 'p95', data: [182, 190, null, null, 196, 188, 179] },
+];`,
+    refetch: `<wr-line-chart
+  ariaLabel="Response time, ms"
+  loadingMode="auto"
+  [series]="latency.value() ?? []"
+  [loading]="latency.isLoading()"
+/>`,
+    refetchTs: `protected readonly latency = httpResource<WrLineSeries[]>(() => '/api/latency');
+
+constructor() {
+  const poll = setInterval(() => this.latency.reload(), 30_000);
+  inject(DestroyRef).onDestroy(() => clearInterval(poll));
+}`,
     basic: `<wr-line-chart [series]="series" [xLabels]="labels" />`,
     grid: `<wr-line-chart [series]="series" [xLabels]="labels" [showGrid]="false" />
 <wr-line-chart [series]="series" [xLabels]="labels" [showAxis]="false" />`,
@@ -130,7 +171,7 @@ usd = (value: number): string => usdFormat.format(value);`,
 
   protected readonly typeSnippet = `interface WrLineSeries {
   label: string;
-  data: readonly number[];
+  data: readonly (number | null)[];
   color?: string;
 }`;
 
@@ -141,9 +182,8 @@ usd = (value: number): string => usdFormat.format(value);`,
     { name: 'label', description: 'Legend label.', type: 'string', required: true, sub: true },
     {
       name: 'data',
-      description:
-        'Y values, evenly spaced along the x axis. A non-finite value (`NaN`) is a hole: the line breaks there.',
-      type: 'readonly number[]',
+      description: 'Y values, evenly spaced along the x axis. `null` is a gap: the line breaks there.',
+      type: 'readonly (number | null)[]',
       required: true,
       sub: true,
     },

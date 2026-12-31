@@ -1,0 +1,57 @@
+:host {
+  display: block;
+}
+
+// The arrow points down at the board, and under the pointer it leads on.
+.ngwr-wisskho-cover {
+  display: block;
+  width: 100%;
+  direction: ltr;
+
+  &__rods,
+  &__arrow,
+  &__glyphs,
+  &__slit {
+    fill: none;
+  }
+
+  &__rods {
+    stroke: #111111;
+    stroke-width: 4;
+  }
+
+  &__arrow {
+    stroke: #111111;
+    stroke-width: 3.4;
+    transform: rotate(calc(45deg * (1 - var(--ngwr-cover-live, 0))));
+    transform-origin: 12px 12px;
+  }
+
+  &__glyphs {
+    stroke: #ffffff;
+    stroke-width: 3.6;
+  }
+
+  &__title,
+  &__sign {
+    font-family: 'Helvetica Neue', helvetica, 'Segoe UI', arial, sans-serif;
+  }
+
+  &__title {
+    fill: #111111;
+    font-size: 106px;
+    font-weight: 700;
+    letter-spacing: -0.055em;
+  }
+
+  &__sign {
+    font-size: 28px;
+    font-weight: 500;
+    text-anchor: middle;
+  }
+
+  &__slit {
+    stroke: #141414;
+    stroke-width: 1.5;
+  }
+}

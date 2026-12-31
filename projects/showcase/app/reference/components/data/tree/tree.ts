@@ -1,6 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
+import { WrButton } from 'ngwr/button';
 import { WrInput } from 'ngwr/input';
 import {
   WrTree,
@@ -34,6 +35,7 @@ import { API } from '#core/generated/api';
     FormsModule,
     WrInput,
     WrTree,
+    WrButton,
     DocPageComponent,
     DocSectionComponent,
     DocSnippetComponent,
@@ -82,6 +84,7 @@ export default class TreePageComponent {
   protected readonly multiSelected = signal<readonly string[]>([]);
   protected readonly expanded = signal<readonly string[]>(['src', 'src/app']);
 
+  protected readonly revealed = signal<string | null>('src/app/components/icon.ts');
   protected readonly comboSingle = signal<string | null>(null);
   protected readonly sizes: readonly WrTreeSize[] = ['sm', 'md', 'lg'];
   protected readonly comboSized = signal<string | null>(null);
@@ -104,6 +107,17 @@ export default class TreePageComponent {
     { id: 'offline', label: 'Offline share (fails once)', hasChildren: true },
   ];
   private offlineTries = 0;
+  protected readonly stores: readonly WrTreeNode[] = [{ id: 'main', label: 'Main warehouse', hasChildren: true }];
+  protected readonly storesOpen = signal<readonly string[]>(['main']);
+  private shelves = 2;
+
+  protected readonly loadShelves: WrTreeChildrenLoader = node =>
+    Array.from({ length: this.shelves }, (_, i) => ({ id: `${node.id}/${i + 1}`, label: `Shelf ${i + 1}` }));
+
+  protected addShelf(): void {
+    this.shelves++;
+  }
+
   protected readonly loadFolder: WrTreeChildrenLoader = node =>
     new Promise((resolve, reject) => {
       setTimeout(() => {
@@ -137,6 +151,21 @@ export default class TreePageComponent {
 
   protected readonly snippets = {
     lazy: `<wr-tree ariaLabel="Mail folders" [nodes]="folders" [loadChildren]="load" />`,
+
+    reload: `<wr-tree #tree ariaLabel="Warehouses" [nodes]="stores" [loadChildren]="loadShelves" />
+
+<wr-btn outlined (click)="addShelf(tree)">Add a shelf to Main</wr-btn>`,
+
+    reloadTs: `private readonly api = inject(WarehouseService);
+
+stores: WrTreeNode[] = [{ id: 'main', label: 'Main warehouse', hasChildren: true }];
+
+loadShelves: WrTreeChildrenLoader = node => this.api.shelves(node.id);
+
+async addShelf(tree: WrTree): Promise<void> {
+  await this.api.addShelf('main');
+  tree.reload('main');
+}`,
 
     lazyTs: `folders: WrTreeNode[] = [{ id: 'inbox', label: 'Inbox', hasChildren: true }];
 
@@ -197,6 +226,8 @@ intoFolders: WrTreeCanDrop = (node, target) => target.parent === null || !!targe
   [(value)]="picked"
 />`,
 
+    reveal: `<wr-tree openOn="overlay" revealValue [nodes]="folders" [(value)]="picked" />`,
+
     overlaySizes: `<wr-tree openOn="overlay" size="sm" [nodes]="folders" [(value)]="picked" />
 <wr-tree openOn="overlay" size="lg" [nodes]="folders" [(value)]="picked" />`,
 
@@ -229,7 +260,15 @@ intoFolders: WrTreeCanDrop = (node, target) => target.parent === null || !!targe
 />`,
   };
 
-  protected readonly api = API.WrTree;
+  protected readonly api: readonly DocApiRow[] = [
+    ...API.WrTree,
+    {
+      name: 'reload(id?)',
+      description: 'Loads lazy children again: of one node, or of every loaded one.',
+      type: 'method',
+      default: '—',
+    },
+  ];
 
   protected readonly typesApi: readonly DocApiRow[] = [
     {

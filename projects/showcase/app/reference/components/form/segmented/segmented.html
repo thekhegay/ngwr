@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Segmented"
-  updated="17.8.0"
+  updated="17.15.0"
   description="Pick one option from a row of buttons."
   [keywords]="['segmented', 'wr-segmented', 'signal forms']"
   [labels]="['Signal Forms']"
@@ -47,6 +47,17 @@
   <ngwr-doc-section title="Types">
     <ngwr-doc-code [code]="typeSnippet" language="angular-ts" />
     <ngwr-doc-api [rows]="typeRows" />
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="With the router"
+    description="Give an option a `url` and it is a link: it has an `href`, opens in a new tab, and is selected by the route. Add `WrSegmentedRouting` from `ngwr/segmented/router` and put `wrSegmentedRouting` on the strip."
+  >
+    <ngwr-doc-code [code]="routerSnippet" language="angular-ts" />
+    <p>
+      An option also takes <code>queryParams</code>, <code>queryParamsHandling</code>, <code>fragment</code> and
+      <code>exact</code>. Without <code>exact</code> a path prefix matches, and the longest match wins.
+    </p>
   </ngwr-doc-section>
 
   <ngwr-doc-section title="API">

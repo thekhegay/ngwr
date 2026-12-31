@@ -27,6 +27,14 @@
   --wr-statistic-value-font-weight: var(--wr-font-weight-semibold);
   --wr-statistic-value-line-height: var(--wr-leading-tight);
   --wr-statistic-value-letter-spacing: var(--wr-tracking-tight);
+  // A plate under the value, for a theme that sets a figure on a board. It
+  // holds the value with its prefix and suffix. `auto` for the last one leaves
+  // the row as wide as the statistic, `start` makes the plate hug the figure.
+  --wr-statistic-value-color: inherit;
+  --wr-statistic-value-bg: none;
+  --wr-statistic-value-padding: 0px;
+  --wr-statistic-value-radius: 0px;
+  --wr-statistic-value-align: auto;
   // One hook for both affixes — `__prefix` and `__suffix` are the same slot on
   // either side of the value, the way `--wr-input-group-affix` covers both.
   --wr-statistic-affix-font-size: var(--wr-text-lg);
@@ -110,7 +118,12 @@
   &__value {
     display: inline-flex;
     align-items: baseline;
+    align-self: var(--wr-statistic-value-align);
     gap: var(--wr-statistic-value-gap);
+    padding: var(--wr-statistic-value-padding);
+    border-radius: var(--wr-statistic-value-radius);
+    color: var(--wr-statistic-value-color);
+    background: var(--wr-statistic-value-bg);
     font-size: var(--wr-statistic-value-font-size);
     font-weight: var(--wr-statistic-value-font-weight);
     line-height: var(--wr-statistic-value-line-height);
@@ -127,6 +140,8 @@
   &__suffix {
     font-size: var(--wr-statistic-affix-font-size);
     font-weight: var(--wr-statistic-affix-font-weight);
+    // The inherited line, on the baseline of the figure, would make the value taller.
+    line-height: 1;
     color: var(--wr-statistic-affix-color);
   }
 

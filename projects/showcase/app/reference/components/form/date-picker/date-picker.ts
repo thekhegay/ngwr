@@ -54,6 +54,9 @@ export default class DatePickerPageComponent {
   protected readonly bounded = signal<Date | null>(null);
   protected readonly todayPick = signal<Date | null>(null);
   protected readonly refused = signal<Date | null>(null);
+  protected readonly report = signal<WrDateRange | null>(null);
+  protected readonly tapped = signal<Date | null>(null);
+  protected readonly tappedStay = signal<WrDateRange | null>(null);
   protected readonly day = signal<string | null>('2026-03-14');
 
   protected readonly time = signal<Date | null>(new Date());
@@ -62,6 +65,7 @@ export default class DatePickerPageComponent {
 
   protected readonly datetime = signal<Date | null>(null);
   protected readonly datetimeSeconds = signal<Date | null>(null);
+  protected readonly deliveryAt = signal<Date | null>(null);
 
   protected readonly month = signal<Date | null>(null);
   protected readonly quarter = signal<Date | null>(null);
@@ -136,6 +140,11 @@ export default class DatePickerPageComponent {
   <small>{{ error.message }}</small>
 }`,
 
+    typeable: `<wr-date-picker [typeable]="false" clearable [(value)]="checkIn" />
+<wr-date-range-picker [typeable]="false" clearable [(value)]="stay" />`,
+
+    rangeLength: `<wr-date-range-picker [maxDays]="31" [(value)]="report" />`,
+
     time: `<wr-date-picker mode="time" [(value)]="picked" />`,
 
     time24: `<wr-date-picker mode="time" timeFormat="24h" [(value)]="picked" />`,
@@ -157,6 +166,16 @@ export default class DatePickerPageComponent {
   [showSeconds]="true"
   [step]="5"
   [(value)]="when"
+/>`,
+
+    timeBounds: `<wr-date-picker
+  mode="datetime"
+  timeFormat="24h"
+  minTime="09:00"
+  maxTime="18:00"
+  [step]="15"
+  [min]="today"
+  [(value)]="deliveryAt"
 />`,
 
     periods: `<wr-date-picker mode="month" [(value)]="month" />
@@ -290,6 +309,18 @@ export class MyComponent {
       default: 'null',
     },
     {
+      name: 'minDays',
+      description: 'Shortest range in days, counting both ends. Breaking days are disabled after the first pick.',
+      type: 'number | null',
+      default: 'null',
+    },
+    {
+      name: 'maxDays',
+      description: 'Longest range in days, counting both ends.',
+      type: 'number | null',
+      default: 'null',
+    },
+    {
       name: 'timeFormat',
       description: '12 / 24-hour clock, in the time panels and both fields. Applies in `datetime` mode.',
       type: "'auto' | '12h' | '24h'",
@@ -332,6 +363,13 @@ export class MyComponent {
       description: 'Accessible name of the preset list.',
       type: 'string | null',
       default: 'null',
+    },
+    {
+      name: 'typeable',
+      description:
+        '`false` sets `inputmode="none"` and refuses typed text, while picking stays. Backspace and Delete then clear only with `clearable`.',
+      type: 'boolean',
+      default: 'true',
     },
     { name: 'disabled', description: 'Block interaction.', type: 'boolean', default: 'false' },
     {

@@ -1,0 +1,4 @@
+// Out of the way, not `display: none`: a print reads the symbols from here.
+:host {
+  position: absolute;
+}

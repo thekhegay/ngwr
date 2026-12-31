@@ -19,6 +19,7 @@ const HOOKS: [entry: string, hook: string, value: string, property: string][] = 
   ['card', '--wr-card-header-font-family', 'inherit', 'font-family'],
   ['charts/donut-chart', '--wr-donut-chart-center-value-font-family', 'inherit', 'font-family'],
   ['drawer', '--wr-drawer-title-font-family', 'inherit', 'font-family'],
+  ['empty', '--wr-empty-title-font-family', 'inherit', 'font-family'],
   ['input', '--wr-input-group-toggle-start-radius', 'initial', 'border-start-end-radius'],
   ['input', '--wr-input-group-toggle-end-radius', 'initial', 'border-end-end-radius'],
   ['page-header', '--wr-page-header-title-font-family', 'inherit', 'font-family'],

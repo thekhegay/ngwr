@@ -1,0 +1,48 @@
+// The paper shows between two petals.
+.ngwr-bloom {
+  &__first,
+  &__second {
+    fill: var(--note-first);
+    stroke: var(--note-paper);
+    stroke-width: 1.2;
+  }
+
+  &__second {
+    fill: var(--note-second);
+  }
+
+  &__heart {
+    fill: var(--note-heart);
+  }
+
+  &__seed {
+    fill: var(--note-seed);
+  }
+
+  &__vein,
+  &__stem,
+  &__twig,
+  &__thread,
+  &__spoke {
+    fill: none;
+    stroke: var(--note-first);
+    stroke-width: 1.6;
+  }
+
+  &__vein {
+    stroke: color-mix(in srgb, var(--note-paper) 62%, transparent);
+    stroke-width: 1.1;
+  }
+
+  &__stem {
+    stroke-width: 3.4;
+  }
+
+  &__thread {
+    stroke: var(--note-heart);
+  }
+
+  &__spoke {
+    stroke-width: 3;
+  }
+}

@@ -79,6 +79,11 @@ export class WrSidebarGroupHarness extends ComponentHarness {
   }
 
   /** Whether the group's rows are out of reach of the keyboard, from `inert` on its body. */
+  /** Whether the closed group shows the mark for something unread on it or below. */
+  async holdsUnread(): Promise<boolean> {
+    return (await (await this.row()).host()).hasClass('wr-sidebar__row--holds-unread');
+  }
+
   async isContentHidden(): Promise<boolean> {
     const body = await this.body();
     return body ? (await body.getAttribute('inert')) !== null : !(await this.isOpen());

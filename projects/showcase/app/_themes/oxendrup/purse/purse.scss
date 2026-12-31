@@ -1,0 +1,145 @@
+@use '../notes';
+
+:host {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.ngwr-purse {
+  &__shared {
+    position: absolute;
+  }
+
+  &__notes,
+  &__signs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.625rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @container (width >= 36rem) {
+      gap: 1rem;
+    }
+  }
+
+  &__notes {
+    @container (width >= 52rem) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  &__note {
+    --way: 100deg;
+
+    position: relative;
+    height: 8rem;
+    padding: 0.625rem 0.75rem;
+    border: 1.5px solid var(--note-first);
+    border-radius: 4px;
+    overflow: hidden;
+    background: linear-gradient(var(--way), var(--note-paper), var(--note-tint) 60%);
+    isolation: isolate;
+
+    @include notes.paper;
+    @include notes.classes('--');
+
+    &:dir(rtl) {
+      --way: -100deg;
+    }
+
+    @container (width >= 36rem) {
+      height: 9.25rem;
+      padding: 0.875rem 1.125rem;
+    }
+  }
+
+  &__strip {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: var(--note-first);
+    stroke-width: 0.8;
+    opacity: 0.42;
+
+    &:dir(rtl) {
+      scale: -1 1;
+    }
+  }
+
+  &__bloom {
+    position: absolute;
+    inset-block-start: -1.625rem;
+    inset-inline-end: -2.875rem;
+    width: 7.75rem;
+    height: 7.75rem;
+    border-radius: 50%;
+    background: var(--note-paper);
+
+    @container (width >= 36rem) {
+      inset-block-start: -1.5rem;
+      inset-inline-end: -2.125rem;
+      width: 12.25rem;
+      height: 12.25rem;
+    }
+  }
+
+  &__worth {
+    font-size: 2.25rem;
+    font-weight: 800;
+    font-variant-numeric: lining-nums tabular-nums;
+    line-height: 1;
+    letter-spacing: -0.05em;
+
+    @container (width >= 36rem) {
+      font-size: 3.25rem;
+    }
+  }
+
+  &__name {
+    position: absolute;
+    inset-block-end: 0.75rem;
+    inset-inline-start: 0.5rem;
+    display: grid;
+    padding-inline: 0.25rem;
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--note-paper) 80%, transparent);
+    line-height: 1.45;
+
+    strong {
+      font-weight: 700;
+    }
+
+    @container (width >= 36rem) {
+      inset-inline-start: 0.875rem;
+    }
+  }
+
+  &__signs {
+    @container (width >= 52rem) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+      padding-block-start: 1rem;
+      border-block-start: 1px solid var(--wr-oxendrup-hair, var(--wr-border-base));
+    }
+
+    strong {
+      display: block;
+      font-weight: 600;
+    }
+  }
+
+  // The sign of the theme with no word, twice its size.
+  &__signs &__sign.wr-tag {
+    --wr-oxendrup-unit: 1.9px;
+  }
+}

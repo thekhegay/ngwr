@@ -108,6 +108,13 @@ export class WrCollapse {
     }
   }
 
+  /** `wrFocusFirstInvalid` asks for a field in the body. */
+  protected reveal(event: Event): void {
+    if (this.open() || this.disabled()) return;
+    this.open.set(true);
+    event.preventDefault();
+  }
+
   /** Open the panel. */
   openPanel(): void {
     if (this.disabled()) return;

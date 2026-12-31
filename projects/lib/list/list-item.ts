@@ -93,6 +93,14 @@ export class WrListItem {
   readonly disabled = input(false, { transform: coerceBooleanProperty });
 
   /**
+   * Let this row's content wrap onto more lines instead of cutting it with an
+   * ellipsis. `wrap` on the list does it for every row.
+   *
+   * @default false
+   */
+  readonly wrap = input(false, { transform: coerceBooleanProperty });
+
+  /**
    * What the row stands for in a `<wr-list selection>`: the list's `value` is
    * this, or an array of these. Unused in a plain list.
    */
@@ -111,6 +119,7 @@ export class WrListItem {
   protected readonly classes = computed(() => {
     const parts: string[] = [];
     if (this.interactive()) parts.push('wr-list__item--interactive');
+    if (this.wrap() || this.list?.wrap()) parts.push('wr-list__item--wrap');
     if (this.unavailable()) parts.push('wr-list__item--disabled');
     if (this.selectable()) parts.push('wr-list__item--selectable');
     if (this.selected()) parts.push('wr-list__item--selected');

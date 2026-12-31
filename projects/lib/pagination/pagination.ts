@@ -105,6 +105,13 @@ export class WrPagination {
   /** Render the "X–Y of Z" total label. @default false */
   readonly showTotal = input(false, { transform: coerceBooleanProperty });
 
+  /**
+   * The range and two arrows, "1–25 of 336", with no page cells. `showTotal`
+   * adds nothing then, and `responsive` has nothing left to collapse.
+   * @default false
+   */
+  readonly compact = input(false, { transform: coerceBooleanProperty });
+
   /** Horizontal alignment. @default 'start' */
   readonly align = input<WrPaginationAlign>('start');
 
@@ -313,7 +320,8 @@ export class WrPagination {
   protected readonly classes = computed(() => {
     const parts = [`wr-pagination--${this.align()}`, `wr-pagination--${this.size()}`, `wr-pagination--${this.shape()}`];
     if (this.disabled()) parts.push('wr-pagination--disabled');
-    if (this.responsive()) parts.push('wr-pagination--responsive');
+    if (this.compact()) parts.push('wr-pagination--compact');
+    else if (this.responsive()) parts.push('wr-pagination--responsive');
     if (this.hidden()) parts.push('wr-pagination--hidden');
     return parts.join(' ');
   });

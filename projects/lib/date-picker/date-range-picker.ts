@@ -20,6 +20,7 @@ import {
   ViewEncapsulation,
   afterRenderEffect,
   computed,
+  contentChild,
   effect,
   inject,
   input,
@@ -32,6 +33,7 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import type { FormValueControl } from '@angular/forms/signals';
 
+import { WrCalendarDay } from 'ngwr/calendar';
 import { WrDateAdapter, type WrDateFormat, wrPeriodEnd, wrPeriodStart } from 'ngwr/date';
 import { wrReadI18nText, useI18nText } from 'ngwr/i18n';
 import { WrInput, WrInputGroup, WrInputSuffix } from 'ngwr/input';
@@ -48,6 +50,7 @@ import {
 } from './internal/input-refusal';
 import { usePickerText, wrPickerPeriod } from './internal/period-text';
 import { WrDateRangeEndInput } from './internal/range-end-input';
+import { type WrRangeLimits, rangeDays } from './internal/range-length';
 import { tabLeavesPane } from './internal/tab-out';
 import { wrPickerAdapter, wrPickerPanelInjector } from './internal/zoned-adapter';
 import type {
@@ -70,6 +73,10 @@ const SILENCE_MS = 100;
 
 /** One refusal per end, start first — `null` where that end's text is its date. */
 type EndRefusals = readonly [WrDateInputError | null, WrDateInputError | null];
+
+function toDays(value: unknown): number | null {
+  return value === null || value === undefined || value === '' ? null : coerceNumberProperty(value, null);
+}
 
 /**
  * Date-range picker — two text inputs sharing one range calendar.
@@ -175,6 +182,18 @@ export class WrDateRangePicker implements FormValueControl<WrDateRange | null> {
   readonly dateFilter = input<((date: Date) => boolean) | null>(null);
 
   /**
+   * Shortest range, in days counting both ends: one day is 1. After the first
+   * pick the days that would close a shorter one are disabled, and where the
+   * first day alone is too short, clicking it again unpicks it. Typed text is
+   * refused (`minDays`) and a preset that breaks it is disabled. A value set by
+   * the app is shown as it is.
+   */
+  readonly minDays = input<number | null, unknown>(null, { transform: toDays });
+
+  /** Longest range, in days counting both ends: the upper end of {@link minDays}, refused as `maxDays`. */
+  readonly maxDays = input<number | null, unknown>(null, { transform: toDays });
+
+  /**
    * 12 / 24-hour clock, in the time panels and in both fields, unless `format`
    * is set. `'auto'` follows the locale. Applies in `datetime` mode.
    * @default 'auto'
@@ -240,6 +259,17 @@ export class WrDateRangePicker implements FormValueControl<WrDateRange | null> {
   readonly disabled = input(false, { transform: coerceBooleanProperty });
 
   /**
+   * Whether a date can be typed. `false` sets `inputmode="none"`, so a phone
+   * keeps its keyboard down, and refuses typed, pasted and cut text; picking
+   * from the panel stays. Backspace and Delete then clear the end in that
+   * field, and only with {@link clearable}. The time boxes inside the panel
+   * still take typing.
+   *
+   * @default true
+   */
+  readonly typeable = input(true, { transform: coerceBooleanProperty });
+
+  /**
    * Read-only — neither the inputs nor the calendar can change the value.
    *
    * Deliberately stricter than `wr-date-picker`, which still opens its popup
@@ -251,6 +281,10 @@ export class WrDateRangePicker implements FormValueControl<WrDateRange | null> {
    * @default false
    */
   readonly readonly = input(false, { transform: coerceBooleanProperty });
+
+  private readonly limits = computed<WrRangeLimits>(() => ({ min: this.minDays(), max: this.maxDays() }));
+
+  private readonly dayTemplate = contentChild(WrCalendarDay);
 
   private readonly dayAdapter = inject<WrDateAdapter<Date>>(WrDateAdapter);
   private readonly environment = inject(EnvironmentInjector);
@@ -581,6 +615,7 @@ export class WrDateRangePicker implements FormValueControl<WrDateRange | null> {
       minTime();
       maxTime();
       this.dateFilter();
+      this.limits();
       untracked(() => this.rereadRefused());
     });
 
@@ -613,6 +648,8 @@ export class WrDateRangePicker implements FormValueControl<WrDateRange | null> {
       ref.setInput('min', this.minDate());
       ref.setInput('max', this.maxDate());
       ref.setInput('dateFilter', this.dateFilter());
+      ref.setInput('limits', this.limits());
+      ref.setInput('dayTemplate', this.dayTemplate()?.template ?? null);
       ref.setInput('withTime', this.isDateTime());
       ref.setInput('timeFormat', this.timeFormat());
       ref.setInput('showSeconds', this.showSeconds());
@@ -795,6 +832,12 @@ export class WrDateRangePicker implements FormValueControl<WrDateRange | null> {
   protected onFieldKey(event: KeyboardEvent, end: RangeEnd): void {
     if (this.disabled() || this.readonly()) return;
 
+    if (!this.typeable() && (event.key === 'Backspace' || event.key === 'Delete')) {
+      event.preventDefault();
+      if (this.clearable()) this.readEnd('', end);
+      return;
+    }
+
     if (event.key === 'Enter') {
       this.onEnter();
       return;
@@ -861,7 +904,15 @@ export class WrDateRangePicker implements FormValueControl<WrDateRange | null> {
   // Input parsing
 
   private onRangeInput(event: Event, end: RangeEnd): void {
-    this.readEnd((event.target as HTMLInputElement).value, end);
+    const field = event.target as HTMLInputElement;
+    // What `beforeinput` cannot cancel, a composition above all, is put back.
+    if (!this.typeable()) field.value = (end === 0 ? this.startText : this.endText)();
+    else this.readEnd(field.value, end);
+  }
+
+  /** Cancelled before it is drawn, so refused text never shows. */
+  protected onBeforeInput(event: Event): void {
+    if (!this.typeable()) event.preventDefault();
   }
 
   /** Text refused under the old bounds may be a date the new ones accept. */
@@ -884,9 +935,17 @@ export class WrDateRangePicker implements FormValueControl<WrDateRange | null> {
     (end === 0 ? this.startText : this.endText).set(raw);
 
     const [start, finish] = this.current();
+    const other: RangeEnd = end === 0 ? 1 : 0;
+    // An end refused for the length of the range is half of what is being typed:
+    // it, not the value under it, is what this end is measured against.
+    const pending = this.isLengthRefusal(this.refusals()[other])
+      ? this.parseText((other === 0 ? this.startText : this.endText)(), other)
+      : null;
     if (!raw) {
       this.commitRange(end === 0 ? [null, finish] : [start, null], { normalise: false });
       this.refuse(end, null);
+      // Alone, the other end has no length to break.
+      if (pending) this.readEnd((other === 0 ? this.startText : this.endText)(), other);
       return;
     }
     const parsed = this.parseText(raw, end);
@@ -899,11 +958,28 @@ export class WrDateRangePicker implements FormValueControl<WrDateRange | null> {
       this.refuse(end, outOfBounds);
       return;
     }
+    const partner = pending ?? (end === 0 ? finish : start);
+    const tooLong = partner ? this.outOfLength(parsed, partner, end) : null;
+    if (tooLong) {
+      this.refuse(end, tooLong);
+      return;
+    }
     // Never reorder mid-keystroke: a half-typed date can parse to an
     // out-of-order value, and swapping there would yank the text the user is
     // still typing over to the other input. Ordering is settled on blur.
-    this.commitRange(end === 0 ? [parsed, finish] : [start, parsed], { normalise: false });
+    this.commitRange(end === 0 ? [parsed, partner] : [partner, parsed], { normalise: false });
     this.refuse(end, null);
+    if (pending) this.refuse(other, null);
+  }
+
+  private isLengthRefusal(refusal: WrDateInputError | null): boolean {
+    return refusal?.kind === 'minDays' || refusal?.kind === 'maxDays';
+  }
+
+  /** Why `date`, typed at `end`, would make a range of a length the limits refuse. */
+  private outOfLength(date: Date, partner: Date, end: RangeEnd): WrDateInputError | null {
+    const [from, to] = this.normalise(end === 0 ? [date, partner] : [partner, date]);
+    return this.refusalBuilder.outOfLength(date, rangeDays(this.adapter, from!, to!), this.limits());
   }
 
   /** The clear (×) button — the same commit two emptied fields make. */

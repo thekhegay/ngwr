@@ -1,0 +1,89 @@
+@use '../plates';
+
+.ngwr-signs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  margin: 0;
+  padding: 4px;
+  background: plates.$black;
+  list-style: none;
+
+  @container (width >= 36rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @container (width >= 60rem) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  &__sign {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    height: 4.625rem;
+    padding-inline: 1.125rem;
+    background: plates.$yellow;
+    color: plates.$black;
+    font-size: 1.8125rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.025em;
+    text-decoration: none;
+    box-shadow: inset 0 -5px rgb(0 0 0 / 13%);
+
+    @container (width >= 36rem) {
+      height: 5.5rem;
+    }
+
+    @container (width >= 72rem) {
+      gap: 1.25rem;
+      height: 7.25rem;
+      padding-inline: 1.75rem;
+      font-size: 2.375rem;
+    }
+
+    &:hover {
+      background: plates.$yellow-hover;
+    }
+
+    &:active {
+      background: plates.$yellow-press;
+    }
+
+    &:focus-visible {
+      outline: var(--wr-focus-ring-width) solid #1d4f91;
+      outline-offset: -7px;
+    }
+
+    &--green {
+      background: plates.$green;
+      color: plates.$white;
+
+      &:hover {
+        background: plates.$green-hover;
+      }
+
+      &:active {
+        background: plates.$green-press;
+      }
+
+      &:focus-visible {
+        outline-color: plates.$white;
+      }
+    }
+  }
+
+  &__glyph {
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 3.6;
+
+    &:dir(rtl) {
+      scale: -1 1;
+    }
+  }
+}

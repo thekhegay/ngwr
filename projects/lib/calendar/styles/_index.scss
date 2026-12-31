@@ -9,6 +9,8 @@
   --wr-calendar-color: var(--wr-color-on-surface);
   --wr-calendar-muted: var(--wr-color-on-surface-muted);
   --wr-calendar-radius: var(--wr-border-radius-base);
+  // `clip` keeps a header and days without padding inside the round corners.
+  --wr-calendar-overflow: visible;
   --wr-calendar-day-radius: var(--wr-border-radius-sm);
   --wr-calendar-cell-size: 2rem;
   --wr-calendar-accent: var(--wr-color-primary);
@@ -46,6 +48,7 @@
   --wr-calendar-grid-gap: var(--wr-space-xs);
   --wr-calendar-day-font-size: var(--wr-text-sm);
   --wr-calendar-day-font-weight: var(--wr-font-weight-semibold);
+  --wr-calendar-day-content-font-size: var(--wr-text-xs);
   --wr-calendar-months-gap: var(--wr-space-xs);
   --wr-calendar-years-gap: var(--wr-space-xs);
   --wr-calendar-quarters-gap: var(--wr-space-xs);
@@ -66,6 +69,12 @@
   --wr-calendar-today-radius: var(--wr-calendar-day-radius);
   --wr-calendar-today-font-style: normal;
   --wr-calendar-selected-shadow: none;
+  // A day as a plate: its fill, its edges, the fill of a day of another month
+  // and the weight of a day that is neither today nor chosen.
+  --wr-calendar-day-bg: transparent;
+  --wr-calendar-day-shadow: none;
+  --wr-calendar-day-outside-bg: initial;
+  --wr-calendar-cell-font-weight: inherit;
   // The fill of what is chosen, apart from the accent: the focus outline takes
   // its colour from the accent, which a gradient or `transparent` here leaves alone.
   --wr-calendar-selected-bg: initial;
@@ -102,6 +111,7 @@
   background: var(--wr-calendar-bg);
   border: var(--wr-calendar-border-width) solid var(--wr-calendar-border);
   @include theme.smooth-br(var(--wr-calendar-radius));
+  overflow: var(--wr-calendar-overflow);
   box-shadow: var(--wr-calendar-shadow);
   color: var(--wr-calendar-color);
   font-family: var(--wr-calendar-font-family);
@@ -281,20 +291,23 @@
 
   &__week {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
+    // Zero minimum: long `wrCalendarDay` text is cut instead of widening its column.
+    grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 0;
   }
 
   &__day {
     position: relative;
     appearance: none;
-    background: transparent;
+    background: var(--wr-calendar-day-bg);
     border: 0;
+    box-shadow: var(--wr-calendar-day-shadow);
     padding: 0;
     margin: 0;
     height: var(--wr-calendar-cell-size);
     font-family: inherit;
     font-size: var(--wr-calendar-day-font-size);
+    font-weight: var(--wr-calendar-cell-font-weight);
     line-height: var(--wr-calendar-cell-size);
     color: var(--wr-calendar-color);
     border-radius: var(--wr-calendar-day-radius);
@@ -315,6 +328,7 @@
 
     // States — order matters; later rules override earlier ones.
     &--out-of-month {
+      background: var(--wr-calendar-day-outside-bg, var(--wr-calendar-day-bg));
       color: var(--wr-calendar-muted);
       opacity: 0.55;
     }
@@ -423,6 +437,37 @@
       inset: var(--wr-calendar-disabled-mark-inset);
       background: var(--wr-calendar-disabled-mark-bg);
       pointer-events: none;
+    }
+  }
+
+  // A day with `wrCalendarDay` content: the number over it, in a cell that grows to hold both.
+  &__day--custom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: auto;
+    min-height: var(--wr-calendar-cell-size);
+    line-height: var(--wr-leading-tight);
+
+    // The lamp of today takes a line of its own between the number and the content.
+    &.wr-calendar__day--today::after {
+      position: static;
+      flex: none;
+    }
+  }
+
+  &__day-content {
+    order: 1;
+    max-width: 100%;
+    overflow: hidden;
+    font-size: var(--wr-calendar-day-content-font-size);
+    font-weight: var(--wr-font-weight-regular);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    &:empty {
+      display: none;
     }
   }
 

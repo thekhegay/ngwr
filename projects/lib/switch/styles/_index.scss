@@ -6,6 +6,8 @@
   --wr-switch-track-width: 2rem;
   --wr-switch-track-height: 1.125rem; // md = checkbox/radio box (18px)
   --wr-switch-thumb-size: 0.875rem;
+  // A thumb wider than it is tall. The size stays its height.
+  --wr-switch-thumb-width: var(--wr-switch-thumb-size);
   --wr-switch-track-radius: var(--wr-border-radius-pill);
   --wr-switch-font-family: var(--wr-font-family-base);
   --wr-switch-font-size: var(--wr-text-sm);
@@ -44,6 +46,11 @@
     cursor: pointer;
     touch-action: manipulation;
     user-select: none;
+  }
+
+  // No words, so no gap for them either.
+  &__text:empty {
+    display: none;
   }
 
   &__input {
@@ -91,7 +98,7 @@
       (var(--wr-switch-track-height) - var(--wr-switch-thumb-size)) / 2 - var(--wr-switch-track-border-width)
     );
     transform: translateY(-50%);
-    width: var(--wr-switch-thumb-size);
+    width: var(--wr-switch-thumb-width);
     height: var(--wr-switch-thumb-size);
     background: var(--wr-switch-thumb-image), var(--wr-switch-thumb);
     border-radius: var(--wr-switch-thumb-radius);
@@ -150,7 +157,7 @@
 
     .wr-switch__thumb {
       inset-inline-start: calc(
-        var(--wr-switch-track-width) - var(--wr-switch-thumb-size) -
+        var(--wr-switch-track-width) - var(--wr-switch-thumb-width) -
           ((var(--wr-switch-track-height) - var(--wr-switch-thumb-size)) / 2) - var(--wr-switch-track-border-width)
       );
     }

@@ -513,6 +513,7 @@ export const wrJa: WrI18nCatalog = {
   sidebar: {
     label: 'サイドバー',
     containsCurrent: '現在のページを含む',
+    containsUnread: '未読の項目を含む',
     subpages: '{{title}} のサブページ',
     separator: '、',
   },

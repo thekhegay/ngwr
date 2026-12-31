@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Select"
-  updated="17.9.0"
+  updated="17.15.0"
   description="Pick one or several values from a list, with search and free-text tags."
   [keywords]="['select', 'wr-select', 'wr-option', 'overlay']"
   [labels]="['Component', 'CDK Overlay']"
@@ -335,6 +335,27 @@
   </ngwr-doc-section>
 
   <ngwr-doc-section
+    title="Load more on scroll"
+    description="`(scrollEnd)` fires when the open list is near its end, or does not fill the panel. Append the next page to `[options]` and set `[loading]` meanwhile. It works with `virtualScroll` too. A `[loader]` replaces its results, so page through `[options]`."
+  >
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.scrollEnd },
+        { label: 'TS', language: 'typescript', code: snippets.scrollEndTs },
+      ]"
+    >
+      <wr-select
+        placeholder="Pick a customer"
+        style="width: 100%; max-width: 18rem"
+        [options]="pagedCustomers()"
+        [loading]="pagePending()"
+        [(value)]="pagedPick"
+        (scrollEnd)="loadNextPage()"
+      />
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
     title="Cancel a request"
     description="A newer query drops the pending call. An Observable `[loader]` is unsubscribed; a Promise one gets an `AbortSignal` as its second argument, aborted then and when the select is destroyed. A rejection that follows the abort is not a failed load."
   >
@@ -475,6 +496,30 @@
           Emails: {{ recipients() | json }} (validated; max 5)
         </span>
       </div>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Keep a refused tag"
+    description="By default a tag `[validate]` refuses is dropped. With `keepRejected` it stays in the field to be fixed: after Enter, a separator or leaving the field. From a paste, the good pieces become chips and the rest stay. `(tagRejected)` reports each refused piece, with or without it."
+  >
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.keepRejected },
+        { label: 'TS', language: 'typescript', code: snippets.keepRejectedTs },
+      ]"
+    >
+      <wr-form-field label="Invite by email" [error]="inviteError()" style="width: 100%; max-width: 28rem">
+        <wr-select
+          mode="tag"
+          placeholder="Type an email, then Enter"
+          keepRejected
+          [(value)]="invited"
+          [validate]="isEmail"
+          (valueChange)="inviteError.set('')"
+          (tagRejected)="refuseInvite($event)"
+        />
+      </wr-form-field>
     </ngwr-doc-snippet>
   </ngwr-doc-section>
 

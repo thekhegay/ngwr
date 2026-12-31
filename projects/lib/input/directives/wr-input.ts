@@ -14,7 +14,7 @@ import { wrCheckStyles } from 'ngwr/utils';
 import type { WrInputSize } from '../types';
 
 /**
- * Applies ngwr input styling to a native `<input>` element.
+ * Applies ngwr input styling to a native `<input>`, `<textarea>` or `<select>`.
  *
  * Because this is an attribute directive on the real `<input>` (not a wrapper
  * component), any other directive that targets `input` — `[(ngModel)]`,
@@ -29,13 +29,23 @@ import type { WrInputSize } from '../types';
  * <input wrInput [(ngModel)]="phone" mask="(000) 000-0000" />
  * ```
  *
+ * A `<select>` draws a chevron, unless it is a list (`multiple`, or a native
+ * `size` above 1). Write that native `size` statically or as `[attr.size]`: a
+ * bound `[size]` is this directive's control size.
+ *
+ * ```html
+ * <select wrInput [formControl]="country">
+ *   <option value="kz">Kazakhstan</option>
+ * </select>
+ * ```
+ *
  * For prefix / suffix / password-toggle layouts, wrap the input in
  * `<wr-input-group>`.
  *
  * @see https://ngwr.dev/reference/components/input
  */
 @Directive({
-  selector: 'input[wrInput], textarea[wrInput]',
+  selector: 'input[wrInput], textarea[wrInput], select[wrInput]',
   host: {
     class: 'wr-input',
     '[class]': 'classes()',
@@ -162,7 +172,10 @@ export class WrInput implements OnInit {
    * NATIVE `size` on an ngwr input can no longer have it — but `width: 100%`
    * meant they never did.
    */
-  readonly size = input<WrInputSize>('md');
+  readonly size = input<WrInputSize, WrInputSize | `${number}`>('md', {
+    // A number is the native `size` of a `<select>`, the rows it lists.
+    transform: value => (value === 'sm' || value === 'lg' ? value : 'md'),
+  });
 
   /** Pill-shaped corners. @default false */
   readonly rounded = input(false, { transform: coerceBooleanProperty });

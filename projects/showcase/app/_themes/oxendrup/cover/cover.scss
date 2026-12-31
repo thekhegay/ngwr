@@ -1,0 +1,63 @@
+@use '../notes';
+
+:host {
+  display: block;
+}
+
+// Paper in both schemes. Under the pointer the flower turns.
+.ngwr-oxendrup-cover {
+  --note-paper: #fffdf8;
+  --note-seed: #f3d18a;
+
+  display: block;
+  width: 100%;
+  direction: ltr;
+
+  @include notes.note(50, light);
+
+  &__weave,
+  &__ring {
+    fill: none;
+    stroke: var(--note-first);
+  }
+
+  &__weave {
+    opacity: 0.62;
+  }
+
+  &__ring {
+    stroke-width: 0.6;
+  }
+
+  &__bloom {
+    rotate: calc(var(--ngwr-cover-live, 0) * 30deg);
+    transition: rotate 900ms cubic-bezier(0.3, 0, 0.2, 1);
+
+    @media (prefers-reduced-motion: reduce) {
+      rotate: none;
+      transition: none;
+    }
+  }
+
+  &__worth,
+  &__title {
+    fill: #1f1b3a;
+    font-family: 'Avenir Next', avenir, 'Nunito Sans', 'Segoe UI', sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+  }
+
+  &__worth {
+    font-size: 76px;
+  }
+
+  &__title {
+    font-size: 86px;
+  }
+
+  &__frame {
+    fill: none;
+    stroke: #8f86a8;
+    stroke-width: 2;
+  }
+}

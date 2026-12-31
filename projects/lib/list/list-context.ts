@@ -13,6 +13,7 @@ import type { WrListSelection } from './types';
 export interface WrListContext {
   readonly selection: Signal<WrListSelection | null>;
   readonly disabled: Signal<boolean>;
+  readonly wrap: Signal<boolean>;
   isSelected(value: unknown): boolean;
   isTabStop(item: object): boolean;
   activate(item: object): void;

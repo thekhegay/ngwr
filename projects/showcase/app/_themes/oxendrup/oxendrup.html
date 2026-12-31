@@ -1,0 +1,19 @@
+<ngwr-theme-page name="oxendrup" label="Oxendrup" layout="note" [notes]="notes" [guide]="guide">
+  <ngwr-oxendrup-poster themePoster />
+
+  <ngwr-theme-section
+    title="Six notes"
+    note="The same colours stand in the charts, so a series is known the way a note is. A state is known by its dots."
+    [parts]="purse"
+  >
+    <ngwr-oxendrup-purse />
+  </ngwr-theme-section>
+
+  <ngwr-theme-section title="At work" note="The engraving stays on the fills. What is read is plain." [parts]="shop">
+    <ngwr-theme-shop [url]="url" />
+  </ngwr-theme-section>
+
+  <svg class="ngwr-theme-page__behind" themeWindow viewBox="0 0 1296 540" preserveAspectRatio="none" aria-hidden="true">
+    <path [attr.d]="weave" />
+  </svg>
+</ngwr-theme-page>

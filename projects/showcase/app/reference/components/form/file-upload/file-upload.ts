@@ -71,6 +71,21 @@ export default class FileUploadPageComponent {
 
   protected readonly pasted = signal<readonly File[] | null>(null);
 
+  protected readonly backup = signal<File | null>(null);
+  protected readonly backupError = signal('');
+
+  protected async openBackup(value: File | readonly File[] | null): Promise<void> {
+    const file = value as File | null;
+    this.backup.set(file);
+    this.backupError.set('');
+    if (!file) return;
+    try {
+      JSON.parse(await file.text());
+    } catch {
+      if (this.backup() === file) this.backupError.set('The file does not open.');
+    }
+  }
+
   constructor() {
     inject(DestroyRef).onDestroy(() => this.timers.forEach(timer => clearInterval(timer)));
   }
@@ -122,6 +137,28 @@ export default class FileUploadPageComponent {
 
   protected readonly snippets = {
     single: `<wr-file-upload [(value)]="file" />`,
+
+    zoneError: `<wr-file-upload
+  accept=".json"
+  [value]="backup()"
+  [error]="error()"
+  (valueChange)="open($event)"
+/>`,
+
+    zoneErrorTs: `readonly backup = signal<File | null>(null);
+readonly error = signal('');
+
+async open(value: File | readonly File[] | null): Promise<void> {
+  const file = value as File | null;
+  this.backup.set(file);
+  this.error.set('');
+  if (!file) return;
+  try {
+    JSON.parse(await file.text());
+  } catch {
+    if (this.backup() === file) this.error.set('The file does not open.');
+  }
+}`,
 
     multi: `<wr-file-upload [(value)]="files" [multiple]="true" [maxFiles]="5" />`,
 

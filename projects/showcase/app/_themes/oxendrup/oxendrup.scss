@@ -1,0 +1,10 @@
+.ngwr-theme-page__behind {
+  background: var(--wr-color-primary-soft);
+
+  path {
+    fill: none;
+    stroke: var(--wr-color-primary);
+    opacity: 0.4;
+    vector-effect: non-scaling-stroke;
+  }
+}

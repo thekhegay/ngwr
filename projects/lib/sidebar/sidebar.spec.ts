@@ -10,7 +10,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { COMPILE_TIMEOUT, compileSass } from '../spec-sass';
 
-import type { WrSidebarActiveOptions, WrSidebarActiveTone, WrSidebarEntry } from './public-api';
+import type { WrSidebarActiveOptions, WrSidebarActiveTone, WrSidebarEntry, WrSidebarGroupToggle } from './public-api';
 import { WrSidebar } from './sidebar';
 
 /** Minimal valid SVG: the registry rejects markup with no root element. */
@@ -1404,6 +1404,16 @@ describe('WrSidebar stylesheet', { timeout: COMPILE_TIMEOUT }, () => {
     expect(rule(css(), '.wr-sidebar__footer')).toContain('padding-block-start: var(--wr-sidebar-slot-gap)');
   });
 
+  it('stands its lines in the middle of a row taller than them', () => {
+    expect(rule(css(), '.wr-sidebar__row')).toContain('align-content: center');
+  });
+
+  it('gives the slots an inset of their own, and none when it is collapsed', () => {
+    const sheet = css();
+    expect(sheet).toMatch(/\.wr-sidebar__footer\s*\{[^}]*padding-inline: var\(--wr-sidebar-slot-padding\)/);
+    expect(sheet).toMatch(/\.wr-sidebar--collapsed \.wr-sidebar__footer\s*\{[^}]*padding-inline: 0/);
+  });
+
   it('fills a sider it is alone in', () => {
     expect(rule(css(), ':where(.wr-layout-sider > .wr-sidebar:only-child)')).toBe('min-height: 100%;');
   });
@@ -1465,5 +1475,108 @@ describe('WrSidebar stylesheet', { timeout: COMPILE_TIMEOUT }, () => {
     el.setAttribute('activeTone', 'neutral');
 
     expect(el.matches('.wr-sidebar:where([activeTone=neutral])')).toBe(true);
+  });
+});
+
+describe('WrSidebar groupToggle', () => {
+  @Component({
+    imports: [WrSidebar],
+    template: '<wr-sidebar [entries]="entries" (groupToggle)="events.push($event)" />',
+  })
+  class ToggleHost {
+    readonly entries: readonly WrSidebarEntry[] = [
+      {
+        title: 'Settings',
+        defaultOpen: true,
+        children: [{ title: 'Team', url: ['/settings', 'team'], children: [{ title: 'Roles', url: ['/roles'] }] }],
+      },
+    ];
+    readonly events: WrSidebarGroupToggle[] = [];
+  }
+
+  it('says which group the person folded and unfolded, and nothing else', async () => {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({ providers: [provideRouter([{ path: 'roles', component: Page }])] });
+    const fixture = TestBed.createComponent(ToggleHost);
+    const host = fixture.componentInstance;
+    await TestBed.inject(Router).navigateByUrl('/roles');
+    await fixture.whenStable();
+    // `defaultOpen` and `autoExpand` opened both.
+    expect(host.events).toEqual([]);
+
+    const root = fixture.nativeElement as HTMLElement;
+    root.querySelector<HTMLElement>('.wr-sidebar__toggle')!.click();
+    await fixture.whenStable();
+    const settings = root.querySelector<HTMLElement>('button.wr-sidebar__row--group')!;
+    settings.click();
+    await fixture.whenStable();
+    settings.click();
+    await fixture.whenStable();
+
+    expect(host.events.map(event => [event.path, event.open])).toEqual([
+      [['Settings', 'Team'], false],
+      [['Settings'], false],
+      [['Settings'], true],
+    ]);
+    expect(host.events[1].group).toBe(host.entries[0]);
+    fixture.destroy();
+  });
+});
+
+describe('WrSidebar unread mark', () => {
+  @Component({
+    imports: [WrSidebar],
+    template: '<wr-sidebar [entries]="entries()" [collapsed]="collapsed()" />',
+  })
+  class UnreadHost {
+    readonly collapsed = signal(false);
+    readonly entries = signal<readonly WrSidebarEntry[]>([
+      {
+        title: 'Messages',
+        children: [{ title: 'Folders', children: [{ title: 'Inbox', url: ['/inbox'], unread: true }] }],
+      },
+      { title: 'Reports', children: [{ title: 'Monthly', url: ['/monthly'] }] },
+    ]);
+  }
+
+  let fixture: ReturnType<typeof TestBed.createComponent<UnreadHost>>;
+  const root = (): HTMLElement => fixture.nativeElement as HTMLElement;
+  const marked = (): string[] =>
+    [...root().querySelectorAll('.wr-sidebar__unread')].map(dot =>
+      dot.closest('.wr-sidebar__row')!.querySelector('.wr-sidebar__title')!.firstChild!.textContent!.trim()
+    );
+
+  beforeEach(async () => {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    fixture = TestBed.createComponent(UnreadHost);
+    await fixture.whenStable();
+  });
+
+  afterEach(() => fixture.destroy());
+
+  it('marks the closed group that is in sight, and names it', async () => {
+    expect(marked()).toEqual(['Messages']);
+    const row = root().querySelector<HTMLElement>('.wr-sidebar__row--holds-unread')!;
+    expect(row.textContent.replace(/\s+/g, '')).toBe('Messages,containsunreaditems');
+    expect(row.querySelector('.wr-sidebar__unread')!.getAttribute('aria-hidden')).toBe('true');
+
+    row.click();
+    await fixture.whenStable();
+    expect(marked()).toEqual(['Folders']);
+  });
+
+  it('keeps the mark on the icon of a collapsed sidebar', async () => {
+    fixture.componentInstance.collapsed.set(true);
+    await fixture.whenStable();
+
+    expect(marked()).toEqual(['Messages']);
+  });
+
+  it('draws nothing without `unread`', async () => {
+    fixture.componentInstance.entries.set([{ title: 'Reports', children: [{ title: 'Monthly', url: ['/monthly'] }] }]);
+    await fixture.whenStable();
+
+    expect(marked()).toEqual([]);
   });
 });

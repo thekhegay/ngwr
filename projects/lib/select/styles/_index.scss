@@ -53,6 +53,8 @@
   --wr-select-chevron-margin: 0px;
   --wr-select-chip-bg: var(--wr-color-primary-soft);
   --wr-select-chip-color: var(--wr-color-primary-ink);
+  // A line round a chip, for a theme whose chip is told from the field by one.
+  --wr-select-chip-shadow: none;
   --wr-select-chip-remove-hover-bg: var(--wr-color-primary-active);
   --wr-select-chip-more-bg: color-mix(in srgb, var(--wr-color-on-surface) 8%, transparent);
   --wr-select-chip-more-color: color-mix(in srgb, var(--wr-color-on-surface) 70%, transparent);
@@ -456,6 +458,7 @@
     // `-ink`, not the raw intent: the chip paints the hue on its own soft tint,
     // where the base lands at 4.17:1.
     color: var(--wr-select-chip-color);
+    box-shadow: var(--wr-select-chip-shadow);
     font-size: var(--wr-select-chip-font-size);
     line-height: var(--wr-select-chip-line-height);
     user-select: none;
@@ -596,6 +599,7 @@
   --wr-select-panel-select-all-color: var(--wr-color-on-surface);
   --wr-select-panel-select-all-disabled-color: var(--wr-color-on-surface-muted);
   --wr-option-color: var(--wr-color-on-surface);
+  --wr-option-bg: transparent;
   --wr-option-hover-bg: var(--wr-color-hover);
   --wr-option-selected-bg: var(--wr-color-primary-soft);
   --wr-option-selected-color: var(--wr-color-primary-ink);
@@ -745,6 +749,7 @@
   gap: var(--wr-option-inline-gap, 0.5rem);
   padding: calc(var(--wr-option-padding-y) * var(--wr-density-y, 1)) var(--wr-option-padding-x);
   border-radius: var(--wr-option-radius);
+  background: var(--wr-option-bg);
   color: var(--wr-option-color);
   font-size: var(--wr-option-font-size);
   line-height: var(--wr-option-line-height);
@@ -791,7 +796,7 @@
     opacity: var(--wr-disabled-opacity);
 
     &:hover {
-      background: transparent;
+      background: var(--wr-option-bg);
     }
   }
 

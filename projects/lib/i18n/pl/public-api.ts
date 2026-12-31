@@ -532,6 +532,7 @@ export const wrPl: WrI18nCatalog = {
   sidebar: {
     label: 'Panel boczny',
     containsCurrent: 'zawiera bieżącą stronę',
+    containsUnread: 'zawiera nieprzeczytane elementy',
     subpages: 'Podstrony: {{title}}',
     separator: ',',
   },

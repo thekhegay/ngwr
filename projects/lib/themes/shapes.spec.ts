@@ -7,22 +7,10 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { declarations, declared, selectors, themeSheet } from './spec-theme';
+import { declarations, declared, selectors, THEMES, themeSheet } from './spec-theme';
 
-const THEMES = [
-  'beckston',
-  'brockinger',
-  'danneburn',
-  'howlivan',
-  'imhof',
-  'kare',
-  'ramsive',
-  'ratzlaff',
-  'rodkovsky',
-  'tanakoike',
-  'tufte',
-  'yamaeda',
-];
+// Compiled while the file loads, which has no timeout.
+THEMES.forEach(themeSheet);
 
 /** What the theme sets on the selectors that end in `end`, under any scope. */
 function setOn(theme: string, end: RegExp): Map<string, string> {
@@ -108,12 +96,15 @@ describe('a tool that is on and the chosen view of an event calendar', () => {
 });
 
 describe('the active row of a command palette', () => {
-  it.each(['rodkovsky', 'ratzlaff', 'danneburn'])('%s draws no bar before a solid one', theme => {
-    const row = setOn(theme, /\.wr-command-palette__option--active$/);
-    expect(row.get('--wr-color-primary')).toBe('transparent');
-  });
+  it.each(['rodkovsky', 'ratzlaff', 'danneburn', 'wisskho', 'chaudring'])(
+    '%s draws no bar before a solid one',
+    theme => {
+      const row = setOn(theme, /\.wr-command-palette__option--active$/);
+      expect(row.get('--wr-color-primary')).toBe('transparent');
+    }
+  );
 
-  it.each(['tanakoike', 'yamaeda'])('%s squares its start, so the bar stands straight', theme => {
+  it.each(['tanakoike', 'yamaeda', 'dreybass'])('%s squares its start, so the bar stands straight', theme => {
     const row = setOn(theme, /\.wr-command-palette__option\.wr-command-palette__option--active$/);
     expect(row.get('--wr-command-palette-option-radius')).toMatch(/^0 .* 0$/);
     const mirrored = setOn(theme, /\.wr-command-palette__option--active:dir\(rtl\)$/);
@@ -130,7 +121,20 @@ describe('the active row of a command palette', () => {
 });
 
 describe('a button that floats', () => {
-  const dressed = ['danneburn', 'tanakoike', 'beckston', 'ratzlaff', 'tufte', 'yamaeda', 'imhof'];
+  const dressed = [
+    'danneburn',
+    'tanakoike',
+    'beckston',
+    'ratzlaff',
+    'tufte',
+    'yamaeda',
+    'imhof',
+    'oxendrup',
+    'dreybass',
+    'wisskho',
+    'chaudring',
+    'herkins',
+  ];
 
   it.each(dressed)('%s draws the speed dial, the arrows and the handles as its buttons', theme => {
     const { of } = themeSheet(theme);
@@ -485,5 +489,13 @@ describe('the arrows of a carousel and the handle of a compare', () => {
     expect(toggle.get('--wr-carousel-toggle-shadow')).toBe(turned);
     const nav = setOn(theme, /\.wr-carousel__nav:hover:not\(.*\)$/);
     expect(nav.get('--wr-carousel-nav-shadow')).toBe(turned);
+  });
+});
+
+describe('today in a calendar with content in its days', () => {
+  it('puts the lamp between the number and the content', () => {
+    const lamp = declared('calendar', '.wr-calendar__day--custom.wr-calendar__day--today::after');
+    expect(lamp.get('position')).toBe('static');
+    expect(declared('calendar', '.wr-calendar__day-content').get('order')).toBe('1');
   });
 });

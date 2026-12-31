@@ -14,7 +14,7 @@
  * entry means the class is not exported from any `public-api.ts` — fix it
  * there, not here. The scan is `scripts/lib/build-selector-map.ts`.
  *
- * 221 of 236 declarations are mapped: 0 carry no selector and
+ * 225 of 240 declarations are mapped: 0 carry no selector and
  * 15 are internal classes no entry point publishes. A deliberate subset,
  * not a lossy one — the generator throws rather than skipping what it cannot read.
  */
@@ -88,6 +88,7 @@ export const SELECTORS = {
     "wr-dot-grid": { symbol: "WrDotGrid", path: "ngwr/animations/dot-grid" },
     "wr-drawer": { symbol: "WrDrawer", path: "ngwr/drawer" },
     "wr-dropdown-divider": { symbol: "WrDropdownDivider", path: "ngwr/dropdown" },
+    "wr-dropdown-group": { symbol: "WrDropdownGroup", path: "ngwr/dropdown" },
     "wr-dropdown-item": { symbol: "WrDropdownItem", path: "ngwr/dropdown" },
     "wr-dropdown-menu": { symbol: "WrDropdownMenu", path: "ngwr/dropdown" },
     "wr-editor": { symbol: "WrEditor", path: "ngwr/editor" },
@@ -199,6 +200,7 @@ export const SELECTORS = {
     "wrBottomNavMore": { symbol: "WrBottomNavMore", path: "ngwr/bottom-nav" },
     "wrBottomNavRouting": { symbol: "WrBottomNavRouting", path: "ngwr/bottom-nav/router" },
     "wrBusy": { symbol: "WrBusy", path: "ngwr/busy" },
+    "wrCalendarDay": { symbol: "WrCalendarDay", path: "ngwr/calendar" },
     "wrCalendarEvent": { symbol: "WrCalendarEventTemplate", path: "ngwr/event-calendar" },
     "wrClickOutside": { symbol: "WrClickOutside", path: "ngwr/directives" },
     "wrClickSparks": { symbol: "WrClickSparks", path: "ngwr/animations/click-sparks" },
@@ -243,6 +245,7 @@ export const SELECTORS = {
     "wrPopover": { symbol: "WrPopover", path: "ngwr/popover" },
     "wrResizable": { symbol: "WrResizable", path: "ngwr/resizable" },
     "wrScrollFollow": { symbol: "WrScrollFollow", path: "ngwr/scroll" },
+    "wrSegmentedRouting": { symbol: "WrSegmentedRouting", path: "ngwr/segmented/router" },
     "wrSelectFooter": { symbol: "WrSelectFooter", path: "ngwr/select" },
     "wrSelectHeader": { symbol: "WrSelectHeader", path: "ngwr/select" },
     "wrSelectLoadError": { symbol: "WrSelectLoadError", path: "ngwr/select" },
@@ -252,6 +255,7 @@ export const SELECTORS = {
     "wrSpotlight": { symbol: "WrSpotlight", path: "ngwr/animations/spotlight" },
     "wrT": { symbol: "WrTDirective", path: "ngwr/i18n" },
     "wrTableCell": { symbol: "WrTableCell", path: "ngwr/table" },
+    "wrTableColumnFilter": { symbol: "WrTableColumnFilter", path: "ngwr/table" },
     "wrTableEditCell": { symbol: "WrTableEditCell", path: "ngwr/table" },
     "wrTableExpand": { symbol: "WrTableExpand", path: "ngwr/table" },
     "wrTableGroupHeader": { symbol: "WrTableGroupHeader", path: "ngwr/table" },

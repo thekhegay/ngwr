@@ -6,9 +6,20 @@
  */
 
 import { coerceBooleanProperty } from '@angular/cdk/coercion';
-import { Component, type Signal, ViewEncapsulation, computed, input } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  Renderer2,
+  type Signal,
+  ViewEncapsulation,
+  computed,
+  effect,
+  inject,
+  input,
+} from '@angular/core';
 
 import { useI18nText } from 'ngwr/i18n';
+import type { WrChartLoadingMode } from 'ngwr/utils';
 
 /**
  * What a chart shows in place of its marks.
@@ -35,6 +46,8 @@ export interface WrChartStateView {
 export interface WrChartStateOptions {
   /** The chart's `loading` input. */
   readonly loading: Signal<boolean>;
+  /** The chart's `loadingMode` input. */
+  readonly loadingMode?: Signal<WrChartLoadingMode>;
   /** The chart's `error` input. */
   readonly error: Signal<boolean>;
   /** Whether the chart has nothing to draw. */
@@ -55,13 +68,30 @@ export interface WrChartStateOptions {
  * in every tile, and a chart with no data is a framed "No data" rather than a blank box
  * of whatever height its markup collapses to.
  *
+ * Under `loadingMode="auto"` a load over drawn marks is not a state: they stay, and the
+ * host takes `wr-chart--refreshing`, which draws the bar, and `aria-busy`. Nothing is
+ * announced, so a chart polled on a timer does not say "Loading…" at every tick.
+ *
  * @internal
  */
 export function useChartState(options: WrChartStateOptions): Signal<WrChartStateView | null> {
   const loading = useI18nText(options.loadingLabel, 'chart.loading', 'Loading…');
   const error = useI18nText(options.errorLabel, 'chart.error', 'Could not load');
   const empty = useI18nText(options.emptyLabel, 'chart.empty', 'No data');
+  const refreshing = computed(() => options.loading() && options.loadingMode?.() === 'auto' && !options.empty());
+  const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  const renderer = inject(Renderer2);
+  effect(onCleanup => {
+    if (!refreshing()) return;
+    renderer.addClass(host, 'wr-chart--refreshing');
+    renderer.setAttribute(host, 'aria-busy', 'true');
+    onCleanup(() => {
+      renderer.removeClass(host, 'wr-chart--refreshing');
+      renderer.removeAttribute(host, 'aria-busy');
+    });
+  });
   return computed<WrChartStateView | null>(() => {
+    if (refreshing()) return null;
     if (options.loading()) return { kind: 'loading', label: loading() };
     if (options.error()) return { kind: 'error', label: error() };
     if (options.empty()) return { kind: 'empty', label: empty() };

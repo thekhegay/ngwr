@@ -64,6 +64,11 @@ export class WrContextMenuItemHarness extends ComponentHarness {
     return (await this.locatorFor('.wr-context-menu-item__label')()).text();
   }
 
+  /** The text of the `wrContextMenuItemEnd` slot, such as a shortcut; `''` when there is none. */
+  async getEndText(): Promise<string> {
+    return (await this.locatorFor('.wr-context-menu-item__end')()).text();
+  }
+
   /** The role the item announces — `menuitem`. */
   async getRole(): Promise<string | null> {
     return (await this.host()).getAttribute('role');

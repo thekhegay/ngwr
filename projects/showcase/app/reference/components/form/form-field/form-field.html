@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Form Field"
-  updated="17.5.0"
+  updated="17.15.0"
   description="Wraps a form control with a label, a hint and its error messages."
   [keywords]="['form field', 'label', 'hint', 'error', 'wr-form-field']"
   [labels]="['Component']"
@@ -75,6 +75,26 @@
     description="`<wr-form-error key>` wins for its key on that field. Other keys still resolve."
   >
     <ngwr-doc-code [code]="snippets.markup" language="angular-html" />
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="An error from the server"
+    description="`error` shows a refusal no validator knows about, at once. The control is marked invalid and described by it. An error of the control's own comes first."
+  >
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.server },
+        { label: 'TS', language: 'typescript', code: snippets.serverTs },
+      ]"
+    >
+      <form (submit)="checkCode($event)" style="display: flex; flex-direction: column; gap: 1rem; max-width: 24rem">
+        <wr-form-field label="Invite code" hint="Any code but NGWR is refused." [error]="codeError()">
+          <input wrInput [value]="code()" (valueInput)="editCode($event)" placeholder="NGWR" />
+        </wr-form-field>
+
+        <button wr-btn type="submit" color="primary" style="align-self: flex-start">Join</button>
+      </form>
+    </ngwr-doc-snippet>
   </ngwr-doc-section>
 
   <ngwr-doc-section title="Optional marker" description="`optional` marks a field users can skip.">

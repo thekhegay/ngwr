@@ -214,7 +214,7 @@ export const INSTALL = {
       { path: "ngwr/button", symbols: ["WrButton", "WrButtonGroup"], declarables: ["WrButton", "WrButtonGroup"], styled: true },
   ],
   "reference/components/calendar": [
-      { path: "ngwr/calendar", symbols: ["WrCalendar"], declarables: ["WrCalendar"], styled: true },
+      { path: "ngwr/calendar", symbols: ["WrCalendar", "WrCalendarDay"], declarables: ["WrCalendar", "WrCalendarDay"], styled: true },
   ],
   "reference/components/card": [
       { path: "ngwr/card", symbols: ["WrCard", "WrCardFooter", "WrCardHeader"], declarables: ["WrCard", "WrCardFooter", "WrCardHeader"], styled: true },
@@ -271,7 +271,7 @@ export const INSTALL = {
       { path: "ngwr/drawer", symbols: ["WR_DRAWER_DATA", "WrDrawer", "WrDrawerClose", "WrDrawerContent", "WrDrawerFooter", "WrDrawerManager", "WrDrawerRef", "WrDrawerTitle"], declarables: ["WrDrawer", "WrDrawerClose", "WrDrawerContent", "WrDrawerFooter", "WrDrawerTitle"], styled: true },
   ],
   "reference/components/dropdown": [
-      { path: "ngwr/dropdown", symbols: ["WrDropdown", "WrDropdownDivider", "WrDropdownItem", "WrDropdownMenu", "WrDropdownSubmenu"], declarables: ["WrDropdown", "WrDropdownDivider", "WrDropdownItem", "WrDropdownMenu", "WrDropdownSubmenu"], styled: true },
+      { path: "ngwr/dropdown", symbols: ["WrDropdown", "WrDropdownDivider", "WrDropdownGroup", "WrDropdownItem", "WrDropdownMenu", "WrDropdownSubmenu"], declarables: ["WrDropdown", "WrDropdownDivider", "WrDropdownGroup", "WrDropdownItem", "WrDropdownMenu", "WrDropdownSubmenu"], styled: true },
   ],
   "reference/components/editor": [
       { path: "ngwr/editor", symbols: ["WrEditor"], declarables: ["WrEditor"], styled: true },
@@ -408,7 +408,7 @@ export const INSTALL = {
       { path: "ngwr/switch", symbols: ["WrSwitch"], declarables: ["WrSwitch"], styled: true },
   ],
   "reference/components/table": [
-      { path: "ngwr/table", symbols: ["WrTable", "WrTableCell", "WrTableColumnChooser", "WrTableEditCell", "WrTableExpand", "WrTableGroupHeader", "WrTableSelectionBar", "wrSortRows"], declarables: ["WrTable", "WrTableCell", "WrTableColumnChooser", "WrTableEditCell", "WrTableExpand", "WrTableGroupHeader", "WrTableSelectionBar"], styled: true },
+      { path: "ngwr/table", symbols: ["WrTable", "WrTableCell", "WrTableColumnChooser", "WrTableColumnFilter", "WrTableEditCell", "WrTableExpand", "WrTableGroupHeader", "WrTableSelectionBar", "wrSortRows"], declarables: ["WrTable", "WrTableCell", "WrTableColumnChooser", "WrTableColumnFilter", "WrTableEditCell", "WrTableExpand", "WrTableGroupHeader", "WrTableSelectionBar"], styled: true },
   ],
   "reference/components/tabs": [
       { path: "ngwr/tabs", symbols: ["WrTab", "WrTabs"], declarables: ["WrTab", "WrTabs"], styled: true },
@@ -560,6 +560,13 @@ export const INSTALL = {
   "reference/utils/wr-element-size": [
       { path: "ngwr/utils", symbols: ["wrElementSize"], declarables: [], styled: false },
   ],
+  "reference/utils/wr-focus-first-invalid": [
+      { path: "ngwr/button", symbols: ["WrButton"], declarables: ["WrButton"], styled: true },
+      { path: "ngwr/collapse", symbols: ["WrCollapse"], declarables: ["WrCollapse"], styled: true },
+      { path: "ngwr/form", symbols: ["WrFormField"], declarables: ["WrFormField"], styled: true },
+      { path: "ngwr/input", symbols: ["WrInput"], declarables: ["WrInput"], styled: true },
+      { path: "ngwr/utils", symbols: ["wrFocusFirstInvalid"], declarables: [], styled: false },
+  ],
   "reference/utils/wr-is-safe-css-value": [
       { path: "ngwr/utils", symbols: ["wrIsSafeCssValue"], declarables: [], styled: false },
   ],
@@ -630,6 +637,9 @@ export const INSTALL = {
       { path: "ngwr/button", symbols: ["WrButton"], declarables: ["WrButton"], styled: true },
       { path: "ngwr/theme", symbols: ["WrTheme"], declarables: [], styled: true },
       { path: "ngwr/typography", symbols: ["WrTypography"], declarables: ["WrTypography"], styled: true },
+  ],
+  "themes/chaudring": [
+      { path: "ngwr/icon", symbols: ["provideWrIcons", "wrSvgIcon"], declarables: [], styled: true },
   ],
   "themes/kare": [
       { path: "ngwr/icon", symbols: ["provideWrIcons", "wrSvgIcon"], declarables: [], styled: true },

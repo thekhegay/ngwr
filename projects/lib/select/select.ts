@@ -19,6 +19,7 @@ import {
   TemplateRef,
   ViewContainerRef,
   ViewEncapsulation,
+  afterEveryRender,
   afterNextRender,
   computed,
   contentChild,
@@ -90,6 +91,9 @@ import type {
 } from './types';
 
 let listboxUid = 0;
+
+/** How far from its end, in px, the list counts as scrolled there. */
+const SCROLL_END_PX = 48;
 
 /**
  * `activeIndex` while the keyboard cursor is on the select-all row, which is no
@@ -637,6 +641,20 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
    */
   readonly loading = input(false, { transform: coerceBooleanProperty });
 
+  /**
+   * The open list is scrolled near its end, or its options do not fill it: the
+   * moment to load the next page. Fires once for each number of options, and
+   * never while `loading`; closing the list, or a list with another first option,
+   * starts over. Append the page to `[options]`. A `[loader]` replaces its
+   * results, so it cannot page.
+   *
+   * @example
+   * ```html
+   * <wr-select [options]="customers()" [loading]="pending()" (scrollEnd)="loadNextPage()" />
+   * ```
+   */
+  readonly scrollEnd = output<void>();
+
   /** Search mode: results returned by the async loader. @internal */
   protected readonly loadedOptions = signal<readonly T[]>([]);
 
@@ -680,9 +698,27 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
 
   /**
    * Tag mode: custom validator — return `true` to accept the value, `false`
-   * to silently reject. Receives the trimmed draft + the existing chips.
+   * to reject. Receives the trimmed draft + the existing chips. A refusal is
+   * reported by {@link tagRejected}; see {@link keepRejected}.
    */
   readonly validate = input<WrSelectTagValidator | null>(null);
+
+  /**
+   * Tag mode: leave the text `validate` refused in the field, to be corrected,
+   * instead of dropping it. That holds for a separator key, a typed or pasted
+   * separator and leaving the field. Accepted pieces of one paste still become
+   * chips and the refused ones stay, joined by the separator; Enter or leaving
+   * the field checks each again. The kept text is not part of the value.
+   * A duplicate, and a piece past `maxItems`, is dropped as before.
+   * @default false
+   */
+  readonly keepRejected = input(false, { transform: coerceBooleanProperty });
+
+  /**
+   * Tag mode: `validate` refused this text. Emits once for each refused piece,
+   * with or without `keepRejected`.
+   */
+  readonly tagRejected = output<string>();
 
   /** Tag-mode draft (text currently typed in the inline input). @internal */
   protected readonly draft = signal('');
@@ -2106,7 +2142,9 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
         if (raf) return;
         raf = requestAnimationFrame(() => {
           raf = 0;
-          if (el) this.scrollTop.set(el.scrollTop);
+          if (!el) return;
+          this.scrollTop.set(el.scrollTop);
+          this.checkScrollEnd();
         });
       };
       queueMicrotask(() => {
@@ -2140,7 +2178,42 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
         ro?.disconnect();
       });
     });
+
+    // Read after every render: a list that does not fill its panel never scrolls.
+    afterEveryRender({ read: () => this.watchScrollEnd() });
   }
+
+  private scrollEndTarget: HTMLElement | null = null;
+
+  /** The list `scrollEnd` last fired for: its size and first option. */
+  private scrollEndSeen = '';
+
+  private watchScrollEnd(): void {
+    const el = this.isOpen() ? (this.virtualActive() ? this.vlistElement : this.panelElement) : null;
+    if (el !== this.scrollEndTarget) {
+      this.scrollEndTarget?.removeEventListener('scroll', this.checkScrollEnd);
+      // The virtual list has its own scroll listener, which checks too.
+      if (!this.virtualActive()) el?.addEventListener('scroll', this.checkScrollEnd, { passive: true });
+      this.scrollEndTarget = el;
+    }
+    if (el) this.checkScrollEnd();
+    else this.scrollEndSeen = '';
+  }
+
+  private readonly checkScrollEnd = (): void => {
+    const el = this.scrollEndTarget;
+    if (!el || this.isLoading() || this.loadFailed()) return;
+    if (el.scrollHeight - el.scrollTop - el.clientHeight > SCROLL_END_PX) return;
+    const count = this.visibleCount();
+    if (count === 0) return;
+    const first = this.virtualActive()
+      ? this.displayWith()(this.filteredDynamicOptions()[0])
+      : el.querySelector('.wr-option:not(.wr-option--hidden)')?.textContent?.trim();
+    const seen = `${count}\n${first}`;
+    if (seen === this.scrollEndSeen) return;
+    this.scrollEndSeen = seen;
+    this.scrollEnd.emit();
+  };
 
   // WrSelectContext
 
@@ -2309,14 +2382,18 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
     const field = event.target as HTMLInputElement;
     // Android keyboards name no key on `keydown`, so a typed separator is found in the
     // text. Only single characters: `Enter` or `Tab` name keys, not text.
-    const split = this.separatorPattern(this.separators().filter(s => s.length === 1));
-    if (split && !(event as InputEvent).isComposing && split.test(field.value)) {
+    // Counted against the draft: text kept after a refusal holds separators already.
+    const chars = this.separators().filter(s => s.length === 1);
+    const count = (text: string): number => Array.from(text).filter(c => chars.includes(c)).length;
+    const split = this.separatorPattern(chars);
+    if (split && !(event as InputEvent).isComposing && count(field.value) > count(this.draft())) {
       const parts = field.value.split(split);
       const tail = parts.pop() ?? '';
       // Written by hand: the binding skips a draft equal to the one it wrote last.
       field.value = tail;
       this.draft.set(tail);
-      this.addTags(parts);
+      const refused = this.addTags(parts);
+      if (this.keepRejected() && refused.length > 0) this.keepDraft([...refused, tail]);
       return;
     }
     this.draft.set(field.value);
@@ -2355,7 +2432,21 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
     if (this.draft() && text.split(split).length === 1) return;
 
     event.preventDefault();
-    this.addTags(text.split(split));
+    const draft = this.draft();
+    const refused = this.addTags(text.split(split));
+    if (this.keepRejected() && refused.length > 0) this.keepDraft([draft, ...refused]);
+  }
+
+  /** Put refused pieces back in the field, written by hand as in {@link onTagInput}. */
+  private keepDraft(pieces: readonly string[]): void {
+    const separator = this.separators().find(s => s.length === 1) ?? '';
+    const text = pieces
+      .map(piece => piece.trim())
+      .filter(Boolean)
+      .join(`${separator} `);
+    const field = this.tagInputEl()?.nativeElement;
+    if (field) field.value = text;
+    this.draft.set(text);
   }
 
   /** A run of any of `seps`, or of `also`; `null` with no separator to split on. */
@@ -2380,16 +2471,24 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
   private commitDraft(): void {
     const v = this.draft().trim();
     this.draft.set('');
-    if (v) this.tryAddTag(v);
+    if (!v) return;
+    if (!this.keepRejected()) {
+      this.addTags([v]);
+      return;
+    }
+    // Text kept from a paste holds several pieces; each is a tag of its own.
+    const split = this.separatorPattern(this.separators().filter(s => s.length === 1));
+    const refused = this.addTags(split ? v.split(split) : [v]);
+    if (refused.length > 0) this.keepDraft(refused);
   }
 
-  private tryAddTag(raw: string): void {
-    this.addTags([raw]);
-  }
-
-  /** Checks each part against the list plus the parts already taken, then commits once. */
-  private addTags(parts: readonly string[]): void {
-    if (!this.isTag()) return;
+  /**
+   * Checks each part against the list plus the parts already taken, then commits
+   * once. Returns what `validate` refused.
+   */
+  private addTags(parts: readonly string[]): readonly string[] {
+    const refused: string[] = [];
+    if (!this.isTag()) return refused;
     const cap = this.maxItems();
     const validator = this.validate();
     const list = this.asArray(this.value()).map(String);
@@ -2400,15 +2499,21 @@ export class WrSelect<T = unknown, V = T> implements FormValueControl<V | readon
       const value = raw.trim();
       if (!value) continue;
       if (!this.allowDuplicates() && list.includes(value)) continue;
-      if (validator && !validator(value, list)) continue;
+      if (validator && !validator(value, list)) {
+        refused.push(value);
+        continue;
+      }
       list.push(value);
       added++;
     }
 
-    if (added === 0) return;
-    this.commitValue(list as unknown as readonly V[]);
-    if (added === 1) this.announcePick({ value: list[list.length - 1], label: null, next: list });
-    this.touch.emit();
+    if (added > 0) {
+      this.commitValue(list as unknown as readonly V[]);
+      if (added === 1) this.announcePick({ value: list[list.length - 1], label: null, next: list });
+      this.touch.emit();
+    }
+    for (const value of refused) this.tagRejected.emit(value);
+    return refused;
   }
 
   /**

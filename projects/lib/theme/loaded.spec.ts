@@ -279,7 +279,9 @@ describe('every component of such an entry point checks for its sheet', () => {
     const all = entries.flatMap(([key]) => declarables(key));
     expect(all.length).toBeGreaterThanOrEqual(150);
     expect(all.map(d => d.where)).toContain('select/select.ts (wr-select)');
-    expect(all.map(d => d.where)).toContain('input/directives/wr-input.ts (input[wrInput], textarea[wrInput])');
+    expect(all.map(d => d.where)).toContain(
+      'input/directives/wr-input.ts (input[wrInput], textarea[wrInput], select[wrInput])'
+    );
     // The three shapes that are skipped, each by one named case.
     expect(all.map(d => d.where)).not.toContain('card/card.ts (wr-card)');
     expect(all.map(d => d.where)).not.toContain('table/table-cell.ts ([wrTableCell])');

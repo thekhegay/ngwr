@@ -19,7 +19,7 @@ import { API } from '#core/generated/api';
 export default class SparklinePageComponent {
   protected readonly data = [12, 18, 9, 22, 30, 25, 27, 35, 32, 41, 38, 45];
 
-  protected readonly gappy = [12, 18, 9, 22, Number.NaN, Number.NaN, 27, 35, 32, Number.NaN, 38, 45];
+  protected readonly gappy = [12, 18, 9, 22, null, null, 27, 35, 32, null, 38, 45];
 
   protected readonly gapFiles: readonly DocCodeFile[] = [
     {
@@ -30,7 +30,7 @@ export default class SparklinePageComponent {
     {
       label: 'TS',
       language: 'angular-ts',
-      code: `protected readonly latency = [12, 18, 9, 22, NaN, NaN, 27, 35, 32, NaN, 38, 45];`,
+      code: `protected readonly latency = [12, 18, 9, 22, null, null, 27, 35, 32, null, 38, 45];`,
     },
   ];
 

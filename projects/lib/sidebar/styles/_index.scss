@@ -34,6 +34,8 @@
   --wr-sidebar-group-gap: 0.375rem;
   // Between the rows and a filled header or footer slot.
   --wr-sidebar-slot-gap: var(--wr-space-sm);
+  // For a nav whose rows run edge to edge: the slots keep an inset of their own.
+  --wr-sidebar-slot-padding: 0px;
   // 6px around a 20px line is a 32px row; a second line makes it 48px. Under a
   // coarse pointer the block below makes it 44px.
   --wr-sidebar-row-height: 2rem;
@@ -107,6 +109,8 @@
   --wr-sidebar-badge-primary-color: var(--wr-color-primary-ink);
   --wr-sidebar-badge-danger-bg: var(--wr-color-danger-soft);
   --wr-sidebar-badge-danger-color: var(--wr-color-danger-ink);
+  // The dot on a closed group holding something unread.
+  --wr-sidebar-unread-bg: var(--wr-color-danger);
   --wr-sidebar-toggle-hover-bg: var(--wr-color-fill-strong);
   --wr-sidebar-toggle-hover-color: var(--wr-color-on-surface);
 
@@ -155,6 +159,7 @@
   &__header,
   &__footer {
     flex: none;
+    padding-inline: var(--wr-sidebar-slot-padding);
 
     &:empty {
       display: none;
@@ -228,6 +233,8 @@
     position: relative;
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
+    // The lines stand in the middle of a row taller than them.
+    align-content: center;
     align-items: start;
     width: 100%;
     min-height: var(--wr-sidebar-row-height);
@@ -457,6 +464,18 @@
     background: var(--wr-sidebar-row-active-indicator);
   }
 
+  &__unread {
+    flex: none;
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: 50%;
+    background: var(--wr-sidebar-unread-bg);
+
+    @media (forced-colors: active) {
+      background: CanvasText;
+    }
+  }
+
   // Points at the inline end while closed and turns down when open. `rotate`
   // has no logical form, so right-to-left mirrors the closed arrow itself.
   &__chevron {
@@ -547,6 +566,12 @@
 
   // Level 1 as icons: one centred column, with the count over the icon's corner.
   &--collapsed {
+    .wr-sidebar__header,
+    .wr-sidebar__footer {
+      padding-inline: 0;
+      text-align: center;
+    }
+
     .wr-sidebar__row {
       grid-template-columns: minmax(0, 1fr);
       justify-items: center;

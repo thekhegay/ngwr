@@ -1,0 +1,147 @@
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+
+  @container (width >= 52rem) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.ngwr-stripes {
+  &__card {
+    overflow: hidden;
+  }
+
+  &__corner {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    fill: none;
+    pointer-events: none;
+
+    &:dir(rtl) {
+      scale: -1 1;
+    }
+  }
+
+  &__blue {
+    stroke: var(--wr-dreybass-blue);
+    stroke-width: 14;
+  }
+
+  &__ochre {
+    stroke: var(--wr-dreybass-ochre);
+    stroke-width: 9;
+  }
+
+  &__body {
+    position: relative;
+    display: grid;
+    align-content: end;
+    justify-items: start;
+    gap: 0.25rem;
+    min-height: 15.5rem;
+    font-size: 1rem;
+
+    h3 {
+      margin: 0;
+      font-size: 1.5625rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      margin: 0;
+      color: var(--wr-color-on-surface-muted);
+    }
+
+    .wr-btn {
+      margin-block-start: 0.875rem;
+    }
+
+    // Clear of the stripes at the far side.
+    &--plan {
+      padding-block-start: 4.5rem;
+      padding-inline-end: 4.5rem;
+    }
+
+    &--call {
+      grid-template-rows: auto auto 1fr auto;
+      align-content: stretch;
+    }
+
+    &--none {
+      align-content: center;
+      justify-items: center;
+      text-align: center;
+    }
+  }
+
+  &__price {
+    font-size: 2.375rem;
+    font-weight: 700;
+    font-variant-numeric: lining-nums tabular-nums;
+    line-height: 1.3;
+    letter-spacing: -0.035em;
+  }
+
+  // From edge to edge of the card.
+  &__line {
+    --wide: var(--wr-dreybass-hair);
+    --narrow: var(--wr-dreybass-hair);
+
+    align-self: center;
+    justify-self: stretch;
+    height: 38px;
+    margin-inline: calc(-1 * var(--wr-card-padding-x));
+
+    &,
+    span {
+      background: linear-gradient(var(--wide) 0 20px, transparent 0 26px, var(--narrow) 0);
+    }
+
+    span {
+      --wide: var(--wr-dreybass-blue);
+      --narrow: var(--wr-dreybass-ochre);
+
+      display: block;
+      width: 0;
+      height: 100%;
+      border-start-end-radius: 19px;
+      border-end-end-radius: 19px;
+    }
+
+    &--on span {
+      width: 62%;
+      animation: ngwr-stripes-run 1800ms cubic-bezier(0.5, 0, 0.3, 1) infinite;
+
+      @media (prefers-reduced-motion: reduce) {
+        animation: none;
+      }
+    }
+  }
+
+  &__handset {
+    width: 6.5rem;
+    height: 6.5rem;
+    fill: none;
+    stroke: var(--wr-dreybass-blue);
+    stroke-width: 7;
+    stroke-linejoin: round;
+  }
+}
+
+@keyframes ngwr-stripes-run {
+  0% {
+    width: 0;
+  }
+
+  80%,
+  100% {
+    width: 100%;
+  }
+}

@@ -354,7 +354,7 @@
       color var(--wr-transition-base),
       background var(--wr-transition-base);
 
-    &:hover:not(:disabled) {
+    &:hover:not(:disabled, [aria-disabled='true']) {
       color: var(--wr-time-picker-step-hover-color);
       background: var(--wr-time-picker-step-hover-bg);
     }
@@ -363,7 +363,8 @@
       @include theme.focus-ring;
     }
 
-    &:disabled {
+    &:disabled,
+    &[aria-disabled='true'] {
       cursor: not-allowed;
       opacity: var(--wr-disabled-opacity);
     }

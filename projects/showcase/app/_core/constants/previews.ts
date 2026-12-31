@@ -24,7 +24,10 @@ export const PREVIEW_WIDTH = 240;
  */
 export const PREVIEWS: Readonly<Record<string, DocPreview>> = {
   // Buttons
-  '/reference/components/button': { load: () => import('../../reference/components/buttons/button/button.preview') },
+  '/reference/components/button': {
+    load: () => import('../../reference/components/buttons/button/button.preview'),
+    width: 300,
+  },
   '/reference/components/button-group': {
     load: () => import('../../reference/components/buttons/button-group/button-group.preview'),
   },
@@ -41,7 +44,7 @@ export const PREVIEWS: Readonly<Record<string, DocPreview>> = {
   // Data
   '/reference/components/pagination': {
     load: () => import('../../reference/components/data/pagination/pagination.preview'),
-    width: 420,
+    width: 500,
   },
   '/reference/components/table': {
     load: () => import('../../reference/components/data/table/table.preview'),
@@ -137,7 +140,7 @@ export const PREVIEWS: Readonly<Record<string, DocPreview>> = {
   // Form
   '/reference/components/calendar': {
     load: () => import('../../reference/components/form/calendar/calendar.preview'),
-    width: 320,
+    width: 340,
   },
   '/reference/components/cascader': { load: () => import('../../reference/components/form/cascader/cascader.preview') },
   '/reference/components/checkbox': { load: () => import('../../reference/components/form/checkbox/checkbox.preview') },
@@ -162,7 +165,7 @@ export const PREVIEWS: Readonly<Record<string, DocPreview>> = {
   },
   '/reference/components/input-otp': {
     load: () => import('../../reference/components/form/input-otp/input-otp.preview'),
-    width: 320,
+    width: 370,
   },
   '/reference/components/knob': { load: () => import('../../reference/components/form/knob/knob.preview') },
   '/reference/components/mention': { load: () => import('../../reference/components/form/mention/mention.preview') },
@@ -223,7 +226,7 @@ export const PREVIEWS: Readonly<Record<string, DocPreview>> = {
   },
   '/reference/components/toolbar': {
     load: () => import('../../reference/components/layout/toolbar/toolbar.preview'),
-    width: 560,
+    width: 600,
   },
   // Navigation
   '/reference/components/anchor': { load: () => import('../../reference/components/navigation/anchor/anchor.preview') },
@@ -236,7 +239,7 @@ export const PREVIEWS: Readonly<Record<string, DocPreview>> = {
   },
   '/reference/components/breadcrumbs': {
     load: () => import('../../reference/components/navigation/breadcrumbs/breadcrumbs.preview'),
-    width: 360,
+    width: 410,
   },
   '/reference/components/burger': { load: () => import('../../reference/components/navigation/burger/burger.preview') },
   '/reference/components/dropdown': {
@@ -251,7 +254,7 @@ export const PREVIEWS: Readonly<Record<string, DocPreview>> = {
   },
   '/reference/components/tabs': {
     load: () => import('../../reference/components/navigation/tabs/tabs.preview'),
-    width: 400,
+    width: 440,
   },
   // Overlays
   '/reference/components/command-palette': {
@@ -263,7 +266,7 @@ export const PREVIEWS: Readonly<Record<string, DocPreview>> = {
   },
   '/reference/components/dialog': {
     load: () => import('../../reference/components/overlays/dialog/dialog.preview'),
-    width: 340,
+    width: 370,
   },
   '/reference/components/drawer': {
     load: () => import('../../reference/components/overlays/drawer/drawer.preview'),

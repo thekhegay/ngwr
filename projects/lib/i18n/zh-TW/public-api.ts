@@ -512,6 +512,7 @@ export const wrZhTw: WrI18nCatalog = {
   sidebar: {
     label: '側邊欄',
     containsCurrent: '包含目前頁面',
+    containsUnread: '包含未讀項目',
     subpages: '{{title}} 的子頁面',
     separator: '，',
   },

@@ -527,6 +527,7 @@ export const wrDe: WrI18nCatalog = {
   sidebar: {
     label: 'Seitenleiste',
     containsCurrent: 'enthält die aktuelle Seite',
+    containsUnread: 'enthält ungelesene Einträge',
     subpages: 'Unterseiten von {{title}}',
     separator: ',',
   },

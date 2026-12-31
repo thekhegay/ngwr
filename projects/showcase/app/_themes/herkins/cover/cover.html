@@ -1,0 +1,17 @@
+<svg class="ngwr-herkins-cover" viewBox="0 0 400 500" aria-hidden="true">
+  <defs>
+    <clipPath id="ngwr-herkins-cover-coat"><path [attr.d]="edge" /></clipPath>
+  </defs>
+  <rect width="400" height="500" fill="#f7f8f5" />
+  <g clip-path="url(#ngwr-herkins-cover-coat)">
+    <rect class="ngwr-herkins-cover__coat" width="400" height="500" />
+    <svg x="20" y="22" width="360" height="346" preserveAspectRatio="xMidYMax slice" [attr.viewBox]="box">
+      <g class="ngwr-herkins-cover__plant">
+        @for (stroke of strokes; track $index) {
+          <path [attr.stroke-width]="stroke.width" [attr.d]="stroke.d" />
+        }
+      </g>
+    </svg>
+  </g>
+  <text class="ngwr-herkins-cover__title" x="18" y="474" textLength="362" lengthAdjust="spacingAndGlyphs">herkins</text>
+</svg>

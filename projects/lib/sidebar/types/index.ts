@@ -51,6 +51,12 @@ export interface WrSidebarRow {
    * rules, so the app words it. @default the count itself
    */
   readonly countLabel?: string;
+  /**
+   * Something on this row is unread. A closed group holding such a row, or one
+   * marked itself, shows a dot and says so (`sidebar.containsUnread`). The row
+   * itself draws nothing for it: give it a `count` or a `badge`. @default false
+   */
+  readonly unread?: boolean;
 }
 
 /** A page: one link. */
@@ -104,6 +110,16 @@ export interface WrSidebarGroup extends WrSidebarRow {
   readonly fragment?: string;
   /** Open on first render. @default false */
   readonly defaultOpen?: boolean;
+}
+
+/** A group the person has just opened or closed: what `(groupToggle)` emits. */
+export interface WrSidebarGroupToggle {
+  /** The entry, as it was bound in `entries`. */
+  readonly group: WrSidebarGroup;
+  /** The titles from level 1 down to the group, which tell two groups of one name apart. */
+  readonly path: readonly string[];
+  /** Whether the group is open now. */
+  readonly open: boolean;
 }
 
 /**

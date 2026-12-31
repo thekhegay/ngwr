@@ -7,13 +7,16 @@
 
 import { Directionality } from '@angular/cdk/bidi';
 import { coerceBooleanProperty } from '@angular/cdk/coercion';
+import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
   ElementRef,
   Injector,
+  type TemplateRef,
   ViewEncapsulation,
   afterNextRender,
   computed,
+  contentChild,
   effect,
   inject,
   input,
@@ -30,7 +33,14 @@ import { useFormFieldAria } from 'ngwr/form';
 import { useI18nFormatter, useI18nText } from 'ngwr/i18n';
 import { wrCheckStyles } from 'ngwr/utils';
 
-import type { WrCalendarGranularity, WrCalendarMode, WrCalendarRange, WrCalendarValue } from './types';
+import { WrCalendarDay } from './calendar-day';
+import type {
+  WrCalendarDayContext,
+  WrCalendarGranularity,
+  WrCalendarMode,
+  WrCalendarRange,
+  WrCalendarValue,
+} from './types';
 
 const EMPTY_RANGE: WrCalendarRange = [null, null];
 
@@ -38,6 +48,8 @@ const EMPTY_RANGE: WrCalendarRange = [null, null];
 function asBound(value: unknown): Date | undefined {
   return value instanceof Date ? value : undefined;
 }
+
+let calendarUid = 0;
 
 const ROWS = 6;
 const COLS = 7;
@@ -91,6 +103,7 @@ const CHIP_COLS: Readonly<Record<Exclude<WrCalendarViewMode, 'day'>, number>> = 
 @Component({
   selector: 'wr-calendar',
   templateUrl: './calendar.html',
+  imports: [NgTemplateOutlet],
   encapsulation: ViewEncapsulation.None,
   host: {
     class: 'wr-calendar',
@@ -207,6 +220,27 @@ export class WrCalendar implements FormValueControl<WrCalendarValue> {
 
   /** Hovered date during range-mode end-pick — drives the preview highlight. */
   protected readonly hoverDate = signal<Date | null>(null);
+
+  /**
+   * Set by the range picker while the range length is limited: no preview runs to a closed day.
+   *
+   * @internal
+   */
+  readonly previewOpenOnly = signal(false);
+
+  private readonly ownDay = contentChild(WrCalendarDay);
+
+  /**
+   * The day template of a picker around this calendar, which cannot project it here.
+   *
+   * @internal
+   */
+  readonly forwardedDay = signal<TemplateRef<WrCalendarDayContext> | null>(null);
+
+  protected readonly dayTemplate = computed(() => this.forwardedDay() ?? this.ownDay()?.template ?? null);
+
+  /** Stem of the ids a templated cell names itself by. */
+  protected readonly dayId = `wr-calendar-day-${++calendarUid}`;
 
   /** Which sub-view is currently shown. Cycles `day → month → year` on header click. */
   protected readonly viewMode = signal<WrCalendarViewMode>('day');
@@ -442,6 +476,41 @@ export class WrCalendar implements FormValueControl<WrCalendarValue> {
       weekday: this.longWeekdays()[(this.adapter.getDayOfWeek(date) - this.adapter.getFirstDayOfWeek() + 7) % 7],
       date: this.adapter.format(date, 'longDate'),
     });
+  }
+
+  /** One object per cell, kept until the cell's state moves: the outlet compares by identity. */
+  protected readonly dayContexts = computed(() => {
+    const contexts = new Map<number, WrCalendarDayContext>();
+    if (!this.dayTemplate()) return contexts;
+    for (const week of this.weeks()) {
+      for (const day of week) {
+        contexts.set(day.getTime(), {
+          $implicit: day,
+          date: day,
+          selected: this.isAriaSelected(day),
+          disabled: this.isDisabled(day),
+          today: this.isToday(day),
+        });
+      }
+    }
+    return contexts;
+  });
+
+  protected dayContext(day: Date): WrCalendarDayContext {
+    return this.dayContexts().get(day.getTime())!;
+  }
+
+  protected dayCellId(day: Date): string {
+    return `${this.dayId}-${day.getTime()}`;
+  }
+
+  protected dayContentId(day: Date): string {
+    return `${this.dayCellId(day)}-content`;
+  }
+
+  /** The cell itself, for its `aria-label`, then what the template drew. */
+  protected labelledByParts(day: Date): string {
+    return `${this.dayCellId(day)} ${this.dayContentId(day)}`;
   }
 
   /** 6×7 day grid covering the current month plus spillover. */
@@ -952,7 +1021,9 @@ export class WrCalendar implements FormValueControl<WrCalendarValue> {
   }
 
   protected onChipEnter(index: number): void {
-    if (this.mode() === 'range' && this.picksChips() && !this.readonly()) this.hoverDate.set(this.chipStart(index));
+    if (this.mode() === 'range' && this.picksChips() && !this.readonly()) {
+      this.hoverDate.set(this.previewOpenOnly() && this.isChipDisabled(index) ? null : this.chipStart(index));
+    }
   }
 
   /**
@@ -1023,7 +1094,9 @@ export class WrCalendar implements FormValueControl<WrCalendarValue> {
 
   protected onCellEnter(date: Date): void {
     // No preview while read-only: it draws the range a click would not make.
-    if ((this.mode() === 'range' || this.period() === 'week') && !this.readonly()) this.hoverDate.set(date);
+    if ((this.mode() === 'range' || this.period() === 'week') && !this.readonly()) {
+      this.hoverDate.set(this.previewOpenOnly() && this.isDisabled(date) ? null : date);
+    }
   }
 
   /**

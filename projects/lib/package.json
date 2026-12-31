@@ -834,6 +834,9 @@
       "sass": "./segmented/styles/_index.scss",
       "default": "./segmented/public-api.ts"
     },
+    "./segmented/router": {
+      "default": "./segmented/router/public-api.ts"
+    },
     "./segmented/testing": {
       "default": "./segmented/testing/public-api.ts"
     },
@@ -1065,6 +1068,21 @@
     },
     "./themes/howlivan": {
       "sass": "./themes/howlivan/_index.scss"
+    },
+    "./themes/oxendrup": {
+      "sass": "./themes/oxendrup/_index.scss"
+    },
+    "./themes/dreybass": {
+      "sass": "./themes/dreybass/_index.scss"
+    },
+    "./themes/wisskho": {
+      "sass": "./themes/wisskho/_index.scss"
+    },
+    "./themes/chaudring": {
+      "sass": "./themes/chaudring/_index.scss"
+    },
+    "./themes/herkins": {
+      "sass": "./themes/herkins/_index.scss"
     }
   }
 }

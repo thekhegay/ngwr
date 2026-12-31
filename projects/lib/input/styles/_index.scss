@@ -31,6 +31,8 @@
   --wr-input-font-size: var(--wr-control-font-size-md);
   --wr-input-font-weight: normal;
   --wr-input-line-height: var(--wr-control-line-height-md);
+  // The arrow of a `<select>`.
+  --wr-input-chevron: var(--wr-color-on-surface-muted);
   // The line follows the field's text floor, so 16px text on a phone never sits on a shorter line.
   --_line: max(var(--wr-input-line-height), calc(var(--wr-density-field-font-min, 0px) * 1.25));
   // What the border takes over 1px, given back by the padding so a thicker border
@@ -147,6 +149,65 @@
   }
 }
 
+// A closed native select. It takes no pseudo-element, so the chevron is two
+// strokes laid over the ground, which a theme may draw with images of its own. A
+// list (`multiple`, `size` above 1) has none. The repeated class outranks the
+// group's own field rules.
+select.wr-input.wr-input.wr-input:not(
+    :where([multiple], [size]:not([size='0'], [size='1'], [size='sm'], [size='md'], [size='lg']))
+  ) {
+  --_arrow: 0.3125em;
+  --_inset: max(0px, calc(var(--wr-input-padding-x) * var(--wr-density-x, 1) - var(--_border-extra)));
+  // rtl-ok: mirrored in the `:dir(rtl)` rule below.
+  --_stroke-1: right calc(var(--_inset) + var(--_arrow)) center;
+  --_stroke-2: right var(--_inset) center;
+
+  padding-inline-end: calc(var(--_inset) + 2 * var(--_arrow) + var(--wr-space-xs));
+  background:
+    linear-gradient(
+        to top right,
+        transparent calc(50% - 0.75px),
+        var(--wr-input-chevron) 0 calc(50% + 0.75px),
+        transparent 0
+      )
+      var(--_stroke-1) / var(--_arrow) var(--_arrow) no-repeat,
+    linear-gradient(
+        to top left,
+        transparent calc(50% - 0.75px),
+        var(--wr-input-chevron) 0 calc(50% + 0.75px),
+        transparent 0
+      )
+      var(--_stroke-2) / var(--_arrow) var(--_arrow) no-repeat,
+    var(--_ground, var(--wr-input-bg));
+
+  &:dir(rtl) {
+    // rtl-ok: the mirror of the positions above.
+    --_stroke-1: left var(--_inset) center;
+    --_stroke-2: left calc(var(--_inset) + var(--_arrow)) center;
+  }
+
+  &:not(:disabled) {
+    cursor: pointer;
+  }
+
+  // Chromium dims a disabled select on top of the disabled colours.
+  &:disabled {
+    opacity: 1;
+  }
+
+  @media (forced-colors: active) {
+    --wr-input-chevron: CanvasText;
+  }
+}
+
+// A list takes its height from its rows, not from the one-line field.
+select.wr-input.wr-input.wr-input:where(
+    [multiple],
+    [size]:not([size='0'], [size='1'], [size='sm'], [size='md'], [size='lg'])
+  ) {
+  block-size: auto;
+}
+
 //
 // Group wrapper — owns the border and focus ring when present, so the
 // inner `[wrInput]` can drop its own border and visually merge with
@@ -225,12 +286,13 @@
   .wr-input {
     // The group draws the border, so the padding gives nothing back.
     --_border-extra: 0px;
+    --_ground: transparent;
 
     // The group's `align-items: stretch` sets the height, so a taller affix
     // still centres the text.
     block-size: auto;
     border: 0;
-    background: transparent;
+    background: var(--_ground);
     box-shadow: none;
 
     &:focus {

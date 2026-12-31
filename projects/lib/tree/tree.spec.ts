@@ -1866,3 +1866,77 @@ describe('WrTree open and close from code', () => {
     expect([before.opened(), before.closed()]).toEqual([1, 0]);
   });
 });
+
+describe('WrTree revealValue', () => {
+  @Component({
+    imports: [WrTree],
+    template: `<wr-tree
+      openOn="overlay"
+      autoFocus
+      [revealValue]="reveal()"
+      [nodes]="nodes"
+      [value]="value()"
+      [(expanded)]="expanded"
+    />`,
+  })
+  class RevealHost {
+    readonly nodes = NODES;
+    readonly reveal = signal(true);
+    readonly value = signal<string | null>('main.ts');
+    readonly expanded = signal<readonly string[]>([]);
+  }
+
+  let fixture: ReturnType<typeof TestBed.createComponent<RevealHost>>;
+  const open = async (): Promise<void> => {
+    (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('.wr-tree__trigger')!.click();
+    await fixture.whenStable();
+  };
+
+  beforeEach(async () => {
+    TestBed.resetTestingModule();
+    fixture = TestBed.createComponent(RevealHost);
+    document.body.appendChild(fixture.nativeElement as HTMLElement);
+    await fixture.whenStable();
+  });
+
+  afterEach(() => {
+    fixture.destroy();
+    (fixture.nativeElement as HTMLElement).remove();
+  });
+
+  it('opens the branches above the value and puts the cursor on it', async () => {
+    await open();
+
+    expect([...fixture.componentInstance.expanded()].sort()).toEqual(['app', 'src']);
+    expect(document.activeElement?.textContent?.trim()).toBe('main.ts');
+  });
+
+  it('keeps what was already open', async () => {
+    fixture.componentInstance.expanded.set(['other']);
+    await open();
+
+    expect(fixture.componentInstance.expanded()).toContain('other');
+    expect(fixture.componentInstance.expanded()).toContain('app');
+  });
+
+  it('does not inflate a branch the person closed, until the next open', async () => {
+    await open();
+    fixture.componentInstance.expanded.set([]);
+    await fixture.whenStable();
+
+    expect(fixture.componentInstance.expanded()).toEqual([]);
+  });
+
+  it('leaves `expanded` alone without the input, and without a value', async () => {
+    fixture.componentInstance.reveal.set(false);
+    await open();
+    expect(fixture.componentInstance.expanded()).toEqual([]);
+
+    await open();
+    fixture.componentInstance.reveal.set(true);
+    fixture.componentInstance.value.set(null);
+    await fixture.whenStable();
+    await open();
+    expect(fixture.componentInstance.expanded()).toEqual([]);
+  });
+});

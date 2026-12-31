@@ -1,0 +1,22 @@
+.ngwr-herkins-shop {
+  position: relative;
+  container-type: inline-size;
+
+  // At the foot of the menu, as wide as it, where the menu stands beside the orders.
+  &__plant {
+    display: none;
+    position: absolute;
+    inset-block-end: 1px;
+    inset-inline-start: 1px;
+    width: 14rem;
+    height: 19rem;
+    overflow: hidden;
+    color: #f1f7f8;
+    opacity: 0.5;
+    pointer-events: none;
+
+    @container (width >= 56rem) {
+      display: block;
+    }
+  }
+}

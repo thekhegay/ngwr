@@ -1,0 +1,36 @@
+@use '../../../lib/themes/oxendrup';
+
+// What the site draws by hand wears the material of the theme too. Each reader
+// falls back to the default look.
+:root[data-wr-theme='oxendrup'] {
+  --ngwr-key-bg: var(--wr-color-surface);
+  --ngwr-key-bg-hover: var(--wr-color-hover);
+  --ngwr-key-border: var(--wr-border-base);
+  --ngwr-key-shadow: none;
+  --ngwr-card-shadow: none;
+  --ngwr-tab-active: var(--wr-color-primary-ink);
+  --ngwr-nav-active-bg: var(--wr-color-primary);
+  --ngwr-nav-active-hover-bg: var(--wr-color-primary);
+  --ngwr-nav-active-ink: var(--wr-color-primary-contrast);
+  --ngwr-hover-edge: var(--wr-border-strong);
+  --ngwr-hover-bg: var(--wr-color-hover);
+  --ngwr-hover-ink: var(--wr-color-on-surface);
+
+  // The site clears the fill of a first-level row for the bar it draws in the
+  // other themes. A light label needs the fill under it, engraved as in the theme.
+  ngwr-sidebar .wr-sidebar .wr-sidebar__row--active {
+    --wr-sidebar-row-active-bg:
+      repeating-radial-gradient(
+        circle at 14% -190%,
+        color-mix(in srgb, var(--wr-color-primary-contrast) 18%, transparent) 0 1px,
+        transparent 1px 5px
+      ),
+      var(--wr-color-primary);
+    --wr-sidebar-row-active-badge-bg: transparent;
+  }
+
+  // A demo stands on paper, so a table in it is paper.
+  :is(ngwr-doc-overview, ngwr-doc-snippet) .wr-table {
+    --wr-table-bg: var(--wr-color-surface);
+  }
+}

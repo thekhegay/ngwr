@@ -86,6 +86,14 @@ export class WrStepperHarness extends ComponentHarness {
   }
 
   /**
+   * Whether the stepper draws only the current label in a narrow box. The switch
+   * itself is a container query, so this reads the request, not the layout.
+   */
+  async isCompact(): Promise<boolean> {
+    return (await this.host()).hasClass('wr-stepper--compact');
+  }
+
+  /**
    * The role the header strip announces — `list`.
    *
    * An `<ol>` is a list already, so the explicit role looks redundant and is not: the

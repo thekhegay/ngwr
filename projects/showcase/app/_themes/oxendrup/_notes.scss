@@ -1,0 +1,76 @@
+@use 'sass:list';
+@use 'sass:map';
+
+// The notes on the page of `oxendrup`: the two colours of a flower, its heart and
+// the tint of the paper, for light and dark. The flower and the woven lines read
+// these. Declares no rules, so an emulated sheet may load it.
+$notes: (
+  5: (
+    #1c7d5a #4fba8d,
+    #7fb93c #a9d46a,
+    #d9a21d #f0c65a,
+    #e4f1e6 #16302a,
+  ),
+  10: (
+    #2456a8 #7394e8,
+    #5aa0dc #9cc9f5,
+    #6a2f8f #c9a0f0,
+    #e0eaf6 #182646,
+  ),
+  25: (
+    #c8324b #fd6570,
+    #e8703f #f8a06a,
+    #2b1a35 #f6ddc0,
+    #f9e4df #3b1a2a,
+  ),
+  50: (
+    #e6a21a #f6c55a,
+    #c77700 #d9922c,
+    #6b3f22 #3c2716,
+    #fbeecb #372a18,
+  ),
+  100: (
+    #9a6238 #b08264,
+    #c08d5c #dcb48c,
+    #7a4a2b #8a5f42,
+    #f2e6d6 #30241f,
+  ),
+  250: (
+    #7347b0 #b48df0,
+    #b07ad8 #d9b3f7,
+    #d9a21d #f0c65a,
+    #ebe2f5 #2b2147,
+  ),
+);
+
+// `$scheme` is `light` for a drawing that keeps its colours in both.
+@function tone($value, $place, $scheme: null) {
+  $pair: list.nth(map.get($notes, $value), $place);
+
+  @if $scheme == light {
+    @return list.nth($pair, 1);
+  }
+
+  @return light-dark(list.nth($pair, 1), list.nth($pair, 2));
+}
+
+@mixin note($value, $scheme: null) {
+  --note-first: #{tone($value, 1, $scheme)};
+  --note-second: #{tone($value, 2, $scheme)};
+  --note-heart: #{tone($value, 3, $scheme)};
+  --note-tint: #{tone($value, 4, $scheme)};
+}
+
+@mixin paper {
+  --note-paper: var(--wr-color-surface);
+  --note-seed: light-dark(#f3d18a, #e8b04a);
+}
+
+// The class of each, for a host that carries it.
+@mixin classes($prefix) {
+  @each $value in map.keys($notes) {
+    &#{$prefix}#{$value} {
+      @include note($value);
+    }
+  }
+}

@@ -251,6 +251,7 @@ describe('WrBarChart tooltip', () => {
     expect(part('label')!.textContent.trim()).toBe('Wed');
     expect(part('value')!.textContent.trim()).toBe('5');
     expect(part('swatch')!.style.background).toBe('rgb(171, 205, 239)');
+    expect(chip()!.classList).toContain('wr-bar-chart__tooltip');
   });
 
   it('keeps one chip for the chart as the pointer crosses the bars', () => {

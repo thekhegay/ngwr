@@ -70,6 +70,26 @@ export const routing: Routes = [
     loadComponent: () => import('./_themes/howlivan/howlivan'),
   },
   {
+    path: `${ROUTES.themes.path}/${ROUTES.themes.oxendrup.path}`,
+    loadComponent: () => import('./_themes/oxendrup/oxendrup'),
+  },
+  {
+    path: `${ROUTES.themes.path}/${ROUTES.themes.dreybass.path}`,
+    loadComponent: () => import('./_themes/dreybass/dreybass'),
+  },
+  {
+    path: `${ROUTES.themes.path}/${ROUTES.themes.wisskho.path}`,
+    loadComponent: () => import('./_themes/wisskho/wisskho'),
+  },
+  {
+    path: `${ROUTES.themes.path}/${ROUTES.themes.chaudring.path}`,
+    loadComponent: () => import('./_themes/chaudring/chaudring'),
+  },
+  {
+    path: `${ROUTES.themes.path}/${ROUTES.themes.herkins.path}`,
+    loadComponent: () => import('./_themes/herkins/herkins'),
+  },
+  {
     path: '',
     loadComponent: () => import('#layout'),
     children: [

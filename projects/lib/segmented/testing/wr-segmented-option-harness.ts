@@ -12,7 +12,8 @@ import type { WrSegmentedOptionHarnessFilters } from './types';
 /**
  * Test harness for one segment of a `<wr-segmented>` — an option, not a control.
  *
- * A segment is a real `<button type="button">` carrying `aria-pressed`, so it is a
+ * An option with a `url` is a link carrying `aria-current`. Any other segment is a
+ * real `<button type="button">` carrying `aria-pressed`, so it is a
  * TOGGLE BUTTON to a screen reader: it announces its own pressed state and its own
  * name, and it is its own tab stop. That is why this exists as a harness of its own,
  * and why the questions below are worth asking per segment rather than in bulk on
@@ -39,7 +40,7 @@ import type { WrSegmentedOptionHarnessFilters } from './types';
  * @see https://ngwr.dev/guides/testing
  */
 export class WrSegmentedOptionHarness extends ComponentHarness {
-  /** The segment is a plain `<button>` — the BEM class is what identifies it. */
+  /** A button or, for an option with a `url`, a link: the BEM class is what identifies both. */
   static hostSelector = '.wr-segmented__option';
 
   /** Build a predicate that narrows the query — pass to `getHarness` / `getAllHarnesses`. */
@@ -117,7 +118,18 @@ export class WrSegmentedOptionHarness extends ComponentHarness {
    * label while the attribute is the entire state a screen reader is given.
    */
   async isSelected(): Promise<boolean> {
-    return (await (await this.host()).getAttribute('aria-pressed')) === 'true';
+    const host = await this.host();
+    return (await host.getAttribute('aria-pressed')) === 'true' || (await host.getAttribute('aria-current')) === 'page';
+  }
+
+  /** Whether the segment is a link, the shape of an option with a `url`. */
+  async isLink(): Promise<boolean> {
+    return (await this.host()).matchesSelector('a');
+  }
+
+  /** The `href` of a link segment. `null` for a button and for a disabled link. */
+  async getHref(): Promise<string | null> {
+    return (await this.host()).getAttribute('href');
   }
 
   /**
@@ -129,7 +141,9 @@ export class WrSegmentedOptionHarness extends ComponentHarness {
    * `WrSegmentedHarness.isDisabled()` for which of the two it was.
    */
   async isDisabled(): Promise<boolean> {
-    return (await this.host()).getProperty<boolean>('disabled');
+    const host = await this.host();
+    // A link has no `disabled` property and says it with `aria-disabled`.
+    return (await host.getProperty<boolean>('disabled')) || (await host.getAttribute('aria-disabled')) === 'true';
   }
 
   /** Whether the segment renders an icon beside (or instead of) its label. */

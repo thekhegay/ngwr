@@ -13,6 +13,8 @@ export interface WrStepperContext {
   readonly active: Signal<number>;
   /** Linear mode — steps after the latest completed one are locked. */
   readonly linear: Signal<boolean>;
+  /** Show the step at `index` where its header could. Answers whether it asked. */
+  reveal?(index: number): boolean;
 }
 
 export const WR_STEPPER = new InjectionToken<WrStepperContext>('WR_STEPPER');

@@ -492,3 +492,24 @@ describe('WrStepHarness — on its own', () => {
     expect(await loader.getAllHarnesses(WrStepHarness.with({ completed: true }))).toHaveLength(2);
   });
 });
+
+@Component({
+  imports: [WrStepper, WrStep],
+  template: `
+    <wr-stepper compact><wr-step label="One">Body</wr-step></wr-stepper>
+    <wr-stepper><wr-step label="Two">Body</wr-step></wr-stepper>
+  `,
+})
+class CompactHost {}
+
+describe('WrStepperHarness and a compact stepper', () => {
+  it('says which stepper asked for compact', async () => {
+    const fixture = TestBed.createComponent(CompactHost);
+    const loader = TestbedHarnessEnvironment.loader(fixture);
+    const [first, second] = await loader.getAllHarnesses(WrStepperHarness);
+
+    expect(await first.isCompact()).toBe(true);
+    expect(await second.isCompact()).toBe(false);
+    expect((await first.getSteps()).length).toBe(1);
+  });
+});

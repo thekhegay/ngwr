@@ -101,6 +101,7 @@
   --wr-context-menu-item-line-height: var(--wr-text-sm-leading);
   --wr-context-menu-item-chevron-margin-inline-start: var(--wr-space-xs);
   --wr-context-menu-item-color: var(--wr-color-on-surface);
+  --wr-context-menu-item-bg: transparent;
   --wr-context-menu-item-hover-bg: var(--wr-color-primary-soft);
   --wr-context-menu-item-hover-color: var(--wr-color-primary-ink);
   --wr-context-menu-item-icon-color: currentcolor;
@@ -109,6 +110,7 @@
   --wr-context-menu-item-chevron-hover-color: var(--wr-color-primary);
   // The type of the label, and how far below the middle of its line it stands,
   // for a face whose letters sit high. The twins of `--wr-dropdown-item-*`.
+  --wr-context-menu-item-font-weight: inherit;
   --wr-context-menu-item-font-style: inherit;
   --wr-context-menu-item-text-transform: inherit;
   --wr-context-menu-item-letter-spacing: inherit;
@@ -131,6 +133,8 @@
 
   // Zero specificity: an app's own element rule wins.
   :where(&) {
+    background: var(--wr-context-menu-item-bg);
+    font-weight: var(--wr-context-menu-item-font-weight);
     font-style: var(--wr-context-menu-item-font-style, inherit);
     text-transform: var(--wr-context-menu-item-text-transform, inherit);
     letter-spacing: var(--wr-context-menu-item-letter-spacing, inherit);
@@ -176,6 +180,15 @@
     :where(&) {
       position: relative;
       inset-block-start: var(--wr-context-menu-item-label-shift);
+    }
+  }
+
+  // A shortcut or a count, pushed to the far edge by the label's `flex-grow`.
+  &__end {
+    flex: 0 0 auto;
+
+    &:empty {
+      display: none;
     }
   }
 

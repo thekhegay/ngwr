@@ -1896,7 +1896,8 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
 
 // The plane is the mark of the current row: no bar on the guide beside it, and
 // what stands on it takes its label's colour.
-#{$scope} .wr-sidebar__row--active {
+#{$scope} .wr-sidebar__row--active,
+#{$scope} .wr-sidebar__row--active + .wr-sidebar__toggle {
   --wr-sidebar-row-hover-bg: #{$main};
   --wr-sidebar-row-active-indicator: transparent;
   --wr-sidebar-subtitle-color: #{$on-main};
@@ -1920,7 +1921,8 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-sidebar-row-active-badge-bg: color-mix(in srgb, #{$ink} 12%, transparent);
 }
 
-#{$scope} .wr-sidebar--active-neutral .wr-sidebar__row--active {
+#{$scope} .wr-sidebar--active-neutral .wr-sidebar__row--active,
+#{$scope} .wr-sidebar--active-neutral .wr-sidebar__row--active + .wr-sidebar__toggle {
   --wr-sidebar-row-hover-bg: color-mix(in srgb, #{$ink} 18%, #{$side});
   --wr-sidebar-subtitle-color: #{$ink};
   --wr-sidebar-chevron: #{$ink};
@@ -2348,6 +2350,12 @@ $textarea: '.wr-textarea:not(.wr-comment-composer__field)';
   --wr-result-title-font-family: var(--wr-imhof-serif);
   --wr-result-title-font-style: italic;
   --wr-result-title-font-weight: 400;
+}
+
+#{$scope} .wr-empty {
+  --wr-empty-title-font-family: var(--wr-imhof-serif);
+  --wr-empty-title-font-style: italic;
+  --wr-empty-title-font-weight: 400;
 }
 
 // A face is round, of what is sunk or of the colour of a role.

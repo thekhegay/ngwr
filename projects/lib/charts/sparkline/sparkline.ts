@@ -18,7 +18,7 @@ import {
 } from 'ngwr/charts/core';
 import { useI18nFormatter, wrReadI18nText } from 'ngwr/i18n';
 import { useChartTooltip, wrCoerceChartTooltip } from 'ngwr/popover';
-import { wrCheckStyles } from 'ngwr/utils';
+import { wrCheckStyles, type WrChartLoadingMode } from 'ngwr/utils';
 
 /** A point of the drawing, in viewBox units. */
 interface Point {
@@ -30,7 +30,7 @@ interface Point {
 const at = (point: Point): string => `${point.x.toFixed(2)} ${point.y.toFixed(2)}`;
 
 /**
- * Tiny inline trend line. SVG path drawn from `[data]: number[]` — no
+ * Tiny inline trend line. SVG path drawn from `[data]` — no
  * axes, no labels, just the shape. Optional area fill + tip dot.
  *
  * The line is the first colour of the chart palette (`--wr-chart-1`) unless `color`
@@ -67,11 +67,11 @@ export class WrSparkline {
    * The values, left to right. Evenly spaced — a sparkline carries no x axis, so
    * pass an already-ordered series rather than points with their own timestamps.
    *
-   * A reading that is not a finite number, `NaN` or `null`, keeps its place and is a
+   * A reading that is `null` or not a finite number keeps its place and is a
    * gap: the line breaks across it, the points after it stay where they belong, and it
    * has no tooltip and no row in the data table.
    */
-  readonly data = input<readonly number[]>([]);
+  readonly data = input<readonly (number | null)[]>([]);
 
   /**
    * Accessible name. A sparkline usually sits beside the number it summarises, where
@@ -150,6 +150,15 @@ export class WrSparkline {
   readonly loading = input(false, { transform: coerceBooleanProperty });
 
   /**
+   * How `loading` shows. `'overlay'` puts the loading message in place of the marks.
+   * `'auto'` keeps marks that are already drawn under a thin progress bar, for data
+   * refetched on a timer, and shows the message only with nothing to draw. The host
+   * carries `aria-busy` under the bar.
+   * @default 'overlay'
+   */
+  readonly loadingMode = input<WrChartLoadingMode>('overlay');
+
+  /**
    * The data failed to load: the line gives way to a dash in the error colour, and the
    * name of a named sparkline says so. `loading` wins over it. @default false
    */
@@ -202,6 +211,7 @@ export class WrSparkline {
   /** What the sparkline shows in place of its line, or `null` while it draws it. */
   protected readonly state = useChartState({
     loading: this.loading,
+    loadingMode: this.loadingMode,
     error: this.error,
     empty: computed(() => this.values().length === 0),
     emptyLabel: this.emptyLabel,

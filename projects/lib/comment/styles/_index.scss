@@ -39,6 +39,8 @@
   --wr-comment-bubble-padding-y: var(--wr-space-sm);
   --wr-comment-bubble-padding-x: var(--wr-space-md);
   --wr-comment-bubble-max-width: 80%;
+  // A line round a bubble, for a theme whose fill needs one.
+  --wr-comment-bubble-shadow: none;
 
   display: flex;
   flex-wrap: wrap;
@@ -173,6 +175,7 @@
       padding: var(--wr-comment-bubble-padding-y) var(--wr-comment-bubble-padding-x);
       background: var(--wr-comment-bubble-bg);
       color: var(--wr-comment-bubble-color);
+      box-shadow: var(--wr-comment-bubble-shadow);
       @include theme.smooth-br(var(--wr-comment-bubble-radius));
     }
 

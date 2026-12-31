@@ -38,7 +38,7 @@ import {
 } from 'ngwr/charts/core';
 import { wrReadI18nText, useI18nText } from 'ngwr/i18n';
 import { useChartTooltip, wrCoerceChartTooltip } from 'ngwr/popover';
-import { wrClamp, wrCheckStyles } from 'ngwr/utils';
+import { wrClamp, wrCheckStyles, type WrChartLoadingMode } from 'ngwr/utils';
 
 import { wrCandlestickDigits, wrCandlestickMerge, wrCandlestickPer } from './internal/merge';
 import type { WrCandlestickDatum } from './types';
@@ -290,6 +290,15 @@ export class WrCandlestickChart {
    * message, over the grid and the axis the chart keeps. @default false
    */
   readonly loading = input(false, { transform: coerceBooleanProperty });
+
+  /**
+   * How `loading` shows. `'overlay'` puts the loading message in place of the marks.
+   * `'auto'` keeps marks that are already drawn under a thin progress bar, for data
+   * refetched on a timer, and shows the message only with nothing to draw. The host
+   * carries `aria-busy` under the bar.
+   * @default 'overlay'
+   */
+  readonly loadingMode = input<WrChartLoadingMode>('overlay');
 
   /**
    * The chart's data failed to load: the candles give way to the error message. `loading`
@@ -662,6 +671,7 @@ export class WrCandlestickChart {
   /** What the chart shows in place of its candles, or `null` while it draws them. */
   protected readonly state = useChartState({
     loading: this.loading,
+    loadingMode: this.loadingMode,
     error: this.error,
     empty: this.empty,
     emptyLabel: this.emptyLabel,

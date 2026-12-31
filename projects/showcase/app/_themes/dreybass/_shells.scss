@@ -1,0 +1,24 @@
+// The colours a telephone comes in, and the dot that is seen on each. Declares no
+// rules, so an emulated sheet may load it.
+$shells: (
+  'ivory': (
+    #e8dcc0,
+    #201c18,
+  ),
+  'aqua': (
+    #7dbab6,
+    #201c18,
+  ),
+  'moss': (
+    #8a9552,
+    #201c18,
+  ),
+  'red': (
+    #c03a2d,
+    #fbf7ee,
+  ),
+  'coal': (
+    #3a3633,
+    #fbf7ee,
+  ),
+);

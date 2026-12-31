@@ -461,6 +461,17 @@ export class WrFileUploadHarness extends ComponentHarness {
     return (await this.items())[await this.indexNamed(method, name)];
   }
 
+  /** The control's own `error` under the drop zone, or `null`. Rows answer to {@link getFileStatus}. */
+  async getError(): Promise<string | null> {
+    const error = await this.locatorForOptional('.wr-file-upload__zone-error')();
+    return error ? error.text() : null;
+  }
+
+  /** Whether the drop zone is announced invalid, by `error` or by the surrounding form field. */
+  async isInvalid(): Promise<boolean> {
+    return (await (await this.locatorFor('.wr-file-upload__zone')()).getAttribute('aria-invalid')) === 'true';
+  }
+
   /** Move keyboard focus to the zone — the control's only tab stop. */
   async focus(): Promise<void> {
     return (await this.zone()).focus();

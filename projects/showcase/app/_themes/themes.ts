@@ -10,16 +10,21 @@ import { Footer } from '../_layout/footer/footer';
 
 import { BeckstonCover } from './beckston/cover/cover';
 import { BrockingerCover } from './brockinger/cover/cover';
+import { ChaudringCover } from './chaudring/cover/cover';
 import { DanneburnCover } from './danneburn/cover/cover';
+import { DreybassCover } from './dreybass/cover/cover';
+import { HerkinsCover } from './herkins/cover/cover';
 import { HowlivanCover } from './howlivan/cover/cover';
 import { ImhofCover } from './imhof/cover/cover';
 import { KareCover } from './kare/cover/cover';
+import { OxendrupCover } from './oxendrup/cover/cover';
 import { RamsiveCover } from './ramsive/cover/cover';
 import { RatzlaffCover } from './ratzlaff/cover/cover';
 import { RodkovskyCover } from './rodkovsky/cover/cover';
 import { TanakoikeCover } from './tanakoike/cover/cover';
 import { ThemeSwitch } from './theme-switch';
 import { TufteCover } from './tufte/cover/cover';
+import { WisskhoCover } from './wisskho/cover/cover';
 import { YamaedaCover } from './yamaeda/cover/cover';
 
 import { DocCodeComponent } from '#core/components';
@@ -39,17 +44,22 @@ import { ROUTES, wrPath } from '#routes';
     WrTypography,
     BeckstonCover,
     BrockingerCover,
+    ChaudringCover,
     DanneburnCover,
     DocCodeComponent,
     Footer,
+    DreybassCover,
+    HerkinsCover,
     HowlivanCover,
     ImhofCover,
     KareCover,
+    OxendrupCover,
     RamsiveCover,
     RatzlaffCover,
     RodkovskyCover,
     TanakoikeCover,
     TufteCover,
+    WisskhoCover,
     YamaedaCover,
   ],
 })

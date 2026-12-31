@@ -48,6 +48,9 @@
   // rest and how far a press moves it. `none` for both keeps the flat button.
   --wr-btn-shadow: none;
   --wr-btn-active-translate: none;
+  // Where the button stands at rest, for a toggle or an open trigger that stays
+  // down in such a theme.
+  --wr-btn-translate: none;
   // The line and where the label stands, for a theme that draws a button as a
   // ruled cell. A wider line takes its extra from the padding, so the box keeps
   // its size.
@@ -138,8 +141,12 @@
     box-shadow: var(--wr-btn-focus-shadow);
   }
 
-  // Zero specificity: a button the consumer places with `translate` stays there
-  // while it is pressed.
+  // Zero specificity: a button the consumer places with `translate` stays there,
+  // at rest and while it is pressed.
+  :where(&) {
+    translate: var(--wr-btn-translate);
+  }
+
   :where(&:active) {
     translate: var(--wr-btn-active-translate);
   }

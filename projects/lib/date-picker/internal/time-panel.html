@@ -3,6 +3,7 @@
     type="button"
     class="wr-time-picker__step wr-time-picker__step--up"
     [attr.aria-label]="incrementHoursLabel()"
+    [attr.aria-disabled]="blocked('hours', 1)"
     [disabled]="!interactive()"
     (click)="stepHours(1)"
   >
@@ -37,6 +38,7 @@
     type="button"
     class="wr-time-picker__step wr-time-picker__step--down"
     [attr.aria-label]="decrementHoursLabel()"
+    [attr.aria-disabled]="blocked('hours', -1)"
     [disabled]="!interactive()"
     (click)="stepHours(-1)"
   >
@@ -62,6 +64,7 @@
     type="button"
     class="wr-time-picker__step wr-time-picker__step--up"
     [attr.aria-label]="incrementMinutesLabel()"
+    [attr.aria-disabled]="blocked('minutes', 1)"
     [disabled]="!interactive()"
     (click)="stepMinutes(1)"
   >
@@ -96,6 +99,7 @@
     type="button"
     class="wr-time-picker__step wr-time-picker__step--down"
     [attr.aria-label]="decrementMinutesLabel()"
+    [attr.aria-disabled]="blocked('minutes', -1)"
     [disabled]="!interactive()"
     (click)="stepMinutes(-1)"
   >
@@ -122,6 +126,7 @@
       type="button"
       class="wr-time-picker__step wr-time-picker__step--up"
       [attr.aria-label]="incrementSecondsLabel()"
+      [attr.aria-disabled]="blocked('seconds', 1)"
       [disabled]="!interactive()"
       (click)="stepSeconds(1)"
     >
@@ -156,6 +161,7 @@
       type="button"
       class="wr-time-picker__step wr-time-picker__step--down"
       [attr.aria-label]="decrementSecondsLabel()"
+      [attr.aria-disabled]="blocked('seconds', -1)"
       [disabled]="!interactive()"
       (click)="stepSeconds(-1)"
     >
@@ -181,6 +187,7 @@
       type="button"
       class="wr-time-picker__step wr-time-picker__step--up"
       [attr.aria-label]="toggleAmPmLabel()"
+      [attr.aria-disabled]="blocked('ampm', 1)"
       [disabled]="!interactive()"
       (click)="toggleAmPm()"
     >
@@ -202,6 +209,7 @@
       type="button"
       class="wr-time-picker__step wr-time-picker__step--down"
       [attr.aria-label]="toggleAmPmLabel()"
+      [attr.aria-disabled]="blocked('ampm', 1)"
       [disabled]="!interactive()"
       (click)="toggleAmPm()"
     >

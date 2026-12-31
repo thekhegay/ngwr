@@ -1,0 +1,84 @@
+@use 'lib/styles/breakpoints' as bp;
+@use '../../dyes';
+@use '../glass';
+
+:host {
+  display: block;
+}
+
+.ngwr-poster {
+  padding-block: 2.5rem 0;
+
+  @include bp.media-down(lg) {
+    padding-block-start: 1.75rem;
+  }
+
+  &__stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 21.875rem;
+    align-items: center;
+    gap: 2.5rem 3.5rem;
+
+    @include bp.media-down(lg) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &__words {
+    container-type: inline-size;
+
+    p {
+      max-width: 34rem;
+      margin: 0.75rem 0 0;
+      text-wrap: pretty;
+    }
+  }
+
+  &__name {
+    margin: 0;
+    padding-block-end: 0.12em;
+    // rtl-ok: the empty strip before the first letter of a Latin name.
+    margin-left: -0.04em;
+    font-size: min(22.5cqi, 12rem);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.06em;
+    text-shadow: glass.$up;
+  }
+
+  .ngwr-poster__lead {
+    margin-block-start: 0.5rem;
+    font-size: 1.25rem;
+    line-height: 1.45;
+  }
+
+  .ngwr-poster__hint {
+    margin-block-start: 1.5rem;
+    font-weight: 700;
+  }
+
+  &__phone {
+    @include bp.media-down(lg) {
+      justify-self: center;
+    }
+  }
+
+  &__dyes {
+    @include dyes.list;
+
+    margin-block-start: 2.75rem;
+  }
+
+  &__dye {
+    @include dyes.dye;
+  }
+
+  &__sample {
+    display: block;
+    height: 3.375rem;
+    margin-block-end: 0.5rem;
+    border-radius: 12px;
+    background-image: glass.$gloss;
+    box-shadow: inset 0 0 0 1px #0000001f;
+  }
+}

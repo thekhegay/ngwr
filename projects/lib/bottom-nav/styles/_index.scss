@@ -33,6 +33,10 @@
   --wr-bottom-nav-pill-width: 3.25rem;
   --wr-bottom-nav-pill-height: 1.75rem;
   --wr-bottom-nav-pill-radius: var(--wr-border-radius-pill);
+  // A plate under the whole current item, not only under its icon.
+  --wr-bottom-nav-item-current-bg: transparent;
+  --wr-bottom-nav-item-radius: 0;
+  --wr-bottom-nav-item-margin: 0;
   --wr-bottom-nav-z-index: var(--wr-z-float);
   // The home indicator of a phone. Needs `viewport-fit=cover` to be non-zero.
   --wr-bottom-nav-safe-area: env(safe-area-inset-bottom, 0px);
@@ -79,9 +83,10 @@
     box-sizing: border-box;
     min-width: 0;
     min-height: var(--wr-bottom-nav-height);
-    margin: 0;
+    margin: var(--wr-bottom-nav-item-margin);
     padding: var(--wr-space-xs) var(--wr-bottom-nav-gap);
     border: 0;
+    border-radius: var(--wr-bottom-nav-item-radius);
     background: transparent;
     color: inherit;
     font: inherit;
@@ -107,6 +112,7 @@
     &--current,
     &--current:hover {
       color: var(--wr-bottom-nav-current-color);
+      background: var(--wr-bottom-nav-item-current-bg);
     }
   }
 

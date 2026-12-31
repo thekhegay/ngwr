@@ -58,6 +58,10 @@ $header-padding-block: 0.25rem;
     container: wr-stepper / inline-size;
   }
 
+  &--compact {
+    container: wr-stepper / inline-size;
+  }
+
   &__headers {
     list-style: none;
     margin: 0;
@@ -250,6 +254,9 @@ $header-padding-block: 0.25rem;
     --wr-stepper-label-font-size: var(--wr-text-sm);
     --wr-stepper-label-font-weight: var(--wr-font-weight-medium);
     --wr-stepper-label-font-style: normal;
+    // The face of the title of a step, for a theme that sets it in another
+    // one than the number. The hint below it has its own.
+    --wr-stepper-label-font-family: inherit;
 
     display: inline-flex;
     flex-direction: column;
@@ -258,6 +265,11 @@ $header-padding-block: 0.25rem;
     font-weight: var(--wr-stepper-label-font-weight);
     font-style: var(--wr-stepper-label-font-style);
     line-height: $label-line-height;
+
+    :where(&) {
+      font-family: var(--wr-stepper-label-font-family);
+    }
+
     // The other half of the shrink above: a flex item's automatic minimum size
     // is its min-content width, and for a German compound noun that IS the whole
     // word, so the button would shrink and the label would not. `break-word`
@@ -304,12 +316,17 @@ $header-padding-block: 0.25rem;
     --wr-stepper-hint-font-size: var(--wr-text-xs);
     --wr-stepper-hint-font-weight: var(--wr-font-weight-medium);
     --wr-stepper-hint-letter-spacing: var(--wr-tracking-normal);
+    --wr-stepper-hint-font-family: inherit;
 
     font-size: var(--wr-stepper-hint-font-size);
     font-weight: var(--wr-stepper-hint-font-weight);
     color: var(--wr-stepper-muted);
     text-transform: none;
     letter-spacing: var(--wr-stepper-hint-letter-spacing);
+
+    :where(&) {
+      font-family: var(--wr-stepper-hint-font-family);
+    }
   }
 
   &__optional {
@@ -373,18 +390,18 @@ $header-padding-block: 0.25rem;
 // own box is too narrow for the row — mirrors the `--vertical` rules above,
 // scoped to responsive steppers that aren't already vertical.
 @container wr-stepper (max-width: 32rem) {
-  .wr-stepper--responsive:not(.wr-stepper--vertical) .wr-stepper__headers {
+  .wr-stepper--responsive:not(.wr-stepper--vertical):where(:not(.wr-stepper--compact)) .wr-stepper__headers {
     flex-direction: column;
   }
 
-  .wr-stepper--responsive:not(.wr-stepper--vertical) .wr-stepper__header {
+  .wr-stepper--responsive:not(.wr-stepper--vertical):where(:not(.wr-stepper--compact)) .wr-stepper__header {
     flex-direction: column;
     align-items: flex-start;
     gap: 0;
     flex: 0 0 auto;
   }
 
-  .wr-stepper--responsive:not(.wr-stepper--vertical) .wr-stepper__connector {
+  .wr-stepper--responsive:not(.wr-stepper--vertical):where(:not(.wr-stepper--compact)) .wr-stepper__connector {
     width: var(--wr-stepper-connector-width);
     min-width: 0;
     min-height: 1.25rem;
@@ -394,6 +411,41 @@ $header-padding-block: 0.25rem;
     margin-inline: calc((var(--wr-stepper-indicator-size) - var(--wr-stepper-connector-width)) / 2) 0;
     align-self: stretch;
     flex: 0 0 auto;
+  }
+}
+
+// `compact`: the row stays, and only the current step draws its label. The
+// others are hidden from sight alone, so each button keeps its name and state.
+@container wr-stepper (max-width: 32rem) {
+  .wr-stepper--compact:not(.wr-stepper--vertical) .wr-stepper__header {
+    --wr-stepper-header-gap: var(--wr-space-xs);
+
+    flex: 1 0 auto;
+  }
+
+  // The current label is what gives way when the row is tight.
+  .wr-stepper--compact:not(.wr-stepper--vertical) .wr-stepper__header--active {
+    flex-shrink: 1;
+  }
+
+  .wr-stepper--compact:not(.wr-stepper--vertical) .wr-stepper__header:last-child {
+    flex-grow: 0;
+  }
+
+  .wr-stepper--compact:not(.wr-stepper--vertical) .wr-stepper__header-button {
+    --wr-stepper-header-button-gap: var(--wr-space-sm);
+  }
+
+  .wr-stepper--compact:not(.wr-stepper--vertical) .wr-stepper__connector {
+    --wr-stepper-connector-margin-inline: var(--wr-space-xs);
+
+    min-width: 0.5rem;
+  }
+
+  .wr-stepper--compact:not(.wr-stepper--vertical)
+    .wr-stepper__header:not(.wr-stepper__header--active)
+    .wr-stepper__label {
+    @include theme.visually-hidden;
   }
 }
 

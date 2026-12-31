@@ -1,4 +1,35 @@
-<button type="button" class="wr-table-filter__trigger" [wrDropdown]="menu" [attr.aria-label]="triggerName()">
+@if (template(); as custom) {
+  <button
+    type="button"
+    class="wr-table-filter__trigger"
+    [wrPopover]="panel"
+    [ariaLabel]="resolvedFilterLabel()"
+    [attr.aria-label]="triggerName()"
+  >
+    <ng-container [ngTemplateOutlet]="funnel" />
+  </button>
+
+  <ng-template #panel>
+    <div class="wr-table-filter__popover">
+      <!-- eslint-disable-next-line @angular-eslint/template/interactive-supports-focus -->
+      <div class="wr-table-filter__panel" (keydown)="onSearchKeydown($event)">
+        <ng-container [ngTemplateOutlet]="custom" [ngTemplateOutletContext]="context()" />
+
+        @if (selectedCount() > 0) {
+          <button type="button" class="wr-table-filter__reset" (click)="onValueReset($event)">
+            {{ resolvedResetLabel() }}
+          </button>
+        }
+      </div>
+    </div>
+  </ng-template>
+} @else {
+  <button type="button" class="wr-table-filter__trigger" [wrDropdown]="menu" [attr.aria-label]="triggerName()">
+    <ng-container [ngTemplateOutlet]="funnel" />
+  </button>
+}
+
+<ng-template #funnel>
   <svg
     class="wr-icon__svg"
     xmlns="http://www.w3.org/2000/svg"
@@ -17,7 +48,7 @@
   @if (selectedCount() > 0) {
     <span class="wr-table-filter__count">{{ selectedCount() }}</span>
   }
-</button>
+</ng-template>
 
 <wr-dropdown-menu #menu>
   <div class="wr-table-filter__panel">

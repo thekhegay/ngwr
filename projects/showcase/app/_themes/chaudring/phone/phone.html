@@ -1,0 +1,102 @@
+<span class="ngwr-phone__ear"></span>
+
+<div class="ngwr-phone__glass">
+  <div class="ngwr-phone__status" aria-hidden="true">
+    <span>ngwr</span>
+    <span>12:48</span>
+    <span class="ngwr-phone__charge"></span>
+  </div>
+
+  <div class="ngwr-phone__bar">
+    @if (view() === 'Orders' && open()) {
+      <button #backKey type="button" class="ngwr-phone__back" (click)="close()">Orders</button>
+    }
+    <strong class="ngwr-phone__title">{{ title() }}</strong>
+  </div>
+
+  <div class="ngwr-phone__view">
+    @switch (view()) {
+      @case ('Orders') {
+        <div class="ngwr-phone__pair" [class.ngwr-phone__pair--open]="open()">
+          <wr-list #rows dividers class="ngwr-phone__orders" ariaLabel="Orders" [inert]="open()">
+            @for (order of orders(); track order.number) {
+              <wr-list-item interactive (click)="look(order.number)">
+                <span ngProjectAs="[wrListItemLeading]" class="ngwr-phone__ball" [attr.data-color]="order.color">
+                  <wr-icon [name]="order.sign" />
+                </span>
+                <span class="ngwr-phone__two">
+                  <span>{{ order.item }}</span>
+                  <small>{{ order.number }}, {{ order.status.toLowerCase() }}</small>
+                </span>
+                <span ngProjectAs="[wrListItemTrailing]" class="ngwr-phone__value">
+                  ${{ order.amount }}
+                  <wr-icon class="ngwr-phone__chevron" name="chevron-right" />
+                </span>
+              </wr-list-item>
+            }
+          </wr-list>
+
+          <div class="ngwr-phone__one" [inert]="!open()">
+            <wr-list bordered dividers ariaLabel="Order">
+              <wr-list-item>
+                Item
+                <span ngProjectAs="[wrListItemTrailing]" class="ngwr-phone__value">{{ order().item }}</span>
+              </wr-list-item>
+              <wr-list-item>
+                City
+                <span ngProjectAs="[wrListItemTrailing]" class="ngwr-phone__value">{{ order().city }}</span>
+              </wr-list-item>
+              <wr-list-item>
+                Status
+                <wr-tag ngProjectAs="[wrListItemTrailing]" [color]="order().color" [icon]="order().sign">
+                  {{ order().status }}
+                </wr-tag>
+              </wr-list-item>
+              <wr-list-item>
+                Total
+                <span ngProjectAs="[wrListItemTrailing]" class="ngwr-phone__value">${{ order().amount }}</span>
+              </wr-list-item>
+            </wr-list>
+          </div>
+        </div>
+      }
+      @case ('Settings') {
+        <div class="ngwr-phone__settings">
+          <wr-list bordered dividers ariaLabel="Alerts">
+            <wr-list-item>
+              Sound
+              <wr-switch ngProjectAs="[wrListItemTrailing]" ariaLabel="Sound" [(checked)]="sound" />
+            </wr-list-item>
+            <wr-list-item>
+              Vibration
+              <wr-switch ngProjectAs="[wrListItemTrailing]" ariaLabel="Vibration" [(checked)]="buzz" />
+            </wr-list-item>
+          </wr-list>
+          <wr-list bordered dividers ariaLabel="Look">
+            <wr-list-item>
+              Language
+              <span ngProjectAs="[wrListItemTrailing]" class="ngwr-phone__value">English</span>
+            </wr-list-item>
+            <wr-list-item>
+              Theme
+              <span ngProjectAs="[wrListItemTrailing]" class="ngwr-phone__value">chaudring</span>
+            </wr-list-item>
+          </wr-list>
+          <p>A theme can be changed at any time</p>
+        </div>
+      }
+      @case ('Send') {
+        <div class="ngwr-phone__lock">
+          <span class="ngwr-phone__time">12:48</span>
+          <span>Thursday, December 24</span>
+          <p class="ngwr-phone__said" role="status">{{ said() }}</p>
+          <ngwr-chaudring-slide [label]="ask()" [disabled]="empty()" (slid)="send()" />
+        </div>
+      }
+    }
+  </div>
+
+  <wr-bottom-nav ariaLabel="Phone" [items]="tabs()" (itemClick)="show($event.title)" />
+</div>
+
+<span class="ngwr-phone__home"></span>

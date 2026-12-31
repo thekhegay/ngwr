@@ -34,7 +34,7 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import type { FormValueControl } from '@angular/forms/signals';
 
-import { finalize, from, isObservable, take, tap } from 'rxjs';
+import { finalize, from, isObservable, take, tap, type Subscription } from 'rxjs';
 
 import { WrEmpty } from 'ngwr/empty';
 import { WR_FORM_FIELD, useFormFieldAria } from 'ngwr/form';
@@ -317,6 +317,15 @@ export class WrTree<TId = string> implements FormValueControl<unknown> {
   readonly defaultExpandAll = input(false, { transform: coerceBooleanProperty });
 
   /**
+   * In `openOn="overlay"`, each open expands the way to the selected nodes and
+   * scrolls to the first of them. The branches it opens are added to
+   * `expanded`. A node under a `loadChildren` answer that has not arrived is
+   * not found. Under `cascade` a checked branch is reached and not opened.
+   * @default false
+   */
+  readonly revealValue = input(false, { transform: coerceBooleanProperty });
+
+  /**
    * Window the visible-node list so a large tree keeps only ~one viewport of
    * rows in the DOM. Opt-in and OFF by default — a tree without it renders
    * byte-identically to today. Works in both `inline` and `overlay` shapes;
@@ -383,11 +392,11 @@ export class WrTree<TId = string> implements FormValueControl<unknown> {
 
   /**
    * Loads the children of a node that set `hasChildren` and left `children`
-   * undefined. Runs once, on the first expand, and the answer is cached by node
-   * id: the row shows a loading row meanwhile and an error row with a retry
+   * undefined. Runs on the first expand, and the answer is cached by node id
+   * until `reload()`: the row shows a loading row meanwhile and an error row with a retry
    * when the loader fails. Accepts an array, a Promise or an Observable. Its
    * second argument carries an `AbortSignal` for `fetch`, aborted when the
-   * tree is destroyed with the call pending.
+   * tree is destroyed or the node reloaded with the call pending.
    * @default null
    */
   readonly loadChildren = input<WrTreeChildrenLoader<TId> | null>(null);
@@ -655,6 +664,9 @@ export class WrTree<TId = string> implements FormValueControl<unknown> {
 
   /** A status row's `@for` key, one object per branch, so it never collides with a node id. */
   private readonly statusKeys = new Map<TId, object>();
+
+  /** The loads still waiting for an answer, by node id. */
+  private readonly running = new Map<TId, Subscription>();
 
   /** The visible rows, and the lazy branches that are open with nothing loaded yet. */
   private readonly view = computed(() => {
@@ -966,6 +978,7 @@ export class WrTree<TId = string> implements FormValueControl<unknown> {
     effect(() => {
       if (!this.isOverlay()) return;
       if (this.isOpen()) {
+        const opening = !this.overlayRef;
         this.openOverlay();
         // Once per OPEN, which is what the input documents. Reading `expanded()`
         // as part of the guard made it a dependency of this effect, so closing
@@ -977,6 +990,7 @@ export class WrTree<TId = string> implements FormValueControl<unknown> {
             if (this.expanded().length === 0) this.expanded.set(this.collectExpandableIds(this.nodes()));
           });
         }
+        if (opening && this.overlayRef && this.revealValue()) untracked(() => this.reveal());
       } else {
         this.didExpandAll = false;
         this.closeOverlay();
@@ -1260,6 +1274,64 @@ export class WrTree<TId = string> implements FormValueControl<unknown> {
     this.openState.set(false);
   }
 
+  /**
+   * Ask `loadChildren` again, after children were added or removed on the
+   * server. With an `id`, what that node loaded is dropped and loaded again;
+   * without one, every node that has loaded or failed. `expanded` and
+   * `selected` are left alone, so a branch stays open and a selected child that
+   * comes back is still selected. Branches loaded further down are dropped too,
+   * and load again when they are next shown open. A load still pending is
+   * aborted. An `id` that loaded nothing, or is gone, starts no load.
+   */
+  reload(id?: TId): void {
+    untracked(() => {
+      if (!this.loadChildren()) return;
+      const held = this.lazy();
+      const { byId, parents } = this.lookup();
+      const next = new Map(held);
+      const roots: WrTreeNode<TId>[] = [];
+      const drop = (key: TId, node: WrTreeNode<TId> | undefined): void => {
+        const entry = held.get(key);
+        const children = node?.children ?? (entry?.status === 'loaded' ? entry.children : NO_NODES);
+        next.delete(key);
+        this.running.get(key)?.unsubscribe();
+        for (const child of children) drop(child.id, child);
+      };
+
+      if (id === undefined) {
+        const collect = (list: readonly WrTreeNode<TId>[]): void => {
+          for (const node of list) {
+            if (isLazy(node) && held.has(node.id)) roots.push(node);
+            else collect(childrenOf(node, held));
+          }
+        };
+        collect(this.nodes());
+        for (const node of roots) drop(node.id, node);
+        // What is left belongs to nodes that are gone.
+        for (const key of [...next.keys()]) drop(key, undefined);
+      } else {
+        if (!held.has(id)) return;
+        const node = byId.get(id);
+        if (node && isLazy(node)) roots.push(node);
+        drop(id, node);
+      }
+
+      // A row below a reloaded node is about to leave: the cursor climbs to the node.
+      const cursor = this.flat()[this.cursorIndex()];
+      let above: TId | undefined = cursor && (cursor.status ? cursor.node.id : parents.get(cursor.node.id));
+      while (above !== undefined && !roots.some(node => node.id === above)) above = parents.get(above);
+      const focused = this.host.nativeElement.ownerDocument.activeElement;
+      const holds = !!this.listElement?.contains(focused);
+
+      this.lazy.set(next);
+      for (const node of roots) this.load(node);
+
+      if (above === undefined) return;
+      this.cursorId.set({ id: above });
+      if (holds) this.refocusCursor();
+    });
+  }
+
   // Overlay-mode trigger handlers
 
   protected onTriggerClick(event: MouseEvent): void {
@@ -1530,13 +1602,14 @@ export class WrTree<TId = string> implements FormValueControl<unknown> {
       done();
       return;
     }
-    (isObservable(answer) ? answer : from(Promise.resolve(answer)))
+    const call = (isObservable(answer) ? answer : from(Promise.resolve(answer)))
       .pipe(
         take(1),
         // Ahead of `takeUntilDestroyed`, so it sees the loader's own end and not the teardown.
         tap({ next: () => (over = true), error: () => (over = true), complete: () => (over = true) }),
         takeUntilDestroyed(this.destroyRef),
         finalize(() => {
+          this.running.delete(id);
           if (!over) controller.abort();
           done();
         })
@@ -1556,6 +1629,7 @@ export class WrTree<TId = string> implements FormValueControl<unknown> {
           if (this.lazy().get(id)?.status === 'loading') settle({ status: 'loaded', children: [] });
         },
       });
+    if (!call.closed) this.running.set(id, call);
   }
 
   /** The error row's retry: by its button, or by Enter while the cursor is on the row. */
@@ -1910,6 +1984,45 @@ export class WrTree<TId = string> implements FormValueControl<unknown> {
     };
     walk(list);
     return out;
+  }
+
+  /** Expands the way to the selection, puts the cursor on it and brings it into view. */
+  private reveal(): void {
+    const { byId, parents } = this.lookup();
+    const selected = new Set(this.selected().filter(id => byId.has(id)));
+    // A cascade selection holds a checked branch whole: reaching its top is enough.
+    const targets = [...selected].filter(id => {
+      const parent = parents.get(id);
+      return !this.isCascade() || parent === undefined || !selected.has(parent);
+    });
+    if (!targets.length) return;
+
+    const open = new Set(this.expanded());
+    for (const id of targets) {
+      for (let at = parents.get(id); at !== undefined; at = parents.get(at)) open.add(at);
+    }
+    if (open.size > new Set(this.expanded()).size) this.expanded.set([...open]);
+
+    const wanted = new Set(targets);
+    const index = this.flat().findIndex(row => !row.status && wanted.has(row.node.id));
+    if (index < 0) return;
+    this.cursorId.set({ id: this.flat()[index].node.id });
+    afterNextRender(() => this.scrollToRow(index), { injector: this.injector });
+  }
+
+  private scrollToRow(index: number): void {
+    if (this.virtualized()) {
+      this.ensureVisible(index);
+      return;
+    }
+    // The panel scrolls here, not the list. Not `scrollIntoView`: it moves the page too.
+    const panel = this.overlayRef?.overlayElement.querySelector<HTMLElement>('.wr-tree-panel');
+    const row = panel?.querySelector<HTMLElement>(`[data-tree-index="${index}"]`);
+    if (!panel || !row) return;
+    const top = row.getBoundingClientRect().top - panel.getBoundingClientRect().top - panel.clientTop;
+    const below = top + row.offsetHeight - panel.clientHeight;
+    if (top < 0) panel.scrollTop += top;
+    else if (below > 0) panel.scrollTop += below;
   }
 
   private openOverlay(): void {

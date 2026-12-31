@@ -512,3 +512,42 @@ describe('the line between two steps', () => {
     expect(lines.map(line => painted.some(rule => line.matches(rule.selector)))).toEqual([true, false]);
   });
 });
+
+@Component({
+  imports: [WrStepper, WrStep],
+  template: `
+    <wr-stepper compact [active]="1">
+      <wr-step label="Account">Account body</wr-step>
+      <wr-step label="Address" status="error">Address body</wr-step>
+    </wr-stepper>
+  `,
+})
+class CompactHost {}
+
+describe('a compact stepper', () => {
+  const hidden = rules(strip(compileSass(`@use 'stepper/styles';`))).filter(
+    rule => rule.selector.includes('--compact') && rule.selector.includes('__label')
+  );
+
+  it('hides the labels of the other steps from sight alone', () => {
+    expect(hidden).toHaveLength(1);
+    expect(hidden[0].selector).toContain(':not(.wr-stepper__header--active) .wr-stepper__label');
+    const styles = declarations(hidden[0].body);
+    expect(styles.get('position')).toBe('absolute');
+    expect(styles.get('display')).toBeUndefined();
+    expect(styles.get('visibility')).toBeUndefined();
+  });
+
+  it('keeps every name and state in the header buttons', async () => {
+    const fixture = TestBed.createComponent(CompactHost);
+    await fixture.whenStable();
+    const root = fixture.nativeElement as HTMLElement;
+    const buttons = [...root.querySelectorAll('.wr-stepper__header-button')];
+
+    expect(root.querySelector('wr-stepper')?.classList).toContain('wr-stepper--compact');
+    expect(buttons.map(b => b.textContent?.replace(/\s+/g, ' ').trim())).toEqual([
+      'Account completed',
+      'Address error',
+    ]);
+  });
+});

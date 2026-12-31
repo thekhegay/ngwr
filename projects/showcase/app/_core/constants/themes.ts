@@ -51,4 +51,29 @@ export const SITE_THEMES: readonly SiteTheme[] = [
     label: 'Howlivan',
     line: 'A tribute to Virginia Howlett and Kent Sullivan',
   },
+  {
+    value: 'oxendrup',
+    label: 'Oxendrup',
+    line: 'A tribute to Ootje Oxenaar and Jaap Drupsteen',
+  },
+  {
+    value: 'dreybass',
+    label: 'Dreybass',
+    line: 'A tribute to Henry Dreyfuss and Saul Bass',
+  },
+  {
+    value: 'wisskho',
+    label: 'Wisskho',
+    line: 'A tribute to Benno Wissing and Kho Liang Ie',
+  },
+  {
+    value: 'chaudring',
+    label: 'Chaudring',
+    line: 'A tribute to Bas Ording and Imran Chaudhri',
+  },
+  {
+    value: 'herkins',
+    label: 'Herkins',
+    line: 'A tribute to John Herschel and Anna Atkins',
+  },
 ];

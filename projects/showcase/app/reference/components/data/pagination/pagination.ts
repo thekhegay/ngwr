@@ -35,6 +35,7 @@ export default class PaginationComponent {
   protected readonly page = signal(1);
 
   /** The 320-item demo needs its own page: the 120-item pagers would clamp a shared one. */
+  protected readonly compactPage = signal(1);
   protected readonly fullPage = signal(1);
   protected readonly size = signal(10);
   protected readonly jumpPage = signal(1);
@@ -91,6 +92,7 @@ export default class PaginationComponent {
 
   protected readonly snippets = {
     basic: `<wr-pagination [total]="120" [(page)]="page" />`,
+    compact: `<wr-pagination compact [total]="336" [pageSize]="25" [(page)]="page" />`,
     sizes: `<wr-pagination [total]="120" [(page)]="page" size="sm" />
 <wr-pagination [total]="120" [(page)]="page" size="md" />
 <wr-pagination [total]="120" [(page)]="page" size="lg" />`,

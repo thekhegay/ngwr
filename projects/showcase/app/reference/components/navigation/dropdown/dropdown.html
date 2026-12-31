@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Dropdown"
-  updated="17.1.0"
+  updated="17.15.0"
   description="A menu that opens from any trigger."
   [keywords]="['dropdown', 'menu', 'wr-dropdown', 'overlay']"
   [labels]="['Directive', 'Components', 'CDK Overlay']"
@@ -130,6 +130,24 @@
         <wr-dropdown-item icon="download">Download</wr-dropdown-item>
         <wr-dropdown-divider />
         <wr-dropdown-item icon="trash">Delete</wr-dropdown-item>
+      </wr-dropdown-menu>
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Groups"
+    description="`<wr-dropdown-group>` puts a heading over some items. A screen reader reads it as the group's name. The arrows skip the heading."
+  >
+    <ngwr-doc-snippet [code]="snippets.groups">
+      <button type="button" wr-btn [wrDropdown]="groupMenu">Report.pdf</button>
+      <wr-dropdown-menu #groupMenu>
+        <wr-dropdown-group label="This file">
+          <wr-dropdown-item icon="copy-outline">Make a copy</wr-dropdown-item>
+          <wr-dropdown-item icon="download">Download</wr-dropdown-item>
+        </wr-dropdown-group>
+        <wr-dropdown-group label="Danger zone">
+          <wr-dropdown-item icon="trash">Delete</wr-dropdown-item>
+        </wr-dropdown-group>
       </wr-dropdown-menu>
     </ngwr-doc-snippet>
   </ngwr-doc-section>
@@ -281,6 +299,10 @@
 
   <ngwr-doc-section title="Item API">
     <ngwr-doc-api [rows]="itemApi" />
+  </ngwr-doc-section>
+
+  <ngwr-doc-section title="Group API">
+    <ngwr-doc-api [rows]="groupApi" />
   </ngwr-doc-section>
 
   <ngwr-doc-section title="Submenu API">

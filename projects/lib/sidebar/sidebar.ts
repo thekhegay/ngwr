@@ -21,6 +21,7 @@ import {
   inject,
   input,
   isDevMode,
+  output,
   signal,
   untracked,
   viewChildren,
@@ -53,6 +54,7 @@ import type {
   WrSidebarBadgeTone,
   WrSidebarEntry,
   WrSidebarGroup,
+  WrSidebarGroupToggle,
 } from './types';
 
 function isGroup(entry: WrSidebarEntry): entry is WrSidebarGroup {
@@ -199,6 +201,8 @@ interface SidebarNode {
   readonly countTail: string;
   /** Where the row links to. `null` is plain text for a page, a whole-row toggle for a group. */
   readonly url: readonly (string | number)[] | null;
+  /** The entry of a group row, and `null` on every other. */
+  readonly group: WrSidebarGroup | null;
   readonly queryParams: Params | undefined;
   readonly queryParamsHandling: QueryParamsHandling | undefined;
   readonly fragment: string | undefined;
@@ -214,6 +218,8 @@ interface SidebarNode {
   readonly active: boolean;
   /** A closed, visible group with the current page somewhere below it. */
   readonly holdsActive: boolean;
+  /** A closed, visible group with something unread on it or below. */
+  readonly holdsUnread: boolean;
   readonly rowClass: string;
 }
 
@@ -227,7 +233,8 @@ interface SidebarNode {
  * `<button aria-expanded>` that opens its children, or, when it carries a `url`
  * of its own, a link with a separate arrow button beside it. The current page
  * gets `aria-current="page"`, and a collapsed group holding it shows a dot and
- * says so (`sidebar.containsCurrent`).
+ * says so (`sidebar.containsCurrent`). One holding an entry marked `unread`
+ * shows a second dot (`sidebar.containsUnread`).
  *
  * An entry with an `action` instead of a `url` is a `<button>` that calls it: the
  * row for Search or New, with an optional `shortcut` chord at its end. It is
@@ -363,8 +370,18 @@ export class WrSidebar {
    */
   readonly collapsed = input(false, { transform: coerceBooleanProperty });
 
+  /**
+   * A group the person opened or closed with its row or arrow, so the app can
+   * save it and restore it through `defaultOpen`. What `autoExpand`,
+   * `autoCollapse` and `defaultOpen` open or close is not reported.
+   */
+  readonly groupToggle = output<WrSidebarGroupToggle>();
+
   /** Spoken after a closed group that holds the current page. */
   protected readonly containsCurrentLabel = wrReadI18nText('sidebar.containsCurrent', 'contains the current page');
+
+  /** Spoken after a closed group that holds something unread. */
+  protected readonly containsUnreadLabel = wrReadI18nText('sidebar.containsUnread', 'contains unread items');
 
   /** The split arrow's name: the group's title is the link beside it. */
   protected readonly subpagesLabel = useI18nFormatter('sidebar.subpages', 'Sub-pages of {{title}}');
@@ -448,8 +465,9 @@ export class WrSidebar {
       parentKey: string,
       parentId: string,
       visible: boolean
-    ): { nodes: readonly SidebarNode[]; holds: boolean } => {
+    ): { nodes: readonly SidebarNode[]; holds: boolean; unread: boolean } => {
       let holds = false;
+      let holdsNew = false;
       const nodes = entries.map((entry, index) => {
         const key = parentKey ? `${parentKey}${KEY_SEPARATOR}${entry.title}` : entry.title;
         const id = `${parentId}-${index}`;
@@ -462,10 +480,13 @@ export class WrSidebar {
         const isActive = active.has(key);
         const below = sub?.holds ?? false;
         holds ||= isActive || below;
+        const unread = !!entry.unread || (sub?.unread ?? false);
+        holdsNew ||= unread;
 
         // A collapsed group is a button even when it has a page of its own, so
         // it holds that page too.
         const holdsActive = group && (rail ? below || isActive : !open && below && visible);
+        const holdsUnread = group && unread && (rail || (!open && visible));
         const ancestor = group && open && below && !rail;
         const url = linkOf(entry);
         const action = isAction(entry) && !entry.disabled ? entry.action : null;
@@ -478,6 +499,7 @@ export class WrSidebar {
         if (isActive || (rail && holdsActive)) classes.push('wr-sidebar__row--active');
         if (ancestor) classes.push('wr-sidebar__row--ancestor');
         if (holdsActive) classes.push('wr-sidebar__row--holds-active');
+        if (holdsUnread) classes.push('wr-sidebar__row--holds-unread');
 
         const raw = entry.count ?? null;
         const count = raw === null ? null : String(raw);
@@ -495,10 +517,11 @@ export class WrSidebar {
           badge,
           count,
           countLabel: count === null ? null : filled(entry.countLabel),
-          titleTail: badge || count !== null || holdsActive ? sep : '',
-          badgeTail: badge && (count !== null || holdsActive) ? sep : '',
-          countTail: count !== null && holdsActive ? sep : '',
+          titleTail: badge || count !== null || holdsActive || holdsUnread ? sep : '',
+          badgeTail: badge && (count !== null || holdsActive || holdsUnread) ? sep : '',
+          countTail: count !== null && (holdsActive || holdsUnread) ? sep : '',
           url,
+          group: isGroup(entry) ? entry : null,
           queryParams: queryOf(entry),
           queryParamsHandling: handlingOf(entry),
           fragment: fragmentOf(entry),
@@ -510,10 +533,11 @@ export class WrSidebar {
           rail: group && rail,
           active: isActive,
           holdsActive,
+          holdsUnread,
           rowClass: classes.join(' '),
         } satisfies SidebarNode;
       });
-      return { nodes, holds };
+      return { nodes, holds, unread: holdsNew };
     };
 
     return build(this.entries(), 1, '', `wr-sidebar-${this.uid}`, true).nodes;
@@ -646,15 +670,18 @@ export class WrSidebar {
     });
   }
 
-  protected toggle(key: string): void {
+  protected toggle(node: SidebarNode): void {
+    const key = node.key;
+    const open = !this.opened().has(key);
     // Opened or closed by hand, so never closed for the user afterwards.
     this.autoOpened.delete(key);
     this.opened.update(prev => {
       const next = new Set(prev);
-      if (next.has(key)) next.delete(key);
-      else next.add(key);
+      if (open) next.add(key);
+      else next.delete(key);
       return next;
     });
+    this.groupToggle.emit({ group: node.group!, path: key.split(KEY_SEPARATOR), open });
   }
 
   /** Types the template's recursive context, which `ng-template` leaves as `any`. */

@@ -1,4 +1,5 @@
 @use 'lib/styles/breakpoints' as bp;
+@use '../chaudring/glass';
 @use '../howlivan/relief';
 @use '../kare/bar' as kare;
 
@@ -701,7 +702,12 @@
 .ngwr-theme-page--book,
 .ngwr-theme-page--leaf,
 .ngwr-theme-page--sheet,
-.ngwr-theme-page--plate {
+.ngwr-theme-page--plate,
+.ngwr-theme-page--note,
+.ngwr-theme-page--stripes,
+.ngwr-theme-page--signs,
+.ngwr-theme-page--group,
+.ngwr-theme-page--print {
   .ngwr-theme-page__sections {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -779,6 +785,42 @@
   }
 }
 
+// The table of the shop on the paper of the shop, and the window over a sheet
+// with a drawing on it.
+.ngwr-theme-page--leaf,
+.ngwr-theme-page--sheet,
+.ngwr-theme-page--note,
+.ngwr-theme-page--stripes,
+.ngwr-theme-page--signs,
+.ngwr-theme-page--group,
+.ngwr-theme-page--print {
+  .ngwr-theme-section .ngwr-shop .wr-table {
+    --wr-table-bg: var(--wr-color-surface);
+  }
+
+  .ngwr-theme-page__behind,
+  .ngwr-theme-page__dialog {
+    grid-area: 1 / 1;
+
+    @container (width >= 36rem) {
+      grid-area: 1 / 1 / auto / span 5;
+    }
+  }
+
+  // As tall as the window's sheet, whatever the drawing measures.
+  .ngwr-theme-page__behind {
+    contain: size;
+    align-self: stretch;
+    width: 100%;
+    height: 100%;
+  }
+
+  .ngwr-theme-page__dialog {
+    position: relative;
+    align-items: center;
+  }
+}
+
 // A diagram: a rule over each section.
 .ngwr-theme-page--line {
   // The name of the shop stands over the names of the rows.
@@ -810,7 +852,8 @@
 
 // The office is a window with the name of the shop on its bar.
 .ngwr-theme-page--desk,
-.ngwr-theme-page--pixel {
+.ngwr-theme-page--pixel,
+.ngwr-theme-page--group {
   .ngwr-shop {
     position: relative;
     box-shadow: var(--wr-shadow-overlay);
@@ -1135,11 +1178,6 @@
     font-weight: 400;
   }
 
-  // The table is on the paper of the shop.
-  .ngwr-theme-section .ngwr-shop .wr-table {
-    --wr-table-bg: var(--wr-color-surface);
-  }
-
   .ngwr-shop {
     border-color: var(--wr-border-base);
 
@@ -1157,22 +1195,7 @@
     --wr-statistic-value-letter-spacing: -0.03em;
   }
 
-  // A sheet of mint with a drawing on it, and the window over both.
-  .ngwr-theme-page__behind,
-  .ngwr-theme-page__dialog {
-    grid-area: 1 / 1;
-
-    @container (width >= 36rem) {
-      grid-area: 1 / 1 / auto / span 5;
-    }
-  }
-
-  // As tall as the window's sheet, whatever the drawing measures.
   .ngwr-theme-page__behind {
-    contain: size;
-    align-self: stretch;
-    width: 100%;
-    height: 100%;
     border-radius: 56px 8px;
 
     &:dir(rtl) {
@@ -1181,8 +1204,6 @@
   }
 
   .ngwr-theme-page__dialog {
-    position: relative;
-    align-items: center;
     padding: 3.5rem 1.25rem 9rem;
   }
 
@@ -1249,11 +1270,6 @@
     font-weight: 400;
   }
 
-  // The table is on the paper of the shop.
-  .ngwr-theme-section .ngwr-shop .wr-table {
-    --wr-table-bg: var(--wr-color-surface);
-  }
-
   .ngwr-shop {
     margin: 4px;
     box-shadow:
@@ -1289,28 +1305,11 @@
     clip-path: polygon(50% 0, 100% 100%, 0 100%);
   }
 
-  // Relief under a window.
-  .ngwr-theme-page__behind,
-  .ngwr-theme-page__dialog {
-    grid-area: 1 / 1;
-
-    @container (width >= 36rem) {
-      grid-area: 1 / 1 / auto / span 5;
-    }
-  }
-
-  // As tall as the window's sheet, whatever the drawing measures.
   .ngwr-theme-page__behind {
-    contain: size;
-    align-self: stretch;
-    width: 100%;
-    height: 100%;
     border: 1px solid var(--wr-color-on-surface);
   }
 
   .ngwr-theme-page__dialog {
-    position: relative;
-    align-items: center;
     padding: 4rem 1.25rem;
   }
 
@@ -1401,6 +1400,508 @@
 
   .ngwr-theme-page__end {
     background: relief.$groove 0 0 / 100% 2px no-repeat;
+  }
+}
+
+// A note: the braid over each section, and one weight for names and figures.
+.ngwr-theme-page--note {
+  --ngwr-theme-best: var(--wr-color-primary);
+  --ngwr-shop-edge: 1px;
+  --ngwr-shop-radius: 6px;
+  --ngwr-shop-swatch-radius: 2px;
+  --ngwr-shop-title-size: 1.5625rem;
+  --ngwr-shop-tracking: 0;
+  --ngwr-shop-weight: 700;
+
+  .ngwr-theme-section {
+    // Three waves laid over each other, as on a step and on a progress bar. In the flow:
+    // axe skips the contrast of every text whose ancestor has a placed `::before`.
+    &::before {
+      $wave: radial-gradient(ellipse 13px 6.5px, transparent 88%, #000000 93% 98%, transparent);
+
+      content: '';
+      display: block;
+      height: 14px;
+      margin-block-end: 0.75rem;
+      background: var(--wr-color-primary);
+      opacity: 0.75;
+      mask:
+        $wave 0 50% / 26px 14px repeat-x,
+        $wave 8.67px 50% / 26px 14px repeat-x,
+        $wave 17.33px 50% / 26px 14px repeat-x;
+    }
+
+    &__title {
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+  }
+
+  .ngwr-theme-section .wr-statistic.ngwr-theme-page__minor {
+    --wr-statistic-value-font-size: clamp(4.5rem, 10cqi, 7.25rem);
+    --wr-statistic-value-font-weight: 800;
+    --wr-statistic-value-letter-spacing: -0.045em;
+
+    // The face leaves room before a figure, and at this size it shows.
+    .wr-statistic__value {
+      margin-inline-start: -0.06em;
+    }
+  }
+
+  .ngwr-shop {
+    border-color: var(--wr-border-base);
+  }
+
+  // Broad columns, a narrow gap apart.
+  .ngwr-theme-section .ngwr-theme-page__week.wr-bar-chart {
+    --wr-bar-chart-bar-max-size: 8rem;
+    --wr-bar-chart-plot-gap: 1rem;
+
+    @include bp.media-down(sm) {
+      --wr-bar-chart-plot-gap: 0.5rem;
+    }
+  }
+
+  .ngwr-theme-page__behind {
+    border-radius: 6px;
+  }
+
+  .ngwr-theme-page__dialog {
+    padding: 4rem 1.25rem;
+  }
+
+  .ngwr-theme-page__end {
+    background: var(--wr-oxendrup-sunk, var(--wr-color-fill));
+  }
+}
+
+// Two stripes from each name to the edge of the window, and keys on a dark panel.
+.ngwr-theme-page--stripes {
+  --ngwr-theme-bar: var(--wr-dreybass-blue, var(--wr-chart-1));
+  --ngwr-theme-best: var(--wr-dreybass-ochre, var(--wr-chart-3));
+  --ngwr-shop-edge: 1px;
+  --ngwr-shop-radius: 20px;
+  --ngwr-shop-swatch-radius: 4px;
+  --ngwr-shop-title-size: 1.5625rem;
+  --ngwr-shop-tracking: -0.02em;
+  --ngwr-shop-weight: 700;
+
+  // The stripes run past the page, and the page does not scroll to their end.
+  main {
+    overflow-x: clip;
+  }
+
+  .ngwr-theme-section {
+    &__head {
+      display: grid;
+      grid-template-columns: auto minmax(3.75rem, 1fr);
+
+      // In the flow: axe skips the contrast of every text under a placed one.
+      &::after {
+        content: '';
+        grid-area: 1 / 2;
+        align-self: center;
+        height: 14px;
+        margin-inline-end: -50vw;
+        background: linear-gradient(
+          var(--wr-dreybass-blue, var(--wr-color-primary)) 0 57%,
+          transparent 0 71%,
+          var(--wr-dreybass-ochre, var(--wr-color-warning)) 0
+        );
+      }
+
+      @include bp.media-up(md) {
+        grid-template-columns: auto minmax(0, max-content) minmax(7.5rem, 1fr);
+
+        &::after {
+          grid-area: 1 / 3;
+          height: 20px;
+        }
+      }
+    }
+
+    &__title {
+      font-size: 2.125rem;
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+
+      @include bp.media-up(md) {
+        font-size: 2.625rem;
+      }
+    }
+
+    &__note {
+      grid-column: 1 / -1;
+
+      @include bp.media-up(md) {
+        grid-column: 2;
+      }
+    }
+
+    &__parts {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .ngwr-theme-section .wr-statistic.ngwr-theme-page__minor {
+    --wr-statistic-value-font-size: clamp(5.5rem, 11cqi, 7.75rem);
+    --wr-statistic-value-font-weight: 700;
+    --wr-statistic-value-letter-spacing: -0.055em;
+    --wr-statistic-value-line-height: 1.2;
+
+    // The face leaves room before a figure, and at this size it shows.
+    .wr-statistic__value {
+      margin-inline-start: -0.05em;
+    }
+  }
+
+  .ngwr-shop {
+    border-color: var(--wr-dreybass-hair, var(--wr-border-base));
+  }
+
+  .ngwr-shop__brand {
+    font-size: 1.375rem;
+  }
+
+  // Broad columns, a narrow gap apart.
+  .ngwr-theme-section .ngwr-theme-page__week.wr-bar-chart {
+    --wr-bar-chart-bar-max-size: 4.75rem;
+    --wr-bar-chart-plot-gap: 1rem;
+
+    @include bp.media-down(sm) {
+      --wr-bar-chart-plot-gap: 0.5rem;
+    }
+  }
+
+  .ngwr-theme-page__behind {
+    border-radius: 18px;
+
+    &:dir(rtl) {
+      scale: -1 1;
+    }
+  }
+
+  .ngwr-theme-page__dialog {
+    padding: 3.5rem 1.25rem 4rem;
+  }
+
+  .ngwr-theme-page__end {
+    background: var(--wr-dreybass-sunk, var(--wr-color-fill));
+  }
+}
+
+// A yellow plate with the arrow before each name, and the menu of the shop is a sign.
+.ngwr-theme-page--signs {
+  --ngwr-theme-best: var(--wr-color-primary);
+  --ngwr-shop-radius: 2px;
+  --ngwr-shop-title-size: 1.625rem;
+  --ngwr-shop-tracking: -0.025em;
+  --ngwr-shop-weight: 700;
+
+  .ngwr-theme-section {
+    &__head {
+      align-items: center;
+      gap: 0.25rem 1.125rem;
+    }
+
+    &__title {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+
+      &::before {
+        content: '';
+        flex: none;
+        width: 1.1875em;
+        aspect-ratio: 1;
+        background: var(--wr-color-primary)
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23111' stroke-width='3.6' d='M3 12H19M12 4.5L19.5 12 12 19.5' transform='rotate(45 12 12)'/%3E%3C/svg%3E")
+          50% / 70% no-repeat;
+      }
+
+      &:dir(rtl)::before {
+        scale: -1 1;
+      }
+
+      @include bp.media-up(md) {
+        gap: 1rem;
+        font-size: 2.5rem;
+      }
+    }
+
+    &__parts {
+      flex-basis: 100%;
+    }
+  }
+
+  .ngwr-theme-section .wr-statistic.ngwr-theme-page__minor {
+    --wr-statistic-value-font-size: clamp(4.5rem, 10cqi, 7.625rem);
+    --wr-statistic-value-letter-spacing: -0.02em;
+    --wr-statistic-value-line-height: 1.25;
+    --wr-statistic-value-padding: 0 0.18em;
+    --wr-statistic-value-radius: 5px;
+  }
+
+  .ngwr-shop {
+    border-color: var(--wr-wisskho-line, var(--wr-border-base));
+
+    &__brand {
+      font-size: 1.625rem;
+    }
+  }
+
+  // Over the orders the menu has its line under it, not at its side.
+  @container (width < 56rem) {
+    .ngwr-theme-section .ngwr-shop__menu.wr-sidebar {
+      --wr-sidebar-shadow: 0 2px 0 var(--wr-wisskho-line, var(--wr-border-base));
+    }
+  }
+
+  // Yellow on white stands in a black line, a bar like a button.
+  .ngwr-theme-page__week .wr-bar-chart__bar[style*='--ngwr-theme-best'] {
+    --wr-bar-chart-bar-shadow: inset 0 0 0 2px light-dark(#111111, transparent);
+  }
+
+  .ngwr-theme-page__behind {
+    justify-self: center;
+    width: min(16.5rem, 60%);
+    height: 50%;
+  }
+
+  .ngwr-theme-page__dialog {
+    padding: 4.5rem 1.25rem 1.5rem;
+  }
+
+  .ngwr-theme-page__end {
+    background: var(--wr-wisskho-sunk, var(--wr-color-fill));
+  }
+}
+
+// White groups on a striped page: what is read together lies on a card of its own.
+.ngwr-theme-page--group {
+  --ngwr-theme-best: var(--wr-chart-4);
+  --ngwr-shop-edge: 1px;
+  --ngwr-shop-radius: 14px;
+  --ngwr-shop-swatch-radius: 4px;
+  --ngwr-shop-title-size: 1.5rem;
+  --ngwr-shop-tracking: -0.02em;
+  --ngwr-shop-weight: 700;
+
+  main {
+    background: glass.$stripes;
+  }
+
+  .ngwr-theme-section {
+    &__title {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-shadow: glass.$up;
+    }
+
+    // Straight on the stripes a word keeps the ink.
+    &__note {
+      color: inherit;
+    }
+
+    &__body:has(
+        > .ngwr-theme-page__week,
+        > .ngwr-theme-page__calendar,
+        > .wr-stepper,
+        > .ngwr-theme-page__stack:only-child
+      ) {
+      --wr-chaudring-ground: var(--wr-chaudring-card);
+
+      padding: 1.25rem 1rem;
+      border: 1px solid var(--wr-border-base);
+      border-radius: 14px;
+      background: var(--wr-color-surface);
+      box-shadow: glass.$up;
+
+      @include bp.media-up(md) {
+        padding: 1.75rem 1.875rem 1.875rem;
+      }
+    }
+  }
+
+  .ngwr-theme-section .wr-statistic.ngwr-theme-page__minor {
+    --wr-statistic-value-font-size: clamp(4.5rem, 10cqi, 7rem);
+    --wr-statistic-value-letter-spacing: -0.06em;
+
+    // The face leaves room before a figure, and at this size it shows.
+    .wr-statistic__value {
+      margin-inline-start: -0.06em;
+    }
+  }
+
+  // Broad columns, a narrow gap apart.
+  .ngwr-theme-section .ngwr-theme-page__week.wr-bar-chart {
+    --wr-bar-chart-bar-max-size: 8rem;
+    --wr-bar-chart-plot-gap: 0.875rem;
+
+    @include bp.media-down(sm) {
+      --wr-bar-chart-plot-gap: 0.4375rem;
+    }
+  }
+
+  // The first row of the menu stands right under the bar.
+  .ngwr-theme-section .ngwr-shop__menu.wr-sidebar {
+    --wr-sidebar-padding: 0;
+    --wr-sidebar-slot-gap: 0px;
+
+    @container (width < 56rem) {
+      --wr-sidebar-shadow: none;
+    }
+  }
+
+  .ngwr-shop {
+    --bar: 3.375rem;
+
+    padding-block-start: var(--bar);
+    border-color: light-dark(#6d7889, #000000);
+    box-shadow: glass.$up;
+
+    &__brand {
+      height: var(--bar);
+      border-block-end: 1px solid glass.$bar-edge;
+      background: glass.$bar;
+      color: #ffffff;
+      font-size: 1.375rem;
+      line-height: var(--bar);
+      text-shadow: 0 -1px 0 #00000077;
+    }
+  }
+
+  .ngwr-theme-page__behind {
+    border-radius: 14px;
+  }
+
+  .ngwr-theme-page__dialog {
+    padding: 4rem 1.25rem;
+  }
+
+  .ngwr-theme-page__end {
+    border-block-start: 1px solid var(--wr-border-base);
+    background: var(--wr-color-surface);
+  }
+}
+
+// A print: a dimension line from each name to its words, and names and figures
+// in the book face.
+.ngwr-theme-page--print {
+  --ngwr-theme-best: light-dark(#0c2f58, #e9f3f7);
+  --ngwr-shop-edge: 1px;
+  --ngwr-shop-radius: 2px;
+  --ngwr-shop-title-size: 2rem;
+  --ngwr-shop-tracking: -0.01em;
+  --ngwr-shop-weight: 400;
+
+  .ngwr-theme-section {
+    &__head {
+      display: grid;
+      grid-template-columns: auto minmax(4rem, 1fr);
+      align-items: center;
+
+      // A line with a stop and an arrow at each end.
+      &::after {
+        content: '';
+        grid-area: 1 / 2;
+        height: 15px;
+        background: var(--wr-herkins-line, var(--wr-border-strong));
+        mask:
+          linear-gradient(#000000 0 0) 0 50% / 100% 1px no-repeat,
+          linear-gradient(#000000 0 0) 0 0 / 1px 100% no-repeat,
+          linear-gradient(#000000 0 0) 100% 0 / 1px 100% no-repeat,
+          linear-gradient(to bottom right, transparent 48%, #000000 50%) 1px 3px / 12px 5px no-repeat,
+          linear-gradient(to top right, transparent 48%, #000000 50%) 1px 7.5px / 12px 5px no-repeat,
+          linear-gradient(to bottom left, transparent 48%, #000000 50%) calc(100% - 1px) 3px / 12px 5px no-repeat,
+          linear-gradient(to top left, transparent 48%, #000000 50%) calc(100% - 1px) 7.5px / 12px 5px no-repeat;
+      }
+
+      @include bp.media-up(md) {
+        grid-template-columns: auto minmax(4rem, 1fr) minmax(0, max-content);
+      }
+    }
+
+    &__title {
+      font-size: 2.25rem;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+
+      @include bp.media-up(md) {
+        font-size: 2.625rem;
+      }
+    }
+
+    &__note,
+    &__parts {
+      grid-column: 1 / -1;
+    }
+
+    &__note {
+      @include bp.media-up(md) {
+        grid-column: 3;
+      }
+    }
+  }
+
+  .ngwr-theme-section__title,
+  .ngwr-theme-page__end h2,
+  .ngwr-shop :is(h3, h4, .ngwr-shop__brand) {
+    font-family: var(--wr-herkins-serif, inherit);
+    font-weight: 400;
+  }
+
+  .ngwr-theme-page__person strong {
+    font-weight: 600;
+  }
+
+  .ngwr-theme-section .wr-statistic.ngwr-theme-page__minor {
+    --wr-statistic-value-font-size: clamp(5.5rem, 11cqi, 8.25rem);
+    --wr-statistic-value-letter-spacing: -0.03em;
+
+    // The face leaves room before a figure, and at this size it shows.
+    .wr-statistic__value {
+      margin-inline-start: -0.06em;
+    }
+  }
+
+  .ngwr-shop {
+    border-color: var(--wr-herkins-line, var(--wr-border-strong));
+
+    h4 {
+      font-size: 1.4375rem;
+    }
+
+    &__brand {
+      font-size: 2rem;
+      line-height: 1;
+    }
+  }
+
+  .ngwr-theme-section .ngwr-theme-page__week.wr-bar-chart {
+    @include bp.media-down(sm) {
+      --wr-bar-chart-plot-gap: 0.5625rem;
+    }
+  }
+
+  .ngwr-theme-page__dialog {
+    padding: 4rem 1.25rem;
+
+    // It stands on the print, so its fill is the white of a plant in both schemes.
+    .ngwr-demo-open-trigger {
+      --wr-color-primary: #e9f3f7;
+      --wr-color-primary-contrast: #0f3057;
+    }
+  }
+
+  .ngwr-theme-page__end {
+    background: var(--wr-herkins-sunk, var(--wr-color-fill));
   }
 }
 

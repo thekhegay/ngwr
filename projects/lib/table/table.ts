@@ -71,6 +71,7 @@ import {
 
 import { WrTableCell } from './table-cell';
 import { WrTableColumnChooser } from './table-column-chooser';
+import { WrTableColumnFilter } from './table-column-filter';
 import { WrTableEditCell } from './table-edit-cell';
 import { WrTableExpand } from './table-expand';
 import { WrTableFilter, markFilterSelectionChanged } from './table-filter';
@@ -304,6 +305,11 @@ function sameList(a: readonly unknown[], b: readonly unknown[]): boolean {
 /** A missing cell value: `null`, `undefined` or `''`. `0` and `false` are values. */
 function noValue(value: unknown): value is null | undefined | '' {
   return value == null || value === '';
+}
+
+/** What clears a `[wrTableColumnFilter]`. */
+function noFilterValue(value: unknown): boolean {
+  return noValue(value) || (Array.isArray(value) && value.length === 0);
 }
 
 /**
@@ -922,15 +928,15 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
     return `${this.actionId(action)} ${this.groupLabelId(groupId)}`;
   }
 
-  /** Fires whenever a column's filter selection changes. */
+  /** Fires when a column's filter selection, or the value of its `[wrTableColumnFilter]`, changes. */
   readonly filterChange = output<WrTableFilterChange>();
 
   /**
-   * Restores the table in one write: the sort, each column's filter selection,
-   * the page, the page size, the column order and the hidden columns. A saved
-   * view binds here. It is applied when the bound object changes, so hand it a
-   * new object to restore the same view a second time; a key left out keeps
-   * what the table has. The models it writes fire their own `*Change`, and
+   * Restores the table in one write: the sort, each column's filter selection
+   * and filter value, the page, the page size, the column order and the hidden
+   * columns. A saved view binds here. It is applied when the bound object
+   * changes, so hand it a new object to restore the same view a second time; a
+   * key left out keeps what the table has. The models it writes fire their own `*Change`, and
    * `pageSizeChange` fires for a new size; `filterChange` and `stateChange` do
    * not, since the host already holds what it restored. A restored filter also
    * applies to `filterItems` that arrive later or are rebuilt with no `selected`
@@ -956,6 +962,9 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
   /** The filters `state` asked for, by column, less those the reader has changed since. */
   private restoredFilters = new Map<string, { readonly values: ReadonlySet<unknown>; applied: boolean }>();
 
+  /** The values of the `[wrTableColumnFilter]` filters in force, by column. */
+  protected readonly filterValues = signal<Readonly<Record<string, unknown>>>({});
+
   private currentState(): WrTableState {
     const filters: Record<string, readonly unknown[]> = {};
     for (const [key, column] of Object.entries(this.columns())) {
@@ -967,6 +976,9 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
     return {
       sort: this.sort(),
       filters,
+      ...(this.columnFilters().length || Object.keys(this.filterValues()).length
+        ? { filterValues: this.filterValues() }
+        : null),
       page: this.page(),
       pageSize: this.currentPageSize(),
       columnOrder: this.columnOrder(),
@@ -975,7 +987,10 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
   }
 
   private restoreState(state: Partial<WrTableState>): void {
-    const { sort, filters, page, pageSize, columnOrder, hiddenColumns } = state;
+    const { sort, filters, filterValues, page, pageSize, columnOrder, hiddenColumns } = state;
+    if (filterValues) {
+      this.filterValues.set(Object.fromEntries(Object.entries(filterValues).filter(([, v]) => !noFilterValue(v))));
+    }
     if (
       sort &&
       !(
@@ -1171,6 +1186,12 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
   readonly paginationSize = input<WrPaginationSize>('md');
 
   /**
+   * The pager as the range and two arrows: `compact` of `<wr-pagination>`.
+   * @default false
+   */
+  readonly paginationCompact = input(false, { transform: coerceBooleanProperty });
+
+  /**
    * Accessible name of the pager's navigation landmark. `null` keeps the generic
    * `pagination.label`. Set it when the page holds more than one pager, so each
    * landmark has its own name: two tables on one page, or a table in a dialog
@@ -1327,6 +1348,13 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
     this.page.set(page);
     this.readerChanges.update(n => n + 1);
   }
+
+  private readonly columnFilters = contentChildren(WrTableColumnFilter);
+
+  /** The `[wrTableColumnFilter]` template per column key. */
+  protected readonly filterTemplates = computed(
+    () => new Map(this.columnFilters().map(filter => [filter.columnKey(), filter.template]))
+  );
 
   /**
    * Typed at the context's own default: the directive's `T` is whatever each
@@ -1595,6 +1623,7 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
           [
             ...this.cellTemplates(),
             ...this.editTemplates(),
+            ...this.columnFilters(),
             this.expandTpl(),
             this.groupTpl(),
             this.selectionBarTpl(),
@@ -1611,7 +1640,7 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
         // eslint-disable-next-line no-console -- dev-mode validation
         console.warn(
           `[NGWR] <wr-table>: ${stray} of ${declared.length} projected <ng-template>(s) registered with no table directive and will be ignored. ` +
-            'Import `WrTableCell` (or `WrTableEditCell` / `WrTableExpand` / `WrTableGroupHeader` / `WrTableSelectionBar`) beside `WrTable` in the component that declares the template.'
+            'Import `WrTableCell` (or `WrTableColumnFilter` / `WrTableEditCell` / `WrTableExpand` / `WrTableGroupHeader` / `WrTableSelectionBar`) beside `WrTable` in the component that declares the template.'
         );
       });
     }
@@ -3722,6 +3751,15 @@ export class WrTable<T extends WrTableRow = WrTableRow> {
   protected onFilter(key: string, items: readonly WrTableFilterItem[]): void {
     this.restoredFilters.delete(key);
     this.filterChange.emit({ key, items });
+    this.readerChanges.update(n => n + 1);
+  }
+
+  protected onColumnFilter(key: string, value: unknown): void {
+    const { [key]: previous, ...rest } = this.filterValues();
+    const next = noFilterValue(value) ? null : value;
+    if (Object.is(previous ?? null, next)) return;
+    this.filterValues.set(next === null ? rest : { ...rest, [key]: next });
+    this.filterChange.emit({ key, items: [], value: next });
     this.readerChanges.update(n => n + 1);
   }
 

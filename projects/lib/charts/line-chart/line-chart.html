@@ -119,6 +119,15 @@
               stroke-linecap="round"
               vector-effect="non-scaling-stroke"
             />
+            <!-- The middle of every dot, over the dots: one more path, with no width
+                 until a stylesheet gives `--wr-line-chart-dot-center-size` one. -->
+            <path
+              class="wr-line-chart__dot-center"
+              [attr.d]="s.dots"
+              fill="none"
+              stroke-linecap="round"
+              vector-effect="non-scaling-stroke"
+            />
           }
         }
 

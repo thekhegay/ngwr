@@ -179,6 +179,31 @@
                 "input": "projects/showcase/styles/themes/howlivan.scss",
                 "bundleName": "theme-howlivan",
                 "inject": false
+              },
+              {
+                "input": "projects/showcase/styles/themes/oxendrup.scss",
+                "bundleName": "theme-oxendrup",
+                "inject": false
+              },
+              {
+                "input": "projects/showcase/styles/themes/dreybass.scss",
+                "bundleName": "theme-dreybass",
+                "inject": false
+              },
+              {
+                "input": "projects/showcase/styles/themes/wisskho.scss",
+                "bundleName": "theme-wisskho",
+                "inject": false
+              },
+              {
+                "input": "projects/showcase/styles/themes/chaudring.scss",
+                "bundleName": "theme-chaudring",
+                "inject": false
+              },
+              {
+                "input": "projects/showcase/styles/themes/herkins.scss",
+                "bundleName": "theme-herkins",
+                "inject": false
               }
             ],
             "stylePreprocessorOptions": {

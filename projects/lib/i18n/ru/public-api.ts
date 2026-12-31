@@ -522,6 +522,7 @@ export const wrRu: WrI18nCatalog = {
   sidebar: {
     label: 'Боковая панель',
     containsCurrent: 'содержит текущую страницу',
+    containsUnread: 'содержит непрочитанное',
     subpages: 'Подстраницы: {{title}}',
     separator: ',',
   },

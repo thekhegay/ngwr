@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="Sparkline"
-  updated="17.4.0"
+  updated="17.15.0"
   description="A small trend line with no axes, to sit beside a number."
   [keywords]="['sparkline', 'trend', 'wr-sparkline']"
   [labels]="['Component']"
@@ -58,7 +58,7 @@
 
   <ngwr-doc-section
     title="Gaps"
-    description="A reading that is not a number, `NaN` or `null`, keeps its place: the line breaks there and the points after it stay where they belong. A gap has no tooltip and no row in the data table."
+    description="A reading that is `null` or not a number keeps its place: the line breaks there and the points after it stay where they belong. A gap has no tooltip and no row in the data table."
   >
     <ngwr-doc-snippet [files]="gapFiles">
       <wr-sparkline

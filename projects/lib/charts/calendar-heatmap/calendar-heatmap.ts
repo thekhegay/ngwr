@@ -25,7 +25,7 @@ import { WrChartState, WrChartTable, type WrChartTableData, useChartNumbers, use
 import { wrDateLocale } from 'ngwr/date';
 import { useI18nFormatter, useI18nText } from 'ngwr/i18n';
 import { useChartTooltip, wrCoerceChartTooltip } from 'ngwr/popover';
-import { wrCheckStyles } from 'ngwr/utils';
+import { wrCheckStyles, type WrChartLoadingMode } from 'ngwr/utils';
 
 import type { WrHeatmapDatum } from './types';
 
@@ -253,6 +253,15 @@ export class WrCalendarHeatmap {
    * loading message sits under them. @default false
    */
   readonly loading = input(false, { transform: coerceBooleanProperty });
+
+  /**
+   * How `loading` shows. `'overlay'` puts the loading message in place of the marks.
+   * `'auto'` keeps marks that are already drawn under a thin progress bar, for data
+   * refetched on a timer, and shows the message only with nothing to draw. The host
+   * carries `aria-busy` under the bar.
+   * @default 'overlay'
+   */
+  readonly loadingMode = input<WrChartLoadingMode>('overlay');
 
   /**
    * The days failed to load: the grid keeps its squares, all empty, with the error
@@ -501,6 +510,7 @@ export class WrCalendarHeatmap {
   /** What the chart shows under its grid in place of the scale key, or `null` while it draws its days. */
   protected readonly state = useChartState({
     loading: this.loading,
+    loadingMode: this.loadingMode,
     error: this.error,
     empty: computed(() => this.data().length === 0),
     emptyLabel: this.emptyLabel,

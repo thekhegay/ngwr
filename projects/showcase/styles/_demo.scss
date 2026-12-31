@@ -186,8 +186,16 @@ $stage-panel-width: min(16rem, 60%);
     overflow: hidden;
     background: var(--wr-color-surface);
     box-shadow: var(--wr-shadow-float);
+    // The shadow falls on the stage only. A theme that draws it as a frame left
+    // bits of it at the round corners.
+    clip-path: inset(0 -100vw 0 0);
+
+    &:where(:dir(rtl)) {
+      clip-path: inset(0 0 0 -100vw);
+    }
 
     &--bottom {
+      clip-path: inset(-100vh 0 0);
       inset-block-start: auto;
       inset-inline: 0;
       width: auto;

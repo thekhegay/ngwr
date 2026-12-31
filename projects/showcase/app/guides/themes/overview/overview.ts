@@ -100,6 +100,11 @@ $scope: ":root[data-wr-theme='acme']";
     { kind: 'Guide', title: 'Yamaeda', url: ['/guides/themes', 'yamaeda'] },
     { kind: 'Guide', title: 'Imhof', url: ['/guides/themes', 'imhof'] },
     { kind: 'Guide', title: 'Howlivan', url: ['/guides/themes', 'howlivan'] },
+    { kind: 'Guide', title: 'Oxendrup', url: ['/guides/themes', 'oxendrup'] },
+    { kind: 'Guide', title: 'Dreybass', url: ['/guides/themes', 'dreybass'] },
+    { kind: 'Guide', title: 'Wisskho', url: ['/guides/themes', 'wisskho'] },
+    { kind: 'Guide', title: 'Chaudring', url: ['/guides/themes', 'chaudring'] },
+    { kind: 'Guide', title: 'Herkins', url: ['/guides/themes', 'herkins'] },
     { kind: 'Guide', title: 'Theming', url: ['/guides', 'theming'] },
     { kind: 'Service', title: 'WrTheme', url: ['/reference/services', 'theme'] },
   ];

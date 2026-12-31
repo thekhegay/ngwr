@@ -120,6 +120,7 @@ const CONTAINERS: Readonly<Record<string, readonly string[]>> = {
   '.wr-sidebar__title': ['.wr-sidebar__row'],
   '.wr-sortable-list__sr-only': ['.wr-sortable-list'],
   '.wr-statistic__final': ['.wr-statistic--pressable'],
+  '.wr-stepper__label': ['.wr-stepper__header-button'],
   '.wr-stepper__sr-only': ['.wr-stepper__header-button'],
   '.wr-switch__input': ['.wr-switch'],
   '.wr-table__selection-status': ['.wr-table__selection'],

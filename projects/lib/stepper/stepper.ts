@@ -94,6 +94,16 @@ export class WrStepper implements WrStepperContext {
    */
   readonly responsive = input(true, { transform: coerceBooleanProperty });
 
+  /**
+   * In a narrow box, keep a horizontal stepper in its row and draw only the
+   * current step's label: the other steps show their number or status mark.
+   * Their names and states are still read by a screen reader. It takes the place
+   * of the `responsive` vertical layout, and works with `responsive` off too.
+   *
+   * @default false
+   */
+  readonly compact = input(false, { transform: coerceBooleanProperty });
+
   protected readonly steps = contentChildren(WrStep);
 
   /**
@@ -132,6 +142,7 @@ export class WrStepper implements WrStepperContext {
     const parts = [`wr-stepper--${this.orientation()}`];
     if (this.linear()) parts.push('wr-stepper--linear');
     if (this.responsive()) parts.push('wr-stepper--responsive');
+    if (this.compact()) parts.push('wr-stepper--compact');
     return parts.join(' ');
   });
 
@@ -180,6 +191,13 @@ export class WrStepper implements WrStepperContext {
 
   protected onHeaderClick(index: number): void {
     if (this.isReachable(index)) this.goTo(index);
+  }
+
+  /** @internal `WrStepperContext` — see the token's docs. */
+  reveal(index: number): boolean {
+    if (index < 0 || index === this.active() || !this.isReachable(index)) return false;
+    this.goTo(index);
+    return true;
   }
 
   // Imperative API

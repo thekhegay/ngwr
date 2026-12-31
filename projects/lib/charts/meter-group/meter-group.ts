@@ -39,7 +39,7 @@ import {
 } from 'ngwr/charts/core';
 import { useI18nText, wrReadI18nText } from 'ngwr/i18n';
 import { useChartTooltip, wrCoerceChartTooltip } from 'ngwr/popover';
-import { wrCheckStyles } from 'ngwr/utils';
+import { wrCheckStyles, type WrChartLoadingMode } from 'ngwr/utils';
 
 import type { WrMeterSegment } from './types';
 
@@ -136,6 +136,15 @@ export class WrMeterGroup {
    * takes the legend's place. @default false
    */
   readonly loading = input(false, { transform: coerceBooleanProperty });
+
+  /**
+   * How `loading` shows. `'overlay'` puts the loading message in place of the marks.
+   * `'auto'` keeps marks that are already drawn under a thin progress bar, for data
+   * refetched on a timer, and shows the message only with nothing to draw. The host
+   * carries `aria-busy` under the bar.
+   * @default 'overlay'
+   */
+  readonly loadingMode = input<WrChartLoadingMode>('overlay');
 
   /**
    * The meter's data failed to load: the bar empties and the error message takes the
@@ -394,6 +403,7 @@ export class WrMeterGroup {
   /** What the meter shows in place of its legend, or `null` while it draws its segments. */
   protected readonly state = useChartState({
     loading: this.loading,
+    loadingMode: this.loadingMode,
     error: this.error,
     empty: computed(() => this.segments().length === 0),
     emptyLabel: this.emptyLabel,

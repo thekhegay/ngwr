@@ -48,7 +48,7 @@ import {
 } from 'ngwr/charts/core';
 import { wrReadI18nText, useI18nFormatter, useI18nText } from 'ngwr/i18n';
 import { type WrChartTooltipRow, type WrChartTooltipTarget, useChartTooltip, wrCoerceChartTooltip } from 'ngwr/popover';
-import { wrClamp, wrCheckStyles } from 'ngwr/utils';
+import { wrClamp, wrCheckStyles, type WrChartLoadingMode } from 'ngwr/utils';
 
 import type { WrBarChartDatum, WrBarLine, WrBarOrientation, WrBarSeries } from './types';
 
@@ -60,6 +60,12 @@ const percent = (share: number): number => wrChartRound(share * 100, 2);
 
 /** How many of the longest printed strings a gutter or a room is measured from. */
 const PROBES = 3;
+
+/**
+ * The class the chip of a chart of `data` takes beside the shared one: a theme that gives
+ * plain bars a colour of their own gives it to the swatch by this.
+ */
+const TOOLTIP_CLASS = 'wr-bar-chart__tooltip';
 
 /** The least room between two category names under the bars, in px, before they are thinned. */
 const LABEL_GAP = 8;
@@ -468,6 +474,15 @@ export class WrBarChart {
    * message, over the grid and the axis the chart had. @default false
    */
   readonly loading = input(false, { transform: coerceBooleanProperty });
+
+  /**
+   * How `loading` shows. `'overlay'` puts the loading message in place of the marks.
+   * `'auto'` keeps marks that are already drawn under a thin progress bar, for data
+   * refetched on a timer, and shows the message only with nothing to draw. The host
+   * carries `aria-busy` under the bar.
+   * @default 'overlay'
+   */
+  readonly loadingMode = input<WrChartLoadingMode>('overlay');
 
   /**
    * The chart's data failed to load: the bars give way to the error message. `loading`
@@ -1146,6 +1161,7 @@ export class WrBarChart {
   /** What the chart shows in place of its bars, or `null` while it draws them. */
   protected readonly state = useChartState({
     loading: this.loading,
+    loadingMode: this.loadingMode,
     error: this.error,
     empty: this.empty,
     emptyLabel: this.emptyLabel,
@@ -1243,9 +1259,8 @@ export class WrBarChart {
     if (rows.length === 0 && bar.missing) return null;
     const anchor = this.sectionBox(index, bar.start, bar.start + bar.share);
     if (!anchor) return null;
-    return rows.length === 0
-      ? { datum: { label: bar.label, value: bar.text, color: bar.color }, anchor }
-      : { datum: { label: bar.label, value: bar.text, color: bar.color, rows }, anchor };
+    const datum = { label: bar.label, value: bar.text, color: bar.color, className: TOOLTIP_CLASS };
+    return { datum: rows.length === 0 ? datum : { ...datum, rows }, anchor };
   }
 
   /** A row per line shown with a value in category `index`, after the bars' rows. */

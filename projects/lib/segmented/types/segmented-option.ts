@@ -26,4 +26,24 @@ export interface WrSegmentedOption<T = unknown> {
    */
   readonly ariaLabel?: string;
   readonly disabled?: boolean;
+
+  /**
+   * Router commands, the shape `[routerLink]` takes, which make the option a
+   * link: it has an `href`, opens in a new tab, and is selected while its route
+   * is the current one, so `value` does not apply to it. Needs
+   * `WrSegmentedRouting` from `ngwr/segmented/router`.
+   */
+  readonly url?: readonly (string | number)[];
+  /** Query params of the `url` link. The option is selected only while the address carries each of them. */
+  readonly queryParams?: Readonly<Record<string, unknown>>;
+  /** What happens to the current query on click, the shape `[queryParamsHandling]` takes. */
+  readonly queryParamsHandling?: 'merge' | 'preserve' | 'replace' | '';
+  /** Fragment of the `url` link. It never decides the selected option. */
+  readonly fragment?: string;
+  /**
+   * Selected on the exact path only. The default matches a path prefix.
+   *
+   * @default false
+   */
+  readonly exact?: boolean;
 }

@@ -5,6 +5,8 @@ import { provideWrI18n, provideWrI18nStaticLoader } from 'ngwr/i18n';
 import { WrPlatform } from 'ngwr/platform';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
+import { COMPILE_TIMEOUT, compileSass } from '../spec-sass';
+
 import { WrStatistic } from './statistic';
 import { WrStatisticGroup } from './statistic-group';
 
@@ -219,6 +221,14 @@ describe('WrStatistic', () => {
     expect(root().querySelector('wr-count-up')).toBeNull();
     expect(number()).toBe('12,345');
   });
+
+  it(
+    'keeps a value with a prefix as tall as one without',
+    () => {
+      expect(compileSass("@use 'statistic/styles';")).toMatch(/\.wr-statistic__suffix\s*\{[^}]*line-height: 1;/);
+    },
+    COMPILE_TIMEOUT
+  );
 });
 
 @Component({

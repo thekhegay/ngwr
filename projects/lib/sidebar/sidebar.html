@@ -80,7 +80,7 @@
               [attr.aria-expanded]="node.open"
               [attr.aria-controls]="node.listId"
               [attr.aria-label]="subpagesLabel({ title: node.title })"
-              (click)="toggle(node.key)"
+              (click)="toggle(node)"
             >
               <ng-container [ngTemplateOutlet]="chevron" />
             </button>
@@ -92,7 +92,7 @@
             [attr.aria-expanded]="node.open"
             [attr.aria-controls]="node.listId"
             [attr.aria-describedby]="node.subtitleId"
-            (click)="toggle(node.key)"
+            (click)="toggle(node)"
           >
             <ng-container [ngTemplateOutlet]="row" [ngTemplateOutletContext]="{ $implicit: node }" />
           </button>
@@ -176,7 +176,7 @@
       }
     </span>
   }
-  @if (node.count !== null || node.holdsActive || node.shortcut || (node.children && !node.url)) {
+  @if (node.count !== null || node.holdsActive || node.holdsUnread || node.shortcut || (node.children && !node.url)) {
     <span class="wr-sidebar__end">
       @if (node.count !== null) {
         @if (node.countLabel) {
@@ -195,13 +195,22 @@
       @if (node.holdsActive) {
         <span class="wr-sidebar__dot" aria-hidden="true"></span>
       }
+      @if (node.holdsUnread) {
+        <span class="wr-sidebar__unread" aria-hidden="true"></span>
+      }
       @if (node.children && !node.url) {
         <ng-container [ngTemplateOutlet]="chevron" />
       }
     </span>
   }
   @if (node.holdsActive) {
-    <span class="wr-sidebar__sr">{{ containsCurrentLabel() }}</span>
+    <span class="wr-sidebar__sr"
+      >{{ containsCurrentLabel()
+      }}<span class="wr-sidebar__comma">{{ node.holdsUnread ? separator() : '' }}</span></span
+    >
+  }
+  @if (node.holdsUnread) {
+    <span class="wr-sidebar__sr">{{ containsUnreadLabel() }}</span>
   }
 </ng-template>
 

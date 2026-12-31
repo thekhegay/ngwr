@@ -1,6 +1,6 @@
 <ngwr-doc-page
   title="File Upload"
-  updated="17.8.0"
+  updated="17.15.0"
   description="Pick files by dropping them on a zone or browsing."
   [keywords]="['file', 'upload', 'drop zone', 'wr-file-upload']"
   [labels]="['Signal Forms']"
@@ -108,6 +108,26 @@
       ]"
     >
       <wr-file-upload [(value)]="added" [multiple]="true" [stored]="stored()" (storedRemove)="onStoredRemove($event)" />
+    </ngwr-doc-snippet>
+  </ngwr-doc-section>
+
+  <ngwr-doc-section
+    title="Refused as a whole"
+    description="`error` is for a refusal of the control, not of one row: the file does not open. It shows under the drop zone, is announced, and marks the zone invalid. Clear it when the value changes."
+  >
+    <ngwr-doc-snippet
+      [files]="[
+        { label: 'HTML', language: 'angular-html', code: snippets.zoneError },
+        { label: 'TS', language: 'typescript', code: snippets.zoneErrorTs },
+      ]"
+    >
+      <wr-file-upload
+        accept=".json"
+        helperText="A JSON file that parses"
+        [value]="backup()"
+        [error]="backupError()"
+        (valueChange)="openBackup($event)"
+      />
     </ngwr-doc-snippet>
   </ngwr-doc-section>
 
