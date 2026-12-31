@@ -254,6 +254,9 @@ $header-padding-block: 0.25rem;
     --wr-stepper-label-font-size: var(--wr-text-sm);
     --wr-stepper-label-font-weight: var(--wr-font-weight-medium);
     --wr-stepper-label-font-style: normal;
+    // The face of the title of a step, for a theme that sets it in another
+    // one than the number. The hint below it has its own.
+    --wr-stepper-label-font-family: inherit;
 
     display: inline-flex;
     flex-direction: column;
@@ -262,6 +265,11 @@ $header-padding-block: 0.25rem;
     font-weight: var(--wr-stepper-label-font-weight);
     font-style: var(--wr-stepper-label-font-style);
     line-height: $label-line-height;
+
+    :where(&) {
+      font-family: var(--wr-stepper-label-font-family);
+    }
+
     // The other half of the shrink above: a flex item's automatic minimum size
     // is its min-content width, and for a German compound noun that IS the whole
     // word, so the button would shrink and the label would not. `break-word`
@@ -308,12 +316,17 @@ $header-padding-block: 0.25rem;
     --wr-stepper-hint-font-size: var(--wr-text-xs);
     --wr-stepper-hint-font-weight: var(--wr-font-weight-medium);
     --wr-stepper-hint-letter-spacing: var(--wr-tracking-normal);
+    --wr-stepper-hint-font-family: inherit;
 
     font-size: var(--wr-stepper-hint-font-size);
     font-weight: var(--wr-stepper-hint-font-weight);
     color: var(--wr-stepper-muted);
     text-transform: none;
     letter-spacing: var(--wr-stepper-hint-letter-spacing);
+
+    :where(&) {
+      font-family: var(--wr-stepper-hint-font-family);
+    }
   }
 
   &__optional {
