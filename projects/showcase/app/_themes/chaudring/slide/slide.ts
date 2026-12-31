@@ -15,6 +15,8 @@ const STEP = 10;
 })
 export class Slide {
   private frame = 0;
+  /** A key held down after the end does not slide a second time. */
+  private spent = false;
 
   /** The words in the groove, and the name of the control. */
   readonly label = input.required<string>();
@@ -43,6 +45,8 @@ export class Slide {
     const to = this.stepTo(event.key);
     if (to === null) return;
     event.preventDefault();
+    if (event.repeat && this.spent) return;
+    this.spent = false;
     this.move(Math.min(100, Math.max(0, to)));
     if (this.value() >= END) this.finish();
   }
@@ -67,6 +71,7 @@ export class Slide {
 
   private finish(): void {
     this.move(0);
+    this.spent = true;
     this.slid.emit();
   }
 
